@@ -12,5 +12,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest -v test_master_admission test_historical_evidence test_calendar_adapter test_ohlcv_geometry test_session_reconstruction test_nepse_ato_semantics
-      - run: python -m py_compile master_admission.py test_master_admission.py historical_evidence.py test_historical_evidence.py calendar_adapter.py test_calendar_adapter.py tools/diagnose_ohlcv_geometry.py test_ohlcv_geometry.py session_reconstruction.py test_session_reconstruction.py nepse_ato_semantics.py test_nepse_ato_semantics.py
+      - run: python -m unittest -v test_master_admission test_historical_evidence test_calendar_adapter test_ohlcv_geometry test_session_reconstruction test_nepse_ato_semantics test_range_conflict_ledger
+      - run: python -m py_compile master_admission.py test_master_admission.py historical_evidence.py test_historical_evidence.py calendar_adapter.py test_calendar_adapter.py tools/diagnose_ohlcv_geometry.py test_ohlcv_geometry.py session_reconstruction.py test_session_reconstruction.py nepse_ato_semantics.py test_nepse_ato_semantics.py range_conflict_ledger.py test_range_conflict_ledger.py
