@@ -55,7 +55,8 @@ def source_bytes(root, entry):
         raise ValueError("missing pinned provenance")
     return data
 
-def evaluate(rows, ids, sources, root, as_of):
+def evaluate(rows, ids, sources, root, as_of, evidence=None):
+    from historical_evidence import check
     counts = Counter((r.get("security_id"), r.get("trade_date"), r.get("price_basis")) for r in rows)
     cached = {}
     result = []
@@ -78,7 +79,7 @@ def evaluate(rows, ids, sources, root, as_of):
             if not identity or identity["symbol"] != r["symbol"]:
                 reasons.append("outside_current_equity_snapshot")
             # Current membership is not historical lifecycle evidence.
-            reasons.append("historical_lifecycle_and_session_review_required")
+            reasons.extend(check(r, evidence, as_of))
             capture = timestamp(r["captured_at"])
             available = timestamp(r["available_at"])
             if not capture <= available <= as_of or day > as_of.date():
@@ -103,9 +104,12 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("candidates","registry","manifest","root","as-of"):
         p.add_argument("--"+name, required=True)
+    p.add_argument('--evidence-manifest')
     a = p.parse_args()
+    from historical_evidence import load
+    evidence = load(Path(a.root), json.loads(Path(a.evidence_manifest).read_text())) if a.evidence_manifest else None
     manifest = json.loads(Path(a.manifest).read_text())
-    report = evaluate(read_csv(Path(a.candidates).read_bytes()), registry(Path(a.registry).read_bytes()), manifest, Path(a.root), timestamp(a.as_of))
+    report = evaluate(read_csv(Path(a.candidates).read_bytes()), registry(Path(a.registry).read_bytes()), manifest, Path(a.root), timestamp(a.as_of), evidence)
     print(json.dumps(report, indent=2))
     return 2 if report["reviewed"] else 0
 
