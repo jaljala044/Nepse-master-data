@@ -52,3 +52,22 @@ resolution policy (fail-closed, no re-admission needed):
 Evidence: `evidence/admitted_cross_source_value_conflicts_2026-11-29.{csv,json}`
 (366 rows, per-key per-source values preserved; sha `0b61aab4…`). No records were
 modified; `admitted_records_changed: 0`.
+
+## Close-conflict arbitration attempt (4 keys)
+
+The 4 non-2026-04 keys differ on `close`:
+
+| Symbol | Date | Official close | ShareSansar close |
+|---|---|---|---|
+| AHPC | 2026-07-17 | 272.0 | 271.9 |
+| SABBL | 2026-07-17 | 914.0 | 902.0 |
+| BUNGAL | 2026-08-27 | 542.9 | 540.0 |
+| UMHL | 2026-08-27 | 559.9 | 560.0 |
+
+HF floorsheet was checked as a tiebreaker for the two in-coverage dates
+(2026-07-17; the archive ends 2026-08-26 so the August keys are out of range).
+Floorsheet contract rates contain **both** candidate closes (SABBL traded at
+both 914.0 and 902.0; AHPC at both 271.9 and 272.0) but carry **no timestamps**,
+so last-trade ordering — and therefore the true close — cannot be recovered.
+Close conflicts require tick-level data or an exchange statement; the
+`NEPSE_OFFICIAL_WINS` proposal stands as the default pending human review.
