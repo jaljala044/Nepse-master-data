@@ -452,3 +452,18 @@ parallel admission/ShareHub work is in flight.
 | Test suite | COMPLETED — 166/166 PASS |
 | nsfilter canonical promotion | PENDING — shadow run proves strictly cleaner (A/B unchanged, D −78,923); deferred to pipeline owner |
 | Release gate / primary notices / upstream repairs / PR merges | BLOCKED — human/external |
+
+## Continuous-execution session — task log (2026-11-29 late)
+
+| # | Task | Status |
+|---|---|---|
+| CE1 | Unresolved FAIL-key 2nd-source hunt (menace/aabishkar2/sharehub cache) | done — menace/aabishkar2 lack AHPC/MERO/API/HIDCL; sharehub LTP check emitted (171/176 close matches, close-level only) |
+| CE2 | ShareHub LTP corroboration of 191 divergence keys | done — `ledger_only_sharehub_ltp_check_2026-11-29.{csv,json}` |
+| CE3 | Regression pins for rounds 4-14 evidence | done — `test_round_evidence_pins.py` (6 tests) + AGENTS.md |
+| CE4 | Coverage tool chukul NPT+1d fix | done — unique keys 722k→643k; NOT_IN_CALENDAR dates 1,010→400; **zero post-2012 VERIFIED_OPEN sessions lack archive coverage** |
+| CE5 | session_archive_coverage_gap evidence | done — 1,394 uncovered sessions all pre-2012 (HF-index era) |
+| CE6 | ibliss/nepse-data-complete fetch + adjudication | done — 585 CSVs staged; same lineage as aabishkar2 (74/74 identical); replicates ledger on unresolved keys; not independent |
+| CE7 | Broker summary build verification | done (parallel build) — full 2014-05→2026 outputs; spot check NABIL 2026-01-05 exact vs floorsheet (57,630); evidence JSON committed |
+| CE8 | Prevent clobbering of full broker build | done — killed redundant --year 2026 run before emit; outputs intact |
+| CE9 | Residual CLOSE_DIFF analysis (5 keys) | done — AHPC 2010/2011 sharehub LTP equals ledger OPEN not close (field-order suspicion); documented in CSV |
+| CE10 | Full suite + consolidated report | pending |
