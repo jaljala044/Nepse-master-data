@@ -11,8 +11,7 @@ archive srijankarki07/nepse-data data/daily/YYYY/YYYY-MM-DD.csv when present.
 All output rows are HOLD_FIELD_EVIDENCE_ONLY: LTP/volume corroboration does
 not rewrite OHLC, establish session scope, or admit exception rows.
 """
-import csv, hashlib, json, subprocess, sys, time
-import urllib.request
+import csv, hashlib, json, subprocess, time
 from datetime import date
 from pathlib import Path
 
@@ -20,7 +19,6 @@ ROOT = Path(__file__).resolve().parent.parent
 EVIDENCE = ROOT / "evidence"
 LEDGER = EVIDENCE / "ohlcv_exception_recovery_ledger_2026-11-28.csv"
 CACHE = ROOT / "data" / "staging" / "sharehub_ltp_cache"
-ALT_CACHE = {}
 
 MONTHLY_REPO = "Shubhamnpk/yonepse"
 MONTHLY_PATH = "data/ltp/monthly/{month}.json"

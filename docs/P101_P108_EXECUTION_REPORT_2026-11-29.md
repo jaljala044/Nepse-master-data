@@ -36,7 +36,8 @@ files for keys absent from the monthly archive.
 | 10 | 2018-12-17..2019-09-19 | 7 | 7 | 0 |
 | 11 | 2020-01-13..2020-08-10 | 17 | 17 | 0 |
 
-Symbols covered by the new batches: AHPC, SKBBL, API, MERO, SPDL, CHL, HIDCL.
+Symbols covered by the new batches: AHPC, SKBBL, API, MERO, SPDL, CHL, HIDCL,
+RADHI, UNHPL.
 The eleven 2026-dated keys (API, BGWT, HRL, MERO, RADHI, RAWA, SPDL, UAIL,
 UNHPL) were already covered by `recent_exception_ltp_comparison_2026-11-28.csv`.
 
