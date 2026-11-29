@@ -393,3 +393,18 @@ parallel admission/ShareHub work is in flight.
 | AC6 | Primary debut/relisting notices | external |
 | AC7 | Human release-gate approval | human |
 | AC8 | Push decision | human |
+
+## Next 10 (AD1–AD10) — round 14, 2026-11-29
+
+| # | Task | Status |
+|---|---|---|
+| AD1 | FAIL-72 final resolution package | done (parallel) — `evidence/final_72_resolution_2026-11-29/`: live Merolagani isAdjust=0/1 + ShareHub price-history backfill; **58 VERIFIED_OHLCV + 3 VERIFIED_HLC unadjusted**, 2 pre-2012 out-of-scope, 1 non-session artifact rejected (API 2016-09-03), 8 genuinely unresolved; 362 verified field candidates; all admitted=0 |
+| AD2 | Prior 1,257 PASS revalidation | done (parallel) — `revalidated_1257_records.csv`: 1,025 field-level PASS, 232 review items (proxy/basis/close-only) |
+| AD3 | Consensus engine proposal | done (parallel) — `proposed_consensus_engine.py` field-level rules; regression 6/6 PASS (verified locally) |
+| AD4 | Package integrity check + commit | this commit — all CSVs admitted_records=0 verified |
+| AD5 | Two-source consensus rerun w/ corrected engine | upstream — engine is proposal-only until adopted |
+| AD6 | GENUINE_CONFLICT 2,386 keys | upstream review |
+| AD7 | Adjusted-basis second publisher | external |
+| AD8 | Official OHLC backfill / debut notices | external |
+| AD9 | Human release-gate approval | human |
+| AD10 | Push decision | human |
