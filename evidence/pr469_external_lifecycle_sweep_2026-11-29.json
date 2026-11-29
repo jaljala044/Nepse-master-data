@@ -8,18 +8,18 @@
       "repository": "jaljala044/nepse-elite-ai-scanner-pro",
       "pull_request": 469,
       "head_ref": "p4114/2024-post-boundary-lifecycle-cohort",
-      "head_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+      "head_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
       "base_commit": "2024592d33ad01f44fb9b3e75b7f75534d2942bf",
       "merge_state_at_capture": "open_development_branch_not_merged"
     }
   },
-  "scope": "Lifecycle rows still status=unverified in the pinned PR #469 baseline after upstream head 8a15052d.",
+  "scope": "Lifecycle rows still status=unverified in the pinned PR #469 baseline after upstream head fa5f8361.",
   "method": "For each unverified symbol, fetched public daily-price archives (Chukul exact bars at the pinned upstream commit; menaceXnadin/nepse-historical-market-data-csv; Aabishkar2/nepse-data; zeuton Kaggle NEPSE 1995-2026 / ShareSansar compilation; ibliss Kaggle NEPSE-Data-Complete consulted), computed first positive-volume dates, compared to official NEPSE classification listingDate/tradingStartDate and the preserved session calendar. Derived statistics and SHA-256 only; no raw archive bodies duplicated into this repository.",
   "sources": [
     {
       "name": "chukul_historydata",
       "kind": "upstream_pinned_raw",
-      "commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+      "commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
       "path_template": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/{symbol}.json",
       "sha256_index": "evidence/pr469_baseline/chukul_historydata_2026-11-29_SHA256SUMS"
     },
@@ -489,7 +489,7 @@
           "positive_volume_bars": 1403,
           "positive_volume_valid_ohlc_bars": 1401,
           "response_sha256": "f87137a1732a47a41770f07ed5e9bc9deb5e3660b4421b3fd2f12cf5addb94f5",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/ACLBSL.json"
         },
         "menaceXnadin": {
@@ -558,7 +558,7 @@
           "positive_volume_bars": 3397,
           "positive_volume_valid_ohlc_bars": 3150,
           "response_sha256": "122ad2178b408adfec66e010df942519a9659a4e29bcdff13b20983a7ee2be7a",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/ADBL.json"
         },
         "menaceXnadin": {
@@ -628,7 +628,7 @@
           "positive_volume_bars": 3361,
           "positive_volume_valid_ohlc_bars": 3067,
           "response_sha256": "c82af10f4ec0a695f1643f05260e798d910c0fcadce9ce6724309c48511247b8",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/AHPC.json"
         },
         "menaceXnadin": {
@@ -698,7 +698,7 @@
           "positive_volume_bars": 3329,
           "positive_volume_valid_ohlc_bars": 2998,
           "response_sha256": "519cfc7ebe960b93323ac71b1f1fceea6903e2af37e333a619854aba367aa1c4",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/ALICL.json"
         },
         "menaceXnadin": {
@@ -768,7 +768,7 @@
           "positive_volume_bars": 1863,
           "positive_volume_valid_ohlc_bars": 1740,
           "response_sha256": "c98d9d72d4a385d95df46439c6e1a6a161c071d7747fd88b65de86e4f2ecf9fe",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/BBC.json"
         },
         "menaceXnadin": {
@@ -838,7 +838,7 @@
           "positive_volume_bars": 1884,
           "positive_volume_valid_ohlc_bars": 1875,
           "response_sha256": "0dcce26ba78be5eaacc0291aa2526793f942a213081b81305acef1609572c629",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/BFC.json"
         },
         "menaceXnadin": {
@@ -908,7 +908,7 @@
           "positive_volume_bars": 440,
           "positive_volume_valid_ohlc_bars": 438,
           "response_sha256": "dec0d091dfb4dbb326cfe0b9aea027492065af71f7b9fe5fe953b3ceab0151ef",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/BNL.json"
         },
         "menaceXnadin": {
@@ -971,7 +971,7 @@
           "positive_volume_bars": 2052,
           "positive_volume_valid_ohlc_bars": 1938,
           "response_sha256": "c1ac9ca214c12259d5f9a251bca13ce4f8c54e87a60feb64c2cd48158a685e29",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/BNT.json"
         },
         "menaceXnadin": {
@@ -1041,7 +1041,7 @@
           "positive_volume_bars": 3217,
           "positive_volume_valid_ohlc_bars": 2797,
           "response_sha256": "d3dd19080a9e79807d35ed1bda901ddba392f10f2447bd53db6b0191a2557b0e",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/BPCL.json"
         },
         "menaceXnadin": {
@@ -1111,7 +1111,7 @@
           "positive_volume_bars": 3138,
           "positive_volume_valid_ohlc_bars": 2705,
           "response_sha256": "97d739deba8833720d4ec9c52b9476b76c27f6fbc269d45eacca9e0cdac50e0b",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/CBBL.json"
         },
         "menaceXnadin": {
@@ -1181,7 +1181,7 @@
           "positive_volume_bars": 3401,
           "positive_volume_valid_ohlc_bars": 3129,
           "response_sha256": "455ff4788874e221588f59ca7f6888beebb217f358179917b5526ad1f694dbe1",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/CHCL.json"
         },
         "menaceXnadin": {
@@ -1251,7 +1251,7 @@
           "positive_volume_bars": 3073,
           "positive_volume_valid_ohlc_bars": 2692,
           "response_sha256": "9fafad648cf01fc8790b28e564bec500097baa819084a112a1b5b36b8f3f8b86",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/CIT.json"
         },
         "menaceXnadin": {
@@ -1321,7 +1321,7 @@
           "positive_volume_bars": 1972,
           "positive_volume_valid_ohlc_bars": 1852,
           "response_sha256": "2eb139ba1c8335dc1783b8fa2135e3371a03da47c6a15c09820fa7dab8f53a18",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/CORBL.json"
         },
         "menaceXnadin": {
@@ -1391,7 +1391,7 @@
           "positive_volume_bars": 3393,
           "positive_volume_valid_ohlc_bars": 3095,
           "response_sha256": "5d21414c34ef6513e72be4c27569caa2f4e7e6391aafd4fb693aae7c1e682898",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/CZBIL.json"
         },
         "menaceXnadin": {
@@ -1461,7 +1461,7 @@
           "positive_volume_bars": 3093,
           "positive_volume_valid_ohlc_bars": 2688,
           "response_sha256": "fb71ced287c9c3301abc5d411f65e6f931c1748f0c01ee1c0cf233170fe27101",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/DDBL.json"
         },
         "menaceXnadin": {
@@ -1531,7 +1531,7 @@
           "positive_volume_bars": 3402,
           "positive_volume_valid_ohlc_bars": 3106,
           "response_sha256": "4d515566f6738e6b0e837361c7592c6fa932fc4e6bd86f1f3262904902c877cc",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/EBL.json"
         },
         "menaceXnadin": {
@@ -1601,7 +1601,7 @@
           "positive_volume_bars": 2858,
           "positive_volume_valid_ohlc_bars": 2511,
           "response_sha256": "0f8b6f21c542b4034e1384c7a9f33f682f70d925e3b43f3862b7b375e9b28f89",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/EDBL.json"
         },
         "menaceXnadin": {
@@ -1671,7 +1671,7 @@
           "positive_volume_bars": 2802,
           "positive_volume_valid_ohlc_bars": 2652,
           "response_sha256": "0402607e0577dc998b09288b01528074ce7148bb63de220ef60816378903affc",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/GBIME.json"
         },
         "menaceXnadin": {
@@ -1741,7 +1741,7 @@
           "positive_volume_bars": 1919,
           "positive_volume_valid_ohlc_bars": 1915,
           "response_sha256": "e9d35764f81014ae4dfb1de720d849cade27c6b21c60ee8e989d86f930dce7e2",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/GBLBS.json"
         },
         "menaceXnadin": {
@@ -1811,7 +1811,7 @@
           "positive_volume_bars": 2561,
           "positive_volume_valid_ohlc_bars": 2372,
           "response_sha256": "6bf6a656a12c7abcbcd52400cbee1f53fdb34d4fdf37fcd244e9d26180d17d3e",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/GFCL.json"
         },
         "menaceXnadin": {
@@ -1881,7 +1881,7 @@
           "positive_volume_bars": 1979,
           "positive_volume_valid_ohlc_bars": 1947,
           "response_sha256": "3977793084a79ef097a0137b556ab1c096018f55162ad8a66663305b1b285401",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/GILB.json"
         },
         "menaceXnadin": {
@@ -1951,7 +1951,7 @@
           "positive_volume_bars": 2341,
           "positive_volume_valid_ohlc_bars": 2163,
           "response_sha256": "c72d86e5a80f1ee08a7fdc565bea156240d967ebc16e0eae47d3f30cf8daf57c",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/GMFIL.json"
         },
         "menaceXnadin": {
@@ -2021,7 +2021,7 @@
           "positive_volume_bars": 3123,
           "positive_volume_valid_ohlc_bars": 2736,
           "response_sha256": "33bab107540d0c229eb1a82364c6bfbbc6ba9a0fc1c9e603c8d1a781fabcded1",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/HBL.json"
         },
         "menaceXnadin": {
@@ -2091,7 +2091,7 @@
           "positive_volume_bars": 2248,
           "positive_volume_valid_ohlc_bars": 2147,
           "response_sha256": "aab81454897b1e8c25bc8b30eab4aa00a9471bfd48ef6f768b2b6e0e3999c361",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/HDL.json"
         },
         "menaceXnadin": {
@@ -2161,7 +2161,7 @@
           "positive_volume_bars": 979,
           "positive_volume_valid_ohlc_bars": 979,
           "response_sha256": "fe3b30f470e29723356e377b663d83d5ad44483bed5f4586a5fe77069b5bf871",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/HEI.json"
         },
         "menaceXnadin": {
@@ -2231,7 +2231,7 @@
           "positive_volume_bars": 2120,
           "positive_volume_valid_ohlc_bars": 2096,
           "response_sha256": "8cf800a48d37a5c7e84db3b463d295a7b18db44db6bc4f7b2783afc7e381c70a",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/HLBSL.json"
         },
         "menaceXnadin": {
@@ -2301,7 +2301,7 @@
           "positive_volume_bars": 780,
           "positive_volume_valid_ohlc_bars": 780,
           "response_sha256": "a76cd2b64b47ffd09b3f844912c9ae86788aad01d0b17843c569bf2bab949f4b",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/HLI.json"
         },
         "menaceXnadin": {
@@ -2370,7 +2370,7 @@
           "positive_volume_bars": 3096,
           "positive_volume_valid_ohlc_bars": 2695,
           "response_sha256": "de9b4eded12ad8615dcf65df418d798176a8fa9fdd786270ac39d1e90d5001ee",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/ICFC.json"
         },
         "menaceXnadin": {
@@ -2440,7 +2440,7 @@
           "positive_volume_bars": 1994,
           "positive_volume_valid_ohlc_bars": 1982,
           "response_sha256": "94a2c7c43abc514041dfd09dbd1aa7f241f15be8d9c0555fc5208c37d7715ff2",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/IGI.json"
         },
         "menaceXnadin": {
@@ -2510,7 +2510,7 @@
           "positive_volume_bars": 3164,
           "positive_volume_valid_ohlc_bars": 2900,
           "response_sha256": "20eaae29049ca3e36724379afe277bb52210f74fc62ca51caf3248393f15de47",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/JBBL.json"
         },
         "menaceXnadin": {
@@ -2580,7 +2580,7 @@
           "positive_volume_bars": 2941,
           "positive_volume_valid_ohlc_bars": 2539,
           "response_sha256": "5f7c5e487a90a0a700b62d4b9d9755d6567a8b20695a3493cfa926905666cf9f",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/JFL.json"
         },
         "menaceXnadin": {
@@ -2650,7 +2650,7 @@
           "positive_volume_bars": 3178,
           "positive_volume_valid_ohlc_bars": 2862,
           "response_sha256": "a64442046aa4774b733b5f071b238457ac89a8e9e9593fa1a7f65c4e3e03424c",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/KBL.json"
         },
         "menaceXnadin": {
@@ -2720,7 +2720,7 @@
           "positive_volume_bars": 3249,
           "positive_volume_valid_ohlc_bars": 2830,
           "response_sha256": "ceac67098e53332b80da373ec5e475e54ae6fe858ef4cd4740822ebe7671df14",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/LICN.json"
         },
         "menaceXnadin": {
@@ -2790,7 +2790,7 @@
           "positive_volume_bars": 734,
           "positive_volume_valid_ohlc_bars": 734,
           "response_sha256": "8b69a15282b2995ad810b7718365fdba8386da16856d08a80e496899271bc30d",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/LSL.json"
         },
         "menaceXnadin": {
@@ -2859,7 +2859,7 @@
           "positive_volume_bars": 3039,
           "positive_volume_valid_ohlc_bars": 2831,
           "response_sha256": "550c4d12d5d5e154cb61cb944da92f2ccd14d2bd6e6cd722e522a7455ee59c25",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/MBL.json"
         },
         "menaceXnadin": {
@@ -2929,7 +2929,7 @@
           "positive_volume_bars": 3166,
           "positive_volume_valid_ohlc_bars": 2729,
           "response_sha256": "948c53dd69280bee56adbc70603d6356ea7f6539715ca17789c7563ce12db3e1",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/MDB.json"
         },
         "menaceXnadin": {
@@ -2999,7 +2999,7 @@
           "positive_volume_bars": 2414,
           "positive_volume_valid_ohlc_bars": 2245,
           "response_sha256": "3cd5041232fc64eb1d5bdb8aa644f471885525d7da6a86f2b271b0d954ccaf4c",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/MLBBL.json"
         },
         "menaceXnadin": {
@@ -3068,7 +3068,7 @@
           "positive_volume_bars": 3328,
           "positive_volume_valid_ohlc_bars": 2928,
           "response_sha256": "fff56bdb53ea3de525a43a081166b918bdfd72f36577b89b4c139a54191f19e4",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/MNBBL.json"
         },
         "menaceXnadin": {
@@ -3138,7 +3138,7 @@
           "positive_volume_bars": 2101,
           "positive_volume_valid_ohlc_bars": 1918,
           "response_sha256": "de3e29ea5349470c4fae1499e7cbc2e85328607ac873ae86045649c81e5e3c2e",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/MPFL.json"
         },
         "menaceXnadin": {
@@ -3208,7 +3208,7 @@
           "positive_volume_bars": 1388,
           "positive_volume_valid_ohlc_bars": 1388,
           "response_sha256": "bbc8c2594a3e869c2bc8a4a491cab0f3f5c715b1b35f4b98c7e3a6f77430b50f",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NABBC.json"
         },
         "menaceXnadin": {
@@ -3278,7 +3278,7 @@
           "positive_volume_bars": 1677,
           "positive_volume_valid_ohlc_bars": 1673,
           "response_sha256": "7ab35c9a0e4d908cb1c9b7c87ae01f492ee9337beca317895399ed921d66ccbd",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NABIL.json"
         },
         "menaceXnadin": {
@@ -3348,7 +3348,7 @@
           "positive_volume_bars": 1614,
           "positive_volume_valid_ohlc_bars": 1553,
           "response_sha256": "95677bad0960fd39fa7b19f56f76ba0244eb92f51469ac763770f192ca393ab6",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NFS.json"
         },
         "menaceXnadin": {
@@ -3418,7 +3418,7 @@
           "positive_volume_bars": 3121,
           "positive_volume_valid_ohlc_bars": 2905,
           "response_sha256": "f90e1d3171fa7800f67e3dff36e070a380551c15e1439be0e2cc7576126ce1e3",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NHPC.json"
         },
         "menaceXnadin": {
@@ -3488,7 +3488,7 @@
           "positive_volume_bars": 3044,
           "positive_volume_valid_ohlc_bars": 2881,
           "response_sha256": "123d2ad329b3e23aaf82409e46c12da282a2c4e8ae99f6bc0e3b99b1d5d57755",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NICA.json"
         },
         "menaceXnadin": {
@@ -3558,7 +3558,7 @@
           "positive_volume_bars": 1484,
           "positive_volume_valid_ohlc_bars": 1482,
           "response_sha256": "35d874ecac09bae410b393d6ca49b67c812ef9d065da0a9a344ef694f9cffb1c",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NICL.json"
         },
         "menaceXnadin": {
@@ -3628,7 +3628,7 @@
           "positive_volume_bars": 2840,
           "positive_volume_valid_ohlc_bars": 2590,
           "response_sha256": "8dc2affd47a73b44d5448b47034a5bc676a4543dbeb51a5415dd163e6fac2356",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NIL.json"
         },
         "menaceXnadin": {
@@ -3698,7 +3698,7 @@
           "positive_volume_bars": 3017,
           "positive_volume_valid_ohlc_bars": 2677,
           "response_sha256": "5e71f928be18835b45bf983901a2a5ad6a761839d0dc29f10b4b66ae8eba6c82",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NIMB.json"
         },
         "menaceXnadin": {
@@ -3768,7 +3768,7 @@
           "positive_volume_bars": 3303,
           "positive_volume_valid_ohlc_bars": 2957,
           "response_sha256": "5f3bffbb5489bee14b1adea94346f252b4397d99c57d23787617f108ae50e025",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NLIC.json"
         },
         "menaceXnadin": {
@@ -3838,7 +3838,7 @@
           "positive_volume_bars": 3245,
           "positive_volume_valid_ohlc_bars": 2862,
           "response_sha256": "b4014b10c5ae4a598c1e6654cde1ba436d5a907f973408c87f32db0d040e23b3",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NLICL.json"
         },
         "menaceXnadin": {
@@ -3908,7 +3908,7 @@
           "positive_volume_bars": 75,
           "positive_volume_valid_ohlc_bars": 69,
           "response_sha256": "5e928ad4fa3a6f0bd2b9e4272e80cc2e051dbf1113e773d7819aa05181c7a6f1",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NLO.json"
         },
         "menaceXnadin": {
@@ -3971,7 +3971,7 @@
           "positive_volume_bars": 2323,
           "positive_volume_valid_ohlc_bars": 2272,
           "response_sha256": "9ec6011bc96a90f12c15749eea8ed909380bf26bb9ba107e23b6b22ff34ae526",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NMBMF.json"
         },
         "menaceXnadin": {
@@ -4041,7 +4041,7 @@
           "positive_volume_bars": 2094,
           "positive_volume_valid_ohlc_bars": 2059,
           "response_sha256": "5c683abd1c6345b9cb74a0e84f1187ee5e75be916749391be231ad51a06715be",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NMFBS.json"
         },
         "menaceXnadin": {
@@ -4110,7 +4110,7 @@
           "positive_volume_bars": 3386,
           "positive_volume_valid_ohlc_bars": 3080,
           "response_sha256": "748270b9c2475ed59034d9df7980d71194ab34be96680c9072ea61a552f92afe",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NTC.json"
         },
         "menaceXnadin": {
@@ -4180,7 +4180,7 @@
           "positive_volume_bars": 3013,
           "positive_volume_valid_ohlc_bars": 2639,
           "response_sha256": "457cdfbfce74f1da103e59d8951b47111e7022751b2e3ad1498e69e93b5d1cbf",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NUBL.json"
         },
         "menaceXnadin": {
@@ -4250,7 +4250,7 @@
           "positive_volume_bars": 3149,
           "positive_volume_valid_ohlc_bars": 2761,
           "response_sha256": "5094be5d6a6b6204704502ba1f396387f730e12d824905cfa3e2656df63366aa",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/OHL.json"
         },
         "menaceXnadin": {
@@ -4320,7 +4320,7 @@
           "positive_volume_bars": 3398,
           "positive_volume_valid_ohlc_bars": 3163,
           "response_sha256": "f85ad005132187a867d2e0eb0022b067e00580cf7dfb2886c33bb7db02e246a1",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/PCBL.json"
         },
         "menaceXnadin": {
@@ -4390,7 +4390,7 @@
           "positive_volume_bars": 2630,
           "positive_volume_valid_ohlc_bars": 2413,
           "response_sha256": "a9128c14c354783fc5d87e541149779414c628a7eafb9f99b7bf599845cfc5b0",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/PFL.json"
         },
         "menaceXnadin": {
@@ -4460,7 +4460,7 @@
           "positive_volume_bars": 670,
           "positive_volume_valid_ohlc_bars": 669,
           "response_sha256": "8efc4c7269bf60bdddb8582e8c221309504516f060be3a4367d8cc6383ff43b5",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/PMLI.json"
         },
         "menaceXnadin": {
@@ -4529,7 +4529,7 @@
           "positive_volume_bars": 2472,
           "positive_volume_valid_ohlc_bars": 2410,
           "response_sha256": "7a402cab683d016a47ed13f3a295a8a740203c306df1015aaf17716c5bd10cf3",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/PRIN.json"
         },
         "menaceXnadin": {
@@ -4598,7 +4598,7 @@
           "positive_volume_bars": 2238,
           "positive_volume_valid_ohlc_bars": 2133,
           "response_sha256": "5f8775187bd70bee52553b7177ff21b98ff26147dbafb04e4a7bdd93a3d8bdff",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/PROFL.json"
         },
         "menaceXnadin": {
@@ -4668,7 +4668,7 @@
           "positive_volume_bars": 2324,
           "positive_volume_valid_ohlc_bars": 2284,
           "response_sha256": "4a41dab1f7132d187b5855d2a8907838d031a36df93626ea52bc76cafb714549",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/RBCL.json"
         },
         "menaceXnadin": {
@@ -4738,7 +4738,7 @@
           "positive_volume_bars": 968,
           "positive_volume_valid_ohlc_bars": 967,
           "response_sha256": "5eaf441fac9eaf509b9fc61fe5fc70269662b736bc8d0771cd4bf53330d3ac59",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/RIDI.json"
         },
         "menaceXnadin": {
@@ -4807,7 +4807,7 @@
           "positive_volume_bars": 2486,
           "positive_volume_valid_ohlc_bars": 2369,
           "response_sha256": "21ead1632d611b580c3955574a2184e487669614d6d042e8306a27e7a4341d5d",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/RLFL.json"
         },
         "menaceXnadin": {
@@ -4877,7 +4877,7 @@
           "positive_volume_bars": 2796,
           "positive_volume_valid_ohlc_bars": 2594,
           "response_sha256": "473e40d53668d4e036f0b4a3374367c7788e55c1c97e21998643aff34460d146",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SADBL.json"
         },
         "menaceXnadin": {
@@ -4947,7 +4947,7 @@
           "positive_volume_bars": 806,
           "positive_volume_valid_ohlc_bars": 806,
           "response_sha256": "e676cdeba7ff37b1cba830072d2348ff2121c5ec5793413b20937480db0b0a5e",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SALICO.json"
         },
         "menaceXnadin": {
@@ -5016,7 +5016,7 @@
           "positive_volume_bars": 3358,
           "positive_volume_valid_ohlc_bars": 3084,
           "response_sha256": "42f835cfccc86f39887acf2ae0d97c447c1926c7153a29600bce9db47c549beb",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SANIMA.json"
         },
         "menaceXnadin": {
@@ -5086,7 +5086,7 @@
           "positive_volume_bars": 3385,
           "positive_volume_valid_ohlc_bars": 3021,
           "response_sha256": "675048f28c4abcdbc631b8c1dead78b8ed68406dbe25667332630aed6eb38062",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SBI.json"
         },
         "menaceXnadin": {
@@ -5156,7 +5156,7 @@
           "positive_volume_bars": 3399,
           "positive_volume_valid_ohlc_bars": 3038,
           "response_sha256": "bae2a6a18610228628953f396198651f5501003bfb865094bef301f5194095ba",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SCB.json"
         },
         "menaceXnadin": {
@@ -5226,7 +5226,7 @@
           "positive_volume_bars": 879,
           "positive_volume_valid_ohlc_bars": 879,
           "response_sha256": "adb579b1383f6ba188b901b04c473a5488410d418583100f17da0da9ed05bf10",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SGIC.json"
         },
         "menaceXnadin": {
@@ -5295,7 +5295,7 @@
           "positive_volume_bars": 3091,
           "positive_volume_valid_ohlc_bars": 2787,
           "response_sha256": "07deae68884a8acce33332f459ddf8fde9471f489b95493280710ccb79a9c699",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SHL.json"
         },
         "menaceXnadin": {
@@ -5365,7 +5365,7 @@
           "positive_volume_bars": 3200,
           "positive_volume_valid_ohlc_bars": 2785,
           "response_sha256": "f21908f25f18108ed58cb76c68f2d9297787d3d91008b0f542a5e89eae0c3945",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SICL.json"
         },
         "menaceXnadin": {
@@ -5435,7 +5435,7 @@
           "positive_volume_bars": 877,
           "positive_volume_valid_ohlc_bars": 876,
           "response_sha256": "a43f94df417bcd42e5b8d96a23c974a8adca5a3eb16c378afefa1e883524f6fc",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SJLIC.json"
         },
         "menaceXnadin": {
@@ -5504,7 +5504,7 @@
           "positive_volume_bars": 834,
           "positive_volume_valid_ohlc_bars": 833,
           "response_sha256": "7859d9ed77d32bbf088005ab51c05ddbb2ee712b52f24bd85c85e8e447277d7e",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SPIL.json"
         },
         "menaceXnadin": {
@@ -5573,7 +5573,7 @@
           "positive_volume_bars": 802,
           "positive_volume_valid_ohlc_bars": 801,
           "response_sha256": "fce5cb0089a94b25f6f2235b91fd99ba985fef1b3a12e581f3ae6cc1940604ad",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SRLI.json"
         },
         "menaceXnadin": {
@@ -5642,7 +5642,7 @@
           "positive_volume_bars": 1649,
           "positive_volume_valid_ohlc_bars": 1622,
           "response_sha256": "6cf778bd3941a1040d0134fc8be6791ac09eb8949bfc78128c96840d9bec06cd",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/STC.json"
         },
         "menaceXnadin": {
@@ -5712,7 +5712,7 @@
           "positive_volume_bars": 3151,
           "positive_volume_valid_ohlc_bars": 2752,
           "response_sha256": "9e5e0719066441db3d7e63d3b80b7b35b2b869608c27139dc3252d13d5c31eb6",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SWBBL.json"
         },
         "menaceXnadin": {
@@ -5782,7 +5782,7 @@
           "positive_volume_bars": 1047,
           "positive_volume_valid_ohlc_bars": 1046,
           "response_sha256": "6c2545182148ed575b7faa06b0d57f2fed82f8013ac3d264f2dad662a8cfba71",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SWMF.json"
         },
         "menaceXnadin": {
@@ -5852,7 +5852,7 @@
           "positive_volume_bars": 2915,
           "positive_volume_valid_ohlc_bars": 2598,
           "response_sha256": "82b37fe9c643d08d50d0adf7f16d183bf77bb8d3a3f063df1a1ff5d7d0e540ca",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/TRH.json"
         },
         "menaceXnadin": {
@@ -5922,7 +5922,7 @@
           "positive_volume_bars": 764,
           "positive_volume_valid_ohlc_bars": 762,
           "response_sha256": "fd0399a1399bdc54a30d9f76df3fd2e21b4b5c51955de43b14f4eea0d0d8b22f",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/UAIL.json"
         },
         "menaceXnadin": {
@@ -5991,7 +5991,7 @@
           "positive_volume_bars": 1984,
           "positive_volume_valid_ohlc_bars": 1748,
           "response_sha256": "88b18c7ae3c8dec9b01c36e7240e2f201156386576898c217f31a9573cfe9b8d",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/UNL.json"
         },
         "menaceXnadin": {
@@ -6061,7 +6061,7 @@
           "positive_volume_bars": 1443,
           "positive_volume_valid_ohlc_bars": 1438,
           "response_sha256": "14ef50b1090778645e9af12c0413b37b2c04b130f2e9d2dde149a5f7895498a4",
-          "source_commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+          "source_commit": "fa5f83619b66163752fdf01221b8d2b1074eb40d",
           "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/USLB.json"
         },
         "menaceXnadin": {

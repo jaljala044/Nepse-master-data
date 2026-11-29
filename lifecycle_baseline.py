@@ -46,15 +46,15 @@ VERIFIED_OPEN_STATUSES = {"verified_open", "verified_exceptional_open"}
 EVENT_TYPES = {
     "merger_joint_operations_start", "post_merger_shares_listed",
     "post_merger_shares_listed_and_trading_released", "original_listing_date",
-    "first_executed_trade",
+    "first_executed_trade", "exchange_reported_trading_start_reference",
 }
 EVENT_TIERS = {
     "primary_nepse_notice", "secondary_notice", "secondary_nepse_listing_report",
-    "secondary_company_metadata",
+    "secondary_company_metadata", "secondary_market_data_archive",
 }
 REVIEW_STATUSES = {
     "primary_notice_verified", "corroborated_not_exchange_primary",
-    "secondary_metadata_only",
+    "secondary_metadata_only", "primary_exchange_reference_verified",
 }
 HEX64 = re.compile(r"[0-9a-f]{64}")
 SYMBOL = re.compile(r"[A-Z0-9]+")
@@ -305,6 +305,7 @@ def validate(manifest_path, root=Path(".")):
 
     if len(events) != expected.get("event_rows"):
         errors.append("event_rows_count_mismatch")
+    chukul_sums = _sha256sums(raw["chukul_sha256sums"], errors, "chukul_sha256sums")
     first_trade = 0
     event_ids = set()
     for i, row in enumerate(events):
@@ -329,11 +330,22 @@ def validate(manifest_path, root=Path(".")):
                     raise ValueError("first_trade_date_mismatch")
                 if row.get("review_status") == "primary_notice_verified" and life.get("valid_from_evidence_status") != "verified_primary_notice":
                     raise ValueError("primary_event_lifecycle_status_mismatch")
-                if row.get("review_status") == "corroborated_not_exchange_primary" and life.get("valid_from_evidence_status") not in {"verified_secondary_notice", "verified_secondary_first_trade_archive_match"}:
+                if row.get("review_status") == "corroborated_not_exchange_primary" and life.get("valid_from_evidence_status") not in {"verified_primary_notice", "verified_secondary_notice", "verified_secondary_first_trade_archive_match"}:
                     raise ValueError("secondary_event_lifecycle_status_mismatch")
+                if row.get("evidence_tier") == "secondary_market_data_archive":
+                    payload = re.search(r"SHA-256 ([0-9a-f]{64})", row.get("notes", ""))
+                    if not payload or chukul_sums.get(f"symbols/{symbol}.json") != payload.group(1):
+                        raise ValueError("archive_event_payload_hash_mismatch")
                 if calendar.get(row.get("event_date", ""), {}).get("status") not in VERIFIED_OPEN_STATUSES:
                     raise ValueError("first_trade_session_not_verified_open")
                 first_trade += 1
+            if row.get("event_type") == "exchange_reported_trading_start_reference":
+                if row.get("evidence_tier") != "primary_nepse_notice" or row.get("review_status") != "primary_exchange_reference_verified":
+                    raise ValueError("reference_event_classification_mismatch")
+                if life.get("valid_from_evidence_status") == "verified_primary_notice" and life.get("valid_from") != row.get("event_date"):
+                    raise ValueError("reference_event_trading_start_mismatch")
+                if calendar.get(row.get("event_date", ""), {}).get("status") not in VERIFIED_OPEN_STATUSES:
+                    raise ValueError("reference_event_session_not_verified_open")
         except (KeyError, ValueError):
             errors.append(f"event_row_{i}_{symbol or event_id or 'unknown'}_invalid")
     if first_trade != expected.get("first_executed_trade_events"):
@@ -379,7 +391,6 @@ def validate(manifest_path, root=Path(".")):
         errors.append("classification_parsed_not_list")
 
     classification_sums = _sha256sums(raw["classification_sha256sums"], errors, "classification_sha256sums")
-    chukul_sums = _sha256sums(raw["chukul_sha256sums"], errors, "chukul_sha256sums")
     price_sums = _sha256sums(raw["price_volume_sha256sums"], errors, "price_volume_sha256sums")
 
     if isinstance(classification_report, dict):

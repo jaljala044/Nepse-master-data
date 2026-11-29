@@ -20,22 +20,22 @@ admission remains 0 everywhere; every artifact is research-classified.
 
 Committed run (`evidence/`): 1,329 exception-ledger keys + **235,007
 ShareSansar history bars across all 281 register symbols** (pinned ref
-`e627168`, coverage 2024-03-04+). Staging run
-(`data/staging/admission_chukul/`, untracked): adds **272,941 Chukul
-historydata bars** (pinned scanner ref `8a15052d`, 281 payloads, 0 parse
-skips; ShareSansar-covered dates deduplicated) reaching back before
-2024-03-04. Both runs share the same evidence feeds: 200 lifecycle
-intervals, 4,120 sessions, 1,329 exception quarantines, repeats
-inventory **not joined** (196,784-pair upstream artifact absent — absence
-of match is not clearance). `historical_evidence.prepare` indexes the
-feeds; 509k rows classify in ~4 min with identical fail-closed semantics
-(malformed inventory falls back to the original scan).
+`e627168`, coverage 2024-03-04+) + **272,941 Chukul historydata bars**
+(pinned scanner ref `fa5f8361`, 281 payloads, 0 parse skips;
+ShareSansar-covered dates deduplicated) reaching back before
+2024-03-04 — **509,277 candidates total**. Evidence feeds: 200 lifecycle
+intervals, 4,120 sessions, 1,329 exception quarantines, and the repeats
+inventory **joined** (148,885-endpoint feed from pinned artifact
+14985599288; both endpoints of every repeated pair quarantined).
+`historical_evidence.prepare` indexes the feeds; 509k rows classify in
+~4 min with identical fail-closed semantics (malformed inventory falls
+back to the original scan).
 
 | Set | Tier A | Tier B | Tier C | Tier D |
 |---|---|---|---|---|
 | exception_ledger (1,329) | 0 | 0 | 0 | **1,329** |
-| sharesansar_history (235,007) | **106,342** | 0 | **128,511** | 154 |
-| chukul_history (272,941) | **124,201** | 0 | **129,054** | 19,686 |
+| sharesansar_history (235,007) | **82,041** | 0 | **38,030** | **114,936** |
+| chukul_history (272,941) | **124,201** | 0 | **129,051** | **19,689** |
 
 - Tier A records pass every per-record check; only inventory-scope
   acceptance and the independent release gate remain. `admitted` = 0.
@@ -43,21 +43,20 @@ feeds; 509k rows classify in ~4 min with identical fail-closed semantics
   `lifecycle_missing_conflicting_or_ineligible` — dates outside the 200
   verified lifecycle intervals or on non-certified sessions (pre-listing
   dates, the 81 unverified equities, project-accepted sessions).
-- Tier D: 80,212 `session_not_verified_open`, 19,235 `invalid_ohlcv`
-  (zero-volume/suspended bars), 2,288 duplicate business keys, 1,341
-  missing/invalid evidence, 1,144 exception-quarantine matches.
+- Tier D is now dominated by `repeats_quarantine_match` (114,782
+  ShareSansar rows) plus `invalid_ohlcv` (19,235 zero-volume/suspended
+  bars), duplicate business keys (2,288), missing/invalid evidence
+  (1,341) and exception-quarantine matches (1,144).
 - Tier B is currently unpopulated: cross-source OHLC agreement exists
   only for exception keys, which are Tier D by geometry — correct, since
   ATO-anomaly candles need field-level resolution first.
 
 Committed artifacts (`evidence/`): `admission_candidates_2026-11-29.csv`
-(236,336 rows), `admission_source_{exception_ledger,sharesansar}_2026-11-29.csv`,
+(509,277 rows), `admission_source_{exception_ledger,sharesansar,chukul}_2026-11-29.csv`,
 `admission_tier_assignments_2026-11-29.csv` (per-record tier + reasons),
-`admission_tier_summary_2026-11-29.json` (pins + counts). Staging
-artifacts (untracked, 509k rows): same filenames under
-`data/staging/admission_chukul/`. Reproduce: `tools/build_security_master.py
-[--out-dir DIR] [--include-chukul]` then `tools/run_exception_admission.py
---out-dir DIR`.
+`admission_tier_summary_2026-11-29.json` (pins + counts).
+Reproduce: `tools/build_security_master.py --include-chukul
+--repeat-candidates <artifact CSV>` then `tools/run_exception_admission.py`.
 
 ## Next phase
 
@@ -68,18 +67,44 @@ artifacts (untracked, 509k rows): same filenames under
 2. **Release-gate approval**: a human creates
    `evidence/release_gate_approval.json` for a tier report, then
    `tools/release_gate.py apply` emits the first admitted set (Tier A
-   only). The committed request still binds the 236,336-record report;
-   regenerate against the 509k staging report before requesting approval
-   on the expanded set. Until then admitted stays 0.
-3. **Repeats inventory join**: pull the 196,784-pair artifact into a
-   pinned evidence feed so `repeats_quarantine_match` can fire.
+   only). The committed tier report now binds the full 509,277-candidate
+   run with the repeats feed joined; any release-gate request must bind
+   that report (or a newer one). Until then admitted stays 0.
+3. **Repeats inventory join**: **done** — pinned artifact
+   `repeated-adjacent-ohlcv-candidates` (14985599288, ZIP SHA-256
+   `4b8b7c27…`) joined as a 148,885-endpoint quarantine feed
+   (`evidence/admission_evidence_repeats_2026-11-29.csv`); both endpoints
+   of every repeated pair are quarantined conservatively.
+   `unjoined_repeats_inventory=false`.
 4. **Candidates expansion**: done for ShareSansar (all 281 symbols,
-   2024+) and Chukul historydata (all 281 symbols, pre-2024+ — staging
-   run above). Remaining: ShareHub LTP archives are upstream-pinned but
-   LTP-only rows lack OHLC geometry, so they cannot form candidates
-   without a documented derivation rule.
-5. **ATO semantics gate**: exception keys stay Tier D partly because
-   open-outside-range needs the ATO fallback classifier
-   (`nepse_ato_semantics.py`) wired into admission as a *field-level*
-   resolution path, never whole-candle promotion.
+   2024+), Chukul historydata (all 281 symbols, pre-2024+), and the
+   repeats feed. ShareHub LTP ruled out as candidates — see
+   `docs/SHAREHUB_LTP_DERIVATION_RULE_2026-11-29.md` (LTP lacks OHLCV
+   geometry; remains corroborating evidence only).
+5. **ATO semantics gate**: **done (field-level pass)** —
+   `tools/ato_field_resolution.py` applied `nepse_ato_semantics` to all
+   1,329 exception keys → `evidence/ato_field_resolution_2026-11-29.csv`:
+   1,288 `PREVIOUS_CLOSE_OR_NO_ATO_UNRESOLVED`, 21 `REVIEW_REQUIRED`,
+   20 `NONOPEN_OR_RANGE_CONFLICT`, 0 release_allowed. All keys need dated
+   ATO execution evidence (floorsheet/broker) before field certification.
 6. **P7–P9**: proceed in scanner/SMC/web repos against Tier B/C exports.
+7. **Repeat-pair adjudication**: **done (review pass)** —
+   `tools/repeat_pair_adjudication.py` over all 196,784 pairs →
+   `evidence/repeat_pair_adjudication_2026-11-29.csv`: 31,269 suspect
+   current-date non-session, 17,661 both-non-session, 147,452 calendar
+   coverage gap, 32 suspect previous, 370 unresolved. Quarantine feeds
+   unchanged; verdicts prioritize upstream row-level review.
+8. **Acquisition survey**: `docs/HISTORICAL_ACQUISITION_SOURCES_2026-11-29.md`
+   — floorsheet backfill via yonepse (665 sessions to 2026-11-27) and HF
+   `urekmazino69` (603 floorsheet + **6,429 index days from 1997** —
+   candidate evidence to extend verified sessions pre-2012); no public
+   pre-2026-07-24 broker-summary archive found.
+9. **P2 remainder**: per-symbol evidence package written —
+   `docs/P2_UNVERIFIED_EVIDENCE_PACKAGE_2026-11-29.md` (81 symbols with
+   archive agreement, session status, triage bucket, required primary
+   evidence). NIMB upstream register correction packaged —
+   `docs/NIMB_REGISTER_CORRECTION_2026-11-29.md`.
+10. **Session-calendar extension (new, highest leverage)**: evaluate HF
+    `indices/` daily index files as independent evidence for verified
+    trading sessions before 2012 — would unblock ADBL/AHPC/ALICL and
+    demote Tier C candidates on pre-2012 dates.
