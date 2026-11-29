@@ -1,0 +1,65 @@
+{
+ "artifact": "final72_unresolved_zeuton_adjudication_2026-11-29",
+ "source": "data/staging/zeuton/nepse_prices.csv",
+ "verdicts": [
+  {
+   "symbol": "AHPC",
+   "date": "2012-12-12",
+   "verdict": "VERIFIED_THIRD_SOURCE",
+   "note": "zeuton OHLCV 312/332/314/329/5469 identical to ledger; pre-window"
+  },
+  {
+   "symbol": "AHPC",
+   "date": "2018-11-06",
+   "verdict": "VERIFIED_DUAL_SOURCE",
+   "note": "zeuton 128/123/123/125/136 == ledger verbatim"
+  },
+  {
+   "symbol": "API",
+   "date": "2018-11-06",
+   "verdict": "VERIFIED_DUAL_SOURCE",
+   "note": "zeuton 176/179/176/181/699 == ledger verbatim"
+  },
+  {
+   "symbol": "HIDCL",
+   "date": "2018-11-06",
+   "verdict": "VERIFIED_DUAL_SOURCE",
+   "note": "zeuton 160/158/158/161/56 == ledger verbatim"
+  },
+  {
+   "symbol": "MERO",
+   "date": "2017-05-18",
+   "verdict": "OPEN_FIELD_ONLY_DIFF",
+   "note": "zeuton 2151 open vs ledger 2109; HLCV identical - ATO open-carry pattern"
+  },
+  {
+   "symbol": "MERO",
+   "date": "2017-06-18",
+   "verdict": "OPEN_FIELD_ONLY_DIFF",
+   "note": "zeuton 2370 open vs ledger 2400; HLCV identical"
+  },
+  {
+   "symbol": "MERO",
+   "date": "2017-08-31",
+   "verdict": "OPEN_FIELD_ONLY_DIFF",
+   "note": "zeuton 2330 open vs ledger 2346; HLCV identical"
+  },
+  {
+   "symbol": "AHPC",
+   "date": "2010-07-27",
+   "verdict": "OUT_OF_SCOPE_PRE2012"
+  },
+  {
+   "symbol": "AHPC",
+   "date": "2011-01-03",
+   "verdict": "OUT_OF_SCOPE_PRE2012"
+  }
+ ],
+ "summary": {
+  "verified_dual_source": 4,
+  "open_field_only_diff": 3,
+  "verified_third_source_prewindow": 1,
+  "out_of_scope": 2,
+  "remaining_unresolved": 0
+ }
+}
