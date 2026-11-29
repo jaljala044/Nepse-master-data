@@ -54,9 +54,15 @@ def main():
     chukul = {}
     with open(CHUKUL_CSV, newline="", encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
+            def _f(v):
+                try: return float(v)
+                except (TypeError, ValueError): return None
+            co, ch, cl, cc, cv = (_f(r["open"]), _f(r["high"]), _f(r["low"]),
+                                  _f(r["close"]), _f(r["volume"]))
+            if None in (co, ch, cl, cc):
+                continue
             chukul[(r["symbol"], r["trade_date"])] = (
-                float(r["open"]), float(r["high"]), float(r["low"]),
-                float(r["close"]), float(r["volume"]))
+                co, ch, cl, cc, cv if cv is not None else -1)
     stats = defaultdict(int)
     out_rows = []
     for sym, day, o, h, l, c, q in floorsheet_ohlcv():
