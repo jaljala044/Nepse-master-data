@@ -1,0 +1,20 @@
+{
+  "kind": "nepse_official_field_resolution",
+  "stamp": "2026-11-29",
+  "ledger": "evidence/ohlcv_exception_recovery_ledger_2026-11-28.csv",
+  "ledger_keys": 1329,
+  "official_source": "NEPSE_OFFICIAL_PRICE_VOLUME_HISTORY today-price",
+  "coverage_window": {
+    "start": "2025-11-27",
+    "end": "2026-11-27"
+  },
+  "keys_with_official_row": 11,
+  "verdicts": {
+    "NO_OFFICIAL_ROW": 1318,
+    "OPEN_IS_PREV_CLOSE_OTHER_FIELDS_MATCH": 11
+  },
+  "csv": "nepse_official_field_resolution_2026-11-29.csv",
+  "csv_sha256": "b7e9df822b5c9e7bc7edcad7b7a84d1a3b2f5526a67e0c60448a3700cc65073c",
+  "admitted_records": 0,
+  "note": "Review-only field certification against the pinned official capture. MATCH verdicts are evidence, not admission; the independent release gate still applies."
+}

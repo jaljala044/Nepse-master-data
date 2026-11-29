@@ -177,3 +177,21 @@ Canonical backlog lives in `docs/NEXT_10_PRIORITY_TASKS_2026-11-29.md`
 - **N-C**: re-run the external lifecycle sweep at baseline `d72003a`
   (77 unverified) once the archive fetch pipeline is available —
   `test_pr469_external_sweep` stays red until then.
+
+## Follow-on results — official field resolution (N8) + Tier B verification (N9)
+
+- **N8**: `tools/nepse_official_field_resolution.py` joined all 1,329
+  exception keys against the pinned NEPSE official `today-price` capture
+  (window 2025-11-27→2026-11-27, per-file SHA-256 verified). All **11
+  covered keys resolve identically**: `OPEN_IS_PREV_CLOSE_OTHER_FIELDS_MATCH`
+  — the ledger open equals `previousDayClosePrice`, not `openPrice`,
+  while high/low/close match the exchange exactly. The official
+  openPrice (which includes the pre-open auction) is now pinned per key
+  in `evidence/nepse_official_field_resolution_2026-11-29.csv`. The
+  remaining 1,318 keys predate the capture window; resolving them needs
+  an official today-price backfill (upstream capture task). No ledger
+  row was modified; keys stay Tier D pending the ATO semantics gate and
+  human review.
+- **N9**: Tier B integrity verified — `test_tier_b_official_resolution`
+  asserts all 35,390 B rows sit on exact Chukul↔ShareSansar agreement
+  keys and none come from the exception ledger.
