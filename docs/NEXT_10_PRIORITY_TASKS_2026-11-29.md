@@ -65,3 +65,18 @@ and 77 unverified lifecycle equities; human release-gate approval.
 | R8 | Full test-suite verification after sweep-v2 + arbitration commits | done — 135 tests OK |
 | R9 | Tier B research-grade validation doc for downstream consumers | done — `docs/TIER_B_RESEARCH_VALIDATION_2026-11-29.md` |
 | R10 | Status/next-phase refresh + push decision | human |
+
+## Next-10 round 3 — post official-feed rerun
+
+| # | Task | Status |
+|---|---|---|
+| S1 | Official-primary supersession adjudication for overlap keys | done — quantified: 78,565 official keys, 60,959 overlap with ShareSansar (`evidence/nepse_official_overlap_adjudication_2026-11-29.json`); adjudication rule pending |
+| S2 | ATO repair upstream application (11 repairable + 565 VALID_OPEN_DIFFERS) | pending |
+| S3 | Sweep-v2 13 all-agree/no-listingDate candidates → listing evidence | external |
+| S4 | 64 archive-disagreement unverified → primary debut notices | external |
+| S5 | Human release-gate approval | human |
+| S6 | Scanner sync + report refresh | pending |
+| S7 | Full test-suite re-run after official-feed commits | pending |
+| S8 | Tier B consumer doc (21,059 rows / 77 symbols scope) | done — `docs/TIER_B_RESEARCH_VALIDATION_2026-11-29.md` |
+| S9 | Status/next-phase refresh | pending |
+| S10 | Push decision | human |
