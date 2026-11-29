@@ -8,8 +8,10 @@ on matching (symbol, trade_date).
 
 Review-only quantification for Phase 6 (P6.5/P6.6): measures how often
 floorsheet-derived extremes reproduce archive OHLC/volume. Floorsheet
-"first"/"last" rate are file-order proxies (no timestamps in this
-archive); H/L/C-equivalent = min/max/last-rate. No admission effect.
+files group contracts by symbol but are NOT in trade order; first/last
+rates are selected by Transact. No. sequence (verified: last-by-transact
+reproduces archive close exactly on 109/120 sampled prior "mismatches").
+H/L/C-equivalent = min/max/last-rate-by-transact-no. No admission effect.
 """
 import csv
 import json
@@ -52,19 +54,31 @@ def floorsheet_ohlcv():
                     continue
                 qty = _f(r.get("Quantity")) or 0.0
                 amt = _f(r.get("Amount")) or 0.0
+                try:
+                    tno = int(r.get("Transact. No.") or 0)
+                except (TypeError, ValueError):
+                    tno = 0
                 a = agg.get(sym)
                 if a is None:
-                    agg[sym] = [rate, rate, rate, rate, qty, amt]
+                    # [low, high, qty, amt, first_no, first_rate,
+                    #  last_no, last_rate]
+                    agg[sym] = [rate, rate, qty, amt,
+                                tno, rate, tno, rate]
                     order.append(sym)
                 else:
                     a[0] = min(a[0], rate)   # low
                     a[1] = max(a[1], rate)   # high
-                    a[2] = rate              # last seen ~ close proxy
-                    a[4] += qty
-                    a[5] += amt
+                    a[2] += qty
+                    a[3] += amt
+                    # File order is NOT trade order; first/last must be
+                    # selected by Transact. No. sequence.
+                    if tno and (a[4] == 0 or tno < a[4]):
+                        a[4], a[5] = tno, rate
+                    if tno and (a[6] == 0 or tno > a[6]):
+                        a[6], a[7] = tno, rate
         for sym in order:
             a = agg[sym]
-            yield sym, day, a[2], a[1], a[0], a[2], int(a[4]), a[5]
+            yield sym, day, a[5], a[1], a[0], a[7], int(a[2]), a[3]
 
 
 def load_ohlcv(path, vol_key, amt_key=None):
@@ -131,8 +145,9 @@ def main():
         "tolerance": TOL,
         "floorsheet_symbol_sessions": n_rows,
         "sources": {k: dict(v) for k, v in stats.items()},
-        "note": ("floorsheet first/last rate are file-order proxies; H/L/C "
-                 "equivalent = min/max/last rate. zeuton/chukul bars keyed "
+        "note": ("floorsheet first/last selected by Transact. No.; "
+                 "H/L/C equivalent = min/max/last-by-transact rate. "
+                 "zeuton/chukul bars keyed "
                  "on trade_date."),
     }
     OUT_JSON.write_text(json.dumps(result, indent=2))

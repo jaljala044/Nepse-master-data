@@ -285,8 +285,8 @@ Parallel evidence work landed alongside the T/U rounds:
 | X1 | Promote 5 adjudicated real sessions upstream | done — scanner-pro `855013e7`: 2012-09-27, 2013-03-03, 2014-02-05, 2014-03-13, 2016-09-04 → verified_open (HF index fixing + 32–63 chukul symbols); calendar 6,969 rows / 6,475 verified_open |
 | X2 | Re-pin PR #469 baseline to `855013e7` | done — sessions artifact sha refreshed, manifest valid, calendar_rows 6,969; sweep tests updated to compare against the sweep's own pinned head (point-in-time artifact) |
 | X3 | Admission rerun on extended calendar | running — `run_exception_admission.py` background |
-| X4 | Kaggle floorsheet ↔ zeuton/chukul reconciliation | done — `tools/kaggle_floorsheet_ohlcv_reconciliation.py` (path fix applied): 533,465 symbol-sessions; zeuton HLC-exact 44,656 (99% of those also volume-exact), close-only 3,606; chukul 18,327+2,700. **Massive mismatch surface is price-basis, not session error** — volumes confirm session identity; archives carry adjusted/differently-scoped prices vs raw floorsheet rates. Date-shift hypothesis tested and rejected (prev-day join: 1/1,145) |
-| X5 | Commit reconciliation artifacts + baseline re-pin | this commit |
+| X4 | Kaggle floorsheet ↔ zeuton/chukul reconciliation | done — `tools/kaggle_floorsheet_ohlcv_reconciliation.py` (path fix applied): 533,465 symbol-sessions; zeuton HLC-exact 44,656 (99% of those also volume-exact), close-only 3,606; chukul 18,327+2,700. **CORRECTED round 10**: first/last rate was a file-order proxy, not trade order. Re-selecting by `Transact. No.` sequence collapses the mismatch surface — 109/120 sampled prior mismatches match exactly; full regen: zeuton HLC-exact 44,656→**353,654** (66% of keys), chukul 20,027→**203,583**; zeuton vol_match 339,288. Residual mismatch is now plausibly genuine basis/adjustment signal, not artifact |
+| X5 | Commit reconciliation artifacts + baseline re-pin | this commit (regen committed in Z-round) |
 | X6 | Test suite re-run | pending |
 | X7 | Upstream repair application | upstream |
 | X8 | Official historical OHLC backfill | external |
@@ -306,4 +306,19 @@ Parallel evidence work landed alongside the T/U rounds:
 | Z7 | Close-price settlement evidence | external |
 | Z8 | Official historical OHLC backfill | external |
 | Z9 | Primary debut notices + human release-gate | human |
+| Z10 | Push decision | human |
+
+## Next 10 (Z1–Z10) — round 10, 2026-11-29
+
+| # | Task | Status |
+|---|---|---|
+| Z1 | Kaggle floorsheet first/last = file-order artifact — prove transact-no ordering | done — 109/120 sampled "mismatches" match archive close exactly under transact-no last-rate |
+| Z2 | Patch `kaggle_floorsheet_ohlcv_reconciliation.py` to select first/last by Transact. No.; regen evidence | done — zeuton hlc_exact 353,654 / vol_match 339,288; chukul 203,583 |
+| Z3 | Update X4 conclusion in priority doc | this commit |
+| Z4 | Commit parallel-stream ledger_anomaly repair candidates + FAIL-72 verification pack + new test | this commit |
+| Z5 | Residual zeuton/chukul floorsheet mismatches (31,816 / 9,733) → price-basis vs genuine error classification | pending |
+| Z6 | Close-price settlement evidence for h/l-corroborated keys | external |
+| Z7 | Official historical OHLC backfill | external |
+| Z8 | Primary debut/relisting notices | external |
+| Z9 | Human release-gate approval | human |
 | Z10 | Push decision | human |

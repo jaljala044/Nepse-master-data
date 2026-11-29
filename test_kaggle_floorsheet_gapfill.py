@@ -100,3 +100,12 @@ class Fail72FinalTest(unittest.TestCase):
              "fail72_final_unresolved_2026-11-29.json").read_text())
         self.assertEqual(d["unresolved_count"], 11)
         self.assertEqual(d["admitted_records"], 0)
+
+
+class LedgerAnomalyRepairTest(unittest.TestCase):
+    def test_repair_candidates(self):
+        d = json.loads(
+            (ROOT / "evidence" /
+             "ledger_anomaly_repair_candidates_2026-11-29.json").read_text())
+        self.assertEqual(sum(d["fields_differing_histogram"].values()), 21)
+        self.assertEqual(d["admitted_records"], 0)

@@ -1,0 +1,21 @@
+{
+ "kind": "ledger_anomaly_repair_candidates",
+ "stamp": "2026-11-29",
+ "input": "exception_triple_source_divergence LEDGER_ANOMALY (21 keys)",
+ "proposed_source": "archive OHLC (chukul, NPT-corrected); floorsheet corroborates h/l extremes on all 21",
+ "caveat": "floorsheet last-trade is advisory only; close is archive-derived single-source where fs_last differs",
+ "fields_differing_histogram": {
+  "2": 16,
+  "3": 5
+ },
+ "csv": "evidence/ledger_anomaly_repair_candidates_2026-11-29.csv",
+ "csv_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "admitted_records": 0,
+ "by_symbol": {
+  "AHPC": 8,
+  "SKBBL": 1,
+  "MERO": 1,
+  "SPDL": 10,
+  "CHL": 1
+ }
+}
