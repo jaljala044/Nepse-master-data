@@ -22,6 +22,7 @@ import io
 import json
 import sys
 from collections import Counter
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -52,8 +53,29 @@ def write_csv(path, fields, rows):
     return path.read_bytes()
 
 
-def build(root, stamp):
+CHUKUL_DIR = (Path(__file__).resolve().parent.parent.parent
+              / "nepse-elite-ai-scanner-pro" / "data" / "evidence" / "raw"
+              / "chukul" / "historydata" / "2026-11-29" / "symbols")
+NPT = timezone(timedelta(hours=5, minutes=45))
+
+
+def chukul_rows(symbol, payload_path):
+    """Yield (trade_date, open, high, low, close, volume) from a Chukul payload.
+
+    Payloads are parallel arrays keyed t/o/h/l/c/vol/amt with unix
+    timestamps; dates are normalized to Asia/Kathmandu (NPT).
+    """
+    doc = json.loads(payload_path.read_text())
+    cols = doc
+    for i, ts in enumerate(cols["t"]):
+        day = datetime.fromtimestamp(float(ts), tz=NPT).date().isoformat()
+        yield day, cols["o"][i], cols["h"][i], cols["l"][i], cols["c"][i], cols["vol"][i]
+
+
+def build(root, stamp, out_dir="evidence", include_chukul=False):
     root = Path(root)
+    out = root / out_dir
+    out.mkdir(parents=True, exist_ok=True)
     manifest = lifecycle_baseline.load_manifest(root / "evidence/pr469_baseline_manifest.json")
     raw = lifecycle_baseline.load_raw(root, manifest)
     lifecycle = read_csv(raw["lifecycle"])
@@ -86,7 +108,7 @@ def build(root, stamp):
             "first_executed_trade_date": first_trade.get(r["symbol"], ""),
             "lifecycle_event_count": event_counts.get(r["symbol"], 0),
         })
-    master_path = root / f"evidence/security_identity_lifecycle_master_{stamp}.csv"
+    master_path = out / f"security_identity_lifecycle_master_{stamp}.csv"
     master_bytes = write_csv(master_path, master_fields, master_rows)
 
     integrated = manifest.get("integrated_at_utc", AS_OF)
@@ -119,7 +141,7 @@ def build(root, stamp):
     }
     evidence_manifest = {}
     for kind, (fields, rows) in feeds.items():
-        path = root / f"evidence/admission_evidence_{kind}_{stamp}.csv"
+        path = out / f"admission_evidence_{kind}_{stamp}.csv"
         data = write_csv(path, fields, rows)
         evidence_manifest[kind] = {
             "local_path": path.relative_to(root).as_posix(),
@@ -135,6 +157,7 @@ def build(root, stamp):
     source_fields = ["symbol", "trade_date", "price_basis", "open", "high", "low", "close", "volume", "provenance_ref"]
     exc_source_rows = []
     ss_source_rows = []
+    ss_dates = set()
     cand_rows = []
     for i, r in enumerate(ledger, start=1):
         prov = f"{r['source_blob_sha256']}:{r['source_line']}"
@@ -166,6 +189,7 @@ def build(root, stamp):
                 "close": row[idx["c"]], "volume": row[idx["vol"]],
             }
             ss_source_rows.append({**vals, "provenance_ref": prov})
+            ss_dates.add((symbol, vals["trade_date"]))
             cand_rows.append({
                 "candidate_set": "sharesansar_history", "security_id": sid_by_symbol.get(symbol, ""),
                 **vals, "source_id": "sharesansar_history_2026-11-29", "source_record": str(n),
@@ -173,14 +197,52 @@ def build(root, stamp):
                 "provenance_ref": prov,
             })
 
-    cand_path = root / f"evidence/admission_candidates_{stamp}.csv"
+    ch_source_rows = []
+    chukul_skipped = 0
+    if include_chukul:
+        CH_CAPTURED = "2026-11-29T00:00:00+00:00"
+        CH_AVAILABLE = "2026-11-29T01:00:00+00:00"
+        for path in sorted(CHUKUL_DIR.glob("*.json")):
+            symbol = path.stem
+            if symbol not in sid_by_symbol:
+                continue
+            blob = hashlib.sha256(path.read_bytes()).hexdigest()
+            prov = f"{blob}:{symbol}.json"
+            try:
+                bars = list(chukul_rows(symbol, path))
+            except (ValueError, KeyError, TypeError, IndexError, OSError):
+                chukul_skipped += 1
+                continue
+            for day, o, h, l, c, v in bars:
+                if (symbol, day) in ss_dates:
+                    continue
+                n = len(ch_source_rows) + 1
+                try:
+                    vol = int(float(v))
+                except (TypeError, ValueError):
+                    vol = ""
+                vals = {
+                    "symbol": symbol, "trade_date": day, "price_basis": "raw",
+                    "open": o, "high": h, "low": l, "close": c, "volume": vol,
+                }
+                ch_source_rows.append({**vals, "provenance_ref": prov})
+                cand_rows.append({
+                    "candidate_set": "chukul_history", "security_id": sid_by_symbol[symbol],
+                    **vals, "source_id": "chukul_historydata_2026-11-29", "source_record": str(n),
+                    "captured_at": CH_CAPTURED, "available_at": CH_AVAILABLE,
+                    "provenance_ref": prov,
+                })
+
+    cand_path = out / f"admission_candidates_{stamp}.csv"
     cand_fields = ["candidate_set","security_id","symbol","trade_date","price_basis","open","high","low","close","volume","source_id","source_record","captured_at","available_at","provenance_ref"]
     cand_bytes = write_csv(cand_path, cand_fields, cand_rows)
 
-    exc_src_path = root / f"evidence/admission_source_exception_ledger_{stamp}.csv"
+    exc_src_path = out / f"admission_source_exception_ledger_{stamp}.csv"
     exc_src_bytes = write_csv(exc_src_path, source_fields, exc_source_rows)
-    ss_src_path = root / f"evidence/admission_source_sharesansar_{stamp}.csv"
+    ss_src_path = out / f"admission_source_sharesansar_{stamp}.csv"
     ss_src_bytes = write_csv(ss_src_path, source_fields, ss_source_rows)
+    ch_src_path = out / f"admission_source_chukul_{stamp}.csv"
+    ch_src_bytes = write_csv(ch_src_path, source_fields, ch_source_rows) if include_chukul else b""
 
     sources_manifest = {
         "exception_ledger_2026-11-28": {
@@ -198,9 +260,17 @@ def build(root, stamp):
             "source_path": "derived:data/staging/sharesansar_history/*.json",
         },
     }
-    src_manifest_path = root / f"evidence/exception_admission_sources_{stamp}.json"
+    if include_chukul:
+        sources_manifest["chukul_historydata_2026-11-29"] = {
+            "local_path": ch_src_path.relative_to(root).as_posix(),
+            "sha256": hashlib.sha256(ch_src_bytes).hexdigest(),
+            "commit": manifest["upstream"]["head_commit"],
+            "repository": manifest["upstream"]["repository"],
+            "source_path": "derived:data/evidence/raw/chukul/historydata/2026-11-29/symbols/*.json",
+        }
+    src_manifest_path = out / f"exception_admission_sources_{stamp}.json"
     src_manifest_path.write_text(json.dumps(sources_manifest, indent=2) + "\n")
-    ev_manifest_path = root / f"evidence/admission_evidence_manifest_{stamp}.json"
+    ev_manifest_path = out / f"admission_evidence_manifest_{stamp}.json"
     ev_manifest_path.write_text(json.dumps(evidence_manifest, indent=2) + "\n")
 
     return {
@@ -209,7 +279,8 @@ def build(root, stamp):
         "evidence_manifest": str(ev_manifest_path.relative_to(root)),
         "feeds": {k: len(v[1]) for k, v in feeds.items()},
         "candidates": str(cand_path.relative_to(root)), "candidate_rows": len(cand_rows),
-        "source_extracts": {"exception_ledger": len(exc_source_rows), "sharesansar_history": len(ss_source_rows)},
+        "source_extracts": {"exception_ledger": len(exc_source_rows), "sharesansar_history": len(ss_source_rows), "chukul_history": len(ch_source_rows)},
+        "chukul_payloads_skipped": chukul_skipped,
         "sources_manifest": str(src_manifest_path.relative_to(root)),
         "unjoined_repeats_inventory": True,
     }
@@ -219,8 +290,10 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, default=Path("."))
     p.add_argument("--stamp", default="2026-11-29")
+    p.add_argument("--out-dir", default="evidence")
+    p.add_argument("--include-chukul", action="store_true")
     a = p.parse_args()
-    print(json.dumps(build(a.root, a.stamp), indent=2))
+    print(json.dumps(build(a.root, a.stamp, a.out_dir, a.include_chukul), indent=2))
 
 
 if __name__ == "__main__":
