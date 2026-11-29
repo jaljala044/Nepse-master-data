@@ -46,23 +46,29 @@ Diffed canonical vs filtered source extracts key-by-key:
 The filter is provably lossless for session data; adoption on the next
 canonical regeneration is safe.
 
-## Post-gate impact correction — repeats quarantine collapse
+## Post-gate impact — corrected by shadow admission run
 
-Earlier assessment ("zero admission impact") covered Tier-A composition
-only. Post-gate blocker analysis shows a much larger effect:
+The parallel stream ran `run_exception_admission.py` over the filtered
+feeds (`data/staging/nsfilter_run/`):
 
-- 24,724 Tier-D rows are quarantined **solely** on
-  `repeats_quarantine_match` (session + lifecycle otherwise clean).
-- Of their repeat-pair neighbors, **46,526/46,528 endpoint touches are
-  non-session dates** (VERIFIED_CLOSED 16,228 / NOT_IN_CALENDAR
-  30,298) — ShareSansar carried-forward phantom bars duplicating the
-  prior session's OHLCV.
-- **24,722/24,724 keys have ONLY non-session repeat neighbors** — under
-  `require_open_session` those phantom rows never enter the candidate
-  set, the repeat pairs vanish, and the sole D-blocker disappears.
+| tier | canonical | nsfilter | delta |
+|---|---:|---:|---:|
+| reviewed | 526,348 | 446,528 | −79,820 |
+| A | 213,051 | 213,051 | 0 |
+| B | 35,400 | 35,400 | 0 |
+| C | 124,290 | 123,393 | −897 |
+| D | 153,607 | 74,684 | −78,923 |
 
-Net: nsfilter adoption would not change Tier A but is projected to make
-~24.7k verified rows promotable (B/C) on the next admission cycle —
-which now requires a new release-gate approval regardless (tier sha
-changes). This upgrades nsfilter from cosmetic to the single highest-
-leverage pending data fix.
+**Correction to an earlier pair-level estimate:** I initially projected
+~24.7k verified rows would lose `repeats_quarantine_match` because
+their repeat-pair neighbors are phantom non-session rows. The shadow
+run disproves this — those keys remain D because the flag comes from
+the pinned repeats *inventory artifact* (external, unchanged by the
+feed filter), not from recomputed pairs. Verified against shadow tier
+assignments: repeats-only keys stay `D_QUARANTINED`.
+
+Actual nsfilter effect: removes 78,923 phantom D rows + 897 phantom C
+rows from the review pool — strictly cleaner pool, zero eligible-tier
+change, but **no promotion of existing verified rows**. Clearing the
+24,722 inventory-flagged verified rows requires repeat-inventory
+re-adjudication, a separate task.

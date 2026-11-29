@@ -29,11 +29,12 @@ removed):
 Evidence: `evidence/tier_bcd_promotion_review_2026-11-29.json`.
 Review-only; admitted_records=0.
 
-## Update — repeats-only D subset is phantom-driven
+## Update — repeats-only D subset stays quarantined under nsfilter
 
-Follow-on join of the 24,724 repeats-only D keys against
-`repeat_pair_adjudication`: 24,722 have exclusively non-session repeat
-neighbors (phantom ShareSansar carry-forward bars). The nsfilter
-(`require_open_session`) variant eliminates those neighbors, so this
-subset's sole blocker is an ingest artifact, not a data defect — see
-`docs/REQUIRE_OPEN_SESSION_VARIANT_2026-11-29.md`.
+Follow-on verification against the shadow admission run
+(`data/staging/nsfilter_run/`) disproved the pair-level hypothesis:
+the 24,722 repeats-only keys remain `D_QUARANTINED` because
+`repeats_quarantine_match` is driven by the pinned repeats inventory
+artifact, not recomputed neighbor pairs. Clearing them requires
+re-adjudication of the inventory join itself — tracked as a separate
+upstream task, not an nsfilter side-effect.
