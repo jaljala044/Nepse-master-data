@@ -12,10 +12,10 @@ approval.
 | 3 | Equity-only repeat-pair matrix (join instrument type) | master-data | done — `evidence/repeat_pair_adjudication_equity_only_2026-11-29.csv` |
 | 4 | Unverified-lifecycle (77) vs pre-2012 calendar candidate impact analysis | master-data | done — `docs/N3_N4_REPEAT_AND_LIFECYCLE_IMPACT_2026-11-29.md` |
 | 5 | Release-gate checklist/template (approval artifact spec, not approval) | master-data | done — `docs/N5_RELEASE_GATE_CHECKLIST_2026-11-29.md` |
-| 6 | Scanner sync to head 13127481 + refresh identity/lifecycle/calendar reports (calendar now 6,964 rows) | scanner-pro | pending |
-| 7 | P4 invalid-row remaining 8 symbols — retrieve 1,339-record ledger artifact or document blocker | scanner-pro | pending |
-| 8 | Two-source gate validator (assert ≥2 independent sources per resolved disposition) | scanner-pro | pending |
-| 9 | Gap-key per-stock join with lifecycle/calendar status (prioritize missing-date resolution) | scanner-pro | pending |
+| 6 | Scanner sync to head — local checkout at `d72003a9` (supersedes 13127481); calendar 6,964 rows, lifecycle 204/77 | scanner-pro | done |
+| 7 | Exception-ledger artifact 15230269033 retrieved (SHA-verified); 10-key delta vs local ledger documented (`evidence/exception_ledger_artifact_delta_2026-11-29.json`) | master-data | done |
+| 8 | Two-source gate validator `scripts/validate_two_source_dispositions.py` — 7 resolved / 0 violations on pinned artifact | scanner-pro | done |
+| 9 | Gap-key lifecycle/calendar join `scripts/join_gap_keys_lifecycle_calendar.py` → `data/reports/gap_keys_lifecycle_calendar_join_2026-11-29.csv`: 1,999 verified-lifecycle gaps, 10 exceptional-open, 1,122 unverified-lifecycle; 0 pre-listing/closed | scanner-pro | done |
 | 10 | Status/next-phase doc refresh + commit batch | both | pending |
 
 External/human blockers unchanged: primary NEPSE evidence for pre-2015 gaps/upgrades
