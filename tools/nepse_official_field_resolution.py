@@ -13,6 +13,16 @@ match nothing. NEPSE openPrice is the official opening price including
 the pre-open auction, so it is the primary evidence the floorsheet
 trade-print join could not supply.
 
+The ledger-side systemic pattern documented upstream (commit 7352ddb:
+1,284/1,329 keys have open == previous_observed_close and 1,325
+open_outside_range) is carried into the output: each row also emits the
+ledger's previous_observed_close, its open_equals_previous_close /
+open_outside_range flags, ato_status, and a prev_close_verdict comparing
+ledger previous_observed_close against the official
+previousDayClosePrice. That verdict tests whether the ledger's
+carried-forward value is the same number the exchange reports as the
+prior close — the field-level repair candidate named in the finding.
+
 Review-only field certification: nothing is admitted, no ledger row is
 modified, and a MATCH verdict still requires the independent release
 gate before any production use.
@@ -36,8 +46,11 @@ CAPTURE_REPORT = PV_DIR / "capture-report.json"
 FIELDS = ["symbol", "date", "official_open", "official_high",
           "official_low", "official_close", "official_prev_close",
           "official_volume", "ledger_open", "ledger_high", "ledger_low",
-          "ledger_close", "open_verdict", "high_verdict", "low_verdict",
-          "close_verdict", "key_verdict", "response_sha256"]
+          "ledger_close", "ledger_previous_observed_close",
+          "ledger_open_equals_previous_close", "ledger_open_outside_range",
+          "ato_status", "open_verdict", "high_verdict", "low_verdict",
+          "close_verdict", "prev_close_verdict", "key_verdict",
+          "response_sha256"]
 
 
 def _num(v):
@@ -100,6 +113,7 @@ def run(root, stamp):
               "low": official.get("lowPrice"), "close": official.get("closePrice")}
         pv = official.get("previousDayClosePrice")
         v = {f: verdict(r[f], ov[f], pv) for f in ("open", "high", "low", "close")}
+        pvc = verdict(r.get("previous_observed_close"), pv, None)
         if all(x == "MATCH_OFFICIAL" for x in v.values()):
             kv = "FULL_OFFICIAL_MATCH"
         elif v["open"] == "MATCH_PREV_CLOSE" and all(
@@ -122,8 +136,13 @@ def run(root, stamp):
             "official_volume": official.get("totalTradedQuantity"),
             "ledger_open": r["open"], "ledger_high": r["high"],
             "ledger_low": r["low"], "ledger_close": r["close"],
+            "ledger_previous_observed_close": r.get("previous_observed_close", ""),
+            "ledger_open_equals_previous_close": r.get("open_equals_previous_close", ""),
+            "ledger_open_outside_range": r.get("open_outside_range", ""),
+            "ato_status": r.get("ato_status", ""),
             "open_verdict": v["open"], "high_verdict": v["high"],
             "low_verdict": v["low"], "close_verdict": v["close"],
+            "prev_close_verdict": pvc,
             "key_verdict": kv, "response_sha256": sha,
         })
 
@@ -143,6 +162,12 @@ def run(root, stamp):
         "coverage_window": report.get("window"),
         "keys_with_official_row": covered,
         "verdicts": dict(verdicts),
+        "prev_close_verdicts": dict(Counter(
+            r.get("prev_close_verdict") for r in out_rows
+            if r.get("prev_close_verdict"))),
+        "open_equals_previous_close_keys": sum(
+            1 for r in out_rows
+            if r.get("ledger_open_equals_previous_close") == "true"),
         "csv": csv_path.name, "csv_sha256": hashlib.sha256(data).hexdigest(),
         "admitted_records": 0,
         "note": "Review-only field certification against the pinned official "

@@ -13,8 +13,12 @@
     "NO_OFFICIAL_ROW": 1318,
     "OPEN_IS_PREV_CLOSE_OTHER_FIELDS_MATCH": 11
   },
+  "prev_close_verdicts": {
+    "MATCH_OFFICIAL": 11
+  },
+  "open_equals_previous_close_keys": 11,
   "csv": "nepse_official_field_resolution_2026-11-29.csv",
-  "csv_sha256": "b7e9df822b5c9e7bc7edcad7b7a84d1a3b2f5526a67e0c60448a3700cc65073c",
+  "csv_sha256": "f508fbc877d2c0c0c47f58177a367b120c8e39ff1279c64ceb72c191470c3bfc",
   "admitted_records": 0,
   "note": "Review-only field certification against the pinned official capture. MATCH verdicts are evidence, not admission; the independent release gate still applies."
 }
