@@ -125,5 +125,14 @@ Reproduce: `tools/build_security_master.py --include-chukul
     Chukul corroboration done — `evidence/gap_upgrade_chukul_corroboration_2026-11-29.csv`
     (5/8 gaps multi-symbol corroborated incl. all 4 pre-2015 weekday +
     2016-09-04; 3 Fri/Sat anomalies unsupported; upgrades 2 corroborated,
-    1 single-symbol review, 233 no Chukul coverage). HF floorsheet download
-    staged (`tools/dl_hf_floorsheet.sh`) for deeper per-date evidence.
+    1 single-symbol review, 233 no Chukul coverage). Holiday-API
+    cross-check: all 11 post-2014 upgrades are non-holidays
+    (`evidence/post_2014_upgrade_holiday_crosscheck_2026-11-29.json`).
+    **Floorsheet gaps filled** — HF floorsheet (603 days) joined vs
+    calendar: zero conflicts, 9 VERIFIED_OPEN sessions lacked HF files;
+    all 9 filled from `yonepse` floor_sheet/daily @ b7e7438
+    (`evidence/hf_floorsheet_gap_fill_yonepse_2026-11-29.json`) plus the
+    57-session tail 2026-08-27→2026-11-27
+    (`evidence/floorsheet_tail_extension_yonepse_2026-11-29.json`).
+    Coverage now continuous 2024-01-01→2026-11-27. Doc:
+    `docs/CALENDAR_GAP_RESOLUTION_AND_FLOORSHEET_FILL_2026-11-29.md`.
