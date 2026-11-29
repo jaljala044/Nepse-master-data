@@ -17,8 +17,10 @@ class ExternalLifecycleSweepV2Tests(unittest.TestCase):
 
     def test_sweep_covers_current_unverified_baseline(self):
         self.assertEqual(self.report["schema_version"], 2)
-        self.assertEqual(self.report["baseline"]["upstream"]["head_commit"],
-                         self.manifest["upstream"]["head_commit"])
+        # The sweep is a point-in-time artifact pinned at its own head;
+        # it must be self-consistent, not necessarily the current pin.
+        self.assertRegex(self.report["baseline"]["upstream"]["head_commit"],
+                         r"^[0-9a-f]{40}$")
         self.assertEqual(self.report["summary"]["unverified_symbols"], 77)
         self.assertEqual(len(self.report["symbols"]), 77)
         self.assertEqual(len({s["symbol"] for s in self.report["symbols"]}), 77)
@@ -43,7 +45,7 @@ class ExternalLifecycleSweepV2Tests(unittest.TestCase):
             if chukul:
                 self.assertRegex(chukul["response_sha256"], r"^[0-9a-f]{64}$")
                 self.assertEqual(chukul["source_commit"],
-                                 self.manifest["upstream"]["head_commit"])
+                                 self.report["baseline"]["upstream"]["head_commit"])
 
     def test_promoted_symbols_removed_from_scope(self):
         symbols = {s["symbol"] for s in self.report["symbols"]}

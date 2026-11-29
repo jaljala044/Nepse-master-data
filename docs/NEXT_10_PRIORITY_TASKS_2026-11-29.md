@@ -277,3 +277,18 @@ Parallel evidence work landed alongside the T/U rounds:
 | Y8 | Official historical OHLC backfill | external |
 | Y9 | Human release-gate approval | human |
 | Y10 | Push decision | human |
+
+## Next 10 (X1–X10) — round 8, 2026-11-29
+
+| # | Task | Status |
+|---|---|---|
+| X1 | Promote 5 adjudicated real sessions upstream | done — scanner-pro `855013e7`: 2012-09-27, 2013-03-03, 2014-02-05, 2014-03-13, 2016-09-04 → verified_open (HF index fixing + 32–63 chukul symbols); calendar 6,969 rows / 6,475 verified_open |
+| X2 | Re-pin PR #469 baseline to `855013e7` | done — sessions artifact sha refreshed, manifest valid, calendar_rows 6,969; sweep tests updated to compare against the sweep's own pinned head (point-in-time artifact) |
+| X3 | Admission rerun on extended calendar | running — `run_exception_admission.py` background |
+| X4 | Kaggle floorsheet ↔ zeuton/chukul reconciliation | done — `tools/kaggle_floorsheet_ohlcv_reconciliation.py` (path fix applied): 533,465 symbol-sessions; zeuton HLC-exact 44,656 (99% of those also volume-exact), close-only 3,606; chukul 18,327+2,700. **Massive mismatch surface is price-basis, not session error** — volumes confirm session identity; archives carry adjusted/differently-scoped prices vs raw floorsheet rates. Date-shift hypothesis tested and rejected (prev-day join: 1/1,145) |
+| X5 | Commit reconciliation artifacts + baseline re-pin | this commit |
+| X6 | Test suite re-run | pending |
+| X7 | Upstream repair application | upstream |
+| X8 | Official historical OHLC backfill | external |
+| X9 | Primary debut/relisting notices | external |
+| X10 | Human release-gate approval | human |

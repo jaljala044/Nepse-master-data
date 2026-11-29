@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-11-29",
+  "floorsheet_dir": "data/staging/kaggle_floorsheet/NEPSE_data",
+  "tolerance": 0.011,
+  "floorsheet_symbol_sessions": 533465,
+  "sources": {
+    "zeuton": {
+      "keys": 533465,
+      "hlc_exact": 44656,
+      "hlc_tol": 0,
+      "close_only": 3606,
+      "vol_match": 44106,
+      "mismatch": 387594,
+      "no_bar": 97609
+    },
+    "chukul": {
+      "keys": 533465,
+      "hlc_exact": 18327,
+      "hlc_tol": 0,
+      "close_only": 2700,
+      "vol_match": 17922,
+      "mismatch": 218556,
+      "no_bar": 293882
+    }
+  },
+  "note": "floorsheet first/last rate are file-order proxies; H/L/C equivalent = min/max/last rate. zeuton/chukul bars keyed on trade_date."
+}
