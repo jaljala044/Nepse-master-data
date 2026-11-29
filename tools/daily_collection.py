@@ -39,6 +39,9 @@ NPT = timezone(timedelta(hours=5, minutes=45))
 
 YONEPSE_URL = ("https://raw.githubusercontent.com/Shubhamnpk/yonepse/"
                "main/data/floor_sheet/daily/{d}.json")
+SRIJAN_URL = ("https://raw.githubusercontent.com/srijankarki07/"
+              "nepse-data/main/data/daily/{y}/{d}.csv")
+SRIJAN_DIR = ROOT / "data/staging/srijan_nepse_data/daily"
 OPEN_STATUSES = {"VERIFIED_OPEN", "VERIFIED_EXCEPTIONAL_OPEN",
                  "PROJECT_ACCEPTED_OPEN"}
 UA = {"User-Agent": "nepse-master-data-daily/1.0"}
@@ -87,6 +90,34 @@ def fetch_yonepse(day):
         return {"status": "FETCH_FAILED", "error": str(e)[:200]}
 
 
+def fetch_srijan(day):
+    """srijankarki07/nepse-data daily EOD file (all symbols, one CSV)."""
+    SRIJAN_DIR.mkdir(parents=True, exist_ok=True)
+    out = SRIJAN_DIR / day[:4] / f"{day}.csv"
+    if out.exists() and out.stat().st_size > 0:
+        return {"status": "ALREADY_PRESENT", "path": str(out)}
+    url = SRIJAN_URL.format(y=day[:4], d=day)
+    try:
+        import subprocess
+        out.parent.mkdir(parents=True, exist_ok=True)
+        proc = subprocess.run(
+            ["curl", "-gsSL", "--retry", "2", "--connect-timeout", "20",
+             "-A", "nepse-master-data-daily/1.0", url, "-o", str(out)],
+            capture_output=True, timeout=60)
+        if proc.returncode != 0 or not out.exists() or out.stat().st_size < 100:
+            out.unlink(missing_ok=True)
+            return {"status": "FETCH_FAILED",
+                    "error": (proc.stderr or b"").decode()[:200] or
+                             f"curl rc={proc.returncode}",
+                    "note": "404 expected on non-session days / before "
+                            "repo's first backfill date"}
+        body = out.read_bytes()
+        return {"status": "FETCHED", "path": str(out), "bytes": len(body),
+                "sha256": hashlib.sha256(body).hexdigest()}
+    except Exception as e:  # noqa: BLE001
+        return {"status": "FETCH_FAILED", "error": str(e)[:200]}
+
+
 def main():
     day = npt_today()
     status, row = session_status(day)
@@ -99,6 +130,7 @@ def main():
     }
     if status in OPEN_STATUSES:
         report["collections"]["yonepse_floorsheet"] = fetch_yonepse(day)
+        report["collections"]["srijan_ohlcv"] = fetch_srijan(day)
         report["collections"]["hf_floorsheet"] = {
             "status": "SKIPPED_STALE_SOURCE",
             "note": "HF dataset pinned at 2026-08-26 snapshot"}
