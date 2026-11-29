@@ -322,3 +322,16 @@ Parallel evidence work landed alongside the T/U rounds:
 | Z8 | Primary debut/relisting notices | external |
 | Z9 | Human release-gate approval | human |
 | Z10 | Push decision | human |
+
+## Round 10 addendum — admission feed staleness finding
+
+The post-promotion admission rerun completed but produced **identical
+tiers** (A 213,022 / B 35,400 / C 124,319 / D 153,607): the
+`admission_evidence_*` feeds are still pinned at upstream `d72003a9`
+(6,965 session rows) while the baseline manifest is at `855013e7`
+(6,969 rows). The 5 promoted sessions are absent from the sessions
+feed, so the calendar extension has **no admission effect yet**.
+Action needed: re-run `tools/build_security_master.py` to regenerate
+feeds + `admission_evidence_manifest` at the new pin, then re-run
+`tools/run_exception_admission.py`. Left for the pipeline owner —
+parallel admission/ShareHub work is in flight.
