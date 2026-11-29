@@ -97,3 +97,18 @@ Key methodological finding: **chukul bar timestamps are 18:15 UTC = next-day 00:
 | S8 | Tier B consumer doc (21,059 rows / 77 symbols scope) | done — `docs/TIER_B_RESEARCH_VALIDATION_2026-11-29.md` |
 | S9 | Status/next-phase refresh | done — this update |
 | S10 | Push decision | human |
+
+## Next-10 round 4 — post Q-round adjudications
+
+| # | Task | Status |
+|---|---|---|
+| T1 | Chukul NPT+1d timestamp correction audit | done — `docs/CHUKUL_TIMESTAMP_CORRECTION_AUDIT_2026-11-29.md`; all tools already normalize via NPT; verified on raw ADBL bars |
+| T2 | ATO repair upstream application (11 repairable + 565 VALID_OPEN_DIFFERS) | pending — scanner ledger edit |
+| T3 | ADBL/ALICL first-trade adjudication → lifecycle register promotion | evidence ready (`evidence/pre2012_first_trade_adjudication_2026-11-29.json`); register update pending |
+| T4 | FAIL-72: 52 RESOLVED_CHUKUL_SHAREHUB_2SRC keys → upstream ledger corrections | evidence ready; correction batch pending |
+| T5 | 655 derived-OHLCV gap keys → admission candidacy rerun | evidence ready (`gap_key_floorsheet_derived_ohlcv`) |
+| T6 | Sweep-v2 13 all-agree + 64 archive-disagreement candidates → primary evidence | external |
+| T7 | Human release-gate approval | human |
+| T8 | Scanner sync + report refresh | pending |
+| T9 | Full test-suite re-run | pending |
+| T10 | Push decision | human |
