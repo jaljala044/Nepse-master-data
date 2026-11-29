@@ -1,0 +1,22 @@
+{
+  "kind": "master_dataset_partition_audit",
+  "stamp": "2026-11-29",
+  "scope": "verified/ partially_verified/ quarantine/ OHLCV partitions (52 CSVs, 647,209 rows incl. weekly/monthly aggregates)",
+  "checks": {
+    "true_grain_duplicates": 0,
+    "grain": "security_id+symbol+period_or_date+price_basis+candidate_set",
+    "verified_daily_keys": 213051,
+    "equals_admitted_tier_a": true,
+    "partially_verified_keys": 159690,
+    "equals_tier_b_plus_c": true,
+    "quarantine_keys": 152463,
+    "equals_tier_d": true,
+    "cross_partition_overlap": {
+      "verified_partially_verified": 0,
+      "verified_quarantine": 0,
+      "partially_verified_quarantine": 0
+    },
+    "unique_keys_union": 525204
+  },
+  "note": "Initial dup scan flagged 53k collisions; root cause was multi-source candidate_set rows sharing a key \u2014 by design. True-grain (incl. candidate_set) has zero duplicates. Partition is a faithful, disjoint projection of tier assignments."
+}
