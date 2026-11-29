@@ -73,6 +73,26 @@ def run(root, stamp, out_dir="evidence"):
     for p in cand_paths:
         candidates.extend(read_csv(p.read_bytes()))
 
+    # The NEPSE official today-price extract overlaps archive coverage on
+    # ~61k business keys. evaluate() treats same (security_id, date,
+    # basis) across sources as conflicting duplicates, which would
+    # quarantine BOTH sides of every shared key. The official feed is the
+    # exchange's own data and supersedes archive rows on shared keys;
+    # exception-ledger rows are dispute records and are always kept.
+    # Superseded archive rows remain in the candidate CSVs and their
+    # agreement/diff evidence stays in official_archive_agreement_*.csv.
+    official_keys = {(r["security_id"], r["trade_date"], r["price_basis"])
+                     for r in candidates if r["candidate_set"] == "nepse_official"}
+    kept, superseded = [], 0
+    for r in candidates:
+        if (r["candidate_set"] not in ("nepse_official", "exception_ledger")
+                and (r["security_id"], r["trade_date"], r["price_basis"])
+                in official_keys):
+            superseded += 1
+            continue
+        kept.append(r)
+    candidates = kept
+
     report = evaluate(candidates, ids, sources, root,
                       datetime(2026, 11, 29, 12, tzinfo=timezone.utc), evidence, cross_source)
 
@@ -112,6 +132,7 @@ def run(root, stamp, out_dir="evidence"):
         "candidates": [rel(p) for p in cand_paths],
         "evidence_manifest": rel(out / f"admission_evidence_manifest_{stamp}.json"),
         "cross_source_keys": len(cross_source),
+        "official_superseded_archive_rows": superseded,
         "unjoined_repeats_inventory": not evidence["repeats"],
         "ato_field_classifications": ato_counts,
         "report": report_public,
@@ -124,6 +145,7 @@ def run(root, stamp, out_dir="evidence"):
         "candidates": [{"path": rel(p), "sha256": _sha(p)} for p in cand_paths],
         "evidence_manifest": rel(out / f"admission_evidence_manifest_{stamp}.json"),
         "cross_source_keys": len(cross_source),
+        "official_superseded_archive_rows": superseded,
         "unjoined_repeats_inventory": not evidence["repeats"],
         "tiers_report": rel(tiers_path),
         "tiers_report_sha256": _sha(tiers_path),
