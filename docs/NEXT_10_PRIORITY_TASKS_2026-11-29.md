@@ -30,7 +30,7 @@ and 77 unverified lifecycle equities; human release-gate approval.
 | N3 | Two-source gate validator (assert ≥2 independent sources per resolved disposition) | scanner-pro | pending |
 | N4 | Gap-key per-stock × lifecycle/calendar join (prioritize missing-date resolution) | scanner-pro | pending |
 | N5 | Release-gate approval prep — human-signed `release_gate_approval.json` per `docs/N5_RELEASE_GATE_CHECKLIST_2026-11-29.md` | master-data | human |
-| N6 | Verify pre-2012 calendar adoption upstream (6,964-session calendar vs 3,080 candidates) | scanner-pro | pending |
+| N6 | Verify pre-2012 calendar adoption upstream (6,964-session calendar vs 3,080 candidates) | master-data | done — pre-2012: 3,066 verified_open + 1 project_accepted_open adopted; post-2012: 3,897 rows (3,404 verified_open) |
 | N7 | Re-run external lifecycle sweep at `d72003a` for 77 unverified (`test_pr469_external_sweep` red until archive fetch) | scanner-pro | blocked-network |
 | N8 | ATO/auction open-field certification — floorsheet joins show 10/11 opens outside trade range; need auction/ATO execution evidence | master-data | pending |
 | N9 | Tier B cross-source research-grade validation (154,630 exact Chukul↔ShareSansar matches; never production) | master-data | pending |
