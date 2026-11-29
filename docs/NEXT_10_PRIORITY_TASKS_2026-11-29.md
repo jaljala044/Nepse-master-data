@@ -142,3 +142,18 @@ Remaining external/human-gated: release-gate approval; primary debut/relisting n
 | T8 | Human release-gate approval | human |
 | T9 | Upstream ATO open-field repair (scanner ledger, 565 repair candidates) | upstream |
 | T10 | Floorsheet-derived OHLCV admission semantics decision (655 keys derived; currently evidence-only by design) | decision |
+
+## Next 10 (U1–U10) — round 5, executed 2026-11-29
+
+| # | Task | Status |
+|---|---|---|
+| U1 | Sweep-v2 debut adjudication refinement (floor-date guard) | done — `evidence/sweep_v2_debut_adjudication_2026-11-29.{csv,json}`: earliest ≥2-archive first-positive-volume date per symbol; 26 MULTI / 50 TWO archive candidates, 73 verified_open + 3 project_accepted; BBC 1995-07-20 flagged COVERAGE_BOUNDARY_SUSPECT |
+| U2 | T10 decision package: floorsheet-derived OHLCV semantics | done — `docs/FLOORSHEET_DERIVED_OHLCV_ADMISSION_DECISION_2026-11-29.md`: recommend evidence-only (single-source, odd-lot/bad-print contamination, 182 unverified-lifecycle); Tier C ceiling if ever admitted |
+| U3 | 9 chukul OPEN_DIFFERS_INVALID ATO keys | documented — 3-way contested (ledger artifact + invalid chukul open + zeuton replica); no valid source, joins the 20-key unresolved set |
+| U4 | Commit pending tracker/doc updates | this commit |
+| U5 | Official historical OHLC backfill | external |
+| U6 | Primary debut/relisting notices (77 + 13) | external |
+| U7 | Human release-gate approval | human |
+| U8 | Upstream ATO repair application | upstream |
+| U9 | ibliss nepse-data-complete archive check for 20 unresolved FAIL keys | attempted — not staged locally; remains external |
+| U10 | Push decision | human |
