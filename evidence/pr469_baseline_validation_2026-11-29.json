@@ -1,0 +1,36 @@
+{
+  "admission": {
+    "admitted_records": 0,
+    "reason": "Lifecycle/session evidence validation is necessary but not sufficient for admission; independent release gate remains unimplemented.",
+    "status": "BLOCKED_PENDING_INDEPENDENT_REVIEW"
+  },
+  "baseline_id": "pr469-p4114-evidence-integration-2026-11-29",
+  "counts": {
+    "calendar_rows": 4120,
+    "calendar_status": {
+      "project_accepted_open": 237,
+      "verified_closed": 490,
+      "verified_exceptional_closed": 1,
+      "verified_exceptional_open": 2,
+      "verified_open": 3390
+    },
+    "chukul_symbol_payloads": 281,
+    "event_rows": 127,
+    "first_executed_trade_events": 121,
+    "holiday_api_years": 12,
+    "lifecycle_rows": 281,
+    "lifecycle_unverified": 88,
+    "lifecycle_verified": 193,
+    "price_volume_day_reports": 366
+  },
+  "errors": [],
+  "upstream": {
+    "base_commit": "2024592d33ad01f44fb9b3e75b7f75534d2942bf",
+    "head_commit": "f4ae5457a43eadc7d8eac10d80f7e695de816ec7",
+    "head_ref": "p4114/2024-post-boundary-lifecycle-cohort",
+    "merge_state_at_capture": "open_development_branch_not_merged",
+    "pull_request": 469,
+    "repository": "jaljala044/nepse-elite-ai-scanner-pro"
+  },
+  "valid": true
+}
