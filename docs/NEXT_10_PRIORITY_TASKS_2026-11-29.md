@@ -36,6 +36,23 @@ and 77 unverified lifecycle equities; human release-gate approval.
 | N9 | Tier B cross-source research-grade validation — **done + verified**: 35,390 Tier B rows, integrity test asserts every B row sits on an exact-agreement key (`test_tier_b_official_resolution.py`) | master-data | done |
 | N10 | Status/next-phase doc refresh + commit batch | both | done — this doc + `EXTERNAL_SWEEP_V2_AND_ATO_ARBITRATION_2026-11-29.md`; floorsheet-presence re-run resolved all 11 outside-coverage keys (mazinod13 floorsheets confirm Sep–Nov 2026 Friday sessions are real; symbols had zero trades → expected gaps) |
 
+## Next 10 (Q1–Q10) — executed 2026-11-29 (P127 follow-on)
+
+| # | Task | Status |
+|---|---|---|
+| Q1 | Quantify `nepse_official` overlap vs secondary archives | done — 61,494 shared keys: ShareSansar 60,959 (60,382 all-fields match / 577 differ), Chukul 535 (534/1), ledger 11 (all differ = ATO keys); `official_archive_agreement` already field-compares (98.9% match) |
+| Q2 | Verify `open_field_repair_proposal` | done — 11 keys, official `openPrice` repairs, `PROPOSED_REPAIR_PENDING_RELEASE_GATE`, response-sha pinned |
+| Q3 | ADBL/ALICL first-date adjudication | done — `evidence/pre2012_first_trade_adjudication_2026-11-29.json`: **ADBL 2010-09-16, ALICL 2010-06-13**, three-archive exact agreement (zeuton+aabishkar2+sharehub); zeuton earlier "valid" bars rejected (sharehub lists those dates as trading days with no symbol rows) |
+| Q4 | FAIL-72 exception keys | done — `tools` join + `evidence/fail72_archive_adjudication_2026-11-29.{csv,json}`: **52 RESOLVED_CHUKUL_SHAREHUB_2SRC** (chukul NPT+1d OHLC + sharehub LTP close agree, both differ from ledger), 20 NO_VALID_ARCHIVE; zeuton proven same-lineage (replicates invalid ledger geometry) |
+| Q5 | BGWT contract `2025072801025823` | done — `evidence/bgwt_contract_2025072801025823_2026-11-29.json`: odd-lot (qty=1) regular-floor trade @925 vs ~942 typical; not ATO |
+| Q6 | 2026-11-19 floorsheet completeness | done — `evidence/floorsheet_official_diff_2026-11-19.json`: **347=347, zero real diff**; 5 unmapped stockIds resolved via official securityId (BENH/HIDCLP/LSD92/NIMBPO/PBD93), quantities exact |
+| Q7 | Consensus rerun folding floorsheet presence | done — `tools/gap_key_floorsheet_ohlcv_derivation.py` → **all 655 FLOORSHEET_SYMBOL_PRESENT_OHLCV_MISSING keys now have derived OHLCV** (raw + board-lot aggregates), incl. 275 keys on 2026-07-24 via yonepse gap-fill |
+| Q8 | Commit batch | done — this commit |
+| Q9 | Doc refresh | this section |
+| Q10 | Test suite | `test_gap_key_floorsheet_derivation.py` (6 tests) added; suite re-run below |
+
+Key methodological finding: **chukul bar timestamps are 18:15 UTC = next-day 00:00 NPT; trading_date = naive UTC date + 1 day** — verified against zeuton/sharehub on shifted dates. All chukul joins must apply this correction.
+
 ## Post-N next 10 — remaining are external/human-gated
 
 | # | Task | Blocker |
