@@ -5,3 +5,10 @@ __pycache__/
 
 # Regenerable bulk outputs (tools/build_broker_summaries.py)
 verified/broker/
+
+# Regenerable partitioned dataset outputs (~200MB total; W4 decision:
+# working-tree artifacts, too large for git — regenerate via tools/)
+verified/ohlcv/
+partially_verified/
+quarantine/
+logs/
