@@ -408,3 +408,18 @@ parallel admission/ShareHub work is in flight.
 | AD8 | Official OHLC backfill / debut notices | external |
 | AD9 | Human release-gate approval | human |
 | AD10 | Push decision | human |
+
+## Next 10 (Y1–Y10) — round 11, 2026-11-29
+
+| # | Task | Status |
+|---|---|---|
+| Y1 | Admission feed staleness fix (round-10 addendum action) | done — `build_security_master.py` rerun at pin `855013e7`; feeds now carry 6,969 sessions incl. the 5 promoted dates |
+| Y2 | Admission rerun on refreshed feeds | done — 526,348 reviewed; **A 213,022→213,051 (+29 C→A promotions on promoted sessions)**, B 35,400 / C 124,290 / D 153,607, admitted=0 |
+| Y3 | Release-gate request rebind | done — `40991066…` (was `633979f6`) |
+| Y4 | Z5 residual mismatch classification | done (parallel) — `floorsheet_mismatch_basis`: 33,500 PRICE_BASIS_CONSTANT_RATIO / 4,915 SESSION_UNCONFIRMED / 3,125 GENUINE_ANOMALY / 9 NONPOSITIVE |
+| Y5 | FAIL-72 final resolution package | done (parallel) — `887e16c` Merolagani + ShareHub backfill |
+| Y6 | Test suite | done — 156 tests OK |
+| Y7 | Commit + push | this commit (`48a5233`) |
+| Y8 | Upstream repair application | upstream |
+| Y9 | Official historical OHLC backfill + primary notices | external |
+| Y10 | Human release-gate approval | human |
