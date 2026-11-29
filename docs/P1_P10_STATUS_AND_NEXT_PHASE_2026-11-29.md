@@ -115,5 +115,10 @@ Reproduce: `tools/build_security_master.py --include-chukul
     **Next**: primary NEPSE evidence for the 8 gap dates (1 strong
     candidate 2016-09-04, 4 pre-2015 weekday, 3 Fri/Sat anomalies) and the
     236 upgrades (225 pre-2015 need primary, 11 post-2014 holiday-API
-    cross-check) — see `docs/CALENDAR_GAP_AND_UPGRADE_ADJUDICATION_2026-11-29.md`;
-    then a pre-2012 calendar-extension phase to unblock ADBL/AHPC/ALICL.
+    cross-check) — see `docs/CALENDAR_GAP_AND_UPGRADE_ADJUDICATION_2026-11-29.md`.
+    Consolidated candidate feed written —
+    `evidence/session_calendar_hf_adjudication_candidates_2026-11-29.csv`
+    (3,080 weekday candidates: 2,845 pre-2012 + 236 upgrades) + doc
+    `docs/PRE2012_CALENDAR_EXTENSION_ADJUDICATION_CANDIDATES_2026-11-29.md`.
+    **Next**: upstream adjudication/adoption of the 3,080 candidates, then a
+    pre-2012 calendar-extension phase to unblock ADBL/AHPC/ALICL.
