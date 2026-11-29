@@ -102,9 +102,10 @@ def source_bytes(root, entry):
     return data
 
 def evaluate(rows, ids, sources, root, as_of, evidence=None, cross_source=None):
-    from historical_evidence import check
+    from historical_evidence import check, prepare
     counts = Counter((r.get("security_id"), r.get("trade_date"), r.get("price_basis")) for r in rows)
     cached = {}
+    evidence_index = prepare(evidence) if evidence is not None else None
     result = []
     tiers = Counter()
     for r in rows:
@@ -128,7 +129,7 @@ def evaluate(rows, ids, sources, root, as_of, evidence=None, cross_source=None):
             if not identity or identity["symbol"] != r["symbol"]:
                 reasons.append("outside_current_equity_snapshot")
             # Current membership is not historical lifecycle evidence.
-            reasons.extend(check(r, evidence, as_of))
+            reasons.extend(check(r, evidence, as_of, evidence_index))
             capture = timestamp(r["captured_at"])
             available = timestamp(r["available_at"])
             if not capture <= available <= as_of or day > as_of.date():
