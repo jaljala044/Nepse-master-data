@@ -12,3 +12,6 @@ verified/ohlcv/
 partially_verified/
 quarantine/
 logs/
+
+# Session-filtered feed variant (~171MB regenerable via tools/build_security_master.py --require-open-session)
+evidence_nsfilter/
