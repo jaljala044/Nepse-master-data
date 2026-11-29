@@ -471,3 +471,26 @@ parallel admission/ShareHub work is in flight.
 | CE12 | resample_ohlcv smoke run | done — verified 213,022 daily → 53,850 weekly + 13,272 monthly; partially_verified 159,719 → 42,518 + 11,278; zero invalid OHLC skipped |
 | CE13 | Full suite | done — 181 tests OK (parallel additions included) |
 | CE14 | Test hygiene | done — unclosed-file warnings fixed in test_round_evidence_pins |
+
+## Continuous-execution session 3 — 2026-11-29 (post-release-gate audit)
+
+Release gate was applied by Jaljala (`55f3e43`): **213,051 Tier-A records admitted**
+(`release_admission_2026-11-29.json`, request sha `40991066…`). This session audited
+the admitted set and repaired cross-repo test infrastructure.
+
+| # | Task | Status |
+|---|---|---|
+| PG1 | Release-admission integrity | COMPLETED — admitted set == Tier A exactly (213,051 keys, 0 dups, 0 mismatches) |
+| PG2 | Admitted OHLCV sanity | COMPLETED — 0 H<L, 0 close-out-of-range, 0 non-positive, 0 zero-volume; 79 open-outside-[L,H] = known ATO signature |
+| PG3 | Admitted ⊆ verified sessions | COMPLETED — all 3,160 distinct dates VERIFIED_OPEN |
+| PG4 | Admitted ⊆ lifecycle | COMPLETED — every security_id has lifecycle row; 0 pre-first-trade; 0 on unverified lifecycle |
+| PG5 | Cross-source value conflicts on admitted keys | COMPLETED — 366 keys (ShareSansar vs official; 362 in 2026-04 open window, 4 close diffs) → `admitted_cross_source_value_conflicts_2026-11-29` + `admitted_value_resolution_proposal_2026-11-29` (NEPSE_OFFICIAL_WINS, PROPOSED) |
+| PG6 | Close-conflict tiebreak via HF floorsheet | COMPLETED — floorsheet has both candidate closes but no timestamps; cannot arbitrate; documented in P128 |
+| PG7 | Master-dataset partition audit | COMPLETED — verified=213,051 (Tier A), partially_verified=159,690 (B+C), quarantine=152,463 (D); fully disjoint, zero true-grain dups across 647k rows |
+| PG8 | Unit tests for uncovered tools | COMPLETED — +12 tests in `test_tool_unit_coverage.py` (verdict, valid_ohlc, norm_num, _dec, _num, chukul NPT dating, fs_extremes) — 27 total in file |
+| PG9 | nepse-smc-data suite repair | COMPLETED — restored vendored `nepse_shared_validation` from `main` into gitignored dir; 232 tests OK (prior session) |
+| PG10 | nepse-history-starter tests | COMPLETED — 5 tests pass with vendored package on PYTHONPATH (documented: needs `nepse-smc-data` checkout) |
+| PG11 | scanner-pro suite repair | COMPLETED — installed missing optional deps (pydantic/fastapi/huggingface_hub/duckdb/pypdf/python-multipart); fixed TZ-fragile broker test (`81547f93`); **1872 tests OK** |
+| PG12 | Evidence consistency (T1-5) | COMPLETED — 5 stale sha256 pins fixed earlier this session; admitted=0 invariant held pre-gate |
+| PG13 | Push repair | COMPLETED — `http.postBuffer` + credential-helper override worked around `osxkeychaincd` typo and HTTP 400 on large pushes |
+| PG14 | Remaining: apply value-resolution proposal, Tier B/C promotion review, primary notices for 77 unverified, official pre-2025-12 OHLCV, upstream ledger repairs | BLOCKED — human/external |
