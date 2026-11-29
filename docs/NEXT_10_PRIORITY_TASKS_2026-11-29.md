@@ -262,3 +262,18 @@ Parallel evidence work landed alongside the T/U rounds:
 | Y8 | Official historical OHLC backfill | external |
 | Y9 | Primary debut notices + release-gate approval | human |
 | Y10 | Push decision | human |
+
+## Next 10 (Y1–Y10) — round 9, 2026-11-29
+
+| # | Task | Status |
+|---|---|---|
+| Y1 | Three-way divergence classification (ledger/archive/floorsheet) | done — 794 triple-agree / 283 dual / 40 fs-gap / 11 archive-diff / 21 ledger-anomaly / 6 all-differ / 174 ledger-only |
+| Y2 | Push pending commits | done |
+| Y3 | Status/next-phase doc refresh + commit/push | this commit |
+| Y4 | 21 LEDGER_ANOMALY keys → upstream field-repair candidates | upstream |
+| Y5 | 6 ALL_DIFFER keys → primary NEPSE evidence | external |
+| Y6 | 174 LEDGER_ONLY keys → earlier archive/floorsheet source | external |
+| Y7 | Close-price settlement evidence for h/l-corroborated keys | external |
+| Y8 | Official historical OHLC backfill | external |
+| Y9 | Human release-gate approval | human |
+| Y10 | Push decision | human |

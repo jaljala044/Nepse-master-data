@@ -392,3 +392,27 @@ and over qty>=10 (odd-lot-adjusted):
   divergent symbols (likely corporate-action/adjustment or symbol-reuse
   artifacts), not diffuse noise. Upstream should review these symbols'
   entire histories rather than key-by-key.
+
+## Follow-on result — three-way divergence classification of exception keys
+
+`tools/exception_triple_source_divergence.py` joins ledger + archive
+(Chukul/ShareSansar) + floorsheet extremes on all 1,329 exception keys
+(high/low decisive; close-vs-tape-last advisory):
+
+| verdict | keys | meaning |
+|---|---|---|
+| ALL_AGREE_HL | 794 | ledger + archive + floorsheet all agree on h/l — triple-corroborated |
+| LEDGER_ARCHIVE_AGREE_HL | 283 | ledger + archive agree; no floorsheet coverage |
+| FLOORSHEET_GAP_OR_ANOMALY | 40 | all three present; ledger+archive agree, floorsheet tape disagrees |
+| ARCHIVE_DIVERGENCE | 11 | ledger + floorsheet agree; archive bar suspect |
+| LEDGER_ANOMALY | 21 | archive + floorsheet agree; **ledger field corrupted** |
+| ALL_DIFFER | 6 | no pairwise agreement — needs primary evidence |
+| LEDGER_ONLY | 174 | single-source coverage only |
+
+- **1,128/1,329 keys now have at least dual-source h/l agreement**; only
+  201 keys (21 ledger-anomaly + 6 all-differ + 174 ledger-only) lack it.
+- The 21 `LEDGER_ANOMALY` keys are the cleanest corruption candidates —
+  two independent sources agree against the ledger (mostly the AHPC
+  h/l-swapped geometry seen in the mismatch cluster).
+- Evidence: `evidence/exception_triple_source_divergence_2026-11-29.{csv,json}`.
+  Review-only; admitted=0.
