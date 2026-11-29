@@ -66,3 +66,32 @@ already covers what is publicly reachable.
 - `manifests/source_registry.csv` +2 rows, merolagani probe documented.
 - `tools/daily_collection.py` now also fetches srijan daily OHLCV.
 - `verified/fundamentals/quarterly_reports_menace.csv` published.
+
+## 4. Floorsheet gap-fill sweep (2026-11-30)
+
+Calendar-vs-coverage audit for 2015–2026 found **47 expected-open sessions
+with no floorsheet file** in the coverage report. Resolution:
+
+- **44 dates** existed in the pinned `rajeevpaudel/nepse-history` archive
+  (staged but absent from the coverage report) → coverage report
+  regenerated with all sources (`reports/floorsheet_coverage_by_date.csv`
+  now tracks 9 sources: kaggle, hf, yonepse, yonepse_gaps, mazinod13,
+  samir, samir_repo, rajeevpaudel, chukul_bydate).
+- Of those 44, **13 contain real transaction tapes** (genuine kaggle
+  scrape gaps now filled); **31 are header-only placeholders upstream**.
+- `2023-11-27` covered by chukul bydate harvest; `2026-10-07/09` by
+  samir_repo files (filename off-by-one corrected).
+
+**Hard gap — 31 dates with NO floorsheet tape anywhere** (2015-06-01 →
+2020-08-30): all have zeuton+chukul+srijan OHLCV bars (market verifiably
+open) but zero transaction data in every accessible source. Probed and
+exhausted: merolagani live postback (returns "Could not find
+floorsheet" — it is the origin of every floorsheet archive), chukul
+(coverage starts 2023), all GitHub floorsheet repos (earliest 2024-01),
+nepalstock official API (auth-gated), Wayback Machine (offline /
+no on-date snapshots). These dates likely never had floorsheets
+published electronically. List + evidence:
+`evidence/validation_2015_2026_2026-11-30.json`.
+
+OHLCV validation 2015–2026: 211,326 verified rows, 0 nonpositive
+prices, 0 negative volumes, 0 high<low violations, 0 calendar misses.
