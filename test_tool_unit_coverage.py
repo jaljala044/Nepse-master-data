@@ -202,3 +202,33 @@ class OddLotFsExtremesTest(unittest.TestCase):
             self.assertEqual(out, {"AAA": 95.0})
         finally:
             os.unlink(path)
+
+
+class AtoArchiveArbitrationTest(unittest.TestCase):
+    def test_valid_ohlc(self):
+        from tools.ato_archive_arbitration import valid_ohlc
+        self.assertTrue(valid_ohlc(10, 12, 9, 11))
+        self.assertTrue(valid_ohlc(9, 12, 9, 12))   # open==low, close==high ok
+        self.assertFalse(valid_ohlc(8, 12, 9, 11))  # open below low
+        self.assertFalse(valid_ohlc(13, 12, 9, 11)) # close above high
+        self.assertFalse(valid_ohlc(10, 8, 9, 11))  # high < low
+        self.assertFalse(valid_ohlc("x", 12, 9, 11))
+
+
+class RepeatPairNormTest(unittest.TestCase):
+    def test_norm_num(self):
+        from tools.repeat_pair_adjudication import norm_num, ohlc_key
+        self.assertEqual(norm_num("607.0"), "607")
+        self.assertEqual(norm_num("607.5"), "607.5")
+        self.assertEqual(norm_num("abc"), "abc")
+        self.assertEqual(ohlc_key({"open": "1", "high": "2", "low": "1", "close": "2"}),
+                         ("1", "2", "1", "2"))
+
+
+class DiscrepancyDecTest(unittest.TestCase):
+    def test_dec(self):
+        from tools.official_archive_discrepancy_adjudication import _dec
+        from decimal import Decimal
+        self.assertEqual(_dec("1.5"), Decimal("1.5"))
+        self.assertIsNone(_dec("abc"))
+        self.assertIsNone(_dec(None))
