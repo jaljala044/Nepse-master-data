@@ -1,0 +1,8 @@
+{
+ "kind": "volume_only_residual_adjudication",
+ "stamp": "2026-11-29",
+ "input": "kaggle_residual_mismatch_classification VOLUME_ONLY rows joined to reconciliation volumes",
+ "rows": 11026,
+ "finding": "vol_match=1 on 11,025/11,026 rows - archive and floorsheet volumes are numerically identical, so no contract-vs-share unit mismatch. The 'VOLUME_ONLY' label is a misnomer: these are close-field residuals where h/l agree and only close differs. |bar_c - fs_c| relative: median 0.25%, p90 1.8%, max large tail - consistent with settlement/official close vs floorsheet last-trade-by-transact rate. No action needed beyond close-price settlement evidence (already external).",
+ "admitted_records": 0
+}

@@ -374,9 +374,22 @@ parallel admission/ShareHub work is in flight.
 | AB2 | Full suite after parallel additions | done — 156 tests OK |
 | AB3 | Push pending commits | done |
 | AB4 | GENUINE_CONFLICT 2,386 keys → upstream field review (conflict ledger committed) | upstream |
-| AB5 | VOLUME_ONLY rows (9,932 zeuton / 1,094 chukul) → contract-vs-share unit check | pending |
+| AB5 | VOLUME_ONLY rows → unit check | done — volumes identical (vol_match=1 on 11,025/11,026); label misnomer, these are close-only residuals, median rel diff 0.25% = settlement-vs-last-trade; evidence JSON committed |
 | AB6 | Close-price settlement evidence | external |
 | AB7 | Official historical OHLC backfill | external |
 | AB8 | Primary debut/relisting notices | external |
 | AB9 | Human release-gate approval | human |
 | AB10 | Push decision | human |
+
+## Next 10 (AC1–AC10) — round 13, 2026-11-29
+
+| # | Task | Status |
+|---|---|---|
+| AC1 | VOLUME_ONLY adjudication | done (see AB5) |
+| AC2 | GENUINE_CONFLICT 2,386 → upstream review | upstream |
+| AC3 | Large-tail close diffs (>5% rel) inside VOLUME_ONLY → flag for settlement-evidence pass | pending |
+| AC4 | Close-price settlement evidence | external |
+| AC5 | Official historical OHLC backfill | external |
+| AC6 | Primary debut/relisting notices | external |
+| AC7 | Human release-gate approval | human |
+| AC8 | Push decision | human |
