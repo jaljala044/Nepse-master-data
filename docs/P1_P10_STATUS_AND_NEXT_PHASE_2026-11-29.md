@@ -203,3 +203,33 @@ Canonical backlog lives in `docs/NEXT_10_PRIORITY_TASKS_2026-11-29.md`
 - **N9**: Tier B integrity verified — `test_tier_b_official_resolution`
   asserts all 35,390 B rows sit on exact Chukul↔ShareSansar agreement
   keys and none come from the exception ledger.
+
+## Follow-on results — cross-source conflict arbitration (post-N P6) + floorsheet reconciliation (P7)
+
+- **Conflict arbitration**: `tools/conflict_official_resolution.py` →
+  `evidence/conflict_official_resolution_2026-11-29.{csv,json}` resolves
+  all **947** quarantined Chukul↔ShareSansar conflict keys:
+  - 97 keys inside the official `today-price` capture window
+    (2025-11-27→2026-11-27): **94 ShareSansar matches official,
+    2 Chukul matches, 1 neither** (UPCL 2026-04-27 — official open
+    378.1 vs both archives 378, close side favors ShareSansar).
+  - 850 keys outside the window: arbitrated against pinned floorsheet
+    days (`data/staging/hf_floorsheet/*.csv.gz` 2024-01→2026-08 +
+    `yonepse_floorsheet_tail/*.json` tail, stockId→symbol via the
+    pinned security classification). Per-symbol session extremes
+    (first/max/min/last trade rate) scored field-by-field:
+    **252 favor Chukul, 173 favor ShareSansar, 421 ties, 4 no
+    floorsheet data**. Ties are expected — most conflicts differ in a
+    single field, and floorsheet first/last are trade-order proxies,
+    not official open/close.
+  - Verdicts are review-only: all 947 keys remain Tier D quarantined;
+    upstream should apply the favored correction per its own change
+    control. Floorsheet coverage now reaches every conflict date.
+- **Floorsheet↔Chukul reconciliation** (parallel stream,
+  `tools/hf_floorsheet_ohlcv_reconciliation.py`, commit `8129f1c`):
+  603 pinned HF floorsheet days (49.7M contracts, 2024-01-02→
+  2026-08-26) joined to the Chukul extract on 9,670 overlapping
+  symbol-days — high match 99.1%, volume match 100%, low match 83.4%
+  with all misses `floorsheet_low < chukul_low` (odd-lot signature,
+  consistent with odd-lot trades printing outside the regular-market
+  low). No admissions changed.

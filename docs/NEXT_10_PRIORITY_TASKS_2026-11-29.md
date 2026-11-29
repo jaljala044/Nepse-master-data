@@ -45,8 +45,8 @@ and 77 unverified lifecycle equities; human release-gate approval.
 | P3 | Human release-gate approval (`release_gate_approval.json`) | human signature per N5 checklist |
 | P4 | Tier B → controlled-research admission evaluation | after P3; never production |
 | P5 | Pre-2012 per-security trading evidence for ADBL/AHPC/ALICL | primary debut/commencement notices |
-| P6 | 947 cross-source conflict keys field-level resolution | ATO/official field evidence |
-| P7 | Floorsheet quantity/rate/amount exception quantification (2024-01→2026-11 coverage now complete) | floorsheet-vs-OHLCV reconciliation tool (`tools/hf_floorsheet_ohlcv_reconciliation.py`, in progress) |
+| P6 | 947 cross-source conflict keys field-level resolution | arbitrated — `tools/conflict_official_resolution.py`: 97 in-window vs official today-price (94 SS / 2 Chukul / 1 neither), 850 via floorsheet extremes (252 Chukul / 173 SS / 421 tie / 4 no-data); keys stay Tier D pending upstream correction |
+| P7 | Floorsheet quantity/rate/amount exception quantification | done — `tools/hf_floorsheet_ohlcv_reconciliation.py` (`8129f1c`): 9,670 symbol-days, high 99.1%, volume 100%, low 83.4% (odd-lot signature) |
 | P8 | Broker-code/quantity mismatch inventory beyond validated 44-date window | more floorsheet dates vs broker_summary |
-| P9 | Commit corrected HF floorsheet validation JSON (49.7M rows) | background job finishing |
+| P9 | Commit corrected HF floorsheet validation JSON | done — `abf8e52` (524 symbols, 92 brokers) |
 | P10 | Status/next-phase refresh + push decision | human |

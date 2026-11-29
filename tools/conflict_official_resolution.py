@@ -16,6 +16,7 @@ artifact prioritizes which side upstream should correct. admitted=0.
 """
 import argparse
 import csv
+import gzip
 import hashlib
 import io
 import json
@@ -23,13 +24,17 @@ from collections import Counter
 from pathlib import Path
 
 CONFLICTS = "evidence/cross_source_agreement_2026-11-29.csv"
+CLASSIFICATION = "evidence/pr469_baseline/nepse_security_classification_parsed-classification.json"
+HF_DIR = "data/staging/hf_floorsheet"
+YONE_DIR = "data/staging/yonepse_floorsheet_tail"
 PV_DIR = (Path(__file__).resolve().parent.parent.parent
           / "nepse-elite-ai-scanner-pro" / "data" / "evidence" / "raw"
           / "nepse" / "price-volume-history" / "2026-11-29")
 CAPTURE_REPORT = PV_DIR / "capture-report.json"
 FIELDS = ["symbol", "trade_date", "chukul_ohlc", "ss_ohlc",
           "official_ohlc", "official_volume", "chukul_volume",
-          "ss_volume", "volume_match", "verdict", "response_sha256"]
+          "ss_volume", "volume_match", "verdict", "response_sha256",
+          "fs_derived_ohlc", "fs_trades", "fs_favors"]
 
 
 def _num(v):
@@ -42,6 +47,85 @@ def _num(v):
 
 def ohlc_tuple(o, h, l, c):
     return tuple(_num(x) for x in (o, h, l, c))
+
+
+def fs_aggregate_hf(path):
+    """symbol -> (first, max, min, last, trades) preserving file order."""
+    agg = {}
+    with gzip.open(path, "rt", encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            sym = (r.get("stock_symbol") or "").strip()
+            rate = _num(r.get("rate"))
+            if not sym or rate is None:
+                continue
+            a = agg.get(sym)
+            if a is None:
+                agg[sym] = [rate, rate, rate, rate, 1]
+            else:
+                a[1] = max(a[1], rate)
+                a[2] = min(a[2], rate)
+                a[3] = rate
+                a[4] += 1
+    return agg
+
+
+def fs_aggregate_yone(path, id_to_symbol):
+    doc = json.loads(path.read_text())
+    agg = {}
+    for t in doc.get("transactions", []):
+        # [contractId, stockId, buyer, seller, qty, rate, amount, time]
+        try:
+            stock_id, rate = int(t[1]), float(t[5])
+        except (TypeError, ValueError, IndexError):
+            continue
+        sym = id_to_symbol.get(stock_id)
+        if not sym:
+            continue
+        rate = int(rate) if rate == int(rate) else rate
+        a = agg.get(sym)
+        if a is None:
+            agg[sym] = [rate, rate, rate, rate, 1]
+        else:
+            a[1] = max(a[1], rate)
+            a[2] = min(a[2], rate)
+            a[3] = rate
+            a[4] += 1
+    return agg
+
+
+def fs_day(root, day, id_to_symbol):
+    hf = root / HF_DIR / f"{day}.csv.gz"
+    if hf.is_file():
+        try:
+            return fs_aggregate_hf(hf)
+        except (OSError, EOFError, csv.Error):
+            return {}
+    yp = root / YONE_DIR / f"{day}.json"
+    if yp.is_file():
+        try:
+            return fs_aggregate_yone(yp, id_to_symbol)
+        except (OSError, ValueError):
+            return {}
+    return {}
+
+
+def fs_verdict(ch, ss, fs_bar):
+    """Count exact field matches of each archive vs the floorsheet bar.
+
+    first/max/min/last are trade-print proxies: high/low are reliable,
+    open/close are order-based approximations. A side must match strictly
+    more fields to be favored; ties are inconclusive.
+    """
+    if fs_bar is None:
+        return "FS_NO_DATA", "", "NO_DATA"
+    ch_score = sum(1 for a, b in zip(ch, fs_bar) if a == b)
+    ss_score = sum(1 for a, b in zip(ss, fs_bar) if a == b)
+    derived = "/".join(str(x) for x in fs_bar[:4])
+    if ch_score > ss_score:
+        return f"FS_FAVORS_CHUKUL_{ch_score}v{ss_score}", derived, "CHUKUL"
+    if ss_score > ch_score:
+        return f"FS_FAVORS_SS_{ss_score}v{ch_score}", derived, "SS"
+    return f"FS_TIE_{ch_score}v{ss_score}", derived, "TIE"
 
 
 def load_day(day, pinned):
@@ -126,6 +210,31 @@ def run(root, stamp):
             "verdict": v, "response_sha256": sha,
         })
 
+    # Second pass: for conflicts outside the official capture window,
+    # arbitrate against pinned floorsheet days (HF csv.gz 2024-01..2026-08,
+    # yonepse JSON tail 2026-08..2026-11).
+    id_to_symbol = {r["id"]: r["symbol"]
+                    for r in json.loads((root / CLASSIFICATION).read_text())}
+    fs_cache = {}
+    fs_days_loaded = 0
+    for row in out_rows:
+        if row["verdict"] != "OUTSIDE_OFFICIAL_WINDOW":
+            continue
+        day, sym = row["trade_date"], row["symbol"]
+        if day not in fs_cache:
+            fs_cache[day] = fs_day(root, day, id_to_symbol)
+            fs_days_loaded += 1
+        bar = fs_cache[day].get(sym)
+        fs_bar = tuple(bar[:4]) if bar else None
+        ch = tuple(float(x) for x in row["chukul_ohlc"].split("/"))
+        ss = tuple(float(x) for x in row["ss_ohlc"].split("/"))
+        verdict, derived, favors = fs_verdict(ch, ss, fs_bar)
+        verdicts["OUTSIDE_OFFICIAL_WINDOW"] -= 1
+        verdicts[verdict] += 1
+        row.update({"verdict": verdict, "fs_derived_ohlc": derived,
+                    "fs_trades": bar[4] if bar else "",
+                    "fs_favors": favors})
+
     csv_path = root / f"evidence/conflict_official_resolution_{stamp}.csv"
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=FIELDS, extrasaction="ignore")
@@ -138,6 +247,7 @@ def run(root, stamp):
         "kind": "conflict_official_resolution", "stamp": stamp,
         "conflicts": str(CONFLICTS), "conflict_rows": len(conflicts),
         "official_window": window, "days_loaded": len(day_cache),
+        "floorsheet_days_loaded": fs_days_loaded,
         "verdicts": dict(verdicts),
         "csv": csv_path.name, "csv_sha256": hashlib.sha256(data).hexdigest(),
         "admitted_records": 0,
