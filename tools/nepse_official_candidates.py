@@ -41,8 +41,8 @@ CAND_FIELDS = ["candidate_set", "security_id", "symbol", "trade_date",
                "price_basis", "open", "high", "low", "close", "volume",
                "source_id", "source_record", "captured_at", "available_at",
                "provenance_ref"]
-SOURCE_KEY = "nepse_official_price_volume_history_2026-11-29"
 SOURCE_ID = "nepse_official_price_volume_history"
+SOURCE_KEY = SOURCE_ID
 
 
 def _upstream_commit():

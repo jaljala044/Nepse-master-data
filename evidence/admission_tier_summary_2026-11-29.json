@@ -20,13 +20,14 @@
   ],
   "evidence_manifest": "evidence/admission_evidence_manifest_2026-11-29.json",
   "cross_source_keys": 155158,
+  "official_superseded_archive_rows": 61494,
   "unjoined_repeats_inventory": false,
   "tiers_report": "evidence/exception_admission_tiers_2026-11-29.json",
-  "tiers_report_sha256": "c6fa33216b406fedb6447d66006935f1929e9ceba9a0a00fe44fe1747367fd7f",
+  "tiers_report_sha256": "77c1691750859a5dcc4bba60c3caec0737fbbd6a6147ee334dc48bc23769ebb7",
   "assignments": [
     {
       "path": "evidence/admission_tier_assignments_chukul_history_2026-11-29.csv",
-      "sha256": "bc1fd751cf555e33718cdaefb34ac0411e0d28c1ddeb547f8289a21989f65d99"
+      "sha256": "fde4c21f773adf221a3d617a8937249655cd807169bfc5f2018ce1fba087d094"
     },
     {
       "path": "evidence/admission_tier_assignments_exception_ledger_2026-11-29.csv",
@@ -34,19 +35,19 @@
     },
     {
       "path": "evidence/admission_tier_assignments_nepse_official_2026-11-29.csv",
-      "sha256": "01a0eb9cdee1630abd9e9c12ef356055103b5cbb17fb21569e8b7e46ac179d2e"
+      "sha256": "c6686e1fd629dc587062b430c652f5e43b592f6c607419a0a073863c1659dbba"
     },
     {
       "path": "evidence/admission_tier_assignments_sharesansar_history_2026-11-29.csv",
-      "sha256": "0f09fa3a9a4679c0e3e1dcbfc1c46f18597fa73750d8181bd0414713d19a00a7"
+      "sha256": "f9182e2a0c3be1f398b1f8a54bff034815913a7678341a0db76d0acaa043828b"
     }
   ],
-  "reviewed": 587842,
+  "reviewed": 526348,
   "admitted": 0,
   "tiers": {
-    "D_QUARANTINED": 267311,
-    "C_PARTIALLY_VERIFIED_DEVELOPMENT": 124149,
-    "A_VERIFIED_PENDING_RELEASE": 175323,
-    "B_CROSS_SOURCE_VALIDATED_RESEARCH": 21059
+    "C_PARTIALLY_VERIFIED_DEVELOPMENT": 124468,
+    "D_QUARANTINED": 153607,
+    "A_VERIFIED_PENDING_RELEASE": 213022,
+    "B_CROSS_SOURCE_VALIDATED_RESEARCH": 35251
   }
 }

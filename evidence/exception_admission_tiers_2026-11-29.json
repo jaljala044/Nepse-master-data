@@ -8,6 +8,7 @@
   ],
   "evidence_manifest": "evidence/admission_evidence_manifest_2026-11-29.json",
   "cross_source_keys": 155158,
+  "official_superseded_archive_rows": 61494,
   "unjoined_repeats_inventory": false,
   "ato_field_classifications": {
     "REVIEW_REQUIRED": 21,
@@ -15,13 +16,13 @@
     "NONOPEN_OR_RANGE_CONFLICT": 20
   },
   "report": {
-    "reviewed": 587842,
+    "reviewed": 526348,
     "admitted": 0,
     "tiers": {
-      "D_QUARANTINED": 267311,
-      "C_PARTIALLY_VERIFIED_DEVELOPMENT": 124149,
-      "A_VERIFIED_PENDING_RELEASE": 175323,
-      "B_CROSS_SOURCE_VALIDATED_RESEARCH": 21059
+      "C_PARTIALLY_VERIFIED_DEVELOPMENT": 124468,
+      "D_QUARANTINED": 153607,
+      "A_VERIFIED_PENDING_RELEASE": 213022,
+      "B_CROSS_SOURCE_VALIDATED_RESEARCH": 35251
     },
     "record_detail": "per-record tier+reasons live in admission_tier_assignments_<set>_<stamp>.csv; every record keeps status HOLD and price_basis is carried per row"
   }
