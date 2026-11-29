@@ -9,6 +9,7 @@ admission.
 """
 import argparse
 import csv
+import datetime
 import gzip
 import hashlib
 import io
@@ -19,7 +20,12 @@ from pathlib import Path
 SESSIONS = "evidence/admission_evidence_sessions_2026-11-29.csv"
 HF_DIR = "data/staging/hf_indices"
 OUT_FIELDS = ["date", "hf_index_rows", "hf_any_turnover", "hf_nepse_close",
-              "calendar_status", "extension_classification"]
+              "hf_weekday", "session_plausibility", "calendar_status",
+              "extension_classification"]
+
+# Nepal's trading week is Sunday-Thursday; Friday/Saturday index files are
+# anomalies requiring review (observed: 33 Friday files all in 2026, 1 Saturday).
+NEPAL_TRADING_WEEKDAYS = {"Sun", "Mon", "Tue", "Wed", "Thu"}
 
 
 def parse_day(path):
@@ -56,6 +62,9 @@ def run(root, stamp):
         except (OSError, EOFError, csv.Error):
             skipped += 1
             continue
+        weekday = datetime.date.fromisoformat(day).strftime("%a")
+        plausibility = ("NEPAL_TRADING_WEEKDAY" if weekday in NEPAL_TRADING_WEEKDAYS
+                        else "NON_TRADING_WEEKDAY_ANOMALY_REVIEW")
         status = calendar.get(day, "NOT_IN_CALENDAR")
         if status == "VERIFIED_OPEN" or status == "VERIFIED_EXCEPTIONAL_OPEN":
             cls = "MATCH_VERIFIED_OPEN"
@@ -70,7 +79,8 @@ def run(root, stamp):
         classes[cls] += 1
         out_rows.append({
             "date": day, "hf_index_rows": n_rows, "hf_any_turnover": turnover,
-            "hf_nepse_close": close, "calendar_status": status,
+            "hf_nepse_close": close, "hf_weekday": weekday,
+            "session_plausibility": plausibility, "calendar_status": status,
             "extension_classification": cls,
         })
 
@@ -90,7 +100,7 @@ def run(root, stamp):
         "classes": dict(classes),
         "calendar_feed": SESSIONS,
         "admitted_records": 0,
-        "note": "Review-only. HF index files evidence that NEPSE published index values on a date; upstream session-calendar adjudication is required before any status change. Index presence does not prove every security traded.",
+        "note": "Review-only. HF index files evidence that NEPSE published index values on a date; upstream session-calendar adjudication is required before any status change. Index presence does not prove every security traded. turnover_values is only populated from ~2015-02; pre-2015 files carry flat OHLC index fixings (open=high=low=close) with absolute/percentage change, so hf_any_turnover=False is expected there and is not evidence of a non-session. Nepal's trading week is Sunday-Thursday; Friday/Saturday files are flagged session_plausibility=NON_TRADING_WEEKDAY_ANOMALY_REVIEW.",
     }
     sum_path = root / f"evidence/session_calendar_extension_{stamp}.json"
     sum_path.write_text(json.dumps(summary, indent=2) + "\n")
