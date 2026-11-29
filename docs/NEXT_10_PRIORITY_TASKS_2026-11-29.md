@@ -350,3 +350,18 @@ parallel admission/ShareHub work is in flight.
 | AA8 | Primary debut/relisting notices | external |
 | AA9 | Human release-gate approval | human |
 | AA10 | Push decision | human |
+
+## Next 10 (AA1–AA10) — round 11, 2026-11-29
+
+| # | Task | Status |
+|---|---|---|
+| AA1 | Verify admission feed re-pin to 855013e7 | done — parallel `a8f1014` had already regenerated sessions feed (+5 rows) identically; my independent regen produced zero diff; all 5 promoted dates now VERIFIED_OPEN in feed |
+| AA2 | Admission rerun on extended calendar | done — **A 213,022→213,051 (+29)**, C 124,319→124,290 (−29), B/D unchanged; 29 chukul rows on promoted dates moved C→A_VERIFIED_PENDING_RELEASE; admitted still 0 |
+| AA3 | Release-gate request rebind | done — request sha `40991066` bound to new tier report (parallel `24ccde6`/`a8f1014` + verified locally) |
+| AA4 | Fix sources-manifest gap | done — merged `nepse_official_price_volume_history` extract entry (sha-verified); test_security_master_admission 6/6 OK |
+| AA5 | Full suite | 156 tests, 2 failures → fixed by AA4; rerun pending parallel floorsheet_mismatch_basis additions |
+| AA6 | Residual floorsheet mismatch classification | in flight (parallel) — `tools/floorsheet_mismatch_basis_classification.py` untracked |
+| AA7 | ShareHub FAIL-72 backfill | in flight (parallel) |
+| AA8 | Official OHLC backfill / debut notices | external |
+| AA9 | Human release-gate approval | human |
+| AA10 | Push decision | human |
