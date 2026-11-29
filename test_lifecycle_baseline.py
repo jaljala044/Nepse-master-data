@@ -200,7 +200,7 @@ class LifecycleBaselineTests(unittest.TestCase):
         self.assertEqual(report["errors"], [])
         self.assertEqual(report["counts"]["lifecycle_verified"], 202)
         self.assertEqual(report["counts"]["lifecycle_unverified"], 79)
-        self.assertEqual(report["counts"]["calendar_rows"], 4120)
+        self.assertEqual(report["counts"]["calendar_rows"], 6964)
         self.assertEqual(report["admission"]["admitted_records"], 0)
         self.assertEqual(report["admission"]["status"], "BLOCKED_PENDING_INDEPENDENT_REVIEW")
 

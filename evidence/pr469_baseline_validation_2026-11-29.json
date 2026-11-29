@@ -6,13 +6,13 @@
   },
   "baseline_id": "pr469-p4114-evidence-integration-2026-11-29",
   "counts": {
-    "calendar_rows": 4120,
+    "calendar_rows": 6964,
     "calendar_status": {
-      "project_accepted_open": 237,
+      "project_accepted_open": 1,
       "verified_closed": 490,
       "verified_exceptional_closed": 1,
       "verified_exceptional_open": 2,
-      "verified_open": 3390
+      "verified_open": 6470
     },
     "chukul_symbol_payloads": 281,
     "event_rows": 127,
@@ -26,7 +26,7 @@
   "errors": [],
   "upstream": {
     "base_commit": "2024592d33ad01f44fb9b3e75b7f75534d2942bf",
-    "head_commit": "aba4c73d6603fd2e33dbd8212173a683e245a4c9",
+    "head_commit": "13127481e9fdc3b504c40e3e2fa78bce48490e47",
     "head_ref": "p4114/2024-post-boundary-lifecycle-cohort",
     "merge_state_at_capture": "open_development_branch_not_merged",
     "pull_request": 469,
