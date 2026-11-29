@@ -1,0 +1,31 @@
+{
+ "kind": "non_session_coverage_decomposition",
+ "stamp": "2026-11-29",
+ "input": "reports/coverage_by_date.csv (post chukul-NPT fix) x sessions feed",
+ "non_session_coverage_dates": 400,
+ "classes": {
+  "SHARESANSAR_SMC_PHANTOM": {
+   "dates": 322,
+   "note": "sharesansar+smc_ohlcv rows only; same fabricated non-session surface already quantified (79,430 candidate rows)"
+  },
+  "ZEUTON_ONLY_PRE_CALENDAR": {
+   "dates": 169,
+   "year_range": "1995-07\u21922009",
+   "note": "all pre-2012; zeuton archive predates HF-index calendar start (1997-07); zero zeuton-only dates >=2012 -> zeuton clean on verified sessions"
+  },
+  "CHUKUL_PHANTOM": {
+   "dates": [
+    "2015-02-19",
+    "2015-12-04",
+    "2015-12-25",
+    "2019-03-09",
+    "2021-03-08"
+   ],
+   "note": "exactly the 5 adjudicated chukul phantom dates; rows already Tier D"
+  },
+  "SMC_ZEUTON_MIXED": {
+   "dates": 4
+  }
+ },
+ "admitted_records": 0
+}
