@@ -31,3 +31,17 @@ candidate surface upstream of adjudication and prevents phantom bars
 from ever reaching consumers. Recommend adopting `--require-open-session`
 on the next canonical feed regeneration (pipeline-owner decision;
 canonical `evidence/` untouched by this variant run).
+
+## Post-variant verification (row-level)
+
+Diffed canonical vs filtered source extracts key-by-key:
+
+- chukul: 390 dropped = exactly the 5 adjudicated phantom dates
+  (2015-02-19:59, 2015-12-04:54, 2015-12-25:53, 2019-03-09:87,
+  2021-03-08:137). **0 rows dropped on VERIFIED_OPEN days.**
+- sharesansar: 79,430 dropped = 55,338 NOT_IN_CAL + 24,092
+  VERIFIED_CLOSED — matches `non_session_candidate_audit` exactly.
+  **0 rows dropped on open days.**
+
+The filter is provably lossless for session data; adoption on the next
+canonical regeneration is safe.
