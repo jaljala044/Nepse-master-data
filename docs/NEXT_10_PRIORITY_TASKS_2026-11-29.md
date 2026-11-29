@@ -316,7 +316,7 @@ Parallel evidence work landed alongside the T/U rounds:
 | Z2 | Patch `kaggle_floorsheet_ohlcv_reconciliation.py` to select first/last by Transact. No.; regen evidence | done — zeuton hlc_exact 353,654 / vol_match 339,288; chukul 203,583 |
 | Z3 | Update X4 conclusion in priority doc | this commit |
 | Z4 | Commit parallel-stream ledger_anomaly repair candidates + FAIL-72 verification pack + new test | this commit |
-| Z5 | Residual zeuton/chukul floorsheet mismatches (31,816 / 9,733) → price-basis vs genuine error classification | pending |
+| Z5 | Residual zeuton/chukul floorsheet mismatches → price-basis vs genuine error classification | done — `tools/floorsheet_mismatch_basis_classification.py`: 41,549 rows → 33,500 PRICE_BASIS_CONSTANT_RATIO (volume-corroborated, stable archive/fs close ratio = adjusted-price hypothesis), 3,125 GENUINE_ANOMALY (concentrated: CIT 218, NBF1 196, NTC 181, HDL 172, HIDCL 154 — warrant/preference classes + corporate-action names), 4,915 SESSION_UNCONFIRMED, 9 NONPOSITIVE |
 | Z6 | Close-price settlement evidence for h/l-corroborated keys | external |
 | Z7 | Official historical OHLC backfill | external |
 | Z8 | Primary debut/relisting notices | external |
@@ -335,3 +335,18 @@ Action needed: re-run `tools/build_security_master.py` to regenerate
 feeds + `admission_evidence_manifest` at the new pin, then re-run
 `tools/run_exception_admission.py`. Left for the pipeline owner —
 parallel admission/ShareHub work is in flight.
+
+## Next 10 (AA1–AA10) — round 11, 2026-11-29
+
+| # | Task | Status |
+|---|---|---|
+| AA1 | Z5 residual-mismatch classification | done (see Z5) |
+| AA2 | GENUINE_ANOMALY 3,125 keys → primary OHLC evidence / upstream review | upstream |
+| AA3 | SESSION_UNCONFIRMED 4,915 keys → volume re-check vs contract-vs-share units | pending |
+| AA4 | PRICE_BASIS_CONSTANT_RATIO → identify adjustment factor source (corporate actions / symbol reuse) | pending |
+| AA5 | 21 LEDGER_ANOMALY repair candidates → upstream application | upstream |
+| AA6 | Close-price settlement evidence | external |
+| AA7 | Official historical OHLC backfill | external |
+| AA8 | Primary debut/relisting notices | external |
+| AA9 | Human release-gate approval | human |
+| AA10 | Push decision | human |
