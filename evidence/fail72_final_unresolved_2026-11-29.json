@@ -1,0 +1,135 @@
+{
+ "kind": "fail72_final_unresolved_inventory",
+ "stamp": "2026-11-29",
+ "resolved_52": "chukul+sharehub two-source agreement",
+ "unresolved": [
+  {
+   "symbol": "AHPC",
+   "date": "2010-07-27",
+   "kaggle_class": "NO_FLOORSHEET_FILE",
+   "ledger_ohlc": [
+    "479.0",
+    "470.0",
+    "461.0",
+    "465.0"
+   ]
+  },
+  {
+   "symbol": "AHPC",
+   "date": "2011-01-03",
+   "kaggle_class": "NO_FLOORSHEET_FILE",
+   "ledger_ohlc": [
+    "454.0",
+    "445.0",
+    "440.0",
+    "440.0"
+   ]
+  },
+  {
+   "symbol": "AHPC",
+   "date": "2012-01-19",
+   "kaggle_class": "NO_FLOORSHEET_FILE",
+   "ledger_ohlc": [
+    "305.0",
+    "301.0",
+    "300.0",
+    "301.0"
+   ]
+  },
+  {
+   "symbol": "AHPC",
+   "date": "2012-12-12",
+   "kaggle_class": "NO_FLOORSHEET_FILE",
+   "ledger_ohlc": [
+    "312.0",
+    "332.0",
+    "314.0",
+    "329.0"
+   ]
+  },
+  {
+   "symbol": "AHPC",
+   "date": "2018-11-06",
+   "kaggle_class": "MULTI_FIELD_OUT_OF_RANGE_REVIEW",
+   "ledger_ohlc": [
+    "128.0",
+    "123.0",
+    "123.0",
+    "125.0"
+   ]
+  },
+  {
+   "symbol": "API",
+   "date": "2016-09-03",
+   "kaggle_class": "NO_FLOORSHEET_FILE",
+   "ledger_ohlc": [
+    "605.0",
+    "647.0",
+    "617.0",
+    "630.0"
+   ]
+  },
+  {
+   "symbol": "API",
+   "date": "2018-11-06",
+   "kaggle_class": "MULTI_FIELD_OUT_OF_RANGE_REVIEW",
+   "ledger_ohlc": [
+    "176.0",
+    "179.0",
+    "176.0",
+    "181.0"
+   ]
+  },
+  {
+   "symbol": "HIDCL",
+   "date": "2018-11-06",
+   "kaggle_class": "MULTI_FIELD_OUT_OF_RANGE_REVIEW",
+   "ledger_ohlc": [
+    "160.0",
+    "158.0",
+    "158.0",
+    "161.0"
+   ]
+  },
+  {
+   "symbol": "MERO",
+   "date": "2017-05-18",
+   "kaggle_class": "MULTI_FIELD_OUT_OF_RANGE_REVIEW",
+   "ledger_ohlc": [
+    "2109.0",
+    "2319.0",
+    "2151.0",
+    "2319.0"
+   ]
+  },
+  {
+   "symbol": "MERO",
+   "date": "2017-06-18",
+   "kaggle_class": "MULTI_FIELD_OUT_OF_RANGE_REVIEW",
+   "ledger_ohlc": [
+    "2400.0",
+    "2399.0",
+    "2338.0",
+    "2340.0"
+   ]
+  },
+  {
+   "symbol": "MERO",
+   "date": "2017-08-31",
+   "kaggle_class": "NO_FLOORSHEET_FILE",
+   "ledger_ohlc": [
+    "2346.0",
+    "2344.0",
+    "2325.0",
+    "2325.0"
+   ]
+  }
+ ],
+ "unresolved_count": 11,
+ "breakdown": {
+  "NO_FLOORSHEET_FILE_pre2014": 6,
+  "MULTI_FIELD_ZEUTON_REPLICA": 5
+ },
+ "note": "52 resolved via two-source agreement; 9 OPEN_ARTIFACT_FS_CORROBORATES_HLC (floorsheet bounds confirm open artifact, h/l/c plausible); 11 remain without any valid OHLCV source. All evidence-only.",
+ "admitted_records": 0
+}

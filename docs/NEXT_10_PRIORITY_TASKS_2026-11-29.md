@@ -232,3 +232,18 @@ Parallel evidence work landed alongside the T/U rounds:
 | X8 | Official historical OHLC backfill | external |
 | X9 | Human release-gate approval | human |
 | X10 | Push decision | human |
+
+## Next 10 (X1–X10) — round 8, 2026-11-29
+
+| # | Task | Status |
+|---|---|---|
+| X1 | Consolidated calendar-gap final adjudication | done — `evidence/calendar_gap_final_adjudication_2026-11-29.json`: 5 real missing sessions (HF index + chukul + floorsheet for 2016-09-04) vs 5 chukul phantom dates (387 rows) |
+| X2 | FAIL-72 final unresolved inventory | done — `evidence/fail72_final_unresolved_2026-11-29.json`: 52 resolved / 9 open-artifact-fs-corroborated / 11 with no valid OHLCV source |
+| X3 | Chukul phantom-date ingest-filter spec for upstream | done — `docs/CHUKUL_PHANTOM_DATE_INGEST_FILTER_2026-11-29.md` |
+| X4 | Kaggle-vs-bars OHLCV reconciliation | in flight (parallel) — `tools/kaggle_floorsheet_ohlcv_reconciliation.py`, 50k+ rows staged |
+| X5 | Pre-2014-05 floorsheet source | external — none exists locally |
+| X6 | Official historical OHLC backfill | external |
+| X7 | Primary debut/relisting notices | external |
+| X8 | Human release-gate approval | human |
+| X9 | Upstream repair application | upstream |
+| X10 | Push decision | human |

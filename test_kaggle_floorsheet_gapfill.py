@@ -80,3 +80,23 @@ class KaggleScrapeGapsTest(unittest.TestCase):
         self.assertEqual(d["post_coverage_dates_without_file"], 32)
         self.assertTrue(d["all_verified_open"])
         self.assertTrue(all(v > 0 for v in d["zeuton_rows_per_date"].values()))
+
+
+class CalendarGapFinalTest(unittest.TestCase):
+    def test_adjudication(self):
+        d = json.loads(
+            (ROOT / "evidence" /
+             "calendar_gap_final_adjudication_2026-11-29.json").read_text())
+        self.assertEqual(len(d["real_missing_sessions"]), 5)
+        self.assertEqual(len(d["phantom_chukul_dates"]), 5)
+        self.assertEqual(d["phantom_rows"], 387)
+        self.assertEqual(d["admitted_records"], 0)
+
+
+class Fail72FinalTest(unittest.TestCase):
+    def test_unresolved(self):
+        d = json.loads(
+            (ROOT / "evidence" /
+             "fail72_final_unresolved_2026-11-29.json").read_text())
+        self.assertEqual(d["unresolved_count"], 11)
+        self.assertEqual(d["admitted_records"], 0)
