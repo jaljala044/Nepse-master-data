@@ -1,0 +1,203 @@
+"""Build the consolidated security identity/lifecycle master and the
+derived admission-evidence feeds consumed by master_admission.
+
+Reads the pinned PR #469 baseline through lifecycle_baseline (fail-closed)
+plus the local OHLCV exception ledger, and emits:
+
+- evidence/security_identity_lifecycle_master_<date>.csv  (P3 master)
+- evidence/admission_evidence_<kind>_<date>.csv            (4 feeds)
+- evidence/admission_evidence_manifest_<date>.json         (source pins)
+
+Everything emitted is derived research data. Nothing is admitted, no raw
+source is mutated, and unverified lifecycle rows are simply absent from the
+lifecycle feed so they classify as Tier C rather than malformed evidence.
+The repeats feed is intentionally empty: the 196,784-pair repeat inventory
+lives in an upstream scanner artifact that is not joined here; absence of a
+match must not be read as clearance.
+"""
+import argparse
+import csv
+import hashlib
+import io
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+import lifecycle_baseline
+from master_admission import read_csv
+
+LEDGER = "evidence/ohlcv_exception_recovery_ledger_2026-11-28.csv"
+AS_OF = "2026-11-29T00:00:00+00:00"
+CAPTURED = "2026-11-28T00:00:00+00:00"
+AVAILABLE = "2026-11-28T01:00:00+00:00"
+SESSION_STATUS = {
+    "verified_open": "VERIFIED_OPEN",
+    "verified_exceptional_open": "VERIFIED_EXCEPTIONAL_OPEN",
+    "verified_closed": "VERIFIED_CLOSED",
+    "verified_exceptional_closed": "VERIFIED_EXCEPTIONAL_CLOSED",
+    "project_accepted_open": "PROJECT_ACCEPTED_OPEN",
+}
+EVIDENCE_KINDS = ("lifecycle", "sessions", "exceptions", "repeats")
+
+
+def write_csv(path, fields, rows):
+    out = io.StringIO()
+    w = csv.DictWriter(out, fieldnames=fields)
+    w.writeheader()
+    w.writerows(rows)
+    path.write_text(out.getvalue())
+    return path.read_bytes()
+
+
+def build(root, stamp):
+    root = Path(root)
+    manifest = lifecycle_baseline.load_manifest(root / "evidence/pr469_baseline_manifest.json")
+    raw = lifecycle_baseline.load_raw(root, manifest)
+    lifecycle = read_csv(raw["lifecycle"])
+    sessions = read_csv(raw["sessions"])
+    events = read_csv(raw["events"])
+    classification = {str(r["id"]): r for r in json.loads(raw["classification_parsed"])}
+
+    life_by_symbol = {r["symbol"]: r for r in lifecycle}
+    first_trade = {r["symbol"]: r["event_date"] for r in events if r["event_type"] == "first_executed_trade"}
+    event_counts = Counter(r["symbol"] for r in events)
+
+    master_fields = [
+        "security_id", "symbol", "isin", "instrument_type", "permitted_to_trade",
+        "active_status", "classification_trading_start_date", "lifecycle_valid_from",
+        "lifecycle_valid_to", "lifecycle_evidence_status", "lifecycle_evidence_uri",
+        "first_executed_trade_date", "lifecycle_event_count",
+    ]
+    master_rows = []
+    for r in sorted(lifecycle, key=lambda x: x["symbol"]):
+        cls = classification.get(r["security_id"], {})
+        master_rows.append({
+            "security_id": r["security_id"], "symbol": r["symbol"],
+            "isin": cls.get("isin", ""), "instrument_type": r["instrument_type"],
+            "permitted_to_trade": cls.get("permittedToTrade", ""),
+            "active_status": (cls.get("instrumentType") or {}).get("activeStatus", ""),
+            "classification_trading_start_date": str(cls.get("tradingStartDate") or "")[:10],
+            "lifecycle_valid_from": r["valid_from"], "lifecycle_valid_to": r["valid_to"],
+            "lifecycle_evidence_status": r["valid_from_evidence_status"],
+            "lifecycle_evidence_uri": r["valid_from_evidence_uri"],
+            "first_executed_trade_date": first_trade.get(r["symbol"], ""),
+            "lifecycle_event_count": event_counts.get(r["symbol"], 0),
+        })
+    master_path = root / f"evidence/security_identity_lifecycle_master_{stamp}.csv"
+    master_bytes = write_csv(master_path, master_fields, master_rows)
+
+    integrated = manifest.get("integrated_at_utc", AS_OF)
+    life_rows = [{
+        "security_id": r["security_id"], "symbol": r["symbol"],
+        "instrument_type": "Equity", "status": "TRADING", "review_status": "VERIFIED",
+        "effective_from": r["valid_from"], "effective_to": r["valid_to"],
+        "available_at": integrated, "evidence_ref": r["valid_from_evidence_uri"],
+    } for r in lifecycle if r["valid_from"]]
+    sess_rows = [{
+        "trade_date": r["date"], "status": SESSION_STATUS[r["status"]],
+        "available_at": r.get("verified_at_utc") or r.get("retrieved_at_utc") or integrated,
+        "evidence_ref": r.get("evidence_uri", ""),
+    } for r in sessions]
+
+    ledger = list(csv.DictReader((root / LEDGER).open(newline="", encoding="utf-8-sig")))
+    exc_rows = []
+    sid_by_symbol = {r["symbol"]: r["security_id"] for r in lifecycle}
+    for r in ledger:
+        exc_rows.append({
+            "symbol": r["symbol"], "trade_date": r["date"], "security_id": sid_by_symbol.get(r["symbol"], ""),
+            "available_at": AVAILABLE, "evidence_ref": LEDGER,
+        })
+
+    feeds = {
+        "lifecycle": (["security_id","symbol","instrument_type","status","review_status","effective_from","effective_to","available_at","evidence_ref"], life_rows),
+        "sessions": (["trade_date","status","available_at","evidence_ref"], sess_rows),
+        "exceptions": (["symbol","trade_date","security_id","available_at","evidence_ref"], exc_rows),
+        "repeats": (["symbol","trade_date","security_id","available_at","evidence_ref"], []),
+    }
+    evidence_manifest = {}
+    for kind, (fields, rows) in feeds.items():
+        path = root / f"evidence/admission_evidence_{kind}_{stamp}.csv"
+        data = write_csv(path, fields, rows)
+        evidence_manifest[kind] = {
+            "local_path": path.relative_to(root).as_posix(),
+            "sha256": hashlib.sha256(data).hexdigest(),
+            "commit": manifest["upstream"]["head_commit"],
+            "repository": manifest["upstream"]["repository"],
+            "source_path": f"derived:{path.name}",
+        }
+
+    SS_DIR = root / "data/staging/sharesansar_history"
+    SS_CAPTURED = "2026-11-29T00:00:00+00:00"
+    SS_AVAILABLE = "2026-11-29T01:00:00+00:00"
+    cand_rows = []
+    for i, r in enumerate(ledger, start=1):
+        cand_rows.append({
+            "candidate_set": "exception_ledger", "security_id": sid_by_symbol.get(r["symbol"], ""),
+            "symbol": r["symbol"], "trade_date": r["date"], "price_basis": "raw",
+            "open": r["open"], "high": r["high"], "low": r["low"], "close": r["close"],
+            "volume": "", "source_id": "exception_ledger_2026-11-28", "source_record": str(i),
+            "captured_at": CAPTURED, "available_at": AVAILABLE,
+            "provenance_ref": f"{r['source_blob_sha256']}:{r['source_line']}",
+        })
+    ss_start = len(cand_rows) + 1
+    for path in sorted(SS_DIR.glob("*.json")):
+        symbol = path.stem
+        blob = hashlib.sha256(path.read_bytes()).hexdigest()
+        doc = json.loads(path.read_text())
+        cols = doc["cols"]
+        idx = {c: n for n, c in enumerate(cols)}
+        for n, row in enumerate(doc["rows"], start=ss_start):
+            ss_start += 1
+            cand_rows.append({
+                "candidate_set": "sharesansar_history", "security_id": sid_by_symbol.get(symbol, ""),
+                "symbol": symbol, "trade_date": row[idx["d"]], "price_basis": "raw",
+                "open": row[idx["o"]], "high": row[idx["h"]], "low": row[idx["l"]],
+                "close": row[idx["c"]], "volume": row[idx["vol"]],
+                "source_id": "sharesansar_history_2026-11-29", "source_record": str(n),
+                "captured_at": SS_CAPTURED, "available_at": SS_AVAILABLE,
+                "provenance_ref": f"{blob}:{symbol}.json",
+            })
+
+    cand_path = root / f"evidence/admission_candidates_{stamp}.csv"
+    cand_fields = ["candidate_set","security_id","symbol","trade_date","price_basis","open","high","low","close","volume","source_id","source_record","captured_at","available_at","provenance_ref"]
+    cand_bytes = write_csv(cand_path, cand_fields, cand_rows)
+    pin = {"local_path": cand_path.relative_to(root).as_posix(),
+           "sha256": hashlib.sha256(cand_bytes).hexdigest(),
+           "commit": manifest["upstream"]["head_commit"],
+           "repository": manifest["upstream"]["repository"],
+           "source_path": f"derived:{cand_path.name}"}
+    sources_manifest = {
+        "exception_ledger_2026-11-28": dict(pin, source_path="derived:ohlcv_exception_recovery_ledger_2026-11-28.csv+admission_candidates"),
+        "sharesansar_history_2026-11-29": dict(pin, repository="OmitNomis/ShareSansarScraper",
+            commit="e627168ffb4a9dfd1a56651030140d94baf75422",
+            source_path="derived:data/staging/sharesansar_history/*.json"),
+    }
+    src_manifest_path = root / f"evidence/exception_admission_sources_{stamp}.json"
+    src_manifest_path.write_text(json.dumps(sources_manifest, indent=2) + "\n")
+    ev_manifest_path = root / f"evidence/admission_evidence_manifest_{stamp}.json"
+    ev_manifest_path.write_text(json.dumps(evidence_manifest, indent=2) + "\n")
+
+    return {
+        "master": str(master_path.relative_to(root)), "master_rows": len(master_rows),
+        "master_sha256": hashlib.sha256(master_bytes).hexdigest(),
+        "evidence_manifest": str(ev_manifest_path.relative_to(root)),
+        "feeds": {k: len(v[1]) for k, v in feeds.items()},
+        "candidates": str(cand_path.relative_to(root)), "candidate_rows": len(cand_rows),
+        "sources_manifest": str(src_manifest_path.relative_to(root)),
+        "unjoined_repeats_inventory": True,
+    }
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--root", type=Path, default=Path("."))
+    p.add_argument("--stamp", default="2026-11-29")
+    a = p.parse_args()
+    print(json.dumps(build(a.root, a.stamp), indent=2))
+
+
+if __name__ == "__main__":
+    main()

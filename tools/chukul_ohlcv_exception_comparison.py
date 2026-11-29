@@ -26,13 +26,23 @@ def npt_date(ts):
 
 
 def load_symbol(path):
+    import math
     raw = path.read_bytes()
     doc = json.loads(raw)
     bars = {}
     times = doc.get("t", [])
+    if not isinstance(times, list):
+        times = []
+    columns = {k: doc[k] for k in ("o", "h", "l", "c", "vol", "amt")
+               if isinstance(doc.get(k), list)}
     for i, ts in enumerate(times):
-        d = npt_date(ts)
-        bars[d] = {k: doc[k][i] for k in ("o", "h", "l", "c", "vol", "amt") if k in doc and i < len(doc[k])}
+        if not isinstance(ts, (int, float)) or isinstance(ts, bool) or not math.isfinite(ts):
+            continue
+        try:
+            d = npt_date(ts)
+        except (OverflowError, OSError, ValueError):
+            continue
+        bars[d] = {k: cols[i] for k, cols in columns.items() if i < len(cols)}
     return bars, hashlib.sha256(raw).hexdigest()
 
 
