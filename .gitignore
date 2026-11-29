@@ -15,3 +15,6 @@ logs/
 
 # Session-filtered feed variant (~171MB regenerable via tools/build_security_master.py --require-open-session)
 evidence_nsfilter/
+
+# Regenerable unverified OHLCV partition (~51MB; tools/build_unverified_ohlcv.py)
+unverified/ohlcv/
