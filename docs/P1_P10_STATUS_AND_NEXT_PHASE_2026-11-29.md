@@ -266,3 +266,37 @@ Canonical backlog lives in `docs/NEXT_10_PRIORITY_TASKS_2026-11-29.md`
   specifies the field-level repair path for the systemic
   open=previousClose defect (11 keys repairable now from pinned
   official evidence; 1,318 await the same historical backfill as P1).
+
+## Follow-on results — NEPSE official source dedup + reclassification
+
+The `nepse_official` today-price source (78,565 candidates) initially
+collided with archive rows on ~61k shared business keys: `evaluate()`
+treats same `(security_id, date, basis)` across sources as conflicting
+duplicates, so every overlap key — and therefore the official feed
+itself — landed in Tier D (587,842 reviewed: A=175,323 / B=21,059 /
+C=124,149 / D=267,311).
+
+`tools/run_exception_admission.py` now supersedes archive rows on
+official-covered keys (official = exchange's own data; exception-ledger
+dispute rows always kept; superseded rows remain in the candidate CSVs
+and their agreement evidence in `official_archive_agreement_*.csv`).
+Regenerated classification — **526,348 reviewed** (61,494 superseded),
+`admitted=0`:
+
+| set | A | B | C | D |
+|---|---|---|---|---|
+| exception_ledger (1,329) | 0 | 0 | 0 | 1,329 |
+| sharesansar_history | 46,220 | 21,059 | 535 | 106,234 |
+| chukul_history | 129,103 | 0 | 123,614 | 19,689 |
+| nepse_official | 37,699 | 14,192 | 319 | 26,355 |
+| **total** | **213,022** | **35,251** | **124,468** | **153,607** |
+
+- Tier D dropped 267,311 → 153,607; Tier A recovered to 213,022 and
+  Tier B to 35,251 (21,059 archive + 14,192 official rows, all still on
+  exact-agreement keys — `test_tier_b_official_resolution` passes).
+- Official-feed Tier D is legitimate quarantine: 19,737
+  lifecycle-ineligible, 17,071 outside the 281-equity snapshot
+  (non-equity NEPSE securities), 11,770 repeats-inventory matches,
+  479 invalid OHLCV.
+- Release-gate request regenerated against the new report
+  (`tier_report_sha256 77c16917…`); `apply` still fails closed.

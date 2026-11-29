@@ -69,16 +69,31 @@ class SecurityMasterAdmissionTest(unittest.TestCase):
     def test_admission_remains_zero_hold(self):
         report = self.tiers["report"]
         self.assertEqual(report["admitted"], 0)
-        self.assertEqual(report["reviewed"], len(self.candidates))
+        # Archive rows superseded by the official feed on shared business
+        # keys are counted but not re-classified.
+        superseded = self.tiers.get("official_superseded_archive_rows", 0)
+        self.assertEqual(report["reviewed"], len(self.candidates) - superseded)
         self.assertIn("D_QUARANTINED", report["tiers"])
         # Per-record detail lives in the assignment CSVs; every row must be
         # HOLD-classified (no admitted tier exists) and counts must match.
-        self.assertEqual(len(self.assignments), len(self.candidates))
+        self.assertEqual(len(self.assignments), report["reviewed"])
         tier_counts = {}
         for r in self.assignments:
             self.assertIn(r["tier"], TIERS)
             tier_counts[r["tier"]] = tier_counts.get(r["tier"], 0) + 1
         self.assertEqual(tier_counts, report["tiers"])
+
+    def test_only_ledger_keys_may_duplicate_across_sources(self):
+        # The official feed supersedes archive rows on shared keys, so the
+        # only remaining cross-source duplicates must involve the
+        # exception ledger (dispute records kept on purpose).
+        by_key = {}
+        for r in self.assignments:
+            by_key.setdefault((r["security_id"], r["trade_date"],
+                               r["price_basis"]), []).append(r["candidate_set"])
+        for key, sets in by_key.items():
+            if len(sets) > 1:
+                self.assertIn("exception_ledger", sets, key)
 
 
 if __name__ == "__main__":
