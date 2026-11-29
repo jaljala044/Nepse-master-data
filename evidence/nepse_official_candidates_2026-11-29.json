@@ -1,0 +1,18 @@
+{
+  "kind": "nepse_official_candidates",
+  "stamp": "2026-11-29",
+  "pv_dir": "nepse-elite-ai-scanner-pro/data/evidence/raw/nepse/price-volume-history/2026-11-29",
+  "capture_window": {
+    "start": "2025-11-27",
+    "end": "2026-11-27"
+  },
+  "days": 366,
+  "rows": 78565,
+  "csv": "admission_candidates_nepse_official_2026-11-29.csv",
+  "csv_sha256": "fa114c77419da7fa4fc251d6c3c956d1acfb115e38fffb5281f90dab2c288b66",
+  "source_csv": "admission_source_nepse_official_2026-11-29.csv",
+  "source_csv_sha256": "956fe5474f4ee4658988e66ee35b30aaafc788d620bed57f050f8057b8ab1a12",
+  "sources_manifest": "exception_admission_sources_2026-11-29.json",
+  "admitted_records": 0,
+  "note": "NEPSE today-price primary OHLCV for every captured session; review-only until the release gate approves."
+}

@@ -3,6 +3,7 @@
   "candidates": [
     "evidence/admission_candidates_chukul_history_2026-11-29.csv",
     "evidence/admission_candidates_exception_ledger_2026-11-29.csv",
+    "evidence/admission_candidates_nepse_official_2026-11-29.csv",
     "evidence/admission_candidates_sharesansar_history_2026-11-29.csv"
   ],
   "evidence_manifest": "evidence/admission_evidence_manifest_2026-11-29.json",
@@ -14,13 +15,13 @@
     "NONOPEN_OR_RANGE_CONFLICT": 20
   },
   "report": {
-    "reviewed": 509277,
+    "reviewed": 587842,
     "admitted": 0,
     "tiers": {
-      "C_PARTIALLY_VERIFIED_DEVELOPMENT": 124299,
-      "D_QUARANTINED": 136645,
-      "A_VERIFIED_PENDING_RELEASE": 212943,
-      "B_CROSS_SOURCE_VALIDATED_RESEARCH": 35390
+      "D_QUARANTINED": 267311,
+      "C_PARTIALLY_VERIFIED_DEVELOPMENT": 124149,
+      "A_VERIFIED_PENDING_RELEASE": 175323,
+      "B_CROSS_SOURCE_VALIDATED_RESEARCH": 21059
     },
     "record_detail": "per-record tier+reasons live in admission_tier_assignments_<set>_<stamp>.csv; every record keeps status HOLD and price_basis is carried per row"
   }
