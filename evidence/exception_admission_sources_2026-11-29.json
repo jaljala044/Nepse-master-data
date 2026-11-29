@@ -2,7 +2,7 @@
   "exception_ledger_2026-11-28": {
     "local_path": "evidence/admission_source_exception_ledger_2026-11-29.csv",
     "sha256": "66a11a91e8656eecc3b75e1269ec0da339ad3f9d5a9cf90111fa4f1843367019",
-    "commit": "8a15052dd2bf5f30463e588a1fa9f16fc50672bd",
+    "commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
     "repository": "jaljala044/nepse-elite-ai-scanner-pro",
     "source_path": "derived:evidence/ohlcv_exception_recovery_ledger_2026-11-28.csv"
   },
@@ -12,5 +12,12 @@
     "commit": "e627168ffb4a9dfd1a56651030140d94baf75422",
     "repository": "OmitNomis/ShareSansarScraper",
     "source_path": "derived:data/staging/sharesansar_history/*.json"
+  },
+  "chukul_historydata_2026-11-29": {
+    "local_path": "evidence/admission_source_chukul_2026-11-29.csv",
+    "sha256": "9016a1e923bd59452406009b50fb37108b56d4c7a2845c4313adb0e025dc4dd8",
+    "commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+    "repository": "jaljala044/nepse-elite-ai-scanner-pro",
+    "source_path": "derived:data/evidence/raw/chukul/historydata/2026-11-29/symbols/*.json"
   }
 }

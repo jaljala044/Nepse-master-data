@@ -271,9 +271,18 @@ def build(root, stamp, out_dir="evidence", include_chukul=False, repeat_candidat
                     "provenance_ref": prov,
                 })
 
-    cand_path = out / f"admission_candidates_{stamp}.csv"
+    # Candidates are written per candidate_set so no single artifact
+    # exceeds the git host's 100 MB file limit; consumers glob
+    # admission_candidates_*_<stamp>.csv.
     cand_fields = ["candidate_set","security_id","symbol","trade_date","price_basis","open","high","low","close","volume","source_id","source_record","captured_at","available_at","provenance_ref"]
-    cand_bytes = write_csv(cand_path, cand_fields, cand_rows)
+    cand_paths = []
+    for cand_set in ("exception_ledger", "sharesansar_history", "chukul_history"):
+        subset = [r for r in cand_rows if r["candidate_set"] == cand_set]
+        if not subset:
+            continue
+        cand_path = out / f"admission_candidates_{cand_set}_{stamp}.csv"
+        write_csv(cand_path, cand_fields, subset)
+        cand_paths.append(cand_path.relative_to(root).as_posix())
 
     exc_src_path = out / f"admission_source_exception_ledger_{stamp}.csv"
     exc_src_bytes = write_csv(exc_src_path, source_fields, exc_source_rows)
@@ -316,7 +325,7 @@ def build(root, stamp, out_dir="evidence", include_chukul=False, repeat_candidat
         "master_sha256": hashlib.sha256(master_bytes).hexdigest(),
         "evidence_manifest": str(ev_manifest_path.relative_to(root)),
         "feeds": {k: len(v[1]) for k, v in feeds.items()},
-        "candidates": str(cand_path.relative_to(root)), "candidate_rows": len(cand_rows),
+        "candidates": cand_paths, "candidate_rows": len(cand_rows),
         "source_extracts": {"exception_ledger": len(exc_source_rows), "sharesansar_history": len(ss_source_rows), "chukul_history": len(ch_source_rows)},
         "chukul_payloads_skipped": chukul_skipped,
         "sources_manifest": str(src_manifest_path.relative_to(root)),

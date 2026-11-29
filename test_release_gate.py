@@ -75,6 +75,47 @@ class ReleaseGateTests(unittest.TestCase):
         self._approve(request, reviewer="")
         self.assertEqual(release_gate.apply_gate(self.root, "t")["admitted"], 0)
 
+    def test_aggregate_tiers_uses_bound_assignments(self):
+        # Aggregate-only tiers doc (no records) + per-set assignment CSV:
+        # the request must bind the assignment file and apply derives
+        # tier-A keys from it.
+        import csv, io
+        tiers = {"report": {"reviewed": 2, "admitted": 0,
+                            "tiers": {"A_VERIFIED_PENDING_RELEASE": 1, "D_QUARANTINED": 1}}}
+        self.tiers_path.write_text(json.dumps(tiers))
+        assign = self.root / "evidence" / "admission_tier_assignments_set_t.csv"
+        buf = io.StringIO()
+        w = csv.writer(buf)
+        w.writerow(["candidate_set", "symbol", "trade_date", "security_id",
+                    "price_basis", "tier", "reasons"])
+        w.writerow(["set", "AAA", "2020-01-01", "sid-1", "raw",
+                    "A_VERIFIED_PENDING_RELEASE", ""])
+        w.writerow(["set", "BBB", "2020-01-02", "sid-2", "raw",
+                    "D_QUARANTINED", "invalid_ohlcv"])
+        assign.write_text(buf.getvalue())
+        request = self._request()
+        self.assertEqual(len(request["tier_assignments"]), 1)
+        self._approve(request)
+        result = release_gate.apply_gate(self.root, "t")
+        self.assertEqual(result["admitted"], 1)
+        out = json.loads((self.root / "evidence" / "release_admission_t.json").read_text())
+        self.assertEqual(out["keys"], [["sid-1", "2020-01-01", "raw"]])
+
+    def test_tampered_assignment_rejected(self):
+        import csv, io
+        tiers = {"report": {"reviewed": 1, "admitted": 0,
+                            "tiers": {"A_VERIFIED_PENDING_RELEASE": 1}}}
+        self.tiers_path.write_text(json.dumps(tiers))
+        assign = self.root / "evidence" / "admission_tier_assignments_set_t.csv"
+        assign.write_text("candidate_set,symbol,trade_date,security_id,price_basis,tier,reasons\n"
+                          "set,AAA,2020-01-01,sid-1,raw,A_VERIFIED_PENDING_RELEASE,\n")
+        request = self._request()
+        self._approve(request)
+        assign.write_text(assign.read_text() + "set,CCC,2020-01-03,sid-3,raw,A_VERIFIED_PENDING_RELEASE,\n")
+        result = release_gate.apply_gate(self.root, "t")
+        self.assertEqual(result["admitted"], 0)
+        self.assertTrue(any("assignment_hash_mismatch" in e for e in result["errors"]))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,5 +1,6 @@
 """Integrity checks for the P115 security-master / admission-evidence build."""
 import csv
+import glob
 import hashlib
 import io
 import json
@@ -8,6 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 STAMP = "2026-11-29"
+TIERS = {"A_VERIFIED_PENDING_RELEASE", "B_CROSS_SOURCE_VALIDATED_RESEARCH",
+         "C_PARTIALLY_VERIFIED_DEVELOPMENT", "D_QUARANTINED"}
 
 
 def rows(path):
@@ -18,7 +21,14 @@ class SecurityMasterAdmissionTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.master = rows(ROOT / f"evidence/security_identity_lifecycle_master_{STAMP}.csv")
-        cls.candidates = rows(ROOT / f"evidence/admission_candidates_{STAMP}.csv")
+        cls.cand_paths = sorted(glob.glob(str(ROOT / f"evidence/admission_candidates_*_{STAMP}.csv")))
+        cls.candidates = []
+        for p in cls.cand_paths:
+            cls.candidates.extend(rows(Path(p)))
+        cls.assign_paths = sorted(glob.glob(str(ROOT / f"evidence/admission_tier_assignments_*_{STAMP}.csv")))
+        cls.assignments = []
+        for p in cls.assign_paths:
+            cls.assignments.extend(rows(Path(p)))
         cls.sources = json.loads((ROOT / f"evidence/exception_admission_sources_{STAMP}.json").read_text())
         cls.tiers = json.loads((ROOT / f"evidence/exception_admission_tiers_{STAMP}.json").read_text())
 
@@ -28,9 +38,9 @@ class SecurityMasterAdmissionTest(unittest.TestCase):
         self.assertEqual(len({r["security_id"] for r in self.master}), 281)
 
     def test_sources_do_not_self_reference_candidates(self):
-        cand_path = f"evidence/admission_candidates_{STAMP}.csv"
+        cand_paths = {Path(p).relative_to(ROOT).as_posix() for p in self.cand_paths}
         for sid, entry in self.sources.items():
-            self.assertNotEqual(entry["local_path"], cand_path, sid)
+            self.assertNotIn(entry["local_path"], cand_paths, sid)
             data = (ROOT / entry["local_path"]).read_bytes()
             self.assertEqual(hashlib.sha256(data).hexdigest(), entry["sha256"], sid)
             self.assertEqual(len(entry["commit"]), 40)
@@ -60,9 +70,15 @@ class SecurityMasterAdmissionTest(unittest.TestCase):
         report = self.tiers["report"]
         self.assertEqual(report["admitted"], 0)
         self.assertEqual(report["reviewed"], len(self.candidates))
-        for rec in report["records"]:
-            self.assertEqual(rec["status"], "HOLD")
         self.assertIn("D_QUARANTINED", report["tiers"])
+        # Per-record detail lives in the assignment CSVs; every row must be
+        # HOLD-classified (no admitted tier exists) and counts must match.
+        self.assertEqual(len(self.assignments), len(self.candidates))
+        tier_counts = {}
+        for r in self.assignments:
+            self.assertIn(r["tier"], TIERS)
+            tier_counts[r["tier"]] = tier_counts.get(r["tier"], 0) + 1
+        self.assertEqual(tier_counts, report["tiers"])
 
 
 if __name__ == "__main__":

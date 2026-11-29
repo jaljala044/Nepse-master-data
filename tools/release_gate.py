@@ -18,6 +18,7 @@ This tool never admits on its own; it only mechanically verifies a
 recorded human decision. No source data is mutated.
 """
 import argparse
+import csv
 import hashlib
 import json
 from datetime import datetime, timezone
@@ -37,15 +38,28 @@ def latest_request(root):
     return reqs[-1] if reqs else None
 
 
+def _report(tiers):
+    """Accept both the bare report shape and the wrapped tiers document."""
+    return tiers.get("report", tiers) if isinstance(tiers, dict) else {}
+
+
 def build_request(tiers_path, stamp):
     tiers_path = Path(tiers_path)
-    report = json.loads(tiers_path.read_text())
+    tiers = json.loads(tiers_path.read_text())
+    report = _report(tiers)
+    # Per-record tier detail lives in the per-set assignment CSVs when the
+    # tiers document is aggregate-only; bind them so `apply` can derive
+    # admissible keys without trusting unpinned files.
+    assignments = []
+    for p in sorted(tiers_path.parent.glob("admission_tier_assignments_*.csv")):
+        assignments.append({"name": p.name, "sha256": sha256(p)})
     request = {
         "schema_version": 1,
         "kind": "release_gate_request",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "tier_report": tiers_path.name,
         "tier_report_sha256": sha256(tiers_path),
+        "tier_assignments": assignments,
         "scope": {
             "records_reviewed": report.get("reviewed"),
             "tier_counts": report.get("tiers"),
@@ -92,6 +106,33 @@ def verify_approval(approval_path, request):
     return errors, approval
 
 
+def _admissible_keys(root, request, report):
+    """Return (keys, errors). Fail-closed: any defect -> errors, no keys."""
+    records = report.get("records")
+    if records is not None:
+        return ([r["key"] for r in records if r.get("tier") == TIER_A], [])
+    assignments = request.get("tier_assignments") or []
+    if not assignments:
+        return [], ["no_tier_assignments_bound"]
+    keys = []
+    for entry in assignments:
+        name = entry.get("name")
+        if not name:
+            return [], ["assignment_entry_missing_name"]
+        path = Path(root) / "evidence" / name
+        try:
+            if sha256(path) != entry.get("sha256"):
+                return [], [f"assignment_hash_mismatch:{name}"]
+        except OSError:
+            return [], [f"assignment_unreadable:{name}"]
+        with path.open(newline="", encoding="utf-8-sig") as f:
+            for row in csv.DictReader(f):
+                if row.get("tier") == TIER_A:
+                    keys.append([row["security_id"], row["trade_date"],
+                                 row.get("price_basis") or "raw"])
+    return keys, []
+
+
 def apply_gate(root, stamp):
     root = Path(root)
     req_path = latest_request(root)
@@ -104,7 +145,10 @@ def apply_gate(root, stamp):
     if errors:
         return {"admitted": 0, "errors": errors, "request": req_path.name}
     tiers = json.loads(tiers_path.read_text())
-    keys = [r["key"] for r in tiers.get("records", []) if r.get("tier") == TIER_A]
+    report = _report(tiers)
+    keys, key_errors = _admissible_keys(root, request, report)
+    if key_errors:
+        return {"admitted": 0, "errors": key_errors, "request": req_path.name}
     report = {
         "schema_version": 1,
         "kind": "release_admission",

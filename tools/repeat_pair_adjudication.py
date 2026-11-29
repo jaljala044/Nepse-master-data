@@ -17,7 +17,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-CANDIDATES = "evidence/admission_candidates_2026-11-29.csv"
+CANDIDATES_GLOB = "admission_candidates_*_{stamp}.csv"
 SESSIONS = "evidence/admission_evidence_sessions_2026-11-29.csv"
 MASTER = "evidence/security_identity_lifecycle_master_2026-11-29.csv"
 OUT_FIELDS = ["symbol", "security_id", "previous_date", "current_date",
@@ -55,12 +55,16 @@ def run(root, stamp, pairs_path):
 
     # (symbol, date) -> {source_id: set of ohlc tuples}
     pool = {}
-    with (root / CANDIDATES).open(newline="", encoding="utf-8-sig") as f:
-        for r in csv.DictReader(f):
-            if r["price_basis"] != "raw":
-                continue
-            pool.setdefault((r["symbol"], r["trade_date"]), {}).setdefault(
-                r["source_id"], set()).add(ohlc_key(r))
+    cand_files = sorted((root / "evidence").glob(CANDIDATES_GLOB.format(stamp=stamp)))
+    if not cand_files:
+        raise SystemExit(f"no candidate files matching {CANDIDATES_GLOB.format(stamp=stamp)}")
+    for cand_path in cand_files:
+        with cand_path.open(newline="", encoding="utf-8-sig") as f:
+            for r in csv.DictReader(f):
+                if r["price_basis"] != "raw":
+                    continue
+                pool.setdefault((r["symbol"], r["trade_date"]), {}).setdefault(
+                    r["source_id"], set()).add(ohlc_key(r))
 
     verdicts = Counter()
     out_rows = []
@@ -134,7 +138,7 @@ def run(root, stamp, pairs_path):
         "pairs_csv": str(Path(pairs_path)),
         "pairs_sha256": hashlib.sha256(pairs_raw).hexdigest(),
         "pairs_rows": len(out_rows),
-        "candidates": CANDIDATES,
+        "candidates": [p.relative_to(root).as_posix() for p in cand_files],
         "sessions_feed": SESSIONS,
         "verdicts": dict(verdicts),
         "admitted_records": 0,

@@ -1,14 +1,32 @@
 {
   "admissible_tier": "A_VERIFIED_PENDING_RELEASE",
-  "generated_at_utc": "2026-11-29T11:42:22.028786+00:00",
+  "generated_at_utc": "2026-11-29T12:39:05.116996+00:00",
   "instructions": "To approve: create evidence/release_gate_approval.json with request_sha256 equal to tier_report_sha256, decision=APPROVED, reviewer, decided_at (ISO-8601 with timezone), and rationale. Then run: python3 tools/release_gate.py apply --root .",
   "kind": "release_gate_request",
   "schema_version": 1,
   "scope": {
-    "admitted_before_gate": null,
-    "records_reviewed": null,
-    "tier_counts": null
+    "admitted_before_gate": 0,
+    "records_reviewed": 509277,
+    "tier_counts": {
+      "A_VERIFIED_PENDING_RELEASE": 213420,
+      "C_PARTIALLY_VERIFIED_DEVELOPMENT": 159903,
+      "D_QUARANTINED": 135954
+    }
   },
+  "tier_assignments": [
+    {
+      "name": "admission_tier_assignments_chukul_history_2026-11-29.csv",
+      "sha256": "9cda76d671da9a7b584e8a5bb3c1497f925a4fb05bdb57c96da5c3d500c9ec27"
+    },
+    {
+      "name": "admission_tier_assignments_exception_ledger_2026-11-29.csv",
+      "sha256": "65d4792846f7718489259ea9b5645d4be6bffa271ddd158eb45089ec780632f2"
+    },
+    {
+      "name": "admission_tier_assignments_sharesansar_history_2026-11-29.csv",
+      "sha256": "c8533276615f919e5e2c6eb84188f06f2b6eb540266ada3ffa93492abdeefe2a"
+    }
+  ],
   "tier_report": "exception_admission_tiers_2026-11-29.json",
-  "tier_report_sha256": "d840f63da1e86952e7aff129f8f02f3c5423eed28280efb2eb97c8d750523ea7"
+  "tier_report_sha256": "50058b0a5044ab31e934326c5ec2e5c87304ccd36ef5689ed76511931c3744e4"
 }
