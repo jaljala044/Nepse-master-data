@@ -17,7 +17,8 @@ import re
 from pathlib import Path
 
 WINDOW_START = "2016-11-29"
-SRC_DIRS = [Path("data/staging/kaggle_floorsheet/NEPSE_data")]
+SRC_DIRS = [Path("data/staging/kaggle_floorsheet/NEPSE_data"),
+            Path("data/staging/nepse_floorsheet_monthly")]
 SESSIONS_CSV = Path("evidence/admission_evidence_sessions_2026-11-29.csv")
 
 
