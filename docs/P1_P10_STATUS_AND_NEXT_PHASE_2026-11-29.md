@@ -189,9 +189,17 @@ Canonical backlog lives in `docs/NEXT_10_PRIORITY_TASKS_2026-11-29.md`
   openPrice (which includes the pre-open auction) is now pinned per key
   in `evidence/nepse_official_field_resolution_2026-11-29.csv`. The
   remaining 1,318 keys predate the capture window; resolving them needs
-  an official today-price backfill (upstream capture task). No ledger
-  row was modified; keys stay Tier D pending the ATO semantics gate and
-  human review.
+  an official today-price backfill (upstream capture task — the endpoint
+  window starts 2025-11-27, so pre-2025 keys likely need the historical
+  archives instead). No ledger row was modified; keys stay Tier D
+  pending the ATO semantics gate and human review.
+  **Systemic finding**: 1,284/1,329 ledger keys have
+  `open_equals_previous_close=true` and 1,325 `open_outside_range=true`
+  — the open-field anomaly is one systematic misassignment pattern
+  (carried-forward previous close), not 1,329 independent defects. The
+  11 official resolutions confirm the pattern exactly; the same
+  `previous_observed_close` field already in the ledger is the
+  correction candidate for field-level repair upstream.
 - **N9**: Tier B integrity verified — `test_tier_b_official_resolution`
   asserts all 35,390 B rows sit on exact Chukul↔ShareSansar agreement
   keys and none come from the exception ledger.
