@@ -387,7 +387,7 @@ parallel admission/ShareHub work is in flight.
 |---|---|---|
 | AC1 | VOLUME_ONLY adjudication | done (see AB5) |
 | AC2 | GENUINE_CONFLICT 2,386 → upstream review | upstream |
-| AC3 | Large-tail close diffs (>5% rel) inside VOLUME_ONLY → flag for settlement-evidence pass | pending |
+| AC3 | Large-tail close diffs → flag | done — 242 rows >5% rel; dominated by P-suffix preference shares (par/redemption prints, fs_c=100 recurring) → settlement-evidence candidates; `volume_only_large_tail_2026-11-29.json` committed |
 | AC4 | Close-price settlement evidence | external |
 | AC5 | Official historical OHLC backfill | external |
 | AC6 | Primary debut/relisting notices | external |
