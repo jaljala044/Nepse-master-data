@@ -95,7 +95,11 @@ class RepeatUnresolvedNonfloorTest(unittest.TestCase):
         self.assertEqual(d["pairs"], 370)
         self.assertEqual(d["pairs_touching_admitted_tier_a"], [])
         self.assertEqual(d["admitted_records"], 0)
-        self.assertIn("NON_FLOOR_INSTRUMENT_CARRY_FORWARD", d["disposition"])
+        with (EV / "repeat_unresolved_nonfloor_disposition_2026-11-29.csv").open() as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(len(rows), 370)
+        self.assertTrue(all(r["disposition"] == "NON_FLOOR_INSTRUMENT_CARRY_FORWARD"
+                            for r in rows))
 
 
 if __name__ == "__main__":
