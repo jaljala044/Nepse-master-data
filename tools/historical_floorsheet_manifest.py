@@ -17,13 +17,13 @@ import re
 from pathlib import Path
 
 WINDOW_START = "2016-11-29"
-SRC_DIR = Path("data/staging/nepse_historical_floorsheet")
+SRC_DIRS = [Path("data/staging/kaggle_floorsheet/NEPSE_data")]
 SESSIONS_CSV = Path("evidence/admission_evidence_sessions_2026-11-29.csv")
 
 
 def run(root, stamp):
     root = Path(root)
-    src = root / SRC_DIR
+    srcs = [root / d for d in SRC_DIRS]
     sessions = set()
     if SESSIONS_CSV.is_file():
         with (root / SESSIONS_CSV).open(newline="") as f:
@@ -32,9 +32,13 @@ def run(root, stamp):
                     sessions.add(r["trade_date"])
 
     rows = []
-    for path in sorted(src.glob("*/*_floorsheet.csv")):
-        m = re.search(r"(\d{4})_(\d{2})_(\d{2})_floorsheet\.csv$",
-                      path.name)
+    paths = sorted(p for d in srcs if d.is_dir()
+                   for p in d.glob("**/*_floorsheet*.csv"))
+    for path in paths:
+        m = (re.search(r"(\d{4})_(\d{2})_(\d{2})_floorsheet\.csv$",
+                       path.name)
+             or re.search(r"(\d{4})_(\d{2})_(\d{2})_floorsheet_monthly\.csv$",
+                          path.name))
         if not m:
             continue
         day = "-".join(m.groups())
@@ -49,6 +53,10 @@ def run(root, stamp):
 
     in_window = [r for r in rows if r["trade_date"] >= WINDOW_START]
     covered = {r["trade_date"] for r in rows}
+    date_counts = {}
+    for r in rows:
+        date_counts[r["trade_date"]] = date_counts.get(r["trade_date"], 0) + 1
+    dup_dates = sum(1 for c in date_counts.values() if c > 1)
     window_sessions = {d for d in sessions if d >= WINDOW_START}
     overlap = covered & window_sessions
 
@@ -69,6 +77,8 @@ def run(root, stamp):
                       if rows else None,
         "window_start": WINDOW_START,
         "files_in_window": len(in_window),
+        "distinct_dates": len(date_counts),
+        "dates_with_multiple_captures": dup_dates,
         "certified_sessions_in_window": len(window_sessions),
         "window_sessions_with_floorsheet": len(overlap),
         "csv": out_csv.name,
