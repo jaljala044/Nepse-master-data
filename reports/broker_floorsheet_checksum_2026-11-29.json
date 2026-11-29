@@ -451,7 +451,7 @@
   "note": "aggregation checksum only \u2014 broker daily derives from the same floorsheet tape; not independent verification",
   "findings": [
     "18/23 sampled dates checksum-clean (buy==sell==floorsheet qty per symbol)",
-    "2025-08-04: kaggle file is header-only scrape-gap stub; broker daily correctly used higher-precedence HF tape -> not an aggregation error",
+    "2025-08-04: kaggle file is a PARTIAL scrape (8,000 rows / 50 symbols vs ~325 expected); broker daily correctly used higher-precedence HF tape -> not an aggregation error, but kaggle day is incomplete",
     "Small mismatches (NBLD87/NIBD84 debentures, ILBSP): kaggle equity tape omits non-equity symbols present in broker source tape",
     "2026-03-01: 24 symbols differ between kaggle and broker(HF) tapes e.g. SCB fs=13885 vs broker=14211 -> genuine floorsheet-source divergence, review candidate"
   ]
