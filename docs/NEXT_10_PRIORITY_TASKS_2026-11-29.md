@@ -217,3 +217,18 @@ Parallel evidence work landed alongside the T/U rounds:
 | W8 | Human release-gate approval | human |
 | W9 | Upstream repair application (ATO/FAIL/chukul-phantom ingest filter) | upstream |
 | W10 | Push decision | human |
+
+## Next 10 (X1–X10) — round 8, 2026-11-29
+
+| # | Task | Status |
+|---|---|---|
+| X1 | HLC partial-match field breakdown | done — 701/742 are high+low matches (close unverifiable via tape order); effective range corroboration ~807 keys |
+| X2 | Archive-vs-floorsheet volume corroboration | done — `exception_archive_volume_vs_floorsheet`: chukul 812/850, ss 10/11 |
+| X3 | Dispute-concentration analysis | done — mismatches collapse to ~7 symbols (AHPC/SKBBL/SPDL/MERO/API/HIDCL/CHL) = FAIL-72 cluster |
+| X4 | Status/next-phase doc refresh + commit/push | this commit |
+| X5 | Whole-history review of 7 dispute symbols upstream | upstream |
+| X6 | Close-price corroboration via official/settlement source | external |
+| X7 | Pre-2014-05 floorsheet/archive source | external |
+| X8 | Official historical OHLC backfill | external |
+| X9 | Human release-gate approval | human |
+| X10 | Push decision | human |

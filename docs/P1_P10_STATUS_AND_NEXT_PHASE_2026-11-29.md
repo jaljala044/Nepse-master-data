@@ -370,3 +370,25 @@ and over qty>=10 (odd-lot-adjusted):
   for those ledger rows.
 - Evidence: `evidence/exception_floorsheet_hlc_resolution_2026-11-29.{csv,json}`.
   Review-only; admitted=0.
+
+## Follow-on results — exception-key field/volume breakdown + dispute concentration
+
+- **HLC field patterns** (`exception_floorsheet_hlc_resolution` CSV):
+  of 742 HLC_PARTIAL_MATCH keys, **701 match high+low but not close** —
+  expected, since floorsheet last-trade rate is an order proxy, not the
+  official close/settlement price. Effective corroboration is therefore
+  ~807 keys (106 full + 701 h+l) for the range fields; close and open
+  still need exchange/auction evidence.
+- **Archive-vs-floorsheet volume check**
+  (`evidence/exception_archive_volume_vs_floorsheet_2026-11-29.json`):
+  on exception keys present in both an archive and the floorsheet tape,
+  Chukul volume matches floorsheet quantity on **812/850 (95.5%)** and
+  ShareSansar on 10/11 — volume is corroborated independently nearly
+  everywhere.
+- **Dispute concentration**: the 24 HLC_MISMATCH + 39 volume-mismatch
+  keys collapse onto ~7 symbols — **AHPC, SKBBL, SPDL, MERO, API,
+  HIDCL, CHL** — the same cluster as the FAIL-72 disputed set. The
+  1,329-key exception ledger is dominated by a handful of systematically
+  divergent symbols (likely corporate-action/adjustment or symbol-reuse
+  artifacts), not diffuse noise. Upstream should review these symbols'
+  entire histories rather than key-by-key.
