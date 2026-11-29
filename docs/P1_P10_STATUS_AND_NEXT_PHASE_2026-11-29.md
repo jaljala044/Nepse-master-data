@@ -122,3 +122,8 @@ Reproduce: `tools/build_security_master.py --include-chukul
     `docs/PRE2012_CALENDAR_EXTENSION_ADJUDICATION_CANDIDATES_2026-11-29.md`.
     **Next**: upstream adjudication/adoption of the 3,080 candidates, then a
     pre-2012 calendar-extension phase to unblock ADBL/AHPC/ALICL.
+    Chukul corroboration done — `evidence/gap_upgrade_chukul_corroboration_2026-11-29.csv`
+    (5/8 gaps multi-symbol corroborated incl. all 4 pre-2015 weekday +
+    2016-09-04; 3 Fri/Sat anomalies unsupported; upgrades 2 corroborated,
+    1 single-symbol review, 233 no Chukul coverage). HF floorsheet download
+    staged (`tools/dl_hf_floorsheet.sh`) for deeper per-date evidence.
