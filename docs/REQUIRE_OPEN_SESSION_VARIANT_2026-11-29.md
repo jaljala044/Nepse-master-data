@@ -45,3 +45,24 @@ Diffed canonical vs filtered source extracts key-by-key:
 
 The filter is provably lossless for session data; adoption on the next
 canonical regeneration is safe.
+
+## Post-gate impact correction — repeats quarantine collapse
+
+Earlier assessment ("zero admission impact") covered Tier-A composition
+only. Post-gate blocker analysis shows a much larger effect:
+
+- 24,724 Tier-D rows are quarantined **solely** on
+  `repeats_quarantine_match` (session + lifecycle otherwise clean).
+- Of their repeat-pair neighbors, **46,526/46,528 endpoint touches are
+  non-session dates** (VERIFIED_CLOSED 16,228 / NOT_IN_CALENDAR
+  30,298) — ShareSansar carried-forward phantom bars duplicating the
+  prior session's OHLCV.
+- **24,722/24,724 keys have ONLY non-session repeat neighbors** — under
+  `require_open_session` those phantom rows never enter the candidate
+  set, the repeat pairs vanish, and the sole D-blocker disappears.
+
+Net: nsfilter adoption would not change Tier A but is projected to make
+~24.7k verified rows promotable (B/C) on the next admission cycle —
+which now requires a new release-gate approval regardless (tier sha
+changes). This upgrades nsfilter from cosmetic to the single highest-
+leverage pending data fix.

@@ -28,3 +28,12 @@ removed):
 
 Evidence: `evidence/tier_bcd_promotion_review_2026-11-29.json`.
 Review-only; admitted_records=0.
+
+## Update — repeats-only D subset is phantom-driven
+
+Follow-on join of the 24,724 repeats-only D keys against
+`repeat_pair_adjudication`: 24,722 have exclusively non-session repeat
+neighbors (phantom ShareSansar carry-forward bars). The nsfilter
+(`require_open_session`) variant eliminates those neighbors, so this
+subset's sole blocker is an ingest artifact, not a data defect — see
+`docs/REQUIRE_OPEN_SESSION_VARIANT_2026-11-29.md`.
