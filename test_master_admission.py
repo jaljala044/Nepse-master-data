@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from datetime import datetime, timezone
-from master_admission import evaluate, digest, registry, read_csv
+from master_admission import evaluate, digest, registry, read_csv, assign_tier, cross_source_keys, TIER_A, TIER_B, TIER_C, TIER_D
 
 class AdmissionTests(unittest.TestCase):
     def setUp(self):
@@ -15,8 +15,8 @@ class AdmissionTests(unittest.TestCase):
         (self.root/"raw.csv").write_bytes(data)
         self.sources = {"s":dict(local_path="raw.csv",sha256=digest(data),commit="a"*40,repository="owner/repo",source_path="raw.csv")}
         self.ids = {"1":{"symbol":"ABC"}}
-    def run_rows(self, rows):
-        return evaluate(rows,self.ids,self.sources,self.root,datetime(2026,1,2,tzinfo=timezone.utc))
+    def run_rows(self, rows, cross_source=None):
+        return evaluate(rows,self.ids,self.sources,self.root,datetime(2026,1,2,tzinfo=timezone.utc),cross_source=cross_source)
     def reasons(self, row):
         return self.run_rows([row])["records"][0]["reasons"]
     def test_hold_even_valid(self):
@@ -46,6 +46,33 @@ class AdmissionTests(unittest.TestCase):
         self.assertIn("outside_current_equity_snapshot",self.reasons(dict(self.row,security_id="2")))
     def test_future(self):
         self.assertIn("point_in_time_violation",self.reasons(dict(self.row,available_at="2027-01-01T00:00:00+00:00")))
+    def test_tier_partial_without_evidence(self):
+        r=self.run_rows([self.row])
+        self.assertEqual(r["records"][0]["tier"],TIER_C)
+        self.assertEqual(r["tiers"],{TIER_C:1})
+    def test_tier_quarantine_on_invalid(self):
+        r=self.run_rows([dict(self.row,low="11")])
+        self.assertEqual(r["records"][0]["tier"],TIER_D)
+    def test_tier_quarantine_on_duplicate(self):
+        r=self.run_rows([self.row,self.row])
+        self.assertTrue(all(x["tier"]==TIER_D for x in r["records"]))
+    def test_tier_cross_source(self):
+        from decimal import Decimal
+        cs={("ABC","2026-01-01"):(Decimal(10),Decimal(12),Decimal(9),Decimal(11))}
+        r=self.run_rows([self.row],cross_source=cs)
+        self.assertEqual(r["records"][0]["tier"],TIER_B)
+    def test_tier_cross_source_ohlc_mismatch(self):
+        from decimal import Decimal
+        cs={("ABC","2026-01-01"):(Decimal(10),Decimal(12),Decimal(9),Decimal(99))}
+        r=self.run_rows([self.row],cross_source=cs)
+        self.assertEqual(r["records"][0]["tier"],TIER_C)
+    def test_tier_a_only_scope_and_release_reasons(self):
+        self.assertEqual(assign_tier(["quarantine_scope_independent_acceptance_required","independent_release_gate_not_implemented"]),TIER_A)
+    def test_cross_source_keys_loader(self):
+        p=self.root/"consensus.csv"
+        p.write_text("symbol,date,ledger_open,ledger_high,ledger_low,ledger_close,chukul_all_ohlc_match,sharesansar_all_ohlc_match\nABC,2026-01-01,10,12,9,11,true,\nXYZ,2026-01-02,1,2,1,2,,true\nNOPE,2026-01-03,1,2,1,2,false,false\n")
+        keys=cross_source_keys(p)
+        self.assertEqual(set(keys),{("ABC","2026-01-01"),("XYZ","2026-01-02")})
     def test_registry_pin(self):
         with self.assertRaises(ValueError):
             registry(b"symbol,security_id\nABC,1\n")

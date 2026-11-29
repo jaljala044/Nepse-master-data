@@ -20,3 +20,5 @@ Stable security ID, symbol at trade date, trade date (Asia/Kathmandu), price bas
 5. Require immutable manifest, checksum, row-level exclusion ledger and independent signoff before any publication. No interpolation, forward-fill, raw mutation or recommendation eligibility.
 
 Current admitted records: 0. This document is a proposed contract, not an implemented ingestion pipeline or data-quality certification.
+
+Update 2026-11-29: record-level tiered classification (A verified / B cross-source validated / C partial / D quarantined) is implemented in `master_admission.py`; see `docs/TIERED_ADMISSION_2026-11-29.md`. Tiers govern research use only — `admitted` remains 0 and production release stays gated.
