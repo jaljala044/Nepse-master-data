@@ -6,15 +6,16 @@
     "evidence/admission_candidates_sharesansar_history_2026-11-29.csv"
   ],
   "evidence_manifest": "evidence/admission_evidence_manifest_2026-11-29.json",
-  "cross_source_keys": 539,
+  "cross_source_keys": 155158,
   "unjoined_repeats_inventory": false,
   "report": {
     "reviewed": 509277,
     "admitted": 0,
     "tiers": {
-      "C_PARTIALLY_VERIFIED_DEVELOPMENT": 159903,
-      "D_QUARANTINED": 135954,
-      "A_VERIFIED_PENDING_RELEASE": 213420
+      "C_PARTIALLY_VERIFIED_DEVELOPMENT": 124299,
+      "D_QUARANTINED": 136645,
+      "A_VERIFIED_PENDING_RELEASE": 212943,
+      "B_CROSS_SOURCE_VALIDATED_RESEARCH": 35390
     },
     "record_detail": "per-record tier+reasons live in admission_tier_assignments_<set>_<stamp>.csv; every record keeps status HOLD and price_basis is carried per row"
   }

@@ -6,61 +6,79 @@ admission remains 0 everywhere; every artifact is research-classified.
 | # | Task | Status | Evidence |
 |---|---|---|---|
 | P1 | Evidence-based record-level admission replaces blanket HOLD | **Done** | `master_admission.assign_tier` (A/B/C/D), `docs/TIERED_ADMISSION_2026-11-29.md` |
-| P2 | Verify 281 equities individually | **In progress — 200/281 verified** | PR #469 baseline pinned `8a15052d`; `lifecycle_baseline.py` validates 0 errors; 81 remain `unverified` (sweep: 22 review candidates triaged in P116, 0 promotions) |
+| P2 | Verify 281 equities individually | **In progress — 204/281 verified** | PR #469 baseline pinned `d72003a`; `lifecycle_baseline.py` validates 0 errors; 77 remain `unverified` (sweep pending re-run at this pin — see test status) |
 | P3 | Consolidated security identity & lifecycle master | **Done (v1)** | `evidence/security_identity_lifecycle_master_2026-11-29.csv` — 281 rows: security_id, symbol, ISIN, listing/trading dates, lifecycle interval, evidence status, first-trade date, event counts; built by `tools/build_security_master.py` |
 | P4 | Isolate HRL conflict | **Done — decision APPROVED** | `docs/P115_HRL_2026-11-19_DECISION_PACKAGE_2026-11-29.md` — low=480.00 certified (483.90 was a close-value misassignment); approval recorded 2026-11-29 |
-| P5 | Certify historical sessions individually | **Done (baseline)** | 4,120-session calendar validated: 3,390 verified_open, 2 verified_exceptional_open (2020-05-12/13 COVID), 490 verified_closed, 237 project_accepted_open, 1 exceptional_closed |
-| P6 | Admit qualifying records for controlled research | **Done (dry-run, expanded)** | `tools/run_exception_admission.py` over **509,277 candidates** (ShareSansar 235,007 + Chukul 272,941 + 1,329 exceptions): **230,543 Tier A** pending release, **257,565 Tier C**, **21,169 Tier D**; `admitted=0`. Committed evidence/ run remains the 236,336-record ShareSansar-only report |
+| P5 | Certify historical sessions individually | **Done (baseline, extended to 1997)** | 6,964-session calendar validated: 6,470 verified_open (incl. pre-2012 HF-index extension), 490 verified_closed, 2 verified_exceptional_open (2020-05-12/13 COVID), 1 exceptional_closed, 1 project_accepted_open |
+| P6 | Admit qualifying records for controlled research | **Done (dry-run, full universe + Tier B live)** | `tools/run_exception_admission.py` over **509,277 candidates**: **212,943 Tier A**, **35,390 Tier B** (first populated — exact Chukul↔ShareSansar OHLC agreement on 154,630 overlap dates), **124,299 Tier C**, **136,645 Tier D** (incl. 947 cross-source conflicts quarantined); `admitted=0` |
 | P7 | Validate IDPAT V3.0 | External — scanner repo | Not actionable here |
 | P8 | Validate SMC and ICT engines | External — scanner/SMC repos | Not actionable here |
 | P9 | Scanner, web and app integration | External — downstream repos | Unblocked for Tier B/C data; production feeds still gated |
-| P10 | Independent production acceptance | **Mechanism built, awaiting first approval** | `tools/release_gate.py` (P118): request binds tier report by sha256; admission requires human-signed `release_gate_approval.json`. Request regenerated for the 236,336-record report; `apply` correctly fails closed with admitted=0 |
+| P10 | Independent production acceptance | **Mechanism built, awaiting first approval** | `tools/release_gate.py` (P118): request binds the aggregate tiers report + per-set assignment CSVs by sha256; admission requires human-signed `release_gate_approval.json`. Request regenerated for the 509,277-candidate report; `apply` correctly fails closed with admitted=0 |
 
 ## P6 detail — full-universe tier distribution
 
 Committed run (`evidence/`): 1,329 exception-ledger keys + **235,007
 ShareSansar history bars across all 281 register symbols** (pinned ref
 `e627168`, coverage 2024-03-04+) + **272,941 Chukul historydata bars**
-(pinned scanner ref `fa5f8361`, 281 payloads, 0 parse skips;
+(pinned scanner ref `d72003a`, 281 payloads, 0 parse skips;
 ShareSansar-covered dates deduplicated) reaching back before
-2024-03-04 — **509,277 candidates total**. Evidence feeds: 200 lifecycle
-intervals, 4,120 sessions, 1,329 exception quarantines, and the repeats
-inventory **joined** (148,885-endpoint feed from pinned artifact
-14985599288; both endpoints of every repeated pair quarantined).
-`historical_evidence.prepare` indexes the feeds; 509k rows classify in
-~4 min with identical fail-closed semantics (malformed inventory falls
-back to the original scan).
+2024-03-04 — **509,277 candidates total**. Evidence feeds derived from
+the validated baseline at `d72003a`: **204 lifecycle intervals, 6,964
+sessions (calendar extended to 1997-07-20 via the HF index archive),
+1,329 exception quarantines, and the repeats inventory joined**
+(148,885-endpoint feed from pinned artifact 14985599288; both endpoints
+of every repeated pair quarantined). `historical_evidence.prepare`
+indexes the feeds; 509k rows classify in ~4 min with identical
+fail-closed semantics (malformed inventory falls back to the original
+scan).
 
 | Set | Tier A | Tier B | Tier C | Tier D |
 |---|---|---|---|---|
 | exception_ledger (1,329) | 0 | 0 | 0 | **1,329** |
-| sharesansar_history (235,007) | **82,041** | 0 | **38,030** | **114,936** |
-| chukul_history (272,941) | **124,201** | 0 | **129,051** | **19,689** |
+| sharesansar_history (235,007) | **83,455** | **35,390** | **535** | **115,627** |
+| chukul_history (272,941) | **129,488** | 0 | **123,764** | **19,689** |
+| **total (509,277)** | **212,943** | **35,390** | **124,299** | **136,645** |
 
 - Tier A records pass every per-record check; only inventory-scope
   acceptance and the independent release gate remain. `admitted` = 0.
-- Tier C is dominated by `session_not_verified_open` and
-  `lifecycle_missing_conflicting_or_ineligible` — dates outside the 200
-  verified lifecycle intervals or on non-certified sessions (pre-listing
-  dates, the 81 unverified equities, project-accepted sessions).
-- Tier D is now dominated by `repeats_quarantine_match` (114,782
-  ShareSansar rows) plus `invalid_ohlcv` (19,235 zero-volume/suspended
-  bars), duplicate business keys (2,288), missing/invalid evidence
-  (1,341) and exception-quarantine matches (1,144).
-- Tier B is currently unpopulated: cross-source OHLC agreement exists
-  only for exception keys, which are Tier D by geometry — correct, since
-  ATO-anomaly candles need field-level resolution first.
+- **Tier B is now populated**: `tools/cross_source_agreement.py` joined
+  Chukul↔ShareSansar on all 155,577 overlapping (symbol,date) pairs —
+  **154,630 exact four-field OHLC matches (99.4%)**, 947 mismatches.
+  Exact-match keys feed `cross_source_keys` so corroborated rows that
+  fail only scope/session/lifecycle checks classify B (controlled
+  research). The 947 mismatches were joined into the exceptions
+  quarantine feed — the surviving single-source row for each disputed
+  date is Tier D. Chukul-only dates (pre-2024, no ShareSansar overlap)
+  cannot reach B; they remain A/C/D on their own evidence.
+- Tier C is dominated by `lifecycle_missing_conflicting_or_ineligible`
+  (dates outside the 204 verified lifecycle intervals: pre-listing
+  dates and the 77 unverified equities — mostly Chukul pre-2012 rows
+  with no second source).
+- Tier D is dominated by `repeats_quarantine_match` (~114.8k,
+  essentially all ShareSansar), `session_not_verified_open`,
+  `invalid_ohlcv` (19,235 zero-volume/suspended bars), duplicate
+  business keys, missing/invalid evidence, exception-quarantine
+  matches, and the 947 `exceptions_quarantine_match` source conflicts.
+- Caveat: Chukul and ShareSansar are two independent commercial
+  archives but may share NEPSE upstream errors; Tier B is research
+  grade only, never production.
 
-Committed artifacts (`evidence/`): `admission_candidates_2026-11-29.csv`
-(509,277 rows), `admission_source_{exception_ledger,sharesansar,chukul}_2026-11-29.csv`,
-`admission_tier_assignments_2026-11-29.csv` (per-record tier + reasons),
-`admission_tier_summary_2026-11-29.json` (pins + counts).
-Reproduce: `tools/build_security_master.py --include-chukul
---repeat-candidates <artifact CSV>` then `tools/run_exception_admission.py`.
+Committed artifacts (`evidence/`): candidates and per-record tier
+detail are split per candidate set to stay under the host's 100 MB
+file limit — `admission_candidates_{exception_ledger,sharesansar_history,
+chukul_history}_2026-11-29.csv` (509,277 rows total),
+`admission_source_{exception_ledger,sharesansar,chukul}_2026-11-29.csv`,
+`admission_tier_assignments_{set}_2026-11-29.csv` (per-record tier +
+reasons + price_basis), `exception_admission_tiers_2026-11-29.json`
+(aggregate-only report; record detail lives in the assignment CSVs),
+`admission_tier_summary_2026-11-29.json` (pins + counts). Reproduce:
+`tools/build_security_master.py --include-chukul` then
+`tools/run_exception_admission.py`.
 
 ## Next phase
 
-1. **P2 remainder**: work the 81 unverified equities — 22 triage buckets
+1. **P2 remainder**: work the 77 unverified equities — 22 triage buckets
    assigned (P116, NIMB resolved as ticker-reuse contamination pending
    upstream register fix); ADBL/AHPC/ALICL blocked pre-2012 archive
    boundary. Needs primary debut/commencement notices.
@@ -136,3 +154,26 @@ Reproduce: `tools/build_security_master.py --include-chukul
     (`evidence/floorsheet_tail_extension_yonepse_2026-11-29.json`).
     Coverage now continuous 2024-01-01→2026-11-27. Doc:
     `docs/CALENDAR_GAP_RESOLUTION_AND_FLOORSHEET_FILL_2026-11-29.md`.
+
+## Next-10 priorities (post-P1–P10)
+
+Canonical backlog lives in `docs/NEXT_10_PRIORITY_TASKS_2026-11-29.md`
+(repo-sequenced N1–N10) and `docs/P125_FULL_UNIVERSE_ADMISSION_AND_NEXT_PHASES_2026-11-29.md`
+(phase backlog). In addition, this repo's immediate follow-ons:
+
+- **N-A**: floorsheet-vs-exception-key join — **done**:
+  `tools/floorsheet_exception_join.py` →
+  `evidence/floorsheet_exception_join_2026-11-29.csv`. All 11 modern
+  exception keys have trades in BOTH floorsheet captures (HF + samir,
+  identical trade counts/volume); ledger high matches floorsheet max
+  everywhere, but **10/11 ledger opens fall outside the floorsheet
+  trade range** — consistent with ATO/auction opens that trade-print
+  floorsheets cannot see. Open-field certification still needs
+  auction/ATO execution evidence, not floorsheet prints.
+- **N-B**: Chukul↔ShareSansar agreement — **done**: 154,630/155,577
+  overlap dates exact-match (99.4%); wired into admission as Tier B
+  cross-source keys; 947 mismatches quarantined via the exceptions
+  feed (`--conflict-keys`).
+- **N-C**: re-run the external lifecycle sweep at baseline `d72003a`
+  (77 unverified) once the archive fetch pipeline is available —
+  `test_pr469_external_sweep` stays red until then.

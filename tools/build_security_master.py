@@ -55,6 +55,7 @@ REPEAT_ARTIFACT = {
     "zip_sha256": "4b8b7c27c642fee768eb3b031928e785a5ef296dc346b4d5c3b8212ba09def67",
 }
 REPEAT_AVAILABLE = "2026-11-25T02:30:00+00:00"
+CONFLICT_AVAILABLE = "2026-11-29T02:00:00+00:00"
 
 
 def write_csv(path, fields, rows):
@@ -85,7 +86,7 @@ def chukul_rows(symbol, payload_path):
         yield day, cols["o"][i], cols["h"][i], cols["l"][i], cols["c"][i], cols["vol"][i]
 
 
-def build(root, stamp, out_dir="evidence", include_chukul=False, repeat_candidates=None):
+def build(root, stamp, out_dir="evidence", include_chukul=False, repeat_candidates=None, conflict_keys=None):
     root = Path(root)
     out = root / out_dir
     out.mkdir(parents=True, exist_ok=True)
@@ -163,10 +164,25 @@ def build(root, stamp, out_dir="evidence", include_chukul=False, repeat_candidat
                 "available_at": REPEAT_AVAILABLE, "evidence_ref": rep_ref,
             })
 
+    # Cross-source disagreements (Chukul vs ShareSansar exact-OHLC
+    # mismatches) quarantine the represented candidate row: two archives
+    # disagreeing means the surviving row cannot be trusted at face value.
+    conf_rows = []
+    conf_path = Path(conflict_keys) if conflict_keys else None
+    if conf_path is not None and conf_path.is_file():
+        rel_conf = conf_path.resolve().relative_to(root.resolve()).as_posix() \
+            if conf_path.resolve().is_relative_to(root.resolve()) else str(conf_path)
+        for r in read_csv(conf_path.read_bytes()):
+            conf_rows.append({
+                "symbol": r["symbol"].strip(), "trade_date": r["trade_date"].strip(),
+                "security_id": sid_by_symbol.get(r["symbol"].strip(), ""),
+                "available_at": CONFLICT_AVAILABLE, "evidence_ref": rel_conf,
+            })
+
     feeds = {
         "lifecycle": (["security_id","symbol","instrument_type","status","review_status","effective_from","effective_to","available_at","evidence_ref"], life_rows),
         "sessions": (["trade_date","status","available_at","evidence_ref"], sess_rows),
-        "exceptions": (["symbol","trade_date","security_id","available_at","evidence_ref"], exc_rows),
+        "exceptions": (["symbol","trade_date","security_id","available_at","evidence_ref"], exc_rows + conf_rows),
         "repeats": (["symbol","trade_date","security_id","available_at","evidence_ref"], rep_rows),
     }
     evidence_manifest = {}
@@ -342,8 +358,11 @@ def main():
     p.add_argument("--repeat-candidates", type=Path,
                    default=Path("data/artifacts/repeat_14985599288/repeated_adjacent_ohlcv_candidates.csv"),
                    help="extracted repeated_adjacent_ohlcv_candidates.csv from the pinned scanner artifact")
+    p.add_argument("--conflict-keys", type=Path,
+                   default=Path("evidence/cross_source_agreement_2026-11-29.csv"),
+                   help="cross-source OHLC mismatch CSV from tools/cross_source_agreement.py; joined into the exceptions quarantine feed")
     a = p.parse_args()
-    print(json.dumps(build(a.root, a.stamp, a.out_dir, a.include_chukul, a.repeat_candidates), indent=2))
+    print(json.dumps(build(a.root, a.stamp, a.out_dir, a.include_chukul, a.repeat_candidates, a.conflict_keys), indent=2))
 
 
 if __name__ == "__main__":

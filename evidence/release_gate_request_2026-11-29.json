@@ -1,6 +1,6 @@
 {
   "admissible_tier": "A_VERIFIED_PENDING_RELEASE",
-  "generated_at_utc": "2026-11-29T12:39:05.116996+00:00",
+  "generated_at_utc": "2026-11-29T12:50:48.819606+00:00",
   "instructions": "To approve: create evidence/release_gate_approval.json with request_sha256 equal to tier_report_sha256, decision=APPROVED, reviewer, decided_at (ISO-8601 with timezone), and rationale. Then run: python3 tools/release_gate.py apply --root .",
   "kind": "release_gate_request",
   "schema_version": 1,
@@ -8,9 +8,10 @@
     "admitted_before_gate": 0,
     "records_reviewed": 509277,
     "tier_counts": {
-      "A_VERIFIED_PENDING_RELEASE": 213420,
-      "C_PARTIALLY_VERIFIED_DEVELOPMENT": 159903,
-      "D_QUARANTINED": 135954
+      "A_VERIFIED_PENDING_RELEASE": 212943,
+      "B_CROSS_SOURCE_VALIDATED_RESEARCH": 35390,
+      "C_PARTIALLY_VERIFIED_DEVELOPMENT": 124299,
+      "D_QUARANTINED": 136645
     }
   },
   "tier_assignments": [
@@ -24,9 +25,9 @@
     },
     {
       "name": "admission_tier_assignments_sharesansar_history_2026-11-29.csv",
-      "sha256": "c8533276615f919e5e2c6eb84188f06f2b6eb540266ada3ffa93492abdeefe2a"
+      "sha256": "f8d1aafae415d971b8f7545d6f091f88b201fc68825ee422fa695b69fb942fba"
     }
   ],
   "tier_report": "exception_admission_tiers_2026-11-29.json",
-  "tier_report_sha256": "50058b0a5044ab31e934326c5ec2e5c87304ccd36ef5689ed76511931c3744e4"
+  "tier_report_sha256": "74d5495f01adecbaa6cc80bdea5654ba51dcb85b5b7b2aff73cbeb3507511835"
 }
