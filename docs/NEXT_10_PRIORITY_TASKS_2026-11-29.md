@@ -467,3 +467,7 @@ parallel admission/ShareHub work is in flight.
 | CE8 | Prevent clobbering of full broker build | done — killed redundant --year 2026 run before emit; outputs intact |
 | CE9 | Residual CLOSE_DIFF analysis (5 keys) | done — AHPC 2010/2011 sharehub LTP equals ledger OPEN not close (field-order suspicion); documented in CSV |
 | CE10 | Full suite + consolidated report | pending |
+| CE11 | Upstream PR #469 head check | done — head moved 855013e7→8b147b92: upstream applied the chukul phantom-date ingest filter (our doc cited); no derived-register changes, baseline pin stays valid |
+| CE12 | resample_ohlcv smoke run | done — verified 213,022 daily → 53,850 weekly + 13,272 monthly; partially_verified 159,719 → 42,518 + 11,278; zero invalid OHLC skipped |
+| CE13 | Full suite | done — 181 tests OK (parallel additions included) |
+| CE14 | Test hygiene | done — unclosed-file warnings fixed in test_round_evidence_pins |
