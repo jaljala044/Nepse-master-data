@@ -42,7 +42,7 @@ def run(root, stamp, out_dir="evidence"):
         "candidates": rel(out / f"admission_candidates_{stamp}.csv"),
         "evidence_manifest": rel(out / f"admission_evidence_manifest_{stamp}.json"),
         "cross_source_keys": len(cross_source),
-        "unjoined_repeats_inventory": True,
+        "unjoined_repeats_inventory": not evidence["repeats"],
         "report": report,
     }
     tiers_path = out / f"exception_admission_tiers_{stamp}.json"
@@ -61,7 +61,7 @@ def run(root, stamp, out_dir="evidence"):
         "candidates_sha256": hashlib.sha256((out / f"admission_candidates_{stamp}.csv").read_bytes()).hexdigest(),
         "evidence_manifest": rel(out / f"admission_evidence_manifest_{stamp}.json"),
         "cross_source_keys": len(cross_source),
-        "unjoined_repeats_inventory": True,
+        "unjoined_repeats_inventory": not evidence["repeats"],
         "tiers_report": rel(tiers_path),
         "tiers_report_sha256": hashlib.sha256(tiers_path.read_bytes()).hexdigest(),
         "assignments": rel(assign_path),

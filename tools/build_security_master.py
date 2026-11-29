@@ -11,9 +11,10 @@ plus the local OHLCV exception ledger, and emits:
 Everything emitted is derived research data. Nothing is admitted, no raw
 source is mutated, and unverified lifecycle rows are simply absent from the
 lifecycle feed so they classify as Tier C rather than malformed evidence.
-The repeats feed is intentionally empty: the 196,784-pair repeat inventory
-lives in an upstream scanner artifact that is not joined here; absence of a
-match must not be read as clearance.
+The repeats feed is populated only when --repeat-candidates points at the
+SHA-verified repeated-adjacent-OHLCV artifact CSV (scanner actions artifact
+14985599288); both endpoints of every repeated pair are quarantined
+conservatively because the artifact cannot say which row is genuine.
 """
 import argparse
 import csv
@@ -42,6 +43,18 @@ SESSION_STATUS = {
     "project_accepted_open": "PROJECT_ACCEPTED_OPEN",
 }
 EVIDENCE_KINDS = ("lifecycle", "sessions", "exceptions", "repeats")
+
+# Provenance for the repeated-adjacent-OHLCV candidate artifact. The ZIP
+# SHA-256 is pinned in artifact_preflight.py (REPEAT_SHA); the CSV itself is
+# supplied via --repeat-candidates.
+REPEAT_ARTIFACT = {
+    "repository": "jaljala044/nepse-elite-ai-scanner-pro",
+    "commit": "136d376cafed8ca36a1fbf061befe2383a775f0b",
+    "artifact_id": "14985599288",
+    "name": "repeated_adjacent_ohlcv_candidates.csv",
+    "zip_sha256": "4b8b7c27c642fee768eb3b031928e785a5ef296dc346b4d5c3b8212ba09def67",
+}
+REPEAT_AVAILABLE = "2026-11-25T02:30:00+00:00"
 
 
 def write_csv(path, fields, rows):
@@ -72,7 +85,7 @@ def chukul_rows(symbol, payload_path):
         yield day, cols["o"][i], cols["h"][i], cols["l"][i], cols["c"][i], cols["vol"][i]
 
 
-def build(root, stamp, out_dir="evidence", include_chukul=False):
+def build(root, stamp, out_dir="evidence", include_chukul=False, repeat_candidates=None):
     root = Path(root)
     out = root / out_dir
     out.mkdir(parents=True, exist_ok=True)
@@ -133,23 +146,48 @@ def build(root, stamp, out_dir="evidence", include_chukul=False):
             "available_at": AVAILABLE, "evidence_ref": LEDGER,
         })
 
+    rep_rows = []
+    rep_path = Path(repeat_candidates) if repeat_candidates else None
+    if rep_path is not None and rep_path.is_file():
+        rep_ref = (f"github-actions-artifact:{REPEAT_ARTIFACT['repository']}"
+                   f"#{REPEAT_ARTIFACT['artifact_id']}:{REPEAT_ARTIFACT['name']}")
+        endpoints = set()
+        for r in read_csv(rep_path.read_bytes()):
+            symbol = r["symbol"].strip()
+            for d in (r["previous_date"].strip(), r["current_date"].strip()):
+                endpoints.add((symbol, d))
+        for symbol, d in sorted(endpoints):
+            rep_rows.append({
+                "symbol": symbol, "trade_date": d,
+                "security_id": sid_by_symbol.get(symbol, ""),
+                "available_at": REPEAT_AVAILABLE, "evidence_ref": rep_ref,
+            })
+
     feeds = {
         "lifecycle": (["security_id","symbol","instrument_type","status","review_status","effective_from","effective_to","available_at","evidence_ref"], life_rows),
         "sessions": (["trade_date","status","available_at","evidence_ref"], sess_rows),
         "exceptions": (["symbol","trade_date","security_id","available_at","evidence_ref"], exc_rows),
-        "repeats": (["symbol","trade_date","security_id","available_at","evidence_ref"], []),
+        "repeats": (["symbol","trade_date","security_id","available_at","evidence_ref"], rep_rows),
     }
     evidence_manifest = {}
     for kind, (fields, rows) in feeds.items():
         path = out / f"admission_evidence_{kind}_{stamp}.csv"
         data = write_csv(path, fields, rows)
-        evidence_manifest[kind] = {
+        entry = {
             "local_path": path.relative_to(root).as_posix(),
             "sha256": hashlib.sha256(data).hexdigest(),
             "commit": manifest["upstream"]["head_commit"],
             "repository": manifest["upstream"]["repository"],
             "source_path": f"derived:{path.name}",
         }
+        if kind == "repeats" and rows:
+            entry.update({
+                "commit": REPEAT_ARTIFACT["commit"],
+                "repository": REPEAT_ARTIFACT["repository"],
+                "source_path": (f"actions-artifact:{REPEAT_ARTIFACT['artifact_id']}"
+                                f":{REPEAT_ARTIFACT['name']}@sha256:{REPEAT_ARTIFACT['zip_sha256']}"),
+            })
+        evidence_manifest[kind] = entry
 
     SS_DIR = root / "data/staging/sharesansar_history"
     SS_CAPTURED = "2026-11-29T00:00:00+00:00"
@@ -282,7 +320,7 @@ def build(root, stamp, out_dir="evidence", include_chukul=False):
         "source_extracts": {"exception_ledger": len(exc_source_rows), "sharesansar_history": len(ss_source_rows), "chukul_history": len(ch_source_rows)},
         "chukul_payloads_skipped": chukul_skipped,
         "sources_manifest": str(src_manifest_path.relative_to(root)),
-        "unjoined_repeats_inventory": True,
+        "unjoined_repeats_inventory": not rep_rows,
     }
 
 
@@ -292,8 +330,11 @@ def main():
     p.add_argument("--stamp", default="2026-11-29")
     p.add_argument("--out-dir", default="evidence")
     p.add_argument("--include-chukul", action="store_true")
+    p.add_argument("--repeat-candidates", type=Path,
+                   default=Path("data/artifacts/repeat_14985599288/repeated_adjacent_ohlcv_candidates.csv"),
+                   help="extracted repeated_adjacent_ohlcv_candidates.csv from the pinned scanner artifact")
     a = p.parse_args()
-    print(json.dumps(build(a.root, a.stamp, a.out_dir, a.include_chukul), indent=2))
+    print(json.dumps(build(a.root, a.stamp, a.out_dir, a.include_chukul, a.repeat_candidates), indent=2))
 
 
 if __name__ == "__main__":
