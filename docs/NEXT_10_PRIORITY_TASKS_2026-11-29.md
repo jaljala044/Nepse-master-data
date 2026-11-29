@@ -202,3 +202,18 @@ Parallel evidence work landed alongside the T/U rounds:
 | W8 | Official historical OHLC backfill | external (endpoint ~12-month depth cap) |
 | W9 | Primary debut/relisting notices (77 + 13) | external |
 | W10 | Human release-gate approval | human |
+
+## Next 10 (W1–W10) — round 7, 2026-11-29
+
+| # | Task | Status |
+|---|---|---|
+| W1 | Chukul 614 NOT_IN_CALENDAR rows decomposition | done — `evidence/chukul_non_session_date_adjudication_2026-11-29.json`: 5 dates are real missing-calendar sessions (HF index present, joins gap list); **5 dates (2015-02-19, 2015-12-04, 2015-12-25, 2019-03-09, 2021-03-08) are chukul phantom duplicates** — zero zeuton/aabishkar2 rows, OHLC exactly duplicates adjacent VERIFIED_OPEN sessions, no HF index/floorsheet; 387 rows |
+| W2 | Kaggle floorsheet scrape-gap adjudication | done — `evidence/kaggle_floorsheet_scrape_gaps_2026-11-29.json`: 32 VERIFIED_OPEN dates in coverage window lack staged files but have 43–108 zeuton symbol rows each → scraper gaps, not missing sessions |
+| W3 | FAIL-72 MULTI_FIELD_OUT_OF_RANGE deep adjudication | done — all 5 keys: zeuton replicates ledger's invalid geometry exactly (same lineage); floorsheet extremes contradict ledger h/l/c; no valid archive → unresolved set |
+| W4 | Kaggle-vs-HF floorsheet overlap reconciliation | deferred — overlap window 2024-01→2026-04 contains no gap keys; low marginal value |
+| W5 | Pre-2014-05 floorsheet source search | external — no local source exists |
+| W6 | Official historical OHLC backfill | external |
+| W7 | Primary debut/relisting notices | external |
+| W8 | Human release-gate approval | human |
+| W9 | Upstream repair application (ATO/FAIL/chukul-phantom ingest filter) | upstream |
+| W10 | Push decision | human |

@@ -54,3 +54,29 @@ class Fail72KaggleFloorsheetTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ChukulNonSessionAdjudicationTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.d = json.loads(
+            (ROOT / "evidence" /
+             "chukul_non_session_date_adjudication_2026-11-29.json")
+            .read_text())
+
+    def test_split(self):
+        self.assertEqual(self.d["chukul_not_in_calendar_rows"], 614)
+        self.assertEqual(len(self.d["real_session_candidates"]), 5)
+        self.assertEqual(len(self.d["phantom_duplicate_dates"]), 5)
+        self.assertEqual(self.d["phantom_rows"], 387)
+        self.assertEqual(self.d["admitted_records"], 0)
+
+
+class KaggleScrapeGapsTest(unittest.TestCase):
+    def test_scrape_gaps(self):
+        d = json.loads(
+            (ROOT / "evidence" /
+             "kaggle_floorsheet_scrape_gaps_2026-11-29.json").read_text())
+        self.assertEqual(d["post_coverage_dates_without_file"], 32)
+        self.assertTrue(d["all_verified_open"])
+        self.assertTrue(all(v > 0 for v in d["zeuton_rows_per_date"].values()))
