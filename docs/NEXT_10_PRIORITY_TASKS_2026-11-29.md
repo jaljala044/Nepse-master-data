@@ -55,13 +55,13 @@ and 77 unverified lifecycle equities; human release-gate approval.
 
 | # | Task | Status |
 |---|---|---|
-| R1 | Sweep v2 follow-up: triage 64 PARTIAL_REVIEW unverified equities into buckets | pending |
+| R1 | Sweep v2 follow-up: triage 64 PARTIAL_REVIEW unverified equities into buckets | done — `evidence/sweep_v2_partial_triage_2026-11-29.csv`: 13 all-agree/no-listingDate, 64 archive disagreements |
 | R2 | ATO repair: apply `open_field_repair_proposal` for repairable keys upstream (scanner ledger) | pending |
 | R3 | 655 FLOORSHEET_SYMBOL_PRESENT_OHLCV_MISSING keys — acquire missing OHLCV bars | external |
 | R4 | Odd-lot 8 residual anomalous rows upstream review | pending |
 | R5 | 947 conflicts + 565 ATO repair candidates: official historical OHLC backfill | external |
 | R6 | Human release-gate approval (`release_gate_approval.json`) | human |
-| R7 | Scanner sync + identity/lifecycle/calendar report refresh | pending |
-| R8 | Full test-suite verification after sweep-v2 + arbitration commits | pending |
-| R9 | Tier B research-grade validation doc for downstream consumers | pending |
+| R7 | Scanner sync + identity/lifecycle/calendar report refresh | done — scanner 6 ahead / 0 behind; daily capture + full-year extension landed |
+| R8 | Full test-suite verification after sweep-v2 + arbitration commits | done — 135 tests OK |
+| R9 | Tier B research-grade validation doc for downstream consumers | done — `docs/TIER_B_RESEARCH_VALIDATION_2026-11-29.md` |
 | R10 | Status/next-phase refresh + push decision | human |
