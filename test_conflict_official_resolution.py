@@ -72,8 +72,9 @@ class FsAggregateYoneTest(unittest.TestCase):
             agg = fs_aggregate_yone(p, {154: "CHCL"})
         self.assertIn("CHCL", agg)
         self.assertNotIn(999, agg)
-        first, hi, lo, last, trades = agg["CHCL"]
-        self.assertEqual((first, hi, lo, last, trades), (100.0, 105.5, 100.0, 102.0, 3))
+        first, hi, lo, last, trades, qty = agg["CHCL"]
+        self.assertEqual((first, hi, lo, last, trades, qty),
+                         (100.0, 105.5, 100.0, 102.0, 3, 15.0))
 
     def test_fs_day_returns_empty_for_missing_date(self):
         with tempfile.TemporaryDirectory() as td:

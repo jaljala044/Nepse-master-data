@@ -1,33 +1,37 @@
 {
   "admissible_tier": "A_VERIFIED_PENDING_RELEASE",
-  "generated_at_utc": "2026-11-29T13:24:42.549635+00:00",
+  "generated_at_utc": "2026-11-29T13:40:21.005337+00:00",
   "instructions": "To approve: create evidence/release_gate_approval.json with request_sha256 equal to tier_report_sha256, decision=APPROVED, reviewer, decided_at (ISO-8601 with timezone), and rationale. Then run: python3 tools/release_gate.py apply --root .",
   "kind": "release_gate_request",
   "schema_version": 1,
   "scope": {
     "admitted_before_gate": 0,
-    "records_reviewed": 509277,
+    "records_reviewed": 587842,
     "tier_counts": {
-      "A_VERIFIED_PENDING_RELEASE": 212943,
-      "B_CROSS_SOURCE_VALIDATED_RESEARCH": 35390,
-      "C_PARTIALLY_VERIFIED_DEVELOPMENT": 124299,
-      "D_QUARANTINED": 136645
+      "A_VERIFIED_PENDING_RELEASE": 175323,
+      "B_CROSS_SOURCE_VALIDATED_RESEARCH": 21059,
+      "C_PARTIALLY_VERIFIED_DEVELOPMENT": 124149,
+      "D_QUARANTINED": 267311
     }
   },
   "tier_assignments": [
     {
       "name": "admission_tier_assignments_chukul_history_2026-11-29.csv",
-      "sha256": "5fee70d594e45546a7f3c4d1641a13a747c3d68c4e0212c2a2a542dee5369319"
+      "sha256": "bc1fd751cf555e33718cdaefb34ac0411e0d28c1ddeb547f8289a21989f65d99"
     },
     {
       "name": "admission_tier_assignments_exception_ledger_2026-11-29.csv",
       "sha256": "96a848621229fa21a2f0325b77a00df44ff7c9c1517f73965cee830f5bf399ad"
     },
     {
+      "name": "admission_tier_assignments_nepse_official_2026-11-29.csv",
+      "sha256": "01a0eb9cdee1630abd9e9c12ef356055103b5cbb17fb21569e8b7e46ac179d2e"
+    },
+    {
       "name": "admission_tier_assignments_sharesansar_history_2026-11-29.csv",
-      "sha256": "a71da28c5e4702838c28172219e84d4a0cca4acac4d379d1ea25b4a2f15c268b"
+      "sha256": "0f09fa3a9a4679c0e3e1dcbfc1c46f18597fa73750d8181bd0414713d19a00a7"
     }
   ],
   "tier_report": "exception_admission_tiers_2026-11-29.json",
-  "tier_report_sha256": "569ba4aaa0344c17473ff86d5b4e14f4536e5f154182973a18de015ca34c6248"
+  "tier_report_sha256": "c6fa33216b406fedb6447d66006935f1929e9ceba9a0a00fe44fe1747367fd7f"
 }

@@ -31,17 +31,17 @@ and 77 unverified lifecycle equities; human release-gate approval.
 | N4 | Gap-key per-stock × lifecycle/calendar join (prioritize missing-date resolution) | scanner-pro | done — `44c65c37` |
 | N5 | Release-gate approval prep — human-signed `release_gate_approval.json` per `docs/N5_RELEASE_GATE_CHECKLIST_2026-11-29.md` | master-data | human |
 | N6 | Verify pre-2012 calendar adoption upstream (6,964-session calendar vs 3,080 candidates) | master-data | done — pre-2012: 3,066 verified_open + 1 project_accepted_open adopted; post-2012: 3,897 rows (3,404 verified_open) |
-| N7 | Re-run external lifecycle sweep at `d72003a` for 77 unverified (`test_pr469_external_sweep` red until archive fetch) | scanner-pro | blocked-network |
+| N7 | Re-run external lifecycle sweep at `d72003a` for 77 unverified | master-data | done — `tools/external_lifecycle_sweep_v2.py`: 13 MULTI_ARCHIVE_EXACT_AGREEMENT_VERIFIED_SESSION, 64 PARTIAL_REVIEW; calendar blocker cleared for ADBL/ALICL candidates |
 | N8 | ATO/auction open-field certification — **official resolution done for covered keys**: `tools/nepse_official_field_resolution.py` vs pinned NEPSE today-price capture → all 11 modern keys `OPEN_IS_PREV_CLOSE_OTHER_FIELDS_MATCH` (ledger open = previousDayClose, h/l/c match official). Remaining 1,318 keys predate the 2025-11-27 capture window — need official backfill | master-data | partial — backfill needed |
 | N9 | Tier B cross-source research-grade validation — **done + verified**: 35,390 Tier B rows, integrity test asserts every B row sits on an exact-agreement key (`test_tier_b_official_resolution.py`) | master-data | done |
-| N10 | Status/next-phase doc refresh + commit batch | both | ongoing |
+| N10 | Status/next-phase doc refresh + commit batch | both | done — this doc + `EXTERNAL_SWEEP_V2_AND_ATO_ARBITRATION_2026-11-29.md`; floorsheet-presence re-run resolved all 11 outside-coverage keys (mazinod13 floorsheets confirm Sep–Nov 2026 Friday sessions are real; symbols had zero trades → expected gaps) |
 
 ## Post-N next 10 — remaining are external/human-gated
 
 | # | Task | Blocker |
 |---|---|---|
-| P1 | ATO/auction open backfill for 1,318 pre-2025-11-27 exception keys | official today-price capture window starts 2025-11-27; needs historical archive backfill |
-| P2 | External lifecycle sweep re-run at `d72003a` (75 unverified) | archive network (menaceXnadin/aabishkar2/zeuton/ibliss not staged) |
+| P1 | ATO/auction open backfill for 1,318 pre-2025-11-27 exception keys | partial — official resolution for 11 modern keys done (N8); `tools/ato_archive_arbitration.py` → 723 keys replicate artifact in zeuton, **565 VALID_OPEN_DIFFERS repair candidates** pending official backfill |
+| P2 | External lifecycle sweep re-run at `d72003a` (77 unverified) | done — sweep v2 (same as N7); still HOLD pending primary debut notices |
 | P3 | Human release-gate approval (`release_gate_approval.json`) | human signature per N5 checklist |
 | P4 | Tier B → controlled-research admission evaluation | after P3; never production |
 | P5 | Pre-2012 per-security trading evidence for ADBL/AHPC/ALICL | primary debut/commencement notices |

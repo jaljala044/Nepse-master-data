@@ -55,6 +55,11 @@ def run(root, stamp, out_dir="evidence"):
     ids = {r["security_id"]: {"symbol": r["symbol"]} for r in lifecycle}
 
     sources = json.loads((out / f"exception_admission_sources_{stamp}.json").read_text())
+    # Optional per-source manifest fragments (e.g. the NEPSE official
+    # today-price extract) merged in without rebuilding the master
+    # sources manifest.
+    for frag in sorted(out.glob(f"admission_sources_extra_*_{stamp}.json")):
+        sources.update(json.loads(frag.read_text()))
     evidence = load(root, json.loads((out / f"admission_evidence_manifest_{stamp}.json").read_text()))
     cross_source = cross_source_keys(root / "evidence/exception_evidence_consensus_matrix_2026-11-29.csv")
     hist_keys_path = out / f"cross_source_history_keys_{stamp}.csv"

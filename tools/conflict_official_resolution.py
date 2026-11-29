@@ -21,7 +21,14 @@ import hashlib
 import io
 import json
 from collections import Counter
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+NPT = timezone(timedelta(hours=5, minutes=45))
+SS_DIR = "data/staging/sharesansar_history"
+CHUKUL_DIR = (Path(__file__).resolve().parent.parent.parent
+              / "nepse-elite-ai-scanner-pro" / "data" / "evidence" / "raw"
+              / "chukul" / "historydata" / "2026-11-29" / "symbols")
 
 CONFLICTS = "evidence/cross_source_agreement_2026-11-29.csv"
 CLASSIFICATION = "evidence/pr469_baseline/nepse_security_classification_parsed-classification.json"
@@ -34,7 +41,8 @@ PV_DIR = (Path(__file__).resolve().parent.parent.parent
 CAPTURE_REPORT = PV_DIR / "capture-report.json"
 FIELDS = ["symbol", "trade_date", "chukul_ohlc", "ss_ohlc",
           "official_ohlc", "official_volume", "chukul_volume",
-          "ss_volume", "volume_match", "verdict", "response_sha256",
+          "ss_volume", "fs_quantity", "volume_match", "volume_verdict",
+          "verdict", "response_sha256",
           "fs_derived_ohlc", "fs_trades", "fs_favors"]
 
 
@@ -51,22 +59,24 @@ def ohlc_tuple(o, h, l, c):
 
 
 def fs_aggregate_hf(path):
-    """symbol -> (first, max, min, last, trades) preserving file order."""
+    """symbol -> [first, max, min, last, trades, qty] preserving file order."""
     agg = {}
     with gzip.open(path, "rt", encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
             sym = (r.get("stock_symbol") or "").strip()
             rate = _num(r.get("rate"))
+            qty = _num(r.get("quantity")) or 0
             if not sym or rate is None:
                 continue
             a = agg.get(sym)
             if a is None:
-                agg[sym] = [rate, rate, rate, rate, 1]
+                agg[sym] = [rate, rate, rate, rate, 1, qty]
             else:
                 a[1] = max(a[1], rate)
                 a[2] = min(a[2], rate)
                 a[3] = rate
                 a[4] += 1
+                a[5] += qty
     return agg
 
 
@@ -76,21 +86,23 @@ def fs_aggregate_yone(path, id_to_symbol):
     for t in doc.get("transactions", []):
         # [contractId, stockId, buyer, seller, qty, rate, amount, time]
         try:
-            stock_id, rate = int(t[1]), float(t[5])
+            stock_id, qty, rate = int(t[1]), float(t[4]), float(t[5])
         except (TypeError, ValueError, IndexError):
             continue
         sym = id_to_symbol.get(stock_id)
         if not sym:
             continue
+        qty = int(qty) if qty == int(qty) else qty
         rate = int(rate) if rate == int(rate) else rate
         a = agg.get(sym)
         if a is None:
-            agg[sym] = [rate, rate, rate, rate, 1]
+            agg[sym] = [rate, rate, rate, rate, 1, qty]
         else:
             a[1] = max(a[1], rate)
             a[2] = min(a[2], rate)
             a[3] = rate
             a[4] += 1
+            a[5] += qty
     return agg
 
 
@@ -129,6 +141,44 @@ def fs_verdict(ch, ss, fs_bar):
     if ss_score > ch_score:
         return f"FS_FAVORS_SS_{ss_score}v{ch_score}", derived, "SS"
     return f"FS_TIE_{ch_score}v{ss_score}", derived, "TIE"
+
+
+def source_volumes(root, needed):
+    """(symbol, date) -> {'chukul': vol, 'ss': vol} from raw staged
+    payloads (the agreement join reads these directly; candidate files
+    are deduplicated and drop overlap-date Chukul rows)."""
+    by_sym = {}
+    for sym, day in needed:
+        by_sym.setdefault(sym, set()).add(day)
+    vols = {}
+    for sym, days in by_sym.items():
+        ch_path = CHUKUL_DIR / f"{sym}.json"
+        if ch_path.is_file():
+            try:
+                doc = json.loads(ch_path.read_text())
+            except (OSError, ValueError):
+                doc = {}
+            t, vol = doc.get("t", []), doc.get("vol", [])
+            for i, ts in enumerate(t):
+                d = datetime.fromtimestamp(float(ts), tz=NPT).date().isoformat()
+                if d in days:
+                    vols.setdefault((sym, d), {})["chukul"] = \
+                        _num(vol[i]) if i < len(vol) else None
+        ss_path = Path(root) / SS_DIR / f"{sym}.json"
+        if ss_path.is_file():
+            try:
+                doc = json.loads(ss_path.read_text())
+            except (OSError, ValueError):
+                doc = {}
+            cols = doc.get("cols", [])
+            idx = {c: n for n, c in enumerate(cols)}
+            if "vol" in idx and "d" in idx:
+                vi, di = idx["vol"], idx["d"]
+                for row in doc.get("rows", []):
+                    d = row[di]
+                    if d in days:
+                        vols.setdefault((sym, d), {})["ss"] = _num(row[vi])
+    return vols
 
 
 def load_day(day, pinned):
@@ -236,7 +286,43 @@ def run(root, stamp):
         verdicts[verdict] += 1
         row.update({"verdict": verdict, "fs_derived_ohlc": derived,
                     "fs_trades": bar[4] if bar else "",
+                    "fs_quantity": bar[5] if bar else "",
                     "fs_favors": favors})
+
+    # Third pass: volume tie-break. Floorsheet quantity is an independent
+    # third dimension; Chukul volume is known to equal floorsheet qty
+    # exactly (reconciliation: 9,670/9,670), ShareSansar may differ.
+    src_vol = source_volumes(
+        root, {(r["symbol"], r["trade_date"]) for r in conflicts})
+    vol_verdicts = Counter()
+    for row in out_rows:
+        vols = src_vol.get((row["symbol"], row["trade_date"])) or {}
+        ch_v, ss_v = vols.get("chukul"), vols.get("ss")
+        row["chukul_volume"] = ch_v if ch_v is not None else ""
+        row["ss_volume"] = ss_v if ss_v is not None else ""
+        ov = _num(row.get("official_volume"))
+        if ov is not None and (ch_v is not None or ss_v is not None):
+            ch_m = ch_v == ov if ch_v is not None else False
+            ss_m = ss_v == ov if ss_v is not None else False
+            row["volume_match"] = ("BOTH" if ch_m and ss_m else
+                                   "CHUKUL" if ch_m else
+                                   "SS" if ss_m else "NEITHER")
+        fs_q = _num(row.get("fs_quantity"))
+        if not row["verdict"].startswith("FS_TIE") or fs_q is None \
+                or ch_v is None or ss_v is None:
+            row["volume_verdict"] = ""
+            continue
+        ch_m, ss_m = ch_v == fs_q, ss_v == fs_q
+        if ch_m and not ss_m:
+            vv = "VOL_FAVORS_CHUKUL"
+        elif ss_m and not ch_m:
+            vv = "VOL_FAVORS_SS"
+        elif ch_m and ss_m:
+            vv = "VOL_BOTH_MATCH"
+        else:
+            vv = "VOL_NEITHER_MATCHES"
+        row["volume_verdict"] = vv
+        vol_verdicts[vv] += 1
 
     csv_path = root / f"evidence/conflict_official_resolution_{stamp}.csv"
     buf = io.StringIO()
@@ -251,6 +337,7 @@ def run(root, stamp):
         "conflicts": str(CONFLICTS), "conflict_rows": len(conflicts),
         "official_window": window, "days_loaded": len(day_cache),
         "floorsheet_days_loaded": fs_days_loaded,
+        "volume_tiebreak": dict(vol_verdicts),
         "verdicts": dict(verdicts),
         "csv": csv_path.name, "csv_sha256": hashlib.sha256(data).hexdigest(),
         "admitted_records": 0,

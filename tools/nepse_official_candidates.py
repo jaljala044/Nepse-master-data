@@ -1,37 +1,51 @@
-"""Build admission candidates from the pinned NEPSE official
-today-price capture (scanner repo
+"""Build admission candidates + source extract from the pinned NEPSE
+official today-price capture (scanner repo
 `data/evidence/raw/nepse/price-volume-history/2026-11-29/`).
 
 Each response body is SHA-256-pinned in that capture's
-`capture-report.json`; every emitted candidate row carries
-`source_id=NEPSE_OFFICIAL_PRICE_VOLUME_HISTORY` and a provenance_ref of
-`<response_sha256>:<symbol>` so the row is independently re-verifiable.
+`capture-report.json`; every emitted row carries a provenance_ref of
+`<response_sha256>:<symbol>` so it is independently re-verifiable.
 
-Candidate schema matches `admission_candidates_<set>_<stamp>.csv` so the
-output drops straight into `tools/run_exception_admission.py`'s glob.
+Outputs (all under evidence/):
+- `admission_source_nepse_official_<stamp>.csv` — canonical source
+  extract; `source_record` in candidates indexes this file 1-based, in
+  the exact row order emitted here.
+- `admission_candidates_nepse_official_<stamp>.csv` — candidate rows in
+  the `admission_candidates_<set>_<stamp>.csv` schema consumed by
+  `tools/run_exception_admission.py`.
+- `admission_sources_extra_nepse_official_<stamp>.json` — sources
+  manifest fragment merged by `run_exception_admission.py`.
+
 Research-only: admission still requires the release gate.
 """
 import argparse
 import csv
 import hashlib
-import io
 import json
+import subprocess
 from pathlib import Path
 
 PV_DIR = (Path(__file__).resolve().parent.parent.parent
           / "nepse-elite-ai-scanner-pro" / "data" / "evidence" / "raw"
           / "nepse" / "price-volume-history" / "2026-11-29")
 CAPTURE_REPORT = PV_DIR / "capture-report.json"
-OUT_NAME = "admission_candidates_nepse_official_{stamp}.csv"
-FIELDS = ["candidate_set", "security_id", "symbol", "trade_date",
-          "price_basis", "open", "high", "low", "close", "volume",
-          "source_id", "source_record", "captured_at", "available_at",
-          "provenance_ref"]
-SOURCE_ID = "nepse_official_price_volume_history"
 SOURCE_FIELDS = ["symbol", "trade_date", "price_basis", "open", "high",
                  "low", "close", "volume", "provenance_ref"]
-PV_CAPTURE_COMMIT = "6aad86389d3fee57af33d38856d314670c0d7b9c"
-PV_REPOSITORY = "jaljala044/nepse-elite-ai-scanner-pro"
+CAND_FIELDS = ["candidate_set", "security_id", "symbol", "trade_date",
+               "price_basis", "open", "high", "low", "close", "volume",
+               "source_id", "source_record", "captured_at", "available_at",
+               "provenance_ref"]
+SOURCE_KEY = "nepse_official_price_volume_history_2026-11-29"
+SOURCE_ID = "nepse_official_price_volume_history"
+
+
+def _upstream_commit():
+    try:
+        return subprocess.run(
+            ["git", "-C", str(PV_DIR.parents[5]), "rev-parse", "HEAD"],
+            capture_output=True, text=True, check=True).stdout.strip()
+    except Exception:
+        return ""
 
 
 def run(root, stamp):
@@ -40,8 +54,7 @@ def run(root, stamp):
     pinned = {d["business_date"]: d["response_sha256"]
               for d in report.get("day_reports", [])}
     captured = report.get("retrieved_at_utc", "")
-    rows_out = []
-    source_rows = []
+    src_rows, cand_rows = [], []
     days = 0
     for path in sorted(PV_DIR.glob("*-response-body.bin")):
         day = path.name[:10]
@@ -55,68 +68,64 @@ def run(root, stamp):
             if not sym or sid is None:
                 continue
             prov = f"{sha}:{sym}"
-            o, h, l, c = (r.get("openPrice"), r.get("highPrice"),
-                          r.get("lowPrice"), r.get("closePrice"))
-            vol = r.get("totalTradedQuantity")
-            source_rows.append({
+            src_rows.append({
                 "symbol": sym, "trade_date": day, "price_basis": "raw",
-                "open": o, "high": h, "low": l, "close": c,
-                "volume": vol, "provenance_ref": prov,
+                "open": r.get("openPrice"), "high": r.get("highPrice"),
+                "low": r.get("lowPrice"), "close": r.get("closePrice"),
+                "volume": r.get("totalTradedQuantity"),
+                "provenance_ref": prov,
             })
-            rows_out.append({
+            cand_rows.append({
                 "candidate_set": "nepse_official",
                 "security_id": sid, "symbol": sym, "trade_date": day,
                 "price_basis": "raw",
-                "open": o, "high": h, "low": l, "close": c,
-                "volume": vol,
+                "open": r.get("openPrice"), "high": r.get("highPrice"),
+                "low": r.get("lowPrice"), "close": r.get("closePrice"),
+                "volume": r.get("totalTradedQuantity"),
                 "source_id": SOURCE_ID,
-                "source_record": len(source_rows),
+                "source_record": len(src_rows),
                 "captured_at": captured, "available_at": captured,
                 "provenance_ref": prov,
             })
         days += 1
-    ev_dir = root / "evidence"
-    out = ev_dir / OUT_NAME.format(stamp=stamp)
-    with out.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS)
-        w.writeheader()
-        w.writerows(rows_out)
-    src_path = ev_dir / f"admission_source_nepse_official_{stamp}.csv"
-    src_bytes = io.StringIO()
-    w = csv.DictWriter(src_bytes, fieldnames=SOURCE_FIELDS)
-    w.writeheader()
-    w.writerows(source_rows)
-    src_path.write_bytes(src_bytes.getvalue().encode())
+
+    src_path = root / "evidence" / f"admission_source_nepse_official_{stamp}.csv"
+    with src_path.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=SOURCE_FIELDS)
+        w.writeheader(); w.writerows(src_rows)
     src_sha = hashlib.sha256(src_path.read_bytes()).hexdigest()
-    src_manifest_path = ev_dir / f"exception_admission_sources_{stamp}.json"
-    sources_manifest = (json.loads(src_manifest_path.read_text())
-                        if src_manifest_path.is_file() else {})
-    sources_manifest[SOURCE_ID] = {
+
+    cand_path = root / "evidence" / f"admission_candidates_nepse_official_{stamp}.csv"
+    with cand_path.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=CAND_FIELDS)
+        w.writeheader(); w.writerows(cand_rows)
+    cand_sha = hashlib.sha256(cand_path.read_bytes()).hexdigest()
+
+    commit = _upstream_commit()
+    frag = {SOURCE_KEY: {
         "local_path": src_path.relative_to(root).as_posix(),
         "sha256": src_sha,
-        "commit": PV_CAPTURE_COMMIT,
-        "repository": PV_REPOSITORY,
-        "source_path": "derived:data/evidence/raw/nepse/"
-                       "price-volume-history/2026-11-29/*-response-body.bin",
-    }
-    src_manifest_path.write_text(json.dumps(sources_manifest, indent=2) + "\n")
+        "commit": commit,
+        "repository": "jaljala044/nepse-elite-ai-scanner-pro",
+        "source_path": ("raw:data/evidence/raw/nepse/price-volume-history/"
+                        "2026-11-29/*-response-body.bin"),
+    }}
+    frag_path = root / "evidence" / f"admission_sources_extra_nepse_official_{stamp}.json"
+    frag_path.write_text(json.dumps(frag, indent=2) + "\n")
+
     summary = {
         "kind": "nepse_official_candidates", "stamp": stamp,
-        "pv_dir": "nepse-elite-ai-scanner-pro/data/evidence/raw/nepse/"
-                  "price-volume-history/2026-11-29",
         "capture_window": report.get("window"),
-        "days": days, "rows": len(rows_out),
-        "csv": out.name,
-        "csv_sha256": hashlib.sha256(out.read_bytes()).hexdigest(),
-        "source_csv": src_path.name,
-        "source_csv_sha256": src_sha,
-        "sources_manifest": src_manifest_path.name,
+        "upstream_commit": commit,
+        "days": days, "rows": len(cand_rows),
+        "source_csv": src_path.name, "source_csv_sha256": src_sha,
+        "candidates_csv": cand_path.name, "candidates_csv_sha256": cand_sha,
+        "sources_fragment": frag_path.name,
         "admitted_records": 0,
         "note": "NEPSE today-price primary OHLCV for every captured "
                 "session; review-only until the release gate approves.",
     }
-    (ev_dir /
-     f"nepse_official_candidates_{stamp}.json").write_text(
+    (root / "evidence" / f"nepse_official_candidates_{stamp}.json").write_text(
         json.dumps(summary, indent=2) + "\n")
     return summary
 
