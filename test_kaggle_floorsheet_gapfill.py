@@ -1,0 +1,56 @@
+"""Regression tests for the Kaggle floorsheet gap-fill evidence."""
+import csv
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+
+class KaggleFloorsheetGapfillTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.summary = json.loads(
+            (ROOT / "evidence" / "pre2024_kaggle_floorsheet_2026-11-29.json")
+            .read_text())
+        with (ROOT / "evidence" /
+              "pre2024_kaggle_floorsheet_2026-11-29.csv").open() as f:
+            cls.rows = list(csv.DictReader(f))
+
+    def test_summary_counts(self):
+        s = self.summary
+        self.assertEqual(s["input_keys"], 1436)
+        self.assertEqual(s["keys_with_floorsheet_trades"], 815)
+        self.assertEqual(s["keys_no_floorsheet_trades"], 221)
+        self.assertEqual(s["floorsheet_files_available"], 720)
+        self.assertEqual(s["admitted_records"], 0)
+
+    def test_all_output_dates_within_coverage(self):
+        for r in self.rows:
+            self.assertGreaterEqual(r["trade_date"], "2014-05-05")
+
+    def test_derived_ohlcv_geometry(self):
+        for r in self.rows:
+            if r["kaggle_class"] != "FLOORSHEET_SYMBOL_PRESENT":
+                continue
+            self.assertLessEqual(float(r["fs_low"]), float(r["fs_high"]))
+            self.assertLessEqual(int(r["fs_n_trades"]), int(r["fs_volume"]))
+
+
+class Fail72KaggleFloorsheetTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.summary = json.loads(
+            (ROOT / "evidence" / "fail72_kaggle_floorsheet_2026-11-29.json")
+            .read_text())
+
+    def test_classes(self):
+        c = self.summary["classes"]
+        self.assertEqual(c.get("OPEN_ARTIFACT_FS_CORROBORATES_HLC"), 9)
+        self.assertEqual(c.get("MULTI_FIELD_OUT_OF_RANGE_REVIEW"), 5)
+        self.assertEqual(sum(c.values()), 20)
+        self.assertEqual(self.summary["admitted_records"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
