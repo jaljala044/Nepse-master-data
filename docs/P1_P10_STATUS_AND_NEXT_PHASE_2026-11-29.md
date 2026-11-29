@@ -300,3 +300,25 @@ Regenerated classification — **526,348 reviewed** (61,494 superseded),
   479 invalid OHLCV.
 - Release-gate request regenerated against the new report
   (`tier_report_sha256 77c16917…`); `apply` still fails closed.
+
+## Follow-on results — official<->archive keys into Tier B + sweep worklist
+
+- **Official<->archive agreement keys now feed Tier B**:
+  `tools/official_archive_history_keys.py` emits 60,916 exact
+  five-field agreement keys (`archive_all_ohlc_match`) from
+  `official_archive_agreement_*.csv`; `cross_source_keys` accepts the
+  new flag and `run_exception_admission` merges them. Regenerated
+  classification: **Tier B 35,251 -> 35,400** (+149 official rows now
+  cross-validated by independent archives; C 124,468 -> 124,319).
+  A/D unchanged; `admitted=0`. Release-gate request rebound
+  (`633979f6…`).
+- **578 official-vs-archive diffs fully adjudicated** (parallel stream,
+  `04c0216`): 571 are the same ATO open=prevClose carry confirmed
+  against exchange prices; 7 isolated close-only diffs documented.
+  Archive rows on diff keys stay superseded — official data wins.
+- **Sweep-v2 promotion worklist**:
+  `evidence/sweep_v2_promotion_candidates_2026-11-29.{csv,json}` — all
+  77 unverified symbols classified; **13 MULTI_ARCHIVE_EXACT_AGREEMENT**
+  candidates (ACLBSL, HLI, LSL, MLBBL, PMLI, PRIN, RIDI, SALICO, SGIC,
+  SJLIC, SPIL, SRLI, UAIL) awaiting primary debut/commencement notices;
+  64 partial-review.

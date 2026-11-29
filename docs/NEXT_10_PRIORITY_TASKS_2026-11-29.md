@@ -127,3 +127,18 @@ Key methodological finding: **chukul bar timestamps are 18:15 UTC = next-day 00:
 | T8 | Test suite + commit | below |
 
 Remaining external/human-gated: release-gate approval; primary debut/relisting notices (77 unverified + 13 all-agree); official historical OHLC backfill (947 conflicts, 723 artifact-replica ATO keys, 20 unresolved FAIL keys); upstream application of repair proposals.
+
+## Next 10 (T1–T10) — round 4, executed 2026-11-29
+
+| # | Task | Status |
+|---|---|---|
+| T1 | Feed official<->archive agreement keys into Tier B | done — `tools/official_archive_history_keys.py`, 60,916 keys; B 35,251→35,400 |
+| T2 | Sweep-v2 promotion-candidate worklist artifact | done — `evidence/sweep_v2_promotion_candidates_*` (13 multi-archive / 64 partial) |
+| T3 | Official-vs-archive 578 diffs residual review | done — parallel `04c0216`: 571 ATO open-carry + 7 close-only diffs |
+| T4 | Release-gate request rebind + targeted tests | done — `633979f6`; 11/11 targeted tests OK |
+| T5 | Status/next-phase doc refresh + commit/push | this commit |
+| T6 | Official historical OHLC backfill (unblocks ATO repair, 425 conflict ties, pre-2025 exception keys) | external |
+| T7 | Primary debut notices for 13 sweep candidates + 64 partial | external |
+| T8 | Human release-gate approval | human |
+| T9 | Upstream ATO open-field repair (scanner ledger, 565 repair candidates) | upstream |
+| T10 | Floorsheet-derived OHLCV admission semantics decision (655 keys derived; currently evidence-only by design) | decision |
