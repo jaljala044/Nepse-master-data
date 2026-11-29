@@ -119,3 +119,86 @@ class DateOfTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OfficialFieldResolutionVerdictTest(unittest.TestCase):
+    def test_match_official(self):
+        from tools.nepse_official_field_resolution import verdict
+        self.assertEqual(verdict("483.0", "483.0", "480.0"), "MATCH_OFFICIAL")
+
+    def test_match_prev_close(self):
+        from tools.nepse_official_field_resolution import verdict
+        self.assertEqual(verdict("480.0", "483.0", "480.0"), "MATCH_PREV_CLOSE")
+
+    def test_mismatch(self):
+        from tools.nepse_official_field_resolution import verdict
+        self.assertEqual(verdict("481.0", "483.0", "480.0"), "MISMATCH")
+
+    def test_missing(self):
+        from tools.nepse_official_field_resolution import verdict
+        self.assertEqual(verdict("", "483.0", "480.0"), "MISSING")
+        self.assertEqual(verdict("481.0", None, "480.0"), "MISSING")
+
+    def test_numeric_normalization(self):
+        from tools.nepse_official_field_resolution import verdict
+        self.assertEqual(verdict("483", "483.0", None), "MATCH_OFFICIAL")
+
+
+class ResidualCloseTest(unittest.TestCase):
+    def test_within_tolerance(self):
+        from tools.classify_residual_mismatches import close
+        self.assertTrue(close(100.005, 100.0))
+        self.assertFalse(close(100.02, 100.0))
+        self.assertFalse(close(None, 100.0))
+
+
+class CrossSourceNumTest(unittest.TestCase):
+    def test_num(self):
+        from tools.cross_source_agreement import _num
+        self.assertEqual(_num("607"), 607)
+        self.assertEqual(_num("607.5"), 607.5)
+        self.assertIsNone(_num("abc"))
+        self.assertIsNone(_num(None))
+
+
+class ChukulBarsTest(unittest.TestCase):
+    def test_npt_date_shift(self):
+        import json, tempfile, os
+        from tools.cross_source_agreement import chukul_bars, NPT
+        from datetime import datetime, timezone, timedelta
+        # 18:15 UTC = 00:00 NPT next day -> bar belongs to next calendar day
+        ts = datetime(2024, 1, 2, 18, 15, tzinfo=timezone.utc).timestamp()
+        doc = {"t": [ts], "o": [10], "h": [12], "l": [9], "c": [11]}
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump(doc, f)
+            path = f.name
+        try:
+            rows = list(chukul_bars(__import__("pathlib").Path(path)))
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0][0], "2024-01-03")
+            self.assertEqual(rows[0][1:], (10, 12, 9, 11))
+        finally:
+            os.unlink(path)
+
+
+class OddLotFsExtremesTest(unittest.TestCase):
+    def test_min_qty_filter(self):
+        import gzip, tempfile, os, csv
+        from tools.odd_lot_low_reconciliation import fs_extremes
+        rows = [
+            {"stock_symbol": "AAA", "quantity": "5", "rate": "90"},
+            {"stock_symbol": "AAA", "quantity": "50", "rate": "100"},
+            {"stock_symbol": "AAA", "quantity": "30", "rate": "95"},
+            {"stock_symbol": "BBB", "quantity": "5", "rate": "80"},
+        ]
+        with tempfile.NamedTemporaryFile("wb", suffix=".csv.gz", delete=False) as f:
+            with gzip.open(f, "wt", newline="") as g:
+                w = csv.DictWriter(g, fieldnames=["stock_symbol", "quantity", "rate"])
+                w.writeheader()
+                w.writerows(rows)
+            path = f.name
+        try:
+            out = fs_extremes(__import__("pathlib").Path(path), {"AAA", "BBB"}, min_qty=10)
+            self.assertEqual(out, {"AAA": 95.0})
+        finally:
+            os.unlink(path)
