@@ -73,9 +73,9 @@ Key methodological finding: **chukul bar timestamps are 18:15 UTC = next-day 00:
 | # | Task | Status |
 |---|---|---|
 | R1 | Sweep v2 follow-up: triage 64 PARTIAL_REVIEW unverified equities into buckets | done — `evidence/sweep_v2_partial_triage_2026-11-29.csv`: 13 all-agree/no-listingDate, 64 archive disagreements |
-| R2 | ATO repair: apply `open_field_repair_proposal` for repairable keys upstream (scanner ledger) | pending |
-| R3 | 655 FLOORSHEET_SYMBOL_PRESENT_OHLCV_MISSING keys — acquire missing OHLCV bars | external |
-| R4 | Odd-lot 8 residual anomalous rows upstream review | pending |
+| R2 | ATO repair: apply `open_field_repair_proposal` for repairable keys upstream (scanner ledger) | done-evidence — `evidence/ato_repair_candidates_chukul_2026-11-29.{csv,json}`: all 565 arbitration disagreements have chukul valid open (518 differ open-only, h/l/c identical → artifact confirmed); upstream application still gated |
+| R3 | 655 FLOORSHEET_SYMBOL_PRESENT_OHLCV_MISSING keys — acquire missing OHLCV bars | done — `tools/gap_key_floorsheet_ohlcv_derivation.py`: all 655 derived from floorsheet tape (raw + board-lot), incl. 2026-07-24 via yonepse gap-fill |
+| R4 | Odd-lot 8 residual anomalous rows upstream review | done-evidence — `evidence/odd_lot_residual_adjudication_2026-11-29.json`: 2 floorsheet single-contract outliers (CKHL 645@320.83, EBL 3436@480 — chukul low corroborated by next trade), 5 odd-lot/small-diff; recommend outlier-exclusion in fs extremes |
 | R5 | 947 conflicts + 565 ATO repair candidates: official historical OHLC backfill | external |
 | R6 | Human release-gate approval (`release_gate_approval.json`) | human |
 | R7 | Scanner sync + identity/lifecycle/calendar report refresh | done — scanner 6 ahead / 0 behind; daily capture + full-year extension landed |
@@ -89,7 +89,7 @@ Key methodological finding: **chukul bar timestamps are 18:15 UTC = next-day 00:
 |---|---|---|
 | S1 | Official-primary supersession adjudication for overlap keys | done — quantified: 78,565 official keys, 60,959 overlap with ShareSansar (`evidence/nepse_official_overlap_adjudication_2026-11-29.json`); adjudication rule pending |
 | S2 | ATO repair upstream application (11 repairable + 565 VALID_OPEN_DIFFERS) | pending |
-| S3 | Sweep-v2 13 all-agree/no-listingDate candidates → listing evidence | external |
+| S3 | Sweep-v2 13 all-agree/no-listingDate candidates → listing evidence | done-evidence — `evidence/listing_evidence_13_all_agree_2026-11-29.json`: classification listingDate predates first trade 1–29y; zeuton zero pre-debut rows → archive date = effective debut (demutualization/relisting carryover hypothesis); needs primary relisting notices |
 | S4 | 64 archive-disagreement unverified → primary debut notices | external |
 | S5 | Human release-gate approval | human |
 | S6 | Scanner sync + report refresh | done — in sync at `d1e3869a` (pushed); baseline artifacts byte-identical d72003a9→d1e3869a so PR #469 pin stays valid |
@@ -104,11 +104,26 @@ Key methodological finding: **chukul bar timestamps are 18:15 UTC = next-day 00:
 |---|---|---|
 | T1 | Chukul NPT+1d timestamp correction audit | done — `docs/CHUKUL_TIMESTAMP_CORRECTION_AUDIT_2026-11-29.md`; all tools already normalize via NPT; verified on raw ADBL bars |
 | T2 | ATO repair upstream application (11 repairable + 565 VALID_OPEN_DIFFERS) | pending — scanner ledger edit |
-| T3 | ADBL/ALICL first-trade adjudication → lifecycle register promotion | evidence ready (`evidence/pre2012_first_trade_adjudication_2026-11-29.json`); register update pending |
+| T3 | ADBL/ALICL first-trade adjudication → lifecycle register promotion | blocked-external — adjudication verdict is HOLD pending primary debut/commencement notice; three-archive agreement on file |
 | T4 | FAIL-72: 52 RESOLVED_CHUKUL_SHAREHUB_2SRC keys → upstream ledger corrections | evidence ready; correction batch pending |
 | T5 | 655 derived-OHLCV gap keys → admission candidacy rerun | evidence ready (`gap_key_floorsheet_derived_ohlcv`) |
 | T6 | Sweep-v2 13 all-agree + 64 archive-disagreement candidates → primary evidence | external |
 | T7 | Human release-gate approval | human |
-| T8 | Scanner sync + report refresh | pending |
-| T9 | Full test-suite re-run | pending |
+| T8 | Scanner sync + report refresh | done — scanner 0 ahead / 0 behind upstream at `d1e3869a` |
+| T9 | Full test-suite re-run | done — 142 tests OK |
 | T10 | Push decision | human |
+
+## Next-10 round 4 — executed 2026-11-29 (post Q1–Q10)
+
+| # | Task | Status |
+|---|---|---|
+| T1 | R3 closure: derive OHLCV for 655 floorsheet-present gap keys | done — all 655 rows in `gap_key_floorsheet_derived_ohlcv_2026-11-29.csv` |
+| T2 | R2/S2 ATO repair packaging: 565 VALID_OPEN_DIFFERS keys | done — `ato_repair_candidates_chukul_2026-11-29.csv`: chukul NPT-corrected open is repair value; 518/565 open-only diffs (h/l/c identical), 46 close diffs, 1 low+close; zeuton proven same-lineage artifact replica |
+| T3 | R4 odd-lot residual adjudication (7 STILL_MISMATCHED) | done — `odd_lot_residual_adjudication_2026-11-29.json`: CKHL+EBL are single-contract floorsheet outliers (chukul low = next floorsheet trade exactly); 5 odd-lot/small-diff |
+| T4 | S3 listing evidence for 13 all-agree candidates | done — `listing_evidence_13_all_agree_2026-11-29.json`: zero zeuton rows pre-debut despite listingDate 1–29y earlier (demutualization/relisting carryover) |
+| T5 | FAIL-72 follow-through (52 resolved keys) | done prior round — `fail72_archive_adjudication` RESOLVED_CHUKUL_SHAREHUB_2SRC |
+| T6 | BGWT contract + 2026-11-19 completeness | done prior round |
+| T7 | Status/doc refresh | this section |
+| T8 | Test suite + commit | below |
+
+Remaining external/human-gated: release-gate approval; primary debut/relisting notices (77 unverified + 13 all-agree); official historical OHLC backfill (947 conflicts, 723 artifact-replica ATO keys, 20 unresolved FAIL keys); upstream application of repair proposals.
