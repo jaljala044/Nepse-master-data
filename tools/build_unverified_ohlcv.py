@@ -11,6 +11,11 @@ Sources:
       close,per_change,traded_quantity,traded_amount,status (74 files)
   data/staging/menace/<SYM>_unadjusted.csv — time,symbol,open,close,
       high,low,volume,category (77 files, all-unadjusted basis)
+
+Cross-source dedup: menace is processed first so its all-unadjusted
+basis wins on shared (symbol, trade_date) keys; aabishkar2 only fills
+keys menace does not cover. Within-partition (symbol, trade_date) keys
+must be unique.
 """
 import csv
 import json
@@ -52,28 +57,7 @@ def emit(rows_by_year):
 def main():
     rows_by_year = defaultdict(list)
     n_aab = n_men = 0
-    seen = set()  # (source,symbol,date) dedup guard
-
-    for p in sorted(AAB.glob("*.csv")):
-        sym = p.stem.upper()
-        with open(p, newline="", encoding="utf-8-sig", errors="replace") as f:
-            for r in csv.DictReader(f):
-                d = (r.get("published_date") or "")[:10]
-                o, h, l, c = (_f(r.get("open")), _f(r.get("high")),
-                              _f(r.get("low")), _f(r.get("close")))
-                if not d or None in (o, h, l, c):
-                    continue
-                k = ("aabishkar2", sym, d)
-                if k in seen:
-                    continue
-                seen.add(k)
-                n_aab += 1
-                rows_by_year[d[:4]].append([
-                    "", sym, d, o, h, l, c,
-                    int(_f(r.get("traded_quantity")) or 0),
-                    "raw", "aabishkar2", "aabishkar2",
-                    p.name, "UNVERIFIED",
-                    "unverified_source_only", "", "UNVERIFIED_SOURCE_ONLY"])
+    seen = set()  # (symbol, trade_date) cross-source dedup; menace first
 
     for p in sorted(MEN.glob("*.csv")):
         with open(p, newline="", encoding="utf-8-sig", errors="replace") as f:
@@ -85,7 +69,7 @@ def main():
                               _f(r.get("low")), _f(r.get("close")))
                 if not d or not sym or None in (o, h, l, c):
                     continue
-                k = ("menace", sym, d)
+                k = (sym, d)
                 if k in seen:
                     continue
                 seen.add(k)
@@ -94,6 +78,27 @@ def main():
                     "", sym, d, o, h, l, c,
                     int(_f(r.get("volume")) or 0),
                     "unadjusted", "menace", "menace",
+                    p.name, "UNVERIFIED",
+                    "unverified_source_only", "", "UNVERIFIED_SOURCE_ONLY"])
+
+    for p in sorted(AAB.glob("*.csv")):
+        sym = p.stem.upper()
+        with open(p, newline="", encoding="utf-8-sig", errors="replace") as f:
+            for r in csv.DictReader(f):
+                d = (r.get("published_date") or "")[:10]
+                o, h, l, c = (_f(r.get("open")), _f(r.get("high")),
+                              _f(r.get("low")), _f(r.get("close")))
+                if not d or None in (o, h, l, c):
+                    continue
+                k = (sym, d)
+                if k in seen:
+                    continue
+                seen.add(k)
+                n_aab += 1
+                rows_by_year[d[:4]].append([
+                    "", sym, d, o, h, l, c,
+                    int(_f(r.get("traded_quantity")) or 0),
+                    "raw", "aabishkar2", "aabishkar2",
                     p.name, "UNVERIFIED",
                     "unverified_source_only", "", "UNVERIFIED_SOURCE_ONLY"])
 
@@ -106,8 +111,8 @@ def main():
         "year_partitions": counts,
         "output_dir": str(OUT_DIR),
         "note": ("UNVERIFIED cohort — never in admission candidate set; "
-                 "menace is all-unadjusted basis; aabishkar2 published_date "
-                 "assumed = trade_date."),
+                 "cross-source dedup prefers menace all-unadjusted basis; "
+                 "aabishkar2 published_date assumed = trade_date."),
     }
     REPORT.write_text(json.dumps(result, indent=2))
     print(json.dumps(result, indent=2)[:1500])
