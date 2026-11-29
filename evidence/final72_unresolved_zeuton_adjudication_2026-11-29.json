@@ -11,19 +11,19 @@
   {
    "symbol": "AHPC",
    "date": "2018-11-06",
-   "verdict": "VERIFIED_DUAL_SOURCE",
+   "verdict": "LINEAGE_AGREE_ZEUTON",
    "note": "zeuton 128/123/123/125/136 == ledger verbatim"
   },
   {
    "symbol": "API",
    "date": "2018-11-06",
-   "verdict": "VERIFIED_DUAL_SOURCE",
+   "verdict": "LINEAGE_AGREE_ZEUTON",
    "note": "zeuton 176/179/176/181/699 == ledger verbatim"
   },
   {
    "symbol": "HIDCL",
    "date": "2018-11-06",
-   "verdict": "VERIFIED_DUAL_SOURCE",
+   "verdict": "LINEAGE_AGREE_ZEUTON",
    "note": "zeuton 160/158/158/161/56 == ledger verbatim"
   },
   {
@@ -61,5 +61,6 @@
   "verified_third_source_prewindow": 1,
   "out_of_scope": 2,
   "remaining_unresolved": 0
- }
+ },
+ "lineage_caveat": "zeuton is the suspected ledger upstream lineage (exception_residual_zeuton_aabishkar2_2026-11-29.json); 'VERIFIED_DUAL_SOURCE' here means zeuton==ledger, which may be single-lineage corroboration, not independent. Recommend reclassify as LINEAGE_AGREE pending aabishkar2/menace/official coverage."
 }
