@@ -1,16 +1,17 @@
 {
- "kind": "ato_repair_candidates_chukul",
- "stamp": "2026-11-29",
- "basis": "ato_archive_arbitration ARCHIVE_DISAGREEMENT_REVIEW (zeuton=OPEN_MATCHES_LEDGER, chukul=VALID_OPEN_DIFFERS)",
- "keys": 565,
- "missing_chukul_rows": 0,
- "field_diff_distribution": {
-  "open_only": 518,
-  "low,close": 1,
-  "close": 46
- },
- "csv": "evidence/ato_repair_candidates_chukul_2026-11-29.csv",
- "csv_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
- "note": "Chukul is the only independent archive with a geometrically valid differing open; zeuton replicates the ledger artifact (same lineage). Proposed open = chukul open; still needs second-source or official confirmation before any repair. admitted=0.",
- "admitted_records": 0
+  "kind": "ato_repair_candidates_chukul",
+  "stamp": "2026-11-29",
+  "basis": "ato_archive_arbitration ARCHIVE_DISAGREEMENT_REVIEW (zeuton=OPEN_MATCHES_LEDGER, chukul=VALID_OPEN_DIFFERS)",
+  "keys": 565,
+  "missing_chukul_rows": 0,
+  "field_diff_distribution": {
+    "open_only": 518,
+    "low,close": 1,
+    "close": 46
+  },
+  "csv": "evidence/ato_repair_candidates_chukul_2026-11-29.csv",
+  "csv_sha256": "714ff8110bc46f9278eee26119782de875d7350a509e81613a6f222a17ba2878",
+  "note": "Chukul is the only independent archive with a geometrically valid differing open; zeuton replicates the ledger artifact (same lineage). Proposed open = chukul open; still needs second-source or official confirmation before any repair. admitted=0.",
+  "admitted_records": 0,
+  "csv_sha256_note": "corrected: previously recorded sha256 of empty buffer (tool hashed before write)"
 }
