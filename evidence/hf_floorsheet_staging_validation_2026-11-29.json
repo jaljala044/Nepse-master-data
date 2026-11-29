@@ -1,12 +1,25 @@
 {
   "files": 603,
   "rows": 49744008,
-  "symbols": 0,
-  "brokers": 0,
+  "unique_stock_symbols": 524,
+  "unique_broker_codes": 92,
   "bad_files": 0,
   "date_range": [
     "2024-01-02",
     "2026-08-26"
   ],
-  "note": "HF urekmazino69 floorsheet staging validation; review-only"
+  "columns": [
+    "contract_no",
+    "calculation_date",
+    "time",
+    "stock_symbol",
+    "sector",
+    "buyer",
+    "seller",
+    "quantity",
+    "rate",
+    "amount",
+    "id"
+  ],
+  "note": "HF urekmazino69 floorsheet staging validation (corrected columns); review-only"
 }
