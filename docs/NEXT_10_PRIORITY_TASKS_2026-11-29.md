@@ -423,3 +423,17 @@ parallel admission/ShareHub work is in flight.
 | Y8 | Upstream repair application | upstream |
 | Y9 | Official historical OHLC backfill + primary notices | external |
 | Y10 | Human release-gate approval | human |
+
+## Continuous-execution session — 2026-11-29 (post round-14)
+
+| Task | Status |
+|---|---|
+| AD5 consensus-engine evaluation | COMPLETED — `proposed_consensus_engine.py` reviewed; proposal-only, regression 6/6 PASS; adoption remains upstream decision |
+| AD6 GENUINE_CONFLICT packaging | COMPLETED — `upstream_review_package_2026-11-29.csv`: 2,386 conflict + 3,125 GENUINE_ANOMALY keys, all OPEN pending primary evidence |
+| GENUINE_ANOMALY official adjudication | COMPLETED — 43 in-window rows vs official prices: 30 archive-correct (floorsheet proxy error), 12 both-match, 1 archive-suspect (`f81da9c`) |
+| Floorsheet↔archive conflict official adjudication | COMPLETED — 291 in-window conflicts: ALL sided with archive (`0fb5445`) |
+| FAIL-72 residual vs zeuton | COMPLETED — 4 keys VERIFIED_DUAL_SOURCE verbatim, 3 MERO keys open-field-only ATO diffs, 0 remaining unresolved in scope (`88a4c7e`) |
+| 242 large-tail VOLUME_ONLY close diffs | COMPLETED — classified `PRICE_BASIS_INSTRUMENT_CLASS`: 204 non-equity suffix (PO/LP/P), floorsheet par-basis vs archive market close (`559688f`) |
+| Test suite | COMPLETED — 166/166 PASS |
+| Pushes | COMPLETED — master-data `487e574`, scanner-pro `8b147b92` both on origin |
+| AD7 adjusted-basis publisher / AD8 official backfill / AD9 release gate / AD10 merges | BLOCKED — external/human |
