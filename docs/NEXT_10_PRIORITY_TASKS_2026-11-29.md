@@ -342,8 +342,8 @@ parallel admission/ShareHub work is in flight.
 |---|---|---|
 | AA1 | Z5 residual-mismatch classification | done (see Z5) |
 | AA2 | GENUINE_ANOMALY 3,125 keys → primary OHLC evidence / upstream review | upstream |
-| AA3 | SESSION_UNCONFIRMED 4,915 keys → volume re-check vs contract-vs-share units | pending |
-| AA4 | PRICE_BASIS_CONSTANT_RATIO → identify adjustment factor source (corporate actions / symbol reuse) | pending |
+| AA3 | SESSION_UNCONFIRMED → resolved by classifier reconciliation: all 2,386 field-level GENUINE_CONFLICT keys were volume-uncorroborated; canonical verdict = `kaggle_residual_mismatch_classification` (field-level + zeuton adjusted OHLC). Cross-tab evidence committed | done |
+| AA4 | PRICE_BASIS_CONSTANT_RATIO → adjustment factor source | partial — zeuton adj_* columns explain most (RANGE_MATCH_CLOSE_BASIS 20,716 zeuton / 7,421 chukul); residual GENUINE_CONFLICT 2,386 → `floorsheet_archive_conflict_ledger` for upstream | done-ish |
 | AA5 | 21 LEDGER_ANOMALY repair candidates → upstream application | upstream |
 | AA6 | Close-price settlement evidence | external |
 | AA7 | Official historical OHLC backfill | external |
@@ -365,3 +365,18 @@ parallel admission/ShareHub work is in flight.
 | AA8 | Official OHLC backfill / debut notices | external |
 | AA9 | Human release-gate approval | human |
 | AA10 | Push decision | human |
+
+## Next 10 (AB1–AB10) — round 12, 2026-11-29
+
+| # | Task | Status |
+|---|---|---|
+| AB1 | Reconcile dual Z5 classifiers | done — field-level classifier canonical; ratio classifier retained for global basis statistic; cross-tab JSON committed |
+| AB2 | Full suite after parallel additions | done — 156 tests OK |
+| AB3 | Push pending commits | done |
+| AB4 | GENUINE_CONFLICT 2,386 keys → upstream field review (conflict ledger committed) | upstream |
+| AB5 | VOLUME_ONLY rows (9,932 zeuton / 1,094 chukul) → contract-vs-share unit check | pending |
+| AB6 | Close-price settlement evidence | external |
+| AB7 | Official historical OHLC backfill | external |
+| AB8 | Primary debut/relisting notices | external |
+| AB9 | Human release-gate approval | human |
+| AB10 | Push decision | human |
