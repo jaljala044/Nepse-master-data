@@ -100,10 +100,10 @@ Reproduce: `tools/build_security_master.py --include-chukul
    candidate evidence to extend verified sessions pre-2012); no public
    pre-2026-07-24 broker-summary archive found.
 9. **P2 remainder**: per-symbol evidence package written —
-   `docs/P2_UNVERIFIED_EVIDENCE_PACKAGE_2026-11-29.md` (81 symbols with
-   archive agreement, session status, triage bucket, required primary
-   evidence). NIMB upstream register correction packaged —
-   `docs/NIMB_REGISTER_CORRECTION_2026-11-29.md`.
+   `docs/P2_UNVERIFIED_EVIDENCE_PACKAGE_2026-11-29.md` (80 symbols after
+   SAIL resolved via P121; archive agreement, session status, triage
+   bucket, required primary evidence). NIMB upstream register correction
+   packaged — `docs/NIMB_REGISTER_CORRECTION_2026-11-29.md`.
 10. **Session-calendar extension — evidence package complete**:
     `tools/session_calendar_extension.py` joined all 6,429 HF `indices/`
     files (1997-07-20 → 2026-08-26) against the pinned session feed →
@@ -112,5 +112,8 @@ Reproduce: `tools/build_security_master.py --include-chukul
     MATCH_VERIFIED_OPEN, 236 PROJECT_ACCEPTED upgrade candidates,
     2,845 pre-2012 coverage dates (1997→2011), 8 post-2012 calendar gaps,
     0 conflicts vs VERIFIED_CLOSED. Review-only; calendar unchanged.
-    **Next**: upstream adjudication of the 236 upgrades + 8 gaps, then a
-    pre-2012 calendar-extension phase to unblock ADBL/AHPC/ALICL.
+    **Next**: primary NEPSE evidence for the 8 gap dates (1 strong
+    candidate 2016-09-04, 4 pre-2015 weekday, 3 Fri/Sat anomalies) and the
+    236 upgrades (225 pre-2015 need primary, 11 post-2014 holiday-API
+    cross-check) — see `docs/CALENDAR_GAP_AND_UPGRADE_ADJUDICATION_2026-11-29.md`;
+    then a pre-2012 calendar-extension phase to unblock ADBL/AHPC/ALICL.
