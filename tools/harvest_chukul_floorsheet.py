@@ -110,8 +110,10 @@ def coverage_map():
 
 
 def harvest():
-    cov = json.loads(COV_JSON.read_text())
-    dates = [c["date"] for c in cov["covered_dates"]]
+    # Iterate ALL calendar sessions >= MAP_START directly: empty days
+    # return a 2-byte "[]" (cheap), covered days ~10MB. This makes the
+    # coverage map optional — harvest self-discovers coverage.
+    dates = sessions()
     STAGE.mkdir(parents=True, exist_ok=True)
     LOG.parent.mkdir(exist_ok=True)
     done = set()
@@ -130,8 +132,9 @@ def harvest():
         else:
             try:
                 rows = len(json.loads(body))
-                rec = {"date": d, "status": "OK", "rows": rows,
-                       "bytes": len(body)}
+                rec = {"date": d,
+                       "status": "OK" if rows else "EMPTY",
+                       "rows": rows, "bytes": len(body)}
             except json.JSONDecodeError:
                 rec = {"date": d, "status": "BAD_JSON", "bytes": len(body)}
                 out.unlink(missing_ok=True)

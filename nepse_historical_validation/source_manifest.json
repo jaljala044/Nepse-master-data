@@ -1,0 +1,57 @@
+{
+  "generated_at": "2026-11-29T20:33:42.996871Z",
+  "sources": [
+    {
+      "id": "rajeevpaudel_nepse_history",
+      "revision": "adc277640ae5d6840eea59b3a134e4dd6b502d56",
+      "role": "floorsheet archive",
+      "local": "nepse_historical_validation/archive_inventory_validated.csv"
+    },
+    {
+      "id": "nepse_project_calendar",
+      "role": "canonical session calendar",
+      "local": "calendar/trading_calendar.csv"
+    },
+    {
+      "id": "asknepse",
+      "role": "browser-observed calendar/floorsheet",
+      "local": "nepse_historical_validation/browser_observations/"
+    },
+    {
+      "id": "nepalstock_market_summary",
+      "role": "official market summary observations (raw pending)",
+      "local": "nepse_historical_validation/official_market_summary_raw/"
+    },
+    {
+      "id": "hf_indices_urekmazino69",
+      "role": "index fixing evidence",
+      "local": "data/staging/hf_indices/"
+    },
+    {
+      "id": "srijan_nepse_data",
+      "role": "daily OHLCV",
+      "local": "data/staging/srijan_nepse_data/daily/"
+    },
+    {
+      "id": "zeuton_kaggle",
+      "role": "OHLCV adjusted/unadjusted",
+      "local": "data/staging/zeuton/nepse_prices.csv"
+    },
+    {
+      "id": "chukul_historydata",
+      "role": "OHLCV historydata",
+      "local": "data/staging/chukul_historydata/ + chukul_ohlcv_2015_2026/"
+    },
+    {
+      "id": "sharesansar_scraper",
+      "role": "recent OHLCV corroboration",
+      "local": "data/staging/sharesansar_ohlcv_2015_2026/"
+    },
+    {
+      "id": "menace_full",
+      "role": "index/subindex OHLCV",
+      "local": "data/staging/menace_full/data/subindices/"
+    }
+  ],
+  "rights_note": "Third-party archives are review evidence only; redistribution rights unverified. No canonical admission performed by this package."
+}
