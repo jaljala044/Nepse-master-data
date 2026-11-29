@@ -292,3 +292,18 @@ Parallel evidence work landed alongside the T/U rounds:
 | X8 | Official historical OHLC backfill | external |
 | X9 | Primary debut/relisting notices | external |
 | X10 | Human release-gate approval | human |
+
+## Next 10 (Z1–Z10) — round 10, 2026-11-29
+
+| # | Task | Status |
+|---|---|---|
+| Z1 | LEDGER_ANOMALY repair-candidate packaging | done — `evidence/ledger_anomaly_repair_candidates_2026-11-29.{csv,json}`: 21 keys, proposed = archive OHLC (chukul NPT-corrected), floorsheet h/l corroborates all 21; 16 keys differ in 2 fields, 5 in 3; concentrated AHPC 8 / SPDL 10; status PROPOSED_REPAIR_PENDING_RELEASE_GATE |
+| Z2 | Admission rerun on extended calendar (855013e7) | in flight — `run_exception_admission.py` PID active; baseline validates clean (6,969 calendar rows, 6,475 verified_open, lifecycle 204/77) |
+| Z3 | ShareHub price-history backfill for FAIL-72 symbols | in flight (parallel) — AHPC/SKBBL/MERO/API/SPDL/HIDCL paginated fetch to /tmp |
+| Z4 | Release-gate request regeneration post-rerun | pending Z2 |
+| Z5 | 6 ALL_DIFFER keys | external — primary NEPSE evidence |
+| Z6 | 174 LEDGER_ONLY keys | external — earlier archive/floorsheet source |
+| Z7 | Close-price settlement evidence | external |
+| Z8 | Official historical OHLC backfill | external |
+| Z9 | Primary debut notices + human release-gate | human |
+| Z10 | Push decision | human |
