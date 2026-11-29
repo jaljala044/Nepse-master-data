@@ -75,8 +75,8 @@ and 77 unverified lifecycle equities; human release-gate approval.
 | S3 | Sweep-v2 13 all-agree/no-listingDate candidates → listing evidence | external |
 | S4 | 64 archive-disagreement unverified → primary debut notices | external |
 | S5 | Human release-gate approval | human |
-| S6 | Scanner sync + report refresh | pending |
-| S7 | Full test-suite re-run after official-feed commits | pending |
+| S6 | Scanner sync + report refresh | done — in sync at `d1e3869a` (pushed); baseline artifacts byte-identical d72003a9→d1e3869a so PR #469 pin stays valid |
+| S7 | Full test-suite re-run after official-feed commits | done — 136 tests pass incl. official-supersession assertions |
 | S8 | Tier B consumer doc (21,059 rows / 77 symbols scope) | done — `docs/TIER_B_RESEARCH_VALIDATION_2026-11-29.md` |
-| S9 | Status/next-phase refresh | pending |
+| S9 | Status/next-phase refresh | done — this update |
 | S10 | Push decision | human |
