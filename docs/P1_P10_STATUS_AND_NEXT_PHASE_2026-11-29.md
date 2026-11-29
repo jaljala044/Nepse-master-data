@@ -104,7 +104,13 @@ Reproduce: `tools/build_security_master.py --include-chukul
    archive agreement, session status, triage bucket, required primary
    evidence). NIMB upstream register correction packaged —
    `docs/NIMB_REGISTER_CORRECTION_2026-11-29.md`.
-10. **Session-calendar extension (new, highest leverage)**: evaluate HF
-    `indices/` daily index files as independent evidence for verified
-    trading sessions before 2012 — would unblock ADBL/AHPC/ALICL and
-    demote Tier C candidates on pre-2012 dates.
+10. **Session-calendar extension — evidence package complete**:
+    `tools/session_calendar_extension.py` joined all 6,429 HF `indices/`
+    files (1997-07-20 → 2026-08-26) against the pinned session feed →
+    `evidence/session_calendar_extension_2026-11-29.csv` + doc
+    `docs/SESSION_CALENDAR_EXTENSION_2026-11-29.md`. Results: 3,340
+    MATCH_VERIFIED_OPEN, 236 PROJECT_ACCEPTED upgrade candidates,
+    2,845 pre-2012 coverage dates (1997→2011), 8 post-2012 calendar gaps,
+    0 conflicts vs VERIFIED_CLOSED. Review-only; calendar unchanged.
+    **Next**: upstream adjudication of the 236 upgrades + 8 gaps, then a
+    pre-2012 calendar-extension phase to unblock ADBL/AHPC/ALICL.
