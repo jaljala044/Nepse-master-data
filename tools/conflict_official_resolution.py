@@ -27,6 +27,7 @@ CONFLICTS = "evidence/cross_source_agreement_2026-11-29.csv"
 CLASSIFICATION = "evidence/pr469_baseline/nepse_security_classification_parsed-classification.json"
 HF_DIR = "data/staging/hf_floorsheet"
 YONE_DIR = "data/staging/yonepse_floorsheet_tail"
+YONE_GAPS_DIR = "data/staging/yonepse_floorsheet_gaps"
 PV_DIR = (Path(__file__).resolve().parent.parent.parent
           / "nepse-elite-ai-scanner-pro" / "data" / "evidence" / "raw"
           / "nepse" / "price-volume-history" / "2026-11-29")
@@ -101,6 +102,8 @@ def fs_day(root, day, id_to_symbol):
         except (OSError, EOFError, csv.Error):
             return {}
     yp = root / YONE_DIR / f"{day}.json"
+    if not yp.is_file():
+        yp = root / YONE_GAPS_DIR / f"{day}.json"
     if yp.is_file():
         try:
             return fs_aggregate_yone(yp, id_to_symbol)

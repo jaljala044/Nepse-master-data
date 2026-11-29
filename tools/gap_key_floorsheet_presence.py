@@ -27,6 +27,7 @@ from pathlib import Path
 HF_FS = "data/staging/hf_floorsheet"
 YONEPSE_GAPS = "data/staging/yonepse_floorsheet_gaps"
 YONEPSE_TAIL = "data/staging/yonepse_floorsheet_tail"
+MAZINOD13_FS = "data/staging/mazinod13_floorsheet"
 JOIN_GLOB = "gap_key_lifecycle_calendar_join_*.csv"
 SCANNER_REPORTS = "../nepse-elite-ai-scanner-pro/data/reports"
 
@@ -37,6 +38,15 @@ def hf_symbols(path):
         for r in csv.DictReader(f):
             if r.get("stock_symbol"):
                 syms.add(r["stock_symbol"].strip())
+    return syms
+
+
+def mazinod13_symbols(path):
+    syms = set()
+    with path.open(newline="", encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            if r.get("stockSymbol"):
+                syms.add(r["stockSymbol"].strip())
     return syms
 
 
@@ -68,6 +78,13 @@ def run(root, stamp):
             try:
                 fs_symbols[p.stem] = yonepse_symbols(p, id_to_symbol)
             except (OSError, json.JSONDecodeError):
+                continue
+    maz_dir = root / MAZINOD13_FS
+    if maz_dir.is_dir():
+        for p in sorted(maz_dir.glob("2026-*.csv")):
+            try:
+                fs_symbols[p.stem] = mazinod13_symbols(p)
+            except (OSError, csv.Error):
                 continue
 
     out_rows = []
