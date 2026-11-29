@@ -50,3 +50,18 @@ and 77 unverified lifecycle equities; human release-gate approval.
 | P8 | Broker-code/quantity mismatch inventory beyond validated 44-date window | more floorsheet dates vs broker_summary |
 | P9 | Commit corrected HF floorsheet validation JSON | done — `abf8e52` (524 symbols, 92 brokers) |
 | P10 | Status/next-phase refresh + push decision | human |
+
+## Next-10 round 2 — post sweep-v2 / conflict-arbitration
+
+| # | Task | Status |
+|---|---|---|
+| R1 | Sweep v2 follow-up: triage 64 PARTIAL_REVIEW unverified equities into buckets | pending |
+| R2 | ATO repair: apply `open_field_repair_proposal` for repairable keys upstream (scanner ledger) | pending |
+| R3 | 655 FLOORSHEET_SYMBOL_PRESENT_OHLCV_MISSING keys — acquire missing OHLCV bars | external |
+| R4 | Odd-lot 8 residual anomalous rows upstream review | pending |
+| R5 | 947 conflicts + 565 ATO repair candidates: official historical OHLC backfill | external |
+| R6 | Human release-gate approval (`release_gate_approval.json`) | human |
+| R7 | Scanner sync + identity/lifecycle/calendar report refresh | pending |
+| R8 | Full test-suite verification after sweep-v2 + arbitration commits | pending |
+| R9 | Tier B research-grade validation doc for downstream consumers | pending |
+| R10 | Status/next-phase refresh + push decision | human |
