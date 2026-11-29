@@ -6,12 +6,8 @@ presence per source — no record content is altered.
 
 Sources: zeuton, chukul, sharesansar, smc-data OHLCV CSVs,
 official today-price capture. Date column semantics differ per source
-(chukul bar ts -> NPT date handled by caller-provided convention:
-naive-UTC date of epoch seconds is the trading date per the verified
-18:15-UTC = next-day-00:00-NPT finding is NOT applied here — chukul `t`
-is already the bar's own timestamp and prior work established
-trading_date = UTC date of t; see docs for the NPT+1d correction used
-in joins).
+(chukul bar ts -> NPT trading date = UTC date + 1 day, per the
+verified 18:15-UTC = next-day-00:00-NPT finding).
 """
 import argparse
 import csv
@@ -20,7 +16,7 @@ import io
 import json
 import sys
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -57,7 +53,10 @@ def load_chukul(root, rows):
                 continue
             sym = p.stem
             for ts in doc.get("t", []):
-                d = datetime.fromtimestamp(float(ts), tz=timezone.utc).date().isoformat()
+                # Chukul bars are stamped 18:15 UTC = 00:15 NPT next day;
+                # trading_date = UTC date + 1 (verified NPT convention).
+                d = (datetime.fromtimestamp(float(ts), tz=timezone.utc)
+                     .date() + timedelta(days=1)).isoformat()
                 add(rows, "chukul", sym, d)
                 n += 1
     return n
