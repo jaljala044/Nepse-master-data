@@ -19,8 +19,13 @@ def rows(path):
 class TierBIntegrityTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.keys = {(r["symbol"], r["date"]) for r in rows(
-            ROOT / f"evidence/cross_source_history_keys_{STAMP}.csv")}
+        key_files = [f"evidence/cross_source_history_keys_{STAMP}.csv",
+                     f"evidence/official_archive_history_keys_{STAMP}.csv"]
+        cls.keys = set()
+        for f in key_files:
+            p = ROOT / f
+            if p.is_file():
+                cls.keys |= {(r["symbol"], r["date"]) for r in rows(p)}
         cls.b_rows = []
         for p in glob.glob(str(ROOT / f"evidence/admission_tier_assignments_*_{STAMP}.csv")):
             for r in rows(p):
@@ -28,8 +33,9 @@ class TierBIntegrityTest(unittest.TestCase):
                     cls.b_rows.append(r)
 
     def test_tier_b_rows_are_cross_source_validated(self):
-        # Every Tier B row must sit on an exact Chukul<->ShareSansar
-        # agreement key; otherwise the tier claim is unsupported.
+        # Every Tier B row must sit on an exact cross-source agreement
+        # key (Chukul<->ShareSansar history keys or official<->archive
+        # agreement keys); otherwise the tier claim is unsupported.
         self.assertTrue(self.b_rows)
         for r in self.b_rows:
             self.assertIn((r["symbol"], r["trade_date"]), self.keys,

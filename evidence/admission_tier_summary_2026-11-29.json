@@ -19,11 +19,11 @@
     }
   ],
   "evidence_manifest": "evidence/admission_evidence_manifest_2026-11-29.json",
-  "cross_source_keys": 155158,
+  "cross_source_keys": 155786,
   "official_superseded_archive_rows": 61494,
   "unjoined_repeats_inventory": false,
   "tiers_report": "evidence/exception_admission_tiers_2026-11-29.json",
-  "tiers_report_sha256": "77c1691750859a5dcc4bba60c3caec0737fbbd6a6147ee334dc48bc23769ebb7",
+  "tiers_report_sha256": "633979f6af6e5a447bbe13778c2b3b15d1de94ff8097f7cbc0421f42eed0cf23",
   "assignments": [
     {
       "path": "evidence/admission_tier_assignments_chukul_history_2026-11-29.csv",
@@ -35,7 +35,7 @@
     },
     {
       "path": "evidence/admission_tier_assignments_nepse_official_2026-11-29.csv",
-      "sha256": "c6686e1fd629dc587062b430c652f5e43b592f6c607419a0a073863c1659dbba"
+      "sha256": "93337b716cf1b1a6643e05ef8cf9c02e34558cfd99b6c0f4938409871cfb8b85"
     },
     {
       "path": "evidence/admission_tier_assignments_sharesansar_history_2026-11-29.csv",
@@ -45,9 +45,9 @@
   "reviewed": 526348,
   "admitted": 0,
   "tiers": {
-    "C_PARTIALLY_VERIFIED_DEVELOPMENT": 124468,
+    "C_PARTIALLY_VERIFIED_DEVELOPMENT": 124319,
     "D_QUARANTINED": 153607,
     "A_VERIFIED_PENDING_RELEASE": 213022,
-    "B_CROSS_SOURCE_VALIDATED_RESEARCH": 35251
+    "B_CROSS_SOURCE_VALIDATED_RESEARCH": 35400
   }
 }

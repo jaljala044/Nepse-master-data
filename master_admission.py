@@ -46,14 +46,16 @@ def assign_tier(reasons, cross_validated=False):
 def cross_source_keys(path):
     """Keys where an independent secondary archive reproduces the ledger OHLC.
 
-    Reads an exception-evidence consensus matrix and returns
-    {(symbol, date): (open, high, low, close)} as Decimals for keys with a
-    full-OHLC match from Chukul or ShareSansar. LTP-only corroboration does
-    not qualify.
+    Reads an exception-evidence consensus matrix (or an official<->archive
+    agreement keys file) and returns {(symbol, date): (open, high, low,
+    close)} as Decimals for keys with a full-OHLC match from an
+    independent source. LTP-only corroboration does not qualify.
     """
     keys = {}
     for r in read_csv(Path(path).read_bytes()):
-        if r.get("chukul_all_ohlc_match") == "true" or r.get("sharesansar_all_ohlc_match") == "true":
+        if (r.get("chukul_all_ohlc_match") == "true"
+                or r.get("sharesansar_all_ohlc_match") == "true"
+                or r.get("archive_all_ohlc_match") == "true"):
             try:
                 keys[(r["symbol"], r["date"])] = tuple(Decimal(r[f]) for f in ("ledger_open","ledger_high","ledger_low","ledger_close"))
             except (KeyError, InvalidOperation):

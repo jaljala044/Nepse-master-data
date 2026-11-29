@@ -65,6 +65,9 @@ def run(root, stamp, out_dir="evidence"):
     hist_keys_path = out / f"cross_source_history_keys_{stamp}.csv"
     if hist_keys_path.is_file():
         cross_source.update(cross_source_keys(hist_keys_path))
+    oa_keys_path = out / f"official_archive_history_keys_{stamp}.csv"
+    if oa_keys_path.is_file():
+        cross_source.update(cross_source_keys(oa_keys_path))
 
     cand_paths = sorted(out.glob(CANDIDATE_GLOB.format(stamp=stamp)))
     if not cand_paths:
