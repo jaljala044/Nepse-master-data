@@ -27,7 +27,19 @@ import lifecycle_baseline
 
 CANDIDATE_GLOB = "admission_candidates_*_{stamp}.csv"
 ASSIGN_FIELDS = ["candidate_set", "symbol", "trade_date", "security_id",
-                 "price_basis", "tier", "reasons"]
+                 "price_basis", "tier", "reasons", "ato_classification"]
+
+
+def _ato_classifications(root, stamp):
+    """(symbol, date) -> ATO field-level classification from
+    tools/ato_field_resolution.py output. Field-level annotation only:
+    every classification carries release_allowed=False, so this never
+    promotes a record — it documents why the open field is unresolved."""
+    path = root / "evidence" / f"ato_field_resolution_{stamp}.csv"
+    if not path.is_file():
+        return {}
+    return {(r["symbol"], r["date"]): r.get("classification", "")
+            for r in read_csv(path.read_bytes())}
 
 
 def _sha(path):
@@ -66,15 +78,20 @@ def run(root, stamp, out_dir="evidence"):
     for r, rec in zip(candidates, report["records"]):
         by_set.setdefault(r["candidate_set"], []).append((r, rec))
     assign_paths = []
+    ato_classes = _ato_classifications(root, stamp)
+    ato_counts = {}
     for cand_set in sorted(by_set):
         assign_path = out / f"admission_tier_assignments_{cand_set}_{stamp}.csv"
         with assign_path.open("w", newline="") as f:
             w = csv.writer(f)
             w.writerow(ASSIGN_FIELDS)
             for r, rec in by_set[cand_set]:
+                ato = ato_classes.get((r["symbol"], r["trade_date"]), "")
+                if ato:
+                    ato_counts[ato] = ato_counts.get(ato, 0) + 1
                 w.writerow([r["candidate_set"], r["symbol"], r["trade_date"],
                             r["security_id"], r["price_basis"], rec["tier"],
-                            "|".join(rec["reasons"])])
+                            "|".join(rec["reasons"]), ato])
         assign_paths.append(assign_path)
 
     report_public = {k: report[k] for k in ("reviewed", "admitted", "tiers")}
@@ -87,6 +104,7 @@ def run(root, stamp, out_dir="evidence"):
         "evidence_manifest": rel(out / f"admission_evidence_manifest_{stamp}.json"),
         "cross_source_keys": len(cross_source),
         "unjoined_repeats_inventory": not evidence["repeats"],
+        "ato_field_classifications": ato_counts,
         "report": report_public,
     }
     tiers_path = out / f"exception_admission_tiers_{stamp}.json"
