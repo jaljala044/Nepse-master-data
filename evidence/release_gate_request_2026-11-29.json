@@ -1,6 +1,6 @@
 {
   "admissible_tier": "A_VERIFIED_PENDING_RELEASE",
-  "generated_at_utc": "2026-11-29T17:32:06.060520+00:00",
+  "generated_at_utc": "2026-11-29T20:58:35.586609+00:00",
   "instructions": "To approve: create evidence/release_gate_approval.json with request_sha256 equal to tier_report_sha256, decision=APPROVED, reviewer, decided_at (ISO-8601 with timezone), and rationale. Then run: python3 tools/release_gate.py apply --root .",
   "kind": "release_gate_request",
   "schema_version": 1,
@@ -8,16 +8,16 @@
     "admitted_before_gate": 0,
     "records_reviewed": 526348,
     "tier_counts": {
-      "A_VERIFIED_PENDING_RELEASE": 213051,
-      "B_CROSS_SOURCE_VALIDATED_RESEARCH": 35400,
-      "C_PARTIALLY_VERIFIED_DEVELOPMENT": 124290,
+      "A_VERIFIED_PENDING_RELEASE": 225250,
+      "B_CROSS_SOURCE_VALIDATED_RESEARCH": 29318,
+      "C_PARTIALLY_VERIFIED_DEVELOPMENT": 118173,
       "D_QUARANTINED": 153607
     }
   },
   "tier_assignments": [
     {
       "name": "admission_tier_assignments_chukul_history_2026-11-29.csv",
-      "sha256": "c8ea8cf1a3040459bf0de2ab937fa581404ed6ffafdb5833effcae2a432c590a"
+      "sha256": "e559526c44d37cc1c4b4917100b90ba39c1916da7ab02ba7dc0052b131fd83fd"
     },
     {
       "name": "admission_tier_assignments_exception_ledger_2026-11-29.csv",
@@ -25,13 +25,13 @@
     },
     {
       "name": "admission_tier_assignments_nepse_official_2026-11-29.csv",
-      "sha256": "93337b716cf1b1a6643e05ef8cf9c02e34558cfd99b6c0f4938409871cfb8b85"
+      "sha256": "cb8e81b9b8256a3f8c9a7a2dc798661993be5cd71510777faffaf107cf8f366e"
     },
     {
       "name": "admission_tier_assignments_sharesansar_history_2026-11-29.csv",
-      "sha256": "f9182e2a0c3be1f398b1f8a54bff034815913a7678341a0db76d0acaa043828b"
+      "sha256": "e19a12be067fd49df6fab58c822bdc232997810f7b343de5b8a9f1ef4f2383af"
     }
   ],
   "tier_report": "exception_admission_tiers_2026-11-29.json",
-  "tier_report_sha256": "40991066b9739dfae938cdc2befb0843936da09088cb15e79a01143da94174cd"
+  "tier_report_sha256": "44e8cf7650d2b7528fc489915e09f4237045cdf6647987a83d8464fed4e6f393"
 }
