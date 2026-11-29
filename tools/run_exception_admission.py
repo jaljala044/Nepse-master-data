@@ -86,7 +86,11 @@ def run(root, stamp, out_dir="evidence"):
             w = csv.writer(f)
             w.writerow(ASSIGN_FIELDS)
             for r, rec in by_set[cand_set]:
-                ato = ato_classes.get((r["symbol"], r["trade_date"]), "")
+                # ATO classifications describe the exception ledger's
+                # disputed open values; annotating other sources' rows on
+                # the same key would misattribute the anomaly.
+                ato = (ato_classes.get((r["symbol"], r["trade_date"]), "")
+                       if r["candidate_set"] == "exception_ledger" else "")
                 if ato:
                     ato_counts[ato] = ato_counts.get(ato, 0) + 1
                 w.writerow([r["candidate_set"], r["symbol"], r["trade_date"],
