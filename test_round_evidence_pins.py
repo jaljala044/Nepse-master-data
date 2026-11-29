@@ -89,5 +89,14 @@ class Revalidated1257Test(unittest.TestCase):
         self.assertEqual(c.get("REVALIDATED_PASS_FIELD_LEVEL"), 1025)
 
 
+class RepeatUnresolvedNonfloorTest(unittest.TestCase):
+    def test_disposition(self):
+        d = _json("repeat_unresolved_nonfloor_disposition_2026-11-29.json")
+        self.assertEqual(d["pairs"], 370)
+        self.assertEqual(d["pairs_touching_admitted_tier_a"], [])
+        self.assertEqual(d["admitted_records"], 0)
+        self.assertIn("NON_FLOOR_INSTRUMENT_CARRY_FORWARD", d["disposition"])
+
+
 if __name__ == "__main__":
     unittest.main()
