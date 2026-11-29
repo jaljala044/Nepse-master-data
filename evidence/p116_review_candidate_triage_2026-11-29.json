@@ -83,8 +83,9 @@
    "listing_date": "1987-08-24",
    "listing_gap_days": 12967,
    "session_status": "verified_open",
-   "classification": "ARCHIVE_INTERNAL_INCONSISTENCY",
-   "admission": "HOLD_REQUIRES_UPSTREAM_REVIEW"
+   "classification": "TICKER_REUSE_SUSPECTED_CHUKUL_DISSENT",
+   "admission": "HOLD_REQUIRES_UPSTREAM_REGISTER_REVIEW",
+   "finding": "Chukul payload bars 2012-01-01..2023-02-22 are inconsistent with four independent archives (menaceXnadin, aabishkar2, kaggle_zeuton, ShareHub monthly LTP) which all start 2023-02-23 \u2014 consistent with NEPSE ticker NIMB being reassigned to Nepal Investment Mega Bank at its 2023 listing while Chukul retained pre-2023 bars for the prior security. However register listingDate=1987-08-24 and trading_start_artifact=2017-07-23 are inconsistent with a 2023 listing, so the lifecycle register itself needs upstream correction before any promotion."
   },
   {
    "symbol": "NMFBS",
