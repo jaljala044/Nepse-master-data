@@ -61,9 +61,9 @@ class AtoRepairCandidatesTest(unittest.TestCase):
 class Final72ResolutionTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.rows = list(csv.DictReader(
-            (EV / "final_72_resolution_2026-11-29" /
-             "final_72_resolution.csv").open()))
+        with (EV / "final_72_resolution_2026-11-29" /
+              "final_72_resolution.csv").open() as f:
+            cls.rows = list(csv.DictReader(f))
 
     def test_status_counts_and_zero_admission(self):
         c = Counter(r["final_status"] for r in self.rows)
@@ -80,9 +80,9 @@ class Final72ResolutionTest(unittest.TestCase):
 
 class Revalidated1257Test(unittest.TestCase):
     def test_counts(self):
-        rows = list(csv.DictReader(
-            (EV / "final_72_resolution_2026-11-29" /
-             "revalidated_1257_records.csv").open()))
+        with (EV / "final_72_resolution_2026-11-29" /
+              "revalidated_1257_records.csv").open() as f:
+            rows = list(csv.DictReader(f))
         self.assertEqual(len(rows), 1257)
         c = Counter(r.get("revalidation_status", r.get("status", ""))
                     for r in rows)
