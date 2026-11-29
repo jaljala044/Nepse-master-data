@@ -132,48 +132,71 @@ def build(root, stamp):
     SS_DIR = root / "data/staging/sharesansar_history"
     SS_CAPTURED = "2026-11-29T00:00:00+00:00"
     SS_AVAILABLE = "2026-11-29T01:00:00+00:00"
+    source_fields = ["symbol", "trade_date", "price_basis", "open", "high", "low", "close", "volume", "provenance_ref"]
+    exc_source_rows = []
+    ss_source_rows = []
     cand_rows = []
     for i, r in enumerate(ledger, start=1):
+        prov = f"{r['source_blob_sha256']}:{r['source_line']}"
         cand_rows.append({
             "candidate_set": "exception_ledger", "security_id": sid_by_symbol.get(r["symbol"], ""),
             "symbol": r["symbol"], "trade_date": r["date"], "price_basis": "raw",
             "open": r["open"], "high": r["high"], "low": r["low"], "close": r["close"],
             "volume": "", "source_id": "exception_ledger_2026-11-28", "source_record": str(i),
             "captured_at": CAPTURED, "available_at": AVAILABLE,
-            "provenance_ref": f"{r['source_blob_sha256']}:{r['source_line']}",
+            "provenance_ref": prov,
         })
-    ss_start = len(cand_rows) + 1
+        exc_source_rows.append({
+            "symbol": r["symbol"], "trade_date": r["date"], "price_basis": "raw",
+            "open": r["open"], "high": r["high"], "low": r["low"], "close": r["close"],
+            "volume": "", "provenance_ref": prov,
+        })
     for path in sorted(SS_DIR.glob("*.json")):
         symbol = path.stem
         blob = hashlib.sha256(path.read_bytes()).hexdigest()
         doc = json.loads(path.read_text())
         cols = doc["cols"]
         idx = {c: n for n, c in enumerate(cols)}
-        for n, row in enumerate(doc["rows"], start=ss_start):
-            ss_start += 1
-            cand_rows.append({
-                "candidate_set": "sharesansar_history", "security_id": sid_by_symbol.get(symbol, ""),
+        prov = f"{blob}:{symbol}.json"
+        for row in doc["rows"]:
+            n = len(ss_source_rows) + 1
+            vals = {
                 "symbol": symbol, "trade_date": row[idx["d"]], "price_basis": "raw",
                 "open": row[idx["o"]], "high": row[idx["h"]], "low": row[idx["l"]],
                 "close": row[idx["c"]], "volume": row[idx["vol"]],
-                "source_id": "sharesansar_history_2026-11-29", "source_record": str(n),
+            }
+            ss_source_rows.append({**vals, "provenance_ref": prov})
+            cand_rows.append({
+                "candidate_set": "sharesansar_history", "security_id": sid_by_symbol.get(symbol, ""),
+                **vals, "source_id": "sharesansar_history_2026-11-29", "source_record": str(n),
                 "captured_at": SS_CAPTURED, "available_at": SS_AVAILABLE,
-                "provenance_ref": f"{blob}:{symbol}.json",
+                "provenance_ref": prov,
             })
 
     cand_path = root / f"evidence/admission_candidates_{stamp}.csv"
     cand_fields = ["candidate_set","security_id","symbol","trade_date","price_basis","open","high","low","close","volume","source_id","source_record","captured_at","available_at","provenance_ref"]
     cand_bytes = write_csv(cand_path, cand_fields, cand_rows)
-    pin = {"local_path": cand_path.relative_to(root).as_posix(),
-           "sha256": hashlib.sha256(cand_bytes).hexdigest(),
-           "commit": manifest["upstream"]["head_commit"],
-           "repository": manifest["upstream"]["repository"],
-           "source_path": f"derived:{cand_path.name}"}
+
+    exc_src_path = root / f"evidence/admission_source_exception_ledger_{stamp}.csv"
+    exc_src_bytes = write_csv(exc_src_path, source_fields, exc_source_rows)
+    ss_src_path = root / f"evidence/admission_source_sharesansar_{stamp}.csv"
+    ss_src_bytes = write_csv(ss_src_path, source_fields, ss_source_rows)
+
     sources_manifest = {
-        "exception_ledger_2026-11-28": dict(pin, source_path="derived:ohlcv_exception_recovery_ledger_2026-11-28.csv+admission_candidates"),
-        "sharesansar_history_2026-11-29": dict(pin, repository="OmitNomis/ShareSansarScraper",
-            commit="e627168ffb4a9dfd1a56651030140d94baf75422",
-            source_path="derived:data/staging/sharesansar_history/*.json"),
+        "exception_ledger_2026-11-28": {
+            "local_path": exc_src_path.relative_to(root).as_posix(),
+            "sha256": hashlib.sha256(exc_src_bytes).hexdigest(),
+            "commit": manifest["upstream"]["head_commit"],
+            "repository": manifest["upstream"]["repository"],
+            "source_path": f"derived:{LEDGER}",
+        },
+        "sharesansar_history_2026-11-29": {
+            "local_path": ss_src_path.relative_to(root).as_posix(),
+            "sha256": hashlib.sha256(ss_src_bytes).hexdigest(),
+            "commit": "e627168ffb4a9dfd1a56651030140d94baf75422",
+            "repository": "OmitNomis/ShareSansarScraper",
+            "source_path": "derived:data/staging/sharesansar_history/*.json",
+        },
     }
     src_manifest_path = root / f"evidence/exception_admission_sources_{stamp}.json"
     src_manifest_path.write_text(json.dumps(sources_manifest, indent=2) + "\n")
@@ -186,6 +209,7 @@ def build(root, stamp):
         "evidence_manifest": str(ev_manifest_path.relative_to(root)),
         "feeds": {k: len(v[1]) for k, v in feeds.items()},
         "candidates": str(cand_path.relative_to(root)), "candidate_rows": len(cand_rows),
+        "source_extracts": {"exception_ledger": len(exc_source_rows), "sharesansar_history": len(ss_source_rows)},
         "sources_manifest": str(src_manifest_path.relative_to(root)),
         "unjoined_repeats_inventory": True,
     }
