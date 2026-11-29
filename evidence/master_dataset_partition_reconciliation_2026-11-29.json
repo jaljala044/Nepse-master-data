@@ -1,0 +1,21 @@
+{
+  "kind": "master_dataset_partition_reconciliation",
+  "stamp": "2026-11-29",
+  "expected_tiers": {
+    "D_QUARANTINED": 153607,
+    "B_CROSS_SOURCE_VALIDATED_RESEARCH": 35400,
+    "A_VERIFIED_PENDING_RELEASE": 213022,
+    "C_PARTIALLY_VERIFIED_DEVELOPMENT": 124319
+  },
+  "partitioned": {
+    "A_VERIFIED_PENDING_RELEASE": 213022,
+    "B_CROSS_SOURCE_VALIDATED_RESEARCH": 0,
+    "C_PARTIALLY_VERIFIED_DEVELOPMENT": 0,
+    "D_QUARANTINED": 153607,
+    "_BC": 159719
+  },
+  "bc_bucket_note": "partially_verified mixes B+C by design (research/dev tiers)",
+  "reconciles": true,
+  "admitted_records": 0,
+  "note": "Row counts only; per-record tier detail remains in assignment CSVs."
+}

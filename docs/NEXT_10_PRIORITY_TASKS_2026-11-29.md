@@ -187,3 +187,18 @@ Parallel evidence work landed alongside the T/U rounds:
 | W8 | Official historical OHLC backfill | external |
 | W9 | Human release-gate approval | human |
 | W10 | Push decision | human |
+
+## Next 10 (W1–W10) — round 7, 2026-11-29
+
+| # | Task | Status |
+|---|---|---|
+| W1 | Master-dataset partition reconciliation vs tier assignments | done — `evidence/master_dataset_partition_reconciliation_2026-11-29.json`: A 213,022 / B+C 159,719 / D 153,607 = 526,348 reviewed, exact match |
+| W2 | Pre-2024 gap-key floorsheet HLCV derivation (historical floorsheet archive) | done — `tools/pre2024_gap_floorsheet_hlc.py` → `evidence/pre2024_gap_floorsheet_hlc_2026-11-29.csv`: **815/1,436 keys have symbol trades** (independent repro of kaggle gap-fill); 621 keys symbol-absent; no timestamps → HLC+volume only, first/last rate are file-order proxies |
+| W3 | FAIL-72 residual adjudication (6 NO_FILE + 5 MULTI_FIELD) | done — historical floorsheet confirms 2018-11-06 thin-session ranges (AHPC 124–126×3, API 180–182×5, HIDCL 1×161, MERO 0); AHPC 2010–2012 + API 2016-09-03 (Saturday) + MERO 2017-08-31 remain uncovered |
+| W4 | Partitioned dataset git handling (2.9 GB verified/ etc.) | flagged — outputs are working-tree artifacts; too large for git, need .gitignore or artifact-store decision (human) |
+| W5 | Test suite re-run | done — 148 tests OK |
+| W6 | Commit evidence batch + push | this commit |
+| W7 | Upstream ATO/FAIL-72 repair application | upstream |
+| W8 | Official historical OHLC backfill | external (endpoint ~12-month depth cap) |
+| W9 | Primary debut/relisting notices (77 + 13) | external |
+| W10 | Human release-gate approval | human |
