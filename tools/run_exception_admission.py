@@ -6,6 +6,8 @@ matrix. Research classification only: admitted stays 0, every record keeps
 status HOLD, and no raw source is mutated.
 """
 import argparse
+import csv
+import hashlib
 import json
 import sys
 from datetime import datetime, timezone
@@ -32,7 +34,8 @@ def run(root, stamp):
 
     report = evaluate(candidates, ids, sources, root,
                       datetime(2026, 11, 29, 12, tzinfo=timezone.utc), evidence, cross_source)
-    out = {
+
+    full = {
         "as_of": "2026-11-29T12:00:00+00:00",
         "candidates": f"evidence/admission_candidates_{stamp}.csv",
         "evidence_manifest": f"evidence/admission_evidence_manifest_{stamp}.json",
@@ -40,9 +43,32 @@ def run(root, stamp):
         "unjoined_repeats_inventory": True,
         "report": report,
     }
-    path = root / f"evidence/exception_admission_tiers_{stamp}.json"
-    path.write_text(json.dumps(out, indent=2) + "\n")
-    return out
+    tiers_path = root / f"evidence/exception_admission_tiers_{stamp}.json"
+    tiers_path.write_text(json.dumps(full, indent=2) + "\n")
+
+    assign_path = root / f"evidence/admission_tier_assignments_{stamp}.csv"
+    with assign_path.open("w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["candidate_set", "symbol", "trade_date", "security_id", "tier", "reasons"])
+        for r, rec in zip(candidates, report["records"]):
+            w.writerow([r["candidate_set"], r["symbol"], r["trade_date"], r["security_id"], rec["tier"], "|".join(rec["reasons"])])
+
+    summary = {
+        "as_of": "2026-11-29T12:00:00+00:00",
+        "candidates": f"evidence/admission_candidates_{stamp}.csv",
+        "candidates_sha256": hashlib.sha256((root / f"evidence/admission_candidates_{stamp}.csv").read_bytes()).hexdigest(),
+        "evidence_manifest": f"evidence/admission_evidence_manifest_{stamp}.json",
+        "cross_source_keys": len(cross_source),
+        "unjoined_repeats_inventory": True,
+        "tiers_report": f"evidence/exception_admission_tiers_{stamp}.json",
+        "tiers_report_sha256": hashlib.sha256(tiers_path.read_bytes()).hexdigest(),
+        "assignments": f"evidence/admission_tier_assignments_{stamp}.csv",
+        "assignments_sha256": hashlib.sha256(assign_path.read_bytes()).hexdigest(),
+        "reviewed": report["reviewed"], "admitted": report["admitted"], "tiers": report["tiers"],
+    }
+    path = root / f"evidence/admission_tier_summary_{stamp}.json"
+    path.write_text(json.dumps(summary, indent=2) + "\n")
+    return summary
 
 
 def main():
@@ -51,9 +77,8 @@ def main():
     p.add_argument("--stamp", default="2026-11-29")
     a = p.parse_args()
     out = run(a.root, a.stamp)
-    r = out["report"]
-    print(json.dumps({"reviewed": r["reviewed"], "admitted": r["admitted"], "tiers": r["tiers"]}, indent=2))
-    print("wrote", f"evidence/exception_admission_tiers_{a.stamp}.json")
+    print(json.dumps({"reviewed": out["reviewed"], "admitted": out["admitted"], "tiers": out["tiers"]}, indent=2))
+    print("wrote", out["tiers_report"], out["assignments"], "and", f"evidence/admission_tier_summary_{a.stamp}.json")
 
 
 if __name__ == "__main__":

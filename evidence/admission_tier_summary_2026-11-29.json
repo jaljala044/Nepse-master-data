@@ -1,0 +1,19 @@
+{
+  "as_of": "2026-11-29T12:00:00+00:00",
+  "candidates": "evidence/admission_candidates_2026-11-29.csv",
+  "candidates_sha256": "2015b881e864a71d23cbf0c2d4035a507b1c8b6cf51234e16730bbbe43b956cf",
+  "evidence_manifest": "evidence/admission_evidence_manifest_2026-11-29.json",
+  "cross_source_keys": 539,
+  "unjoined_repeats_inventory": true,
+  "tiers_report": "evidence/exception_admission_tiers_2026-11-29.json",
+  "tiers_report_sha256": "d840f63da1e86952e7aff129f8f02f3c5423eed28280efb2eb97c8d750523ea7",
+  "assignments": "evidence/admission_tier_assignments_2026-11-29.csv",
+  "assignments_sha256": "f35e95581b276fabe99a13a586cada6e97b12b2895399bc3cd908124f7d6a93a",
+  "reviewed": 236336,
+  "admitted": 0,
+  "tiers": {
+    "D_QUARANTINED": 1483,
+    "C_PARTIALLY_VERIFIED_DEVELOPMENT": 128511,
+    "A_VERIFIED_PENDING_RELEASE": 106342
+  }
+}
