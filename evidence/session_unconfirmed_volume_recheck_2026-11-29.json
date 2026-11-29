@@ -1,0 +1,21 @@
+{
+  "kind": "session_unconfirmed_volume_recheck",
+  "stamp": "2026-11-29",
+  "input": "floorsheet_mismatch_basis SESSION_UNCONFIRMED rows joined to kaggle_floorsheet_ohlcv_reconciliation volumes",
+  "rows_checked": 4905,
+  "symbols": 330,
+  "vol_ratio_exact_1": 0,
+  "vol_ratio_within_5pct": 1707,
+  "symbols_with_constant_ratio_cv5": [
+    "SPIL",
+    "HLI",
+    "MAKAR",
+    "RIDI",
+    "SANVI",
+    "SWMF",
+    "SAIL",
+    "RBBD2088"
+  ],
+  "finding": "No systematic contract-vs-share unit artifact: only 8/330 symbols show a near-constant volume ratio (all ~1.0-1.2x, not integer board-lot factors). Volume discrepancies are small and heterogeneous - consistent with timing/snapshot or odd-lot differences, not unit conversion. SESSION_UNCONFIRMED verdicts stand.",
+  "admitted_records": 0
+}
