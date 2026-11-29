@@ -34,4 +34,19 @@ and 77 unverified lifecycle equities; human release-gate approval.
 | N7 | Re-run external lifecycle sweep at `d72003a` for 77 unverified (`test_pr469_external_sweep` red until archive fetch) | scanner-pro | blocked-network |
 | N8 | ATO/auction open-field certification — **official resolution done for covered keys**: `tools/nepse_official_field_resolution.py` vs pinned NEPSE today-price capture → all 11 modern keys `OPEN_IS_PREV_CLOSE_OTHER_FIELDS_MATCH` (ledger open = previousDayClose, h/l/c match official). Remaining 1,318 keys predate the 2025-11-27 capture window — need official backfill | master-data | partial — backfill needed |
 | N9 | Tier B cross-source research-grade validation — **done + verified**: 35,390 Tier B rows, integrity test asserts every B row sits on an exact-agreement key (`test_tier_b_official_resolution.py`) | master-data | done |
-| N10 | Status/next-phase doc refresh + commit batch | both | pending |
+| N10 | Status/next-phase doc refresh + commit batch | both | ongoing |
+
+## Post-N next 10 — remaining are external/human-gated
+
+| # | Task | Blocker |
+|---|---|---|
+| P1 | ATO/auction open backfill for 1,318 pre-2025-11-27 exception keys | official today-price capture window starts 2025-11-27; needs historical archive backfill |
+| P2 | External lifecycle sweep re-run at `d72003a` (75 unverified) | archive network (menaceXnadin/aabishkar2/zeuton/ibliss not staged) |
+| P3 | Human release-gate approval (`release_gate_approval.json`) | human signature per N5 checklist |
+| P4 | Tier B → controlled-research admission evaluation | after P3; never production |
+| P5 | Pre-2012 per-security trading evidence for ADBL/AHPC/ALICL | primary debut/commencement notices |
+| P6 | 947 cross-source conflict keys field-level resolution | ATO/official field evidence |
+| P7 | Floorsheet quantity/rate/amount exception quantification (2024-01→2026-11 coverage now complete) | floorsheet-vs-OHLCV reconciliation tool (`tools/hf_floorsheet_ohlcv_reconciliation.py`, in progress) |
+| P8 | Broker-code/quantity mismatch inventory beyond validated 44-date window | more floorsheet dates vs broker_summary |
+| P9 | Commit corrected HF floorsheet validation JSON (49.7M rows) | background job finishing |
+| P10 | Status/next-phase refresh + push decision | human |
