@@ -247,3 +247,18 @@ Parallel evidence work landed alongside the T/U rounds:
 | X8 | Human release-gate approval | human |
 | X9 | Upstream repair application | upstream |
 | X10 | Push decision | human |
+
+## Next 10 (Y1–Y10) — round 9, 2026-11-29
+
+| # | Task | Status |
+|---|---|---|
+| Y1 | Phantom-date triple confirmation | done — 2015-12-04/25 also zero aabishkar2 rows; all 5 chukul phantom dates now confirmed by 3 independent archives |
+| Y2 | API 2016-09-03 (Saturday) adjudication | done — VERIFIED_CLOSED, no HF index; zeuton 75 rows but ~42% invalid geometry across 09-02..04 → non-session garbage day; ledger row is artifact |
+| Y3 | MERO 2017-08-31 adjudication | done — VERIFIED_OPEN real session (HF index + 106 zeuton rows, kaggle scrape-gap date); ledger=zeuton identical invalid open>high; no valid source, stays unresolved |
+| Y4 | FAIL-72 unresolved addendum | done — `fail72_final_unresolved` JSON annotated per-key |
+| Y5 | Scanner upstream check | done — origin/main at 2024592d (P4.38 broker PV research); fetch upstream failed (access) |
+| Y6 | Kaggle↔bars reconciliation | in flight (parallel, 217k+ rows) |
+| Y7 | Pre-2014-05 floorsheet source | external — none exists |
+| Y8 | Official historical OHLC backfill | external |
+| Y9 | Primary debut notices + release-gate approval | human |
+| Y10 | Push decision | human |
