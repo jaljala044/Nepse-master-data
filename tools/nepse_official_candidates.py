@@ -1,6 +1,7 @@
 """Build admission candidates + source extract from the pinned NEPSE
-official today-price capture (scanner repo
-`data/evidence/raw/nepse/price-volume-history/2026-11-29/`).
+official today-price captures (scanner repo
+`data/evidence/raw/nepse/price-volume-history/<capture-dir>/`, including
+scheduled `daily-*` increment dirs).
 
 Each response body is SHA-256-pinned in that capture's
 `capture-report.json`; every emitted row carries a provenance_ref of
@@ -28,7 +29,12 @@ from pathlib import Path
 PV_DIR = (Path(__file__).resolve().parent.parent.parent
           / "nepse-elite-ai-scanner-pro" / "data" / "evidence" / "raw"
           / "nepse" / "price-volume-history" / "2026-11-29")
-CAPTURE_REPORT = PV_DIR / "capture-report.json"
+PV_ROOT = PV_DIR.parent
+
+
+def _capture_report(capture_dir):
+    path = capture_dir / "capture-report.json"
+    return json.loads(path.read_text()) if path.is_file() else {}
 SOURCE_FIELDS = ["symbol", "trade_date", "price_basis", "open", "high",
                  "low", "close", "volume", "provenance_ref"]
 CAND_FIELDS = ["candidate_set", "security_id", "symbol", "trade_date",
@@ -50,17 +56,27 @@ def _upstream_commit():
 
 def run(root, stamp):
     root = Path(root)
-    report = json.loads(CAPTURE_REPORT.read_text())
-    pinned = {d["business_date"]: d["response_sha256"]
-              for d in report.get("day_reports", [])}
-    captured = report.get("retrieved_at_utc", "")
     src_rows, cand_rows = [], []
     days = 0
-    for path in sorted(PV_DIR.glob("*-response-body.bin")):
+    seen_bodies = set()
+    windows = []
+    reports = {}
+    for path in sorted(PV_ROOT.glob("*/*-response-body.bin")):
+        capture_dir = path.parent
+        if capture_dir not in reports:
+            reports[capture_dir] = _capture_report(capture_dir)
+        report = reports[capture_dir]
+        pinned = {d["business_date"]: d["response_sha256"]
+                  for d in report.get("day_reports", [])}
+        captured = report.get("retrieved_at_utc", "")
         day = path.name[:10]
         sha = hashlib.sha256(path.read_bytes()).hexdigest()
+        if (day, sha) in seen_bodies:
+            continue
+        seen_bodies.add((day, sha))
         if pinned.get(day) and sha != pinned[day]:
             raise SystemExit(f"hash mismatch for {day}: {sha} != {pinned[day]}")
+        windows.append(day)
         doc = json.loads(path.read_text())
         for r in doc.get("content", []):
             sym = (r.get("symbol") or "").strip()
@@ -108,14 +124,16 @@ def run(root, stamp):
         "commit": commit,
         "repository": "jaljala044/nepse-elite-ai-scanner-pro",
         "source_path": ("raw:data/evidence/raw/nepse/price-volume-history/"
-                        "2026-11-29/*-response-body.bin"),
+                        "*/*-response-body.bin"),
     }}
     frag_path = root / "evidence" / f"admission_sources_extra_nepse_official_{stamp}.json"
     frag_path.write_text(json.dumps(frag, indent=2) + "\n")
 
     summary = {
         "kind": "nepse_official_candidates", "stamp": stamp,
-        "capture_window": report.get("window"),
+        "capture_window": {"start": min(windows) if windows else None,
+                           "end": max(windows) if windows else None,
+                           "capture_dirs": len(reports)},
         "upstream_commit": commit,
         "days": days, "rows": len(cand_rows),
         "source_csv": src_path.name, "source_csv_sha256": src_sha,
