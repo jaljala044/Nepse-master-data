@@ -86,7 +86,7 @@ def chukul_rows(symbol, payload_path):
         yield day, cols["o"][i], cols["h"][i], cols["l"][i], cols["c"][i], cols["vol"][i]
 
 
-def build(root, stamp, out_dir="evidence", include_chukul=False, repeat_candidates=None, conflict_keys=None):
+def build(root, stamp, out_dir="evidence", include_chukul=False, repeat_candidates=None, conflict_keys=None, require_open_session=False):
     root = Path(root)
     out = root / out_dir
     out.mkdir(parents=True, exist_ok=True)
@@ -137,6 +137,11 @@ def build(root, stamp, out_dir="evidence", include_chukul=False, repeat_candidat
         "available_at": r.get("verified_at_utc") or r.get("retrieved_at_utc") or integrated,
         "evidence_ref": r.get("evidence_uri", ""),
     } for r in sessions]
+
+    open_days = {r["trade_date"] for r in sess_rows
+                 if r["status"] in ("VERIFIED_OPEN",
+                                    "VERIFIED_EXCEPTIONAL_OPEN")}
+    non_session_dropped = {"sharesansar_history": 0, "chukul_history": 0}
 
     ledger = list(csv.DictReader((root / LEDGER).open(newline="", encoding="utf-8-sig")))
     exc_rows = []
@@ -236,6 +241,9 @@ def build(root, stamp, out_dir="evidence", include_chukul=False, repeat_candidat
         idx = {c: n for n, c in enumerate(cols)}
         prov = f"{blob}:{symbol}.json"
         for row in doc["rows"]:
+            if require_open_session and row[idx["d"]] not in open_days:
+                non_session_dropped["sharesansar_history"] += 1
+                continue
             n = len(ss_source_rows) + 1
             vals = {
                 "symbol": symbol, "trade_date": row[idx["d"]], "price_basis": "raw",
@@ -269,6 +277,9 @@ def build(root, stamp, out_dir="evidence", include_chukul=False, repeat_candidat
                 continue
             for day, o, h, l, c, v in bars:
                 if (symbol, day) in ss_dates:
+                    continue
+                if require_open_session and day not in open_days:
+                    non_session_dropped["chukul_history"] += 1
                     continue
                 n = len(ch_source_rows) + 1
                 try:
@@ -346,6 +357,8 @@ def build(root, stamp, out_dir="evidence", include_chukul=False, repeat_candidat
         "chukul_payloads_skipped": chukul_skipped,
         "sources_manifest": str(src_manifest_path.relative_to(root)),
         "unjoined_repeats_inventory": not rep_rows,
+        "require_open_session": require_open_session,
+        "non_session_rows_dropped": non_session_dropped if require_open_session else None,
     }
 
 
@@ -361,8 +374,10 @@ def main():
     p.add_argument("--conflict-keys", type=Path,
                    default=Path("evidence/cross_source_agreement_2026-11-29.csv"),
                    help="cross-source OHLC mismatch CSV from tools/cross_source_agreement.py; joined into the exceptions quarantine feed")
+    p.add_argument("--require-open-session", action="store_true",
+                   help="drop ShareSansar/Chukul candidate rows whose trade_date is not a VERIFIED_OPEN/VERIFIED_EXCEPTIONAL_OPEN session (V5 phantom-bar ingest filter)")
     a = p.parse_args()
-    print(json.dumps(build(a.root, a.stamp, a.out_dir, a.include_chukul, a.repeat_candidates, a.conflict_keys), indent=2))
+    print(json.dumps(build(a.root, a.stamp, a.out_dir, a.include_chukul, a.repeat_candidates, a.conflict_keys, a.require_open_session), indent=2))
 
 
 if __name__ == "__main__":

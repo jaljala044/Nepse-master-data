@@ -341,3 +341,32 @@ candidates against the session feed:
   fabricated and exclude them at ingest rather than relying on
   downstream quarantine. This also explains part of the
   ShareSansar<->Chukul disagreement surface.
+
+## Follow-on result — exception-ledger HLC corroboration vs historical floorsheet
+
+`tools/exception_floorsheet_hlc_resolution.py` joins all 1,329
+exception-ledger keys against the pinned historical floorsheet archive
+(`data/staging/kaggle_floorsheet`, SHA-256 manifest, 2,678 sessions
+2014-05-05..2026-04-29), deriving per-symbol extremes over all contracts
+and over qty>=10 (odd-lot-adjusted):
+
+| verdict | keys |
+|---|---|
+| HLC_ALL_MATCH (h+l+c all corroborated) | 106 |
+| HLC_PARTIAL_MATCH | 742 |
+| HLC_MISMATCH (no field corroborated) | 24 |
+| SYMBOL_NO_TRADES (floorsheet exists, symbol absent) | 7 |
+| NO_FLOORSHEET_FILE (mostly pre-2014-05) | 450 |
+
+- 879/1,329 keys now carry transaction-level HLC evidence — the first
+  field-level corroboration for the pre-2025 exception cohort that the
+  official today-price window cannot reach. The open field remains
+  unassessable (floorsheet tapes exclude auction prints); first-trade
+  rate is recorded as `open_reference` only.
+- 24 HLC_MISMATCH keys are genuine disputes needing upstream review
+  (concentrated in AHPC 2019-2020 and SKBBL — possibly price-adjustment
+  or symbol-reuse artifacts).
+- 7 SYMBOL_NO_TRADES keys support the "not eligible to trade" reading
+  for those ledger rows.
+- Evidence: `evidence/exception_floorsheet_hlc_resolution_2026-11-29.{csv,json}`.
+  Review-only; admitted=0.

@@ -1,0 +1,18 @@
+{
+  "kind": "ohlcv_coverage",
+  "sources_rows": {
+    "zeuton": 531245,
+    "chukul": 857036,
+    "sharesansar": 235007,
+    "smc_ohlcv": 314712,
+    "nepse_official": 78565
+  },
+  "unique_symbol_date_keys": 722127,
+  "symbols": 677,
+  "dates": 6313,
+  "outputs": [
+    "coverage_by_symbol.csv",
+    "coverage_by_date.csv",
+    "coverage_by_year.csv"
+  ]
+}

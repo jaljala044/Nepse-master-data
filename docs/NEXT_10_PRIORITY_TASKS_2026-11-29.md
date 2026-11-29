@@ -172,3 +172,18 @@ Parallel evidence work landed alongside the T/U rounds:
 | V8 | Human release-gate approval | human |
 | V9 | Upstream ATO/FAIL-72 repair application | upstream |
 | V10 | Push decision | human |
+
+## Next 10 (W1–W10) — round 7, 2026-11-29
+
+| # | Task | Status |
+|---|---|---|
+| W1 | Exception-ledger HLC corroboration vs historical floorsheet | done — 879/1,329 keys evidenced: 106 HLC_ALL_MATCH / 742 partial / 24 mismatch / 7 no-trades / 450 no-file (pre-2014) |
+| W2 | Odd-lot-adjusted extremes in corroboration | done — qty>=10 variant computed per key (`fs_hlc_ex_odd_lot`) |
+| W3 | Floorsheet SHA-256 verification on consumed days | done — manifest-pinned, fail-closed |
+| W4 | Status/next-phase doc refresh + commit/push | this commit |
+| W5 | 24 HLC_MISMATCH keys upstream field review (AHPC/SKBBL clusters) | upstream |
+| W6 | Pre-2014 exception keys (343) — earlier floorsheet/archive source | external |
+| W7 | ATO open-field: auction/ATO execution evidence source | external |
+| W8 | Official historical OHLC backfill | external |
+| W9 | Human release-gate approval | human |
+| W10 | Push decision | human |
