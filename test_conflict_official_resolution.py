@@ -83,3 +83,24 @@ class FsAggregateYoneTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OddLotFsExtremesTest(unittest.TestCase):
+    def test_min_qty_filter(self):
+        import gzip
+        import tempfile
+        from tools.odd_lot_low_reconciliation import fs_extremes
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "2024-01-02.csv.gz"
+            with gzip.open(p, "wt", encoding="utf-8") as f:
+                f.write("contract_no,calculation_date,time,stock_symbol,"
+                        "sector,buyer,seller,quantity,rate,amount,id\n")
+                f.write("1,2024-01-02,10:00,AAA,X,1,2,5,85.0,425,1\n")
+                f.write("2,2024-01-02,10:01,AAA,X,1,2,50,90.0,4500,2\n")
+                f.write("3,2024-01-02,10:02,BBB,X,1,2,5,80.0,400,3\n")
+            all_low = fs_extremes(p, {"AAA", "BBB"}, 0)
+            adj = fs_extremes(p, {"AAA", "BBB"}, 10)
+        self.assertEqual(all_low["AAA"], 85.0)  # odd-lot print sets raw low
+        self.assertEqual(all_low["BBB"], 80.0)
+        self.assertEqual(adj["AAA"], 90.0)       # qty-5 AAA trade at 100 excluded
+        self.assertNotIn("BBB", adj)             # BBB only traded odd-lot

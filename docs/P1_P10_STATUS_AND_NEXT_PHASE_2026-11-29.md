@@ -233,3 +233,36 @@ Canonical backlog lives in `docs/NEXT_10_PRIORITY_TASKS_2026-11-29.md`
   with all misses `floorsheet_low < chukul_low` (odd-lot signature,
   consistent with odd-lot trades printing outside the regular-market
   low). No admissions changed.
+
+## Follow-on results — conflict volume tie-break + odd-lot reconciliation
+
+- **Volume tie-break (conflict arbitration, pass 3)**: source volumes
+  were joined from the raw staged payloads (Chukul `vol[]` aligned to
+  epoch-`t`; ShareSansar `vol` col) for all 947 conflict keys, plus
+  floorsheet quantity per symbol-day. Result: **volume cannot break the
+  OHLC ties** — on all 425 `FS_TIE` rows BOTH archives' volumes equal
+  floorsheet quantity exactly (421) or neither does (4). The conflicts
+  are purely price-field differences; resolving them needs official
+  historical OHLC (same backfill as post-N P1). Official-window rows
+  additionally show `volume_match=BOTH` on all 97 keys.
+- **Floorsheet gap-fill**: the 4 `FS_NO_DATA` conflicts
+  (ENL 2024-08-11, SMATA 2024-08-15, ULBSL/VLBS 2024-09-22) were HF
+  missing-days now covered by `data/staging/yonepse_floorsheet_gaps/`
+  JSONs — all 947 conflicts now carry an evidence verdict (0 no-data).
+- **Odd-lot reconciliation** (`tools/odd_lot_low_reconciliation.py` →
+  `evidence/odd_lot_low_reconciliation_2026-11-29.{csv,json}`): of the
+  1,601 reconciliation rows with `floorsheet_low < chukul_low`,
+  excluding contracts with qty < 10 reconciles **1,593 (99.5%)** exactly
+  to the Chukul low. The floorsheet-vs-archive low misses are an
+  odd-lot-print artifact, not archive error. **8 residual rows** remain
+  genuinely anomalous (e.g. CKHL 2024-01-02 fs_low 320.83 vs chukul_low
+  492.7 — likely a floorsheet outlier/bad print) and are listed in the
+  CSV for upstream review.
+- **Identity coverage**: all 281 equities in the pinned security
+  classification carry both ISIN and listingDate — the identity-master
+  gap is lifecycle *events* (suspensions/changes/delistings), not
+  missing identifiers.
+- **ATO repair proposal**: `docs/ATO_PREV_CLOSE_REPAIR_PROPOSAL_2026-11-29.md`
+  specifies the field-level repair path for the systemic
+  open=previousClose defect (11 keys repairable now from pinned
+  official evidence; 1,318 await the same historical backfill as P1).

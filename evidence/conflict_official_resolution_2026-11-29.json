@@ -9,7 +9,10 @@
   },
   "days_loaded": 7,
   "floorsheet_days_loaded": 177,
-  "volume_tiebreak": {},
+  "volume_tiebreak": {
+    "VOL_BOTH_MATCH": 421,
+    "VOL_NEITHER_MATCHES": 4
+  },
   "verdicts": {
     "OUTSIDE_OFFICIAL_WINDOW": 0,
     "SS_MATCHES_OFFICIAL": 94,
@@ -32,7 +35,7 @@
     "FS_FAVORS_CHUKUL_4v1": 1
   },
   "csv": "conflict_official_resolution_2026-11-29.csv",
-  "csv_sha256": "5472322a0682c869d4cbf2f8dea103932bbc08c129c096152b1d4abe92170b52",
+  "csv_sha256": "75c86dfdda7cfd3e8ff0b8c50a307ac84ab6e18f4f4cf2973029bcf526045bfe",
   "admitted_records": 0,
   "note": "Review-only arbitration. Conflicts remain quarantined; verdicts prioritize which archive upstream should correct."
 }
