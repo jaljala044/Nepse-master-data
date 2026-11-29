@@ -232,3 +232,36 @@ class DiscrepancyDecTest(unittest.TestCase):
         self.assertEqual(_dec("1.5"), Decimal("1.5"))
         self.assertIsNone(_dec("abc"))
         self.assertIsNone(_dec(None))
+
+
+class ExceptionRegisterFloorsheetAuditTest(unittest.TestCase):
+    def test_symbol_stats_hf_and_kaggle(self):
+        import gzip, tempfile, os, csv
+        from tools.exception_register_floorsheet_audit import symbol_stats
+        # kaggle-format file
+        kaggle = "#,Transact. No.,Symbol,Buyer,Seller,Quantity,Rate,Amount,Date\n" \
+                 "1,202401014200001,AAA,1,2,5,100.0,500.0,2024-01-01\n" \
+                 "2,202401014200002,AAA,1,2,50,110.0,5500.0,2024-01-01\n" \
+                 "3,202401014200003,AAA,1,2,20,90.0,1800.0,2024-01-01\n" \
+                 "4,202401014200004,BBB,1,2,10,50.0,500.0,2024-01-01\n"
+        with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False) as f:
+            f.write(kaggle); kp = f.name
+        try:
+            st = symbol_stats(__import__("pathlib").Path(kp), "kaggle", "AAA")
+            self.assertEqual(st["n_contracts"], 3)
+            self.assertEqual(st["volume"], 75.0)
+            self.assertEqual(st["high"], 110.0)
+            self.assertEqual(st["low"], 90.0)
+            self.assertEqual(st["open_first_contract"], 100.0)
+            self.assertEqual(st["close_last_contract"], 90.0)
+            # vwap ex-odd-lot: only qty>=10 rows -> (110*50+90*20)/70
+            self.assertAlmostEqual(st["vwap_ex_oddlot"], (5500+1800)/70)
+            self.assertIsNone(symbol_stats(__import__("pathlib").Path(kp), "kaggle", "ZZZ"))
+        finally:
+            os.unlink(kp)
+
+    def test_close_tolerance(self):
+        from tools.exception_register_floorsheet_audit import close
+        self.assertTrue(close(100.01, 100.0))
+        self.assertFalse(close(100.03, 100.0))
+        self.assertFalse(close(None, 1.0))
