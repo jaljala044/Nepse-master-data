@@ -1,0 +1,93 @@
+"""Regression pins for round-4..14 evidence artifacts."""
+import csv
+import json
+import unittest
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+EV = ROOT / "evidence"
+
+
+def _json(name):
+    return json.loads((EV / name).read_text())
+
+
+class TripleSourceDivergenceTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.d = _json("exception_triple_source_divergence_2026-11-29.json")
+
+    def test_verdict_counts(self):
+        self.assertEqual(self.d["keys"], 1329)
+        v = self.d["verdicts"]
+        self.assertEqual(v["ALL_AGREE_HL"], 794)
+        self.assertEqual(v["LEDGER_ARCHIVE_AGREE_HL"], 283)
+        self.assertEqual(v["LEDGER_ANOMALY"], 21)
+        self.assertEqual(v["ALL_DIFFER"], 6)
+        self.assertEqual(v["LEDGER_ONLY"], 174)
+        self.assertEqual(sum(v.values()), 1329)
+        self.assertEqual(self.d["admitted_records"], 0)
+
+
+class NonSessionAuditTest(unittest.TestCase):
+    def test_phantom_quantities(self):
+        d = _json("non_session_candidate_audit_2026-11-29.json")
+        nv = d["non_verified_open_rows"]
+        self.assertEqual(nv["sharesansar_history|NOT_IN_CALENDAR"], 55338)
+        self.assertEqual(nv["sharesansar_history|VERIFIED_CLOSED"], 24092)
+        self.assertEqual(nv["chukul_history|NOT_IN_CALENDAR"], 614)
+        self.assertEqual(nv["chukul_history|VERIFIED_EXCEPTIONAL_OPEN"], 121)
+        self.assertEqual(
+            d["sharesansar_phantom_detail"]["rows_on_non_session_dates"],
+            79430)
+
+
+class DebutAdjudicationTest(unittest.TestCase):
+    def test_counts(self):
+        d = _json("sweep_v2_debut_adjudication_2026-11-29.json")
+        self.assertEqual(d["n_symbols"], 77)
+        self.assertEqual(d["multi_archive_candidates"], 26)
+        self.assertEqual(d["two_archive_candidates"], 50)
+
+
+class AtoRepairCandidatesTest(unittest.TestCase):
+    def test_keys(self):
+        d = _json("ato_repair_candidates_chukul_2026-11-29.json")
+        self.assertEqual(d["keys"], 565)
+        self.assertEqual(d["missing_chukul_rows"], 0)
+
+
+class Final72ResolutionTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = list(csv.DictReader(
+            (EV / "final_72_resolution_2026-11-29" /
+             "final_72_resolution.csv").open()))
+
+    def test_status_counts_and_zero_admission(self):
+        c = Counter(r["final_status"] for r in self.rows)
+        self.assertEqual(len(self.rows), 72)
+        self.assertEqual(c["VERIFIED_OHLCV_UNADJUSTED"], 58)
+        self.assertEqual(c["VERIFIED_HLC_UNADJUSTED"], 3)
+        self.assertEqual(c["UNRESOLVED_SINGLE_SOURCE"], 4)
+        self.assertEqual(c["UNRESOLVED_FLOORSHEET_ONLY"], 3)
+        self.assertEqual(c["OUT_OF_SCOPE_PRE2012"], 2)
+        self.assertEqual(c["REJECTED_NON_SESSION_ARTIFACT"], 1)
+        self.assertEqual(c["UNRESOLVED_NO_VALID_SOURCE"], 1)
+        self.assertTrue(all(r["admitted_records"] == "0" for r in self.rows))
+
+
+class Revalidated1257Test(unittest.TestCase):
+    def test_counts(self):
+        rows = list(csv.DictReader(
+            (EV / "final_72_resolution_2026-11-29" /
+             "revalidated_1257_records.csv").open()))
+        self.assertEqual(len(rows), 1257)
+        c = Counter(r.get("revalidation_status", r.get("status", ""))
+                    for r in rows)
+        self.assertEqual(c.get("REVALIDATED_PASS_FIELD_LEVEL"), 1025)
+
+
+if __name__ == "__main__":
+    unittest.main()
