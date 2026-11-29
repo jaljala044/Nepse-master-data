@@ -322,3 +322,22 @@ Regenerated classification — **526,348 reviewed** (61,494 superseded),
   candidates (ACLBSL, HLI, LSL, MLBBL, PMLI, PRIN, RIDI, SALICO, SGIC,
   SJLIC, SPIL, SRLI, UAIL) awaiting primary debut/commencement notices;
   64 partial-review.
+
+## Follow-on result — ShareSansar phantom non-session bars quantified
+
+`evidence/non_session_candidate_audit_2026-11-29.json` joins all
+candidates against the session feed:
+
+- **ShareSansar: 79,430 rows on non-VERIFIED_OPEN dates** — 55,338 on
+  dates absent from the calendar (weekends) + 24,092 on
+  VERIFIED_CLOSED NEPSE holidays. **All carry positive volume**; 42,971
+  are consecutive identical OHLCV signatures (carried-forward bars).
+  Sampled dates (2024-03-08/11/15/16) have no floorsheet files —
+  exchange confirms no trading. Chukul shows only 735 non-verified
+  rows (121 are legitimate VERIFIED_EXCEPTIONAL_OPEN COVID sessions);
+  the official feed shows zero.
+- All such rows are already Tier D via session evidence — no admission
+  impact — but upstream should treat ShareSansar non-session dates as
+  fabricated and exclude them at ingest rather than relying on
+  downstream quarantine. This also explains part of the
+  ShareSansar<->Chukul disagreement surface.

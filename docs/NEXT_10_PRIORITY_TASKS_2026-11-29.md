@@ -157,3 +157,18 @@ Parallel evidence work landed alongside the T/U rounds:
 | U8 | Upstream ATO repair application | upstream |
 | U9 | ibliss nepse-data-complete archive check for 20 unresolved FAIL keys | attempted — not staged locally; remains external |
 | U10 | Push decision | human |
+
+## Next 10 (V1–V10) — round 6, 2026-11-29
+
+| # | Task | Status |
+|---|---|---|
+| V1 | Non-session candidate audit (phantom-bar quantification) | done — `evidence/non_session_candidate_audit_2026-11-29.json`: ShareSansar 79,430 phantom rows (all vol>0, 43k carried-forward), Chukul 735, official 0 |
+| V2 | Floorsheet coverage completeness check | done — all 603 HF days cover VERIFIED_OPEN; zero uncovered verified sessions in coverage window |
+| V3 | Repeat-pair CALENDAR_COVERAGE_GAP_REVIEW decomposition | done — 147,452 pairs are Fri/Sat/Sun non-session adjacent repeats, consistent with the V1 phantom-bar finding; already Tier D |
+| V4 | Status/next-phase doc refresh + commit/push | this commit |
+| V5 | ShareSansar ingest-side non-session filter (upstream scanner) | upstream |
+| V6 | Official historical OHLC backfill | external |
+| V7 | Primary debut/relisting notices | external |
+| V8 | Human release-gate approval | human |
+| V9 | Upstream ATO/FAIL-72 repair application | upstream |
+| V10 | Push decision | human |
