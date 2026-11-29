@@ -20,3 +20,18 @@ approval.
 
 External/human blockers unchanged: primary NEPSE evidence for pre-2015 gaps/upgrades
 and 77 unverified lifecycle equities; human release-gate approval.
+
+## Next 10 (N1–N10) — after tasks 1–5
+
+| # | Task | Repo | Status |
+|---|---|---|---|
+| N1 | Scanner sync to head `d72003a`/`13127481` + refresh identity/lifecycle/calendar reports (calendar now 6,964 rows) | scanner-pro | pending |
+| N2 | P4 invalid-row remaining 8 symbols — retrieve 1,339-record ledger artifact or document blocker | scanner-pro | pending |
+| N3 | Two-source gate validator (assert ≥2 independent sources per resolved disposition) | scanner-pro | pending |
+| N4 | Gap-key per-stock × lifecycle/calendar join (prioritize missing-date resolution) | scanner-pro | pending |
+| N5 | Release-gate approval prep — human-signed `release_gate_approval.json` per `docs/N5_RELEASE_GATE_CHECKLIST_2026-11-29.md` | master-data | human |
+| N6 | Verify pre-2012 calendar adoption upstream (6,964-session calendar vs 3,080 candidates) | scanner-pro | pending |
+| N7 | Re-run external lifecycle sweep at `d72003a` for 77 unverified (`test_pr469_external_sweep` red until archive fetch) | scanner-pro | blocked-network |
+| N8 | ATO/auction open-field certification — floorsheet joins show 10/11 opens outside trade range; need auction/ATO execution evidence | master-data | pending |
+| N9 | Tier B cross-source research-grade validation (154,630 exact Chukul↔ShareSansar matches; never production) | master-data | pending |
+| N10 | Status/next-phase doc refresh + commit batch | both | pending |
