@@ -437,3 +437,18 @@ parallel admission/ShareHub work is in flight.
 | Test suite | COMPLETED — 166/166 PASS |
 | Pushes | COMPLETED — master-data `487e574`, scanner-pro `8b147b92` both on origin |
 | AD7 adjusted-basis publisher / AD8 official backfill / AD9 release gate / AD10 merges | BLOCKED — external/human |
+
+## Continuous-execution session 2 — 2026-11-29 (nsfilter + review-item burn-down)
+
+| Task | Status |
+|---|---|
+| Push nsfilter shadow-run commits (5) | COMPLETED — `9f622be` on origin |
+| SYPNL 2026-01-14 archive-suspect row | COMPLETED — official+floorsheet agree 1385 vs archive 1383; `PROPOSED_REPAIR_PENDING_RELEASE_GATE` (`sypnl_close_suspect`) |
+| FAIL-72 zeuton verdict downgrade | COMPLETED — zeuton = suspected ledger lineage; `VERIFIED_DUAL_SOURCE` → `LINEAGE_AGREE_ZEUTON` |
+| 11 in-window revalidated review items vs official | COMPLETED — all 11 `OPEN_FIELD_ONLY_DIFF_OFFICIAL_CONFIRMS_HLC` (ATO pattern) |
+| 221 out-of-window review items disposition | COMPLETED — 40 ShareHub-covered: 17 ledger H<L corruption repair candidates + 21 corroborated + 2 review; 13 CHL vs chukul (10 open-only, 1 H/L corrupt, 2 match); 168 AHPC residual all pre-2016-11-29 → out of 10y scope |
+| smc-data repo hygiene | COMPLETED — `.gitignore` for pycache/egg-info/vendored ns pkg, pushed `6c168f2` |
+| history-starter | COMPLETED — clean, no pending work |
+| Test suite | COMPLETED — 166/166 PASS |
+| nsfilter canonical promotion | PENDING — shadow run proves strictly cleaner (A/B unchanged, D −78,923); deferred to pipeline owner |
+| Release gate / primary notices / upstream repairs / PR merges | BLOCKED — human/external |
