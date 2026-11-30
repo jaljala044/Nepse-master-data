@@ -1,0 +1,29 @@
+{
+  "kind": "p131_lifecycle_first_trade_sweep",
+  "stamp": "2026-11-30",
+  "source": "data/staging/kaggle_floorsheet/NEPSE_data",
+  "archive_start": "2014-05-05",
+  "eligible_equities": 281,
+  "floorsheet_files": 2678,
+  "floorsheet_positive_symbols": 269,
+  "tier_counts": {
+    "MULTI_INDEPENDENT_ARCHIVE_AGREE_FIRST_TRADE_CANDIDATE": 131,
+    "FLOORSHEET_ONLY_REVIEW": 31,
+    "FLOORSHEET_CONTRACT_VALIDATION_FAIL": 56,
+    "PRE_ARCHIVE_BOUNDARY_NOT_FIRST_TRADE": 47,
+    "NO_FLOORSHEET_POSITIVE_VOLUME": 12,
+    "SINGLE_INDEPENDENT_AGREE_REVIEW": 4
+  },
+  "contract_validation_pass": 213,
+  "proposed_first_trade_count": 131,
+  "admitted_records": 0,
+  "sapdbl_reconciliation": {
+    "symbol": "SAPDBL",
+    "first_executed_trade_date": "2019-10-01",
+    "lifecycle_evidence_status": "verified_secondary_notice",
+    "action": "RECONCILED_IN_SWEEP_OUTPUT_ONLY",
+    "canonical_security_master_changed": false
+  },
+  "unknown_noneligible_symbols_seen": 508,
+  "method_note": "Contract tape is exchange-origin content via Kaggle mirror, not authenticated primary capture. Multi-independent-archive agreement required for proposal; no admission."
+}
