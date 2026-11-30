@@ -1151,9 +1151,9 @@ def main():
         "floorsheet_sessions_with_contracts": sum(1 for s in session_stats.values() if s["contracts"] > 0),
         "official_control_dates": len(official_controls),
         "official_session_reconciliation_counts": dict(Counter(r.get("official_session_reconciliation", "") for r in rows if r.get("official_session_reconciliation"))),
-        "official_session_reconciliation_session_counts": dict(Counter(
+        "official_session_reconciliation_session_counts": dict(sorted(Counter(
             reconcile_session(d, session_stats, official_controls)[0] for d in file_date_set
-        )),
+        ).items())),
         "lifecycle_review_queue_rows": sum(1 for r in rows if not r.get("proposed_first_executed_trade_date")),
         "contract_exception_ledger_rows": len(exception_ledger),
         "contract_exception_reason_counts": dict(Counter(
