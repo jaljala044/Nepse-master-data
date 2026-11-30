@@ -109,22 +109,44 @@ class TestPureHelpers(unittest.TestCase):
         self.assertIn("sharehub_nepal", p131.KNOWN_INDEPENDENT_LINEAGES)
         self.assertNotIn("unverified_lineage", p131.KNOWN_INDEPENDENT_LINEAGES)
 
-    def test_credible_earlier_observations_require_verified_open(self):
-        cal = {"2020-01-01": "verified_open", "2019-12-31": "verified_closed"}
-        earlier, nonverified = p131.credible_earlier_observations(
-            {"chukul": "2020-01-01", "menace": "2019-12-31"}, "2020-01-02", cal)
+    def test_credible_earlier_observations_bucket_unresolved(self):
+        cal = {"2020-01-01": "verified_open", "2019-12-31": "verified_closed", "2020-01-02": "project_accepted_open"}
+        earlier, unresolved = p131.credible_earlier_observations(
+            {"chukul": "2020-01-01", "menace": "2019-12-31", "zeuton": "2020-01-02"}, "2020-01-03", cal)
         self.assertEqual(earlier, {"chukul": "2020-01-01"})
-        self.assertEqual(nonverified, {"menace": "2019-12-31"})
+        self.assertEqual(unresolved["menace"]["date"], "2019-12-31")
+        self.assertEqual(unresolved["zeuton"]["calendar_status"], "project_accepted_open")
 
-    def test_coverage_for_measured_completeness(self):
-        verified = ["2020-01-01", "2020-01-02", "2020-01-03"]
+    def test_session_denominator_includes_unresolved_dates(self):
+        cal = {"2020-01-01": "verified_open", "2020-01-02": "project_accepted_open"}
+        verified = ["2020-01-01"]
+        denom = p131.session_denominator("2020-01-01", "2020-01-02", verified, cal, {"2020-01-01"})
+        self.assertEqual(denom["denominator_sessions"], 2)
+        self.assertEqual(denom["unresolved_session_dates"], ["2020-01-02"])
+        # floorsheet file date absent from calendar is also unresolved
+        denom2 = p131.session_denominator("2020-01-01", "2020-01-03", verified, cal, {"2020-01-01", "2020-01-03"})
+        self.assertIn("2020-01-03", denom2["unresolved_session_dates"])
+
+    def test_reconcile_session_against_official_controls(self):
+        from decimal import Decimal
+        stats = {"2026-01-02": {"contracts": 100, "volume": Decimal(1000), "turnover": Decimal(50000), "symbols": {"A", "B"}}}
+        ctl = {"2026-01-02": {"transactions": Decimal(100), "traded_shares": Decimal(1000), "turnover_npr": Decimal(50000), "securities": Decimal(2), "source": "official_market_summary"}}
+        self.assertEqual(p131.reconcile_session("2026-01-02", stats, ctl)[0], "RECONCILED_MATCH")
+        ctl_bad = {"2026-01-02": {"transactions": Decimal(200), "traded_shares": Decimal(1000), "turnover_npr": Decimal(50000), "securities": Decimal(2)}}
+        self.assertEqual(p131.reconcile_session("2026-01-02", stats, ctl_bad)[0], "RECONCILED_MISMATCH")
+        self.assertEqual(p131.reconcile_session("2026-01-02", stats, {})[0], "NO_OFFICIAL_CONTROL")
+        # header-only session is not a floorsheet session
+        self.assertEqual(p131.reconcile_session("2026-01-02", {"2026-01-02": {"contracts": 0, "volume": Decimal(0), "turnover": Decimal(0), "symbols": set()}}, ctl)[0], "NO_FLOORSHEET_SESSION")
+
+    def test_coverage_measurements_require_zero_unresolved(self):
+        from decimal import Decimal
+        cal = {"2020-01-01": "verified_open", "2020-01-02": "project_accepted_open"}
+        verified = ["2020-01-01"]
         fset = {"2020-01-01", "2020-01-02"}
-        cov = p131.coverage_for("X", "2020-01-02", "2020-01-01", fset, verified)
-        self.assertTrue(cov["coverage_complete"])
-        self.assertEqual(cov["window_sessions"], 2)
-        cov2 = p131.coverage_for("X", "2020-01-03", "2020-01-01", fset, verified)
-        self.assertFalse(cov2["coverage_complete"])
-        self.assertEqual(cov2["missing_session_files"], 1)
+        stats = {d: {"contracts": 10, "volume": Decimal(100), "turnover": Decimal(1000), "symbols": {"A"}} for d in fset}
+        cov = p131.coverage_measurements("2020-01-01", "2020-01-02", fset, verified, cal, stats, {})
+        self.assertFalse(cov["historical_lifecycle_coverage_complete"])
+        self.assertEqual(cov["unresolved_session_count"], 1)
 
 
 class TestGeneratedEvidence(unittest.TestCase):
@@ -153,13 +175,16 @@ class TestGeneratedEvidence(unittest.TestCase):
         self.assertEqual(sapdbl["established_first_executed_trade_date"], "")
         self.assertIn(sapdbl["proposed_first_executed_trade_date"], ("", "2019-10-01"))
 
-    def test_proposals_require_multi_independent_lineage_and_coverage(self):
+    def test_proposals_require_full_eligibility_gates(self):
         for r in self.rows:
             if r["proposed_first_executed_trade_date"]:
+                self.assertEqual(r["verified_first_execution_eligible"], "True", r["symbol"])
                 self.assertGreaterEqual(int(r["independent_agree_lineage_count"]), 2, r["symbol"])
-                self.assertEqual(r["coverage_era"], "MEASURED_COMPLETE_FROM_LIFECYCLE_START", r["symbol"])
-                self.assertEqual(r["coverage_missing_session_files"], "0", r["symbol"])
+                self.assertEqual(r["historical_lifecycle_coverage_complete"], "True", r["symbol"])
+                self.assertEqual(r["official_session_reconciliation"], "RECONCILED_MATCH", r["symbol"])
+                self.assertEqual(r["coverage_unresolved_session_count"], "0", r["symbol"])
                 self.assertEqual(r["earlier_independent_observations"], "{}", r["symbol"])
+                self.assertEqual(r["earlier_unresolved_observations"], "{}", r["symbol"])
                 self.assertEqual(r["contract_validation"], "PASS", r["symbol"])
                 self.assertEqual(r["session_status"], "verified_open", r["symbol"])
                 for bound in ("classification_trading_start_date", "lifecycle_valid_from"):

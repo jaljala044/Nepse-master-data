@@ -3,25 +3,35 @@
   "stamp": "2026-11-30",
   "source": "data/staging/kaggle_floorsheet/NEPSE_data",
   "archive_start": "2014-05-05",
-  "coverage_method": "measured_session_completeness_from_applicable_lifecycle_start",
+  "coverage_method": "separated_measured_coverage_file_availability_valid_contracts_official_reconciliation_lifecycle_start",
   "eligible_equities": 281,
   "floorsheet_files": 2678,
   "floorsheet_positive_symbols": 269,
   "sessions_with_multiple_files": 0,
+  "floorsheet_sessions_with_contracts": 2678,
+  "official_control_dates": 229,
+  "official_session_reconciliation_counts": {
+    "NO_OFFICIAL_CONTROL": 258,
+    "RECONCILED_MISMATCH": 8,
+    "RECONCILED_MATCH": 3
+  },
+  "lifecycle_review_queue_rows": 278,
   "independent_source_files": 4507,
-  "decision_input_files": 9,
+  "decision_input_files": 11,
   "source_manifest_scope": "floorsheet_plus_independent_archives_plus_decision_inputs",
   "tier_counts": {
     "HISTORICAL_COVERAGE_INCOMPLETE_REVIEW": 14,
     "EARLIER_INDEPENDENT_POSITIVE_VOLUME_REVIEW": 41,
     "FLOORSHEET_CONTRACT_VALIDATION_FAIL": 56,
     "PRE_ARCHIVE_BOUNDARY_NOT_FIRST_TRADE": 36,
-    "MULTI_INDEPENDENT_ARCHIVE_AGREE_FIRST_TRADE_CANDIDATE": 104,
+    "OFFICIAL_SESSION_RECONCILIATION_UNAVAILABLE_REVIEW": 94,
     "NO_FLOORSHEET_POSITIVE_VOLUME": 12,
-    "LIFECYCLE_IDENTITY_BOUNDARY_REVIEW": 18
+    "OFFICIAL_SESSION_RECONCILIATION_MISMATCH_REVIEW": 7,
+    "LIFECYCLE_IDENTITY_BOUNDARY_REVIEW": 18,
+    "MULTI_INDEPENDENT_ARCHIVE_AGREE_FIRST_TRADE_CANDIDATE": 3
   },
   "contract_validation_pass": 213,
-  "proposed_first_trade_count": 104,
+  "proposed_first_trade_count": 3,
   "exception_accounting": {
     "floorsheet": {
       "nonpositive_or_invalid_target_rows": 70,
@@ -39,14 +49,14 @@
   "sapdbl_reconciliation": {
     "symbol": "SAPDBL",
     "earliest_observed_positive_volume_date": "2019-10-01",
-    "proposed_first_executed_trade_date": "2019-10-01",
+    "proposed_first_executed_trade_date": "",
     "established_first_executed_trade_date": "",
     "candidate_not_established": true,
-    "tier": "MULTI_INDEPENDENT_ARCHIVE_AGREE_FIRST_TRADE_CANDIDATE",
+    "tier": "OFFICIAL_SESSION_RECONCILIATION_UNAVAILABLE_REVIEW",
     "lifecycle_evidence_status": "verified_secondary_notice",
     "action": "RECONCILED_IN_SWEEP_OUTPUT_ONLY",
     "canonical_security_master_changed": false
   },
   "unknown_noneligible_symbols_seen": 508,
-  "method_note": "Contract tape is exchange-origin content via Kaggle mirror, not authenticated primary capture. Proposal requires Decimal-exact contract PASS (positive integral qty, finite positive rate, amount=qty*rate within 0.01 NPR), verified-open session, lifecycle/identity boundaries, no earlier verified-open independent positive observation, measured completeness of every verified-open session from applicable lifecycle start through candidate, and >=2 distinct known upstream publisher lineages agreeing. Broker fields are syntax-validated only unless effective-dated broker identity evidence is staged. No admission."
+  "method_note": "Contract tape is exchange-origin content via Kaggle mirror, not authenticated primary capture. Coverage is measured separately (floorsheet file availability, valid contract coverage, official session reconciliation vs NEPSE controls, historical lifecycle coverage) over a denominator that includes unresolved calendar dates. Proposal requires Decimal-exact contract PASS, verified-open session, lifecycle/identity boundaries with explicit lifecycle start, no earlier verified-open or unresolved-session independent observation, complete measured coverage, official session reconciliation MATCH, and >=2 distinct known upstream publisher lineages agreeing. Broker fields are syntax-validated only unless effective-dated broker identity evidence is staged. No admission."
 }
