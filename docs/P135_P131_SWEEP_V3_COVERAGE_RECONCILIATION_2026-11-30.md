@@ -1,5 +1,14 @@
 # P135 — P131 lifecycle first-trade sweep v3: separated coverage + official session reconciliation
 
+> **Superseded 2026-11-30 (commit `8cb8a3a`)**: official-control reconciliation
+> was tightened to exact integer equality + 0.01 NPR turnover bound,
+> `calendar_conflict` dates now count as unresolved denominator members, and
+> valid-contract coverage requires zero bad-header files. The candidate set
+> shrank from 3 to **1 (SYPNL 2025-12-10)**; RSML/SABBL moved to review
+> tiers. See regenerated `summary.json` and `methodology.md` for current
+> semantics — the gate descriptions below remain accurate but the tier
+> counts and candidate table are historical.
+
 Date: 2026-11-30 · Repo: `Nepse-master-data` · Tool: `tools/p131_lifecycle_first_trade_sweep.py`
 Evidence: `evidence/p131_lifecycle_first_trade_sweep_2026-11-30/` (regenerated)
 `admitted_records=0` — review-only; no admission.
