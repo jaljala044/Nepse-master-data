@@ -20,7 +20,7 @@ The denominator includes every verified-open session **plus unresolved dates**: 
 
 Any staged archive reporting a positive-volume date earlier than the candidate vetoes the proposal when that date is a verified-open session (`EARLIER_INDEPENDENT_POSITIVE_VOLUME_REVIEW`); earlier observations on unresolved/closed/unknown dates are contradictions requiring investigation (`EARLIER_OBSERVATION_UNRESOLVED_SESSION_REVIEW`), never ignored.
 
-A first-execution proposal additionally requires the candidate session to be `RECONCILED_MATCH` against official controls; otherwise the row is `OFFICIAL_SESSION_RECONCILIATION_{MISMATCH,PARTIAL,UNAVAILABLE}_REVIEW`.
+A first-execution proposal additionally requires the candidate session to be `RECONCILED_MATCH` against official controls; otherwise the row is `OFFICIAL_SESSION_RECONCILIATION_MISMATCH_REVIEW`, `OFFICIAL_SESSION_RECONCILIATION_PARTIAL_REVIEW` or `OFFICIAL_SESSION_RECONCILIATION_UNAVAILABLE_REVIEW`.
 
 `earliest_observed_positive_volume_date` is the earliest positive-volume observation in the tape — it is **not** an established first-executed trade. `official_listing_date`, `exchange_reported_trading_start_date`, `earliest_observed_positive_volume_date`, `proposed_first_executed_trade_date` and `independently_established_first_executed_trade_date` are maintained as separate fields and never substituted. `established_first_executed_trade_date` and `independently_established_first_executed_trade_date` are always empty; `admitted_records=0`. Unresolved equities are queued in `lifecycle_review_queue.csv` with explicit review reasons.
 

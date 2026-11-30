@@ -148,6 +148,39 @@ class TestPureHelpers(unittest.TestCase):
         self.assertFalse(cov["historical_lifecycle_coverage_complete"])
         self.assertEqual(cov["unresolved_session_count"], 1)
 
+    def test_coverage_rejects_unclean_sessions(self):
+        from decimal import Decimal
+        cal = {"2020-01-01": "verified_open", "2020-01-02": "verified_open"}
+        verified = ["2020-01-01", "2020-01-02"]
+        fset = {"2020-01-01", "2020-01-02"}
+        clean = {"contracts": 10, "volume": Decimal(100), "turnover": Decimal(1000), "symbols": {"A"}}
+        stats = {
+            "2020-01-01": {**clean, "short_rows": 1},
+            "2020-01-02": {**clean, "malformed_rows": 2},
+        }
+        cov = p131.coverage_measurements("2020-01-01", "2020-01-02", fset, verified, cal, stats, {})
+        self.assertEqual(cov["valid_contract_coverage"], 0)
+        self.assertFalse(cov["historical_lifecycle_coverage_complete"])
+        stats["2020-01-01"] = {**clean, "schema_bad_files": 1}
+        stats["2020-01-02"] = dict(clean)
+        cov2 = p131.coverage_measurements("2020-01-01", "2020-01-02", fset, verified, cal, stats, {})
+        self.assertEqual(cov2["valid_contract_coverage"], 1)
+        self.assertFalse(cov2["historical_lifecycle_coverage_complete"])
+
+    def test_coverage_blocked_by_reconciliation_mismatch_not_by_missing_control(self):
+        from decimal import Decimal
+        cal = {"2020-01-01": "verified_open", "2020-01-02": "verified_open"}
+        verified = ["2020-01-01", "2020-01-02"]
+        fset = {"2020-01-01", "2020-01-02"}
+        stats = {d: {"contracts": 10, "volume": Decimal(100), "turnover": Decimal(1000), "symbols": {"A"}} for d in fset}
+        cov = p131.coverage_measurements("2020-01-01", "2020-01-02", fset, verified, cal, stats, {})
+        self.assertTrue(cov["historical_lifecycle_coverage_complete"])
+        self.assertEqual(cov["official_reconciliation_unverifiable_sessions"], 2)
+        ctl = {"2020-01-01": {"transactions": Decimal(999), "traded_shares": Decimal(100), "turnover_npr": Decimal(1000), "securities": Decimal(1)}}
+        cov2 = p131.coverage_measurements("2020-01-01", "2020-01-02", fset, verified, cal, stats, ctl)
+        self.assertFalse(cov2["historical_lifecycle_coverage_complete"])
+        self.assertEqual(cov2["official_reconciliation_failures"], ["2020-01-01"])
+
 
 class TestGeneratedEvidence(unittest.TestCase):
     OUT = ROOT / "evidence/p131_lifecycle_first_trade_sweep_2026-11-30"
