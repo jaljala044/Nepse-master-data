@@ -70,7 +70,7 @@ def contracts_for(lineage, sym, day, root, stock_map):
 def deduplicate_contracts(contract_groups):
     """Deduplicate identical mirrored contracts and count conflicting IDs."""
     merged, seen, conflicts = [], {}, 0
-    for contracts in contract_groups:
+    for group_index, contracts in enumerate(contract_groups):
         for contract in contracts:
             cid = str(contract[1]).strip()
             signature = tuple(str(v) for v in (
@@ -78,11 +78,14 @@ def deduplicate_contracts(contract_groups):
                 contract[4], contract[5],
             ))
             if cid and cid in seen:
-                if seen[cid] != signature:
+                prior_signature, prior_group = seen[cid]
+                # Same-lineage duplicate IDs are invalid even when byte-identical.
+                # Cross-lineage repeats are deduped only when every field agrees.
+                if prior_group == group_index or prior_signature != signature:
                     conflicts += 1
                 continue
             if cid:
-                seen[cid] = signature
+                seen[cid] = (signature, group_index)
             merged.append(contract)
     return merged, conflicts
 
@@ -97,6 +100,10 @@ def main() -> int:
 
     src_csv = ev / f"lifecycle_floorsheet_first_trade_sweep_{args.stamp}.csv"
     rows = list(csv.DictReader(open(src_csv, newline="")))
+    src_json = ev / f"lifecycle_floorsheet_first_trade_sweep_{args.stamp}.json"
+    source_manifest = json.loads(src_json.read_text()) if src_json.is_file() else {}
+    input_manifest_name = source_manifest.get("input_manifest", "")
+    input_manifest_path = ev / input_manifest_name if input_manifest_name else None
 
     stock_map = {}
     for lg in ("yonepse_api_gaps", "yonepse_api_tail"):
@@ -179,6 +186,10 @@ def main() -> int:
         "stamp": args.stamp,
         "source_csv": src_csv.name,
         "source_csv_sha256": sha256_bytes(src_csv.read_bytes()),
+        "source_sweep_manifest": src_json.name if src_json.is_file() else "",
+        "source_sweep_manifest_sha256": sha256_bytes(src_json.read_bytes()) if src_json.is_file() else "",
+        "input_manifest": input_manifest_name,
+        "input_manifest_sha256": sha256_bytes(input_manifest_path.read_bytes()) if input_manifest_path and input_manifest_path.is_file() else "",
         "symbols": len(out),
         "full_tape_start": FULL_TAPE_START,
         "archive_boundary_dates": sorted(ARCHIVE_START_DATES),
