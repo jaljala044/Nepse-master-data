@@ -97,27 +97,35 @@ def main() -> int:
         lineages = [l for l in r["lineages_at_earliest"].split("|") if l]
         # collect contracts per lineage, dedupe by contract id across
         # lineages republishing the same tape
-        merged, seen_ids, pins = [], set(), []
+        merged, seen_ids, pins = [], {}, []
+        duplicate_conflicts = 0
         per_lineage_stats = {}
         for lg in lineages:
             contracts, digest = contracts_for(lg, sym, earliest, root,
                                               stock_map)
             if digest:
-                pins.append(f"{lg}:{digest[:16]}")
+                pins.append(f"{lg}:{digest}")
             per_lineage_stats[lg] = validate_contracts(contracts)
             for c in contracts:
-                cid = str(c[1])
+                cid = str(c[1]).strip()
+                signature = tuple(str(v) for v in (c[0], c[1], c[2], c[3], c[4], c[5]))
                 if cid and cid in seen_ids:
+                    if seen_ids[cid] != signature:
+                        duplicate_conflicts += 1
                     continue
-                seen_ids.add(cid)
+                seen_ids[cid] = signature
                 merged.append(c)
         stats = validate_contracts(merged)
+        if duplicate_conflicts:
+            stats["validation_pass"] = False
         n_agree = len(lineages)
         era = ("FULL_TAPE" if earliest >= FULL_TAPE_START
                else "PARTIAL_ERA_PRE2021")
         boundary = earliest in ARCHIVE_START_DATES
-        if r["official_primary_covers"] == "yes":
-            tier = "PRIMARY_EXECUTION_VERIFIED"
+        if duplicate_conflicts:
+            tier = "CONTRACT_TAPE_DUPLICATE_CONFLICT"
+        elif r.get("official_daily_activity_corroborates") == "yes":
+            tier = "OFFICIAL_DAILY_ACTIVITY_CORROBORATED"
         elif n_agree >= 2 and stats.get("validation_pass"):
             tier = "CONTRACT_TAPE_MULTI_LINEAGE_AGREE"
         elif stats.get("validation_pass"):
@@ -144,7 +152,8 @@ def main() -> int:
             "price_max": stats.get("price_max", ""),
             "volume": stats.get("volume", ""),
             "contract_validation": "PASS" if stats.get("validation_pass") else "FAIL",
-            "official_primary_covers": r["official_primary_covers"],
+            "duplicate_contract_conflicts": duplicate_conflicts,
+            "official_daily_activity_corroborates": r.get("official_daily_activity_corroborates", "no"),
             "first_date_file_pins": ";".join(pins),
             "lineage_first_dates": r["lineage_first_dates"],
             "tier": tier,
