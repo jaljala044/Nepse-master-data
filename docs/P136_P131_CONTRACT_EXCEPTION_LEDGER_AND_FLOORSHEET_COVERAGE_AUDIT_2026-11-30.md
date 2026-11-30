@@ -84,6 +84,23 @@ numbers below are current.)
   2019-10-31/2020-11-04 carry 500 wrong-date rows each; truncated dates
   understate contracts/volume/turnover vs official controls.
 
+### Per-symbol hidden-first-trade suspects
+
+`tools/p136_hidden_first_trade_suspects.py` joins the audit with the sweep
+rows: **21 equities** have a defective date inside their coverage window.
+
+- **5 `FALSE_LATE_FIRST_TRADE_POSSIBLE`** — the symbol traded in the
+  rajeevpaudel lineage on a date where the kaggle file omitted it
+  (GLH 2021-03-16, GMLI 2025-02-09/10, KSBBL 2017-09-12, MLBSL 2021-03-16,
+  TSHL 2023-08-13): a genuinely earlier first trade could be invisible.
+- **16 `OBSERVATION_POLLUTION_ONLY`** — window contains a mislabeled-file
+  date; their own observations aren't affected but session aggregates are.
+- **0 proposal rows affected** — the sole remaining candidate (SYPNL
+  2025-12-10) has a clean window.
+
+Evidence: `hidden_first_trade_suspects.{csv,json}` +
+`test_p136_hidden_first_trade_suspects.py` (5 tests).
+
 ## 3. Disposition (fail-closed — nothing admitted)
 
 - Row-level ledgers resolve P2-03/P2-04/P2-05 as far as local evidence
