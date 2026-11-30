@@ -4,9 +4,6 @@ Date: 2026-11-30 · Scope: P2 exception items from the lifecycle first-trade swe
 
 ## Resolved / verified
 
-### 2016-09-04 — 110-contract floorsheet shortfall → RESOLVED (archive tier)
-Upstream reported 9,082 transactions vs 8,972 rows written. Local re-analysis (docs/P133 + p01_recovery_session_evidence) localized the shortfall to five instruments entirely outside the equity floorsheet tape scope: **NGBBL 26, RMFL 1, SKDBL 23, TDBL 53, TNBL 7 = 110 contracts**. All five have zero rows in the kaggle floorsheet on 2016-09-04 and adjacent sessions; srijan volumes match provider quantities exactly (TDBL 12,730 / RMFL 10 / NGBBL 13,039 / SKDBL 1,484 / TNBL 1,530). The equity floorsheet is complete **for its instrument scope**; the missing contracts are non-equity/odd-lot instruments, not scrape loss.
-
 ### 2026-11-18 — recovered tape vs four official controls → VERIFIED MATCH
 yonepse floorsheet tail `2026-11-18.json` reconciles **exactly** against the official NEPSE market summary on all four controls:
 
@@ -20,6 +17,8 @@ yonepse floorsheet tail `2026-11-18.json` reconciles **exactly** against the off
 All 41,627 rows have positive quantity and rate. `market_summary_daily.csv` independently corroborates shares/turnover/securities/transactions for the same date.
 
 ## Open / blocked
+
+- **2016-09-04 — 110-contract floorsheet shortfall → UNRESOLVED SCOPE HYPOTHESIS** — upstream reported 9,082 transactions vs 8,972 rows written. Local re-analysis (docs/P133 + p01_recovery_session_evidence) produced a hypothesis, not authoritative confirmation, that the shortfall localizes to five instruments outside the equity floorsheet tape scope: **NGBBL 26, RMFL 1, SKDBL 23, TDBL 53, TNBL 7 = 110 contracts**. All five have zero rows in the kaggle floorsheet on 2016-09-04 and adjacent sessions; srijan volumes match provider quantities exactly (TDBL 12,730 / RMFL 10 / NGBBL 13,039 / SKDBL 1,484 / TNBL 1,530). The instrument-exclusion claim rests on secondary staged archives (srijan line), not on an authoritative NEPSE instrument-scope manifest or exchange contract register for 2016-09-04. Until such evidence confirms these instruments were legitimately outside floorsheet publication scope, the shortfall is an open discrepancy and **not** evidence of floorsheet completeness for that session.
 
 - **NPR 0.30 arithmetic exception** — Decimal validation (`|amount − qty×rate| ≤ 0.01`) routes affected symbols to `FLOORSHEET_CONTRACT_VALIDATION_FAIL` (56 symbols). A row-level amount-mismatch ledger is not yet exported; pending.
 - **Contract-date prefix exceptions** — YYYYMMDD contract-ID prefix must equal the file date; mismatches fail `validation_pass`. Row-level ledger pending.

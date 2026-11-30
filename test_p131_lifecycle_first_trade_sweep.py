@@ -127,6 +127,13 @@ class TestPureHelpers(unittest.TestCase):
         denom2 = p131.session_denominator("2020-01-01", "2020-01-03", verified, cal, {"2020-01-01", "2020-01-03"})
         self.assertIn("2020-01-03", denom2["unresolved_session_dates"])
 
+    def test_session_denominator_includes_calendar_conflicts(self):
+        cal = {"2020-01-01": "verified_open", "2020-01-02": "calendar_conflict"}
+        verified = ["2020-01-01"]
+        denom = p131.session_denominator("2020-01-01", "2020-01-02", verified, cal, {"2020-01-01"})
+        self.assertEqual(denom["denominator_sessions"], 2)
+        self.assertEqual(denom["unresolved_session_dates"], ["2020-01-02"])
+
     def test_reconcile_session_against_official_controls(self):
         from decimal import Decimal
         stats = {"2026-01-02": {"contracts": 100, "volume": Decimal(1000), "turnover": Decimal(50000), "symbols": {"A", "B"}}}
@@ -137,6 +144,28 @@ class TestPureHelpers(unittest.TestCase):
         self.assertEqual(p131.reconcile_session("2026-01-02", stats, {})[0], "NO_OFFICIAL_CONTROL")
         # header-only session is not a floorsheet session
         self.assertEqual(p131.reconcile_session("2026-01-02", {"2026-01-02": {"contracts": 0, "volume": Decimal(0), "turnover": Decimal(0), "symbols": set()}}, ctl)[0], "NO_FLOORSHEET_SESSION")
+
+    def test_reconcile_requires_exact_integer_controls(self):
+        from decimal import Decimal
+        # 1-contract difference in 300 is 0.33% — inside the old 0.5% band but
+        # must now fail: integer controls match exactly, no tolerance.
+        stats = {"2026-01-02": {"contracts": 300, "volume": Decimal(1000), "turnover": Decimal(50000), "symbols": {"A", "B"}}}
+        ctl = {"2026-01-02": {"transactions": Decimal(301), "traded_shares": Decimal(1000), "turnover_npr": Decimal(50000), "securities": Decimal(2)}}
+        self.assertEqual(p131.reconcile_session("2026-01-02", stats, ctl)[0], "RECONCILED_MISMATCH")
+        # fractional official count can never match an integral floorsheet count
+        ctl_frac = {"2026-01-02": {"transactions": Decimal("300.5"), "traded_shares": Decimal(1000), "turnover_npr": Decimal(50000), "securities": Decimal(2)}}
+        self.assertEqual(p131.reconcile_session("2026-01-02", stats, ctl_frac)[0], "RECONCILED_MISMATCH")
+
+    def test_reconcile_turnover_uses_documented_rounding_bound(self):
+        from decimal import Decimal
+        stats = {"2026-01-02": {"contracts": 100, "volume": Decimal(1000), "turnover": Decimal("50000.005"), "symbols": {"A", "B"}}}
+        base = {"transactions": Decimal(100), "traded_shares": Decimal(1000), "securities": Decimal(2)}
+        # within one 2-dp rounding cent -> MATCH
+        ctl_ok = {"2026-01-02": {**base, "turnover_npr": Decimal("50000.00")}}
+        self.assertEqual(p131.reconcile_session("2026-01-02", stats, ctl_ok)[0], "RECONCILED_MATCH")
+        # beyond the rounding bound -> MISMATCH
+        ctl_bad = {"2026-01-02": {**base, "turnover_npr": Decimal("50000.02")}}
+        self.assertEqual(p131.reconcile_session("2026-01-02", stats, ctl_bad)[0], "RECONCILED_MISMATCH")
 
     def test_coverage_measurements_require_zero_unresolved(self):
         from decimal import Decimal
@@ -167,19 +196,32 @@ class TestPureHelpers(unittest.TestCase):
         self.assertEqual(cov2["valid_contract_coverage"], 1)
         self.assertFalse(cov2["historical_lifecycle_coverage_complete"])
 
-    def test_coverage_blocked_by_reconciliation_mismatch_not_by_missing_control(self):
+    def test_coverage_blocked_by_reconciliation_mismatch_and_missing_control(self):
         from decimal import Decimal
         cal = {"2020-01-01": "verified_open", "2020-01-02": "verified_open"}
         verified = ["2020-01-01", "2020-01-02"]
         fset = {"2020-01-01", "2020-01-02"}
         stats = {d: {"contracts": 10, "volume": Decimal(100), "turnover": Decimal(1000), "symbols": {"A"}} for d in fset}
+        # no official controls at all: missing controls block verified completeness
         cov = p131.coverage_measurements("2020-01-01", "2020-01-02", fset, verified, cal, stats, {})
-        self.assertTrue(cov["historical_lifecycle_coverage_complete"])
+        self.assertFalse(cov["historical_lifecycle_coverage_complete"])
         self.assertEqual(cov["official_reconciliation_unverifiable_sessions"], 2)
+        # partial controls (only some of the four) also block completeness
+        ctl_partial = {"2020-01-01": {"transactions": Decimal(10), "traded_shares": Decimal(100)}}
+        cov_p = p131.coverage_measurements("2020-01-01", "2020-01-02", fset, verified, cal, stats, ctl_partial)
+        self.assertFalse(cov_p["historical_lifecycle_coverage_complete"])
+        # a mismatch on any window session blocks completeness
         ctl = {"2020-01-01": {"transactions": Decimal(999), "traded_shares": Decimal(100), "turnover_npr": Decimal(1000), "securities": Decimal(1)}}
         cov2 = p131.coverage_measurements("2020-01-01", "2020-01-02", fset, verified, cal, stats, ctl)
         self.assertFalse(cov2["historical_lifecycle_coverage_complete"])
         self.assertEqual(cov2["official_reconciliation_failures"], ["2020-01-01"])
+        # every session fully reconciled -> complete
+        ctl_full = {
+            d: {"transactions": Decimal(10), "traded_shares": Decimal(100), "turnover_npr": Decimal(1000), "securities": Decimal(1)}
+            for d in fset
+        }
+        cov3 = p131.coverage_measurements("2020-01-01", "2020-01-02", fset, verified, cal, stats, ctl_full)
+        self.assertTrue(cov3["historical_lifecycle_coverage_complete"])
 
 
 class TestGeneratedEvidence(unittest.TestCase):

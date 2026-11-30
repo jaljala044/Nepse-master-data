@@ -12,25 +12,24 @@
   "official_control_dates": 229,
   "official_session_reconciliation_counts": {
     "NO_OFFICIAL_CONTROL": 258,
-    "RECONCILED_MISMATCH": 8,
-    "RECONCILED_MATCH": 3
+    "RECONCILED_MISMATCH": 10,
+    "RECONCILED_MATCH": 1
   },
-  "lifecycle_review_queue_rows": 278,
+  "lifecycle_review_queue_rows": 280,
   "independent_source_files": 4507,
   "decision_input_files": 11,
   "source_manifest_scope": "floorsheet_plus_independent_archives_plus_decision_inputs",
   "tier_counts": {
-    "HISTORICAL_COVERAGE_INCOMPLETE_REVIEW": 23,
+    "HISTORICAL_COVERAGE_INCOMPLETE_REVIEW": 117,
     "EARLIER_INDEPENDENT_POSITIVE_VOLUME_REVIEW": 41,
     "FLOORSHEET_CONTRACT_VALIDATION_FAIL": 56,
     "PRE_ARCHIVE_BOUNDARY_NOT_FIRST_TRADE": 36,
-    "OFFICIAL_SESSION_RECONCILIATION_UNAVAILABLE_REVIEW": 92,
     "NO_FLOORSHEET_POSITIVE_VOLUME": 12,
     "LIFECYCLE_IDENTITY_BOUNDARY_REVIEW": 18,
-    "MULTI_INDEPENDENT_ARCHIVE_AGREE_FIRST_TRADE_CANDIDATE": 3
+    "MULTI_INDEPENDENT_ARCHIVE_AGREE_FIRST_TRADE_CANDIDATE": 1
   },
   "contract_validation_pass": 213,
-  "proposed_first_trade_count": 3,
+  "proposed_first_trade_count": 1,
   "exception_accounting": {
     "floorsheet": {
       "nonpositive_or_invalid_target_rows": 70,
@@ -51,11 +50,11 @@
     "proposed_first_executed_trade_date": "",
     "established_first_executed_trade_date": "",
     "candidate_not_established": true,
-    "tier": "OFFICIAL_SESSION_RECONCILIATION_UNAVAILABLE_REVIEW",
+    "tier": "HISTORICAL_COVERAGE_INCOMPLETE_REVIEW",
     "lifecycle_evidence_status": "verified_secondary_notice",
     "action": "RECONCILED_IN_SWEEP_OUTPUT_ONLY",
     "canonical_security_master_changed": false
   },
   "unknown_noneligible_symbols_seen": 508,
-  "method_note": "Contract tape is exchange-origin content via Kaggle mirror, not authenticated primary capture. Coverage is measured separately (floorsheet file availability, valid contract coverage over structurally clean sessions only, official session reconciliation vs NEPSE controls, historical lifecycle coverage) over a denominator that includes unresolved calendar dates; any official RECONCILED_MISMATCH inside the window blocks completeness. Proposal requires Decimal-exact contract PASS, verified-open session, lifecycle/identity boundaries with explicit lifecycle start, no earlier verified-open or unresolved-session independent observation, complete measured coverage, official session reconciliation MATCH, and >=2 distinct known upstream publisher lineages agreeing. Broker fields are syntax-validated only unless effective-dated broker identity evidence is staged. No admission."
+  "method_note": "Contract tape is exchange-origin content via Kaggle mirror, not authenticated primary capture. Coverage is measured separately (floorsheet file availability, valid contract coverage over structurally clean sessions only, official session reconciliation vs NEPSE controls, historical lifecycle coverage) over a denominator that includes unresolved calendar dates; completeness requires every applicable session to reconcile fully \u2014 any RECONCILED_MISMATCH, missing or partial official control blocks it. Proposal requires Decimal-exact contract PASS, verified-open session, lifecycle/identity boundaries with explicit lifecycle start, no earlier verified-open or unresolved-session independent observation, complete measured coverage, official session reconciliation MATCH, and >=2 distinct known upstream publisher lineages agreeing. Broker fields are syntax-validated only unless effective-dated broker identity evidence is staged. No admission."
 }

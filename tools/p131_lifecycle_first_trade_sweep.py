@@ -671,15 +671,25 @@ def load_official_controls():
     return controls
 
 
-OFFICIAL_REL_TOL = Decimal("0.005")
+# Official NEPSE controls: transaction/share/security counts are integers and
+# must match exactly. Turnover is published to 2-dp NPR; the floorsheet side is
+# the exact Decimal sum of contract amounts, so a match requires the absolute
+# difference to be within one final rounding cent (0.01 NPR).
+TURNOVER_TOLERANCE = Decimal("0.01")
 
 
-def _rel_ok(a, b):
+def _int_exact_ok(a, b):
     if a is None or b is None:
         return False
-    if b == 0:
-        return a == 0
-    return abs(a - b) / abs(b) <= OFFICIAL_REL_TOL
+    if not (a == a.to_integral_value() and b == b.to_integral_value()):
+        return False
+    return a == b
+
+
+def _turnover_ok(a, b):
+    if a is None or b is None:
+        return False
+    return abs(a - b) <= TURNOVER_TOLERANCE
 
 
 def reconcile_session(date, session_stats, official_controls):
@@ -701,7 +711,12 @@ def reconcile_session(date, session_stats, official_controls):
         "turnover_npr": st["turnover"],
         "securities": Decimal(len(st["symbols"])),
     }
-    checks = {k: _rel_ok(fs[k], ctl.get(k)) for k in ("transactions", "traded_shares", "turnover_npr", "securities")}
+    checks = {
+        "transactions": _int_exact_ok(fs["transactions"], ctl.get("transactions")),
+        "traded_shares": _int_exact_ok(fs["traded_shares"], ctl.get("traded_shares")),
+        "turnover_npr": _turnover_ok(fs["turnover_npr"], ctl.get("turnover_npr")),
+        "securities": _int_exact_ok(fs["securities"], ctl.get("securities")),
+    }
     available = [k for k in checks if ctl.get(k) is not None]
     if not available:
         return "NO_OFFICIAL_CONTROL", {}
@@ -731,9 +746,10 @@ def session_denominator(coverage_start, candidate, verified_dates, calendar_stat
     denom = set(verified_window)
     unresolved = set()
     for d, st in calendar_status.items():
-        if coverage_start <= d <= candidate and st not in VERIFIED_OPEN and st != "calendar_conflict":
-            # closed sessions are legitimately closed; project-accepted-open,
-            # conflicts and any non-verified non-closed status are unresolved.
+        if coverage_start <= d <= candidate and st not in VERIFIED_OPEN:
+            # closed sessions are legitimately closed; calendar conflicts,
+            # project-accepted-open and any other non-verified non-closed
+            # status are unresolved and stay in the denominator.
             if st not in {"verified_closed", "verified_exceptional_closed"}:
                 unresolved.add(d)
     for d in file_date_set:
@@ -785,11 +801,16 @@ def coverage_measurements(coverage_start, candidate, file_date_set, verified_dat
         elif status in ("NO_OFFICIAL_CONTROL", "PARTIAL_CONTROL_MATCH"):
             reconciliation_unverifiable += 1
     denom_n = denom["denominator_sessions"] or 1
+    # Verified completeness requires every applicable historical session to
+    # reconcile fully against all four official controls. Missing controls
+    # (NO_OFFICIAL_CONTROL), partial controls and mismatches all block.
     complete = (
         denom["unresolved_session_count"] == 0
         and file_available == denom["denominator_sessions"]
         and valid_contract == denom["denominator_sessions"]
+        and reconciled == denom["denominator_sessions"]
         and not reconciliation_fail
+        and reconciliation_unverifiable == 0
     )
     return {
         **denom,
@@ -1082,7 +1103,7 @@ def main():
             "canonical_security_master_changed": False,
         },
         "unknown_noneligible_symbols_seen": len(unknown),
-        "method_note": "Contract tape is exchange-origin content via Kaggle mirror, not authenticated primary capture. Coverage is measured separately (floorsheet file availability, valid contract coverage over structurally clean sessions only, official session reconciliation vs NEPSE controls, historical lifecycle coverage) over a denominator that includes unresolved calendar dates; any official RECONCILED_MISMATCH inside the window blocks completeness. Proposal requires Decimal-exact contract PASS, verified-open session, lifecycle/identity boundaries with explicit lifecycle start, no earlier verified-open or unresolved-session independent observation, complete measured coverage, official session reconciliation MATCH, and >=2 distinct known upstream publisher lineages agreeing. Broker fields are syntax-validated only unless effective-dated broker identity evidence is staged. No admission.",
+        "method_note": "Contract tape is exchange-origin content via Kaggle mirror, not authenticated primary capture. Coverage is measured separately (floorsheet file availability, valid contract coverage over structurally clean sessions only, official session reconciliation vs NEPSE controls, historical lifecycle coverage) over a denominator that includes unresolved calendar dates; completeness requires every applicable session to reconcile fully — any RECONCILED_MISMATCH, missing or partial official control blocks it. Proposal requires Decimal-exact contract PASS, verified-open session, lifecycle/identity boundaries with explicit lifecycle start, no earlier verified-open or unresolved-session independent observation, complete measured coverage, official session reconciliation MATCH, and >=2 distinct known upstream publisher lineages agreeing. Broker fields are syntax-validated only unless effective-dated broker identity evidence is staged. No admission.",
     }
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     (OUT / "sapdbl_reconciliation.csv").write_text(
@@ -1103,8 +1124,8 @@ Session status joins `calendar/trading_calendar.csv`; duplicate calendar dates w
 Coverage is measured separately per symbol over `[lifecycle_start, candidate]`:
 - **floorsheet file availability** — fraction of denominator sessions with a floorsheet file;
 - **valid contract coverage** — fraction whose session has >0 contract rows in structurally clean files (header-only, short-row/truncated, malformed-numeric or schema-mismatch sessions do not count);
-- **official session reconciliation** — floorsheet session aggregates (contract count, share volume, turnover, traded securities) reconciled against official NEPSE controls (`official_market_summary_raw` + `market_summary_daily`) within 0.5% per control; `RECONCILED_MATCH` requires all four controls; sessions without controls are reported as unverifiable, never as matched;
-- **historical lifecycle coverage** — complete only when the denominator has zero unresolved dates, every denominator session has file + valid contracts, and no denominator session fails official reconciliation.
+- **official session reconciliation** — floorsheet session aggregates (contract count, share volume, turnover, traded securities) reconciled against official NEPSE controls (`official_market_summary_raw` + `market_summary_daily`). Integer controls (transactions, traded shares, traded securities) must match **exactly**; turnover is a Decimal comparison allowing at most 0.01 NPR (one final 2-dp rounding cent — the documented exchange rounding rule). `RECONCILED_MATCH` requires all four controls present and matching; sessions without controls are reported as unverifiable and block verified completeness;
+- **historical lifecycle coverage** — complete only when the denominator has zero unresolved dates, every denominator session has a file with valid contracts, and **every** denominator session is `RECONCILED_MATCH` against all four official controls. Missing, partial or mismatched controls block completeness.
 
 The denominator includes every verified-open session **plus unresolved dates**: non-verified-open calendar rows that are not verified-closed (e.g. `project_accepted_open`, conflicts) and floorsheet file dates absent from the calendar. Unresolved dates can never silently disappear. Header-only, truncated, malformed or unreconciled floorsheets are not proof of complete sessions.
 
