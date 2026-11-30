@@ -48,6 +48,17 @@ class TestPureHelpers(unittest.TestCase):
         }
         self.assertFalse(p131.validate_first_set(rec, "verified_open")["validation_pass"])
 
+    def test_validate_first_set_rejects_missing_broker(self):
+        rec = {
+            "date": "2019-10-01",
+            "contracts": [
+                {"contract": "2019100101003229", "qty": 10, "rate": 130.0, "amount": 1300.0, "row_date": "2019-10-01", "buyer": "", "seller": "2"},
+            ],
+            "seen_rows": 1,
+            "nonpositive_rows": 0,
+        }
+        self.assertFalse(p131.validate_first_set(rec, "verified_open")["validation_pass"])
+
 
 class TestGeneratedEvidence(unittest.TestCase):
     OUT = ROOT / "evidence/p131_lifecycle_first_trade_sweep_2026-11-30"
@@ -78,6 +89,22 @@ class TestGeneratedEvidence(unittest.TestCase):
                 self.assertGreaterEqual(int(r["independent_agree_count"]), 2, r["symbol"])
                 self.assertEqual(r["contract_validation"], "PASS", r["symbol"])
                 self.assertEqual(r["session_status"], "verified_open", r["symbol"])
+                for bound in ("classification_trading_start_date", "lifecycle_valid_from"):
+                    if r.get(bound):
+                        self.assertGreaterEqual(r["proposed_first_executed_trade_date"], r[bound], (r["symbol"], bound))
+
+    def test_independent_source_manifest_pins_inputs(self):
+        path = self.OUT / "independent_source_hash_manifest.csv"
+        self.assertTrue(path.exists())
+        with open(path, newline="") as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(len(rows), self.summary["independent_source_files"])
+        kinds = {r["source_kind"] for r in rows}
+        self.assertTrue({"chukul_historydata", "srijan_daily", "zeuton_nepse_prices", "menace_unadjusted", "sharesansar_history", "sharehub_ltp_cache"} <= kinds)
+        self.assertTrue(all(len(r["sha256"]) == 64 for r in rows))
+        with open(self.OUT / "source_hash_manifest.csv", newline="") as f:
+            floor_rows = list(csv.DictReader(f))
+        self.assertEqual(len(floor_rows), self.summary["floorsheet_files"])
 
 
 if __name__ == "__main__":
