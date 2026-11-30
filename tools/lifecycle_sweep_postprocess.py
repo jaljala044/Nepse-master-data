@@ -21,10 +21,16 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from lifecycle_floorsheet_first_trade_sweep import (
-    ADAPTERS, LINEAGES, _iter_from_bytes, clean_num, file_trade_date,
-    sha256_bytes, validate_contracts,
-)
+try:
+    from .lifecycle_floorsheet_first_trade_sweep import (
+        ADAPTERS, LINEAGES, _iter_from_bytes, clean_num, file_trade_date,
+        sha256_bytes, validate_contracts,
+    )
+except ImportError:  # support direct script execution from tools/
+    from lifecycle_floorsheet_first_trade_sweep import (
+        ADAPTERS, LINEAGES, _iter_from_bytes, clean_num, file_trade_date,
+        sha256_bytes, validate_contracts,
+    )
 
 FULL_TAPE_START = "2021-01-01"
 ARCHIVE_START_DATES = {"2014-05-05", "2014-05-06"}
