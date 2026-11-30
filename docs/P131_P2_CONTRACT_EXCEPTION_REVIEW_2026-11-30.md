@@ -21,10 +21,26 @@ All 41,627 rows have positive quantity and rate. `market_summary_daily.csv` inde
 
 ## Open / blocked
 
-- **NPR 0.30 arithmetic exception** — Decimal validation (`|amount − qty×rate| ≤ 0.01`) routes affected symbols to `FLOORSHEET_CONTRACT_VALIDATION_FAIL` (56 symbols). A row-level amount-mismatch ledger is not yet exported; pending.
-- **Contract-date prefix exceptions** — YYYYMMDD contract-ID prefix must equal the file date; mismatches fail `validation_pass`. Row-level ledger pending.
-- **Duplicate/conflicting contract IDs** — duplicate IDs within or across same-session files fail `unique_contract_ids`; no confirmed conflicting-ID population identified.
+Row-level ledgers were produced by P136 (`tools/p131_contract_exception_ledger.py`,
+`evidence/p131_contract_exception_ledger_2026-11-30/` — 91.59M rows scanned,
+81,658 exception rows):
+
+- **NPR arithmetic exceptions** — `AMOUNT_ARITHMETIC_MISMATCH`: **2,912 rows**
+  (2014: 1,729, 2015: 204, 2018: 1, 2020: 978). Amount diffs are small
+  decimal residuals (mostly |diff| ≤ 5.00, modal ±0.02–5.0), consistent
+  with publisher-side rounding rather than row corruption.
+- **Contract-date prefix exceptions** — `CONTRACT_ID_DATE_PREFIX_MISMATCH`:
+  **36,043 rows**, concentrated on 2023-02-16 (35,043 — the known
+  DEGENERATE_CONTRACT_ID date, P136) plus 2019-10-31/2020-11-04 (500 each —
+  the SYNTHETIC_2026_ID mislabeled files).
+- **Duplicate/conflicting contract IDs** — `CONTRACT_ID_DUPLICATE`: **38,325
+  extra occurrences across 2,557 duplicated session IDs**, dominated by
+  2023-02-16 (35,042 — same degenerate-ID date) and five ~500-row dates
+  (2021-08-31, 2024-12-22, 2025-02-10, 2025-12-17, 2026-01-12).
+- **Broker codes** — `BROKER_CODE_SYNTAX_FAIL`: 36,170 rows, 25,138 of them
+  in 2021 — concentrated era suggests a format change, not random corruption.
+  Identity verification remains blocked on the missing broker master.
 - **Invalid broker codes / historical broker identity boundaries** — only syntax validation (integer 1..999) is possible; `broker_identity_status=SYNTAX_ONLY_UNVERIFIED` for all rows because no effective-dated broker master is staged. Identity verification remains an explicit blocker.
-- **Incomplete/truncated/header-only floorsheets** — accounted in `floorsheet_file_exceptions.csv` and `exception_accounting`; excluded from `valid_contract_coverage`.
+- **Incomplete/truncated/header-only floorsheets** — accounted in `floorsheet_file_exceptions.csv` and `exception_accounting`; excluded from `valid_contract_coverage`. The P136 coverage audit (`evidence/kaggle_floorsheet_coverage_audit_2026-11-30/`) adds 29 ROWS_UNDERCOUNT + 116 SYMBOLS_MISSING + 3 WRONG_CONTENT dates, 325 KG_ONLY and 48 RP_ONLY files.
 
 No canonical records admitted, promoted, or merged.
