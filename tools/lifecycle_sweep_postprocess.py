@@ -30,46 +30,41 @@ FULL_TAPE_START = "2021-01-01"
 ARCHIVE_START_DATES = {"2014-05-05", "2014-05-06"}
 
 
-def find_file(lineage: str, day: str, root: Path):
-    """Locate the floorsheet file for `day` inside a lineage dir."""
+def find_files(lineage: str, day: str, root: Path):
+    """Locate every floorsheet file for a date in a lineage directory."""
     base = root / LINEAGES[lineage]
     if not base.is_dir():
-        return None
+        return []
     adapter = ADAPTERS[lineage]
     kind = adapter["kind"]
     pat = {"csv": "*.csv", "csvgz": "*.csv.gz"}.get(kind, "*.json")
-    y, m, d = day.split("-")
     candidates = []
-    for p in base.rglob(pat):
-        if p.name == "stocks.json":
+    for path in base.rglob(pat):
+        if path.name == "stocks.json":
             continue
-        if file_trade_date(p, adapter) == day:
-            candidates.append(p)
-    # yonepse stores date inside JSON; filename may not carry it
-    if not candidates and kind == "yonepse_json":
-        for p in base.rglob("*.json"):
-            if p.name == "stocks.json":
-                continue
+        if file_trade_date(path, adapter) == day:
+            candidates.append(path)
+        elif kind == "yonepse_json":
             try:
-                if json.loads(p.read_text()).get("date") == day:
-                    candidates.append(p)
+                if json.loads(path.read_text()).get("date") == day:
+                    candidates.append(path)
             except Exception:
                 continue
-    return candidates[0] if candidates else None
+    return sorted(set(candidates))
 
 
 def contracts_for(lineage, sym, day, root, stock_map):
-    p = find_file(lineage, day, root)
-    if p is None:
-        return [], None
     adapter = ADAPTERS[lineage]
-    try:
-        raw = p.read_bytes()
-    except OSError:
-        return [], None
-    rows = [r for r in _iter_from_bytes(raw, p, lineage, adapter, stock_map)
-            if r[0] == sym and r[5] == day]
-    return rows, sha256_bytes(raw)
+    rows, pins = [], []
+    for path in find_files(lineage, day, root):
+        try:
+            raw = path.read_bytes()
+        except OSError:
+            continue
+        rows.extend(r for r in _iter_from_bytes(raw, path, lineage, adapter, stock_map)
+                    if r[0] == sym and r[5] == day)
+        pins.append((path.relative_to(root).as_posix(), sha256_bytes(raw)))
+    return rows, pins
 
 
 def main() -> int:
@@ -101,10 +96,10 @@ def main() -> int:
         duplicate_conflicts = 0
         per_lineage_stats = {}
         for lg in lineages:
-            contracts, digest = contracts_for(lg, sym, earliest, root,
-                                              stock_map)
-            if digest:
-                pins.append(f"{lg}:{digest}")
+            contracts, digests = contracts_for(lg, sym, earliest, root,
+                                                stock_map)
+            for path, digest in digests:
+                pins.append(f"{lg}:{path}:{digest}")
             per_lineage_stats[lg] = validate_contracts(contracts)
             for c in contracts:
                 cid = str(c[1]).strip()
