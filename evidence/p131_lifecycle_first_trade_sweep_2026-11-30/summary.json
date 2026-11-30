@@ -12,10 +12,21 @@
   "official_control_dates": 229,
   "official_session_reconciliation_counts": {
     "NO_OFFICIAL_CONTROL": 258,
-    "RECONCILED_MISMATCH": 10,
+    "RECONCILED_MISMATCH": 8,
+    "DIAGNOSTIC_APPROXIMATE_MATCH": 2,
     "RECONCILED_MATCH": 1
   },
+  "official_session_reconciliation_session_counts": {
+    "NO_OFFICIAL_CONTROL": 2583,
+    "RECONCILED_MISMATCH": 82,
+    "RECONCILED_MATCH": 3,
+    "DIAGNOSTIC_APPROXIMATE_MATCH": 10
+  },
   "lifecycle_review_queue_rows": 280,
+  "contract_exception_ledger_rows": 408,
+  "contract_exception_reason_counts": {
+    "contract_id_date_prefix_mismatch": 408
+  },
   "independent_source_files": 4507,
   "decision_input_files": 11,
   "source_manifest_scope": "floorsheet_plus_independent_archives_plus_decision_inputs",
@@ -56,5 +67,5 @@
     "canonical_security_master_changed": false
   },
   "unknown_noneligible_symbols_seen": 508,
-  "method_note": "Contract tape is exchange-origin content via Kaggle mirror, not authenticated primary capture. Coverage is measured separately (floorsheet file availability, valid contract coverage over structurally clean sessions only, official session reconciliation vs NEPSE controls, historical lifecycle coverage) over a denominator that includes unresolved calendar dates; completeness requires every applicable session to reconcile fully \u2014 any RECONCILED_MISMATCH, missing or partial official control blocks it. Proposal requires Decimal-exact contract PASS, verified-open session, lifecycle/identity boundaries with explicit lifecycle start, no earlier verified-open or unresolved-session independent observation, complete measured coverage, official session reconciliation MATCH, and >=2 distinct known upstream publisher lineages agreeing. Broker fields are syntax-validated only unless effective-dated broker identity evidence is staged. No admission."
+  "method_note": "Contract tape is exchange-origin content via Kaggle mirror, not authenticated primary capture. Coverage is measured separately (floorsheet file availability, valid contract coverage, official session reconciliation vs NEPSE controls, historical lifecycle coverage) over a denominator that includes unresolved calendar dates. Proposal requires Decimal-exact contract PASS, verified-open session, lifecycle/identity boundaries with explicit lifecycle start, no earlier verified-open or unresolved-session independent observation, complete measured coverage, official session reconciliation MATCH, and >=2 distinct known upstream publisher lineages agreeing. Broker fields are syntax-validated only unless effective-dated broker identity evidence is staged. No admission."
 }

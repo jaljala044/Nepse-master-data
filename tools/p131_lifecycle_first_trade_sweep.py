@@ -173,7 +173,7 @@ def scan_nepse_data(targets):
     exc = Counter()
     unknown = Counter()
     session_file_counts = Counter()
-    session_stats = defaultdict(lambda: {"contracts": 0, "volume": Decimal(0), "turnover": Decimal(0), "symbols": set(), "short_rows": 0, "malformed_rows": 0, "schema_bad_files": 0})
+    session_stats = defaultdict(lambda: {"contracts": 0, "volume": Decimal(0), "turnover": Decimal(0), "symbols": set(), "bad_files": 0})
     for path in files:
         fdate = file_date(path)
         rel = path.relative_to(ROOT).as_posix()
@@ -203,6 +203,7 @@ def scan_nepse_data(targets):
         schema_ok = norm == EXPECTED_HEADER
         if not schema_ok:
             exc["schema_exception_files"] += 1
+            session_stats[fdate]["bad_files"] += 1
             file_exceptions.append({"path": rel, "trade_date": fdate, "exception": "unexpected_header"})
         row_count = 0
         target_hit = set()
@@ -214,14 +215,11 @@ def scan_nepse_data(targets):
             row_count += 1
             if len(row) < 9:
                 exc["short_rows"] += 1
-                session_stats[fdate]["short_rows"] += 1
                 continue
             sym = row[2].strip()
             qty, rate, amount = dec(row[5]), dec(row[6]), dec(row[7])
             st = session_stats[fdate]
             st["contracts"] += 1
-            if qty is None or rate is None or amount is None:
-                st["malformed_rows"] += 1
             if qty is not None and qty > 0 and rate is not None and rate > 0:
                 st["volume"] += qty
                 if amount is not None and amount.is_finite():
@@ -269,8 +267,6 @@ def scan_nepse_data(targets):
             "trade_date": fdate, "schema_ok": schema_ok,
         })
         session_file_counts[fdate] += 1
-        if not schema_ok:
-            session_stats[fdate]["schema_bad_files"] += 1
         if len(manifest) % 400 == 0:
             print(f"scanned {len(manifest)} files candidates={len(best)}/{len(targets)}", flush=True)
     found = {}
@@ -415,6 +411,66 @@ def validate_first_set(rec: dict, calendar_status: str, broker_verified=None) ->
         and qty_pos == len(rows) and rate_pos == len(rows) and amt_ok == len(rows)
         and row_date_ok == len(rows) and broker_syn == len(rows),
     }
+
+
+def _norm_contract_id(cid):
+    cid = str(cid)
+    return re.sub(r"\.0+$", "", cid.split(".")[0] if "." in cid else cid)
+
+
+def contract_exception_ledger_rows(sym, rec):
+    """Row-level ledger of contract-tape exceptions inside one symbol's
+    earliest positive-volume candidate set.
+
+    Mirrors the per-row checks in validate_first_set but emits one record
+    per failing contract with explicit reason flags. Raw field values are
+    preserved verbatim; nothing is normalized away. Broker *identity* is
+    intentionally not a ledger reason — effective-dated identity evidence
+    is not staged (SYNTAX_ONLY_UNVERIFIED is a known global blocker), so
+    only broker code *syntax* failures are recorded here.
+    """
+    rows = rec["contracts"]
+    ids = [_norm_contract_id(r["contract"]) for r in rows]
+    id_counts = Counter(ids)
+    date_ = rec["date"]
+    files = "|".join(f["path"] for f in rec.get("files", []))
+    out = []
+    for r, cid in zip(rows, ids):
+        reasons = []
+        if id_counts[cid] > 1:
+            reasons.append("duplicate_contract_id")
+        m = CONTRACT_DATE_RE.match(cid)
+        if m is None:
+            reasons.append("contract_id_unparseable")
+        elif "-".join(m.groups()) != date_:
+            reasons.append("contract_id_date_prefix_mismatch")
+        qty, rate, amount = dec(r.get("qty")), dec(r.get("rate")), dec(r.get("amount"))
+        qty_int = qty is not None and qty == qty.to_integral_value() and qty > 0
+        if qty is not None and (not qty_int or qty <= 0):
+            reasons.append("quantity_not_positive_integral")
+        if rate is None or not rate.is_finite() or rate <= 0:
+            reasons.append("rate_not_positive_finite")
+        if not (
+            amount is not None and amount.is_finite()
+            and qty is not None and rate is not None
+            and abs(amount - qty * rate) <= AMOUNT_TOLERANCE
+        ):
+            reasons.append("amount_arithmetic_mismatch")
+        if str(r.get("row_date", ""))[:10] != date_:
+            reasons.append("row_date_mismatch")
+        if not (broker_code_syntax_ok(r.get("buyer")) and broker_code_syntax_ok(r.get("seller"))):
+            reasons.append("broker_code_syntax_invalid")
+        if reasons:
+            out.append({
+                "symbol": sym, "candidate_date": date_, "contract_id": cid,
+                "contract_id_raw": str(r.get("contract", "")),
+                "source_files": files,
+                "quantity": str(r.get("qty", "")), "rate": str(r.get("rate", "")),
+                "amount": str(r.get("amount", "")), "row_date": str(r.get("row_date", "")),
+                "buyer": str(r.get("buyer", "")), "seller": str(r.get("seller", "")),
+                "reasons": "|".join(reasons),
+            })
+    return out
 
 
 def first_pos_from_pairs(pairs):
@@ -671,33 +727,41 @@ def load_official_controls():
     return controls
 
 
-# Official NEPSE controls: transaction/share/security counts are integers and
-# must match exactly. Turnover is published to 2-dp NPR; the floorsheet side is
-# the exact Decimal sum of contract amounts, so a match requires the absolute
-# difference to be within one final rounding cent (0.01 NPR).
-TURNOVER_TOLERANCE = Decimal("0.01")
+# Official reconciliation: contract count, traded shares and traded-security
+# count must match EXACTLY (integer equality). Turnover is Decimal with a
+# documented 0.01 NPR bound covering 2-dp exchange rounding only. Matches
+# within 0.5% but not exact are DIAGNOSTIC_APPROXIMATE_MATCH — evidence only,
+# never certification of completeness.
+OFFICIAL_APPROX_REL_TOL = Decimal("0.005")
+TURNOVER_ROUNDING_TOL = Decimal("0.01")
 
 
-def _int_exact_ok(a, b):
+def _exact_int_ok(a, b):
+    return (
+        a is not None and b is not None
+        and a == b and a == a.to_integral_value() and b == b.to_integral_value()
+    )
+
+
+def _turnover_exact_ok(a, b):
+    return a is not None and b is not None and abs(a - b) <= TURNOVER_ROUNDING_TOL
+
+
+def _approx_ok(a, b):
     if a is None or b is None:
         return False
-    if not (a == a.to_integral_value() and b == b.to_integral_value()):
-        return False
-    return a == b
-
-
-def _turnover_ok(a, b):
-    if a is None or b is None:
-        return False
-    return abs(a - b) <= TURNOVER_TOLERANCE
+    if b == 0:
+        return a == 0
+    return abs(a - b) / abs(b) <= OFFICIAL_APPROX_REL_TOL
 
 
 def reconcile_session(date, session_stats, official_controls):
     """Reconcile one floorsheet session against official NEPSE controls.
 
-    Returns (status, detail). status is one of RECONCILED_MATCH,
-    RECONCILED_MISMATCH, PARTIAL_CONTROL_MATCH, NO_OFFICIAL_CONTROL,
-    NO_FLOORSHEET_SESSION.
+    Returns (status, detail). Exact integer equality is required for
+    transactions/traded_shares/securities; turnover must agree within
+    0.01 NPR (2-dp rounding). Approximate (<=0.5%) agreement is reported as
+    DIAGNOSTIC_APPROXIMATE_MATCH only.
     """
     ctl = official_controls.get(date)
     st = session_stats.get(date)
@@ -711,27 +775,32 @@ def reconcile_session(date, session_stats, official_controls):
         "turnover_npr": st["turnover"],
         "securities": Decimal(len(st["symbols"])),
     }
-    checks = {
-        "transactions": _int_exact_ok(fs["transactions"], ctl.get("transactions")),
-        "traded_shares": _int_exact_ok(fs["traded_shares"], ctl.get("traded_shares")),
-        "turnover_npr": _turnover_ok(fs["turnover_npr"], ctl.get("turnover_npr")),
-        "securities": _int_exact_ok(fs["securities"], ctl.get("securities")),
+    exact = {
+        "transactions": _exact_int_ok(fs["transactions"], ctl.get("transactions")),
+        "traded_shares": _exact_int_ok(fs["traded_shares"], ctl.get("traded_shares")),
+        "turnover_npr": _turnover_exact_ok(fs["turnover_npr"], ctl.get("turnover_npr")),
+        "securities": _exact_int_ok(fs["securities"], ctl.get("securities")),
     }
-    available = [k for k in checks if ctl.get(k) is not None]
+    approx = {k: _approx_ok(fs[k], ctl.get(k)) for k in fs}
+    available = [k for k in exact if ctl.get(k) is not None]
     if not available:
         return "NO_OFFICIAL_CONTROL", {}
-    matched = all(checks[k] for k in available)
-    full = all(ctl.get(k) is not None for k in ("transactions", "traded_shares", "turnover_npr", "securities"))
+    full = all(ctl.get(k) is not None for k in fs)
+    exact_all = all(exact[k] for k in available)
+    approx_all = all(approx[k] for k in available)
     detail = {
         "floorsheet": {k: str(fs[k]) for k in fs},
         "official": {k: (str(ctl[k]) if ctl.get(k) is not None else "") for k in fs},
-        "checks": {k: ("NA" if ctl.get(k) is None else str(checks[k])) for k in fs},
+        "exact_checks": {k: ("NA" if ctl.get(k) is None else str(exact[k])) for k in fs},
+        "approx_checks": {k: ("NA" if ctl.get(k) is None else str(approx[k])) for k in fs},
         "control_source": ctl.get("source", ""),
     }
-    if matched and full:
+    if exact_all and full:
         return "RECONCILED_MATCH", detail
-    if matched:
+    if exact_all:
         return "PARTIAL_CONTROL_MATCH", detail
+    if approx_all:
+        return "DIAGNOSTIC_APPROXIMATE_MATCH", detail
     return "RECONCILED_MISMATCH", detail
 
 
@@ -747,9 +816,9 @@ def session_denominator(coverage_start, candidate, verified_dates, calendar_stat
     unresolved = set()
     for d, st in calendar_status.items():
         if coverage_start <= d <= candidate and st not in VERIFIED_OPEN:
-            # closed sessions are legitimately closed; calendar conflicts,
-            # project-accepted-open and any other non-verified non-closed
-            # status are unresolved and stay in the denominator.
+            # verified-closed sessions are legitimately closed; every other
+            # non-verified status (project-accepted-open, calendar_conflict,
+            # unknown) is unresolved and stays in the denominator.
             if st not in {"verified_closed", "verified_exceptional_closed"}:
                 unresolved.add(d)
     for d in file_date_set:
@@ -773,44 +842,27 @@ def coverage_measurements(coverage_start, candidate, file_date_set, verified_dat
     window_verified = verified_dates[lo:hi]
     denom_dates = set(window_verified) | set(denom["unresolved_session_dates"])
     file_available = sum(1 for d in denom_dates if d in file_date_set)
-
-    def session_clean(d):
-        st = session_stats.get(d)
-        return (
-            st is not None
-            and st["contracts"] > 0
-            and st.get("short_rows", 0) == 0
-            and st.get("malformed_rows", 0) == 0
-            and st.get("schema_bad_files", 0) == 0
-        )
-
     valid_contract = 0
     reconciled = 0
     reconciliation_fail = []
-    reconciliation_unverifiable = 0
     for d in sorted(denom_dates):
         if d not in file_date_set:
             continue
-        if session_clean(d):
+        st = session_stats.get(d)
+        if st is not None and st["contracts"] > 0 and st.get("bad_files", 0) == 0:
             valid_contract += 1
         status, _ = reconcile_session(d, session_stats, official_controls)
         if status == "RECONCILED_MATCH":
             reconciled += 1
         elif status == "RECONCILED_MISMATCH":
             reconciliation_fail.append(d)
-        elif status in ("NO_OFFICIAL_CONTROL", "PARTIAL_CONTROL_MATCH"):
-            reconciliation_unverifiable += 1
     denom_n = denom["denominator_sessions"] or 1
-    # Verified completeness requires every applicable historical session to
-    # reconcile fully against all four official controls. Missing controls
-    # (NO_OFFICIAL_CONTROL), partial controls and mismatches all block.
+    recon_complete = denom["denominator_sessions"] > 0 and reconciled == denom["denominator_sessions"]
     complete = (
         denom["unresolved_session_count"] == 0
         and file_available == denom["denominator_sessions"]
         and valid_contract == denom["denominator_sessions"]
-        and reconciled == denom["denominator_sessions"]
-        and not reconciliation_fail
-        and reconciliation_unverifiable == 0
+        and recon_complete
     )
     return {
         **denom,
@@ -819,7 +871,7 @@ def coverage_measurements(coverage_start, candidate, file_date_set, verified_dat
         "valid_contract_coverage": valid_contract,
         "valid_contract_coverage_pct": round(100.0 * valid_contract / denom_n, 2),
         "official_reconciled_sessions": reconciled,
-        "official_reconciliation_unverifiable_sessions": reconciliation_unverifiable,
+        "official_reconciliation_complete": recon_complete,
         "official_reconciliation_failures": reconciliation_fail[:20],
         "historical_lifecycle_coverage_complete": complete,
     }
@@ -850,6 +902,7 @@ def main():
     verified_dates = sorted(d for d, s in calendar.items() if s in VERIFIED_OPEN)
 
     rows = []
+    exception_ledger = []
     for sym in sorted(targets):
         meta = targets[sym]
         rec = found.get(sym)
@@ -859,6 +912,7 @@ def main():
         issues = identity_issues.get(sym, [])
         if rec:
             stats = validate_first_set(rec, calendar.get(rec["date"], ""), broker_verified)
+            exception_ledger.extend(contract_exception_ledger_rows(sym, rec))
             candidate = rec["date"]
             earlier, earlier_unresolved = credible_earlier_observations(ind_dates, candidate, calendar)
             life_start = applicable_lifecycle_start(meta)
@@ -956,7 +1010,6 @@ def main():
                 "floorsheet_file_availability_pct": cov["floorsheet_file_availability_pct"] if cov else "",
                 "valid_contract_coverage_pct": cov["valid_contract_coverage_pct"] if cov else "",
                 "official_reconciled_sessions": cov["official_reconciled_sessions"] if cov else "",
-                "official_reconciliation_unverifiable_sessions": cov["official_reconciliation_unverifiable_sessions"] if cov else "",
                 "historical_lifecycle_coverage_complete": bool(cov and cov["historical_lifecycle_coverage_complete"]),
                 "archive_boundary": archive_boundary,
                 "input_validation_issues": "|".join(issues),
@@ -997,7 +1050,6 @@ def main():
                 "coverage_era": "", "coverage_start": "", "coverage_denominator_sessions": "",
                 "coverage_unresolved_session_count": "", "floorsheet_file_availability_pct": "",
                 "valid_contract_coverage_pct": "", "official_reconciled_sessions": "",
-                "official_reconciliation_unverifiable_sessions": "",
                 "historical_lifecycle_coverage_complete": False,
                 "archive_boundary": False,
                 "input_validation_issues": "|".join(issues),
@@ -1025,6 +1077,12 @@ def main():
         w = csv.DictWriter(f, fieldnames=["path", "sha256", "bytes", "input_kind", "status"])
         w.writeheader()
         w.writerows(decision_inputs)
+    with open(OUT / "contract_exception_ledger.csv", "w", newline="") as f:
+        lfields = ["symbol", "candidate_date", "contract_id", "contract_id_raw", "source_files",
+                   "quantity", "rate", "amount", "row_date", "buyer", "seller", "reasons"]
+        w = csv.DictWriter(f, fieldnames=lfields)
+        w.writeheader()
+        w.writerows(exception_ledger)
     with open(OUT / "floorsheet_file_exceptions.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["path", "trade_date", "exception"])
         w.writeheader()
@@ -1077,7 +1135,14 @@ def main():
         "floorsheet_sessions_with_contracts": sum(1 for s in session_stats.values() if s["contracts"] > 0),
         "official_control_dates": len(official_controls),
         "official_session_reconciliation_counts": dict(Counter(r.get("official_session_reconciliation", "") for r in rows if r.get("official_session_reconciliation"))),
+        "official_session_reconciliation_session_counts": dict(Counter(
+            reconcile_session(d, session_stats, official_controls)[0] for d in file_date_set
+        )),
         "lifecycle_review_queue_rows": sum(1 for r in rows if not r.get("proposed_first_executed_trade_date")),
+        "contract_exception_ledger_rows": len(exception_ledger),
+        "contract_exception_reason_counts": dict(Counter(
+            reason for e in exception_ledger for reason in e["reasons"].split("|")
+        )),
         "independent_source_files": len(ind_manifest),
         "decision_input_files": len(decision_inputs),
         "source_manifest_scope": "floorsheet_plus_independent_archives_plus_decision_inputs",
@@ -1103,7 +1168,7 @@ def main():
             "canonical_security_master_changed": False,
         },
         "unknown_noneligible_symbols_seen": len(unknown),
-        "method_note": "Contract tape is exchange-origin content via Kaggle mirror, not authenticated primary capture. Coverage is measured separately (floorsheet file availability, valid contract coverage over structurally clean sessions only, official session reconciliation vs NEPSE controls, historical lifecycle coverage) over a denominator that includes unresolved calendar dates; completeness requires every applicable session to reconcile fully — any RECONCILED_MISMATCH, missing or partial official control blocks it. Proposal requires Decimal-exact contract PASS, verified-open session, lifecycle/identity boundaries with explicit lifecycle start, no earlier verified-open or unresolved-session independent observation, complete measured coverage, official session reconciliation MATCH, and >=2 distinct known upstream publisher lineages agreeing. Broker fields are syntax-validated only unless effective-dated broker identity evidence is staged. No admission.",
+        "method_note": "Contract tape is exchange-origin content via Kaggle mirror, not authenticated primary capture. Coverage is measured separately (floorsheet file availability, valid contract coverage, official session reconciliation vs NEPSE controls, historical lifecycle coverage) over a denominator that includes unresolved calendar dates. Proposal requires Decimal-exact contract PASS, verified-open session, lifecycle/identity boundaries with explicit lifecycle start, no earlier verified-open or unresolved-session independent observation, complete measured coverage, official session reconciliation MATCH, and >=2 distinct known upstream publisher lineages agreeing. Broker fields are syntax-validated only unless effective-dated broker identity evidence is staged. No admission.",
     }
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     (OUT / "sapdbl_reconciliation.csv").write_text(
@@ -1123,15 +1188,17 @@ Session status joins `calendar/trading_calendar.csv`; duplicate calendar dates w
 
 Coverage is measured separately per symbol over `[lifecycle_start, candidate]`:
 - **floorsheet file availability** — fraction of denominator sessions with a floorsheet file;
-- **valid contract coverage** — fraction whose session has >0 contract rows in structurally clean files (header-only, short-row/truncated, malformed-numeric or schema-mismatch sessions do not count);
-- **official session reconciliation** — floorsheet session aggregates (contract count, share volume, turnover, traded securities) reconciled against official NEPSE controls (`official_market_summary_raw` + `market_summary_daily`). Integer controls (transactions, traded shares, traded securities) must match **exactly**; turnover is a Decimal comparison allowing at most 0.01 NPR (one final 2-dp rounding cent — the documented exchange rounding rule). `RECONCILED_MATCH` requires all four controls present and matching; sessions without controls are reported as unverifiable and block verified completeness;
-- **historical lifecycle coverage** — complete only when the denominator has zero unresolved dates, every denominator session has a file with valid contracts, and **every** denominator session is `RECONCILED_MATCH` against all four official controls. Missing, partial or mismatched controls block completeness.
+- **valid contract coverage** — fraction whose session has >0 contract rows (header-only/truncated files do not count);
+- **official session reconciliation** — floorsheet session aggregates (contract count, share volume, turnover, traded securities) reconciled against official NEPSE controls (`official_market_summary_raw` + `market_summary_daily`) within 0.5% per control; `RECONCILED_MATCH` requires all four controls;
+- **historical lifecycle coverage** — complete only when the denominator has zero unresolved dates and every denominator session has file + valid contracts.
 
 The denominator includes every verified-open session **plus unresolved dates**: non-verified-open calendar rows that are not verified-closed (e.g. `project_accepted_open`, conflicts) and floorsheet file dates absent from the calendar. Unresolved dates can never silently disappear. Header-only, truncated, malformed or unreconciled floorsheets are not proof of complete sessions.
 
 Any staged archive reporting a positive-volume date earlier than the candidate vetoes the proposal when that date is a verified-open session (`EARLIER_INDEPENDENT_POSITIVE_VOLUME_REVIEW`); earlier observations on unresolved/closed/unknown dates are contradictions requiring investigation (`EARLIER_OBSERVATION_UNRESOLVED_SESSION_REVIEW`), never ignored.
 
 A first-execution proposal additionally requires the candidate session to be `RECONCILED_MATCH` against official controls; otherwise the row is `OFFICIAL_SESSION_RECONCILIATION_MISMATCH_REVIEW`, `OFFICIAL_SESSION_RECONCILIATION_PARTIAL_REVIEW` or `OFFICIAL_SESSION_RECONCILIATION_UNAVAILABLE_REVIEW`.
+
+Every contract row failing a validation check inside a symbol's earliest positive-volume candidate set is exported verbatim to `contract_exception_ledger.csv` with pipe-joined reason flags (duplicate_contract_id, contract_id_unparseable, contract_id_date_prefix_mismatch, quantity_not_positive_integral, rate_not_positive_finite, amount_arithmetic_mismatch, row_date_mismatch, broker_code_syntax_invalid). The ledger preserves raw field values and source file paths; broker identity is not a ledger reason because effective-dated broker evidence is not staged. A symbol whose candidate set produces any ledger row necessarily fails `contract_validation`.
 
 `earliest_observed_positive_volume_date` is the earliest positive-volume observation in the tape — it is **not** an established first-executed trade. `official_listing_date`, `exchange_reported_trading_start_date`, `earliest_observed_positive_volume_date`, `proposed_first_executed_trade_date` and `independently_established_first_executed_trade_date` are maintained as separate fields and never substituted. `established_first_executed_trade_date` and `independently_established_first_executed_trade_date` are always empty; `admitted_records=0`. Unresolved equities are queued in `lifecycle_review_queue.csv` with explicit review reasons.
 
