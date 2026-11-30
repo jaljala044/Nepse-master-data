@@ -25,6 +25,14 @@ until a human-signed `evidence/release_gate_approval.json` exists.**
 - ShareSansar history fabricates ~79k non-session bars — Tier D already.
 - Zeuton replicates ShareSansar-lineage artifacts (ATO open-carry,
   invalid geometry) — not independent evidence.
+- All OHLCV archives (chukul, menace, aabishkar2/zeuton, sharehub_ltp,
+  sharesansar_history) return byte-identical bars — they are ONE
+  lineage (NEPSE history API). Only transaction-level floorsheets are
+  independent evidence.
+- CSV floorsheet lineage (kaggle/rajeevpaudel/nepse_historical)
+  systematically omitted HLBSL before 2023-07-23 (P139); NIMB pre-2023
+  Chukul bars are predecessor-security contamination (P137); defective
+  kaggle dates hid 5 earlier first trades (P140 corrections).
 - Staged raw data lives in `data/staging/` (gitignored, ~6 GB).
   Floorsheet sources: kaggle (2014-05→2026-04), hf (2024-01→2026-08),
   yonepse gaps+tail, mazinod13, samir, nepse_floorsheet_monthly.
