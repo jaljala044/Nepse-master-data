@@ -12,15 +12,15 @@ Session status joins `calendar/trading_calendar.csv`; duplicate calendar dates w
 
 Coverage is measured separately per symbol over `[lifecycle_start, candidate]`:
 - **floorsheet file availability** — fraction of denominator sessions with a floorsheet file;
-- **valid contract coverage** — fraction whose session has >0 contract rows (header-only/truncated files do not count);
-- **official session reconciliation** — floorsheet session aggregates (contract count, share volume, turnover, traded securities) reconciled against official NEPSE controls (`official_market_summary_raw` + `market_summary_daily`) within 0.5% per control; `RECONCILED_MATCH` requires all four controls;
-- **historical lifecycle coverage** — complete only when the denominator has zero unresolved dates and every denominator session has file + valid contracts.
+- **valid contract coverage** — fraction whose session has >0 contract rows in structurally clean files (header-only, short-row/truncated, malformed-numeric or schema-mismatch sessions do not count);
+- **official session reconciliation** — floorsheet session aggregates (contract count, share volume, turnover, traded securities) reconciled against official NEPSE controls (`official_market_summary_raw` + `market_summary_daily`) within 0.5% per control; `RECONCILED_MATCH` requires all four controls; sessions without controls are reported as unverifiable, never as matched;
+- **historical lifecycle coverage** — complete only when the denominator has zero unresolved dates, every denominator session has file + valid contracts, and no denominator session fails official reconciliation.
 
 The denominator includes every verified-open session **plus unresolved dates**: non-verified-open calendar rows that are not verified-closed (e.g. `project_accepted_open`, conflicts) and floorsheet file dates absent from the calendar. Unresolved dates can never silently disappear. Header-only, truncated, malformed or unreconciled floorsheets are not proof of complete sessions.
 
 Any staged archive reporting a positive-volume date earlier than the candidate vetoes the proposal when that date is a verified-open session (`EARLIER_INDEPENDENT_POSITIVE_VOLUME_REVIEW`); earlier observations on unresolved/closed/unknown dates are contradictions requiring investigation (`EARLIER_OBSERVATION_UNRESOLVED_SESSION_REVIEW`), never ignored.
 
-A first-execution proposal additionally requires the candidate session to be `RECONCILED_MATCH` against official controls; otherwise the row is `OFFICIAL_SESSION_RECONCILIATION_MISMATCH_REVIEW`, `OFFICIAL_SESSION_RECONCILIATION_PARTIAL_REVIEW` or `OFFICIAL_SESSION_RECONCILIATION_UNAVAILABLE_REVIEW`.
+A first-execution proposal additionally requires the candidate session to be `RECONCILED_MATCH` against official controls; otherwise the row is `OFFICIAL_SESSION_RECONCILIATION_{MISMATCH,PARTIAL,UNAVAILABLE}_REVIEW`.
 
 `earliest_observed_positive_volume_date` is the earliest positive-volume observation in the tape — it is **not** an established first-executed trade. `official_listing_date`, `exchange_reported_trading_start_date`, `earliest_observed_positive_volume_date`, `proposed_first_executed_trade_date` and `independently_established_first_executed_trade_date` are maintained as separate fields and never substituted. `established_first_executed_trade_date` and `independently_established_first_executed_trade_date` are always empty; `admitted_records=0`. Unresolved equities are queued in `lifecycle_review_queue.csv` with explicit review reasons.
 
