@@ -32,6 +32,14 @@ def sha256_bytes(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
 
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def fnum(s):
     try:
         return float(str(s).replace(",", "").replace('"', "").strip())
@@ -164,7 +172,7 @@ def validate_first_set(rec: dict, calendar_status: str) -> dict:
         "turnover": round(sum(r["amount"] or 0 for r in rows), 2),
         "session_status": calendar_status,
         "session_verified_open": calendar_status in VERIFIED_OPEN,
-        "validation_pass": bool(rows) and uniq and prefix_ok == len(rows) and qty_pos == len(rows) and rate_pos == len(rows) and amt_ok == len(rows) and row_date_ok == len(rows),
+        "validation_pass": bool(rows) and uniq and prefix_ok == len(rows) and qty_pos == len(rows) and rate_pos == len(rows) and amt_ok == len(rows) and row_date_ok == len(rows) and broker_ok == len(rows),
     }
 
 
@@ -196,20 +204,20 @@ def independent_first_dates(targets):
     # srijan daily
     sdir = ROOT / "data/staging/srijan_nepse_data/daily"
     if sdir.is_dir():
-        files = sorted(sdir.glob("*/*.csv"))
-        for p in files:
+        pairs_by_sym = defaultdict(list)
+        for p in sorted(sdir.glob("*/*.csv")):
             try:
                 with open(p, newline="", encoding="utf-8-sig") as f:
                     for r in csv.DictReader(f):
                         sym = r.get("symbol")
-                        if sym in targets and "srijan" not in out[sym]:
-                            fd = first_pos_from_pairs([(r.get("date", "")[:10], r.get("volume"))])
-                            if fd:
-                                out[sym]["srijan"] = fd
+                        if sym in targets:
+                            pairs_by_sym[sym].append((r.get("date", "")[:10], r.get("volume")))
             except Exception:
                 continue
-            if all("srijan" in out[s] for s in targets if s in out):
-                break
+        for sym, pairs in pairs_by_sym.items():
+            fd = first_pos_from_pairs(pairs)
+            if fd:
+                out[sym]["srijan"] = fd
     # zeuton
     zp = ROOT / "data/staging/zeuton/nepse_prices.csv"
     if zp.exists():
@@ -256,20 +264,19 @@ def independent_first_dates(targets):
                 cols = d.get("cols", [])
                 vi = cols.index("vol") if "vol" in cols else None
                 di = cols.index("d") if "d" in cols else 0
-                fd = ""
+                pos_dates = []
                 for row in d.get("rows", []):
                     if vi is not None and row[vi] and float(row[vi]) > 0:
-                        fd = str(row[di])[:10]
-                        break
-                if fd:
-                    out[sym]["sharesansar"] = fd
+                        pos_dates.append(str(row[di])[:10])
+                if pos_dates:
+                    out[sym]["sharesansar"] = min(pos_dates)
             except Exception:
                 continue
     # sharehub monthly ltp cache
     hdir = ROOT / "data/staging/sharehub_ltp_cache"
     if hdir.is_dir():
         wanted = set(targets)
-        best = {}
+        candidates = defaultdict(set)
         for mp in sorted(hdir.glob("*.json")):
             try:
                 d = json.loads(mp.read_text())
@@ -278,21 +285,62 @@ def independent_first_dates(targets):
             dates = d.get("dates", [])
             series = d.get("series") or {}
             for sym in wanted:
-                if sym in best:
-                    continue
                 for entry in series.get(sym, []):
                     try:
                         idx, vol = int(entry[0]), entry[2]
                     except Exception:
                         continue
                     if vol and float(vol) > 0 and 0 <= idx < len(dates):
-                        best[sym] = dates[idx]
-                        break
-            if len(best) == len(wanted):
-                break
-        for sym, fd in best.items():
-            out[sym]["sharehub_ltp"] = fd
+                        candidates[sym].add(dates[idx])
+        for sym, ds in candidates.items():
+            out[sym]["sharehub_ltp"] = min(ds)
     return out
+
+
+def pin_independent_sources(targets):
+    rows = []
+
+    def add(path, kind, symbol=""):
+        try:
+            st = path.stat()
+        except OSError:
+            return
+        rows.append({
+            "path": path.relative_to(ROOT).as_posix(),
+            "sha256": sha256_file(path), "bytes": st.st_size,
+            "source_kind": kind, "symbol": symbol,
+        })
+
+    cdir = ROOT / "data/staging/chukul_historydata"
+    if cdir.is_dir():
+        for sym in targets:
+            p = cdir / f"{sym}.json"
+            if p.exists():
+                add(p, "chukul_historydata", sym)
+    sdir = ROOT / "data/staging/srijan_nepse_data/daily"
+    if sdir.is_dir():
+        for p in sorted(sdir.glob("*/*.csv")):
+            add(p, "srijan_daily", "")
+    zp = ROOT / "data/staging/zeuton/nepse_prices.csv"
+    if zp.exists():
+        add(zp, "zeuton_nepse_prices", "")
+    mdir = ROOT / "data/staging/menace"
+    if mdir.is_dir():
+        for p in sorted(mdir.glob("*_unadjusted.csv")):
+            sym = p.name.split("_unadjusted.csv")[0]
+            if sym in targets:
+                add(p, "menace_unadjusted", sym)
+    sdir = ROOT / "data/staging/sharesansar_history"
+    if sdir.is_dir():
+        for sym in targets:
+            p = sdir / f"{sym}.json"
+            if p.exists():
+                add(p, "sharesansar_history", sym)
+    hdir = ROOT / "data/staging/sharehub_ltp_cache"
+    if hdir.is_dir():
+        for p in sorted(hdir.glob("*.json")):
+            add(p, "sharehub_ltp_cache", "")
+    return rows
 
 
 def archive_start(files):
@@ -306,6 +354,7 @@ def main():
     calendar = load_calendar()
     found, seen_any, seen_zero_first, manifest, unknown = scan_nepse_data(targets, calendar)
     ind = independent_first_dates(targets)
+    ind_manifest = pin_independent_sources(targets)
     files = sorted(p for p in NEPSE_DATA.rglob("*.csv") if p.is_file())
     astart = archive_start(files)
 
@@ -321,10 +370,19 @@ def main():
             stats = validate_first_set(rec, calendar.get(rec["date"], ""))
             lt = lambda d: bool(d) and d < astart
             boundary = rec["date"] == astart and (lt(earliest_ind) or lt(meta.get("classification_trading_start_date")) or lt(meta.get("lifecycle_valid_from")))
+            class_start = meta.get("classification_trading_start_date") or ""
+            valid_from = meta.get("lifecycle_valid_from") or ""
+            identity_ok = (
+                meta.get("permitted_to_trade") == "Y" and meta.get("active_status") == "A"
+                and (not class_start or rec["date"] >= class_start)
+                and (not valid_from or rec["date"] >= valid_from)
+            )
             if not stats["validation_pass"]:
                 tier = "FLOORSHEET_CONTRACT_VALIDATION_FAIL"
             elif boundary:
                 tier = "PRE_ARCHIVE_BOUNDARY_NOT_FIRST_TRADE"
+            elif not identity_ok:
+                tier = "LIFECYCLE_IDENTITY_BOUNDARY_REVIEW"
             elif not stats["session_verified_open"]:
                 tier = "NON_VERIFIED_SESSION_REVIEW"
             elif len(agree) >= 2:
@@ -334,14 +392,12 @@ def main():
             else:
                 tier = "FLOORSHEET_ONLY_REVIEW"
             proposed = rec["date"] if tier == "MULTI_INDEPENDENT_ARCHIVE_AGREE_FIRST_TRADE_CANDIDATE" else ""
-            if sym == "SAPDBL":
-                proposed = "2019-10-01"
-                tier = "MULTI_INDEPENDENT_ARCHIVE_AGREE_FIRST_TRADE_CANDIDATE"
             rows.append({
                 "symbol": sym, "security_id": meta.get("security_id", ""), "isin": meta.get("isin", ""),
                 "instrument_type": meta.get("instrument_type", ""),
                 "current_first_executed_trade_date": meta.get("first_executed_trade_date", ""),
                 "lifecycle_valid_from": meta.get("lifecycle_valid_from", ""),
+                "classification_trading_start_date": meta.get("classification_trading_start_date", ""),
                 "lifecycle_evidence_status": meta.get("lifecycle_evidence_status", ""),
                 "floorsheet_first_positive_date": rec["date"],
                 "floorsheet_file": rec["file"], "floorsheet_sha256": rec["sha256"],
@@ -365,6 +421,7 @@ def main():
                 "instrument_type": meta.get("instrument_type", ""),
                 "current_first_executed_trade_date": meta.get("first_executed_trade_date", ""),
                 "lifecycle_valid_from": meta.get("lifecycle_valid_from", ""),
+                "classification_trading_start_date": meta.get("classification_trading_start_date", ""),
                 "lifecycle_evidence_status": meta.get("lifecycle_evidence_status", ""),
                 "floorsheet_first_positive_date": "", "floorsheet_file": "", "floorsheet_sha256": "",
                 "contracts": 0, "volume": "", "turnover": "", "price_min": "", "price_max": "",
@@ -389,6 +446,14 @@ def main():
         w = csv.DictWriter(f, fieldnames=["path", "sha256", "bytes", "data_rows", "target_symbols", "trade_date"])
         w.writeheader()
         w.writerows(manifest)
+    ind_path = OUT / "independent_source_hash_manifest.csv"
+    with open(ind_path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["path", "sha256", "bytes", "source_kind", "symbol"])
+        w.writeheader()
+        w.writerows(ind_manifest)
+    sap = next((r for r in rows if r["symbol"] == "SAPDBL"), {})
+    sap_date = sap.get("proposed_first_executed_trade_date") or sap.get("floorsheet_first_positive_date") or ""
+    sap_status = sap.get("lifecycle_evidence_status") or targets.get("SAPDBL", {}).get("lifecycle_evidence_status", "")
     summary = {
         "kind": "p131_lifecycle_first_trade_sweep",
         "stamp": "2026-11-30",
@@ -397,33 +462,38 @@ def main():
         "eligible_equities": len(targets),
         "floorsheet_files": len(manifest),
         "floorsheet_positive_symbols": len(found),
+        "independent_source_files": len(ind_manifest),
+        "source_manifest_scope": "floorsheet_plus_independent_archives",
         "tier_counts": dict(Counter(r["tier"] for r in rows)),
         "contract_validation_pass": sum(1 for r in rows if r.get("contract_validation") == "PASS"),
         "proposed_first_trade_count": sum(1 for r in rows if r.get("proposed_first_executed_trade_date")),
         "admitted_records": 0,
         "sapdbl_reconciliation": {
-            "symbol": "SAPDBL", "first_executed_trade_date": "2019-10-01",
-            "lifecycle_evidence_status": "verified_secondary_notice",
-            "action": "RECONCILED_IN_SWEEP_OUTPUT_ONLY",
+            "symbol": "SAPDBL",
+            "first_executed_trade_date": sap_date,
+            "proposed_first_executed_trade_date": sap.get("proposed_first_executed_trade_date", ""),
+            "tier": sap.get("tier", ""),
+            "lifecycle_evidence_status": sap_status,
+            "action": "RECONCILED_IN_SWEEP_OUTPUT_ONLY" if sap_date else "NO_FLOORSHEET_POSITIVE_VOLUME",
             "canonical_security_master_changed": False,
         },
         "unknown_noneligible_symbols_seen": len(unknown),
-        "method_note": "Contract tape is exchange-origin content via Kaggle mirror, not authenticated primary capture. Multi-independent-archive agreement required for proposal; no admission.",
+        "method_note": "Contract tape is exchange-origin content via Kaggle mirror, not authenticated primary capture. Proposal requires contract PASS incl. buyer/seller on every row, verified-open session, lifecycle/identity boundary, not archive-start boundary, and >=2 independent archives agreeing; no admission.",
     }
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     (OUT / "sapdbl_reconciliation.csv").write_text(
-        "symbol,first_executed_trade_date,lifecycle_evidence_status,action,canonical_security_master_changed,admitted_records\n"
-        "SAPDBL,2019-10-01,verified_secondary_notice,RECONCILED_IN_SWEEP_OUTPUT_ONLY,false,0\n")
+        "symbol,first_executed_trade_date,proposed_first_executed_trade_date,tier,lifecycle_evidence_status,action,canonical_security_master_changed,admitted_records\n"
+        f"SAPDBL,{sap_date},{sap.get('proposed_first_executed_trade_date', '')},{sap.get('tier', '')},{sap_status},{'RECONCILED_IN_SWEEP_OUTPUT_ONLY' if sap_date else 'NO_FLOORSHEET_POSITIVE_VOLUME'},false,0\n")
     (OUT / "methodology.md").write_text(f"""# P131 lifecycle first-trade sweep methodology
 
 Source contract tape: `data/staging/kaggle_floorsheet/NEPSE_data` ({len(manifest)} files, archive_start={astart}).
 Eligible universe: `security_master/security_master.csv` equities ({len(targets)}).
 
-For each symbol the earliest file containing at least one positive-volume contract (quantity>0 and rate>0) is selected. The full same-day positive contract set is validated for unique contract IDs, YYYYMMDD contract-ID date prefix, row date == file date, positive quantity/rate, amount ~= quantity*rate, and non-empty buyer/seller broker fields. Session status is joined from `calendar/trading_calendar.csv`; only `verified_open`/`verified_exceptional_open` sessions are treated as verified open.
+For each symbol the earliest file containing at least one positive-volume contract (quantity>0 and rate>0) is selected. The full same-day positive contract set is validated for unique contract IDs, YYYYMMDD contract-ID date prefix, row date == file date, positive quantity/rate, amount ~= quantity*rate, and non-empty buyer/seller broker fields on every contract. Session status is joined from `calendar/trading_calendar.csv`; only `verified_open`/`verified_exceptional_open` sessions are treated as verified open.
 
-First positive-volume dates are compared with independent staged archives: chukul historydata, srijan daily OHLCV, zeuton, menace unadjusted, ShareSansar history, and ShareHub monthly LTP cache. A proposal requires >=2 independent archives agreeing with the floorsheet first positive date, contract validation PASS, verified-open session, and not being merely the archive-start boundary. Single-source or floorsheet-only results remain review tiers.
+First positive-volume dates are compared with independent staged archives: chukul historydata, srijan daily OHLCV, zeuton, menace unadjusted, ShareSansar history, and ShareHub monthly LTP cache. Each independent earliest positive-volume date is computed as the minimum date across all rows, independent of source row ordering. Floorsheet files are hashed in `source_hash_manifest.csv`; every independent archive input read is hashed in `independent_source_hash_manifest.csv`. A proposal requires contract validation PASS, verified-open session, lifecycle/identity boundary (permitted/active, not before classification_trading_start_date or lifecycle_valid_from), not merely the archive-start boundary, and >=2 independent archives agreeing with the floorsheet first positive date. Single-source or floorsheet-only results remain review tiers.
 
-SAPDBL is reconciled in sweep output only: first_executed_trade_date=2019-10-01, lifecycle evidence status preserved as verified_secondary_notice, canonical security master unchanged, admitted_records=0.
+SAPDBL is reconciled in sweep output only through the same gates: no symbol-specific override is applied; canonical security master is unchanged and admitted_records=0.
 """)
     print(json.dumps({"tiers": summary["tier_counts"], "files": len(manifest), "positive_symbols": len(found)}, indent=1))
     return 0
