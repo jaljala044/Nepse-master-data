@@ -173,7 +173,7 @@ def scan_nepse_data(targets):
     exc = Counter()
     unknown = Counter()
     session_file_counts = Counter()
-    session_stats = defaultdict(lambda: {"contracts": 0, "volume": Decimal(0), "turnover": Decimal(0), "symbols": set(), "bad_files": 0, "short_rows": 0, "malformed_rows": 0})
+    session_stats = defaultdict(lambda: {"contracts": 0, "volume": Decimal(0), "turnover": Decimal(0), "symbols": set(), "bad_files": 0, "short_rows": 0, "malformed_rows": 0, "invalid_rows": 0})
     for path in files:
         fdate = file_date(path)
         rel = path.relative_to(ROOT).as_posix()
@@ -223,6 +223,11 @@ def scan_nepse_data(targets):
             st["contracts"] += 1
             if qty is None or rate is None or amount is None:
                 st["malformed_rows"] += 1
+            qty_int = qty is not None and qty == qty.to_integral_value() and qty > 0
+            rate_ok = rate is not None and rate.is_finite() and rate > 0
+            amount_ok = amount is not None and amount.is_finite() and amount > 0
+            if not (qty_int and rate_ok and amount_ok):
+                st["invalid_rows"] += 1
             if qty is not None and qty > 0 and rate is not None and rate > 0:
                 st["volume"] += qty
                 if amount is not None and amount.is_finite():
@@ -858,6 +863,7 @@ def coverage_measurements(coverage_start, candidate, file_date_set, verified_dat
             and st.get("bad_files", 0) == 0
             and st.get("short_rows", 0) == 0
             and st.get("malformed_rows", 0) == 0
+            and st.get("invalid_rows", 0) == 0
         ):
             valid_contract += 1
         status, _ = reconcile_session(d, session_stats, official_controls)
@@ -1198,7 +1204,7 @@ Session status joins `calendar/trading_calendar.csv`; duplicate calendar dates w
 
 Coverage is measured separately per symbol over `[lifecycle_start, candidate]`:
 - **floorsheet file availability** — fraction of denominator sessions with a floorsheet file;
-- **valid contract coverage** — fraction whose session has >0 contract rows in structurally clean files (header-only, short-row/truncated, malformed-numeric or schema-mismatch sessions do not count);
+- **valid contract coverage** — fraction whose session has >0 contract rows in structurally clean files (header-only, short-row/truncated, malformed-numeric, nonpositive/non-integral or schema-mismatch sessions do not count);
 - **official session reconciliation** — floorsheet session aggregates (contract count, share volume, turnover, traded securities) reconciled against official NEPSE controls (`official_market_summary_raw` + `market_summary_daily`). Integer controls (transactions, traded shares, traded securities) must match **exactly**; turnover is a Decimal comparison allowing at most 0.01 NPR (one final 2-dp rounding cent — the documented exchange rounding rule). `RECONCILED_MATCH` requires all four controls present and matching; approximate (<=0.5%) agreement is `DIAGNOSTIC_APPROXIMATE_MATCH` — evidence only, never completeness; sessions without controls are unverifiable and block verified completeness;
 - **historical lifecycle coverage** — complete only when the denominator has zero unresolved dates, every denominator session has a file with valid contracts, and **every** denominator session is `RECONCILED_MATCH` against all four official controls. Missing, partial, approximate or mismatched controls block completeness.
 

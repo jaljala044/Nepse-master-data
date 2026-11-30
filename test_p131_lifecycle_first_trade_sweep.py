@@ -198,7 +198,7 @@ class TestPureHelpers(unittest.TestCase):
             for d in fset
         }
         clean = {"contracts": 10, "volume": Decimal(100), "turnover": Decimal(1000), "symbols": {"A"}}
-        for bad_key in ("bad_files", "short_rows", "malformed_rows"):
+        for bad_key in ("bad_files", "short_rows", "malformed_rows", "invalid_rows"):
             stats = {
                 "2020-01-01": {**clean, bad_key: 1},
                 "2020-01-02": dict(clean),
