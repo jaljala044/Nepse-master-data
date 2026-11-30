@@ -12,7 +12,7 @@ Session status joins `calendar/trading_calendar.csv`; duplicate calendar dates w
 
 Coverage is measured separately per symbol over `[lifecycle_start, candidate]`:
 - **floorsheet file availability** — fraction of denominator sessions with a floorsheet file;
-- **valid contract coverage** — fraction whose session has >0 contract rows in structurally clean files (header-only, short-row/truncated, malformed-numeric or schema-mismatch sessions do not count);
+- **valid contract coverage** — fraction whose session has >0 contract rows in structurally clean files (header-only, short-row/truncated, malformed-numeric, nonpositive/non-integral or schema-mismatch sessions do not count);
 - **official session reconciliation** — floorsheet session aggregates (contract count, share volume, turnover, traded securities) reconciled against official NEPSE controls (`official_market_summary_raw` + `market_summary_daily`). Integer controls (transactions, traded shares, traded securities) must match **exactly**; turnover is a Decimal comparison allowing at most 0.01 NPR (one final 2-dp rounding cent — the documented exchange rounding rule). `RECONCILED_MATCH` requires all four controls present and matching; approximate (<=0.5%) agreement is `DIAGNOSTIC_APPROXIMATE_MATCH` — evidence only, never completeness; sessions without controls are unverifiable and block verified completeness;
 - **historical lifecycle coverage** — complete only when the denominator has zero unresolved dates, every denominator session has a file with valid contracts, and **every** denominator session is `RECONCILED_MATCH` against all four official controls. Missing, partial, approximate or mismatched controls block completeness.
 
