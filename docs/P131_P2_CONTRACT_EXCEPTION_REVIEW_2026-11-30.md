@@ -4,8 +4,8 @@ Date: 2026-11-30 · Scope: P2 exception items from the lifecycle first-trade swe
 
 ## Resolved / verified
 
-### 2016-09-04 — 110-contract floorsheet shortfall → RESOLVED (archive tier)
-Upstream reported 9,082 transactions vs 8,972 rows written. Local re-analysis (docs/P133 + p01_recovery_session_evidence) localized the shortfall to five instruments entirely outside the equity floorsheet tape scope: **NGBBL 26, RMFL 1, SKDBL 23, TDBL 53, TNBL 7 = 110 contracts**. All five have zero rows in the kaggle floorsheet on 2016-09-04 and adjacent sessions; srijan volumes match provider quantities exactly (TDBL 12,730 / RMFL 10 / NGBBL 13,039 / SKDBL 1,484 / TNBL 1,530). The equity floorsheet is complete **for its instrument scope**; the missing contracts are non-equity/odd-lot instruments, not scrape loss.
+### 2016-09-04 — 110-contract floorsheet shortfall → SCOPE_DIFFERENCE_HYPOTHESIS (110 still missing)
+Upstream reported 9,082 transactions vs 8,972 rows written. Local analysis (docs/P133 + p01_recovery_session_evidence) localized the shortfall to five symbols — **NGBBL 26, RMFL 1, SKDBL 23, TDBL 53, TNBL 7 = 110 contracts** — with zero floorsheet rows and srijan volumes matching provider quantities. This establishes a **scope-difference hypothesis only**: it does not prove historical instrument classification or authoritative publisher scope, and the original contract rows are unrecovered. Status remains **110 missing** until authoritative evidence supports the scope explanation.
 
 ### 2026-11-18 — recovered tape vs four official controls → VERIFIED MATCH
 yonepse floorsheet tail `2026-11-18.json` reconciles **exactly** against the official NEPSE market summary on all four controls:
