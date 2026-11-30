@@ -102,5 +102,17 @@ class RepeatUnresolvedNonfloorTest(unittest.TestCase):
                             for r in rows))
 
 
+class SapdblPrimaryExecutionTest(unittest.TestCase):
+    def test_verdict_and_counts(self):
+        d = _json("sapdbl_primary_execution_verification_2026-11-29.json")
+        self.assertEqual(d["verdict"], "PRIMARY_EXECUTION_VERIFIED")
+        self.assertEqual(d["security_id"], "2860")
+        tape = d["floorsheet_contract_tape"]["per_date"]
+        self.assertEqual(tape["2019-10-01"]["contracts"], 12)
+        self.assertEqual(tape["2019-10-01"]["volume"], 273)
+        self.assertEqual(tape["2019-09-30"]["contracts"], 0)
+        self.assertEqual(d["admitted_records"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()
