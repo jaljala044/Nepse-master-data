@@ -67,6 +67,26 @@ def contracts_for(lineage, sym, day, root, stock_map):
     return rows, pins
 
 
+def deduplicate_contracts(contract_groups):
+    """Deduplicate identical mirrored contracts and count conflicting IDs."""
+    merged, seen, conflicts = [], {}, 0
+    for contracts in contract_groups:
+        for contract in contracts:
+            cid = str(contract[1]).strip()
+            signature = tuple(str(v) for v in (
+                contract[0], contract[1], contract[2], contract[3],
+                contract[4], contract[5],
+            ))
+            if cid and cid in seen:
+                if seen[cid] != signature:
+                    conflicts += 1
+                continue
+            if cid:
+                seen[cid] = signature
+            merged.append(contract)
+    return merged, conflicts
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
@@ -92,8 +112,7 @@ def main() -> int:
         lineages = [l for l in r["lineages_at_earliest"].split("|") if l]
         # collect contracts per lineage, dedupe by contract id across
         # lineages republishing the same tape
-        merged, seen_ids, pins = [], {}, []
-        duplicate_conflicts = 0
+        pins, contract_groups = [], []
         per_lineage_stats = {}
         for lg in lineages:
             contracts, digests = contracts_for(lg, sym, earliest, root,
@@ -101,15 +120,8 @@ def main() -> int:
             for path, digest in digests:
                 pins.append(f"{lg}:{path}:{digest}")
             per_lineage_stats[lg] = validate_contracts(contracts)
-            for c in contracts:
-                cid = str(c[1]).strip()
-                signature = tuple(str(v) for v in (c[0], c[1], c[2], c[3], c[4], c[5]))
-                if cid and cid in seen_ids:
-                    if seen_ids[cid] != signature:
-                        duplicate_conflicts += 1
-                    continue
-                seen_ids[cid] = signature
-                merged.append(c)
+            contract_groups.append(contracts)
+        merged, duplicate_conflicts = deduplicate_contracts(contract_groups)
         stats = validate_contracts(merged)
         if duplicate_conflicts:
             stats["validation_pass"] = False
