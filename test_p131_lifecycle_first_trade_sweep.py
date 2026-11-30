@@ -11,53 +11,120 @@ p131 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(p131)
 
 
+def _rec(date="2019-10-01", contracts=None, **kw):
+    return {
+        "date": date,
+        "contracts": contracts if contracts is not None else [
+            {"contract": "2019100101003229", "qty": 10, "rate": 130.0, "amount": 1300.0, "row_date": "2019-10-01", "buyer": "92.0", "seller": "49.0"},
+            {"contract": "2019100101003230", "qty": 5, "rate": 141.0, "amount": 705.0, "row_date": "2019-10-01", "buyer": "10.0", "seller": "42.0"},
+        ],
+        "seen_rows": 2,
+        "nonpositive_rows": 0,
+        "malformed_rows": 0,
+        **kw,
+    }
+
+
 class TestPureHelpers(unittest.TestCase):
     def test_file_date_underscore_name(self):
         self.assertEqual(p131.file_date(Path("NEPSE_data/2019/2019_10_01_floorsheet.csv")), "2019-10-01")
+
+    def test_file_date_rejects_invalid_calendar_date(self):
+        self.assertEqual(p131.file_date(Path("NEPSE_data/2019/2019_02_30_floorsheet.csv")), "")
+        self.assertEqual(p131.file_date(Path("NEPSE_data/no_date.csv")), "")
 
     def test_first_pos_from_pairs(self):
         self.assertEqual(p131.first_pos_from_pairs([("2020-01-01", 0), ("2020-01-02", 5)]), "2020-01-02")
         self.assertEqual(p131.first_pos_from_pairs([("2020-01-01", 0)]), "")
 
     def test_validate_first_set_pass(self):
-        rec = {
-            "date": "2019-10-01",
-            "contracts": [
-                {"contract": "2019100101003229", "qty": 10, "rate": 130.0, "amount": 1300.0, "row_date": "2019-10-01", "buyer": "92.0", "seller": "49.0"},
-                {"contract": "2019100101003230", "qty": 5, "rate": 141.0, "amount": 705.0, "row_date": "2019-10-01", "buyer": "10.0", "seller": "42.0"},
-            ],
-            "seen_rows": 2,
-            "nonpositive_rows": 0,
-        }
-        out = p131.validate_first_set(rec, "verified_open")
+        out = p131.validate_first_set(_rec(), "verified_open")
         self.assertTrue(out["validation_pass"])
         self.assertEqual(out["contracts"], 2)
         self.assertEqual(out["volume"], 15)
         self.assertEqual(out["price_min"], 130.0)
         self.assertEqual(out["price_max"], 141.0)
+        self.assertEqual(out["broker_identity_status"], "SYNTAX_ONLY_UNVERIFIED")
 
-    def test_validate_first_set_rejects_duplicate_ids(self):
-        rec = {
-            "date": "2019-10-01",
-            "contracts": [
-                {"contract": "2019100101003229", "qty": 10, "rate": 130.0, "amount": 1300.0, "row_date": "2019-10-01", "buyer": "1", "seller": "2"},
-                {"contract": "2019100101003229", "qty": 5, "rate": 141.0, "amount": 705.0, "row_date": "2019-10-01", "buyer": "3", "seller": "4"},
-            ],
-            "seen_rows": 2,
-            "nonpositive_rows": 0,
-        }
-        self.assertFalse(p131.validate_first_set(rec, "verified_open")["validation_pass"])
+    def test_validate_first_set_rejects_duplicate_ids_across_files(self):
+        rec = _rec(contracts=[
+            {"contract": "2019100101003229", "qty": 10, "rate": 130.0, "amount": 1300.0, "row_date": "2019-10-01", "buyer": "1", "seller": "2"},
+            {"contract": "2019100101003229", "qty": 5, "rate": 141.0, "amount": 705.0, "row_date": "2019-10-01", "buyer": "3", "seller": "4"},
+        ])
+        out = p131.validate_first_set(rec, "verified_open")
+        self.assertFalse(out["validation_pass"])
+        self.assertEqual(out["duplicate_contract_id_rows"], 1)
 
     def test_validate_first_set_rejects_missing_broker(self):
-        rec = {
-            "date": "2019-10-01",
-            "contracts": [
-                {"contract": "2019100101003229", "qty": 10, "rate": 130.0, "amount": 1300.0, "row_date": "2019-10-01", "buyer": "", "seller": "2"},
-            ],
-            "seen_rows": 1,
-            "nonpositive_rows": 0,
-        }
+        rec = _rec(contracts=[
+            {"contract": "2019100101003229", "qty": 10, "rate": 130.0, "amount": 1300.0, "row_date": "2019-10-01", "buyer": "", "seller": "2"},
+        ])
         self.assertFalse(p131.validate_first_set(rec, "verified_open")["validation_pass"])
+
+    def test_validate_first_set_rejects_nonintegral_quantity(self):
+        rec = _rec(contracts=[
+            {"contract": "2019100101003229", "qty": 10.5, "rate": 130.0, "amount": 1365.0, "row_date": "2019-10-01", "buyer": "1", "seller": "2"},
+        ])
+        out = p131.validate_first_set(rec, "verified_open")
+        self.assertFalse(out["validation_pass"])
+        self.assertEqual(out["qty_positive_integral_rows"], 0)
+
+    def test_validate_first_set_rejects_amount_beyond_rounding(self):
+        rec = _rec(contracts=[
+            {"contract": "2019100101003229", "qty": 10, "rate": 130.0, "amount": 1300.02, "row_date": "2019-10-01", "buyer": "1", "seller": "2"},
+        ])
+        out = p131.validate_first_set(rec, "verified_open")
+        self.assertFalse(out["validation_pass"])
+        self.assertEqual(out["amount_arithmetic_rows"], 0)
+
+    def test_validate_first_set_rejects_nonfinite_rate(self):
+        rec = _rec(contracts=[
+            {"contract": "2019100101003229", "qty": 10, "rate": "NaN", "amount": 1300.0, "row_date": "2019-10-01", "buyer": "1", "seller": "2"},
+        ])
+        out = p131.validate_first_set(rec, "verified_open")
+        self.assertFalse(out["validation_pass"])
+        self.assertEqual(out["rate_positive_finite_rows"], 0)
+
+    def test_broker_code_syntax_only(self):
+        self.assertTrue(p131.broker_code_syntax_ok("92.0"))
+        self.assertTrue(p131.broker_code_syntax_ok("92"))
+        self.assertFalse(p131.broker_code_syntax_ok("92.5"))
+        self.assertFalse(p131.broker_code_syntax_ok("0"))
+        self.assertFalse(p131.broker_code_syntax_ok("1000"))
+        self.assertFalse(p131.broker_code_syntax_ok("abc"))
+        self.assertFalse(p131.broker_code_syntax_ok(""))
+
+    def test_broker_identity_requires_effective_dated_evidence(self):
+        self.assertFalse(p131.broker_identity_verified("92", "49", "2019-10-01", None))
+        verified = {("92", "2019-01-01", "2020-12-31"), ("49", "", "")}
+        self.assertTrue(p131.broker_identity_verified("92.0", "49", "2019-10-01", verified))
+        self.assertFalse(p131.broker_identity_verified("92", "49", "2021-01-01", verified))
+
+    def test_source_lineage_groups_sharesansar_derived(self):
+        self.assertEqual(p131.SOURCE_LINEAGE["srijan"], "sharesansar_lineage")
+        self.assertEqual(p131.SOURCE_LINEAGE["zeuton"], "sharesansar_lineage")
+        self.assertEqual(p131.SOURCE_LINEAGE["sharesansar"], "sharesansar_lineage")
+        self.assertEqual(p131.SOURCE_LINEAGE["menace"], "unverified_lineage")
+        self.assertIn("chukul_historydata", p131.KNOWN_INDEPENDENT_LINEAGES)
+        self.assertIn("sharehub_nepal", p131.KNOWN_INDEPENDENT_LINEAGES)
+        self.assertNotIn("unverified_lineage", p131.KNOWN_INDEPENDENT_LINEAGES)
+
+    def test_credible_earlier_observations_require_verified_open(self):
+        cal = {"2020-01-01": "verified_open", "2019-12-31": "verified_closed"}
+        earlier, nonverified = p131.credible_earlier_observations(
+            {"chukul": "2020-01-01", "menace": "2019-12-31"}, "2020-01-02", cal)
+        self.assertEqual(earlier, {"chukul": "2020-01-01"})
+        self.assertEqual(nonverified, {"menace": "2019-12-31"})
+
+    def test_coverage_for_measured_completeness(self):
+        verified = ["2020-01-01", "2020-01-02", "2020-01-03"]
+        fset = {"2020-01-01", "2020-01-02"}
+        cov = p131.coverage_for("X", "2020-01-02", "2020-01-01", fset, verified)
+        self.assertTrue(cov["coverage_complete"])
+        self.assertEqual(cov["window_sessions"], 2)
+        cov2 = p131.coverage_for("X", "2020-01-03", "2020-01-01", fset, verified)
+        self.assertFalse(cov2["coverage_complete"])
+        self.assertEqual(cov2["missing_session_files"], 1)
 
 
 class TestGeneratedEvidence(unittest.TestCase):
@@ -74,31 +141,48 @@ class TestGeneratedEvidence(unittest.TestCase):
         self.assertEqual(self.summary["admitted_records"], 0)
         self.assertTrue(all(r["admitted_records"] == "0" for r in self.rows))
 
-    def test_sapdbl_reconciled_without_canonical_change(self):
+    def test_sapdbl_earliest_observed_not_established(self):
         rec = self.summary["sapdbl_reconciliation"]
-        self.assertEqual(rec["first_executed_trade_date"], "2019-10-01")
+        self.assertEqual(rec["earliest_observed_positive_volume_date"], "2019-10-01")
+        self.assertEqual(rec["established_first_executed_trade_date"], "")
+        self.assertTrue(rec["candidate_not_established"])
         self.assertEqual(rec["lifecycle_evidence_status"], "verified_secondary_notice")
         self.assertFalse(rec["canonical_security_master_changed"])
         sapdbl = next(r for r in self.rows if r["symbol"] == "SAPDBL")
-        self.assertEqual(sapdbl["floorsheet_first_positive_date"], "2019-10-01")
+        self.assertEqual(sapdbl["earliest_observed_positive_volume_date"], "2019-10-01")
+        self.assertEqual(sapdbl["established_first_executed_trade_date"], "")
         self.assertIn(sapdbl["proposed_first_executed_trade_date"], ("", "2019-10-01"))
 
-    def test_proposals_require_multi_independent_agreement(self):
+    def test_proposals_require_multi_independent_lineage_and_coverage(self):
         for r in self.rows:
             if r["proposed_first_executed_trade_date"]:
                 self.assertGreaterEqual(int(r["independent_agree_lineage_count"]), 2, r["symbol"])
-                self.assertGreaterEqual(r["proposed_first_executed_trade_date"], "2021-01-01", r["symbol"])
-                self.assertEqual(r["coverage_era"], "FULL_TAPE", r["symbol"])
+                self.assertEqual(r["coverage_era"], "MEASURED_COMPLETE_FROM_LIFECYCLE_START", r["symbol"])
+                self.assertEqual(r["coverage_missing_session_files"], "0", r["symbol"])
+                self.assertEqual(r["earlier_independent_observations"], "{}", r["symbol"])
                 self.assertEqual(r["contract_validation"], "PASS", r["symbol"])
                 self.assertEqual(r["session_status"], "verified_open", r["symbol"])
                 for bound in ("classification_trading_start_date", "lifecycle_valid_from"):
                     if r.get(bound):
                         self.assertGreaterEqual(r["proposed_first_executed_trade_date"], r[bound], (r["symbol"], bound))
 
-    def test_independent_source_manifest_pins_inputs(self):
-        path = self.OUT / "independent_source_hash_manifest.csv"
-        self.assertTrue(path.exists())
-        with open(path, newline="") as f:
+    def test_no_unverified_or_derived_lineage_counts_as_independent(self):
+        for r in self.rows:
+            lineages = set(filter(None, r["independent_agree_lineages"].split("|")))
+            self.assertFalse(lineages & {"unverified_lineage", "srijan_nepse_data", "menace_unadjusted"}, r["symbol"])
+            if r["independent_agree_lineage_count"] not in ("", "0"):
+                self.assertTrue(lineages <= p131.KNOWN_INDEPENDENT_LINEAGES, r["symbol"])
+
+    def test_manifests_and_exception_accounting_present(self):
+        self.assertIn("exception_accounting", self.summary)
+        self.assertTrue((self.OUT / "floorsheet_file_exceptions.csv").exists())
+        self.assertTrue((self.OUT / "decision_inputs_manifest.csv").exists())
+        with open(self.OUT / "decision_inputs_manifest.csv", newline="") as f:
+            inputs = {r["path"]: r for r in csv.DictReader(f)}
+        for required in ("security_master/security_master.csv", "calendar/trading_calendar.csv", "evidence/p131_source_lineage_2026-11-30.json"):
+            self.assertIn(required, inputs)
+            self.assertEqual(inputs[required]["status"], "pinned")
+        with open(self.OUT / "independent_source_hash_manifest.csv", newline="") as f:
             rows = list(csv.DictReader(f))
         self.assertEqual(len(rows), self.summary["independent_source_files"])
         kinds = {r["source_kind"] for r in rows}
