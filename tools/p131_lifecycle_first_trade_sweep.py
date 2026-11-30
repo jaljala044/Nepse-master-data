@@ -173,7 +173,7 @@ def scan_nepse_data(targets):
     exc = Counter()
     unknown = Counter()
     session_file_counts = Counter()
-    session_stats = defaultdict(lambda: {"contracts": 0, "volume": Decimal(0), "turnover": Decimal(0), "symbols": set(), "bad_files": 0})
+    session_stats = defaultdict(lambda: {"contracts": 0, "volume": Decimal(0), "turnover": Decimal(0), "symbols": set(), "bad_files": 0, "short_rows": 0, "malformed_rows": 0})
     for path in files:
         fdate = file_date(path)
         rel = path.relative_to(ROOT).as_posix()
@@ -215,11 +215,14 @@ def scan_nepse_data(targets):
             row_count += 1
             if len(row) < 9:
                 exc["short_rows"] += 1
+                session_stats[fdate]["short_rows"] += 1
                 continue
             sym = row[2].strip()
             qty, rate, amount = dec(row[5]), dec(row[6]), dec(row[7])
             st = session_stats[fdate]
             st["contracts"] += 1
+            if qty is None or rate is None or amount is None:
+                st["malformed_rows"] += 1
             if qty is not None and qty > 0 and rate is not None and rate > 0:
                 st["volume"] += qty
                 if amount is not None and amount.is_finite():
@@ -849,7 +852,13 @@ def coverage_measurements(coverage_start, candidate, file_date_set, verified_dat
         if d not in file_date_set:
             continue
         st = session_stats.get(d)
-        if st is not None and st["contracts"] > 0 and st.get("bad_files", 0) == 0:
+        if (
+            st is not None
+            and st["contracts"] > 0
+            and st.get("bad_files", 0) == 0
+            and st.get("short_rows", 0) == 0
+            and st.get("malformed_rows", 0) == 0
+        ):
             valid_contract += 1
         status, _ = reconcile_session(d, session_stats, official_controls)
         if status == "RECONCILED_MATCH":
@@ -960,6 +969,7 @@ def main():
                 tier = "OFFICIAL_SESSION_RECONCILIATION_" + (
                     "MISMATCH" if rec_status == "RECONCILED_MISMATCH"
                     else "PARTIAL" if rec_status == "PARTIAL_CONTROL_MATCH"
+                    else "APPROXIMATE" if rec_status == "DIAGNOSTIC_APPROXIMATE_MATCH"
                     else "UNAVAILABLE"
                 ) + "_REVIEW"
             elif len(agree_lineages) >= 2:
@@ -1188,15 +1198,15 @@ Session status joins `calendar/trading_calendar.csv`; duplicate calendar dates w
 
 Coverage is measured separately per symbol over `[lifecycle_start, candidate]`:
 - **floorsheet file availability** — fraction of denominator sessions with a floorsheet file;
-- **valid contract coverage** — fraction whose session has >0 contract rows (header-only/truncated files do not count);
-- **official session reconciliation** — floorsheet session aggregates (contract count, share volume, turnover, traded securities) reconciled against official NEPSE controls (`official_market_summary_raw` + `market_summary_daily`) within 0.5% per control; `RECONCILED_MATCH` requires all four controls;
-- **historical lifecycle coverage** — complete only when the denominator has zero unresolved dates and every denominator session has file + valid contracts.
+- **valid contract coverage** — fraction whose session has >0 contract rows in structurally clean files (header-only, short-row/truncated, malformed-numeric or schema-mismatch sessions do not count);
+- **official session reconciliation** — floorsheet session aggregates (contract count, share volume, turnover, traded securities) reconciled against official NEPSE controls (`official_market_summary_raw` + `market_summary_daily`). Integer controls (transactions, traded shares, traded securities) must match **exactly**; turnover is a Decimal comparison allowing at most 0.01 NPR (one final 2-dp rounding cent — the documented exchange rounding rule). `RECONCILED_MATCH` requires all four controls present and matching; approximate (<=0.5%) agreement is `DIAGNOSTIC_APPROXIMATE_MATCH` — evidence only, never completeness; sessions without controls are unverifiable and block verified completeness;
+- **historical lifecycle coverage** — complete only when the denominator has zero unresolved dates, every denominator session has a file with valid contracts, and **every** denominator session is `RECONCILED_MATCH` against all four official controls. Missing, partial, approximate or mismatched controls block completeness.
 
 The denominator includes every verified-open session **plus unresolved dates**: non-verified-open calendar rows that are not verified-closed (e.g. `project_accepted_open`, conflicts) and floorsheet file dates absent from the calendar. Unresolved dates can never silently disappear. Header-only, truncated, malformed or unreconciled floorsheets are not proof of complete sessions.
 
 Any staged archive reporting a positive-volume date earlier than the candidate vetoes the proposal when that date is a verified-open session (`EARLIER_INDEPENDENT_POSITIVE_VOLUME_REVIEW`); earlier observations on unresolved/closed/unknown dates are contradictions requiring investigation (`EARLIER_OBSERVATION_UNRESOLVED_SESSION_REVIEW`), never ignored.
 
-A first-execution proposal additionally requires the candidate session to be `RECONCILED_MATCH` against official controls; otherwise the row is `OFFICIAL_SESSION_RECONCILIATION_MISMATCH_REVIEW`, `OFFICIAL_SESSION_RECONCILIATION_PARTIAL_REVIEW` or `OFFICIAL_SESSION_RECONCILIATION_UNAVAILABLE_REVIEW`.
+A first-execution proposal additionally requires the candidate session to be `RECONCILED_MATCH` against official controls; otherwise the row is `OFFICIAL_SESSION_RECONCILIATION_MISMATCH_REVIEW`, `OFFICIAL_SESSION_RECONCILIATION_PARTIAL_REVIEW`, `OFFICIAL_SESSION_RECONCILIATION_APPROXIMATE_REVIEW` or `OFFICIAL_SESSION_RECONCILIATION_UNAVAILABLE_REVIEW`.
 
 Every contract row failing a validation check inside a symbol's earliest positive-volume candidate set is exported verbatim to `contract_exception_ledger.csv` with pipe-joined reason flags (duplicate_contract_id, contract_id_unparseable, contract_id_date_prefix_mismatch, quantity_not_positive_integral, rate_not_positive_finite, amount_arithmetic_mismatch, row_date_mismatch, broker_code_syntax_invalid). The ledger preserves raw field values and source file paths; broker identity is not a ledger reason because effective-dated broker evidence is not staged. A symbol whose candidate set produces any ledger row necessarily fails `contract_validation`.
 
