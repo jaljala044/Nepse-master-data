@@ -1,0 +1,34 @@
+{
+  "kind": "p131_source_lineage_evidence",
+  "stamp": "2026-11-30",
+  "purpose": "Decision-critical upstream-publisher lineage assignments for independent-archive agreement in the P131 lifecycle first-trade sweep. Agreement is counted by distinct upstream publisher lineage, never by repository or file count.",
+  "lineages": {
+    "chukul_historydata": {
+      "sources": ["chukul"],
+      "lineage": "chukul_historydata",
+      "status": "known_independent",
+      "rationale": "Chukul historydata API dump is a distinct upstream publisher (source_registry verification_role=primary_historical)."
+    },
+    "sharesansar_lineage": {
+      "sources": ["sharesansar", "zeuton", "srijan"],
+      "lineage": "sharesansar_lineage",
+      "status": "known_lineage_group",
+      "rationale": "ShareSansar history is the upstream publisher. Project provenance records zeuton as replicating ShareSansar-lineage artifacts, and docs/P41_P45_SESSION_SCOPE_AUDIT.md plus docs/ADMITTED_CONFLICT_FLOORSHEET_ARBITRATION_2026-11-29.md document srijan/zeuton/sharesansar opens as identical shared-lineage data. srijan and zeuton therefore corroborate the ShareSansar lineage but cannot count as independent publishers relative to it or to each other."
+    },
+    "sharehub_nepal": {
+      "sources": ["sharehub_ltp"],
+      "lineage": "sharehub_nepal",
+      "status": "known_independent_ltp_only",
+      "rationale": "ShareHub monthly LTP cache is a distinct publisher surface; LTP-only semantics limit its weight but it is not ShareSansar-lineage."
+    },
+    "menace_unverified": {
+      "sources": ["menace"],
+      "lineage": "unverified_lineage",
+      "status": "unknown_upstream_excluded",
+      "rationale": "menaceXnadin archive upstream lineage is not evidenced in the project record. Unknown upstream lineage must not qualify as independent corroboration; menace rows are still scanned for earlier-observation vetoes but never count toward independent agreement."
+    }
+  },
+  "agreement_rule": "A first-execution proposal requires >=2 distinct KNOWN independent publisher lineages agreeing with the floorsheet first positive-volume date. Lineages marked known_lineage_group count once. unverified_lineage never counts.",
+  "earlier_observation_rule": "Any staged archive reporting a positive-volume date earlier than the floorsheet candidate on a verified-open session vetoes a first-execution proposal regardless of lineage, because it is evidence that earlier trading may exist.",
+  "admitted_records": 0
+}

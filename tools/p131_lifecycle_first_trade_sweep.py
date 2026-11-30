@@ -2,8 +2,11 @@
 """P131 lifecycle first-trade sweep against kaggle_floorsheet/NEPSE_data.
 
 Contract-level first positive-volume date per eligible equity, validated
-against the session calendar and independent staged OHLCV archives. Derived
-evidence only: admitted_records=0, no canonical promotion.
+against the session calendar, lifecycle/security-identity boundaries,
+measured floorsheet session completeness, effective-dated broker identity
+evidence where available, and independent staged OHLCV archives grouped by
+upstream publisher lineage. Derived evidence only: admitted_records=0, no
+canonical promotion.
 """
 from __future__ import annotations
 
@@ -12,8 +15,10 @@ import hashlib
 import io
 import json
 import re
+from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,23 +26,35 @@ OUT = ROOT / "evidence/p131_lifecycle_first_trade_sweep_2026-11-30"
 NEPSE_DATA = ROOT / "data/staging/kaggle_floorsheet/NEPSE_data"
 SECURITY_MASTER = ROOT / "security_master/security_master.csv"
 CALENDAR = ROOT / "calendar/trading_calendar.csv"
+SOURCE_REGISTRY = ROOT / "manifests/source_registry.csv"
+SECURITY_IDENTITY_MASTER = ROOT / "evidence/security_identity_lifecycle_master_2026-11-29.csv"
+LIFECYCLE_EVENTS = ROOT / "evidence/pr469_baseline/nepse_security_lifecycle_events_2026-11-26.csv"
+BROKER_COVERAGE = ROOT / "nepse_historical_validation/broker_coverage_report.csv"
+LINEAGE_EVIDENCE = ROOT / "evidence/p131_source_lineage_2026-11-30.json"
+BROKER_MASTER = ROOT / "security_master/broker_master.csv"
 ARCHIVE_START_FALLBACK = "2014-05-05"
-FULL_TAPE_START = "2021-01-01"
 NPT = timezone(timedelta(hours=5, minutes=45))
 VERIFIED_OPEN = {"verified_open", "verified_exceptional_open"}
-# Independent agreement is counted by upstream publisher lineage, not by
-# repository/file count. Zeuton is treated as ShareSansar-lineage per the
-# project provenance notes; the remaining archives are distinct publishers.
+# Independent agreement is counted by distinct upstream publisher lineage.
+# srijan and zeuton are documented ShareSansar-lineage; menace upstream is
+# unverified and can never corroborate. See p131_source_lineage_2026-11-30.json.
 SOURCE_LINEAGE = {
     "chukul": "chukul_historydata",
-    "srijan": "srijan_nepse_data",
+    "srijan": "sharesansar_lineage",
     "zeuton": "sharesansar_lineage",
-    "menace": "menace_unadjusted",
+    "menace": "unverified_lineage",
     "sharesansar": "sharesansar_lineage",
     "sharehub_ltp": "sharehub_nepal",
 }
+KNOWN_INDEPENDENT_LINEAGES = {"chukul_historydata", "sharesansar_lineage", "sharehub_nepal"}
 CONTRACT_DATE_RE = re.compile(r"^(20\d{2})(\d{2})(\d{2})")
-NPT_NOTE = "Asia/Kathmandu"
+EXPECTED_HEADER = ["#", "transact. no.", "symbol", "buyer", "seller", "quantity", "rate", "amount", "date"]
+# NEPSE floorsheet publishes Amount = Quantity x Rate. Decimals are exact in
+# the staged tape (observed residual 0.0); a 0.01 NPR bound covers 2-dp
+# exchange rounding only. Quantities must be positive integers.
+AMOUNT_TOLERANCE = Decimal("0.01")
+BROKER_CODE_MIN = 1
+BROKER_CODE_MAX = 999
 
 
 def sha256_bytes(b: bytes) -> str:
@@ -52,150 +69,317 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def fnum(s):
+def dec(s):
+    """Parse a finite Decimal from exchange text; None on malformed input."""
     try:
-        return float(str(s).replace(",", "").replace('"', "").strip())
-    except Exception:
+        t = str(s).replace(",", "").replace('"', "").strip()
+        if t == "":
+            return None
+        d = Decimal(t)
+        return d if d.is_finite() else None
+    except (InvalidOperation, ValueError):
         return None
+
+
+def fnum(s):
+    d = dec(s)
+    return float(d) if d is not None else None
 
 
 def file_date(path: Path) -> str:
     m = re.search(r"(20\d{2})[-_](\d{2})[-_](\d{2})", path.name)
-    if m:
-        return "-".join(m.groups())
-    m = re.search(r"(20\d{2})/(\d{2})/(\d{2})", str(path))
-    if m:
-        return "-".join(m.groups())
-    return ""
+    if not m:
+        m = re.search(r"(20\d{2})/(\d{2})/(\d{2})", str(path))
+    if not m:
+        return ""
+    try:
+        return datetime.strptime("-".join(m.groups()), "%Y-%m-%d").date().isoformat()
+    except ValueError:
+        return ""
 
 
-def load_targets():
+def read_target_rows(path: Path):
+    """Return (header, rows) for a floorsheet file; rows are raw lists."""
+    raw = path.read_bytes()
+    text = raw.decode("utf-8-sig")
+    rdr = csv.reader(io.StringIO(text))
+    try:
+        header = next(rdr)
+    except StopIteration:
+        header = []
+    return header, list(rdr), raw
+
+
+def load_security_master():
     rows = list(csv.DictReader(open(SECURITY_MASTER, newline="", encoding="utf-8-sig")))
-    return {r["symbol"]: r for r in rows if r.get("instrument_type") == "equity"}
+    targets = {r["symbol"]: r for r in rows if r.get("instrument_type") == "equity"}
+    issues = defaultdict(list)
+    sid_to_syms = defaultdict(list)
+    isin_to_syms = defaultdict(list)
+    for r in rows:
+        sid_to_syms[r.get("security_id", "")].append(r["symbol"])
+        isin_to_syms[r.get("isin", "")].append(r["symbol"])
+    dup_sids = {k for k, v in sid_to_syms.items() if k and len(set(v)) > 1}
+    dup_isins = {k for k, v in isin_to_syms.items() if k and len(set(v)) > 1}
+    for sym, r in targets.items():
+        if r.get("security_id", "") in dup_sids:
+            issues[sym].append("duplicate_security_id")
+        if r.get("isin", "") in dup_isins:
+            issues[sym].append("duplicate_isin")
+        vf, vt = r.get("lifecycle_valid_from", ""), r.get("lifecycle_valid_to", "")
+        if vf and vt and vt < vf:
+            issues[sym].append("lifecycle_interval_inverted")
+        cs = r.get("classification_trading_start_date", "")
+        if cs and vt and cs > vt:
+            issues[sym].append("classification_start_after_valid_to")
+    return targets, issues
 
 
 def load_calendar():
-    return {r["date"]: r.get("status", "") for r in csv.DictReader(open(CALENDAR, newline="", encoding="utf-8-sig"))}
+    status = {}
+    conflicts = set()
+    invalid = 0
+    by_date = defaultdict(set)
+    for r in csv.DictReader(open(CALENDAR, newline="", encoding="utf-8-sig")):
+        d = r.get("date", "")
+        try:
+            datetime.strptime(d, "%Y-%m-%d")
+        except ValueError:
+            invalid += 1
+            continue
+        by_date[d].add(r.get("status", ""))
+    for d, sts in by_date.items():
+        if len(sts) > 1:
+            conflicts.add(d)
+            status[d] = "calendar_conflict"
+        else:
+            status[d] = next(iter(sts))
+    return status, conflicts, {"invalid_date_rows": invalid, "conflict_dates": len(conflicts)}
 
 
-def scan_nepse_data(targets, calendar):
-    files = sorted(p for p in NEPSE_DATA.rglob("*.csv") if p.is_file())
-    found = {}
-    seen_any = {}
-    seen_zero_first = {}
+def scan_nepse_data(targets):
+    files = sorted(
+        (p for p in NEPSE_DATA.rglob("*.csv") if p.is_file()),
+        key=lambda p: (file_date(p) or "9999-99-99", str(p)),
+    )
+    best = {}
+    row_dates = defaultdict(set)
+    pos_dates = defaultdict(set)
     manifest = []
-    unknown_symbols = Counter()
+    file_exceptions = []
+    exc = Counter()
+    unknown = Counter()
+    session_file_counts = Counter()
     for path in files:
         fdate = file_date(path)
+        rel = path.relative_to(ROOT).as_posix()
+        if not fdate:
+            exc["invalid_trade_date_files"] += 1
+            file_exceptions.append({"path": rel, "exception": "invalid_or_missing_trade_date"})
+            continue
         try:
             raw = path.read_bytes()
-        except OSError:
+        except OSError as e:
+            exc["unreadable_files"] += 1
+            file_exceptions.append({"path": rel, "exception": f"unreadable:{e}"})
             continue
         digest = sha256_bytes(raw)
-        text = raw.decode("utf-8-sig", errors="replace")
+        try:
+            text = raw.decode("utf-8-sig")
+        except UnicodeDecodeError as e:
+            exc["decode_error_files"] += 1
+            file_exceptions.append({"path": rel, "exception": f"decode_error:{e}"})
+            continue
         rdr = csv.reader(io.StringIO(text))
-        row_count = 0
-        target_hit = set()
-        day_pos = defaultdict(list)
-        day_seen = defaultdict(int)
-        day_bad = defaultdict(int)
         try:
             header = next(rdr)
         except StopIteration:
             header = []
+        norm = [h.strip().lower() for h in header[:9]]
+        schema_ok = norm == EXPECTED_HEADER
+        if not schema_ok:
+            exc["schema_exception_files"] += 1
+            file_exceptions.append({"path": rel, "trade_date": fdate, "exception": "unexpected_header"})
+        row_count = 0
+        target_hit = set()
+        day_pos = defaultdict(list)
+        day_seen = Counter()
+        day_nonpos = Counter()
+        day_malformed = Counter()
         for row in rdr:
             row_count += 1
             if len(row) < 9:
+                exc["short_rows"] += 1
                 continue
             sym = row[2].strip()
             if sym not in targets:
                 if sym:
-                    unknown_symbols[sym] += 1
+                    unknown[sym] += 1
                 continue
             target_hit.add(sym)
-            if sym in found:
-                continue
-            qty = fnum(row[5])
-            rate = fnum(row[6])
-            amount = fnum(row[7])
-            contract = row[1].strip()
-            row_date = row[8].strip()[:10]
+            row_dates[sym].add(fdate)
             day_seen[sym] += 1
-            if qty is not None and qty > 0 and rate is not None and rate > 0:
+            qty, rate, amount = dec(row[5]), dec(row[6]), dec(row[7])
+            malformed = qty is None or rate is None or amount is None
+            if malformed:
+                day_malformed[sym] += 1
+                exc["malformed_numeric_target_rows"] += 1
+            if qty is not None and rate is not None and qty > 0 and rate > 0:
                 day_pos[sym].append({
-                    "contract": contract, "qty": qty, "rate": rate,
-                    "amount": amount, "row_date": row_date,
+                    "contract": row[1].strip(), "qty": qty, "rate": rate,
+                    "amount": amount, "row_date": row[8].strip()[:10],
                     "buyer": row[3].strip(), "seller": row[4].strip(),
                 })
+                pos_dates[sym].add(fdate)
             else:
-                day_bad[sym] += 1
+                day_nonpos[sym] += 1
+                exc["nonpositive_or_invalid_target_rows"] += 1
         for sym, rows in day_pos.items():
-            if sym in found:
-                continue
-            found[sym] = {
-                "date": fdate, "file": path.relative_to(ROOT).as_posix(),
-                "sha256": digest, "contracts": rows,
-                "seen_rows": day_seen.get(sym, 0), "nonpositive_rows": day_bad.get(sym, 0),
-            }
-        for sym in day_seen:
-            if sym not in found and sym not in seen_any:
-                seen_any[sym] = fdate
-            if sym not in found and sym not in day_pos and sym not in seen_zero_first:
-                seen_zero_first[sym] = fdate
+            cur = best.get(sym)
+            info = {"path": rel, "sha256": digest}
+            if cur is None or fdate < cur["date"]:
+                best[sym] = {
+                    "date": fdate, "files": [info], "contracts": list(rows),
+                    "seen_rows": day_seen[sym], "nonpositive_rows": day_nonpos[sym] + day_malformed[sym],
+                    "malformed_rows": day_malformed[sym],
+                }
+            elif fdate == cur["date"]:
+                cur["contracts"].extend(rows)
+                cur["files"].append(info)
+                cur["seen_rows"] += day_seen[sym]
+                cur["nonpositive_rows"] += day_nonpos[sym] + day_malformed[sym]
+                cur["malformed_rows"] += day_malformed[sym]
         manifest.append({
-            "path": path.relative_to(ROOT).as_posix(), "sha256": digest,
-            "bytes": len(raw), "data_rows": row_count,
-            "target_symbols": len(target_hit), "trade_date": fdate,
+            "path": rel, "sha256": digest, "bytes": len(raw),
+            "data_rows": row_count, "target_symbols": len(target_hit),
+            "trade_date": fdate, "schema_ok": schema_ok,
         })
-        if len(manifest) % 200 == 0:
-            print(f"scanned {len(manifest)} files found={len(found)}/{len(targets)}", flush=True)
-        if len(found) == len(targets):
-            break
-    return found, seen_any, seen_zero_first, manifest, unknown_symbols
+        session_file_counts[fdate] += 1
+        if len(manifest) % 400 == 0:
+            print(f"scanned {len(manifest)} files candidates={len(best)}/{len(targets)}", flush=True)
+    found = {}
+    for sym, b in best.items():
+        found[sym] = {
+            "date": b["date"], "files": b["files"], "contracts": b["contracts"],
+            "seen_rows": b["seen_rows"], "nonpositive_rows": b["nonpositive_rows"],
+            "malformed_rows": b["malformed_rows"],
+        }
+    seen_any = {s: min(ds) for s, ds in row_dates.items()}
+    seen_zero_first = {s: min(row_dates[s] - pos_dates[s]) for s in row_dates if row_dates[s] - pos_dates[s]}
+    exc["multi_file_sessions"] = sum(1 for c in session_file_counts.values() if c > 1)
+    return found, seen_any, seen_zero_first, manifest, unknown, exc, file_exceptions, session_file_counts
 
 
-def broker_id_ok(s):
+def broker_code_syntax_ok(s) -> bool:
+    """Syntax-only broker code check: positive integer in the observed code range."""
     t = str(s).strip()
     if not re.fullmatch(r"\d+(?:\.0+)?", t):
         return False
     try:
-        n = float(t)
-    except Exception:
+        n = Decimal(t)
+    except InvalidOperation:
         return False
-    return n.is_integer() and 1 <= int(n) <= 999
+    return n == n.to_integral_value() and BROKER_CODE_MIN <= int(n) <= BROKER_CODE_MAX
 
 
-def validate_first_set(rec: dict, calendar_status: str) -> dict:
+def load_broker_master():
+    """Effective-dated broker identity evidence, if staged. Returns set of
+    (broker_code, date) verified pairs or None when unavailable."""
+    if not BROKER_MASTER.exists():
+        return None
+    verified = set()
+    with open(BROKER_MASTER, newline="", encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            code = (r.get("broker_id") or r.get("broker_code") or "").strip()
+            vf = (r.get("effective_from") or r.get("valid_from") or "")[:10]
+            vt = (r.get("effective_to") or r.get("valid_to") or "")[:10]
+            verified.add((code, vf, vt))
+    return verified
+
+
+def broker_identity_verified(buyer, seller, day, broker_verified):
+    if broker_verified is None:
+        return False
+    for code in (buyer, seller):
+        t = str(code).strip()
+        if not re.fullmatch(r"\d+(?:\.0+)?", t):
+            return False
+        base = re.sub(r"\.0+$", "", t)
+        ok = any(
+            c == base and (not vf or vf <= day) and (not vt or day <= vt)
+            for c, vf, vt in broker_verified
+        )
+        if not ok:
+            return False
+    return True
+
+
+def validate_first_set(rec: dict, calendar_status: str, broker_verified=None) -> dict:
     rows = rec["contracts"]
-    ids = [re.sub(r"\.0+$", "", str(r["contract"])) for r in rows]
+    ids = []
+    for r in rows:
+        cid = str(r["contract"])
+        cid = re.sub(r"\.0+$", "", cid.split(".")[0] if "." in cid else cid)
+        ids.append(cid)
     id_dates = [CONTRACT_DATE_RE.match(i) for i in ids]
     prefix_ok = sum(1 for m in id_dates if m and "-".join(m.groups()) == rec["date"])
     uniq = len(set(ids)) == len(ids)
-    qty_pos = sum(1 for r in rows if r["qty"] and r["qty"] > 0)
-    rate_pos = sum(1 for r in rows if r["rate"] and r["rate"] > 0)
-    amt_ok = sum(1 for r in rows if r["amount"] is not None and abs(r["amount"] - r["qty"] * r["rate"]) <= max(1.0, 0.01 * abs(r["amount"] or 1)))
-    row_date_ok = sum(1 for r in rows if r["row_date"] == rec["date"])
-    broker_ok = sum(1 for r in rows if broker_id_ok(r["buyer"]) and broker_id_ok(r["seller"]))
-    rates = [r["rate"] for r in rows if r["rate"]]
-    qtys = [r["qty"] for r in rows if r["qty"]]
+    dup_ids = len(ids) - len(set(ids))
+    qty_pos = rate_pos = amt_ok = row_date_ok = broker_syn = broker_id = 0
+    prices = []
+    volume = Decimal(0)
+    turnover = Decimal(0)
+    for r in rows:
+        qty, rate, amount = dec(r.get("qty")), dec(r.get("rate")), dec(r.get("amount"))
+        qty_int = qty is not None and qty == qty.to_integral_value() and qty > 0
+        rate_ok = rate is not None and rate.is_finite() and rate > 0
+        amt_ok_row = (
+            amount is not None and amount.is_finite()
+            and qty is not None and rate is not None
+            and abs(amount - qty * rate) <= AMOUNT_TOLERANCE
+        )
+        qty_pos += 1 if qty_int else 0
+        rate_pos += 1 if rate_ok else 0
+        amt_ok += 1 if amt_ok_row else 0
+        row_date_ok += 1 if str(r.get("row_date", ""))[:10] == rec["date"] else 0
+        bsyn = broker_code_syntax_ok(r.get("buyer")) and broker_code_syntax_ok(r.get("seller"))
+        broker_syn += 1 if bsyn else 0
+        broker_id += 1 if broker_identity_verified(r.get("buyer"), r.get("seller"), rec["date"], broker_verified) else 0
+        if rate is not None and rate > 0:
+            prices.append(rate)
+        if qty_int:
+            volume += qty
+        if amount is not None and amount.is_finite():
+            turnover += amount
+    rates = prices
     return {
         "contracts": len(rows),
         "unique_contract_ids": uniq,
+        "duplicate_contract_id_rows": dup_ids,
         "contract_id_date_prefix_rows": prefix_ok,
-        "qty_positive_rows": qty_pos,
-        "rate_positive_rows": rate_pos,
+        "qty_positive_integral_rows": qty_pos,
+        "rate_positive_finite_rows": rate_pos,
         "amount_arithmetic_rows": amt_ok,
         "row_date_match_rows": row_date_ok,
-        "broker_id_rows": broker_ok,
+        "broker_syntax_rows": broker_syn,
+        "broker_identity_verified_rows": broker_id,
         "nonpositive_rows_same_day": rec.get("nonpositive_rows", 0),
+        "malformed_rows_same_day": rec.get("malformed_rows", 0),
         "seen_rows_same_day": rec.get("seen_rows", 0),
         "price_min": min(rates) if rates else "",
         "price_max": max(rates) if rates else "",
-        "volume": sum(qtys) if qtys else "",
-        "turnover": round(sum(r["amount"] or 0 for r in rows), 2),
+        "volume": int(volume) if volume == volume.to_integral_value() else str(volume),
+        "turnover": float(turnover.quantize(Decimal("0.01"))) if turnover else 0.0,
         "session_status": calendar_status,
         "session_verified_open": calendar_status in VERIFIED_OPEN,
-        "validation_pass": bool(rows) and uniq and prefix_ok == len(rows) and qty_pos == len(rows) and rate_pos == len(rows) and amt_ok == len(rows) and row_date_ok == len(rows) and broker_ok == len(rows),
+        "broker_identity_status": (
+            "EFFECTIVE_DATED_VERIFIED" if broker_verified is not None and broker_id == len(rows)
+            else "SYNTAX_ONLY_UNVERIFIED" if broker_verified is None
+            else "PARTIAL_OR_UNVERIFIED"
+        ),
+        "validation_pass": bool(rows) and uniq and prefix_ok == len(rows)
+        and qty_pos == len(rows) and rate_pos == len(rows) and amt_ok == len(rows)
+        and row_date_ok == len(rows) and broker_syn == len(rows),
     }
 
 
@@ -204,17 +388,34 @@ def first_pos_from_pairs(pairs):
     return min(pos) if pos else ""
 
 
+def _hash_add(ind_manifest, path, kind, symbol=""):
+    try:
+        raw = path.read_bytes()
+    except OSError:
+        return None
+    ind_manifest.append({
+        "path": path.relative_to(ROOT).as_posix(), "sha256": sha256_bytes(raw),
+        "bytes": len(raw), "source_kind": kind, "symbol": symbol,
+    })
+    return raw
+
+
 def independent_first_dates(targets):
     out = {s: {} for s in targets}
-    # chukul historydata JSON
+    ind_manifest = []
+    exc = Counter()
     cdir = ROOT / "data/staging/chukul_historydata"
     if cdir.is_dir():
         for sym in targets:
             p = cdir / f"{sym}.json"
             if not p.exists():
                 continue
+            raw = _hash_add(ind_manifest, p, "chukul_historydata", sym)
+            if raw is None:
+                exc["chukul_unreadable"] += 1
+                continue
             try:
-                d = json.loads(p.read_text())
+                d = json.loads(raw.decode("utf-8"))
                 pairs = []
                 for ts, v in zip(d.get("t", []), d.get("vol", [])):
                     day = datetime.fromtimestamp(ts, tz=NPT).date().isoformat()
@@ -223,87 +424,123 @@ def independent_first_dates(targets):
                 if fd:
                     out[sym]["chukul"] = fd
             except Exception:
-                continue
-    # srijan daily
+                exc["chukul_malformed"] += 1
     sdir = ROOT / "data/staging/srijan_nepse_data/daily"
     if sdir.is_dir():
         pairs_by_sym = defaultdict(list)
         for p in sorted(sdir.glob("*/*.csv")):
-            try:
-                with open(p, newline="", encoding="utf-8-sig") as f:
-                    for r in csv.DictReader(f):
-                        sym = r.get("symbol")
-                        if sym in targets:
-                            pairs_by_sym[sym].append((r.get("date", "")[:10], r.get("volume")))
-            except Exception:
+            raw = _hash_add(ind_manifest, p, "srijan_daily", "")
+            if raw is None:
+                exc["srijan_unreadable"] += 1
                 continue
+            try:
+                rdr = csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))
+                if not rdr.fieldnames or "symbol" not in rdr.fieldnames or "date" not in rdr.fieldnames:
+                    exc["srijan_schema"] += 1
+                    continue
+                for r in rdr:
+                    sym = r.get("symbol")
+                    if sym in targets:
+                        pairs_by_sym[sym].append((r.get("date", "")[:10], r.get("volume")))
+            except Exception:
+                exc["srijan_malformed"] += 1
         for sym, pairs in pairs_by_sym.items():
             fd = first_pos_from_pairs(pairs)
             if fd:
                 out[sym]["srijan"] = fd
-    # zeuton
     zp = ROOT / "data/staging/zeuton/nepse_prices.csv"
     if zp.exists():
-        best = {}
-        with open(zp, newline="", encoding="utf-8-sig") as f:
-            for r in csv.DictReader(f):
-                sym = r.get("symbol")
-                if sym not in targets:
-                    continue
-                d = r.get("date", "")[:10]
-                v = r.get("volume")
-                if not d or v is None or float(v or 0) <= 0:
-                    continue
-                if sym not in best or d < best[sym]:
-                    best[sym] = d
-        for sym, fd in best.items():
-            out[sym]["zeuton"] = fd
-    # menace unadjusted
+        raw = _hash_add(ind_manifest, zp, "zeuton_nepse_prices", "")
+        if raw is not None:
+            best = {}
+            try:
+                rdr = csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))
+                if not rdr.fieldnames or "symbol" not in rdr.fieldnames or "date" not in rdr.fieldnames:
+                    exc["zeuton_schema"] += 1
+                else:
+                    for r in rdr:
+                        sym = r.get("symbol")
+                        if sym not in targets:
+                            continue
+                        d = r.get("date", "")[:10]
+                        v = r.get("volume")
+                        try:
+                            vv = float(v) if v is not None else 0.0
+                        except (TypeError, ValueError):
+                            exc["zeuton_malformed_values"] += 1
+                            continue
+                        if not d or vv <= 0:
+                            continue
+                        if sym not in best or d < best[sym]:
+                            best[sym] = d
+            except Exception:
+                exc["zeuton_malformed"] += 1
+            for sym, fd in best.items():
+                out[sym]["zeuton"] = fd
     mdir = ROOT / "data/staging/menace"
     if mdir.is_dir():
         for p in sorted(mdir.glob("*_unadjusted.csv")):
             sym = p.name.split("_unadjusted.csv")[0]
             if sym not in targets:
                 continue
+            raw = _hash_add(ind_manifest, p, "menace_unadjusted", sym)
+            if raw is None:
+                exc["menace_unreadable"] += 1
+                continue
             pairs = []
             try:
-                with open(p, newline="", encoding="utf-8-sig") as f:
-                    for r in csv.DictReader(f):
-                        pairs.append((r.get("time", "")[:10], r.get("volume")))
+                rdr = csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))
+                if not rdr.fieldnames or "time" not in rdr.fieldnames:
+                    exc["menace_schema"] += 1
+                    continue
+                for r in rdr:
+                    pairs.append((r.get("time", "")[:10], r.get("volume")))
             except Exception:
+                exc["menace_malformed"] += 1
                 continue
             fd = first_pos_from_pairs(pairs)
             if fd:
                 out[sym]["menace"] = fd
-    # sharesansar history JSON
     sdir = ROOT / "data/staging/sharesansar_history"
     if sdir.is_dir():
         for sym in targets:
             p = sdir / f"{sym}.json"
             if not p.exists():
                 continue
+            raw = _hash_add(ind_manifest, p, "sharesansar_history", sym)
+            if raw is None:
+                exc["sharesansar_unreadable"] += 1
+                continue
             try:
-                d = json.loads(p.read_text())
+                d = json.loads(raw.decode("utf-8"))
                 cols = d.get("cols", [])
                 vi = cols.index("vol") if "vol" in cols else None
                 di = cols.index("d") if "d" in cols else 0
                 pos_dates = []
                 for row in d.get("rows", []):
-                    if vi is not None and row[vi] and float(row[vi]) > 0:
-                        pos_dates.append(str(row[di])[:10])
+                    if vi is not None and row[vi]:
+                        try:
+                            if float(row[vi]) > 0:
+                                pos_dates.append(str(row[di])[:10])
+                        except (TypeError, ValueError):
+                            exc["sharesansar_malformed_values"] += 1
                 if pos_dates:
                     out[sym]["sharesansar"] = min(pos_dates)
             except Exception:
-                continue
-    # sharehub monthly ltp cache
+                exc["sharesansar_malformed"] += 1
     hdir = ROOT / "data/staging/sharehub_ltp_cache"
     if hdir.is_dir():
         wanted = set(targets)
         candidates = defaultdict(set)
         for mp in sorted(hdir.glob("*.json")):
+            raw = _hash_add(ind_manifest, mp, "sharehub_ltp_cache", "")
+            if raw is None:
+                exc["sharehub_unreadable"] += 1
+                continue
             try:
-                d = json.loads(mp.read_text())
+                d = json.loads(raw.decode("utf-8"))
             except Exception:
+                exc["sharehub_malformed"] += 1
                 continue
             dates = d.get("dates", [])
             series = d.get("series") or {}
@@ -311,117 +548,147 @@ def independent_first_dates(targets):
                 for entry in series.get(sym, []):
                     try:
                         idx, vol = int(entry[0]), entry[2]
+                        vv = float(vol)
                     except Exception:
+                        exc["sharehub_malformed_values"] += 1
                         continue
-                    if vol and float(vol) > 0 and 0 <= idx < len(dates):
+                    if vv > 0 and 0 <= idx < len(dates):
                         candidates[sym].add(dates[idx])
         for sym, ds in candidates.items():
             out[sym]["sharehub_ltp"] = min(ds)
-    return out
+    return out, ind_manifest, exc
 
 
-def pin_independent_sources(targets):
+def pin_decision_inputs():
     rows = []
 
-    def add(path, kind, symbol=""):
+    def add(path, kind):
         try:
             st = path.stat()
         except OSError:
+            rows.append({"path": path.relative_to(ROOT).as_posix(), "sha256": "", "bytes": 0, "input_kind": kind, "status": "missing"})
             return
         rows.append({
-            "path": path.relative_to(ROOT).as_posix(),
-            "sha256": sha256_file(path), "bytes": st.st_size,
-            "source_kind": kind, "symbol": symbol,
+            "path": path.relative_to(ROOT).as_posix(), "sha256": sha256_file(path),
+            "bytes": st.st_size, "input_kind": kind, "status": "pinned",
         })
 
-    cdir = ROOT / "data/staging/chukul_historydata"
-    if cdir.is_dir():
-        for sym in targets:
-            p = cdir / f"{sym}.json"
-            if p.exists():
-                add(p, "chukul_historydata", sym)
-    sdir = ROOT / "data/staging/srijan_nepse_data/daily"
-    if sdir.is_dir():
-        for p in sorted(sdir.glob("*/*.csv")):
-            add(p, "srijan_daily", "")
-    zp = ROOT / "data/staging/zeuton/nepse_prices.csv"
-    if zp.exists():
-        add(zp, "zeuton_nepse_prices", "")
-    mdir = ROOT / "data/staging/menace"
-    if mdir.is_dir():
-        for p in sorted(mdir.glob("*_unadjusted.csv")):
-            sym = p.name.split("_unadjusted.csv")[0]
-            if sym in targets:
-                add(p, "menace_unadjusted", sym)
-    sdir = ROOT / "data/staging/sharesansar_history"
-    if sdir.is_dir():
-        for sym in targets:
-            p = sdir / f"{sym}.json"
-            if p.exists():
-                add(p, "sharesansar_history", sym)
-    hdir = ROOT / "data/staging/sharehub_ltp_cache"
-    if hdir.is_dir():
-        for p in sorted(hdir.glob("*.json")):
-            add(p, "sharehub_ltp_cache", "")
+    add(SECURITY_MASTER, "security_master")
+    add(CALENDAR, "trading_calendar")
+    add(SOURCE_REGISTRY, "source_lineage_registry")
+    add(LINEAGE_EVIDENCE, "source_lineage_evidence")
+    add(SECURITY_IDENTITY_MASTER, "security_identity_lifecycle_master")
+    add(LIFECYCLE_EVENTS, "lifecycle_events")
+    add(BROKER_COVERAGE, "broker_coverage_report")
+    add(Path(__file__).resolve(), "sweep_code")
+    add(ROOT / "test_p131_lifecycle_first_trade_sweep.py", "sweep_regression_tests")
     return rows
 
 
-def archive_start(files):
-    dates = [file_date(p) for p in files]
-    return min(d for d in dates if d) if dates else ARCHIVE_START_FALLBACK
+def credible_earlier_observations(ind_dates, candidate, calendar_status):
+    earlier = {}
+    nonverified = {}
+    for src, d in ind_dates.items():
+        if not d or not candidate or d >= candidate:
+            continue
+        st = calendar_status.get(d, "")
+        if st in VERIFIED_OPEN:
+            earlier[src] = d
+        else:
+            nonverified[src] = d
+    return earlier, nonverified
+
+
+def coverage_for(sym_meta, candidate, coverage_start, file_date_set, verified_dates):
+    """Measured completeness: every verified-open session in
+    [coverage_start, candidate] must have a floorsheet file."""
+    lo = bisect_left(verified_dates, coverage_start)
+    hi = bisect_right(verified_dates, candidate)
+    window = verified_dates[lo:hi]
+    missing = [d for d in window if d not in file_date_set]
+    return {
+        "coverage_start": coverage_start,
+        "window_sessions": len(window),
+        "missing_session_files": len(missing),
+        "missing_session_dates": missing[:20],
+        "coverage_complete": len(missing) == 0 and candidate in file_date_set,
+    }
+
+
+def applicable_lifecycle_start(meta):
+    starts = [d for d in (meta.get("classification_trading_start_date", ""), meta.get("lifecycle_valid_from", "")) if d]
+    return max(starts) if starts else ""
+
+
+def archive_start(manifest):
+    dates = [m["trade_date"] for m in manifest if m.get("trade_date")]
+    return min(dates) if dates else ARCHIVE_START_FALLBACK
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    targets = load_targets()
-    calendar = load_calendar()
-    found, seen_any, seen_zero_first, manifest, unknown = scan_nepse_data(targets, calendar)
-    ind = independent_first_dates(targets)
-    ind_manifest = pin_independent_sources(targets)
-    files = sorted(p for p in NEPSE_DATA.rglob("*.csv") if p.is_file())
-    astart = archive_start(files)
+    targets, identity_issues = load_security_master()
+    calendar, calendar_conflicts, cal_stats = load_calendar()
+    broker_verified = load_broker_master()
+    found, seen_any, seen_zero_first, manifest, unknown, exc, file_exceptions, session_file_counts = scan_nepse_data(targets)
+    ind, ind_manifest, ind_exc = independent_first_dates(targets)
+    decision_inputs = pin_decision_inputs()
+    astart = archive_start(manifest)
+    file_date_set = {m["trade_date"] for m in manifest if m.get("trade_date")}
+    verified_dates = sorted(d for d, s in calendar.items() if s in VERIFIED_OPEN)
 
     rows = []
     for sym in sorted(targets):
         meta = targets[sym]
         rec = found.get(sym)
         ind_dates = ind.get(sym, {})
-        ind_vals = list(ind_dates.values())
+        ind_vals = [v for v in ind_dates.values() if v]
         earliest_ind = min(ind_vals) if ind_vals else ""
-        agree = [k for k, v in ind_dates.items() if rec and v == rec["date"]]
-        agree_lineages = sorted({SOURCE_LINEAGE.get(k, k) for k in agree})
-        coverage_era = ""
-        archive_boundary = False
+        issues = identity_issues.get(sym, [])
         if rec:
-            coverage_era = "FULL_TAPE" if rec["date"] >= FULL_TAPE_START else "PARTIAL_ERA_PRE2021"
-            archive_boundary = rec["date"] == astart
-        if rec:
-            stats = validate_first_set(rec, calendar.get(rec["date"], ""))
-            lt = lambda d: bool(d) and d < astart
-            boundary = rec["date"] == astart and (lt(earliest_ind) or lt(meta.get("classification_trading_start_date")) or lt(meta.get("lifecycle_valid_from")))
-            class_start = meta.get("classification_trading_start_date") or ""
-            valid_from = meta.get("lifecycle_valid_from") or ""
-            valid_to = meta.get("lifecycle_valid_to") or ""
-            identity_ok = (
-                (not class_start or rec["date"] >= class_start)
-                and (not valid_from or rec["date"] >= valid_from)
-                and (not valid_to or rec["date"] <= valid_to)
+            stats = validate_first_set(rec, calendar.get(rec["date"], ""), broker_verified)
+            candidate = rec["date"]
+            earlier, earlier_nonverified = credible_earlier_observations(ind_dates, candidate, calendar)
+            life_start = applicable_lifecycle_start(meta)
+            coverage_start = life_start or astart
+            cov = coverage_for(sym, candidate, coverage_start, file_date_set, verified_dates)
+            coverage_era = "MEASURED_COMPLETE_FROM_LIFECYCLE_START" if cov["coverage_complete"] else "MEASURED_INCOMPLETE_HISTORICAL_COVERAGE"
+            archive_boundary = candidate == astart and ((life_start and life_start < astart) or (earliest_ind and earliest_ind < astart))
+            agree = [k for k, v in ind_dates.items() if v == candidate]
+            agree_lineages = sorted({
+                SOURCE_LINEAGE.get(k) for k in agree
+                if SOURCE_LINEAGE.get(k) in KNOWN_INDEPENDENT_LINEAGES
+            })
+            agree_known_sources = sorted(k for k in agree if SOURCE_LINEAGE.get(k) in KNOWN_INDEPENDENT_LINEAGES)
+            identity_ok = not issues
+            class_start = meta.get("classification_trading_start_date", "") or ""
+            valid_from = meta.get("lifecycle_valid_from", "") or ""
+            valid_to = meta.get("lifecycle_valid_to", "") or ""
+            boundary_ok = (
+                (not class_start or candidate >= class_start)
+                and (not valid_from or candidate >= valid_from)
+                and (not valid_to or candidate <= valid_to)
             )
             if not stats["validation_pass"]:
                 tier = "FLOORSHEET_CONTRACT_VALIDATION_FAIL"
-            elif boundary:
-                tier = "PRE_ARCHIVE_BOUNDARY_NOT_FIRST_TRADE"
-            elif not identity_ok:
-                tier = "LIFECYCLE_IDENTITY_BOUNDARY_REVIEW"
             elif not stats["session_verified_open"]:
                 tier = "NON_VERIFIED_SESSION_REVIEW"
+            elif not identity_ok or not boundary_ok:
+                tier = "LIFECYCLE_IDENTITY_BOUNDARY_REVIEW"
+            elif archive_boundary:
+                tier = "PRE_ARCHIVE_BOUNDARY_NOT_FIRST_TRADE"
+            elif earlier:
+                tier = "EARLIER_INDEPENDENT_POSITIVE_VOLUME_REVIEW"
+            elif not cov["coverage_complete"]:
+                tier = "HISTORICAL_COVERAGE_INCOMPLETE_REVIEW"
             elif len(agree_lineages) >= 2:
-                tier = "MULTI_INDEPENDENT_ARCHIVE_AGREE_FIRST_TRADE_CANDIDATE" if rec["date"] >= FULL_TAPE_START else "MULTI_INDEPENDENT_PRE_FULL_TAPE_ERA_REVIEW"
+                tier = "MULTI_INDEPENDENT_ARCHIVE_AGREE_FIRST_TRADE_CANDIDATE"
             elif len(agree_lineages) == 1:
                 tier = "SINGLE_INDEPENDENT_AGREE_REVIEW"
             else:
                 tier = "FLOORSHEET_ONLY_REVIEW"
-            proposed = rec["date"] if tier == "MULTI_INDEPENDENT_ARCHIVE_AGREE_FIRST_TRADE_CANDIDATE" else ""
+            proposed = candidate if tier == "MULTI_INDEPENDENT_ARCHIVE_AGREE_FIRST_TRADE_CANDIDATE" else ""
+            file_list = "|".join(f["path"] for f in rec["files"])
             rows.append({
                 "symbol": sym, "security_id": meta.get("security_id", ""), "isin": meta.get("isin", ""),
                 "instrument_type": meta.get("instrument_type", ""),
@@ -429,17 +696,32 @@ def main():
                 "lifecycle_valid_from": meta.get("lifecycle_valid_from", ""),
                 "classification_trading_start_date": meta.get("classification_trading_start_date", ""),
                 "lifecycle_evidence_status": meta.get("lifecycle_evidence_status", ""),
-                "floorsheet_first_positive_date": rec["date"],
-                "floorsheet_file": rec["file"], "floorsheet_sha256": rec["sha256"],
+                "earliest_observed_positive_volume_date": candidate,
+                "floorsheet_first_positive_date": candidate,
+                "established_first_executed_trade_date": "",
+                "floorsheet_file": rec["files"][0]["path"] if rec["files"] else "",
+                "floorsheet_sha256": rec["files"][0]["sha256"] if rec["files"] else "",
+                "floorsheet_files": file_list, "candidate_session_file_count": session_file_counts.get(candidate, 0),
+                "candidate_symbol_file_count": len(rec["files"]),
                 "contracts": stats["contracts"], "volume": stats["volume"], "turnover": stats["turnover"],
                 "price_min": stats["price_min"], "price_max": stats["price_max"],
                 "contract_validation": "PASS" if stats["validation_pass"] else "FAIL",
                 "session_status": stats["session_status"], "session_verified_open": stats["session_verified_open"],
+                "broker_syntax_rows": stats["broker_syntax_rows"],
+                "broker_identity_verified_rows": stats["broker_identity_verified_rows"],
+                "broker_identity_status": stats["broker_identity_status"],
                 "independent_first_dates": json.dumps(ind_dates, sort_keys=True),
                 "independent_agree_count": len(agree), "independent_agree_sources": "|".join(sorted(agree)),
+                "independent_agree_known_sources": "|".join(agree_known_sources),
                 "independent_agree_lineage_count": len(agree_lineages), "independent_agree_lineages": "|".join(agree_lineages),
-                "coverage_era": coverage_era, "archive_boundary": archive_boundary,
+                "earlier_independent_observations": json.dumps(earlier, sort_keys=True),
+                "earlier_nonverified_observations": json.dumps(earlier_nonverified, sort_keys=True),
                 "earliest_independent_first_date": earliest_ind,
+                "coverage_era": coverage_era, "coverage_start": cov["coverage_start"],
+                "coverage_window_sessions": cov["window_sessions"],
+                "coverage_missing_session_files": cov["missing_session_files"],
+                "archive_boundary": archive_boundary,
+                "input_validation_issues": "|".join(issues),
                 "seen_any_date": seen_any.get(sym, ""), "first_zero_volume_seen_date": seen_zero_first.get(sym, ""),
                 "proposed_first_executed_trade_date": proposed,
                 "tier": tier,
@@ -455,14 +737,23 @@ def main():
                 "lifecycle_valid_from": meta.get("lifecycle_valid_from", ""),
                 "classification_trading_start_date": meta.get("classification_trading_start_date", ""),
                 "lifecycle_evidence_status": meta.get("lifecycle_evidence_status", ""),
-                "floorsheet_first_positive_date": "", "floorsheet_file": "", "floorsheet_sha256": "",
+                "earliest_observed_positive_volume_date": "",
+                "floorsheet_first_positive_date": "", "established_first_executed_trade_date": "",
+                "floorsheet_file": "", "floorsheet_sha256": "", "floorsheet_files": "",
+                "candidate_session_file_count": 0, "candidate_symbol_file_count": 0,
                 "contracts": 0, "volume": "", "turnover": "", "price_min": "", "price_max": "",
                 "contract_validation": "", "session_status": "", "session_verified_open": "",
+                "broker_syntax_rows": 0, "broker_identity_verified_rows": 0,
+                "broker_identity_status": "NO_CONTRACTS",
                 "independent_first_dates": json.dumps(ind_dates, sort_keys=True),
                 "independent_agree_count": 0, "independent_agree_sources": "",
-                "independent_agree_lineage_count": 0, "independent_agree_lineages": "",
-                "coverage_era": "", "archive_boundary": False,
+                "independent_agree_known_sources": "", "independent_agree_lineage_count": 0,
+                "independent_agree_lineages": "",
+                "earlier_independent_observations": "{}", "earlier_nonverified_observations": "{}",
                 "earliest_independent_first_date": earliest_ind,
+                "coverage_era": "", "coverage_start": "", "coverage_window_sessions": "",
+                "coverage_missing_session_files": "", "archive_boundary": False,
+                "input_validation_issues": "|".join(issues),
                 "seen_any_date": seen_any.get(sym, ""), "first_zero_volume_seen_date": seen_zero_first.get(sym, ""),
                 "proposed_first_executed_trade_date": "",
                 "tier": tier,
@@ -475,64 +766,87 @@ def main():
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(rows)
-    mh_path = OUT / "source_hash_manifest.csv"
-    with open(mh_path, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["path", "sha256", "bytes", "data_rows", "target_symbols", "trade_date"])
+    with open(OUT / "source_hash_manifest.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["path", "sha256", "bytes", "data_rows", "target_symbols", "trade_date", "schema_ok"])
         w.writeheader()
         w.writerows(manifest)
-    ind_path = OUT / "independent_source_hash_manifest.csv"
-    with open(ind_path, "w", newline="") as f:
+    with open(OUT / "independent_source_hash_manifest.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["path", "sha256", "bytes", "source_kind", "symbol"])
         w.writeheader()
         w.writerows(ind_manifest)
+    with open(OUT / "decision_inputs_manifest.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["path", "sha256", "bytes", "input_kind", "status"])
+        w.writeheader()
+        w.writerows(decision_inputs)
+    with open(OUT / "floorsheet_file_exceptions.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["path", "trade_date", "exception"])
+        w.writeheader()
+        for e in file_exceptions:
+            w.writerow({"trade_date": "", **e})
+
     sap = next((r for r in rows if r["symbol"] == "SAPDBL"), {})
-    sap_date = sap.get("proposed_first_executed_trade_date") or sap.get("floorsheet_first_positive_date") or ""
+    sap_observed = sap.get("earliest_observed_positive_volume_date") or sap.get("floorsheet_first_positive_date") or ""
     sap_status = sap.get("lifecycle_evidence_status") or targets.get("SAPDBL", {}).get("lifecycle_evidence_status", "")
     summary = {
         "kind": "p131_lifecycle_first_trade_sweep",
         "stamp": "2026-11-30",
         "source": "data/staging/kaggle_floorsheet/NEPSE_data",
         "archive_start": astart,
-        "full_tape_start": FULL_TAPE_START,
+        "coverage_method": "measured_session_completeness_from_applicable_lifecycle_start",
         "eligible_equities": len(targets),
         "floorsheet_files": len(manifest),
         "floorsheet_positive_symbols": len(found),
+        "sessions_with_multiple_files": exc["multi_file_sessions"],
         "independent_source_files": len(ind_manifest),
-        "source_manifest_scope": "floorsheet_plus_independent_archives",
+        "decision_input_files": len(decision_inputs),
+        "source_manifest_scope": "floorsheet_plus_independent_archives_plus_decision_inputs",
         "tier_counts": dict(Counter(r["tier"] for r in rows)),
         "contract_validation_pass": sum(1 for r in rows if r.get("contract_validation") == "PASS"),
         "proposed_first_trade_count": sum(1 for r in rows if r.get("proposed_first_executed_trade_date")),
+        "exception_accounting": {
+            "floorsheet": dict(exc),
+            "independent_archives": dict(ind_exc),
+            "calendar": cal_stats,
+            "identity_issues_symbols": sum(1 for v in identity_issues.values() if v),
+        },
         "admitted_records": 0,
         "sapdbl_reconciliation": {
             "symbol": "SAPDBL",
-            "first_executed_trade_date": sap_date,
+            "earliest_observed_positive_volume_date": sap_observed,
             "proposed_first_executed_trade_date": sap.get("proposed_first_executed_trade_date", ""),
+            "established_first_executed_trade_date": "",
+            "candidate_not_established": True,
             "tier": sap.get("tier", ""),
             "lifecycle_evidence_status": sap_status,
-            "action": "RECONCILED_IN_SWEEP_OUTPUT_ONLY" if sap_date else "NO_FLOORSHEET_POSITIVE_VOLUME",
+            "action": "RECONCILED_IN_SWEEP_OUTPUT_ONLY" if sap_observed else "NO_FLOORSHEET_POSITIVE_VOLUME",
             "canonical_security_master_changed": False,
         },
         "unknown_noneligible_symbols_seen": len(unknown),
-        "method_note": "Contract tape is exchange-origin content via Kaggle mirror, not authenticated primary capture. Proposal requires contract PASS incl. numeric integer broker IDs on every row, verified-open session, lifecycle_valid_from/valid_to boundary (present-day active flags are not historical gates), full-tape coverage era, not archive boundary, and >=2 independent publisher lineages agreeing; no admission.",
+        "method_note": "Contract tape is exchange-origin content via Kaggle mirror, not authenticated primary capture. Proposal requires Decimal-exact contract PASS (positive integral qty, finite positive rate, amount=qty*rate within 0.01 NPR), verified-open session, lifecycle/identity boundaries, no earlier verified-open independent positive observation, measured completeness of every verified-open session from applicable lifecycle start through candidate, and >=2 distinct known upstream publisher lineages agreeing. Broker fields are syntax-validated only unless effective-dated broker identity evidence is staged. No admission.",
     }
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     (OUT / "sapdbl_reconciliation.csv").write_text(
-        "symbol,first_executed_trade_date,proposed_first_executed_trade_date,tier,lifecycle_evidence_status,action,canonical_security_master_changed,admitted_records\n"
-        f"SAPDBL,{sap_date},{sap.get('proposed_first_executed_trade_date', '')},{sap.get('tier', '')},{sap_status},{'RECONCILED_IN_SWEEP_OUTPUT_ONLY' if sap_date else 'NO_FLOORSHEET_POSITIVE_VOLUME'},false,0\n")
-    (OUT / "methodology.md").write_text(f"""# P131 lifecycle first-trade sweep methodology
+        "symbol,earliest_observed_positive_volume_date,proposed_first_executed_trade_date,established_first_executed_trade_date,tier,lifecycle_evidence_status,action,canonical_security_master_changed,admitted_records\n"
+        f"SAPDBL,{sap_observed},{sap.get('proposed_first_executed_trade_date', '')},,{sap.get('tier', '')},{sap_status},{'RECONCILED_IN_SWEEP_OUTPUT_ONLY' if sap_observed else 'NO_FLOORSHEET_POSITIVE_VOLUME'},false,0\n")
+    (OUT / "methodology.md").write_text(f"""# P131 lifecycle first-trade sweep methodology (final corrections)
 
-Source contract tape: `data/staging/kaggle_floorsheet/NEPSE_data` ({len(manifest)} files, archive_start={astart}).
-Eligible universe: `security_master/security_master.csv` equities ({len(targets)}).
+Source contract tape: `data/staging/kaggle_floorsheet/NEPSE_data` ({len(manifest)} files, archive_start={astart}). Eligible universe: `security_master/security_master.csv` equities ({len(targets)}). Floorsheets are processed in validated chronological order (`file_date` must parse as a real YYYY-MM-DD date). Multiple files for the same session are merged for the candidate date and counted (`candidate_session_file_count`/`candidate_symbol_file_count`); duplicate contract IDs across files fail `unique_contract_ids`. Unreadable, undecodable, invalid-date, schema-mismatch files and malformed/nonpositive/short rows are counted in `exception_accounting` and `floorsheet_file_exceptions.csv` — nothing is silently skipped.
 
-For each symbol the earliest file containing at least one positive-volume contract (quantity>0 and rate>0) is selected. The full same-day positive contract set is validated for unique contract IDs (normalized for float formatting), YYYYMMDD contract-ID date prefix, row date == file date, positive quantity/rate, amount ~= quantity*rate, and buyer/seller broker IDs that normalize to positive integer broker codes on every contract. Session status is joined from `calendar/trading_calendar.csv`; only `verified_open`/`verified_exceptional_open` sessions are treated as verified open.
+Contract validation uses `Decimal` arithmetic only: quantity must be a positive integer, rate a positive finite Decimal, amount finite with `|amount - qty*rate| <= 0.01` NPR (exchange publishes Amount = Quantity x Rate; observed residual is 0.0). Buyer/seller must parse as integer broker codes in 1..999 — this is **syntax-only** validation (`broker_identity_status=SYNTAX_ONLY_UNVERIFIED`) unless effective-dated broker identity evidence is staged (`security_master/broker_master.csv`), in which case `EFFECTIVE_DATED_VERIFIED` is reported per row.
 
-First positive-volume dates are compared with independent staged archives: chukul historydata, srijan daily OHLCV, zeuton, menace unadjusted, ShareSansar history, and ShareHub monthly LTP cache. Each independent earliest positive-volume date is computed as the minimum date across all rows, independent of source row ordering. Agreement is counted by upstream publisher lineage (`SOURCE_LINEAGE`), not repository count: zeuton is treated as ShareSansar-lineage, so it cannot corroborate ShareSansar by itself. Floorsheet files are hashed in `source_hash_manifest.csv`; every independent archive input read is hashed in `independent_source_hash_manifest.csv`.
+Session status joins `calendar/trading_calendar.csv`; duplicate calendar dates with conflicting statuses are marked `calendar_conflict` and never treated as verified open. Security identity duplicates (security_id/ISIN) and inverted lifecycle intervals are flagged in `input_validation_issues` and block proposals.
 
-A first-execution proposal requires contract validation PASS, verified-open session, lifecycle boundary checks (`classification_trading_start_date`/`lifecycle_valid_from` lower bounds and `lifecycle_valid_to` upper bound when present; present-day `active_status`/`permitted_to_trade` flags are not used as historical gates), not merely the archive-start boundary, full-tape coverage era (`>= {FULL_TAPE_START}`; earlier dates are `MULTI_INDEPENDENT_PRE_FULL_TAPE_ERA_REVIEW` because pre-2021 kaggle tape is partial), and >=2 independent publisher lineages agreeing with the floorsheet first positive date. Single-lineage, floorsheet-only, boundary, and pre-full-tape results remain review tiers.
+Independent archives are hashed and parsed from the same immutable bytes (`independent_source_hash_manifest.csv`). Agreement is counted by **upstream publisher lineage** (`SOURCE_LINEAGE` + `evidence/p131_source_lineage_2026-11-30.json`): chukul=`chukul_historydata`, sharehub_ltp=`sharehub_nepal`, and sharesansar/zeuton/srijan all=`sharesansar_lineage` (documented shared upstream). menace=`unverified_lineage` never counts. A proposal requires >=2 distinct known independent lineages agreeing with the floorsheet earliest observed positive-volume date.
 
-SAPDBL is reconciled in sweep output only through the same gates: no symbol-specific override is applied; canonical security master is unchanged and admitted_records=0.
+Any staged archive reporting a positive-volume date earlier than the candidate on a verified-open session vetoes the proposal (`EARLIER_INDEPENDENT_POSITIVE_VOLUME_REVIEW`).
+
+Coverage is **measured**, not a fixed date constant: for each symbol the applicable lifecycle start is `max(classification_trading_start_date, lifecycle_valid_from)` (archive_start when absent). The candidate is coverage-complete only when every verified-open session in `[coverage_start, candidate]` has a floorsheet file. Incomplete windows yield `HISTORICAL_COVERAGE_INCOMPLETE_REVIEW`; candidates at the archive boundary with earlier lifecycle/independent evidence yield `PRE_ARCHIVE_BOUNDARY_NOT_FIRST_TRADE`.
+
+`earliest_observed_positive_volume_date` is the earliest positive-volume observation in the tape — it is **not** an established first-executed trade. `proposed_first_executed_trade_date` is populated only for `MULTI_INDEPENDENT_ARCHIVE_AGREE_FIRST_TRADE_CANDIDATE` rows and remains a review candidate. `established_first_executed_trade_date` is always empty; `admitted_records=0`.
+
+Decision-critical inputs (security master, calendar, source registry, lineage evidence, lifecycle references, broker coverage, code and tests) are pinned in `decision_inputs_manifest.csv`.
 """)
-    print(json.dumps({"tiers": summary["tier_counts"], "files": len(manifest), "positive_symbols": len(found)}, indent=1))
+    print(json.dumps({"tiers": summary["tier_counts"], "files": len(manifest), "positive_symbols": len(found), "proposed": summary["proposed_first_trade_count"]}, indent=1))
     return 0
 
 
