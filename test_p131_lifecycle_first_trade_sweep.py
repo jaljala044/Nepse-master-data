@@ -127,11 +127,15 @@ class TestPureHelpers(unittest.TestCase):
         denom2 = p131.session_denominator("2020-01-01", "2020-01-03", verified, cal, {"2020-01-01", "2020-01-03"})
         self.assertIn("2020-01-03", denom2["unresolved_session_dates"])
 
-    def test_reconcile_session_against_official_controls(self):
+    def test_reconcile_session_requires_exact_controls(self):
         from decimal import Decimal
-        stats = {"2026-01-02": {"contracts": 100, "volume": Decimal(1000), "turnover": Decimal(50000), "symbols": {"A", "B"}}}
-        ctl = {"2026-01-02": {"transactions": Decimal(100), "traded_shares": Decimal(1000), "turnover_npr": Decimal(50000), "securities": Decimal(2), "source": "official_market_summary"}}
+        stats = {"2026-01-02": {"contracts": 100, "volume": Decimal(1000), "turnover": Decimal("50000.004"), "symbols": {"A", "B"}}}
+        ctl = {"2026-01-02": {"transactions": Decimal(100), "traded_shares": Decimal(1000), "turnover_npr": Decimal("50000.00"), "securities": Decimal(2), "source": "official_market_summary"}}
         self.assertEqual(p131.reconcile_session("2026-01-02", stats, ctl)[0], "RECONCILED_MATCH")
+        # approximate (<=0.5%) but not exact is diagnostic only
+        ctl_approx = {"2026-01-02": {"transactions": Decimal(100), "traded_shares": Decimal(1004), "turnover_npr": Decimal("50000.00"), "securities": Decimal(2)}}
+        self.assertEqual(p131.reconcile_session("2026-01-02", stats, ctl_approx)[0], "DIAGNOSTIC_APPROXIMATE_MATCH")
+        # integer counts must be exact, not approximate
         ctl_bad = {"2026-01-02": {"transactions": Decimal(200), "traded_shares": Decimal(1000), "turnover_npr": Decimal(50000), "securities": Decimal(2)}}
         self.assertEqual(p131.reconcile_session("2026-01-02", stats, ctl_bad)[0], "RECONCILED_MISMATCH")
         self.assertEqual(p131.reconcile_session("2026-01-02", stats, {})[0], "NO_OFFICIAL_CONTROL")
@@ -147,6 +151,37 @@ class TestPureHelpers(unittest.TestCase):
         cov = p131.coverage_measurements("2020-01-01", "2020-01-02", fset, verified, cal, stats, {})
         self.assertFalse(cov["historical_lifecycle_coverage_complete"])
         self.assertEqual(cov["unresolved_session_count"], 1)
+
+    def test_contract_exception_ledger_clean_set_empty(self):
+        rec = _rec(files=[{"path": "NEPSE_data/2019/2019_10_01.csv", "sha256": "x"}])
+        self.assertEqual(p131.contract_exception_ledger_rows("SAPDBL", rec), [])
+
+    def test_contract_exception_ledger_flags_each_failure(self):
+        rec = _rec(contracts=[
+            # duplicate id + amount mismatch + wrong row_date
+            {"contract": "2019100101003229", "qty": 10, "rate": 130.0, "amount": 1300.02, "row_date": "2019-10-02", "buyer": "1", "seller": "2"},
+            {"contract": "2019100101003229", "qty": 10.5, "rate": 141.0, "amount": 1480.5, "row_date": "2019-10-01", "buyer": "3", "seller": "4"},
+            # date-prefix mismatch + bad broker syntax
+            {"contract": "2019100201003999", "qty": 5, "rate": 141.0, "amount": 705.0, "row_date": "2019-10-01", "buyer": "abc", "seller": "4"},
+        ], files=[{"path": "f.csv", "sha256": "x"}])
+        rows = p131.contract_exception_ledger_rows("SAPDBL", rec)
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(rows[0]["reasons"], "duplicate_contract_id|amount_arithmetic_mismatch|row_date_mismatch")
+        self.assertIn("quantity_not_positive_integral", rows[1]["reasons"])
+        self.assertIn("contract_id_date_prefix_mismatch", rows[2]["reasons"])
+        self.assertIn("broker_code_syntax_invalid", rows[2]["reasons"])
+        self.assertEqual(rows[0]["contract_id_raw"], "2019100101003229")
+        self.assertEqual(rows[0]["source_files"], "f.csv")
+        # every ledger row implies validation failure
+        self.assertFalse(p131.validate_first_set(rec, "verified_open")["validation_pass"])
+
+    def test_contract_exception_ledger_unparseable_id(self):
+        rec = _rec(contracts=[
+            {"contract": "NOT_A_CONTRACT", "qty": 10, "rate": 130.0, "amount": 1300.0, "row_date": "2019-10-01", "buyer": "1", "seller": "2"},
+        ])
+        rows = p131.contract_exception_ledger_rows("SAPDBL", rec)
+        self.assertEqual(len(rows), 1)
+        self.assertIn("contract_id_unparseable", rows[0]["reasons"])
 
 
 class TestGeneratedEvidence(unittest.TestCase):
@@ -216,6 +251,22 @@ class TestGeneratedEvidence(unittest.TestCase):
         with open(self.OUT / "source_hash_manifest.csv", newline="") as f:
             floor_rows = list(csv.DictReader(f))
         self.assertEqual(len(floor_rows), self.summary["floorsheet_files"])
+
+    def test_contract_exception_ledger_present_and_bounded(self):
+        path = self.OUT / "contract_exception_ledger.csv"
+        self.assertTrue(path.exists())
+        with open(path, newline="") as f:
+            ledger = list(csv.DictReader(f))
+        self.assertEqual(len(ledger), int(self.summary["contract_exception_ledger_rows"]))
+        fail_symbols = {r["symbol"] for r in self.rows if r["contract_validation"] == "FAIL"}
+        self.assertTrue({e["symbol"] for e in ledger} <= fail_symbols)
+        for e in ledger:
+            self.assertTrue(e["reasons"])
+            self.assertTrue(e["contract_id"])
+            self.assertIn(e["candidate_date"], {r["earliest_observed_positive_volume_date"] for r in self.rows if r["symbol"] == e["symbol"]})
+        reason_counts = self.summary["contract_exception_reason_counts"]
+        for reason, n in reason_counts.items():
+            self.assertEqual(sum(1 for e in ledger if reason in e["reasons"].split("|")), n)
 
 
 if __name__ == "__main__":

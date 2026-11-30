@@ -13,25 +13,34 @@
   "official_session_reconciliation_counts": {
     "NO_OFFICIAL_CONTROL": 258,
     "RECONCILED_MISMATCH": 8,
-    "RECONCILED_MATCH": 3
+    "DIAGNOSTIC_APPROXIMATE_MATCH": 2,
+    "RECONCILED_MATCH": 1
   },
-  "lifecycle_review_queue_rows": 278,
+  "official_session_reconciliation_session_counts": {
+    "NO_OFFICIAL_CONTROL": 2583,
+    "RECONCILED_MISMATCH": 82,
+    "RECONCILED_MATCH": 3,
+    "DIAGNOSTIC_APPROXIMATE_MATCH": 10
+  },
+  "lifecycle_review_queue_rows": 280,
+  "contract_exception_ledger_rows": 408,
+  "contract_exception_reason_counts": {
+    "contract_id_date_prefix_mismatch": 408
+  },
   "independent_source_files": 4507,
   "decision_input_files": 11,
   "source_manifest_scope": "floorsheet_plus_independent_archives_plus_decision_inputs",
   "tier_counts": {
-    "HISTORICAL_COVERAGE_INCOMPLETE_REVIEW": 14,
+    "HISTORICAL_COVERAGE_INCOMPLETE_REVIEW": 117,
     "EARLIER_INDEPENDENT_POSITIVE_VOLUME_REVIEW": 41,
     "FLOORSHEET_CONTRACT_VALIDATION_FAIL": 56,
     "PRE_ARCHIVE_BOUNDARY_NOT_FIRST_TRADE": 36,
-    "OFFICIAL_SESSION_RECONCILIATION_UNAVAILABLE_REVIEW": 94,
     "NO_FLOORSHEET_POSITIVE_VOLUME": 12,
-    "OFFICIAL_SESSION_RECONCILIATION_MISMATCH_REVIEW": 7,
     "LIFECYCLE_IDENTITY_BOUNDARY_REVIEW": 18,
-    "MULTI_INDEPENDENT_ARCHIVE_AGREE_FIRST_TRADE_CANDIDATE": 3
+    "MULTI_INDEPENDENT_ARCHIVE_AGREE_FIRST_TRADE_CANDIDATE": 1
   },
   "contract_validation_pass": 213,
-  "proposed_first_trade_count": 3,
+  "proposed_first_trade_count": 1,
   "exception_accounting": {
     "floorsheet": {
       "nonpositive_or_invalid_target_rows": 70,
@@ -52,7 +61,7 @@
     "proposed_first_executed_trade_date": "",
     "established_first_executed_trade_date": "",
     "candidate_not_established": true,
-    "tier": "OFFICIAL_SESSION_RECONCILIATION_UNAVAILABLE_REVIEW",
+    "tier": "HISTORICAL_COVERAGE_INCOMPLETE_REVIEW",
     "lifecycle_evidence_status": "verified_secondary_notice",
     "action": "RECONCILED_IN_SWEEP_OUTPUT_ONLY",
     "canonical_security_master_changed": false
