@@ -44,3 +44,32 @@ Row-level ledgers were produced by P136 (`tools/p131_contract_exception_ledger.p
 - **Incomplete/truncated/header-only floorsheets** — accounted in `floorsheet_file_exceptions.csv` and `exception_accounting`; excluded from `valid_contract_coverage`. The P136 coverage audit (`evidence/kaggle_floorsheet_coverage_audit_2026-11-30/`) adds 29 ROWS_UNDERCOUNT + 116 SYMBOLS_MISSING + 3 WRONG_CONTENT dates, 325 KG_ONLY and 48 RP_ONLY files.
 
 No canonical records admitted, promoted, or merged.
+
+## Reproducibility verification (2026-12-01, P141)
+
+The P136 ledger was re-executed end-to-end and reproduced **byte-identical**
+output: `python3 tools/p131_contract_exception_ledger.py` over
+`data/staging/kaggle_floorsheet/NEPSE_data` (2,678 files, 91,589,060 data
+rows) regenerated `evidence/p131_contract_exception_ledger_2026-11-30/summary.json`
+with `diff`-clean equality to the committed artifact.
+
+Query definitions (all counts above are exact-match reproductions, not
+estimates):
+
+- `AMOUNT_ARITHMETIC_MISMATCH` = 2,912 — rows where
+  `|amount - quantity*rate| > 0.01` NPR after Decimal parsing; malformed
+  numerics are excluded into `MALFORMED_NUMERIC` (152) first.
+- `CONTRACT_ID_DATE_PREFIX_MISMATCH` = 36,043 — rows whose normalized
+  contract-ID `YYYYMMDD` prefix differs from the file trade date;
+  unparseable IDs excluded into `CONTRACT_ID_UNPARSEABLE` (3,670).
+- `CONTRACT_ID_DUPLICATE` = 38,325 — extra occurrences (`n-1` per
+  duplicated normalized contract ID per session date) across 2,557
+  duplicated session IDs; emitted once per containing file with the
+  occurrence count in `detail`.
+
+Scope/exclusions: every data row in every staged kaggle floorsheet file,
+all symbols (not only the 281 eligible equities); the 29 ROWS_UNDERCOUNT /
+116 SYMBOLS_MISSING / 3 WRONG_CONTENT defective files from the P136
+coverage audit are scanned as-is — their rows still count toward row-level
+exceptions. No rows were repaired, dropped or reclassified; the ledger is
+derived evidence with `admitted_records=0`.
