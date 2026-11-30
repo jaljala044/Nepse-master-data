@@ -23,8 +23,8 @@ class TestPureHelpers(unittest.TestCase):
         rec = {
             "date": "2019-10-01",
             "contracts": [
-                {"contract": "2019100101003229", "qty": 10, "rate": 130.0, "amount": 1300.0, "row_date": "2019-10-01", "buyer": "1", "seller": "2"},
-                {"contract": "2019100101003230", "qty": 5, "rate": 141.0, "amount": 705.0, "row_date": "2019-10-01", "buyer": "3", "seller": "4"},
+                {"contract": "2019100101003229", "qty": 10, "rate": 130.0, "amount": 1300.0, "row_date": "2019-10-01", "buyer": "92.0", "seller": "49.0"},
+                {"contract": "2019100101003230", "qty": 5, "rate": 141.0, "amount": 705.0, "row_date": "2019-10-01", "buyer": "10.0", "seller": "42.0"},
             ],
             "seen_rows": 2,
             "nonpositive_rows": 0,
@@ -80,13 +80,15 @@ class TestGeneratedEvidence(unittest.TestCase):
         self.assertEqual(rec["lifecycle_evidence_status"], "verified_secondary_notice")
         self.assertFalse(rec["canonical_security_master_changed"])
         sapdbl = next(r for r in self.rows if r["symbol"] == "SAPDBL")
-        self.assertEqual(sapdbl["proposed_first_executed_trade_date"], "2019-10-01")
         self.assertEqual(sapdbl["floorsheet_first_positive_date"], "2019-10-01")
+        self.assertIn(sapdbl["proposed_first_executed_trade_date"], ("", "2019-10-01"))
 
     def test_proposals_require_multi_independent_agreement(self):
         for r in self.rows:
             if r["proposed_first_executed_trade_date"]:
-                self.assertGreaterEqual(int(r["independent_agree_count"]), 2, r["symbol"])
+                self.assertGreaterEqual(int(r["independent_agree_lineage_count"]), 2, r["symbol"])
+                self.assertGreaterEqual(r["proposed_first_executed_trade_date"], "2021-01-01", r["symbol"])
+                self.assertEqual(r["coverage_era"], "FULL_TAPE", r["symbol"])
                 self.assertEqual(r["contract_validation"], "PASS", r["symbol"])
                 self.assertEqual(r["session_status"], "verified_open", r["symbol"])
                 for bound in ("classification_trading_start_date", "lifecycle_valid_from"):

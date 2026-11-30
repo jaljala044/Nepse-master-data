@@ -22,8 +22,20 @@ NEPSE_DATA = ROOT / "data/staging/kaggle_floorsheet/NEPSE_data"
 SECURITY_MASTER = ROOT / "security_master/security_master.csv"
 CALENDAR = ROOT / "calendar/trading_calendar.csv"
 ARCHIVE_START_FALLBACK = "2014-05-05"
+FULL_TAPE_START = "2021-01-01"
 NPT = timezone(timedelta(hours=5, minutes=45))
 VERIFIED_OPEN = {"verified_open", "verified_exceptional_open"}
+# Independent agreement is counted by upstream publisher lineage, not by
+# repository/file count. Zeuton is treated as ShareSansar-lineage per the
+# project provenance notes; the remaining archives are distinct publishers.
+SOURCE_LINEAGE = {
+    "chukul": "chukul_historydata",
+    "srijan": "srijan_nepse_data",
+    "zeuton": "sharesansar_lineage",
+    "menace": "menace_unadjusted",
+    "sharesansar": "sharesansar_lineage",
+    "sharehub_ltp": "sharehub_nepal",
+}
 CONTRACT_DATE_RE = re.compile(r"^(20\d{2})(\d{2})(\d{2})")
 NPT_NOTE = "Asia/Kathmandu"
 
@@ -142,9 +154,20 @@ def scan_nepse_data(targets, calendar):
     return found, seen_any, seen_zero_first, manifest, unknown_symbols
 
 
+def broker_id_ok(s):
+    t = str(s).strip()
+    if not re.fullmatch(r"\d+(?:\.0+)?", t):
+        return False
+    try:
+        n = float(t)
+    except Exception:
+        return False
+    return n.is_integer() and 1 <= int(n) <= 999
+
+
 def validate_first_set(rec: dict, calendar_status: str) -> dict:
     rows = rec["contracts"]
-    ids = [r["contract"] for r in rows]
+    ids = [re.sub(r"\.0+$", "", str(r["contract"])) for r in rows]
     id_dates = [CONTRACT_DATE_RE.match(i) for i in ids]
     prefix_ok = sum(1 for m in id_dates if m and "-".join(m.groups()) == rec["date"])
     uniq = len(set(ids)) == len(ids)
@@ -152,7 +175,7 @@ def validate_first_set(rec: dict, calendar_status: str) -> dict:
     rate_pos = sum(1 for r in rows if r["rate"] and r["rate"] > 0)
     amt_ok = sum(1 for r in rows if r["amount"] is not None and abs(r["amount"] - r["qty"] * r["rate"]) <= max(1.0, 0.01 * abs(r["amount"] or 1)))
     row_date_ok = sum(1 for r in rows if r["row_date"] == rec["date"])
-    broker_ok = sum(1 for r in rows if r["buyer"] and r["seller"])
+    broker_ok = sum(1 for r in rows if broker_id_ok(r["buyer"]) and broker_id_ok(r["seller"]))
     rates = [r["rate"] for r in rows if r["rate"]]
     qtys = [r["qty"] for r in rows if r["qty"]]
     return {
@@ -366,16 +389,23 @@ def main():
         ind_vals = list(ind_dates.values())
         earliest_ind = min(ind_vals) if ind_vals else ""
         agree = [k for k, v in ind_dates.items() if rec and v == rec["date"]]
+        agree_lineages = sorted({SOURCE_LINEAGE.get(k, k) for k in agree})
+        coverage_era = ""
+        archive_boundary = False
+        if rec:
+            coverage_era = "FULL_TAPE" if rec["date"] >= FULL_TAPE_START else "PARTIAL_ERA_PRE2021"
+            archive_boundary = rec["date"] == astart
         if rec:
             stats = validate_first_set(rec, calendar.get(rec["date"], ""))
             lt = lambda d: bool(d) and d < astart
             boundary = rec["date"] == astart and (lt(earliest_ind) or lt(meta.get("classification_trading_start_date")) or lt(meta.get("lifecycle_valid_from")))
             class_start = meta.get("classification_trading_start_date") or ""
             valid_from = meta.get("lifecycle_valid_from") or ""
+            valid_to = meta.get("lifecycle_valid_to") or ""
             identity_ok = (
-                meta.get("permitted_to_trade") == "Y" and meta.get("active_status") == "A"
-                and (not class_start or rec["date"] >= class_start)
+                (not class_start or rec["date"] >= class_start)
                 and (not valid_from or rec["date"] >= valid_from)
+                and (not valid_to or rec["date"] <= valid_to)
             )
             if not stats["validation_pass"]:
                 tier = "FLOORSHEET_CONTRACT_VALIDATION_FAIL"
@@ -385,9 +415,9 @@ def main():
                 tier = "LIFECYCLE_IDENTITY_BOUNDARY_REVIEW"
             elif not stats["session_verified_open"]:
                 tier = "NON_VERIFIED_SESSION_REVIEW"
-            elif len(agree) >= 2:
-                tier = "MULTI_INDEPENDENT_ARCHIVE_AGREE_FIRST_TRADE_CANDIDATE"
-            elif len(agree) == 1:
+            elif len(agree_lineages) >= 2:
+                tier = "MULTI_INDEPENDENT_ARCHIVE_AGREE_FIRST_TRADE_CANDIDATE" if rec["date"] >= FULL_TAPE_START else "MULTI_INDEPENDENT_PRE_FULL_TAPE_ERA_REVIEW"
+            elif len(agree_lineages) == 1:
                 tier = "SINGLE_INDEPENDENT_AGREE_REVIEW"
             else:
                 tier = "FLOORSHEET_ONLY_REVIEW"
@@ -407,6 +437,8 @@ def main():
                 "session_status": stats["session_status"], "session_verified_open": stats["session_verified_open"],
                 "independent_first_dates": json.dumps(ind_dates, sort_keys=True),
                 "independent_agree_count": len(agree), "independent_agree_sources": "|".join(sorted(agree)),
+                "independent_agree_lineage_count": len(agree_lineages), "independent_agree_lineages": "|".join(agree_lineages),
+                "coverage_era": coverage_era, "archive_boundary": archive_boundary,
                 "earliest_independent_first_date": earliest_ind,
                 "seen_any_date": seen_any.get(sym, ""), "first_zero_volume_seen_date": seen_zero_first.get(sym, ""),
                 "proposed_first_executed_trade_date": proposed,
@@ -428,6 +460,8 @@ def main():
                 "contract_validation": "", "session_status": "", "session_verified_open": "",
                 "independent_first_dates": json.dumps(ind_dates, sort_keys=True),
                 "independent_agree_count": 0, "independent_agree_sources": "",
+                "independent_agree_lineage_count": 0, "independent_agree_lineages": "",
+                "coverage_era": "", "archive_boundary": False,
                 "earliest_independent_first_date": earliest_ind,
                 "seen_any_date": seen_any.get(sym, ""), "first_zero_volume_seen_date": seen_zero_first.get(sym, ""),
                 "proposed_first_executed_trade_date": "",
@@ -459,6 +493,7 @@ def main():
         "stamp": "2026-11-30",
         "source": "data/staging/kaggle_floorsheet/NEPSE_data",
         "archive_start": astart,
+        "full_tape_start": FULL_TAPE_START,
         "eligible_equities": len(targets),
         "floorsheet_files": len(manifest),
         "floorsheet_positive_symbols": len(found),
@@ -478,7 +513,7 @@ def main():
             "canonical_security_master_changed": False,
         },
         "unknown_noneligible_symbols_seen": len(unknown),
-        "method_note": "Contract tape is exchange-origin content via Kaggle mirror, not authenticated primary capture. Proposal requires contract PASS incl. buyer/seller on every row, verified-open session, lifecycle/identity boundary, not archive-start boundary, and >=2 independent archives agreeing; no admission.",
+        "method_note": "Contract tape is exchange-origin content via Kaggle mirror, not authenticated primary capture. Proposal requires contract PASS incl. numeric integer broker IDs on every row, verified-open session, lifecycle_valid_from/valid_to boundary (present-day active flags are not historical gates), full-tape coverage era, not archive boundary, and >=2 independent publisher lineages agreeing; no admission.",
     }
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     (OUT / "sapdbl_reconciliation.csv").write_text(
@@ -489,9 +524,11 @@ def main():
 Source contract tape: `data/staging/kaggle_floorsheet/NEPSE_data` ({len(manifest)} files, archive_start={astart}).
 Eligible universe: `security_master/security_master.csv` equities ({len(targets)}).
 
-For each symbol the earliest file containing at least one positive-volume contract (quantity>0 and rate>0) is selected. The full same-day positive contract set is validated for unique contract IDs, YYYYMMDD contract-ID date prefix, row date == file date, positive quantity/rate, amount ~= quantity*rate, and non-empty buyer/seller broker fields on every contract. Session status is joined from `calendar/trading_calendar.csv`; only `verified_open`/`verified_exceptional_open` sessions are treated as verified open.
+For each symbol the earliest file containing at least one positive-volume contract (quantity>0 and rate>0) is selected. The full same-day positive contract set is validated for unique contract IDs (normalized for float formatting), YYYYMMDD contract-ID date prefix, row date == file date, positive quantity/rate, amount ~= quantity*rate, and buyer/seller broker IDs that normalize to positive integer broker codes on every contract. Session status is joined from `calendar/trading_calendar.csv`; only `verified_open`/`verified_exceptional_open` sessions are treated as verified open.
 
-First positive-volume dates are compared with independent staged archives: chukul historydata, srijan daily OHLCV, zeuton, menace unadjusted, ShareSansar history, and ShareHub monthly LTP cache. Each independent earliest positive-volume date is computed as the minimum date across all rows, independent of source row ordering. Floorsheet files are hashed in `source_hash_manifest.csv`; every independent archive input read is hashed in `independent_source_hash_manifest.csv`. A proposal requires contract validation PASS, verified-open session, lifecycle/identity boundary (permitted/active, not before classification_trading_start_date or lifecycle_valid_from), not merely the archive-start boundary, and >=2 independent archives agreeing with the floorsheet first positive date. Single-source or floorsheet-only results remain review tiers.
+First positive-volume dates are compared with independent staged archives: chukul historydata, srijan daily OHLCV, zeuton, menace unadjusted, ShareSansar history, and ShareHub monthly LTP cache. Each independent earliest positive-volume date is computed as the minimum date across all rows, independent of source row ordering. Agreement is counted by upstream publisher lineage (`SOURCE_LINEAGE`), not repository count: zeuton is treated as ShareSansar-lineage, so it cannot corroborate ShareSansar by itself. Floorsheet files are hashed in `source_hash_manifest.csv`; every independent archive input read is hashed in `independent_source_hash_manifest.csv`.
+
+A first-execution proposal requires contract validation PASS, verified-open session, lifecycle boundary checks (`classification_trading_start_date`/`lifecycle_valid_from` lower bounds and `lifecycle_valid_to` upper bound when present; present-day `active_status`/`permitted_to_trade` flags are not used as historical gates), not merely the archive-start boundary, full-tape coverage era (`>= {FULL_TAPE_START}`; earlier dates are `MULTI_INDEPENDENT_PRE_FULL_TAPE_ERA_REVIEW` because pre-2021 kaggle tape is partial), and >=2 independent publisher lineages agreeing with the floorsheet first positive date. Single-lineage, floorsheet-only, boundary, and pre-full-tape results remain review tiers.
 
 SAPDBL is reconciled in sweep output only through the same gates: no symbol-specific override is applied; canonical security master is unchanged and admitted_records=0.
 """)
