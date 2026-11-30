@@ -126,3 +126,43 @@ P01 calendar ruling (paired 09-03/09-04), independent reviews for
 #522/#523/#525/#526/#527/#528/#469/#471/#529, stale-stack closures
 (#78/#79/#81/#82/#83), off-host backup ops, primary lifecycle evidence
 requests per cohort.
+
+---
+
+## Evidence-closure addendum (2026-12-01, second pass)
+
+Commit SHAs: master-data `b689de1ff805d79837a689fa66a318e03c8b1457`
+(https://github.com/jaljala044/Nepse-master-data/commit/b689de1ff805d79837a689fa66a318e03c8b1457);
+register `5e93fea4dcb8a020c0151056f1479ebfb78f7209`
+(https://github.com/jaljala044/nepse-elite-ai-scanner-pro/commit/5e93fea4dcb8a020c0151056f1479ebfb78f7209).
+
+### Item status
+
+| # | Item | Status | Evidence |
+|---|---|---|---|
+| 1 | 62/77 cohort reconciliation | **VERIFIED** | Set proof executed programmatically (assertions: 62⊂77, ∅ scanner-only, 15 md-only, union=77); committed artifact `evidence/p145_lifecycle_cohort_reconciliation_2026-12-01.json` agrees byte-for-byte on symbol sets. Reproduce: `python3 - <<'EOF'` script in session log — sources: `git show e86b94de:…/nepse_equity_lifecycle_coverage_input_2026-11-26.csv` + `symbol_level_first_trade_sweep_2026-11-30.csv`. |
+| 2 | Eight-case ISIN/security_id continuity | **PARTIALLY VERIFIED** | NEPSE classification capture 2026-11-28 (`parsed-classification.json` @ #469 head): ISIN+security_id stable in snapshot; listingDate==tradingStartDate with capitalGainBaseDate 2001/2006 = corroboration of pre-existence, **not** standalone proof — no historical ISIN chain or first-trade certificate exists. Chukul continuity (P144) is consistent but coverage-bounded at ~2012. |
+| 3 | P141 classifier regression | **VERIFIED** | Ran on `fix/nimb-sail-identity-provenance-p141` @ `1095f96d`: 0 boundary hits for 8 cases; NIMB probes classify CONTAMINATION/GAP/SUCCESSOR correctly. Read-only; branch untouched. |
+| 4 | 36-case pre-archive cohort | **VERIFIED** | Correction 27→36 explained: full sweep tier = 36; the 27 figure counted only the scanner-62 subset. Added 9 scanner-verified IDs: AHPC, FMDBL, KMCDB, NBL, NLG, SHPC, SINDU, SKBBL, SLBBL. No double counting — one tier per symbol, `len(pre)==len(set(pre))` asserted. Evidence `evidence/p145_prearchive_boundary_continuity_2026-12-01.json` with per-symbol Chukul SHA-256. |
+| 5 | 17 lineage agreements | **PARTIALLY VERIFIED** | Four agreeing lineages: chukul (Chukul API), menace (menaceXnadin), sharehub_ltp (ShareHub monthly LTP), srijan (srijan_nepse_data) — distinct community scrapers but ALL mirror NEPSE-published data; "independent" = independent collection only. zeuton+sharesansar excluded as ShareSansar lineage (AGENTS.md documented). Genuine corroboration of first-positive *observation*, not exchange-primary certification. |
+| 6 | Admission-invariant CI | **VERIFIED** | `test_admission_invariant.py` — 3 tests; CI run https://github.com/jaljala044/Nepse-master-data/actions/runs/46523967286 on `b689de1ff8`: **274 tests, 15.878s, success** (full discovery, not 12). |
+| 7 | Synthetic backup drill | **VERIFIED (synthetic)** | `evidence/p145_synthetic_backup_restore_2026-12-01.json`: tempdir paths only, fixture manifest `rights_status=unknown`; create→verify→restore→audit all pass on main `e2e28960`. Remaining production controls: off-host mount, writer quiescence proof, encryption/key custody, real restore drill, retention execution, scheduling/alerting — all owner/ops. |
+| 8 | PR/CI matrix | **VERIFIED** | Live API check 2026-12-01; heads: #469 `e86b94de`, #471 `3cc95909`, #522 `0c01b1dd`, #526 `78ff5f11`, #527 `10806c11`, #528 `fc8710fa`, #529 `1095f96d`. |
+| 9 | #471/#469 overlap plan | **PARTIALLY VERIFIED** | Plan documented; not executed — requires #469 merge first (external). |
+| 10 | Owner-decision memo | **VERIFIED** | Register `5e93fea4` + this doc's decision list. |
+
+### admitted=0 verification
+
+- `test_admission_invariant` asserts zero nonzero `admitted_records` across all
+  committed `evidence/**/*.json` + CSV columns — PASS in CI run 46523967286.
+- `release_gate.apply_gate` on committed state returns `admitted:0` with
+  `request_sha256_mismatch` (approval exists but hash doesn't match request).\n- `test_release_gate.py` (7 tests PASS): wrong request hash, rejected decision,
+  missing reviewer, tampered assignments all admit 0 — malformed/unsigned
+  approval cannot admit records (fail-closed verified).
+
+### Remaining BLOCKED items
+
+- P01 calendar rulings — authorized decision required.
+- Lifecycle promotions — primary NEPSE evidence missing.
+- Real backup operations — owner/ops dependencies.
+- PR merges — independent human review required.
