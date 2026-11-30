@@ -124,8 +124,9 @@ def validate_contracts(contracts: list) -> dict:
         "price_max": max(rates) if rates else "",
         "volume": (int(sum(qtys)) if qtys and all(
             float(q).is_integer() for q in qtys) else sum(qtys)) if qtys else "",
-        "validation_pass": (len(set(ids)) == n and qty_pos == n
-                            and rate_pos == n and amt_ok == n),
+        "validation_pass": (len(set(ids)) == n and all(str(x).strip() for x in ids)
+                            and id_ok == n and qty_pos == n and rate_pos == n
+                            and amt_ok == n),
     }
 
 
@@ -233,7 +234,7 @@ def main() -> int:
                 "earliest_contract_date": "", "lineages_at_earliest": "",
                 "n_contracts": "", "price_min": "", "price_max": "",
                 "volume": "", "contract_validation": "",
-                "official_primary_covers": "",
+                "official_daily_activity_corroborates": "",
                 "tier": "NO_FLOORSHEET_COVERAGE",
                 "lifecycle_relation": ("NO_LIFECYCLE" if not lv else "UNCHECKED"),
             })
@@ -250,7 +251,7 @@ def main() -> int:
         # official primary check
         off_hit = earliest in official.get(sym, set())
         if off_hit:
-            tier = "PRIMARY_EXECUTION_VERIFIED"
+            tier = "OFFICIAL_DAILY_ACTIVITY_CORROBORATED"
         elif len(agreeing) >= 2:
             tier = "CONTRACT_TAPE_MULTI_LINEAGE_AGREE"
         elif stats.get("validation_pass"):
@@ -263,7 +264,7 @@ def main() -> int:
                    else "LATER_THAN_LIFECYCLE")
         else:
             rel = "LIFECYCLE_BLANK"
-        pins = ";".join(f"{lg}:{rec['sha256'][:16]}"
+        pins = ";".join(f"{lg}:{rec['file']}:{rec['sha256']}"
                         for lg, d, rec in at_earliest)
         out_rows.append({
             "symbol": sym, "security_id": life["security_id"],
@@ -277,7 +278,7 @@ def main() -> int:
             "price_max": stats.get("price_max", ""),
             "volume": stats.get("volume", ""),
             "contract_validation": "PASS" if stats.get("validation_pass") else "FAIL",
-            "official_primary_covers": "yes" if off_hit else "no",
+            "official_daily_activity_corroborates": "yes" if off_hit else "no",
             "first_date_file_pins": pins,
             "tier": tier,
             "lifecycle_relation": rel,
