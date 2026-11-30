@@ -1,0 +1,83 @@
+{
+ "generated_utc": "2026-11-30T17:05:58.101350+00:00",
+ "admitted_records": 0,
+ "review_only": true,
+ "reproduction_of": "PR #511 (issue #511) 841 provisional-equity OHLCV anomalies",
+ "method": "local git-show extraction of pinned blobs; backend/audit_ohlcv_archives.py audit_ohlcv_csv at PR511 head 3813e02589900b27368539bc29d2d9f982bf267b with start_date=2015-01-01",
+ "inputs": {
+  "smc_repo": "/Users/mac/Desktop/Nepse Elite V3.01/nepse-smc-data",
+  "smc_commit": "17f9fe09814ae6c32032aa82a8d5813678345f3f",
+  "starter_repo": "/Users/mac/Desktop/Nepse Elite V3.01/nepse-history-starter",
+  "starter_commit": "6b8042e6602efad678743fd585c9b1f960dd0d4a",
+  "equity_manifest": "nepse-elite-ai-scanner-pro/data/reference/nepse_active_equity_manifest_2026-11-26.csv (281 symbols)",
+  "audit_script_blob": "3813e02589900b27368539bc29d2d9f982bf267b:backend/audit_ohlcv_archives.py"
+ },
+ "results": {
+  "smc": {
+   "files": 525,
+   "invalid_total": 843,
+   "equity_invalid": 841,
+   "equity_invalid_by_reason": {
+    "low is above open, high or close": 310,
+    "high is below open, low or close": 527,
+    "OHLC prices must be positive": 4
+   }
+  },
+  "starter": {
+   "files": 525,
+   "invalid_total": 0,
+   "equity_invalid": 0
+  }
+ },
+ "per_symbol": {
+  "SKBBL": 284,
+  "AHPC": 195,
+  "API": 122,
+  "MERO": 102,
+  "SPDL": 53,
+  "CHL": 45,
+  "HIDCL": 30,
+  "RADHI": 2,
+  "RAWA": 2,
+  "UAIL": 2,
+  "UNHPL": 2,
+  "BGWT": 1,
+  "HRL": 1
+ },
+ "nonpositive_price_rows": [
+  {
+   "symbol": "API",
+   "date": "2015-11-18",
+   "line": 2
+  },
+  {
+   "symbol": "CHL",
+   "date": "2017-08-03",
+   "line": 2
+  },
+  {
+   "symbol": "HIDCL",
+   "date": "2016-07-12",
+   "line": 2
+  },
+  {
+   "symbol": "MERO",
+   "date": "2016-09-05",
+   "line": 2
+  }
+ ],
+ "date_range": [
+  "2015-01-01",
+  "2026-04-29"
+ ],
+ "relationship_to_exception_ledger": {
+  "ledger": "data/reports/ohlcv_exception_ledger_run46241401302.csv invalid_ohlc=1,331 (pin 937cfcf, all history, all files)",
+  "containment": "all 841 (symbol,date) keys are a strict subset of the ledger's 1,331; ledger has 490 additional pre-2015 rows and 2 post-2015 non-equity rows (843 post-2015 total vs 841 equity-scoped)",
+  "distinct_populations": "841 = post-2015 provisional-equity-scoped invalid rows at pin 17f9fe09; 1,331 = full-history all-file invalid rows at pin 937cfcf; INVALID_OHLC_BOUNDS repeat-candidates (AHPC 2011-06-19/20, API 2016-09-03/04) are adjacent-pair findings, a third distinct population"
+ },
+ "notable_rows": {
+  "API 2016-09-03 and 2016-09-04": "both invalid (low 617 > open 605) and both quarantined; 09-03 is the phantom Saturday duplicate of the proven 09-04 session (see docs/p01-recovery-20261130/staged_archive_session_evidence_2026-11-30.md in scanner repo PR #525)",
+  "MERO 2016-09-05": "nonpositive open=0 row, day after the disputed 2016-09-04 session"
+ },
+ "disposition": "all 841 remain quarantined_unresolved; no repair, promotion or canonical use"
+}
