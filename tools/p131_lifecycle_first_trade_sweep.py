@@ -32,6 +32,9 @@ LIFECYCLE_EVENTS = ROOT / "evidence/pr469_baseline/nepse_security_lifecycle_even
 BROKER_COVERAGE = ROOT / "nepse_historical_validation/broker_coverage_report.csv"
 LINEAGE_EVIDENCE = ROOT / "evidence/p131_source_lineage_2026-11-30.json"
 BROKER_MASTER = ROOT / "security_master/broker_master.csv"
+OFFICIAL_MARKET_SUMMARY = ROOT / "nepse_historical_validation/official_market_summary_raw/official_market_summary.csv"
+MARKET_SUMMARY_DAILY = ROOT / "verified/market_sentiment/market_summary_daily.csv"
+LIFECYCLE_REVIEW_QUEUE = OUT / "lifecycle_review_queue.csv"
 ARCHIVE_START_FALLBACK = "2014-05-05"
 NPT = timezone(timedelta(hours=5, minutes=45))
 VERIFIED_OPEN = {"verified_open", "verified_exceptional_open"}
@@ -170,6 +173,7 @@ def scan_nepse_data(targets):
     exc = Counter()
     unknown = Counter()
     session_file_counts = Counter()
+    session_stats = defaultdict(lambda: {"contracts": 0, "volume": Decimal(0), "turnover": Decimal(0), "symbols": set()})
     for path in files:
         fdate = file_date(path)
         rel = path.relative_to(ROOT).as_posix()
@@ -212,6 +216,14 @@ def scan_nepse_data(targets):
                 exc["short_rows"] += 1
                 continue
             sym = row[2].strip()
+            qty, rate, amount = dec(row[5]), dec(row[6]), dec(row[7])
+            st = session_stats[fdate]
+            st["contracts"] += 1
+            if qty is not None and qty > 0 and rate is not None and rate > 0:
+                st["volume"] += qty
+                if amount is not None and amount.is_finite():
+                    st["turnover"] += amount
+                st["symbols"].add(sym)
             if sym not in targets:
                 if sym:
                     unknown[sym] += 1
@@ -219,7 +231,6 @@ def scan_nepse_data(targets):
             target_hit.add(sym)
             row_dates[sym].add(fdate)
             day_seen[sym] += 1
-            qty, rate, amount = dec(row[5]), dec(row[6]), dec(row[7])
             malformed = qty is None or rate is None or amount is None
             if malformed:
                 day_malformed[sym] += 1
@@ -267,7 +278,7 @@ def scan_nepse_data(targets):
     seen_any = {s: min(ds) for s, ds in row_dates.items()}
     seen_zero_first = {s: min(row_dates[s] - pos_dates[s]) for s in row_dates if row_dates[s] - pos_dates[s]}
     exc["multi_file_sessions"] = sum(1 for c in session_file_counts.values() if c > 1)
-    return found, seen_any, seen_zero_first, manifest, unknown, exc, file_exceptions, session_file_counts
+    return found, seen_any, seen_zero_first, manifest, unknown, exc, file_exceptions, session_file_counts, session_stats
 
 
 def broker_code_syntax_ok(s) -> bool:
@@ -312,6 +323,24 @@ def broker_identity_verified(buyer, seller, day, broker_verified):
         if not ok:
             return False
     return True
+
+
+def load_official_listing_dates():
+    """Earliest exchange/lifecycle-event listing date per symbol, if present
+    in the pinned lifecycle event register. This is a distinct field and is
+    never substituted for trading-start or first-executed trade dates."""
+    out = {}
+    if not LIFECYCLE_EVENTS.exists():
+        return out
+    for r in csv.DictReader(open(LIFECYCLE_EVENTS, newline="", encoding="utf-8-sig")):
+        et = (r.get("event_type") or "").lower()
+        sym = r.get("symbol", "")
+        d = (r.get("event_date") or "")[:10]
+        if not sym or not d or "list" not in et:
+            continue
+        if sym not in out or d < out[sym]:
+            out[sym] = d
+    return out
 
 
 def validate_first_set(rec: dict, calendar_status: str, broker_verified=None) -> dict:
@@ -580,14 +609,22 @@ def pin_decision_inputs():
     add(SECURITY_IDENTITY_MASTER, "security_identity_lifecycle_master")
     add(LIFECYCLE_EVENTS, "lifecycle_events")
     add(BROKER_COVERAGE, "broker_coverage_report")
+    add(OFFICIAL_MARKET_SUMMARY, "official_market_summary_controls")
+    add(MARKET_SUMMARY_DAILY, "market_summary_daily_controls")
     add(Path(__file__).resolve(), "sweep_code")
     add(ROOT / "test_p131_lifecycle_first_trade_sweep.py", "sweep_regression_tests")
     return rows
 
 
 def credible_earlier_observations(ind_dates, candidate, calendar_status):
+    """Bucket earlier independent positive-volume observations.
+
+    verified_open earlier dates are direct first-execution vetoes.
+    Anything else (closed, conflict, project-accepted, unknown/unresolved)
+    is a contradiction requiring investigation — never silently ignored.
+    """
     earlier = {}
-    nonverified = {}
+    unresolved = {}
     for src, d in ind_dates.items():
         if not d or not candidate or d >= candidate:
             continue
@@ -595,23 +632,155 @@ def credible_earlier_observations(ind_dates, candidate, calendar_status):
         if st in VERIFIED_OPEN:
             earlier[src] = d
         else:
-            nonverified[src] = d
-    return earlier, nonverified
+            unresolved[src] = {"date": d, "calendar_status": st or "NOT_IN_CALENDAR"}
+    return earlier, unresolved
 
 
-def coverage_for(sym_meta, candidate, coverage_start, file_date_set, verified_dates):
-    """Measured completeness: every verified-open session in
-    [coverage_start, candidate] must have a floorsheet file."""
+def load_official_controls():
+    """Official NEPSE session controls: contract count, share volume,
+    turnover and traded-security count per business date."""
+    controls = {}
+    if OFFICIAL_MARKET_SUMMARY.exists():
+        for r in csv.DictReader(open(OFFICIAL_MARKET_SUMMARY, newline="", encoding="utf-8-sig")):
+            d = r.get("business_date", "")[:10]
+            if not d:
+                continue
+            controls[d] = {
+                "transactions": dec(r.get("transactions")),
+                "traded_shares": dec(r.get("traded_shares")),
+                "turnover_npr": dec(r.get("turnover_npr")),
+                "securities": dec(r.get("securities")),
+                "source": "official_market_summary",
+            }
+    if MARKET_SUMMARY_DAILY.exists():
+        for r in csv.DictReader(open(MARKET_SUMMARY_DAILY, newline="", encoding="utf-8-sig")):
+            d = r.get("date", "")[:10]
+            if not d:
+                continue
+            cur = controls.setdefault(d, {"source": "market_summary_daily"})
+            for k_file, k_ctl in (("transactions", "transactions"), ("traded_shares", "traded_shares"), ("turnover_npr", "turnover_npr"), ("traded_securities", "securities")):
+                v = dec(r.get(k_file))
+                if v is not None and cur.get(k_ctl) is None:
+                    cur[k_ctl] = v
+            cur.setdefault("source", "market_summary_daily")
+    return controls
+
+
+OFFICIAL_REL_TOL = Decimal("0.005")
+
+
+def _rel_ok(a, b):
+    if a is None or b is None:
+        return False
+    if b == 0:
+        return a == 0
+    return abs(a - b) / abs(b) <= OFFICIAL_REL_TOL
+
+
+def reconcile_session(date, session_stats, official_controls):
+    """Reconcile one floorsheet session against official NEPSE controls.
+
+    Returns (status, detail). status is one of RECONCILED_MATCH,
+    RECONCILED_MISMATCH, PARTIAL_CONTROL_MATCH, NO_OFFICIAL_CONTROL,
+    NO_FLOORSHEET_SESSION.
+    """
+    ctl = official_controls.get(date)
+    st = session_stats.get(date)
+    if st is None or st["contracts"] == 0:
+        return "NO_FLOORSHEET_SESSION", {}
+    if ctl is None:
+        return "NO_OFFICIAL_CONTROL", {}
+    fs = {
+        "transactions": Decimal(st["contracts"]),
+        "traded_shares": st["volume"],
+        "turnover_npr": st["turnover"],
+        "securities": Decimal(len(st["symbols"])),
+    }
+    checks = {k: _rel_ok(fs[k], ctl.get(k)) for k in ("transactions", "traded_shares", "turnover_npr", "securities")}
+    available = [k for k in checks if ctl.get(k) is not None]
+    if not available:
+        return "NO_OFFICIAL_CONTROL", {}
+    matched = all(checks[k] for k in available)
+    full = all(ctl.get(k) is not None for k in ("transactions", "traded_shares", "turnover_npr", "securities"))
+    detail = {
+        "floorsheet": {k: str(fs[k]) for k in fs},
+        "official": {k: (str(ctl[k]) if ctl.get(k) is not None else "") for k in fs},
+        "checks": {k: ("NA" if ctl.get(k) is None else str(checks[k])) for k in fs},
+        "control_source": ctl.get("source", ""),
+    }
+    if matched and full:
+        return "RECONCILED_MATCH", detail
+    if matched:
+        return "PARTIAL_CONTROL_MATCH", detail
+    return "RECONCILED_MISMATCH", detail
+
+
+def session_denominator(coverage_start, candidate, verified_dates, calendar_status, file_date_set):
+    """Session denominator for coverage: every verified-open session plus
+    every unresolved date (non-verified-open calendar rows and floorsheet
+    file dates absent from the calendar) inside the window. Unresolved
+    dates can never silently disappear from the denominator."""
     lo = bisect_left(verified_dates, coverage_start)
     hi = bisect_right(verified_dates, candidate)
-    window = verified_dates[lo:hi]
-    missing = [d for d in window if d not in file_date_set]
+    verified_window = verified_dates[lo:hi]
+    denom = set(verified_window)
+    unresolved = set()
+    for d, st in calendar_status.items():
+        if coverage_start <= d <= candidate and st not in VERIFIED_OPEN and st != "calendar_conflict":
+            # closed sessions are legitimately closed; project-accepted-open,
+            # conflicts and any non-verified non-closed status are unresolved.
+            if st not in {"verified_closed", "verified_exceptional_closed"}:
+                unresolved.add(d)
+    for d in file_date_set:
+        if coverage_start <= d <= candidate and d not in calendar_status:
+            unresolved.add(d)
+    denom |= unresolved
     return {
-        "coverage_start": coverage_start,
-        "window_sessions": len(window),
-        "missing_session_files": len(missing),
-        "missing_session_dates": missing[:20],
-        "coverage_complete": len(missing) == 0 and candidate in file_date_set,
+        "denominator_sessions": len(denom),
+        "verified_open_sessions": len(verified_window),
+        "unresolved_session_dates": sorted(unresolved),
+        "unresolved_session_count": len(unresolved),
+    }
+
+
+def coverage_measurements(coverage_start, candidate, file_date_set, verified_dates, calendar_status, session_stats, official_controls):
+    """Separate coverage measurements: file availability, valid contract
+    coverage, official session reconciliation and lifecycle coverage."""
+    denom = session_denominator(coverage_start, candidate, verified_dates, calendar_status, file_date_set)
+    lo = bisect_left(verified_dates, coverage_start)
+    hi = bisect_right(verified_dates, candidate)
+    window_verified = verified_dates[lo:hi]
+    denom_dates = set(window_verified) | set(denom["unresolved_session_dates"])
+    file_available = sum(1 for d in denom_dates if d in file_date_set)
+    valid_contract = 0
+    reconciled = 0
+    reconciliation_fail = []
+    for d in sorted(denom_dates):
+        if d not in file_date_set:
+            continue
+        st = session_stats.get(d)
+        if st is not None and st["contracts"] > 0:
+            valid_contract += 1
+        status, _ = reconcile_session(d, session_stats, official_controls)
+        if status == "RECONCILED_MATCH":
+            reconciled += 1
+        elif status == "RECONCILED_MISMATCH":
+            reconciliation_fail.append(d)
+    denom_n = denom["denominator_sessions"] or 1
+    complete = (
+        denom["unresolved_session_count"] == 0
+        and file_available == denom["denominator_sessions"]
+        and valid_contract == denom["denominator_sessions"]
+    )
+    return {
+        **denom,
+        "floorsheet_file_availability": file_available,
+        "floorsheet_file_availability_pct": round(100.0 * file_available / denom_n, 2),
+        "valid_contract_coverage": valid_contract,
+        "valid_contract_coverage_pct": round(100.0 * valid_contract / denom_n, 2),
+        "official_reconciled_sessions": reconciled,
+        "official_reconciliation_failures": reconciliation_fail[:20],
+        "historical_lifecycle_coverage_complete": complete,
     }
 
 
@@ -630,8 +799,10 @@ def main():
     targets, identity_issues = load_security_master()
     calendar, calendar_conflicts, cal_stats = load_calendar()
     broker_verified = load_broker_master()
-    found, seen_any, seen_zero_first, manifest, unknown, exc, file_exceptions, session_file_counts = scan_nepse_data(targets)
+    found, seen_any, seen_zero_first, manifest, unknown, exc, file_exceptions, session_file_counts, session_stats = scan_nepse_data(targets)
     ind, ind_manifest, ind_exc = independent_first_dates(targets)
+    official_controls = load_official_controls()
+    listing_dates = load_official_listing_dates()
     decision_inputs = pin_decision_inputs()
     astart = archive_start(manifest)
     file_date_set = {m["trade_date"] for m in manifest if m.get("trade_date")}
@@ -648,11 +819,16 @@ def main():
         if rec:
             stats = validate_first_set(rec, calendar.get(rec["date"], ""), broker_verified)
             candidate = rec["date"]
-            earlier, earlier_nonverified = credible_earlier_observations(ind_dates, candidate, calendar)
+            earlier, earlier_unresolved = credible_earlier_observations(ind_dates, candidate, calendar)
             life_start = applicable_lifecycle_start(meta)
-            coverage_start = life_start or astart
-            cov = coverage_for(sym, candidate, coverage_start, file_date_set, verified_dates)
-            coverage_era = "MEASURED_COMPLETE_FROM_LIFECYCLE_START" if cov["coverage_complete"] else "MEASURED_INCOMPLETE_HISTORICAL_COVERAGE"
+            coverage_start = life_start or ""
+            rec_status, rec_detail = reconcile_session(candidate, session_stats, official_controls)
+            cov = coverage_measurements(coverage_start, candidate, file_date_set, verified_dates, calendar, session_stats, official_controls) if life_start else None
+            coverage_era = (
+                "LIFECYCLE_START_UNKNOWN" if not life_start
+                else "MEASURED_COMPLETE_FROM_LIFECYCLE_START" if cov["historical_lifecycle_coverage_complete"]
+                else "MEASURED_INCOMPLETE_HISTORICAL_COVERAGE"
+            )
             archive_boundary = candidate == astart and ((life_start and life_start < astart) or (earliest_ind and earliest_ind < astart))
             agree = [k for k, v in ind_dates.items() if v == candidate]
             agree_lineages = sorted({
@@ -675,12 +851,22 @@ def main():
                 tier = "NON_VERIFIED_SESSION_REVIEW"
             elif not identity_ok or not boundary_ok:
                 tier = "LIFECYCLE_IDENTITY_BOUNDARY_REVIEW"
+            elif not life_start:
+                tier = "LIFECYCLE_START_UNKNOWN_REVIEW"
             elif archive_boundary:
                 tier = "PRE_ARCHIVE_BOUNDARY_NOT_FIRST_TRADE"
             elif earlier:
                 tier = "EARLIER_INDEPENDENT_POSITIVE_VOLUME_REVIEW"
-            elif not cov["coverage_complete"]:
+            elif earlier_unresolved:
+                tier = "EARLIER_OBSERVATION_UNRESOLVED_SESSION_REVIEW"
+            elif not cov["historical_lifecycle_coverage_complete"]:
                 tier = "HISTORICAL_COVERAGE_INCOMPLETE_REVIEW"
+            elif len(agree_lineages) >= 2 and rec_status != "RECONCILED_MATCH":
+                tier = "OFFICIAL_SESSION_RECONCILIATION_" + (
+                    "MISMATCH" if rec_status == "RECONCILED_MISMATCH"
+                    else "PARTIAL" if rec_status == "PARTIAL_CONTROL_MATCH"
+                    else "UNAVAILABLE"
+                ) + "_REVIEW"
             elif len(agree_lineages) >= 2:
                 tier = "MULTI_INDEPENDENT_ARCHIVE_AGREE_FIRST_TRADE_CANDIDATE"
             elif len(agree_lineages) == 1:
@@ -715,11 +901,21 @@ def main():
                 "independent_agree_known_sources": "|".join(agree_known_sources),
                 "independent_agree_lineage_count": len(agree_lineages), "independent_agree_lineages": "|".join(agree_lineages),
                 "earlier_independent_observations": json.dumps(earlier, sort_keys=True),
-                "earlier_nonverified_observations": json.dumps(earlier_nonverified, sort_keys=True),
+                "earlier_unresolved_observations": json.dumps(earlier_unresolved, sort_keys=True),
                 "earliest_independent_first_date": earliest_ind,
-                "coverage_era": coverage_era, "coverage_start": cov["coverage_start"],
-                "coverage_window_sessions": cov["window_sessions"],
-                "coverage_missing_session_files": cov["missing_session_files"],
+                "official_listing_date": listing_dates.get(sym, ""),
+                "exchange_reported_trading_start_date": meta.get("classification_trading_start_date", ""),
+                "independently_established_first_executed_trade_date": "",
+                "official_session_reconciliation": rec_status,
+                "official_session_reconciliation_detail": json.dumps(rec_detail, sort_keys=True),
+                "verified_first_execution_eligible": tier == "MULTI_INDEPENDENT_ARCHIVE_AGREE_FIRST_TRADE_CANDIDATE",
+                "coverage_era": coverage_era, "coverage_start": coverage_start,
+                "coverage_denominator_sessions": cov["denominator_sessions"] if cov else "",
+                "coverage_unresolved_session_count": cov["unresolved_session_count"] if cov else "",
+                "floorsheet_file_availability_pct": cov["floorsheet_file_availability_pct"] if cov else "",
+                "valid_contract_coverage_pct": cov["valid_contract_coverage_pct"] if cov else "",
+                "official_reconciled_sessions": cov["official_reconciled_sessions"] if cov else "",
+                "historical_lifecycle_coverage_complete": bool(cov and cov["historical_lifecycle_coverage_complete"]),
                 "archive_boundary": archive_boundary,
                 "input_validation_issues": "|".join(issues),
                 "seen_any_date": seen_any.get(sym, ""), "first_zero_volume_seen_date": seen_zero_first.get(sym, ""),
@@ -739,6 +935,9 @@ def main():
                 "lifecycle_evidence_status": meta.get("lifecycle_evidence_status", ""),
                 "earliest_observed_positive_volume_date": "",
                 "floorsheet_first_positive_date": "", "established_first_executed_trade_date": "",
+                "official_listing_date": listing_dates.get(sym, ""),
+                "exchange_reported_trading_start_date": meta.get("classification_trading_start_date", ""),
+                "independently_established_first_executed_trade_date": "",
                 "floorsheet_file": "", "floorsheet_sha256": "", "floorsheet_files": "",
                 "candidate_session_file_count": 0, "candidate_symbol_file_count": 0,
                 "contracts": 0, "volume": "", "turnover": "", "price_min": "", "price_max": "",
@@ -749,10 +948,15 @@ def main():
                 "independent_agree_count": 0, "independent_agree_sources": "",
                 "independent_agree_known_sources": "", "independent_agree_lineage_count": 0,
                 "independent_agree_lineages": "",
-                "earlier_independent_observations": "{}", "earlier_nonverified_observations": "{}",
+                "earlier_independent_observations": "{}", "earlier_unresolved_observations": "{}",
                 "earliest_independent_first_date": earliest_ind,
-                "coverage_era": "", "coverage_start": "", "coverage_window_sessions": "",
-                "coverage_missing_session_files": "", "archive_boundary": False,
+                "official_session_reconciliation": "", "official_session_reconciliation_detail": "{}",
+                "verified_first_execution_eligible": False,
+                "coverage_era": "", "coverage_start": "", "coverage_denominator_sessions": "",
+                "coverage_unresolved_session_count": "", "floorsheet_file_availability_pct": "",
+                "valid_contract_coverage_pct": "", "official_reconciled_sessions": "",
+                "historical_lifecycle_coverage_complete": False,
+                "archive_boundary": False,
                 "input_validation_issues": "|".join(issues),
                 "seen_any_date": seen_any.get(sym, ""), "first_zero_volume_seen_date": seen_zero_first.get(sym, ""),
                 "proposed_first_executed_trade_date": "",
@@ -784,6 +988,36 @@ def main():
         for e in file_exceptions:
             w.writerow({"trade_date": "", **e})
 
+    qfields = ["symbol", "tier", "proposed_first_executed_trade_date", "earliest_observed_positive_volume_date",
+               "official_listing_date", "exchange_reported_trading_start_date", "lifecycle_valid_from",
+               "coverage_era", "official_session_reconciliation", "earlier_independent_observations",
+               "earlier_unresolved_observations", "input_validation_issues", "review_reasons"]
+    with open(LIFECYCLE_REVIEW_QUEUE, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=qfields)
+        w.writeheader()
+        for r in rows:
+            if r["proposed_first_executed_trade_date"]:
+                continue
+            reasons = []
+            if not r["earliest_observed_positive_volume_date"]:
+                reasons.append("no_floorsheet_positive_volume")
+            else:
+                if r["tier"] == "LIFECYCLE_START_UNKNOWN_REVIEW":
+                    reasons.append("missing_lifecycle_start_boundary")
+                if r["tier"] == "PRE_ARCHIVE_BOUNDARY_NOT_FIRST_TRADE":
+                    reasons.append("pre_archive_boundary")
+                if r["earlier_independent_observations"] not in ("{}", ""):
+                    reasons.append("earlier_verified_open_observation")
+                if r["earlier_unresolved_observations"] not in ("{}", ""):
+                    reasons.append("earlier_unresolved_session_contradiction")
+                if r["tier"] == "HISTORICAL_COVERAGE_INCOMPLETE_REVIEW":
+                    reasons.append("incomplete_historical_coverage")
+                if r["official_session_reconciliation"] and r["official_session_reconciliation"] != "RECONCILED_MATCH":
+                    reasons.append("official_session_not_reconciled")
+                if r["input_validation_issues"]:
+                    reasons.append("identity_or_lifecycle_input_issue")
+            w.writerow({**{k: r.get(k, "") for k in qfields[:-1]}, "review_reasons": "|".join(reasons)})
+
     sap = next((r for r in rows if r["symbol"] == "SAPDBL"), {})
     sap_observed = sap.get("earliest_observed_positive_volume_date") or sap.get("floorsheet_first_positive_date") or ""
     sap_status = sap.get("lifecycle_evidence_status") or targets.get("SAPDBL", {}).get("lifecycle_evidence_status", "")
@@ -792,11 +1026,15 @@ def main():
         "stamp": "2026-11-30",
         "source": "data/staging/kaggle_floorsheet/NEPSE_data",
         "archive_start": astart,
-        "coverage_method": "measured_session_completeness_from_applicable_lifecycle_start",
+        "coverage_method": "separated_measured_coverage_file_availability_valid_contracts_official_reconciliation_lifecycle_start",
         "eligible_equities": len(targets),
         "floorsheet_files": len(manifest),
         "floorsheet_positive_symbols": len(found),
         "sessions_with_multiple_files": exc["multi_file_sessions"],
+        "floorsheet_sessions_with_contracts": sum(1 for s in session_stats.values() if s["contracts"] > 0),
+        "official_control_dates": len(official_controls),
+        "official_session_reconciliation_counts": dict(Counter(r.get("official_session_reconciliation", "") for r in rows if r.get("official_session_reconciliation"))),
+        "lifecycle_review_queue_rows": sum(1 for r in rows if not r.get("proposed_first_executed_trade_date")),
         "independent_source_files": len(ind_manifest),
         "decision_input_files": len(decision_inputs),
         "source_manifest_scope": "floorsheet_plus_independent_archives_plus_decision_inputs",
@@ -822,7 +1060,7 @@ def main():
             "canonical_security_master_changed": False,
         },
         "unknown_noneligible_symbols_seen": len(unknown),
-        "method_note": "Contract tape is exchange-origin content via Kaggle mirror, not authenticated primary capture. Proposal requires Decimal-exact contract PASS (positive integral qty, finite positive rate, amount=qty*rate within 0.01 NPR), verified-open session, lifecycle/identity boundaries, no earlier verified-open independent positive observation, measured completeness of every verified-open session from applicable lifecycle start through candidate, and >=2 distinct known upstream publisher lineages agreeing. Broker fields are syntax-validated only unless effective-dated broker identity evidence is staged. No admission.",
+        "method_note": "Contract tape is exchange-origin content via Kaggle mirror, not authenticated primary capture. Coverage is measured separately (floorsheet file availability, valid contract coverage, official session reconciliation vs NEPSE controls, historical lifecycle coverage) over a denominator that includes unresolved calendar dates. Proposal requires Decimal-exact contract PASS, verified-open session, lifecycle/identity boundaries with explicit lifecycle start, no earlier verified-open or unresolved-session independent observation, complete measured coverage, official session reconciliation MATCH, and >=2 distinct known upstream publisher lineages agreeing. Broker fields are syntax-validated only unless effective-dated broker identity evidence is staged. No admission.",
     }
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     (OUT / "sapdbl_reconciliation.csv").write_text(
@@ -838,11 +1076,21 @@ Session status joins `calendar/trading_calendar.csv`; duplicate calendar dates w
 
 Independent archives are hashed and parsed from the same immutable bytes (`independent_source_hash_manifest.csv`). Agreement is counted by **upstream publisher lineage** (`SOURCE_LINEAGE` + `evidence/p131_source_lineage_2026-11-30.json`): chukul=`chukul_historydata`, sharehub_ltp=`sharehub_nepal`, and sharesansar/zeuton/srijan all=`sharesansar_lineage` (documented shared upstream). menace=`unverified_lineage` never counts. A proposal requires >=2 distinct known independent lineages agreeing with the floorsheet earliest observed positive-volume date.
 
-Any staged archive reporting a positive-volume date earlier than the candidate on a verified-open session vetoes the proposal (`EARLIER_INDEPENDENT_POSITIVE_VOLUME_REVIEW`).
+Session status joins `calendar/trading_calendar.csv`; duplicate calendar dates with conflicting statuses are marked `calendar_conflict` and never treated as verified open. Security identity duplicates (security_id/ISIN) and inverted lifecycle intervals are flagged in `input_validation_issues` and block proposals. The applicable lifecycle start is `max(classification_trading_start_date, lifecycle_valid_from)`; when absent the row is `LIFECYCLE_START_UNKNOWN_REVIEW` — archive start is never used as proof of lifecycle commencement.
 
-Coverage is **measured**, not a fixed date constant: for each symbol the applicable lifecycle start is `max(classification_trading_start_date, lifecycle_valid_from)` (archive_start when absent). The candidate is coverage-complete only when every verified-open session in `[coverage_start, candidate]` has a floorsheet file. Incomplete windows yield `HISTORICAL_COVERAGE_INCOMPLETE_REVIEW`; candidates at the archive boundary with earlier lifecycle/independent evidence yield `PRE_ARCHIVE_BOUNDARY_NOT_FIRST_TRADE`.
+Coverage is measured separately per symbol over `[lifecycle_start, candidate]`:
+- **floorsheet file availability** — fraction of denominator sessions with a floorsheet file;
+- **valid contract coverage** — fraction whose session has >0 contract rows (header-only/truncated files do not count);
+- **official session reconciliation** — floorsheet session aggregates (contract count, share volume, turnover, traded securities) reconciled against official NEPSE controls (`official_market_summary_raw` + `market_summary_daily`) within 0.5% per control; `RECONCILED_MATCH` requires all four controls;
+- **historical lifecycle coverage** — complete only when the denominator has zero unresolved dates and every denominator session has file + valid contracts.
 
-`earliest_observed_positive_volume_date` is the earliest positive-volume observation in the tape — it is **not** an established first-executed trade. `proposed_first_executed_trade_date` is populated only for `MULTI_INDEPENDENT_ARCHIVE_AGREE_FIRST_TRADE_CANDIDATE` rows and remains a review candidate. `established_first_executed_trade_date` is always empty; `admitted_records=0`.
+The denominator includes every verified-open session **plus unresolved dates**: non-verified-open calendar rows that are not verified-closed (e.g. `project_accepted_open`, conflicts) and floorsheet file dates absent from the calendar. Unresolved dates can never silently disappear. Header-only, truncated, malformed or unreconciled floorsheets are not proof of complete sessions.
+
+Any staged archive reporting a positive-volume date earlier than the candidate vetoes the proposal when that date is a verified-open session (`EARLIER_INDEPENDENT_POSITIVE_VOLUME_REVIEW`); earlier observations on unresolved/closed/unknown dates are contradictions requiring investigation (`EARLIER_OBSERVATION_UNRESOLVED_SESSION_REVIEW`), never ignored.
+
+A first-execution proposal additionally requires the candidate session to be `RECONCILED_MATCH` against official controls; otherwise the row is `OFFICIAL_SESSION_RECONCILIATION_MISMATCH_REVIEW`, `OFFICIAL_SESSION_RECONCILIATION_PARTIAL_REVIEW` or `OFFICIAL_SESSION_RECONCILIATION_UNAVAILABLE_REVIEW`.
+
+`earliest_observed_positive_volume_date` is the earliest positive-volume observation in the tape — it is **not** an established first-executed trade. `official_listing_date`, `exchange_reported_trading_start_date`, `earliest_observed_positive_volume_date`, `proposed_first_executed_trade_date` and `independently_established_first_executed_trade_date` are maintained as separate fields and never substituted. `established_first_executed_trade_date` and `independently_established_first_executed_trade_date` are always empty; `admitted_records=0`. Unresolved equities are queued in `lifecycle_review_queue.csv` with explicit review reasons.
 
 Decision-critical inputs (security master, calendar, source registry, lineage evidence, lifecycle references, broker coverage, code and tests) are pinned in `decision_inputs_manifest.csv`.
 """)
