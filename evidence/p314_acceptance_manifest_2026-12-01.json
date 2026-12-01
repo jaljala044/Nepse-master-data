@@ -1,0 +1,74 @@
+{
+ "artifact": "p314_acceptance_manifest",
+ "generated": "2026-12-01",
+ "methodology_version": "p314_acceptance_v1",
+ "canonical_package": "p314_acceptance_requests_2026-12-01.json",
+ "supersedes": {
+  "p313_consolidated_v1": "Agent-6 adoption demoted to pending-dependency states pending Agent-4/5/7 independent acceptance; P307/P312/P313 packages preserved unmodified"
+ },
+ "agent6_handoff": {
+  "version": "agent6_final_handoff_v1",
+  "candidate_package_sha256": "d82c4621e8db2737f0b063714eed617788a58af8fb8e1bc7c3cb4af37947dc49",
+  "evidence_package_sha256": "99f5eb1042903bf220e305975801b76ec3fe16ca1ed180f89878b0497ddaf34f",
+  "verified_against_files": true
+ },
+ "dependency_acceptances_found": 0,
+ "dependency_states": {
+  "HOLD_CHRONOLOGY_AND_CLOSE_SEMANTICS": "172 close candidates \u2014 requires Agent-7 chronology + Agent-4 price-basis acceptance",
+  "HOLD_DEDUP_AND_ROUNDING_VALIDATION": "119 turnover candidates \u2014 requires Agent-5 dedup + rounding-policy acceptance"
+ },
+ "open_carry_validation": {
+  "P266-OHV-2016-09-25-JSLBB": {
+   "status": "CHECKED",
+   "prior_session": "2016-09-22",
+   "prior_session_close": {
+    "srijan": "1584",
+    "chukul": "1584"
+   },
+   "same_date_prevalence": {
+    "srijan": {
+     "open_eq_prior_close": 131,
+     "symbols": 131
+    }
+   }
+  },
+  "P266-OHV-2016-09-25-NGPL": {
+   "status": "CHECKED",
+   "prior_session": "2016-09-22",
+   "prior_session_close": {
+    "srijan": "367",
+    "chukul": "367"
+   },
+   "same_date_prevalence": {
+    "srijan": {
+     "open_eq_prior_close": 131,
+     "symbols": 131
+    }
+   }
+  }
+ },
+ "counts": {
+  "requests": 1352,
+  "validated_partial_updates": 1352,
+  "rejected_records": 0,
+  "validated_complete_candles": 0,
+  "consensus_corrected_fields": 7543,
+  "pending_dependency_candidates": 291,
+  "pending_close": 172,
+  "pending_turnover": 119,
+  "promoted_candidate_fields": 0,
+  "open_withheld": 2,
+  "approved_fields": 0,
+  "approved_records": 0,
+  "admitted_records": 0,
+  "field_status_counts": {
+   "CORRECTED": 7543,
+   "OPTIONAL_UNAVAILABLE": 1352,
+   "PENDING_DEPENDENCY": 291,
+   "UNRESOLVED": 276,
+   "OPEN_WITHHELD_CONTESTED_SEMANTICS": 2
+  }
+ },
+ "admitted_records": 0,
+ "production_activation": false
+}
