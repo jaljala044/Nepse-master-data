@@ -28,6 +28,70 @@ TIER_A = "A_VERIFIED_PENDING_RELEASE"
 REQUEST_GLOB = "release_gate_request_*.json"
 APPROVAL_NAME = "release_gate_approval.json"
 
+# P157 release states — no automatic transition into APPROVED/RELEASED.
+RELEASE_STATES = {
+    "BLOCKED_AUTHENTICITY", "BLOCKED_SOURCE_AUTHORITY", "BLOCKED_PROVENANCE",
+    "BLOCKED_IDENTITY", "BLOCKED_LIFECYCLE", "BLOCKED_APPROVAL",
+    "ELIGIBLE_FOR_HUMAN_REVIEW", "APPROVED_FOR_RELEASE", "RELEASED",
+}
+
+# P156 verifier states that bar release (authenticity/provenance domain).
+_BLOCKING_STATES = {
+    "INVALID_ATTESTATION": "BLOCKED_AUTHENTICITY",
+    "UNKNOWN_SIGNER": "BLOCKED_AUTHENTICITY",
+    "KEY_UNAVAILABLE": "BLOCKED_AUTHENTICITY",
+    "SOURCE_AUTHORITY_UNVERIFIED": "BLOCKED_SOURCE_AUTHORITY",
+    "PROVENANCE_MISMATCH": "BLOCKED_PROVENANCE",
+    "CONTENT_HASH_MISMATCH": "BLOCKED_PROVENANCE",
+    "QUARANTINED": "BLOCKED_PROVENANCE",
+}
+# States that are research-safe and never block the gate.
+_RESEARCH_STATES = {"DECLARED_UNATTESTED", "VERIFIED_AUTHENTIC",
+                    "ELIGIBLE_FOR_REVIEW"}
+
+
+def _p156():
+    """Load the P156 verifier whether imported as a package module or run
+    as a standalone script (tools/ on sys.path, not repo root)."""
+    try:
+        from tools import p156_admission_verification
+        return p156_admission_verification
+    except ImportError:
+        import importlib.util
+        p = Path(__file__).resolve().parent / "p156_admission_verification.py"
+        spec = importlib.util.spec_from_file_location("p156_admission_verification", p)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+
+def verify_capture_evidence(captures_root, trusted_keys_path):
+    """P157: independently verify every capture fragment at release time.
+
+    Returns (summary_dict, errors, blocking_state). Fail-closed: any
+    attested-but-unverifiable or tampered capture blocks release.
+    Legacy DECLARED_UNATTESTED captures are research-only and do not block.
+    """
+    p156 = _p156()
+    try:
+        keyring = p156.load_keyring(trusted_keys_path)
+    except p156.KeyringError as e:
+        return None, [f"keyring_error:{e}"], "BLOCKED_AUTHENTICITY"
+    decisions = p156.verify_tree(captures_root, keyring)
+    counts = {}
+    for d in decisions:
+        counts[d["state"]] = counts.get(d["state"], 0) + 1
+    bad = [d for d in decisions if d["state"] in _BLOCKING_STATES]
+    if bad:
+        first = bad[0]["state"]
+        return ({"rule_version": p156.RULE_VERSION, "counts": counts,
+                 "decisions": decisions},
+                [f"capture_{d['state'].lower()}:{d.get('capture_id')}"
+                 for d in bad],
+                _BLOCKING_STATES[first])
+    return {"rule_version": p156.RULE_VERSION, "counts": counts,
+            "decisions": decisions}, [], None
+
 
 def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -133,24 +197,38 @@ def _admissible_keys(root, request, report):
     return keys, []
 
 
-def apply_gate(root, stamp):
+def apply_gate(root, stamp, trusted_keys=None, captures_root=None):
     root = Path(root)
     req_path = latest_request(root)
     if req_path is None:
-        return {"admitted": 0, "errors": ["no_release_gate_request"]}
+        return {"admitted": 0, "errors": ["no_release_gate_request"],
+                "release_state": "BLOCKED_APPROVAL"}
     request = json.loads(req_path.read_text())
     tiers_path = root / "evidence" / request["tier_report"]
     approval_path = root / "evidence" / APPROVAL_NAME
     errors, approval = verify_approval(approval_path, request)
     if errors:
-        return {"admitted": 0, "errors": errors, "request": req_path.name}
+        return {"admitted": 0, "errors": errors, "request": req_path.name,
+                "release_state": "BLOCKED_APPROVAL"}
     tiers = json.loads(tiers_path.read_text())
     report = _report(tiers)
     keys, key_errors = _admissible_keys(root, request, report)
     if key_errors:
-        return {"admitted": 0, "errors": key_errors, "request": req_path.name}
+        return {"admitted": 0, "errors": key_errors, "request": req_path.name,
+                "release_state": "BLOCKED_PROVENANCE"}
+    # P157: independent capture-evidence verification at release time.
+    # Attested captures must verify against the operator keyring; legacy
+    # unattested captures remain research-only and never block.
+    cap_root = Path(captures_root) if captures_root \
+        else root / "evidence" / "captures"
+    ev_summary, ev_errors, ev_state = verify_capture_evidence(
+        cap_root, trusted_keys)
+    if ev_errors:
+        return {"admitted": 0, "errors": ev_errors,
+                "request": req_path.name, "release_state": ev_state,
+                "evidence_verification": ev_summary}
     report = {
-        "schema_version": 1,
+        "schema_version": 2,
         "kind": "release_admission",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "request": req_path.name,
@@ -161,12 +239,16 @@ def apply_gate(root, stamp):
         "decided_at": approval["decided_at"],
         "admitted": len(keys),
         "admitted_tier": TIER_A,
+        "release_state": "RELEASED",
+        "state_transition": "ELIGIBLE_FOR_HUMAN_REVIEW->APPROVED_FOR_RELEASE->RELEASED",
+        "evidence_verification": ev_summary,
         "note": "Tier B/C/D records remain non-admitted research/quarantine.",
         "keys": keys,
     }
     out = root / "evidence" / f"release_admission_{stamp}.json"
     out.write_text(json.dumps(report, indent=2) + "\n")
-    return {"admitted": len(keys), "out": str(out), "errors": []}
+    return {"admitted": len(keys), "out": str(out), "errors": [],
+            "release_state": "RELEASED"}
 
 
 def main():
@@ -175,6 +257,11 @@ def main():
     p.add_argument("--root", default=".")
     p.add_argument("--stamp", default=datetime.now(timezone.utc).strftime("%Y-%m-%d"))
     p.add_argument("--tiers", help="path to exception_admission_tiers JSON (request only)")
+    p.add_argument("--trusted-keys", default=None,
+                   help="P156/P157: operator keyring JSON for capture "
+                        "attestation verification (apply only)")
+    p.add_argument("--captures-root", default=None,
+                   help="capture evidence root (default evidence/captures)")
     a = p.parse_args()
     if a.command == "request":
         if not a.tiers:
@@ -182,7 +269,8 @@ def main():
         req, out = build_request(a.tiers, a.stamp)
         print(json.dumps({"request": str(out), "tier_report_sha256": req["tier_report_sha256"]}))
         return 0
-    result = apply_gate(a.root, a.stamp)
+    result = apply_gate(a.root, a.stamp, trusted_keys=a.trusted_keys,
+                        captures_root=a.captures_root)
     print(json.dumps(result, indent=2))
     return 0 if not result.get("errors") else 2
 

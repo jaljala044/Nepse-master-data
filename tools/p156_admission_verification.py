@@ -382,26 +382,34 @@ def cmd_decide(args) -> int:
                                "DECLARED_UNATTESTED") else 1
 
 
+def verify_tree(fragments_root, keyring: dict[str, bytes],
+                quarantine: bool = False) -> list[dict]:
+    """Verify every *.fetch.json under fragments_root. Shared by the
+    batch CLI and the P157 release-gate integration."""
+    root = Path(fragments_root)
+    if not root.is_dir():
+        return []
+    decisions = []
+    for f in sorted(root.rglob("*.fetch.json")):
+        frag_root = f.parent.parent if f.parent.name == "fragments" \
+            else f.parent
+        decisions.append(decide(f, frag_root, None, keyring,
+                                quarantine=quarantine))
+    return decisions
+
+
 def cmd_batch(args) -> int:
-    root = Path(args.fragments_root).resolve()
     try:
         keyring = load_keyring(args.trusted_keys)
     except KeyringError as e:
         print(f"ERROR: {e}")
         return 1
-    frags = sorted(root.rglob("*.fetch.json"))
-    if not frags:
-        print(f"ERROR: no *.fetch.json under {root}")
+    decisions = verify_tree(args.fragments_root, keyring,
+                            quarantine=args.quarantine)
+    if not decisions:
+        print(f"ERROR: no *.fetch.json under {args.fragments_root}")
         return 1
-    decisions = []
-    for f in frags:
-        # frag_root = the assemble-style root containing 'fragments/' or
-        # the fragment's own parent when raw sits beside it
-        frag_root = f.parent.parent if f.parent.name == "fragments" \
-            else f.parent
-        d = decide(f, frag_root, None, keyring,
-                   quarantine=args.quarantine)
-        decisions.append(d)
+    for d in decisions:
         if args.log:
             append_decision_log(Path(args.log), d)
     print(json.dumps({"decisions": decisions,
