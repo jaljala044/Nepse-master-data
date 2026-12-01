@@ -1,0 +1,16 @@
+{
+ "task": "P240",
+ "generated": "2026-12-01",
+ "recon_dates": 1289,
+ "denominator_symbol_dates": 189789,
+ "mutually_exclusive_classes": {
+  "missing_official_control": 145669,
+  "price_mismatch": 6588,
+  "exact_match": 34707,
+  "mixed_mismatch": 825,
+  "close_semantics_difference": 1344,
+  "volume_mismatch": 656
+ },
+ "note": "missing_official_control != failure \u2014 verified partition is admitted-tier only; reconstruction covers all dates",
+ "admitted_records": 0
+}

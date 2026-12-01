@@ -1,0 +1,25 @@
+{
+ "task": "P243",
+ "generated": "2026-12-01",
+ "recon_v2_dates_done": 1372,
+ "selection_register_rows": 1350,
+ "evidence_manifest_count": 44,
+ "readiness": {
+  "A_FLOORSHEET_TRANSACTION_READY": "PARTIAL \u2014 v2 reconstruction 1372 dates; independent corroboration unavailable",
+  "B_OHLCV_RESEARCH_READY": "PARTIAL \u2014 verified clean; missing sessions HOLD; reconciliation register produced",
+  "C_CORPORATE_ACTION_RESEARCH_READY": "BLOCKED \u2014 sparse CA evidence",
+  "D_SECURITY_IDENTITY_READY": "PARTIAL \u2014 lifecycle HOLDs remain",
+  "E_BROKER_IDENTITY_READY": "BLOCKED \u2014 no master",
+  "F_BACKTEST_RESEARCH_READY": "BLOCKED",
+  "G_PRODUCTION_ADMISSION_READY": "BLOCKED \u2014 gate unsigned"
+ },
+ "remaining_blockers": [
+  "v2 reconstruction completion",
+  "P240 full reconciliation",
+  "chukul harvest truncated-file refetch (10 dates)",
+  "corporate-action ex-date evidence",
+  "broker identity directory",
+  "release-gate signature"
+ ],
+ "admitted_records": 0
+}
