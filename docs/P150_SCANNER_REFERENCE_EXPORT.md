@@ -3,7 +3,7 @@
 **Status:** implemented, review-only (`admitted_records=0`, `production_activation=false`)
 **Branch:** `p150/scanner-reference-export`
 **Tool:** `tools/export_scanner_reference_bundle.py`
-**Evidence:** `evidence/scanner_reference_bundle_2026-12-01.json`, `evidence/scanner_security_master_2026-12-01.json`, `evidence/scanner_corporate_actions_2026-12-01.json`
+**Evidence:** `evidence/scanner_reference_bundle_2026-12-01.json`, `evidence/scanner_security_master_2026-12-01.json`, `evidence/scanner_corporate_actions_2026-12-01.json`, `evidence/authenticated_admission_manifest_2026-12-01.json`, `evidence/quarantine_resolution_manifest_2026-12-01.json`, `evidence/approval_authorities.json`
 
 This export adapts committed master-data evidence into scanner-facing reference artifacts. It does not admit records, activate production data, or fabricate missing canonical sources.
 
@@ -25,6 +25,8 @@ This export adapts committed master-data evidence into scanner-facing reference 
 - `broker_identities`: `unavailable` (`no_verified_broker_identity_registry`). Broker codes remain execution channels, not verified entities.
 - `historical_eligibility`: `review_only`. References `segment_eligibility_2026-11-29.{json,csv}`.
 - `release_gate`: `review_only`. References the existing release-gate files but scopes them to exception-ledger Tier-A research only; `canonical_security_master_admission=false`.
+- `authenticated_admission`: `NO_AUTHORIZED_ADMISSIONS`. The manifest schema now requires symbol-bound, lifecycle-bound, HMAC-approved independent decisions; the committed registry has no trusted authorities and no decisions.
+- `quarantine_resolution`: `NO_AUTHORIZED_RESOLUTIONS`. Quarantine release likewise requires a trusted HMAC-approved independent decision bound to the exact quarantine key.
 
 ## Regeneration
 

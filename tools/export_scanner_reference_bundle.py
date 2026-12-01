@@ -101,15 +101,26 @@ def load_json(path):
 
 def authorized_admissions(root, stamp):
     doc = load_json(Path(root) / "evidence" / f"authenticated_admission_manifest_{stamp}.json")
+    if not doc:
+        return {}
+    if (doc.get("schema_version") != "authenticated_admission_manifest.v1"
+            or doc.get("policy_version") != "p150.authorization.v1"
+            or doc.get("admitted_records") != 0
+            or doc.get("production_activation") is not False):
+        return {}
+    ads = doc.get("admissions") or []
+    if doc.get("authorized_admission_count") != len(ads):
+        return {}
     out = {}
-    for adm in (doc or {}).get("admissions", []):
+    for adm in ads:
         if adm.get("authorization") != "APPROVED" or adm.get("independent_review") is not True:
             continue
         if adm.get("permitted_use") not in AUTHORIZATION_USES:
             continue
         sid = canonical_security_id(adm.get("security_id"))
-        if sid:
-            out.setdefault(sid, []).append(adm)
+        symbol = str(adm.get("symbol") or "").strip().upper()
+        if sid and symbol:
+            out.setdefault((sid, symbol), []).append(adm)
     return out
 
 
@@ -197,7 +208,7 @@ def build_security_master(root, stamp):
         if reasons:
             rejected.append({"symbol": symbol, "security_id": r.get("security_id", ""), "reasons": sorted(set(reasons))})
             continue
-        covering = [a for a in admissions.get(sid, []) if admission_covers(a, valid_from, valid_to)]
+        covering = [a for a in admissions.get((sid, symbol), []) if admission_covers(a, valid_from, valid_to)]
         authorized = bool(covering)
         verified = authorized and tier in PRIMARY_SECURITY_TIERS
         decision_id = covering[0]["decision_id"] if covering else ""

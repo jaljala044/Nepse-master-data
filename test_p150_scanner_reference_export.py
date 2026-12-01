@@ -40,7 +40,46 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+APPROVAL_KEY = b"test-approval-key-32bytes!!"
+
+
+def write_authority_registry(root):
+    write_json(root / AUTH.AUTHORITY_REGISTRY, {"authorities": [{
+        "authority_id": "test-authority", "key_id": "test-key", "status": "active",
+        "policy_versions": [AUTH.POLICY_VERSION], "permitted_uses": ["*"],
+    }]})
+
+
+def sign_approval(kind, bound):
+    return {"authority_id": "test-authority", "key_id": "test-key",
+            "signature": AUTH.sign_approval(kind, bound, APPROVAL_KEY, "test-authority", "test-key")}
+
+
+def admission_bound(d):
+    interval = d["approved_lifecycle_interval"]
+    return {
+        "decision_id": d["decision_id"].strip(), "security_id": d["security_id"], "symbol": d["symbol"].strip().upper(),
+        "approved_lifecycle_interval": {"valid_from": interval["valid_from"], "valid_to": interval.get("valid_to") or None},
+        "evidence_ids": sorted(set(d["evidence_ids"])), "source_artifact": d["source_artifact"],
+        "reviewer": d["reviewer"].strip(), "decided_at": d["decided_at"], "policy_version": AUTH.POLICY_VERSION,
+        "permitted_use": d["permitted_use"], "authorization": "APPROVED", "independent_review": True,
+    }
+
+
+def quarantine_bound(d):
+    return {
+        "decision_id": d["decision_id"].strip(), "independent_decision_id": d["independent_decision_id"].strip(),
+        "quarantine_key": {"security_id": d["quarantine_key"]["security_id"], "symbol": d["quarantine_key"]["symbol"].strip().upper(),
+                           "trade_date": d["quarantine_key"]["trade_date"], "price_basis": d["quarantine_key"]["price_basis"].strip()},
+        "original_exception": d["original_exception"], "supporting_evidence_ids": sorted(set(d["supporting_evidence_ids"])),
+        "source_artifact": d["source_artifact"], "reviewer": d["reviewer"].strip(), "decided_at": d["decided_at"],
+        "policy_version": AUTH.POLICY_VERSION, "permitted_use": d["permitted_use"], "resolution": "RELEASE_FROM_QUARANTINE",
+        "authorization": "APPROVED", "independent_review": True,
+    }
+
+
 def make_root(root):
+    write_authority_registry(root)
     write_csv(root / MOD.SECURITY_MASTER_CSV, MASTER_HEADER, [
         {"security_id": "100", "symbol": "PRIM", "isin": "NPE000A00000", "instrument_type": "equity",
          "permitted_to_trade": "Y", "active_status": "A", "classification_trading_start_date": "2020-01-01",
@@ -96,13 +135,14 @@ def make_root(root):
                 "reasons": "missing_or_invalid_evidence", "ato_classification": "", "verification_status": "D_QUARANTINED"}])
 
 
-def valid_admission(root, use="security_master_identity", sid="100", vf="2020-01-01", vt="2021-01-01"):
+def valid_admission(root, use="security_master_identity", sid="100", symbol="PRIM", vf="2020-01-01", vt="2021-01-01", decision_id="dec-1"):
     source = root / "evidence" / "admission_source.json"
     write_json(source, {"fixture": "synthetic_authorized_decision"})
-    return {
+    d = {
         "kind": "authenticated_admission_decision",
-        "decision_id": "dec-1",
+        "decision_id": decision_id,
         "security_id": sid,
+        "symbol": symbol,
         "approved_lifecycle_interval": {"valid_from": vf, "valid_to": vt},
         "evidence_ids": ["evidence/security_identity_lifecycle_master_2026-11-29.csv#PRIM"],
         "source_artifact": {"path": "evidence/admission_source.json", "sha256": sha(source)},
@@ -113,12 +153,14 @@ def valid_admission(root, use="security_master_identity", sid="100", vf="2020-01
         "authorization": "APPROVED",
         "independent_review": True,
     }
+    d["approval"] = sign_approval(AUTH.ADMISSION_KIND, admission_bound(d))
+    return d
 
 
 def valid_quarantine(root):
     source = root / "evidence" / "quarantine_source.json"
     write_json(source, {"fixture": "synthetic_quarantine_resolution"})
-    return {
+    d = {
         "kind": "quarantine_resolution_decision",
         "decision_id": "qdec-1",
         "independent_decision_id": "independent-qdec-1",
@@ -134,6 +176,8 @@ def valid_quarantine(root):
         "authorization": "APPROVED",
         "independent_review": True,
     }
+    d["approval"] = sign_approval(AUTH.QUARANTINE_KIND, quarantine_bound(d))
+    return d
 
 
 class ScannerReferenceExportTest(unittest.TestCase):
@@ -168,7 +212,7 @@ class ScannerReferenceExportTest(unittest.TestCase):
         self.assertEqual(attrs["UNV"]["established_first_executed_trade_date"], "")
 
     def test_authenticated_admission_binds_verification_flags(self):
-        AUTH.export(self.root, "2099-01-01", [valid_admission(self.root)])
+        AUTH.export(self.root, "2099-01-01", [valid_admission(self.root)], approval_key=APPROVAL_KEY)
         self.export()
         data = json.loads((self.root / "evidence/scanner_security_master_2099-01-01.json").read_text())
         by_symbol = {r["symbol"]: r for r in data["records"]}
@@ -178,6 +222,24 @@ class ScannerReferenceExportTest(unittest.TestCase):
         attrs = {a["symbol"]: a for a in data["attributes"]}
         self.assertEqual(attrs["PRIM"]["admission_decision_id"], "dec-1")
         self.assertEqual(attrs["PRIM"]["permitted_use"], "security_master_identity")
+
+    def test_admission_cannot_transfer_across_identity_symbol_or_interval(self):
+        admissions = [
+            valid_admission(self.root, sid="100", symbol="OTHER", decision_id="dec-other-symbol"),
+            valid_admission(self.root, sid="200", symbol="PRIM", decision_id="dec-other-id"),
+            valid_admission(self.root, sid="100", symbol="PRIM", vf="2022-01-01", vt="2023-01-01", decision_id="dec-other-interval"),
+        ]
+        AUTH.export(self.root, "2099-01-01", admissions, approval_key=APPROVAL_KEY)
+        self.export()
+        manifest = json.loads((self.root / "evidence/authenticated_admission_manifest_2099-01-01.json").read_text())
+        self.assertEqual(manifest["authorized_admission_count"], 3)
+        data = json.loads((self.root / "evidence/scanner_security_master_2099-01-01.json").read_text())
+        by_symbol = {r["symbol"]: r for r in data["records"]}
+        self.assertFalse(by_symbol["PRIM"]["stable_id_verified"])
+        self.assertFalse(by_symbol["PRIM"]["effective_date_verified"])
+        attrs = {a["symbol"]: a for a in data["attributes"]}
+        self.assertEqual(attrs["PRIM"]["admission_decision_id"], "")
+        self.assertFalse(attrs["PRIM"]["production_authorized"])
 
     def test_malformed_and_conflicting_lifecycle_dates_are_rejected(self):
         write_csv(self.root / MOD.SECURITY_MASTER_CSV, MASTER_HEADER, [

@@ -1,6 +1,7 @@
 {
   "admitted_records": 0,
   "authorized_resolution_count": 0,
+  "decision_history": [],
   "notes": "Only authenticated independent decisions can release quarantine exclusions; disposition names are not authorization.",
   "policy_version": "p150.authorization.v1",
   "production_activation": false,
@@ -9,5 +10,6 @@
   "resolutions": [],
   "schema_version": "quarantine_resolution_manifest.v1",
   "stamp": "2026-12-01",
-  "status": "NO_AUTHORIZED_RESOLUTIONS"
+  "status": "NO_AUTHORIZED_RESOLUTIONS",
+  "superseded_decision_ids": []
 }
