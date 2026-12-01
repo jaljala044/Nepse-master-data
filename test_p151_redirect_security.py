@@ -209,6 +209,11 @@ class TestAssembleIntegrity(unittest.TestCase):
             "raw_path": f"fragments/{raw_name}",
             "document_kind": "security_classification",
             "symbol": "ADBL",
+            "request_url": "https://nepalstock.com.np/api/x",
+            "final_url": "https://nepalstock.com.np/api/x",
+            "redirects": [],
+            "hops": [{"url": "https://nepalstock.com.np/api/x", "status": 200}],
+            "http_status": 200,
             "validation_problems": [],
         }
         rec.update(over)

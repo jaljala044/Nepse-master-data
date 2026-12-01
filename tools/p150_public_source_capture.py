@@ -324,6 +324,31 @@ def cmd_assemble(args) -> int:
                 print(f"ERROR: duplicate capture_id across fragments: {cid}")
                 return 1
             seen_ids.add(cid)
+            # P152: official authority requires independently checkable
+            # provenance — fetch-record URLs on the official allowlist.
+            if rec.get("source_authority") == "official":
+                prov_urls = [rec.get("request_url"), rec.get("final_url")]
+                hops = rec.get("hops")
+                if isinstance(hops, list):
+                    prov_urls += [h.get("url") for h in hops if isinstance(h, dict)]
+                redirects = rec.get("redirects")
+                if isinstance(redirects, list):
+                    prov_urls += redirects
+                ok = True
+                for u in prov_urls:
+                    if not u:
+                        continue
+                    if _validate_fetch_url(str(u)) or _host_of(str(u)) not in OFFICIAL_HOSTS:
+                        print(f"ERROR: fragment {fp.name} official provenance URL "
+                              f"rejected: {u}")
+                        ok = False
+                        break
+                if not ok:
+                    return 1
+                if not rec.get("request_url") or not rec.get("final_url"):
+                    print(f"ERROR: fragment {fp.name} official claim lacks "
+                          f"request_url/final_url provenance")
+                    return 1
             if not rec.get("raw_path"):
                 print(f"ERROR: fragment {fp.name} has no raw artifact")
                 return 1
