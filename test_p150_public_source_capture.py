@@ -30,12 +30,13 @@ MOD = _load()
 
 
 def _resp(status=200, body=b'{"rows":[]}', ctype="application/json",
-          final=None, headers=None):
+          final="https://nepalstock.com.np/api/x", headers=None):
     hdrs = {"Content-Type": ctype}
     if headers:
         hdrs.update(headers)
     return {"http_status": status, "final_url": final,
-            "redirects": [], "headers": hdrs, "body": body, "error": None}
+            "redirects": [], "hops": [{"url": final, "status": status}],
+            "headers": hdrs, "body": body, "error": None}
 
 
 def _fetch_args(**over):

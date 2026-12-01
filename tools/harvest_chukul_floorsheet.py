@@ -44,12 +44,18 @@ def fetch(url, out_path=None):
            "--retry", "2", "-A", UA, url]
     if out_path:
         cmd += ["-o", str(out_path)]
-        proc = subprocess.run(cmd, capture_output=True, timeout=120)
+        try:
+            proc = subprocess.run(cmd, capture_output=True, timeout=120)
+        except subprocess.TimeoutExpired:
+            return None, "curl_timeout_120s"
         if proc.returncode != 0:
             return None, proc.stderr.decode()[:150]
         p = Path(out_path)
         return (p.read_bytes() if p.exists() else b""), None
-    proc = subprocess.run(cmd, capture_output=True, timeout=120)
+    try:
+        proc = subprocess.run(cmd, capture_output=True, timeout=120)
+    except subprocess.TimeoutExpired:
+        return None, "curl_timeout_120s"
     if proc.returncode != 0:
         return None, proc.stderr.decode()[:150]
     return proc.stdout, None

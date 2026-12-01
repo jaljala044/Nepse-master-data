@@ -1,0 +1,145 @@
+{
+ "task": "P193",
+ "generated": "2026-12-01",
+ "method": "rebuilt from evidence/p15x-p19x JSONs",
+ "register": {
+  "ohlcv_bars": {
+   "verdict": "PASS_VERIFIED",
+   "evidence": {
+    "rows": 211326,
+    "structural_issues": {}
+   }
+  },
+  "ohlcv_coverage": {
+   "verdict": "HOLD_MISSING_EVIDENCE",
+   "evidence": {
+    "dates_with_bars": 2561,
+    "missing_sessions": 159,
+    "extra_dates": 1
+   }
+  },
+  "ohlcv_source_reconciliation": {
+   "verdict": "HOLD_SOURCE_CONFLICT",
+   "evidence": {
+    "common_keys": {
+     "zeuton_chukul": 395734,
+     "zeuton_srijan": 490139,
+     "chukul_srijan": 398050
+    },
+    "zeuton_chukul": {
+     "identical": 349064,
+     "differ": 46670
+    },
+    "p184_classes": {
+     "chukul_only_bar": 5712,
+     "identical": 349064,
+     "close_only": 4475,
+     "ohl_price_discrepancy": 36565,
+     "price_and_volume_discrepancy": 2643,
+     "volume_only": 2987,
+     "chukul_null_field": 9
+    }
+   }
+  },
+  "floorsheet_tapes": {
+   "verdict": "PASS_VERIFIED",
+   "evidence": {
+    "csv_contract_rows": 221182133,
+    "chukul_json_rows": 21974400,
+    "chukul_files": 366,
+    "cross_source": {}
+   }
+  },
+  "floorsheet_coverage_gaps": {
+   "verdict": "HOLD_MISSING_EVIDENCE",
+   "evidence": {
+    "no_tape_dates": 31
+   }
+  },
+  "calendar_sessions": {
+   "verdict": "HOLD_SOURCE_CONFLICT",
+   "evidence": {
+    "conflicts": [],
+    "floorsheet_on_closed_dates": [
+     "2016-09-03",
+     "2026-09-08",
+     "2026-09-21",
+     "2026-09-25",
+     "2026-10-19",
+     "2026-10-20",
+     "2026-10-21",
+     "2026-10-22",
+     "2026-10-23",
+     "2026-11-09",
+     "2026-11-10",
+     "2026-11-11",
+     "2026-11-12",
+     "2026-11-16"
+    ],
+    "not_in_calendar": [
+     "2016-09-04"
+    ]
+   }
+  },
+  "security_identity": {
+   "verdict": "PASS_VERIFIED",
+   "evidence": {
+    "rows": 281,
+    "issues": {}
+   }
+  },
+  "broker_identity": {
+   "verdict": "HOLD_IDENTITY_UNVERIFIED",
+   "evidence": {
+    "codes_observed": 130,
+    "broker_master_rows": 0
+   }
+  },
+  "broker_transactions": {
+   "verdict": "HOLD_SOURCE_CONFLICT",
+   "evidence": {
+    "bulk_candidates": null,
+    "note": "unverified vs controls"
+   }
+  },
+  "corporate_actions": {
+   "verdict": "HOLD_MISSING_EVIDENCE",
+   "evidence": {
+    "note": "sparse CA coverage; adjustment basis unconfirmed"
+   }
+  },
+  "official_source_coverage": {
+   "verdict": "HOLD_MISSING_EVIDENCE",
+   "evidence": {
+    "official_files": 1,
+    "verified_daily_rows": 195
+   }
+  },
+  "source_provenance": {
+   "verdict": "PASS_VERIFIED",
+   "evidence": {
+    "registered_sources": 26
+   }
+  },
+  "sector_history": {
+   "verdict": "PASS_VERIFIED",
+   "evidence": {
+    "sector_history_rows": 64066
+   }
+  },
+  "index_breadth": {
+   "verdict": "PASS_VERIFIED",
+   "evidence": {
+    "breadth_rows": 3152
+   }
+  }
+ },
+ "verdict_counts": {
+  "PASS_VERIFIED": 6,
+  "HOLD_MISSING_EVIDENCE": 4,
+  "HOLD_SOURCE_CONFLICT": 3,
+  "HOLD_IDENTITY_UNVERIFIED": 1
+ },
+ "release_gate": "NO PRODUCTION ADMISSION \u2014 admitted_records=0",
+ "admitted_records": 0
+}

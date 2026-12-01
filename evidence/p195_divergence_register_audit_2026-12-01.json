@@ -1,0 +1,28 @@
+{
+ "task": "P195",
+ "generated": "2026-12-01",
+ "classification_json": {
+  "chukul_only_bar": 5712,
+  "identical": 349064,
+  "close_only": 4475,
+  "ohl_price_discrepancy": 36565,
+  "price_and_volume_discrepancy": 2643,
+  "volume_only": 2987,
+  "chukul_null_field": 9
+ },
+ "classification_register_rows_claimed": 46670,
+ "register_csv_rows": 46670,
+ "unique_symbol_date_keys": 46670,
+ "duplicate_keys": 0,
+ "class_counts_in_register": {
+  "close_only": 4475,
+  "ohl_price_discrepancy": 36565,
+  "price_and_volume_discrepancy": 2643,
+  "volume_only": 2987
+ },
+ "reconciliation": {
+  "register_equals_classification_nonidentical": true,
+  "note": "register intentionally excludes identical, chukul_only_bar, chukul_null_field categories \u2014 those are counted in classification JSON only"
+ },
+ "admitted_records": 0
+}

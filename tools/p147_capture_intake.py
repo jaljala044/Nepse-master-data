@@ -37,6 +37,7 @@ import sys
 import uuid
 from datetime import date, datetime, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 CAPTURES_ROOT = ROOT / "evidence" / "captures"
@@ -63,7 +64,9 @@ REQUIRED_FIELDS = [
 ALLOWED_FIELDS = set(REQUIRED_FIELDS) | {
     "parsed_path", "security_id", "isin", "symbol",
     "effective_date", "document_kind", "notes",
+    "attestation_status", "attestation_sha256",
 }
+ATTESTATION_STATUSES = {"VERIFIED", "DECLARED_UNATTESTED"}
 AUTHORITIES = {"official", "secondary", "synthetic"}
 DOC_KINDS = {
     "security_classification", "listing_notice", "trading_commencement",
@@ -72,12 +75,46 @@ DOC_KINDS = {
 }
 OFFICIAL_ONLY_KINDS = DOC_KINDS - {"other"}
 
+# P152: official-authority captures must carry an approved official-source
+# URL. Keep in sync with tools/p150_public_source_capture.py OFFICIAL_HOSTS.
+OFFICIAL_HOSTS = {
+    "nepalstock.com.np", "www.nepalstock.com.np", "newweb.nepalstock.com",
+    "nepse.com.np", "www.nepse.com.np",
+    "cdsc.com.np", "www.cdsc.com.np",
+}
+
 
 def _rel(path: Path) -> str:
     try:
         return str(path.relative_to(ROOT))
     except ValueError:
         return str(path)
+
+
+def _official_source_url(src) -> bool:
+    """P152: an 'official' claim requires an approved official-source URL.
+
+    Exact hostname match against OFFICIAL_HOSTS (no suffix spoofing),
+    https-only, no userinfo, valid port. Document-identifier strings and
+    third-party/malformed URLs cannot carry official authority.
+    """
+    if not isinstance(src, str) or not src.strip():
+        return False
+    try:
+        u = urlparse(src.strip())
+    except ValueError:
+        return False
+    if u.scheme != "https" or u.username or u.password:
+        return False
+    try:
+        port = u.port
+    except ValueError:
+        return False
+    host = (u.hostname or "").lower().rstrip(".")
+    if host != (u.hostname or "").lower():
+        return False  # trailing-dot canonicalization not accepted
+    return bool(host) and host in OFFICIAL_HOSTS \
+        and (port is None or 0 < port <= 65535)
 
 
 def _parse_ts(value) -> datetime | None:
@@ -295,6 +332,11 @@ def validate_manifest(manifest: dict, base_dir: Path,
         if isinstance(src, str) and src.strip() and \
                 not (URL_RE.match(src) or DOC_ID_RE.match(src)):
             errors.append(f"{tag}: source_url_or_document_id malformed")
+        if cap.get("source_authority") == "official" \
+                and not _official_source_url(src):
+            errors.append(
+                f"{tag}: official authority requires an approved official "
+                "https source URL (exact host allowlist)")
         ret = _parse_ts(cap.get("retrieved_at"))
         if ret is None:
             errors.append(f"{tag}: retrieved_at missing or not timezone-aware ISO-8601")
@@ -356,6 +398,17 @@ def validate_manifest(manifest: dict, base_dir: Path,
                         errors.append(f"{tag}: parsed_path escapes manifest directory")
                 except (OSError, RuntimeError):
                     errors.append(f"{tag}: parsed_path unresolvable")
+        # P154: attestation fields are informational provenance only —
+        # intake cannot verify HMAC signatures, so VERIFIED never upgrades
+        # authority; it is recorded verbatim for reviewer audit.
+        ats = cap.get("attestation_status")
+        if ats is not None and ats not in ATTESTATION_STATUSES:
+            errors.append(f"{tag}: attestation_status must be one of "
+                          f"{sorted(ATTESTATION_STATUSES)}")
+        atsh = cap.get("attestation_sha256")
+        if atsh is not None and not (isinstance(atsh, str)
+                                     and HEX64.match(atsh)):
+            errors.append(f"{tag}: attestation_sha256 must be 64 hex chars")
         dk = cap.get("document_kind")
         if dk is not None:
             if dk not in DOC_KINDS:
