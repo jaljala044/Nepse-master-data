@@ -1,0 +1,38 @@
+{
+ "byte_size": 326423,
+ "capture_environment": "local-cli p158",
+ "capture_id": "p158-aeb0600a22284610",
+ "content_type": "application/pdf",
+ "document_kind": "corporate_action",
+ "effective_date": "2023-12-20",
+ "final_url": "https://nepalstock.com.np/api/nots/application/fetchFiles?encryptedId=8aee3993b6232ef5637277994ddb27ca625cfdf267a2bc43278901381035ea5f3ba61b0568487d54c5af841250e4ea0b0222b554500d67abfa073643a85f444a",
+ "hops": [
+  {
+   "status": 200,
+   "url": "https://nepalstock.com.np/api/nots/application/fetchFiles?encryptedId=8aee3993b6232ef5637277994ddb27ca625cfdf267a2bc43278901381035ea5f3ba61b0568487d54c5af841250e4ea0b0222b554500d67abfa073643a85f444a"
+  }
+ ],
+ "http_status": 200,
+ "isin": "NPE061A00009",
+ "p158": {
+  "document_type": 54,
+  "endpoint": "dividend",
+  "fiscal_year": null,
+  "news_type": "Dividend Declaration",
+  "record_id": 33581,
+  "reference_id": "d85890ef038930512285",
+  "report_type": null
+ },
+ "raw_path": "payloads/content-d7bd0246320103f4cee665e9.bin",
+ "redirects": [],
+ "request_url": "https://nepalstock.com.np/api/nots/application/fetchFiles?encryptedId=8aee3993b6232ef5637277994ddb27ca625cfdf267a2bc43278901381035ea5f3ba61b0568487d54c5af841250e4ea0b0222b554500d67abfa073643a85f444a",
+ "retrieval_method": "nepse_client_anonymous_token httpx-get",
+ "retrieved_at": "2026-12-01T11:21:29+00:00",
+ "security_id": "418",
+ "server_date_future": false,
+ "sha256": "d7bd0246320103f4cee665e9b5021d82cf72a612cf9f969fa0864b196915b5d7",
+ "source_authority": "official",
+ "symbol": "JBBL",
+ "transport_error": null,
+ "validation_problems": []
+}

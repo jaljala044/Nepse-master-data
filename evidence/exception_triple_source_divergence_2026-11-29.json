@@ -1,0 +1,26 @@
+{
+  "kind": "exception_triple_source_divergence",
+  "stamp": "2026-11-29",
+  "inputs": {
+    "ledger": "evidence/admission_source_exception_ledger_2026-11-29.csv",
+    "floorsheet_hlc": "evidence/exception_floorsheet_hlc_resolution_2026-11-29.csv",
+    "archives": [
+      "evidence/admission_source_chukul_2026-11-29.csv",
+      "evidence/admission_source_sharesansar_2026-11-29.csv"
+    ]
+  },
+  "keys": 1329,
+  "verdicts": {
+    "LEDGER_ONLY": 174,
+    "LEDGER_ARCHIVE_AGREE_HL": 283,
+    "ALL_AGREE_HL": 794,
+    "ARCHIVE_DIVERGENCE": 11,
+    "FLOORSHEET_GAP_OR_ANOMALY": 40,
+    "ALL_DIFFER": 6,
+    "LEDGER_ANOMALY": 21
+  },
+  "csv": "exception_triple_source_divergence_2026-11-29.csv",
+  "csv_sha256": "2493c012684e4908810e17b146480ef4afbff51b441d593bfb5da4237220c669",
+  "admitted_records": 0,
+  "note": "Three-way ledger/archive/floorsheet divergence on floorsheet-covered exception keys. High/low decisive; close vs tape-last is advisory. Review-only."
+}

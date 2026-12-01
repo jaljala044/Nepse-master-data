@@ -1,0 +1,14 @@
+{
+ "task": "P287",
+ "generated": "2026-12-01",
+ "input": "p276_independent_audit.csv + p277_full_benchmark_diffs.csv",
+ "p276_attempted": 48,
+ "p276_recomputed": 48,
+ "p276_unavailable": 0,
+ "p276_malformed": 0,
+ "p276_mismatch_rows": 2486,
+ "p277_rows_compared": 15479,
+ "note": "open/close unresolved where ordering=FILE_ORDER_ONLY; high/low/volume/turnover remain valid aggregates",
+ "ordering_caveat": "p286: contract IDs not chronological; lexical sort removed",
+ "admitted_records": 0
+}

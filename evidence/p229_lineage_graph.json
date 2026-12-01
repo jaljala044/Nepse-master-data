@@ -1,0 +1,59 @@
+{
+ "task": "P229",
+ "generated": "2026-12-01",
+ "lineage_groups": {
+  "merolagani_csv": [
+   "kaggle_floorsheet",
+   "rajeevpaudel_floorsheet_raw",
+   "nepse_historical"
+  ],
+  "urekmazino_hf": [
+   "hf_floorsheet"
+  ],
+  "yonepse_shubhamnpk": [
+   "yonepse_floorsheet_tail",
+   "yonepse_floorsheet_gaps"
+  ],
+  "mazinod13": [
+   "mazinod13_floorsheet"
+  ],
+  "samirwagle": [
+   "samir_repo_floorsheet",
+   "samir_floorsheet_2026-04"
+  ],
+  "chukul_independent": [
+   "chukul_floorsheet",
+   "chukul_historydata"
+  ],
+  "socrateai_parquet": [
+   "nepse_floorsheet_monthly"
+  ],
+  "nepse_history_api": [
+   "zeuton",
+   "srijan_nepse_data"
+  ],
+  "sharehub_independent": [
+   "sharehub_ltp"
+  ],
+  "menace_unverified": [
+   "menace_full"
+  ]
+ },
+ "independent_groups": [
+  "chukul_independent",
+  "mazinod13",
+  "samirwagle",
+  "sharehub_independent",
+  "urekmazino_hf",
+  "yonepse_shubhamnpk"
+ ],
+ "uncertain": [
+  "nepse_historical",
+  "hf_floorsheet",
+  "mazinod13_floorsheet",
+  "nepse_floorsheet_monthly",
+  "sharehub_ltp",
+  "menace_full"
+ ],
+ "admitted_records": 0
+}

@@ -1,0 +1,30 @@
+{
+ "task": "P216",
+ "generated": "2026-12-01",
+ "headers": {
+  "corporate_actions.csv": [
+   "symbol",
+   "event_type",
+   "announced_date",
+   "event_date",
+   "quantity_ratio",
+   "subscription_price_npr",
+   "reference_price_npr",
+   "adjusted_base_npr",
+   "price_factor",
+   "source",
+   "notes"
+  ],
+  "corporate_actions_zeuton.csv": [
+   "symbol",
+   "action_type",
+   "value",
+   "bs_year_label",
+   "detail_raw",
+   "source",
+   "verification_status"
+  ]
+ },
+ "note": "P196 attribution failed because column names differ from assumed ex_date/effective_date \u2014 see headers",
+ "admitted_records": 0
+}
