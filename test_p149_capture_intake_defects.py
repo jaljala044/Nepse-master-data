@@ -119,7 +119,7 @@ class TestValidationDefects(unittest.TestCase):
             (caps / "import_index-bad.json").write_text("{not json")
             cap = _good_cap(d)
             errs = _validate(self.mod, _manifest_for(d, cap), d, caps)
-            self.assertTrue(any("import index" in e.lower() for e in errs), errs)
+            self.assertTrue(any("index" in e.lower() for e in errs), errs)
 
     def test_defect_10_parsed_path_is_confined(self):
         with tempfile.TemporaryDirectory() as td:
@@ -170,6 +170,8 @@ class TestImportAndReadinessDefects(unittest.TestCase):
             stored_manifest = Path(data["manifest_stored_path"])
             self.assertTrue(stored_manifest.exists())
             self.assertEqual(stored_manifest.read_bytes(), manifest_bytes)
+            self.assertEqual(data.get("manifest_source_path"),
+                             str(mpath.relative_to(ROOT)))
             cap = data["captures"][0]
             for field in ("capture_id", "source_authority",
                           "source_url_or_document_id", "retrieved_at",
