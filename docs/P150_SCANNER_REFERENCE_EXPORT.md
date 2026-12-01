@@ -7,6 +7,12 @@
 
 This export adapts committed master-data evidence into scanner-facing reference artifacts. It does not admit records, activate production data, or fabricate missing canonical sources.
 
+## Verification
+
+- Local: `python3 -m unittest discover -p 'test_*.py'` — 596 tests OK on merged head `dad9821` (2026-12-01).
+- CI: exact-head `Master admission checks` run `46643671775` succeeded on `dad9821`.
+- Remaining blockers: `evidence/approval_authorities.json` is intentionally empty, so no HMAC approval can verify until owner-provisioned authorities are added; authorized admission/quarantine-resolution counts remain zero; external blockers (primary debut/relisting notices, official historical OHLC backfill, authenticated NEPSE endpoints, human release-gate decisions) are unchanged.
+
 ## Outputs
 
 | Artifact | Contents | Status |
