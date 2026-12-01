@@ -357,6 +357,30 @@ class _Downloader:
         return result
 
 
+def _store_payload(sha: str, body: bytes, out_dir: Path,
+                   content_seen: dict) -> tuple[str, bool]:
+    """Content-addressed storage. Returns (raw_rel, is_new).
+
+    Identical bytes map to one payload object; every caller keeps its
+    own provenance fragment. Never overwrites: an existing payload whose
+    hash matches is reused, a mismatch raises (corruption guard)."""
+    if sha in content_seen:
+        return content_seen[sha], False
+    raw_rel = f"payloads/content-{sha[:24]}.bin"
+    raw_path = out_dir / raw_rel
+    raw_path.parent.mkdir(parents=True, exist_ok=True)
+    if raw_path.exists():
+        existing = _sha256(raw_path.read_bytes())
+        if existing != sha:
+            raise RuntimeError(
+                f"payload hash mismatch at {raw_path}: {existing} != {sha}")
+        content_seen[sha] = raw_rel
+        return raw_rel, False
+    raw_path.write_bytes(body)
+    content_seen[sha] = raw_rel
+    return raw_rel, True
+
+
 def _fragment_record(cid: str, url: str, result: dict,
                      raw_rel: str | None, symbol: str,
                      security_id, isin, submitted_date,
@@ -525,11 +549,31 @@ def cmd_download(args) -> int:
 
     def _fetch(item):
         ref, entry, cid = item
+        url = ref["fetch_url"]
         try:
-            result = _worker_dl().get_bytes(ref["fetch_url"])
+            dl = _worker_dl()
+            result = dl.get_bytes(url)
+            # encryptedId tokens can expire server-side (HTTP 500);
+            # fall back to the durable filePath identifier when the
+            # record carried both.
+            if (result["http_status"] != 200 and result["error"]
+                    and ref.get("id_kind") == "encryptedId"
+                    and ref.get("file_path_observed")):
+                alt = (NEPSE_BASE
+                       + "/api/nots/security/fetchFiles?fileLocation="
+                       + str(ref["file_path_observed"]))
+                alt_result = dl.get_bytes(alt)
+                if alt_result["http_status"] == 200 and not alt_result["error"]:
+                    alt_result["final_url"] = alt
+                    alt_result["_used_url"] = alt
+                    result = alt_result
+                    entry["fetch_url_used"] = "fileLocation_fallback"
+                else:
+                    entry["fallback_status"] = alt_result["http_status"]
+                    entry["fallback_error"] = alt_result["error"]
         except Exception as exc:  # noqa: BLE001
             result = {"http_status": None, "body": b"", "headers": {},
-                      "final_url": ref["fetch_url"],
+                      "final_url": url,
                       "error": f"worker:{type(exc).__name__}",
                       "attempts": 0}
         return ref, entry, cid, result
@@ -546,8 +590,9 @@ def cmd_download(args) -> int:
                         if ref["endpoint"] in ("dividend", "agm")
                         else "other")
             meta = sym_meta.get(ref["symbol"], {})
+            used_url = result.pop("_used_url", ref["fetch_url"])
             problems = _fragment_record(
-                cid, ref["fetch_url"], result, None, ref["symbol"],
+                cid, used_url, result, None, ref["symbol"],
                 meta.get("security_id"), meta.get("isin"),
                 ref.get("submitted_date"), ref["endpoint"], doc_kind,
                 {"reference_id": ref["reference_id"],
@@ -568,19 +613,15 @@ def cmd_download(args) -> int:
                              reason=";".join(problems["validation_problems"]))
                 outcomes["quarantined"] += 1
             else:
-                if sha in content_seen:
-                    raw_rel = content_seen[sha]
-                    outcome = "duplicate_content"
-                    outcomes["duplicate_content"] += 1
-                else:
-                    raw_rel = f"payloads/content-{sha[:24]}.bin"
-                    raw_path = out_dir / raw_rel
-                    raw_path.parent.mkdir(parents=True, exist_ok=True)
-                    raw_path.write_bytes(body)
-                    content_seen[sha] = raw_rel
+                raw_rel, is_new = _store_payload(sha, body, out_dir,
+                                               content_seen)
+                if is_new:
                     outcome = "downloaded"
                     outcomes["downloaded"] += 1
                     total_bytes += len(body)
+                else:
+                    outcome = "duplicate_content"
+                    outcomes["duplicate_content"] += 1
                 problems["raw_path"] = raw_rel
                 frag_json = frag_dir / f"{cid}.fetch.json"
                 frag_json.write_text(json.dumps(problems, indent=1,
@@ -607,6 +648,81 @@ def _flush_ledger(path: Path, ledger: dict, outcomes: dict,
     ledger["summary"] = {**outcomes, "total_bytes": total_bytes,
                          "references_recorded": len(ledger["references"])}
     path.write_text(json.dumps(ledger, indent=1, sort_keys=True) + "\n")
+
+
+def cmd_payload_manifest(args) -> int:
+    """Emit the raw-payload accessibility manifest for Agent 3.
+
+    Maps every content-addressed payload to its sha256, byte size,
+    repo-relative path, and every capture_id / reference_id / symbol
+    whose provenance fragment points at it. Deterministic (sorted).
+    """
+    out_dir = Path(args.out_dir)
+    frag_dir = out_dir / "fragments"
+    payloads: dict[str, dict] = {}
+    captures = []
+    for fp in sorted(frag_dir.glob("*.fetch.json")):
+        try:
+            rec = json.loads(fp.read_text())
+        except Exception as e:  # noqa: BLE001
+            print(f"WARN: unreadable fragment {fp.name}: {e}")
+            continue
+        if rec.get("validation_problems") or not rec.get("raw_path"):
+            continue
+        raw_rel = rec["raw_path"]
+        raw_path = out_dir / raw_rel
+        entry = payloads.setdefault(raw_rel, {
+            "raw_path": raw_rel,
+            "payload_file": raw_path.name,
+            "sha256": rec.get("sha256"),
+            "byte_size": rec.get("byte_size"),
+            "capture_ids": [], "reference_ids": [], "symbols": [],
+            "endpoints": [],
+        })
+        entry["capture_ids"].append(rec.get("capture_id"))
+        p158 = rec.get("p158") or {}
+        if p158.get("reference_id"):
+            entry["reference_ids"].append(p158["reference_id"])
+        if rec.get("symbol"):
+            entry["symbols"].append(rec["symbol"])
+        if p158.get("endpoint"):
+            entry["endpoints"].append(p158["endpoint"])
+        captures.append({
+            "capture_id": rec.get("capture_id"),
+            "reference_id": p158.get("reference_id"),
+            "symbol": rec.get("symbol"),
+            "endpoint": p158.get("endpoint"),
+            "raw_path": raw_rel,
+            "sha256": rec.get("sha256"),
+            "byte_size": rec.get("byte_size"),
+            "request_url": rec.get("request_url"),
+            "retrieved_at": rec.get("retrieved_at"),
+        })
+    for e in payloads.values():
+        for k in ("capture_ids", "reference_ids", "symbols", "endpoints"):
+            e[k] = sorted(set(e[k]))
+    manifest = {
+        "artifact": "p158_payload_accessibility_manifest",
+        "generated_at": _now(),
+        "admitted_records": 0,
+        "note": ("Payload .bin files are gitignored bulk artifacts kept "
+                 "locally under the acquisition out-dir; this manifest is "
+                 "the committed index. Verify: sha256sum <file> == "
+                 "sha256; path is relative to the acquisition out-dir."),
+        "acquisition_out_dir": str(out_dir),
+        "payload_count": len(payloads),
+        "capture_count": len(captures),
+        "payloads": [payloads[k] for k in sorted(payloads)],
+        "captures": captures,
+    }
+    out = Path(args.manifest_out)
+    if out.exists():
+        print(f"ERROR: refusing to overwrite {out}")
+        return 1
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
+    print(f"wrote {out}: {len(payloads)} payloads, {len(captures)} captures")
+    return 0
 
 
 def cmd_assemble(args) -> int:
@@ -642,6 +758,11 @@ def main() -> int:
     pd.add_argument("--limit", type=int, default=None)
     pd.add_argument("--only-symbol", default=None)
     pd.set_defaults(fn=cmd_download)
+
+    ppm = sub.add_parser("payload-manifest")
+    ppm.add_argument("--out-dir", required=True)
+    ppm.add_argument("--manifest-out", required=True)
+    ppm.set_defaults(fn=cmd_payload_manifest)
 
     pa = sub.add_parser("assemble")
     pa.add_argument("--out-dir", required=True)

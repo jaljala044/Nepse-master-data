@@ -1,0 +1,38 @@
+{
+ "byte_size": 5881413,
+ "capture_environment": "local-cli p158",
+ "capture_id": "p158-ce2301c1cad0b1d9",
+ "content_type": "application/pdf",
+ "document_kind": "other",
+ "effective_date": "2021-06-14",
+ "final_url": "https://nepalstock.com.np/api/nots/application/fetchFiles?encryptedId=5a54b6f283ba58f5888ba1b3faa8cb4bbd7b1c8226369107d4957e6c68fca8d39ba73d5fbe023b9021b73e97aede8f2593f8194e53fa95e64e925d6adfef8772",
+ "hops": [
+  {
+   "status": 200,
+   "url": "https://nepalstock.com.np/api/nots/application/fetchFiles?encryptedId=5a54b6f283ba58f5888ba1b3faa8cb4bbd7b1c8226369107d4957e6c68fca8d39ba73d5fbe023b9021b73e97aede8f2593f8194e53fa95e64e925d6adfef8772"
+  }
+ ],
+ "http_status": 200,
+ "isin": "NPE025A00004",
+ "p158": {
+  "document_type": 54,
+  "endpoint": "reports",
+  "fiscal_year": "2019-2020",
+  "news_type": null,
+  "record_id": 3762,
+  "reference_id": "f832dbd26deaccafdd57",
+  "report_type": "Annual Report"
+ },
+ "raw_path": "payloads/content-993b35fedf1af0db6aea2efe.bin",
+ "redirects": [],
+ "request_url": "https://nepalstock.com.np/api/nots/application/fetchFiles?encryptedId=5a54b6f283ba58f5888ba1b3faa8cb4bbd7b1c8226369107d4957e6c68fca8d39ba73d5fbe023b9021b73e97aede8f2593f8194e53fa95e64e925d6adfef8772",
+ "retrieval_method": "nepse_client_anonymous_token httpx-get",
+ "retrieved_at": "2026-12-01T14:49:15+00:00",
+ "security_id": "131",
+ "server_date_future": false,
+ "sha256": "993b35fedf1af0db6aea2efe0f2a0b526d9c0621b338a1389817601b0a815772",
+ "source_authority": "official",
+ "symbol": "NABIL",
+ "transport_error": null,
+ "validation_problems": []
+}
