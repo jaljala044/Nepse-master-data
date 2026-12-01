@@ -127,6 +127,13 @@ class TestPureHelpers(unittest.TestCase):
         denom2 = p131.session_denominator("2020-01-01", "2020-01-03", verified, cal, {"2020-01-01", "2020-01-03"})
         self.assertIn("2020-01-03", denom2["unresolved_session_dates"])
 
+    def test_session_denominator_includes_calendar_conflicts(self):
+        cal = {"2020-01-01": "verified_open", "2020-01-02": "calendar_conflict"}
+        verified = ["2020-01-01"]
+        denom = p131.session_denominator("2020-01-01", "2020-01-02", verified, cal, {"2020-01-01"})
+        self.assertEqual(denom["denominator_sessions"], 2)
+        self.assertEqual(denom["unresolved_session_dates"], ["2020-01-02"])
+
     def test_reconcile_session_requires_exact_controls(self):
         from decimal import Decimal
         stats = {"2026-01-02": {"contracts": 100, "volume": Decimal(1000), "turnover": Decimal("50000.004"), "symbols": {"A", "B"}}}
@@ -150,7 +157,55 @@ class TestPureHelpers(unittest.TestCase):
         stats = {d: {"contracts": 10, "volume": Decimal(100), "turnover": Decimal(1000), "symbols": {"A"}} for d in fset}
         cov = p131.coverage_measurements("2020-01-01", "2020-01-02", fset, verified, cal, stats, {})
         self.assertFalse(cov["historical_lifecycle_coverage_complete"])
+        self.assertFalse(cov["official_reconciliation_complete"])
         self.assertEqual(cov["unresolved_session_count"], 1)
+
+    def test_coverage_requires_every_session_reconciled_match(self):
+        from decimal import Decimal
+        cal = {"2020-01-01": "verified_open", "2020-01-02": "verified_open"}
+        verified = ["2020-01-01", "2020-01-02"]
+        fset = {"2020-01-01", "2020-01-02"}
+        stats = {d: {"contracts": 10, "volume": Decimal(100), "turnover": Decimal(1000), "symbols": {"A"}} for d in fset}
+        # missing controls block verified completeness
+        cov = p131.coverage_measurements("2020-01-01", "2020-01-02", fset, verified, cal, stats, {})
+        self.assertFalse(cov["historical_lifecycle_coverage_complete"])
+        self.assertFalse(cov["official_reconciliation_complete"])
+        # partial controls block completeness
+        ctl_partial = {"2020-01-01": {"transactions": Decimal(10), "traded_shares": Decimal(100)}}
+        cov_p = p131.coverage_measurements("2020-01-01", "2020-01-02", fset, verified, cal, stats, ctl_partial)
+        self.assertFalse(cov_p["historical_lifecycle_coverage_complete"])
+        # a mismatch on any window session blocks completeness
+        ctl = {"2020-01-01": {"transactions": Decimal(999), "traded_shares": Decimal(100), "turnover_npr": Decimal(1000), "securities": Decimal(1)}}
+        cov2 = p131.coverage_measurements("2020-01-01", "2020-01-02", fset, verified, cal, stats, ctl)
+        self.assertFalse(cov2["historical_lifecycle_coverage_complete"])
+        self.assertEqual(cov2["official_reconciliation_failures"], ["2020-01-01"])
+        # every session fully reconciled -> complete
+        ctl_full = {
+            d: {"transactions": Decimal(10), "traded_shares": Decimal(100), "turnover_npr": Decimal(1000), "securities": Decimal(1)}
+            for d in fset
+        }
+        cov3 = p131.coverage_measurements("2020-01-01", "2020-01-02", fset, verified, cal, stats, ctl_full)
+        self.assertTrue(cov3["official_reconciliation_complete"])
+        self.assertTrue(cov3["historical_lifecycle_coverage_complete"])
+
+    def test_coverage_rejects_unclean_sessions(self):
+        from decimal import Decimal
+        cal = {"2020-01-01": "verified_open", "2020-01-02": "verified_open"}
+        verified = ["2020-01-01", "2020-01-02"]
+        fset = {"2020-01-01", "2020-01-02"}
+        ctl_full = {
+            d: {"transactions": Decimal(10), "traded_shares": Decimal(100), "turnover_npr": Decimal(1000), "securities": Decimal(1)}
+            for d in fset
+        }
+        clean = {"contracts": 10, "volume": Decimal(100), "turnover": Decimal(1000), "symbols": {"A"}}
+        for bad_key in ("bad_files", "short_rows", "malformed_rows", "invalid_rows"):
+            stats = {
+                "2020-01-01": {**clean, bad_key: 1},
+                "2020-01-02": dict(clean),
+            }
+            cov = p131.coverage_measurements("2020-01-01", "2020-01-02", fset, verified, cal, stats, ctl_full)
+            self.assertEqual(cov["valid_contract_coverage"], 1, bad_key)
+            self.assertFalse(cov["historical_lifecycle_coverage_complete"], bad_key)
 
     def test_contract_exception_ledger_clean_set_empty(self):
         rec = _rec(files=[{"path": "NEPSE_data/2019/2019_10_01.csv", "sha256": "x"}])
