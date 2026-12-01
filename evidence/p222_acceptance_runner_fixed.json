@@ -78,23 +78,17 @@
    "errors": []
   },
   "P223": {
-   "status": "FAILED",
-   "missing": [
-    "p223_ca_normalized_events.csv",
-    "p223_ca_normalization_summary.json"
-   ],
+   "status": "COMPLETE",
+   "missing": [],
    "errors": []
   },
   "P224": {
-   "status": "FAILED",
-   "missing": [
-    "p224_ca_attribution_register.csv",
-    "p224_ca_attribution_summary.json"
-   ],
+   "status": "COMPLETE",
+   "missing": [],
    "errors": []
   }
  },
- "all_required_present": false,
+ "all_required_present": true,
  "note": "checks defined outputs before existence; arbitrary p2*_*.json not counted",
  "admitted_records": 0
 }
