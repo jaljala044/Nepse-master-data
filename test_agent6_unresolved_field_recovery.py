@@ -67,6 +67,23 @@ class TestVerdicts(unittest.TestCase):
         v = m.turnover_verdict(1577545, 1577545, 1577545, pub, None)
         self.assertEqual(v["verdict"], "NO_PUBLISHED_MATCHES_FLOORSHEET")
 
+    def test_turnover_match_kind_exact_vs_tolerance(self):
+        self.assertEqual(m.turnover_match_kind(4694299, 4694299), "EXACT")
+        self.assertEqual(m.turnover_match_kind(115304716, 115304720),
+                         "TOLERANCE")
+        self.assertIsNone(m.turnover_match_kind(1577545, 2002198))
+
+    def test_open_single_source_label(self):
+        pub = {"chukul": {"open": 399}, "srijan": None,
+               "floorsheet_recon": None}
+        v = m.open_record(pub)
+        self.assertEqual(v["verdict"],
+                         "SINGLE_PUBLISHED_SOURCE_NO_NEW_EVIDENCE")
+        pub2 = {"chukul": {"open": 399}, "srijan": {"open": 401},
+                "floorsheet_recon": None}
+        self.assertEqual(m.open_record(pub2)["verdict"],
+                         "BLOCKED_NO_VERIFIED_CHRONOLOGY")
+
 
 @unittest.skipUnless(
     (ROOT / "evidence/agent6_correction_candidates_2026-12-01.csv").exists(),
@@ -102,10 +119,37 @@ class TestRealEvidence(unittest.TestCase):
         fields = {r["field"] for r in rows}
         self.assertEqual(fields, {"open", "close", "turnover"})
         self.assertEqual(len(rows), 567)
-        # opens must all remain chronology-blocked
+        # opens must remain blocked or single-source (never fabricated)
         opens = [r for r in rows if r["field"] == "open"]
-        self.assertTrue(all("BLOCKED" in r["verdict"] or "AGREE" in r["verdict"]
-                            for r in opens))
+        self.assertTrue(all("BLOCKED" in r["verdict"] or "SINGLE" in r["verdict"]
+                            or "AGREE" in r["verdict"] for r in opens))
+
+    def test_candidates_carry_bindings_and_flags(self):
+        rows = list(csv.DictReader(open(self.CAND)))
+        for r in rows:
+            self.assertTrue(r["source_sha256"], r["gap_id"])
+            self.assertIn("DERIVATION_FROM_EXISTING_FLOORSHEET", r["evidence_class"])
+            self.assertEqual(r["verification_status"],
+                             "RESEARCH_EVIDENCE_PENDING_INDEPENDENT_REVIEW")
+            self.assertIn("AGENT4", r["ca_dependency"])
+        closes = [r for r in rows if r["field"] == "close"]
+        self.assertTrue(all(r["agent7_flag"] for r in closes))
+        # turnover rows distinguish exact vs tolerance agreement
+        turns = [r for r in rows if r["field"] == "turnover"]
+        self.assertTrue(all("=" in r["match_kind"] for r in turns))
+
+    def test_open_accounting_258(self):
+        summary = json.loads(
+            (ROOT / "evidence/agent6_unresolved_field_recovery_2026-12-01.json")
+            .read_text())
+        acct = summary["open_accounting"]
+        self.assertEqual(acct["total_unresolved_open_fields"], 258)
+        self.assertEqual(acct["blocked_no_verified_chronology"], 257)
+        self.assertEqual(len(acct["single_published_source"]), 1)
+        handoff = json.loads(
+            (ROOT / "evidence/agent6_final_handoff_v1.json").read_text())
+        self.assertEqual(handoff["version"], "agent6_final_handoff_v1")
+        self.assertEqual(handoff["counts"]["candidates_total"], 291)
 
 
 if __name__ == "__main__":

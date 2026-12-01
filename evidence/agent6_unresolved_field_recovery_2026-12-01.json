@@ -329,11 +329,28 @@
   "P266-OHV-2016-11-15-VLBS",
   "P266-OHV-2016-12-05-VLBS"
  ],
+ "turnover_match_kind_counts": {
+  "exact_only": 12,
+  "contains_tolerance": 107
+ },
+ "open_accounting": {
+  "total_unresolved_open_fields": 258,
+  "blocked_no_verified_chronology": 257,
+  "single_published_source": [
+   "P266-OHV-2016-09-04-BARUN (chukul open=399 only; srijan absent \u2014 explains the 257-vs-258 reporting difference: 257 chronology-blocked + 1 single-source)"
+  ],
+  "note": "P313 additionally withheld 2 contested-semantics opens (JSLBB/NGPL 2016-09-25) -> 260 open UNRESOLVED there"
+ },
  "residual_unresolved": {
-  "open": "257 fields \u2014 no verified chronology; official open unavailable pre-2025-12; min-ID rate rejected (2.3%)",
-  "close": "7 fields \u2014 5 missing floorsheet coverage (2016-03-16/21), 2 floorsheet third-values (BARUN 2016-09-04, SHINE 2016-12-01)",
-  "turnover": "11 fields \u2014 floorsheet tape incomplete/thin on 2015-07-27 & 2016-08-01 clusters + NBL gaps; srijan retained single-source",
+  "open": "258 fields \u2014 257 chronology-blocked + 1 single-source (BARUN 2016-09-04); official open unavailable pre-2025-12; min-ID rate rejected (2.3%)",
+  "close": "7 fields \u2014 5 missing floorsheet coverage (2016-03-16/21 files absent from kaggle archive), 2 floorsheet third-values (BARUN 2016-09-04, SHINE 2016-12-01)",
+  "turnover": "11 fields \u2014 floorsheet tape incomplete/thin on 2015-07-27 (102KB file) & 2016-08-01 clusters + NBL 2016-04-28/05-25; srijan retained single-source; NLG 2016-09-04 has no published turnover at all",
   "txn_count": "1352 \u2014 floorsheet-only by nature; no independent published trade-count source found"
+ },
+ "dependency_owners": {
+  "agent4": "price-basis/CA compatibility review for all 291 candidates (ca_basis unresolved upstream)",
+  "agent7": "chronology + close-semantics verification for the 172 close candidates (agent7_flag per row)",
+  "agent5": "turnover dedup evidence package (source_binding column: contract IDs, file sha256, dup groups, exact-vs-tolerance match_kind)"
  },
  "inputs_sha256": {
   "p301_adjudication": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
