@@ -13,15 +13,6 @@
       "2016-08-10",
       "2016-11-30"
     ],
-    "dates_with_positive_secondary_ohlcv": [
-      "2015-06-01",
-      "2016-02-21",
-      "2016-04-05",
-      "2016-08-08",
-      "2016-08-09",
-      "2016-08-10",
-      "2016-11-30"
-    ],
     "distinct_symbols": [
       "AHPC",
       "SKBBL",
@@ -31,7 +22,60 @@
     "row_count": 24,
     "positive_volume_rows": 24,
     "valid_geometry_rows": 14,
-    "invalid_geometry_rows": 10
+    "invalid_geometry_rows": 10,
+    "dates_with_positive_volume_rows": [
+      "2015-06-01",
+      "2016-02-21",
+      "2016-04-05",
+      "2016-08-08",
+      "2016-08-09",
+      "2016-08-10",
+      "2016-11-30"
+    ],
+    "date_quality_summary": [
+      {
+        "date": "2015-06-01",
+        "rows": 2,
+        "valid_geometry": 1,
+        "invalid_geometry": 1
+      },
+      {
+        "date": "2016-02-21",
+        "rows": 3,
+        "valid_geometry": 1,
+        "invalid_geometry": 2
+      },
+      {
+        "date": "2016-04-05",
+        "rows": 3,
+        "valid_geometry": 2,
+        "invalid_geometry": 1
+      },
+      {
+        "date": "2016-08-08",
+        "rows": 4,
+        "valid_geometry": 2,
+        "invalid_geometry": 2
+      },
+      {
+        "date": "2016-08-09",
+        "rows": 4,
+        "valid_geometry": 0,
+        "invalid_geometry": 4
+      },
+      {
+        "date": "2016-08-10",
+        "rows": 4,
+        "valid_geometry": 4,
+        "invalid_geometry": 0
+      },
+      {
+        "date": "2016-11-30",
+        "rows": 4,
+        "valid_geometry": 4,
+        "invalid_geometry": 0
+      }
+    ]
   },
   "source_files": [
     {
@@ -575,12 +619,13 @@
   },
   "conclusions": {
     "seven_dates_are_not_proven_no_trade": true,
-    "positive_secondary_ohlcv_activity_supports_session_activity": true,
     "raw_floorsheet_rows_recovered": 0,
     "six_p267_raw_files_rehashed": 0,
     "canonical_admission": 0,
     "buyback_or_turnover_inference_from_ohlcv": false,
-    "source_lineage_independence_established": false
+    "source_lineage_independence_established": false,
+    "positive_volume_values_present_but_unverified": true,
+    "date_2016_08_09_has_no_valid_geometry_in_sample": true
   },
   "disposition": "PARTIAL_RESEARCH_ONLY"
 }

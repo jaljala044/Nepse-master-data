@@ -20,7 +20,7 @@ This is a tracked-repository search, not a search of unmounted local disks or ag
 
 ## 2. New finding: all seven dates have secondary positive OHLCV activity
 
-The four pinned SMC OHLCV files contain **24 positive-volume symbol/date rows** covering all seven target dates:
+The four pinned SMC OHLCV files contain **24 rows with positive volume fields** covering all seven target dates. These are secondary OHLCV observations, not verified transaction evidence:
 
 | Date | Symbols with rows | Positive volume |
 |---|---|---:|
@@ -34,7 +34,7 @@ The four pinned SMC OHLCV files contain **24 positive-volume symbol/date rows** 
 
 The source file Git blob IDs and byte sizes are pinned in the JSON and CSV ledger. The four CSVs are committed in `jaljala044/nepse-smc-data` at the exact commit recorded there. Their upstream lineage is not established by the inspected provenance docs, so they are not treated as independent corroboration.
 
-**Data quality warning:** among these 24 rows, 14 have valid OHLC geometry and 10 have invalid geometry under the standard condition `high >= max(open, close)` and `low <= min(open, close)`. Keep all 10 invalid rows visible; do not use them to validate OHLCV or floorsheet totals. The positive-volume field is secondary OHLCV evidence only, not a count of floorsheet contracts or proof of market-wide completeness.
+**Data quality warning:** among these 24 rows, 14 have valid OHLC geometry and 10 have invalid geometry under the standard condition `high >= max(open, close)` and `low <= min(open, close)`. Keep all 10 invalid rows visible; do not use them to validate OHLCV or floorsheet totals. In particular, all four sampled rows for **2016-08-09** fail OHLC geometry, so that date has no valid row in this four-symbol sample. Six of seven dates have at least one geometrically valid sampled row. Positive volume fields alone are not proof of a trade, and none of these rows is a count of floorsheet contracts or proof of market-wide completeness.
 
 ## 3. Additional 2016-04-05 source bundle
 
@@ -54,7 +54,7 @@ Existing P4.35 testing in the SMC repository found that the market-wide endpoint
 
 - P267 six raw Kaggle files: **still PARTIAL**; 0 raw-byte re-hashes performed.
 - P267 seven missing floorsheet dates: **still missing from both committed floorsheet manifests**.
-- All seven dates: **secondary positive activity observed for sampled symbols**; do not classify as no-trade/holiday.
+- All seven dates: **secondary records with positive volume fields found**; six dates have at least one geometrically valid sampled row, while 2016-08-09 has zero valid rows in the sample. Do not classify any date as no-trade/holiday from this dataset.
 - Floorsheet contract records recovered in P268: **0**.
 - Local agent workspaces: inaccessible in this runtime.
 - Canonical records admitted: **0**.
