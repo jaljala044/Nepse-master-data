@@ -167,7 +167,12 @@ def audit(root: Path, report_path: str | None = None,
         out["global"]["status"] = "UNVERIFIABLE"
         out["global"]["problems"].append(f"report_unreadable:{e}")
         return out
+    if not isinstance(rep, dict):
+        out["global"]["status"] = "UNVERIFIABLE"
+        out["global"]["problems"].append("report_not_a_json_object")
+        return out
     if rep.get("kind") != "release_record_admission":
+        out["global"]["status"] = "INCONSISTENT"
         out["global"]["problems"].append("report_kind_mismatch")
     request, rerr = _load_request(root, rep)
     if rerr:
@@ -180,10 +185,17 @@ def audit(root: Path, report_path: str | None = None,
     if gerrs:
         out["global"]["status"] = "INCOMPLETE"
 
-    decisions = rep.get("records") or []
+    raw_decisions = rep.get("records")
+    if raw_decisions is not None and not isinstance(raw_decisions, list):
+        out["global"]["status"] = "INCONSISTENT"
+        out["global"]["problems"].append("report_records_not_a_list")
+        raw_decisions = []
+    decisions = raw_decisions or []
     # duplicate detection inside the report itself
     seen_keys = {}
     for d in decisions:
+        if not isinstance(d, dict):
+            continue
         k = json.dumps(d.get("key"), sort_keys=True)
         seen_keys[k] = seen_keys.get(k, 0) + 1
     dup_report_keys = {k for k, c in seen_keys.items() if c > 1}
@@ -199,7 +211,8 @@ def audit(root: Path, report_path: str | None = None,
         stamp = rep_path.stem.replace("release_record_admission_", "")
         log_problems, log_states = _check_decision_log(
             root, stamp, {json.dumps(d.get("key"), sort_keys=True):
-                          d.get("state") for d in decisions})
+                          d.get("state") for d in decisions
+                          if isinstance(d, dict)})
         out["global"]["problems"].extend(log_problems)
         if log_problems:
             out["global"]["status"] = "INCONSISTENT" \
@@ -207,6 +220,15 @@ def audit(root: Path, report_path: str | None = None,
         log_states = log_states
 
     for d in decisions:
+        if not isinstance(d, dict):
+            out["records"].append({
+                "key": None, "record_sha256": None,
+                "reported_state": None, "verdict": "INCONSISTENT",
+                "reasons": ["malformed_report_record"]})
+            out["global"]["problems"].append("malformed_report_record")
+            if out["global"]["status"] == "OK":
+                out["global"]["status"] = "INCONSISTENT"
+            continue
         rec = {
             "key": d.get("key"),
             "record_sha256": d.get("record_sha256"),
@@ -263,25 +285,33 @@ def audit(root: Path, report_path: str | None = None,
                 else rec["verdict"]
         out["records"].append(rec)
 
-    # orphaned / unexpected approvals
+    # orphaned / unexpected approvals — fail closed globally
+    orphan_problems = []
     for stem, p in appr_files.items():
         if stem not in referenced:
             try:
                 doc = json.loads(p.read_text())
-                kind_ok = doc.get("kind") == _rg.RECORD_APPROVAL_KIND
+                kind_ok = isinstance(doc, dict) and \
+                    doc.get("kind") == _rg.RECORD_APPROVAL_KIND
             except Exception:
                 kind_ok = False
-            out["global"]["problems"].append(
+            orphan_problems.append(
                 f"orphaned_approval_artifact:{stem[:16]}"
                 + ("" if kind_ok else ":unexpected_kind"))
+    if orphan_problems:
+        out["global"]["problems"].extend(orphan_problems)
+        if out["global"]["status"] == "OK":
+            out["global"]["status"] = "INCONSISTENT"
     # summary
     verdicts = {}
     for r in out["records"]:
         verdicts[r["verdict"]] = verdicts.get(r["verdict"], 0) + 1
-    released = sum(1 for d in decisions if d.get("state") == "RELEASED")
+    released = sum(1 for d in decisions
+                   if isinstance(d, dict) and d.get("state") == "RELEASED")
     verified_released = sum(
         1 for r, d in zip(out["records"], decisions)
-        if d.get("state") == "RELEASED" and r["verdict"] == "VERIFIED")
+        if isinstance(d, dict) and d.get("state") == "RELEASED"
+        and r["verdict"] == "VERIFIED")
     out["summary"] = {
         "records_in_report": len(decisions),
         "released_reported": released,
@@ -291,29 +321,57 @@ def audit(root: Path, report_path: str | None = None,
         "approval_artifacts": len(appr_files),
         "approval_artifacts_referenced": len(referenced),
     }
+    # admitted_records is nonzero only when global integrity is OK AND
+    # every reported RELEASED record independently verifies.
     out["admitted_records"] = verified_released \
-        if verified_released == released else 0
+        if verified_released == released and \
+        out["global"]["status"] == "OK" else 0
     return out
+
+
+def _find_report_for_replay(root: Path, stamp: str | None):
+    """Select the report deterministically. An explicit --stamp selects
+    exactly release_record_admission_<stamp>.json and never substitutes
+    another report; None selects the lexically last match."""
+    if stamp:
+        p = root / "evidence" / f"release_record_admission_{stamp}.json"
+        return p if p.is_file() else None
+    return _find_report(root, None)
 
 
 def replay(root: Path, stamp: str | None = None) -> dict:
     """Deterministic reconstruction: recompute every record decision from
-    preserved artifacts and diff against the committed report."""
+    preserved artifacts, verify the decision log, and diff against the
+    committed report. Read-only."""
     root = Path(root)
-    rep_path = _find_report(root, None)
+
+    def _out(status, **kw):
+        d = {"replay_version": AUDIT_VERSION, "status": status,
+             "admitted_records": 0}
+        d.update(kw)
+        return d
+
+    rep_path = _find_report_for_replay(root, stamp)
     if rep_path is None:
-        return {"replay_version": AUDIT_VERSION, "status": "UNVERIFIABLE",
-                "problems": ["no release report"], "admitted_records": 0}
-    rep = json.loads(rep_path.read_text())
+        return _out("UNVERIFIABLE",
+                    problems=[f"release_report_missing:stamp={stamp}"
+                              if stamp else "no release report"])
+    try:
+        rep = json.loads(rep_path.read_text())
+    except Exception as e:
+        return _out("UNVERIFIABLE", problems=[f"report_unreadable:{e}"])
+    if not isinstance(rep, dict) or \
+            rep.get("kind") != "release_record_admission":
+        return _out("UNVERIFIABLE",
+                    problems=["report_kind_mismatch_or_not_object"])
     request, rerr = _load_request(root, rep)
     if rerr:
-        return {"replay_version": AUDIT_VERSION, "status": "INCOMPLETE",
-                "problems": [rerr], "admitted_records": 0}
+        return _out("INCOMPLETE", problems=[rerr])
     records_by_key, gerrs = _reconstruct_records(root, request)
     if gerrs:
-        return {"replay_version": AUDIT_VERSION,
-                "status": "INCOMPLETE", "problems": gerrs,
-                "admitted_records": 0}
+        return _out("INCOMPLETE", problems=gerrs)
+
+    # reconstruct decisions + collect report-side defects
     diffs = []
     reconstructed = []
     for kjson, src in sorted(records_by_key.items()):
@@ -327,8 +385,24 @@ def replay(root: Path, stamp: str | None = None) -> dict:
             "key": src["key"], "record_sha256": rsha,
             "evidence_sha256": esha, "reconstructed_state": expected,
             "approval_errors": perr})
-    reported = {json.dumps(d.get("key"), sort_keys=True): d
-                for d in rep.get("records") or []}
+
+    reported = {}
+    raw_records = rep.get("records")
+    if not isinstance(raw_records, list):
+        diffs.append({"issue": "report_records_not_a_list"})
+        raw_records = []
+    for d in raw_records:
+        if not isinstance(d, dict):
+            diffs.append({"issue": "malformed_report_record"})
+            continue
+        kjson = json.dumps(d.get("key"), sort_keys=True)
+        if kjson in reported:
+            diffs.append({"key": d.get("key"),
+                          "issue": "duplicate_report_record"})
+            continue
+        reported[kjson] = d
+    recon_keys = {json.dumps(r["key"], sort_keys=True)
+                  for r in reconstructed}
     for r in reconstructed:
         kjson = json.dumps(r["key"], sort_keys=True)
         d = reported.get(kjson)
@@ -345,21 +419,69 @@ def replay(root: Path, stamp: str | None = None) -> dict:
                 d.get("evidence_sha256") != r["evidence_sha256"]:
             diffs.append({"key": r["key"], "issue": "hash_mismatch"})
     for kjson, d in reported.items():
-        if kjson not in {json.dumps(r["key"], sort_keys=True)
-                         for r in reconstructed}:
+        if kjson not in recon_keys:
             diffs.append({"key": d.get("key"),
                           "issue": "reported_record_not_in_evidence"})
-    return {
-        "replay_version": AUDIT_VERSION,
-        "status": "RECONCILED" if not diffs else "DIVERGENT",
-        "report": str(rep_path),
-        "records_reconstructed": len(reconstructed),
-        "diffs": diffs,
-        "admitted_records": sum(
-            1 for r in reconstructed
-            if r["reconstructed_state"] == "RELEASED")
-        if not diffs else 0,
-    }
+
+    # orphaned / malformed / unexpected-kind approval artifacts fail closed
+    appr_dir = root / "evidence" / "record_approvals"
+    referenced = {r["record_sha256"] for r in reconstructed}
+    if appr_dir.is_dir():
+        for p in sorted(appr_dir.glob("*.json")):
+            if p.stem in referenced:
+                continue
+            try:
+                doc = json.loads(p.read_text())
+                kind_ok = isinstance(doc, dict) and \
+                    doc.get("kind") == _rg.RECORD_APPROVAL_KIND
+            except Exception:
+                kind_ok = False
+            diffs.append({"issue": "orphaned_approval_artifact",
+                          "file": p.name,
+                          "unexpected_kind": not kind_ok})
+
+    # decision-log verification: parse, hashes, chain, duplicates,
+    # coverage — then three-way agreement log vs reconstructed vs report
+    rep_stamp = rep_path.stem.replace("release_record_admission_", "")
+    expected_states = {json.dumps(r["key"], sort_keys=True):
+                       r["reconstructed_state"] for r in reconstructed}
+    log_problems, log_states = _check_decision_log(
+        root, rep_stamp, expected_states)
+    log_missing = any(p.startswith("decision_log_missing")
+                      for p in log_problems)
+    if log_problems:
+        diffs.extend({"issue": "decision_log", "detail": p}
+                     for p in log_problems)
+    for kjson, lst in log_states.items():
+        recon = expected_states.get(kjson)
+        repd = reported.get(kjson)
+        rep_state = repd.get("state") if repd else None
+        if recon is not None and lst != recon:
+            diffs.append({"key": repd.get("key") if repd else None,
+                          "issue": "decision_log_state_mismatch",
+                          "log": lst, "reconstructed": recon})
+        if rep_state is not None and lst != rep_state:
+            diffs.append({"key": repd.get("key"),
+                          "issue": "decision_log_report_state_mismatch",
+                          "log": lst, "reported": rep_state})
+    # log entries for keys not reconstructed/reported are also suspect
+    for kjson in log_states:
+        if kjson not in recon_keys:
+            diffs.append({"issue": "decision_log_unknown_record",
+                          "key_json": kjson[:80]})
+
+    admitted = sum(1 for r in reconstructed
+                   if r["reconstructed_state"] == "RELEASED")
+    if diffs:
+        status = "INCOMPLETE" if log_missing else "DIVERGENT"
+        return _out(status, report=str(rep_path),
+                    records_reconstructed=len(reconstructed),
+                    diffs=diffs, decision_log_problems=log_problems,
+                    admitted_records=0)
+    return _out("RECONCILED", report=str(rep_path),
+                records_reconstructed=len(reconstructed),
+                diffs=[], decision_log_problems=[],
+                admitted_records=admitted)
 
 
 def main() -> int:
