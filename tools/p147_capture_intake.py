@@ -35,8 +35,9 @@ import re
 import shutil
 import sys
 import uuid
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 CAPTURES_ROOT = ROOT / "evidence" / "captures"
@@ -62,9 +63,26 @@ REQUIRED_FIELDS = [
 ]
 ALLOWED_FIELDS = set(REQUIRED_FIELDS) | {
     "parsed_path", "security_id", "isin", "symbol",
-    "effective_date", "document_kind", "notes",
+    "effective_date", "document_kind", "notes", "authority_basis",
 }
 AUTHORITIES = {"official", "secondary", "synthetic"}
+# P150: declared source_authority is a claim, not proof. authority_basis
+# records HOW official provenance is asserted; only authenticated_* bases
+# combined with a trusted origin yield AUTHENTICATED_* provenance status.
+AUTHORITY_BASES = {
+    "declared_label", "owner_attested",
+    "authenticated_endpoint", "authenticated_document",
+}
+TRUSTED_OFFICIAL_HOSTS = {
+    "nepalstock.com", "nepalstock.com.np",
+    "sebon.gov.np", "www.sebon.gov.np",
+}
+TRUSTED_DOC_ISSUERS = {"NEPSE", "SEBON", "NEPALSTOCK"}
+TOP_LEVEL_ALLOWED = {
+    "manifest_version", "generated_at", "generated_by", "notes",
+    "captures", "admitted_records",
+}
+SECURITY_ID_MAX = 9_999_999_999  # schema allows up to 10 digits
 DOC_KINDS = {
     "security_classification", "listing_notice", "trading_commencement",
     "corporate_action", "isin_allotment", "daily_bulletin",
@@ -119,6 +137,90 @@ def _safe_capture_id(cid) -> str | None:
     return cid
 
 
+def _hash_file(path: Path, chunk_size: int = 1 << 20) -> tuple[str, int]:
+    """Streaming SHA-256 + byte count; never loads the whole file."""
+    h = hashlib.sha256()
+    n = 0
+    with open(path, "rb") as f:
+        while True:
+            chunk = f.read(chunk_size)
+            if not chunk:
+                break
+            h.update(chunk)
+            n += len(chunk)
+    return h.hexdigest(), n
+
+
+def _parse_real_date(value) -> date | None:
+    """Real Gregorian YYYY-MM-DD; rejects 2026-02-30 style dates."""
+    if not isinstance(value, str) or not DATE_RE.match(value):
+        return None
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+def _source_ref_kind(src: str) -> str | None:
+    """'url' | 'doc_id' | None for a well-formed source reference."""
+    if URL_RE.match(src):
+        return "url"
+    if DOC_ID_RE.match(src):
+        return "doc_id"
+    return None
+
+
+def _trusted_official_origin(src: str, kind: str) -> bool:
+    """True when an official claim's source reference resolves to a
+    trusted issuer origin (host allowlist for URLs, issuer prefix for
+    document ids)."""
+    if kind == "url":
+        host = (urlparse(src).hostname or "").lower()
+        return any(host == h or host.endswith("." + h)
+                   for h in TRUSTED_OFFICIAL_HOSTS)
+    if kind == "doc_id":
+        issuer = src.split("/", 1)[0].upper()
+        return issuer in TRUSTED_DOC_ISSUERS
+    return False
+
+
+def _provenance_status(cap: dict, ref_kind: str | None) -> str:
+    """Derived provenance label kept strictly separate from the declared
+    source_authority. AUTHENTICATED_* requires an authenticated_* basis AND
+    a trusted official origin; everything else is a declaration only."""
+    auth = cap.get("source_authority")
+    basis = cap.get("authority_basis", "declared_label")
+    if auth == "synthetic":
+        return "SYNTHETIC"
+    if auth == "secondary":
+        return "SECONDARY_DECLARED"
+    if auth == "official":
+        if basis in ("authenticated_endpoint", "authenticated_document") \
+                and ref_kind and _trusted_official_origin(
+                    cap.get("source_url_or_document_id", ""), ref_kind):
+            return "AUTHENTICATED_" + basis.removeprefix("authenticated_").upper()
+        return "DECLARED_OFFICIAL_UNVERIFIED"
+    return "UNKNOWN"
+
+
+def _security_id_ok(sid) -> bool:
+    """Documented identity schema: positive integer 1..SECURITY_ID_MAX,
+    given as int (never bool) or a 1-10 digit string. Rejects bool, zero,
+    negative, float, malformed and out-of-range values."""
+    if isinstance(sid, bool):
+        return False
+    if isinstance(sid, int):
+        return 1 <= sid <= SECURITY_ID_MAX
+    if isinstance(sid, str):
+        if not SECURITY_ID_RE.match(sid):
+            return False
+        try:
+            return 1 <= int(sid) <= SECURITY_ID_MAX
+        except ValueError:
+            return False
+    return False
+
+
 def _iter_prior_capture_ids(captures_root: Path) -> set[str]:
     ids: set[str] = set()
     if not captures_root.is_dir():
@@ -139,12 +241,21 @@ def validate_manifest(manifest: dict, base_dir: Path,
                       check_prior_ids: bool = True) -> list[str]:
     """Return list of validation errors; empty means valid."""
     errors: list[str] = []
+    if not isinstance(manifest, dict):
+        return ["manifest is not a JSON object"]
+    unknown_top = set(manifest) - TOP_LEVEL_ALLOWED
+    if unknown_top:
+        errors.append(f"manifest: unknown top-level fields {sorted(unknown_top)}")
     if manifest.get("manifest_version") != "p147.v1":
         errors.append("manifest_version must be 'p147.v1'")
-    if _parse_ts(manifest.get("generated_at")) is None:
+    gen_at = _parse_ts(manifest.get("generated_at"))
+    if gen_at is None:
         errors.append("generated_at missing or not timezone-aware ISO-8601")
-    if not manifest.get("generated_by"):
-        errors.append("generated_by missing")
+    elif gen_at > datetime.now(timezone.utc):
+        errors.append("generated_at is in the future")
+    if not isinstance(manifest.get("generated_by"), str) \
+            or not manifest.get("generated_by", "").strip():
+        errors.append("generated_by missing or not a non-empty string")
     if manifest.get("admitted_records") not in (0, None):
         errors.append("manifest admitted_records must be 0 or absent")
     captures = manifest.get("captures")
@@ -176,19 +287,47 @@ def validate_manifest(manifest: dict, base_dir: Path,
             errors.append(f"{tag}: admitted_records must be 0 or absent")
         if cap.get("source_authority") not in AUTHORITIES:
             errors.append(f"{tag}: source_authority must be one of {sorted(AUTHORITIES)}")
+        basis = cap.get("authority_basis", "declared_label")
+        if basis not in AUTHORITY_BASES:
+            errors.append(f"{tag}: authority_basis must be one of {sorted(AUTHORITY_BASES)}")
+        elif basis.startswith("authenticated") \
+                and cap.get("source_authority") != "official":
+            errors.append(f"{tag}: authenticated provenance requires source_authority 'official'")
+        for f in ("capture_environment", "content_type", "parser_version"):
+            if not isinstance(cap.get(f), str) or not cap.get(f, "").strip():
+                errors.append(f"{tag}: {f} missing or not a non-empty string")
         src = cap.get("source_url_or_document_id")
-        if isinstance(src, str) and src:
-            if not (URL_RE.match(src) or DOC_ID_RE.match(src)):
+        ref_kind = None
+        if not isinstance(src, str) or not src.strip():
+            errors.append(f"{tag}: source_url_or_document_id missing, empty or not a string")
+        else:
+            ref_kind = _source_ref_kind(src.strip())
+            if ref_kind is None:
                 errors.append(f"{tag}: source_url_or_document_id malformed")
+            elif cap.get("source_authority") == "official" \
+                    and not _trusted_official_origin(src.strip(), ref_kind):
+                errors.append(
+                    f"{tag}: official claim uses untrusted source origin "
+                    f"(host/issuer not in allowlist)")
         ret = _parse_ts(cap.get("retrieved_at"))
         if ret is None:
             errors.append(f"{tag}: retrieved_at missing or not timezone-aware ISO-8601")
         elif ret > now:
             errors.append(f"{tag}: retrieved_at is in the future")
-        if not cap.get("capture_environment"):
-            errors.append(f"{tag}: capture_environment missing")
-        if not cap.get("content_type"):
-            errors.append(f"{tag}: content_type missing")
+        ed = cap.get("effective_date")
+        if ed is not None and ed != "":
+            edate = _parse_real_date(ed)
+            if edate is None:
+                errors.append(f"{tag}: effective_date is not a real Gregorian YYYY-MM-DD")
+            elif ret is not None and edate > ret.date():
+                errors.append(
+                    f"{tag}: effective_date {ed} is after retrieved_at date "
+                    f"{ret.date()} (point-in-time inconsistency)")
+        pp = cap.get("parsed_path")
+        if pp is not None and pp != "":
+            if not isinstance(pp, str) or pp.startswith(("/", "~")) \
+                    or ".." in Path(pp).parts:
+                errors.append(f"{tag}: parsed_path unsafe or malformed")
         sha = cap.get("sha256")
         if not isinstance(sha, str) or not HEX64.match(sha):
             errors.append(f"{tag}: sha256 must be 64 lowercase hex chars")
@@ -200,14 +339,15 @@ def validate_manifest(manifest: dict, base_dir: Path,
         if rerr:
             errors.append(f"{tag}: {rerr}")
         elif resolved is not None and resolved.is_file():
-            data = resolved.read_bytes()
-            if isinstance(bs, int) and len(data) != bs:
-                errors.append(f"{tag}: byte_size mismatch ({len(data)} != {bs})")
-            if isinstance(sha, str) and HEX64.match(sha) and \
-                    hashlib.sha256(data).hexdigest() != sha:
-                errors.append(f"{tag}: sha256 mismatch for {raw}")
-        if cap.get("effective_date") and not DATE_RE.match(str(cap["effective_date"])):
-            errors.append(f"{tag}: effective_date must be YYYY-MM-DD")
+            try:
+                fsha, fsize = _hash_file(resolved)
+            except OSError as e:
+                errors.append(f"{tag}: unreadable raw_path: {e}")
+            else:
+                if isinstance(bs, int) and fsize != bs:
+                    errors.append(f"{tag}: byte_size mismatch ({fsize} != {bs})")
+                if isinstance(sha, str) and HEX64.match(sha) and fsha != sha:
+                    errors.append(f"{tag}: sha256 mismatch for {raw}")
         sym = cap.get("symbol")
         if sym is not None and sym != "" and not SYMBOL_RE.match(str(sym)):
             errors.append(f"{tag}: symbol malformed")
@@ -216,12 +356,10 @@ def validate_manifest(manifest: dict, base_dir: Path,
             if not ISIN_RE.match(str(isin)):
                 errors.append(f"{tag}: isin malformed")
         sid = cap.get("security_id")
-        if sid is not None and sid != "":
-            if isinstance(sid, int):
-                if sid < 0:
-                    errors.append(f"{tag}: security_id negative")
-            elif not SECURITY_ID_RE.match(str(sid)):
-                errors.append(f"{tag}: security_id malformed")
+        if sid is not None and sid != "" and not _security_id_ok(sid):
+            errors.append(
+                f"{tag}: security_id rejected (bool/zero/negative/malformed/"
+                f"out-of-range; schema: int 1..{SECURITY_ID_MAX} or digit string)")
         dk = cap.get("document_kind")
         if dk is not None:
             if dk not in DOC_KINDS:
@@ -239,15 +377,19 @@ def _sanitized_filename(cid: str, raw_path: str) -> str:
 
 
 def _copy_verify(src: Path, tmp: Path, cap: dict) -> str | None:
-    """Copy src to tmp, verify size+sha256. Returns error or None."""
+    """Copy src to tmp, then stream-verify byte count + SHA-256 of the
+    staged copy. Never buffers the artifact in memory."""
     try:
         shutil.copyfile(src, tmp)
-        data = tmp.read_bytes()
     except OSError as e:
         return f"copy failed: {e}"
-    if len(data) != cap["byte_size"]:
-        return f"copied size {len(data)} != declared {cap['byte_size']}"
-    if hashlib.sha256(data).hexdigest() != cap["sha256"]:
+    try:
+        fsha, fsize = _hash_file(tmp)
+    except OSError as e:
+        return f"post-copy read failed: {e}"
+    if fsize != cap["byte_size"]:
+        return f"copied size {fsize} != declared {cap['byte_size']}"
+    if fsha != cap["sha256"]:
         return "copied sha256 mismatch (post-copy verification failed)"
     return None
 
@@ -347,16 +489,25 @@ def cmd_import(args) -> int:
                     raise RuntimeError(f"{cap['capture_id']}: {perr}")
                 published.append(dest)
                 staged.remove(tmp)
-                records.append({
+                ref_kind = _source_ref_kind(str(cap.get("source_url_or_document_id", "")).strip())
+                record = {
                     "capture_id": cap["capture_id"],
                     "stored_path": _rel(dest),
                     "sha256": cap["sha256"], "byte_size": cap["byte_size"],
                     "source_authority": cap["source_authority"],
+                    "authority_basis": cap.get("authority_basis", "declared_label"),
+                    "provenance_status": _provenance_status(cap, ref_kind),
                     "document_kind": cap.get("document_kind"),
                     "symbol": cap.get("symbol"), "isin": cap.get("isin"),
+                    "security_id": cap.get("security_id"),
                     "effective_date": cap.get("effective_date"),
                     "admitted_records": 0,
-                })
+                    # P150: preserve the complete original manifest record —
+                    # retrieval timestamps, source references, parser
+                    # versions, environment and content metadata verbatim.
+                    "manifest_record": dict(cap),
+                }
+                records.append(record)
             # Index is written last, atomically, unique name per batch.
             idx_tmp = batch_dir / f".tmp-index-{uuid.uuid4().hex[:8]}.json"
             idx_name = f"import_index-{batch_id}.json"
