@@ -1,0 +1,22 @@
+{
+ "manifest_version": "p147.v1",
+ "generated_at": "2026-12-01T00:00:00+00:00",
+ "generated_by": "p147-test-fixture",
+ "notes": "SYNTHETIC fixture for intake validation tests; not official evidence",
+ "captures": [
+  {
+   "capture_id": "synth-001",
+   "source_authority": "synthetic",
+   "source_url_or_document_id": "synthetic://fixture/not-a-real-source",
+   "retrieved_at": "2026-12-01T00:00:00+00:00",
+   "capture_environment": "local-test",
+   "content_type": "application/json",
+   "sha256": "cf61019598a9594d32755ab4061d7b9ad5574d9cdb75314ae9adccfec45e7b97",
+   "byte_size": 79,
+   "raw_path": "synthetic_capture_sample.json",
+   "parser_version": "none",
+   "symbol": "SYNTH",
+   "notes": "clearly synthetic; must never count as primary evidence"
+  }
+ ]
+}
