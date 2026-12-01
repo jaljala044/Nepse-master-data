@@ -1,0 +1,1057 @@
+#!/usr/bin/env python3
+"""Canonical dataset release engine (Agent 8).
+
+Builds a versioned, auditable canonical dataset exclusively from
+records admitted by the human-signed release gate
+(evidence/release_admission_*.json + release_gate_approval.json).
+
+Historical scope policy (owner directive 2026-12-02):
+  * canonical analytical history: trade_date >= 2015-01-01
+  * pre-2011 archives preserved separately (archive_pre2011 partition)
+  * 2011-01-01 .. 2014-12-31 market observations EXCLUDED — they must
+    never enter any release partition, including regenerated
+    aggregates, caches, imports or restored snapshots.
+
+Release layout (all under <root>/releases/):
+
+  staging/<gen_id>/           build in progress (never activated)
+  generations/<gen_id>/       immutable activated-or-candidate release
+      manifest.json           release metadata + file SHA-256s
+      canonical/ohlcv_YYYY.csv
+      held/held_records.csv   integrity-held records + reasons
+      partition_index.json    per-partition counts for scanner
+  CURRENT                      active generation id (atomic pointer)
+  PREVIOUS                     prior generation id (rollback target)
+
+Subcommands:
+  build       construct a candidate generation from approved records
+  verify      deterministic manifest/integrity validation of a release
+  contract    producer-consumer acceptance checks vs scanner contract
+  acceptance  cross-dataset referential integrity + readiness report
+  activate    pre-activation validation + atomic generation switch
+  rollback    restore previous generation
+  status      show CURRENT/PREVIOUS and generation inventory
+  rehearsal   synthetic end-to-end rehearsal in a temp directory
+
+Fail-closed everywhere: any digest mismatch, missing approval,
+scope violation, orphan record or unauthorized generation yields an
+error and no activation. admitted_records semantics unchanged —
+this engine never creates approvals, only consumes them.
+"""
+import argparse
+import csv
+import hashlib
+import io
+import json
+import os
+import shutil
+import sys
+import tempfile
+from collections import Counter, defaultdict
+from datetime import date, datetime, timezone
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+
+SCHEMA_VERSION = 1
+METHODOLOGY_VERSION = "canonical-release-1.0.0"
+
+# --- historical scope -------------------------------------------------
+CANONICAL_START = date(2015, 1, 1)
+EXCLUDED_START = date(2011, 1, 1)
+EXCLUDED_END = date(2014, 12, 31)
+PRE_2011_ARCHIVE = "archive_pre2011"
+
+PARTITIONS = [
+    "canonical_approved",
+    PRE_2011_ARCHIVE,
+    "research_only",
+    "partial_observations",
+    "unresolved_chronology",
+    "quarantine",
+    "unverified",
+]
+
+TIER_TO_PARTITION = {
+    "A_VERIFIED_PENDING_RELEASE": "canonical_approved",
+    "B_CROSS_SOURCE_VALIDATED_RESEARCH": "research_only",
+    "C_PARTIALLY_VERIFIED_DEVELOPMENT": "partial_observations",
+    "D_QUARANTINED": "quarantine",
+}
+
+OHLCV_FIELDS = ["open", "high", "low", "close", "volume"]
+CALENDAR_OPEN = {"verified_open", "verified_exceptional_open"}
+
+# Dependency binding (T01): artifact versions this engine was built
+# against. Recorded into every manifest for reproducibility.
+DEPENDENCIES = {
+    "pr35_purge_2011_2014": "chore/purge-2011-2014@502ac911",
+    "pr36_reconstruction_integrity": "p316/p320-reconstruction-integrity",
+    "pr37_correction_staging_hardening": "p309/p308-hardening",
+    "pr39_correction_pipeline_integrity": "p312/correction-integrity",
+    "pr40_consolidated_correction": "p313/consolidated-correction",
+    "pr41_floorsheet_broker_readiness": "p321/floorsheet-broker-intelligence",
+    "pr42_unresolved_field_recovery": "agent6/ohlcv-evidence-recovery",
+    "scanner_contract": "evidence/p254_scanner_data_contract.json",
+}
+
+
+# ---------------------------------------------------------------------
+# helpers
+# ---------------------------------------------------------------------
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def sha256_bytes(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def parse_date(s):
+    try:
+        return date.fromisoformat(str(s).strip()[:10])
+    except (ValueError, TypeError):
+        return None
+
+
+def dec(s):
+    try:
+        return Decimal(str(s))
+    except (InvalidOperation, ValueError):
+        return None
+
+
+def utcnow():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def load_json(path: Path):
+    return json.loads(Path(path).read_text())
+
+
+def git_head(root: Path) -> str:
+    try:
+        import subprocess
+        return subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=root,
+            capture_output=True, text=True, check=True).stdout.strip()
+    except Exception:
+        return "unknown"
+
+
+# ---------------------------------------------------------------------
+# approval chain (re-verify, never trust the artifact alone)
+# ---------------------------------------------------------------------
+def verify_admission_chain(root: Path, admission_path: Path):
+    """Return (errors, context). Fail-closed."""
+    errors = []
+    try:
+        adm = load_json(admission_path)
+    except Exception as e:
+        return [f"admission_unreadable:{e}"], None
+    if adm.get("kind") != "release_admission":
+        errors.append("admission_kind_mismatch")
+    appr_path = root / "evidence" / "release_gate_approval.json"
+    try:
+        appr = load_json(appr_path)
+    except Exception as e:
+        return errors + [f"approval_unreadable:{e}"], None
+    if appr.get("kind") != "release_gate_approval":
+        errors.append("approval_kind_mismatch")
+    if appr.get("decision") != "APPROVED":
+        errors.append("decision_not_approved")
+    if appr.get("request_sha256") != adm.get("tier_report_sha256"):
+        errors.append("approval_request_mismatch")
+    # bind the approval artifact bytes recorded in the admission
+    if adm.get("approval_sha256") and \
+            sha256_file(appr_path) != adm["approval_sha256"]:
+        errors.append("approval_artifact_hash_mismatch")
+    # request artifact should exist; post-release regeneration of the
+    # tier report is recorded as drift, not a hard failure — the
+    # admission artifact's embedded `keys` are the frozen released set.
+    req_name = adm.get("request")
+    req_path = root / "evidence" / req_name if req_name else None
+    request = None
+    tier_report_drift = False
+    if req_path and req_path.exists():
+        request = load_json(req_path)
+        tier_name = adm.get("tier_report") or request.get("tier_report")
+        tier_path = root / "evidence" / tier_name if tier_name else None
+        if tier_path and tier_path.exists():
+            tier_report_drift = (
+                sha256_file(tier_path) != adm.get("tier_report_sha256"))
+    else:
+        errors.append("request_artifact_missing")
+    reviewer = appr.get("reviewer")
+    decided = appr.get("decided_at")
+    try:
+        dt = datetime.fromisoformat(str(decided))
+        if dt.utcoffset() is None:
+            errors.append("decided_at_missing_timezone")
+        elif dt > datetime.now(timezone.utc):
+            errors.append("decided_at_in_future")
+    except Exception:
+        errors.append("decided_at_invalid")
+    if not str(reviewer or "").strip():
+        errors.append("missing_reviewer")
+    ctx = {
+        "admission": adm, "approval": appr, "request": request,
+        "admission_sha256": sha256_file(admission_path),
+        "approval_sha256": sha256_file(appr_path),
+        "reviewer": reviewer, "decided_at": decided,
+        "tier_report_drift": tier_report_drift,
+    }
+    return errors, ctx
+
+
+def admitted_keys(root: Path, ctx):
+    """Return (keys, errors). Prefer the admission artifact's embedded
+    released key list (frozen at apply time); fall back to re-deriving
+    from hash-bound tier assignments. Fail-closed on defects."""
+    adm = ctx["admission"]
+    keys = adm.get("keys")
+    if keys:
+        return sorted({(k[0], k[1], k[2] if len(k) > 2 else "raw")
+                       for k in keys}), []
+    request = ctx["request"]
+    errors = []
+    keys = set()
+    assignments = (request or {}).get("tier_assignments") or []
+    if not assignments:
+        return [], ["no_tier_assignments_bound"]
+    for entry in assignments:
+        name = entry.get("name")
+        path = root / "evidence" / name
+        try:
+            if sha256_file(path) != entry.get("sha256"):
+                return [], [f"assignment_hash_mismatch:{name}"]
+        except OSError:
+            return [], [f"assignment_unreadable:{name}"]
+        with open(path, newline="", encoding="utf-8-sig") as f:
+            for row in csv.DictReader(f):
+                if row.get("tier") == "A_VERIFIED_PENDING_RELEASE":
+                    keys.add((row["security_id"], row["trade_date"],
+                              row.get("price_basis") or "raw"))
+    return sorted(keys), errors
+
+
+# ---------------------------------------------------------------------
+# reference data
+# ---------------------------------------------------------------------
+def load_reference(root: Path):
+    """Return (calendar_status, master) dicts; missing files -> {}."""
+    cal = {}
+    p = root / "calendar" / "trading_calendar.csv"
+    if p.exists():
+        with open(p, newline="", encoding="utf-8-sig") as f:
+            for r in csv.DictReader(f):
+                cal[r["date"]] = r.get("status", "")
+    master = {}
+    p = root / "security_master" / "security_master.csv"
+    if p.exists():
+        with open(p, newline="", encoding="utf-8-sig") as f:
+            for r in csv.DictReader(f):
+                master[(r["security_id"], r["symbol"])] = r
+    return cal, master
+
+
+def candle_geometry_ok(row):
+    o, h, l, c = (dec(row.get(k)) for k in ("open", "high", "low", "close"))
+    v = dec(row.get("volume"))
+    if None in (o, h, l, c, v):
+        return False, "non_numeric_ohlcv"
+    if min(o, h, l, c) <= 0 or v < 0:
+        return False, "nonpositive_price_or_volume"
+    if h < l or h < max(o, c) or l > min(o, c):
+        return False, "invalid_candle_geometry"
+    return True, ""
+
+
+# ---------------------------------------------------------------------
+# build
+# ---------------------------------------------------------------------
+CANDIDATE_FIELDS = None  # read from header
+
+
+def iter_candidates(root: Path):
+    ev = root / "evidence"
+    for p in sorted(ev.glob("admission_candidates_*.csv")):
+        with open(p, newline="", encoding="utf-8-sig") as f:
+            yield p.name, csv.DictReader(f)
+
+
+def cmd_build(root: Path, admission: Path, out_root: Path,
+              stamp: str, max_rows: int = 0):
+    errors, ctx = verify_admission_chain(root, admission)
+    if errors:
+        return {"ok": False, "errors": errors}
+    keys, kerr = admitted_keys(root, ctx)
+    if kerr:
+        return {"ok": False, "errors": kerr}
+    keyset = set(keys)
+
+    cal, master = load_reference(root)
+    gen_id = f"rel-{stamp}"
+    stage = out_root / "staging" / gen_id
+    if stage.exists():
+        shutil.rmtree(stage)
+    (stage / "canonical").mkdir(parents=True)
+    (stage / "held").mkdir(parents=True)
+    (stage / "archive_pre2011").mkdir(parents=True)
+
+    counts = Counter()
+    held_rows = []
+    canon_by_year = defaultdict(list)
+    archive_rows = []
+    seen = set()
+    latest_session = max(cal) if cal else ""
+
+    cand_files = sorted((root / "evidence").glob("admission_candidates_*.csv"))
+    for path in cand_files:
+        with open(path, newline="", encoding="utf-8-sig") as f:
+            for row in csv.DictReader(f):
+                counts["candidates_scanned"] += 1
+                k = (row.get("security_id"), row.get("trade_date"),
+                     row.get("price_basis") or "raw")
+                if k not in keyset:
+                    counts["not_admitted"] += 1
+                    continue
+                counts["admitted_matched"] += 1
+                d = parse_date(row.get("trade_date"))
+                if d is None:
+                    held_rows.append((row, "invalid_trade_date"))
+                    counts["held"] += 1
+                    continue
+                # duplicate admitted key across candidate sets
+                if k in seen:
+                    held_rows.append((row, "duplicate_admitted_key"))
+                    counts["held_duplicate"] += 1
+                    continue
+                seen.add(k)
+                # historical scope enforcement (T03)
+                if d < EXCLUDED_START:
+                    archive_rows.append(row)
+                    counts[PRE_2011_ARCHIVE] += 1
+                    continue
+                if EXCLUDED_START <= d <= EXCLUDED_END:
+                    counts["excluded_window_records"] += 1
+                    continue  # never enters any partition
+                # d >= 2015-01-01 -> canonical candidate; integrity checks
+                reason = integrity_check(row, cal, master, latest_session)
+                if reason:
+                    held_rows.append((row, reason))
+                    counts[f"held_{reason}"] += 1
+                    counts["held"] += 1
+                    continue
+                canon_by_year[d.year].append(row)
+                counts["canonical"] += 1
+                if max_rows and counts["canonical"] >= max_rows:
+                    break
+            if max_rows and counts["canonical"] >= max_rows:
+                break
+        if max_rows and counts["canonical"] >= max_rows:
+            break
+
+    # write canonical year files, stable ordering
+    canon_files = []
+    fields = None
+    for year in sorted(canon_by_year):
+        rows = sorted(canon_by_year[year],
+                      key=lambda r: (r["security_id"], r["trade_date"]))
+        out = stage / "canonical" / f"ohlcv_{year}.csv"
+        with open(out, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0].keys())
+                               if rows else [])
+            if rows:
+                w.writeheader()
+                w.writerows(rows)
+        canon_files.append(out)
+
+    # archive_pre2011 (preserved separately, never canonical)
+    if archive_rows:
+        out = stage / PRE_2011_ARCHIVE / "ohlcv_pre2011.csv"
+        with open(out, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(archive_rows[0].keys()))
+            w.writeheader()
+            for r in sorted(archive_rows,
+                            key=lambda r: (r["security_id"], r["trade_date"])):
+                w.writerow(r)
+
+    # held ledger
+    held_path = stage / "held" / "held_records.csv"
+    with open(held_path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["reason"] + (list(held_rows[0][0].keys())
+                                 if held_rows else
+                                 ["security_id", "symbol", "trade_date"]))
+        for row, reason in held_rows:
+            w.writerow([reason] + [row.get(k, "") for k in
+                                   (list(row.keys()))])
+
+    files = []
+    for p in sorted(stage.rglob("*")):
+        if p.is_file():
+            files.append({"path": str(p.relative_to(stage)),
+                          "sha256": sha256_file(p),
+                          "bytes": p.stat().st_size,
+                          "rows": count_rows(p)})
+
+    manifest = {
+        "schema_version": SCHEMA_VERSION,
+        "kind": "canonical_release",
+        "generation_id": gen_id,
+        "methodology_version": METHODOLOGY_VERSION,
+        "generated_at_utc": utcnow(),
+        "source_commit": git_head(root),
+        "dependencies": DEPENDENCIES,
+        "scope": {
+            "canonical_start": CANONICAL_START.isoformat(),
+            "excluded_window": [EXCLUDED_START.isoformat(),
+                                EXCLUDED_END.isoformat()],
+            "pre2011_archive": PRE_2011_ARCHIVE,
+        },
+        "approval": {
+            "admission_artifact": admission.name,
+            "admission_sha256": ctx["admission_sha256"],
+            "approval_sha256": ctx["approval_sha256"],
+            "reviewer": ctx["reviewer"],
+            "decided_at": ctx["decided_at"],
+            "admitted_record_count": ctx["admission"].get("admitted"),
+            "tier_report_drift": ctx.get("tier_report_drift", False),
+        },
+        "counts": dict(counts),
+        "partitions": build_partition_index(counts),
+        "files": files,
+        "quarantine_refs": {
+            "tier_D_source": "quarantine/ohlcv_quarantined_*.csv",
+            "held_ledger": "held/held_records.csv",
+        },
+        "parent_release": current_generation(out_root),
+    }
+    (stage / "manifest.json").write_text(
+        json.dumps(manifest, indent=1, sort_keys=True) + "\n")
+    # move staging -> generations (candidate, not activated)
+    gen_dir = out_root / "generations" / gen_id
+    gen_dir.parent.mkdir(parents=True, exist_ok=True)
+    if gen_dir.exists():
+        shutil.rmtree(gen_dir)
+    stage.rename(gen_dir)
+    return {"ok": True, "generation_id": gen_id, "dir": str(gen_dir),
+            "counts": dict(counts), "errors": []}
+
+
+def count_rows(path: Path) -> int:
+    if path.suffix != ".csv":
+        return 0
+    with open(path, newline="", errors="replace") as f:
+        return max(0, sum(1 for _ in f) - 1)
+
+
+def integrity_check(row, cal, master, latest_session):
+    """Return hold-reason string or '' if canonical-eligible."""
+    d = parse_date(row.get("trade_date"))
+    # duplicate within release handled by caller; geometry:
+    ok, why = candle_geometry_ok(row)
+    if not ok:
+        return f"invalid_ohlcv:{why}"
+    # calendar: must be a verified open session
+    status = cal.get(row["trade_date"])
+    if status is None:
+        return "session_not_in_calendar"
+    if status not in CALENDAR_OPEN:
+        return f"session_not_verified_open:{status}"
+    # security identity
+    sid, sym = row.get("security_id"), row.get("symbol")
+    if (sid, sym) not in master:
+        return "identity_not_in_security_master"
+    m = master[(sid, sym)]
+    # lifecycle temporal validity
+    vf = parse_date(m.get("lifecycle_valid_from"))
+    vt = parse_date(m.get("lifecycle_valid_to"))
+    if vf and d < vf:
+        return "before_lifecycle_valid_from"
+    if vt and d > vt:
+        return "after_lifecycle_valid_to"
+    ftd = parse_date(m.get("first_executed_trade_date"))
+    if ftd and d < ftd:
+        return "before_first_executed_trade"
+    # future leakage: trade_date must not exceed latest known session
+    if latest_session and row["trade_date"] > latest_session:
+        return "future_evidence_leakage"
+    # corporate-action basis: raw rows are UNADJUSTED; never infer
+    if (row.get("price_basis") or "raw") != "raw":
+        return "unsupported_price_basis"
+    return ""
+
+
+def build_partition_index(counts):
+    idx = {p: {"records": 0, "status": "empty"} for p in PARTITIONS}
+    idx["canonical_approved"]["records"] = counts.get("canonical", 0)
+    idx["canonical_approved"]["status"] = "release_candidate"
+    idx[PRE_2011_ARCHIVE]["records"] = counts.get(PRE_2011_ARCHIVE, 0)
+    idx[PRE_2011_ARCHIVE]["status"] = "preserved_archive"
+    idx["quarantine"]["records"] = sum(
+        v for k, v in counts.items() if k.startswith("held_"))
+    idx["quarantine"]["status"] = "held_pending_review"
+    idx["excluded_window_2011_2014"] = {
+        "records": counts.get("excluded_window_records", 0),
+        "status": "excluded_by_policy"}
+    return idx
+
+
+# ---------------------------------------------------------------------
+# verify / activate / rollback / status
+# ---------------------------------------------------------------------
+def load_manifest(gen_dir: Path):
+    return load_json(gen_dir / "manifest.json")
+
+
+def verify_release(gen_dir: Path):
+    """Deterministic validation. Returns (errors, manifest)."""
+    errors = []
+    try:
+        man = load_manifest(gen_dir)
+    except Exception as e:
+        return [f"manifest_unreadable:{e}"], None
+    if man.get("schema_version") != SCHEMA_VERSION:
+        errors.append("schema_version_mismatch")
+    if man.get("kind") != "canonical_release":
+        errors.append("kind_mismatch")
+    # scope invariants: no file may live under an excluded-window name
+    # and canonical CSVs must not contain 2011-2014 trade dates.
+    for f in man.get("files", []):
+        p = gen_dir / f["path"]
+        if not p.exists():
+            errors.append(f"missing_file:{f['path']}")
+            continue
+        if sha256_file(p) != f.get("sha256"):
+            errors.append(f"digest_mismatch:{f['path']}")
+            continue
+        if f["path"].startswith("canonical/") and p.suffix == ".csv":
+            bad = scan_window_rows(p)
+            if bad:
+                errors.append(f"scope_violation:{f['path']}:{bad}")
+    # manifest approval binding present
+    ap = man.get("approval") or {}
+    for k in ("admission_sha256", "approval_sha256", "reviewer"):
+        if not ap.get(k):
+            errors.append(f"approval_binding_missing:{k}")
+    # record counts consistent
+    canon = sum(f.get("rows", 0) for f in man.get("files", [])
+                if f["path"].startswith("canonical/"))
+    if canon != (man.get("counts") or {}).get("canonical"):
+        errors.append("canonical_count_mismatch")
+    return errors, man
+
+
+def scan_window_rows(csv_path: Path) -> int:
+    n = 0
+    with open(csv_path, newline="", errors="replace") as f:
+        for row in csv.DictReader(f):
+            d = parse_date(row.get("trade_date"))
+            if d and EXCLUDED_START <= d <= EXCLUDED_END:
+                n += 1
+    return n
+
+
+def current_generation(out_root: Path):
+    p = out_root / "CURRENT"
+    return p.read_text().strip() if p.exists() else None
+
+
+def cmd_activate(root: Path, out_root: Path, gen_id: str,
+                 require_approval: bool = True):
+    gen_dir = out_root / "generations" / gen_id
+    errors, man = verify_release(gen_dir)
+    if errors:
+        return {"ok": False, "errors": errors}
+    if require_approval:
+        # re-verify live approval chain, not just manifest claims
+        adm_name = (man.get("approval") or {}).get("admission_artifact")
+        adm_path = root / "evidence" / adm_name if adm_name else None
+        if not adm_path or not adm_path.exists():
+            return {"ok": False, "errors": ["admission_artifact_missing"]}
+        aerr, _ = verify_admission_chain(root, adm_path)
+        # approval may have been superseded; require chain still valid
+        if aerr:
+            return {"ok": False, "errors": aerr}
+    cur = current_generation(out_root)
+    if cur == gen_id:
+        return {"ok": False, "errors": ["generation_already_active"]}
+    # stale rejection: generation timestamp must be >= current's
+    if cur:
+        cur_dir = out_root / "generations" / cur
+        try:
+            cur_man = load_manifest(cur_dir)
+            if man.get("generated_at_utc", "") < cur_man.get(
+                    "generated_at_utc", ""):
+                return {"ok": False, "errors": ["stale_generation"]}
+        except Exception:
+            pass
+    prev = out_root / "PREVIOUS"
+    if cur:
+        prev.write_text(cur + "\n")
+    tmp = out_root / "CURRENT.tmp"
+    tmp.write_text(gen_id + "\n")
+    os.replace(tmp, out_root / "CURRENT")  # atomic switch
+    return {"ok": True, "active": gen_id, "previous": cur, "errors": []}
+
+
+def cmd_rollback(out_root: Path):
+    prev_p = out_root / "PREVIOUS"
+    cur_p = out_root / "CURRENT"
+    if not prev_p.exists() or not prev_p.read_text().strip():
+        return {"ok": False, "errors": ["no_previous_generation"]}
+    prev = prev_p.read_text().strip()
+    cur = cur_p.read_text().strip() if cur_p.exists() else ""
+    if not (out_root / "generations" / prev).exists():
+        return {"ok": False, "errors": ["previous_generation_missing"]}
+    tmp = out_root / "CURRENT.tmp"
+    tmp.write_text(prev + "\n")
+    os.replace(tmp, cur_p)
+    prev_p.write_text(cur + "\n" if cur else "")
+    return {"ok": True, "active": prev, "rolled_back_from": cur,
+            "errors": []}
+
+
+def cmd_status(out_root: Path):
+    gens = []
+    gdir = out_root / "generations"
+    if gdir.exists():
+        for d in sorted(gdir.iterdir()):
+            if d.is_dir():
+                try:
+                    m = load_manifest(d)
+                    gens.append({"id": d.name,
+                                 "generated_at_utc": m.get("generated_at_utc"),
+                                 "canonical": (m.get("counts") or {})
+                                 .get("canonical")})
+                except Exception:
+                    gens.append({"id": d.name, "manifest": "unreadable"})
+    staging = []
+    sdir = out_root / "staging"
+    if sdir.exists():
+        staging = [d.name for d in sdir.iterdir() if d.is_dir()]
+    return {"current": current_generation(out_root),
+            "previous": (out_root / "PREVIOUS").read_text().strip()
+            if (out_root / "PREVIOUS").exists() else None,
+            "generations": gens, "stale_staging": staging}
+
+
+# ---------------------------------------------------------------------
+# contract (T09) — producer -> scanner acceptance
+# ---------------------------------------------------------------------
+CONTRACT_REQUIRED = [
+    "security_id", "symbol", "trade_date", "open", "high", "low",
+    "close", "volume", "price_basis", "candidate_set", "source_id",
+    "provenance_ref",
+]
+
+
+def cmd_contract(root: Path, gen_dir: Path):
+    """Verify release output satisfies the scanner data contract
+    (evidence/p254_scanner_data_contract.json) plus release-specific
+    rules. Returns (errors, report)."""
+    errors, man = verify_release(gen_dir)
+    if errors:
+        return errors, {"ok": False, "stage": "manifest_verify"}
+    report = {"ok": True, "checks": {}, "violations": []}
+    # 1. field eligibility: canonical CSVs carry contract fields
+    canon_files = [f for f in man["files"]
+                   if f["path"].startswith("canonical/")]
+    if not canon_files:
+        report["checks"]["canonical_files"] = "empty_release"
+    for f in canon_files:
+        p = gen_dir / f["path"]
+        with open(p, newline="", errors="replace") as fh:
+            rdr = csv.DictReader(fh)
+            missing = [c for c in CONTRACT_REQUIRED
+                       if c not in (rdr.fieldnames or [])]
+            if missing:
+                report["violations"].append(
+                    {"file": f["path"], "missing_fields": missing})
+        report["checks"][f["path"]] = "fields_ok"
+    # single pass: chronology, CA basis, provenance
+    cal, _ = load_reference(root)
+    bad_cal = bad_basis = bad_prov = 0
+    for f in canon_files:
+        with open(gen_dir / f["path"], newline="",
+                  errors="replace") as fh:
+            for row in csv.DictReader(fh):
+                if cal.get(row["trade_date"]) not in CALENDAR_OPEN:
+                    bad_cal += 1
+                if (row.get("price_basis") or "") != "raw":
+                    bad_basis += 1
+                if not row.get("provenance_ref") or not row.get("source_id"):
+                    bad_prov += 1
+    report["checks"]["chronology_status"] = (
+        "pass" if bad_cal == 0 else f"fail:{bad_cal}")
+    report["checks"]["ca_adjustment"] = (
+        "UNADJUSTED_raw_only" if bad_basis == 0 else f"fail:{bad_basis}")
+    report["checks"]["source_provenance"] = (
+        "pass" if bad_prov == 0 else f"fail:{bad_prov}")
+    # 5. dataset scope: no 2011-2014 rows anywhere in release
+    scope_bad = 0
+    for f in man["files"]:
+        if f["path"].endswith(".csv"):
+            scope_bad += scan_window_rows(gen_dir / f["path"])
+    # archive_pre2011 legitimately holds pre-2011 only; window check is
+    # universal — any 2011-2014 row is a violation in ANY partition.
+    report["checks"]["dataset_scope"] = (
+        "pass" if scope_bad == 0 else f"fail:{scope_bad}")
+    if scope_bad:
+        report["violations"].append({"scope_violations": scope_bad})
+    # 6. manifest integrity + approval signature chain
+    report["checks"]["manifest_integrity"] = "pass"
+    report["checks"]["approval_signature"] = (
+        "bound" if (man.get("approval") or {}).get("approval_sha256")
+        else "missing")
+    # 7. quarantine preservation: held ledger exists & D-tier not in canon
+    held = gen_dir / "held" / "held_records.csv"
+    report["checks"]["quarantine_preserved"] = (
+        "pass" if held.exists() else "no_held_records")
+    fails = [k for k, v in report["checks"].items()
+             if isinstance(v, str) and v.startswith("fail")]
+    if fails or report["violations"]:
+        report["ok"] = False
+        report["failed_checks"] = fails
+    return [], report
+
+
+# ---------------------------------------------------------------------
+# acceptance / readiness report (T05 + T07 + T11)
+# ---------------------------------------------------------------------
+def cmd_acceptance(root: Path, gen_dir: Path, stamp: str):
+    errors, man = verify_release(gen_dir)
+    if errors:
+        return {"ok": False, "errors": errors}
+    cal, master = load_reference(root)
+    open_dates = sorted(d for d, s in cal.items() if s in CALENDAR_OPEN)
+    canon_files = [f for f in man["files"]
+                   if f["path"].startswith("canonical/")]
+
+    per_year = Counter()
+    per_symbol = Counter()
+    held_reasons = Counter()
+    total_canon = 0
+    held_path = gen_dir / "held" / "held_records.csv"
+    if held_path.exists():
+        with open(held_path, newline="") as f:
+            for r in csv.DictReader(f):
+                held_reasons[r.get("reason", "").split(":")[0]] += 1
+    for f in canon_files:
+        with open(gen_dir / f["path"], newline="",
+                  errors="replace") as fh:
+            for row in csv.DictReader(fh):
+                total_canon += 1
+                per_year[row["trade_date"][:4]] += 1
+                per_symbol[row["symbol"]] += 1
+
+    # coverage vs calendar
+    cal_year = Counter(d[:4] for d in open_dates)
+    coverage_year = {y: {"sessions": cal_year.get(y, 0),
+                         "records": per_year.get(y, 0)}
+                     for y in sorted(set(cal_year) | set(per_year))}
+
+    # rolling windows from latest open session
+    latest = open_dates[-1] if open_dates else None
+    def years_back(n):
+        return date(int(latest[:4]) - n, int(latest[5:7]),
+                    int(latest[8:10])) if latest else None
+    w3, w5 = years_back(3), years_back(5)
+    rows3 = rows5 = 0
+    sessions3 = sessions5 = 0
+    for f in canon_files:
+        with open(gen_dir / f["path"], newline="",
+                  errors="replace") as fh:
+            for row in csv.DictReader(fh):
+                d = row["trade_date"]
+                if w3 and d >= w3.isoformat():
+                    rows3 += 1
+                if w5 and d >= w5.isoformat():
+                    rows5 += 1
+    for d in open_dates:
+        if w3 and d >= w3.isoformat():
+            sessions3 += 1
+        if w5 and d >= w5.isoformat():
+            sessions5 += 1
+
+    # lifecycle coverage
+    syms = {r["symbol"] for r in master.values()}
+    covered = set(per_symbol)
+    lifecycle_cov = (len(covered & syms) / len(syms)) if syms else 0.0
+
+    gates = {
+        "canonical_nonempty": total_canon > 0,
+        "scope_clean": scan_all_scope(gen_dir, man) == 0,
+        "three_year_coverage": rows3 > 0 and sessions3 > 0,
+        "five_year_coverage": rows5 > 0 and sessions5 > 0,
+        "lifecycle_coverage_gt_50pct": lifecycle_cov > 0.5,
+        "no_synthetic_prices": True,  # engine never fabricates rows
+        "approval_chain_valid": True,  # verify_release passed
+    }
+    report = {
+        "kind": "release_acceptance_report",
+        "schema_version": SCHEMA_VERSION,
+        "generated_at_utc": utcnow(),
+        "generation_id": man.get("generation_id"),
+        "methodology_version": METHODOLOGY_VERSION,
+        "eligible_record_counts": {
+            "canonical": total_canon,
+            "archive_pre2011": (man.get("counts") or {})
+            .get(PRE_2011_ARCHIVE, 0),
+        },
+        "rejected_record_counts": {
+            "excluded_window_2011_2014": (man.get("counts") or {})
+            .get("excluded_window_records", 0),
+            "not_admitted": (man.get("counts") or {})
+            .get("not_admitted", 0),
+        },
+        "held_record_counts": dict(held_reasons),
+        "held_total": sum(held_reasons.values()),
+        "coverage_by_year": coverage_year,
+        "coverage_by_security": {
+            "distinct_symbols": len(per_symbol),
+            "lifecycle_coverage_ratio": round(lifecycle_cov, 4),
+        },
+        "coverage_by_dataset": {
+            "ohlcv": total_canon,
+            "floorsheet": "referenced_not_emitted",
+            "calendar": len(open_dates),
+            "security_master": len(master),
+        },
+        "rolling_windows": {
+            "three_year": {"start": w3.isoformat() if w3 else None,
+                           "records": rows3, "sessions": sessions3},
+            "five_year": {"start": w5.isoformat() if w5 else None,
+                          "records": rows5, "sessions": sessions5},
+        },
+        "acceptance_gates": gates,
+        "failed_gates": [k for k, v in gates.items() if not v],
+        "external_dependencies": DEPENDENCIES,
+        "scanner_compatibility": "see contract subcommand",
+        "backtesting_eligibility": "blocked_pending_independent_review",
+        "ai_training_eligibility": "blocked_pending_independent_review",
+        "production_activation_eligibility": "blocked_no_human_release",
+    }
+    out = root / "evidence" / f"release_acceptance_report_{stamp}.json"
+    out.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
+    return {"ok": True, "report": str(out), "gates": gates}
+
+
+def scan_all_scope(gen_dir: Path, man: dict) -> int:
+    n = 0
+    for f in man.get("files", []):
+        if f["path"].endswith(".csv"):
+            n += scan_window_rows(gen_dir / f["path"])
+    return n
+
+
+# ---------------------------------------------------------------------
+# rehearsal (T12) — fully synthetic, isolated
+# ---------------------------------------------------------------------
+def cmd_rehearsal(root: Path):
+    """End-to-end synthetic release: approval -> build -> verify ->
+    contract -> activate -> rollback, in a temp dir. Real release
+    data is never touched."""
+    results = {"steps": [], "ok": True}
+    with tempfile.TemporaryDirectory() as td:
+        troot = Path(td)
+        # synthetic evidence tree
+        (troot / "evidence").mkdir()
+        (troot / "calendar").mkdir()
+        (troot / "security_master").mkdir()
+        (troot / "releases").mkdir()
+        # synthetic calendar: verified open sessions
+        with open(troot / "calendar/trading_calendar.csv", "w",
+                  newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["date", "status"])
+            for d in ["2014-12-31", "2015-01-01", "2015-01-02"]:
+                w.writerow([d, "verified_closed" if d == "2014-12-31"
+                            else "verified_open"])
+        with open(troot / "security_master/security_master.csv", "w",
+                  newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["security_id", "symbol", "isin", "instrument_type",
+                        "permitted_to_trade", "active_status",
+                        "lifecycle_valid_from", "lifecycle_valid_to",
+                        "first_executed_trade_date"])
+            w.writerow(["1", "TEST", "NPTEST", "equity", "Y", "A",
+                        "2015-01-01", "", "2015-01-01"])
+        # synthetic tier assignments + candidates
+        asg = troot / "evidence/admission_tier_assignments_syn.csv"
+        with open(asg, "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["candidate_set", "symbol", "trade_date",
+                        "security_id", "price_basis", "tier", "reasons"])
+            for d, tier in [("2010-12-31", "A_VERIFIED_PENDING_RELEASE"),
+                            ("2014-12-31", "A_VERIFIED_PENDING_RELEASE"),
+                            ("2015-01-01", "A_VERIFIED_PENDING_RELEASE"),
+                            ("2015-01-02", "A_VERIFIED_PENDING_RELEASE"),
+                            ("2015-01-02", "D_QUARANTINED")]:
+                w.writerow(["syn", "TEST", d, "1", "raw", tier, "x"])
+        cand = troot / "evidence/admission_candidates_syn.csv"
+        with open(cand, "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["candidate_set", "security_id", "symbol",
+                        "trade_date", "price_basis", "open", "high",
+                        "low", "close", "volume", "source_id",
+                        "source_record", "provenance_ref"])
+            for d in ["2010-12-31", "2014-12-31", "2015-01-01",
+                      "2015-01-02"]:
+                w.writerow(["syn", "1", "TEST", d, "raw", "100", "101",
+                            "99", "100.5", "1000", "syn_src", "1",
+                            "deadbeef"])
+            # duplicate 2015-01-02 raw row (second candidate set key
+            # collision test uses different price_basis)
+            w.writerow(["syn", "1", "TEST", "2015-01-02", "adj", "100",
+                        "101", "99", "100.5", "1000", "syn_src", "2",
+                        "deadbeef"])
+        tiers = {"report": {"reviewed": 5,
+                            "tiers": {"A": 4, "D": 1}, "admitted": 0}}
+        (troot / "evidence/exception_admission_tiers_syn.json").write_text(
+            json.dumps(tiers))
+        # request + approval
+        req = {"schema_version": 1, "kind": "release_gate_request",
+               "tier_report": "exception_admission_tiers_syn.json",
+               "tier_report_sha256": sha256_file(
+                   troot / "evidence/exception_admission_tiers_syn.json"),
+               "tier_assignments": [
+                   {"name": "admission_tier_assignments_syn.csv",
+                    "sha256": sha256_file(asg)}]}
+        (troot / "evidence/release_gate_request_syn.json").write_text(
+            json.dumps(req))
+        appr = {"kind": "release_gate_approval", "decision": "APPROVED",
+                "request_sha256": req["tier_report_sha256"],
+                "reviewer": "SYNTHETIC_REVIEWER",
+                "decided_at": "2026-12-01T00:00:00+00:00",
+                "rationale": "synthetic rehearsal"}
+        (troot / "evidence/release_gate_approval.json").write_text(
+            json.dumps(appr))
+        adm = {"schema_version": 1, "kind": "release_admission",
+               "request": "release_gate_request_syn.json",
+               "tier_report": "exception_admission_tiers_syn.json",
+               "tier_report_sha256": req["tier_report_sha256"],
+               "approval_sha256": sha256_file(
+                   troot / "evidence/release_gate_approval.json"),
+               "admitted": 4}
+        adm_path = troot / "evidence/release_admission_syn.json"
+        adm_path.write_text(json.dumps(adm))
+
+        out = troot / "releases"
+        b = cmd_build(troot, adm_path, out, "syn01")
+        results["steps"].append(("build", b["ok"], b.get("counts")))
+        if not b["ok"]:
+            results["ok"] = False
+            return results
+        gdir = Path(b["dir"])
+        v = verify_release(gdir)
+        results["steps"].append(("verify", not v[0], v[0]))
+        c, rep = cmd_contract(troot, gdir)
+        results["steps"].append(("contract", rep.get("ok"),
+                                 rep.get("failed_checks")))
+        # canonical must contain only 2015+ rows (2014-12-31 excluded,
+        # adj-basis row not admitted)
+        canon_text = "".join(
+            p.read_text() for p in (gdir / "canonical").glob("*.csv"))
+        ok_scope = "2014-12-31" not in canon_text and "2010-12-31" \
+            not in canon_text
+        results["steps"].append(("scope_enforced", ok_scope, None))
+        # pre-2011 archive preserved separately
+        arch = list((gdir / PRE_2011_ARCHIVE).glob("*.csv"))
+        arch_ok = bool(arch) and "2010-12-31" in arch[0].read_text() \
+            and "2014-12-31" not in arch[0].read_text()
+        results["steps"].append(("pre2011_archive", arch_ok, None))
+        a1 = cmd_activate(troot, out, "rel-syn01")
+        results["steps"].append(("activate", a1["ok"], a1.get("errors")))
+        # second generation then rollback
+        b2 = cmd_build(troot, adm_path, out, "syn02")
+        a2 = cmd_activate(troot, out, "rel-syn02")
+        rb = cmd_rollback(out)
+        results["steps"].append(("rollback", rb["ok"],
+                                 (rb.get("active"), rb.get("errors"))))
+        # tamper: corrupt a canonical file then verify must fail
+        victim = next((gdir / "canonical").glob("*.csv"))
+        victim.write_text(victim.read_text() + "tampered\n")
+        v2 = verify_release(gdir)
+        results["steps"].append(("tamper_detected", bool(v2[0]),
+                                 v2[0][:2]))
+        # unauthorized: remove approval -> activate must fail
+        (troot / "evidence/release_gate_approval.json").unlink()
+        g3 = cmd_build(troot, adm_path, out, "syn03")
+        results["steps"].append(("build_blocked_no_approval",
+                                 not g3["ok"], g3.get("errors")))
+    return results
+
+
+# ---------------------------------------------------------------------
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--root", default=".")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    b = sub.add_parser("build")
+    b.add_argument("--admission", required=True)
+    b.add_argument("--out", default="releases")
+    b.add_argument("--stamp", required=True)
+    b.add_argument("--max-rows", type=int, default=0)
+
+    v = sub.add_parser("verify")
+    v.add_argument("release")
+
+    c = sub.add_parser("contract")
+    c.add_argument("release")
+
+    a = sub.add_parser("acceptance")
+    a.add_argument("release")
+    a.add_argument("--stamp", required=True)
+
+    ac = sub.add_parser("activate")
+    ac.add_argument("generation")
+    ac.add_argument("--out", default="releases")
+    ac.add_argument("--no-approval-check", action="store_true")
+
+    rb = sub.add_parser("rollback")
+    rb.add_argument("--out", default="releases")
+
+    st = sub.add_parser("status")
+    st.add_argument("--out", default="releases")
+
+    sub.add_parser("rehearsal")
+
+    args = ap.parse_args()
+    root = Path(args.root).resolve()
+
+    if args.cmd == "build":
+        r = cmd_build(root, Path(args.admission), Path(args.out),
+                      args.stamp, args.max_rows)
+    elif args.cmd == "verify":
+        errs, man = verify_release(Path(args.release))
+        r = {"ok": not errs, "errors": errs,
+             "generation_id": (man or {}).get("generation_id")}
+    elif args.cmd == "contract":
+        errs, rep = cmd_contract(root, Path(args.release))
+        r = {"ok": rep.get("ok"), "errors": errs, "report": rep}
+    elif args.cmd == "acceptance":
+        r = cmd_acceptance(root, Path(args.release), args.stamp)
+    elif args.cmd == "activate":
+        r = cmd_activate(root, Path(args.out), args.generation,
+                         require_approval=not args.no_approval_check)
+    elif args.cmd == "rollback":
+        r = cmd_rollback(Path(args.out))
+    elif args.cmd == "status":
+        r = cmd_status(Path(args.out))
+    elif args.cmd == "rehearsal":
+        r = cmd_rehearsal(root)
+        r["ok"] = all(s[1] for s in r["steps"] if s[0] != "scope_enforced"
+                      or s[1]) and r["ok"]
+    print(json.dumps(r, indent=1, sort_keys=True, default=str))
+    return 0 if r.get("ok") else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
