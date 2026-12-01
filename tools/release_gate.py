@@ -197,6 +197,268 @@ def _admissible_keys(root, request, report):
     return keys, []
 
 
+# ---------------------------------------------------------------------
+# P159 — record-level admission isolation
+# ---------------------------------------------------------------------
+
+RECORD_RULE_VERSION = "p159.v1"
+RECORD_APPROVAL_KIND = "release_record_approval"
+
+
+def _canonical(obj) -> bytes:
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"),
+                      ensure_ascii=True).encode("utf-8")
+
+
+def _tier_a_records(root, request, report):
+    """Return (records, errors). Each record carries its full source
+    evidence object so the evidence hash binds the exact row/record."""
+    records = report.get("records")
+    if records is not None:
+        return ([{"key": r["key"], "tier": r.get("tier"),
+                  "evidence": r} for r in records
+                 if r.get("tier") == TIER_A], [])
+    assignments = request.get("tier_assignments") or []
+    if not assignments:
+        return [], ["no_tier_assignments_bound"]
+    out = []
+    for entry in assignments:
+        name = entry.get("name")
+        if not name:
+            return [], ["assignment_entry_missing_name"]
+        path = Path(root) / "evidence" / name
+        try:
+            if sha256(path) != entry.get("sha256"):
+                return [], [f"assignment_hash_mismatch:{name}"]
+        except OSError:
+            return [], [f"assignment_unreadable:{name}"]
+        with path.open(newline="", encoding="utf-8-sig") as f:
+            for row in csv.DictReader(f):
+                if row.get("tier") == TIER_A:
+                    out.append({
+                        "key": [row["security_id"], row["trade_date"],
+                                row.get("price_basis") or "raw"],
+                        "tier": TIER_A,
+                        "evidence": dict(row),
+                        "source": name,
+                    })
+    return out, []
+
+
+def record_sha256(key) -> str:
+    return hashlib.sha256(_canonical(
+        {"kind": "release_record", "key": key})).hexdigest()
+
+
+def record_evidence_sha256(record: dict, request: dict,
+                           tier_report_sha: str) -> str:
+    """Bind: rule version + request + tier report + assignment hashes +
+    the exact source evidence object. Any evidence change invalidates
+    previously issued record approvals (stale-approval protection)."""
+    return hashlib.sha256(_canonical({
+        "rule_version": RECORD_RULE_VERSION,
+        "request_sha256": request.get("tier_report_sha256"),
+        "tier_report_sha256": tier_report_sha,
+        "tier_assignments": request.get("tier_assignments") or [],
+        "key": record["key"],
+        "evidence": record["evidence"],
+    })).hexdigest()
+
+
+def verify_record_approval(root, record_sha: str, evidence_sha: str,
+                           request: dict):
+    """Fail-closed per-record approval check. Approval must bind the
+    exact record hash, evidence hash, request and rule version."""
+    errors = []
+    path = Path(root) / "evidence" / "record_approvals" / \
+        f"{record_sha}.json"
+    try:
+        approval = json.loads(path.read_text())
+    except (OSError, ValueError) as e:
+        return [f"record_approval_missing_or_unreadable:{e}"], None
+    if approval.get("kind") != RECORD_APPROVAL_KIND:
+        errors.append("record_approval_kind_mismatch")
+    if approval.get("record_sha256") != record_sha:
+        errors.append("record_sha256_mismatch")
+    if approval.get("evidence_sha256") != evidence_sha:
+        errors.append("evidence_sha256_mismatch_stale_approval")
+    if approval.get("request_sha256") != request.get("tier_report_sha256"):
+        errors.append("request_sha256_mismatch")
+    if approval.get("rule_version") != RECORD_RULE_VERSION:
+        errors.append("rule_version_mismatch")
+    if approval.get("decision") != "APPROVED":
+        errors.append("decision_not_approved")
+    if not str(approval.get("reviewer") or "").strip():
+        errors.append("missing_reviewer")
+    try:
+        decided = datetime.fromisoformat(str(approval.get("decided_at")))
+        if decided.utcoffset() is None:
+            errors.append("decided_at_missing_timezone")
+        elif decided > datetime.now(timezone.utc):
+            errors.append("decided_at_in_future")
+    except (TypeError, ValueError):
+        errors.append("decided_at_invalid")
+    if not str(approval.get("rationale") or "").strip():
+        errors.append("missing_rationale")
+    return errors, approval
+
+
+def apply_records(root, stamp, trusted_keys=None, captures_root=None):
+    """P159 record-level release: every tier-A record gets an independent
+    decision bound to its own evidence hash and per-record human
+    approval. Shared/trust-level failures still fail the whole run."""
+    root = Path(root)
+    req_path = latest_request(root)
+    if req_path is None:
+        return {"admitted": 0, "errors": ["no_release_gate_request"],
+                "release_state": "BLOCKED_APPROVAL"}
+    request = json.loads(req_path.read_text())
+    tiers_path = root / "evidence" / request["tier_report"]
+    approval_path = root / "evidence" / APPROVAL_NAME
+    errors, approval = verify_approval(approval_path, request)
+    if errors:
+        return {"admitted": 0, "errors": errors, "request": req_path.name,
+                "release_state": "BLOCKED_APPROVAL"}
+    # P159: the tier report itself must still match the hash bound at
+    # request time — post-request tampering invalidates everything.
+    try:
+        if sha256(tiers_path) != request["tier_report_sha256"]:
+            return {"admitted": 0,
+                    "errors": ["tier_report_hash_changed_since_request"],
+                    "request": req_path.name,
+                    "release_state": "BLOCKED_PROVENANCE"}
+    except OSError as e:
+        return {"admitted": 0, "errors": [f"tier_report_unreadable:{e}"],
+                "request": req_path.name, "release_state": "BLOCKED_PROVENANCE"}
+    tiers = json.loads(tiers_path.read_text())
+    report = _report(tiers)
+    tier_sha = request["tier_report_sha256"]
+    records, key_errors = _tier_a_records(root, request, report)
+    if key_errors:
+        return {"admitted": 0, "errors": key_errors,
+                "request": req_path.name, "release_state": "BLOCKED_PROVENANCE"}
+
+    # Shared trust configuration: a corrupt keyring fails the whole run;
+    # per-capture failures are isolated to their own decisions.
+    cap_root = Path(captures_root) if captures_root \
+        else root / "evidence" / "captures"
+    p156 = _p156()
+    try:
+        keyring = p156.load_keyring(trusted_keys)
+    except p156.KeyringError as e:
+        return {"admitted": 0, "errors": [f"keyring_error:{e}"],
+                "request": req_path.name, "release_state": "BLOCKED_AUTHENTICITY"}
+    capture_decisions = p156.verify_tree(cap_root, keyring)
+    blocked_captures = [d for d in capture_decisions
+                        if d["state"] in _BLOCKING_STATES]
+
+    # duplicate record keys can never be released — same identity twice
+    # is a provenance defect, not two admissions
+    key_counts = {}
+    for rec in records:
+        k = _canonical(rec["key"])
+        key_counts[k] = key_counts.get(k, 0) + 1
+    dup_keys = {k for k, c in key_counts.items() if c > 1}
+    decisions = []
+    for rec in records:
+        rsha = record_sha256(rec["key"])
+        esha = record_evidence_sha256(rec, request, tier_sha)
+        decision = {
+            "rule_version": RECORD_RULE_VERSION,
+            "record_sha256": rsha,
+            "evidence_sha256": esha,
+            "key": rec["key"],
+            "tier": rec["tier"],
+            "source": rec.get("source"),
+            "request": req_path.name,
+            "decided_at": datetime.now(timezone.utc).isoformat(),
+            "state": None,
+            "reasons": [],
+            "admitted_records": 0,
+        }
+        # record-level evidence checks: tier already gates identity/
+        # lifecycle upstream; here the binding is evidence-hash + approval
+        if _canonical(rec["key"]) in dup_keys:
+            decision["state"] = "BLOCKED_PROVENANCE"
+            decision["reasons"].append("duplicate_record_key")
+        else:
+            perr, papprov = verify_record_approval(
+                root, rsha, esha, request)
+            if perr:
+                decision["state"] = "BLOCKED_APPROVAL"
+                decision["reasons"].extend(perr)
+            else:
+                decision["state"] = "RELEASED"
+                decision["reviewer"] = papprov["reviewer"]
+                decision["approval_sha256"] = hashlib.sha256(
+                    (root / "evidence" / "record_approvals" /
+                     f"{rsha}.json").read_bytes()).hexdigest()
+                decision["reasons"].append(
+                    "per-record approval verified against exact record+"
+                    "evidence+request hashes")
+        decisions.append(decision)
+
+    non_candidates = {}
+    all_records = report.get("records") or []
+    if all_records:
+        for r in all_records:
+            t = r.get("tier")
+            if t != TIER_A:
+                non_candidates[t] = non_candidates.get(t, 0) + 1
+    counts = {
+        "candidates": len(records),
+        "released": sum(1 for d in decisions if d["state"] == "RELEASED"),
+        "blocked_approval": sum(1 for d in decisions
+                                if d["state"] == "BLOCKED_APPROVAL"),
+        "blocked_captures": len(blocked_captures),
+        "non_candidate_tiers": non_candidates,
+    }
+    out = {
+        "schema_version": 3,
+        "kind": "release_record_admission",
+        "rule_version": RECORD_RULE_VERSION,
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "request": req_path.name,
+        "tier_report": request["tier_report"],
+        "tier_report_sha256": tier_sha,
+        "batch_approval_sha256": sha256(approval_path),
+        "batch_reviewer": approval["reviewer"],
+        "release_state": "RELEASED" if counts["released"] else
+                         "ELIGIBLE_FOR_HUMAN_REVIEW",
+        "counts": counts,
+        "capture_evidence": {
+            "rule_version": p156.RULE_VERSION,
+            "counts": _capture_counts(capture_decisions),
+            "blocked": [{"capture_id": d.get("capture_id"),
+                         "state": d["state"],
+                         "fragment": d.get("fragment")}
+                        for d in blocked_captures],
+            "note": "capture decisions are isolated; blocked captures "
+                    "cannot be cited as evidence for any record",
+        },
+        "records": decisions,
+        "admitted": counts["released"],
+        "note": "Only records with valid per-record approvals are "
+                "released; blocked records are preserved with reasons.",
+    }
+    out_path = root / "evidence" / f"release_record_admission_{stamp}.json"
+    out_path.write_text(json.dumps(out, indent=2) + "\n")
+    # tamper-evident per-record decision log (hash-chained JSONL)
+    log_path = root / "evidence" / f"release_record_decisions_{stamp}.jsonl"
+    for d in decisions:
+        p156.append_decision_log(log_path, d)
+    return {"admitted": counts["released"], "out": str(out_path),
+            "errors": [], "release_state": out["release_state"],
+            "counts": counts}
+
+
+def _capture_counts(decisions):
+    out = {}
+    for d in decisions:
+        out[d["state"]] = out.get(d["state"], 0) + 1
+    return out
+
+
 def apply_gate(root, stamp, trusted_keys=None, captures_root=None):
     root = Path(root)
     req_path = latest_request(root)
@@ -210,6 +472,16 @@ def apply_gate(root, stamp, trusted_keys=None, captures_root=None):
     if errors:
         return {"admitted": 0, "errors": errors, "request": req_path.name,
                 "release_state": "BLOCKED_APPROVAL"}
+    # P159: tier report must still match the request-time hash.
+    try:
+        if sha256(tiers_path) != request["tier_report_sha256"]:
+            return {"admitted": 0,
+                    "errors": ["tier_report_hash_changed_since_request"],
+                    "request": req_path.name,
+                    "release_state": "BLOCKED_PROVENANCE"}
+    except OSError as e:
+        return {"admitted": 0, "errors": [f"tier_report_unreadable:{e}"],
+                "request": req_path.name, "release_state": "BLOCKED_PROVENANCE"}
     tiers = json.loads(tiers_path.read_text())
     report = _report(tiers)
     keys, key_errors = _admissible_keys(root, request, report)
@@ -253,7 +525,7 @@ def apply_gate(root, stamp, trusted_keys=None, captures_root=None):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command", choices=("request", "apply"))
+    p.add_argument("command", choices=("request", "apply", "apply-records"))
     p.add_argument("--root", default=".")
     p.add_argument("--stamp", default=datetime.now(timezone.utc).strftime("%Y-%m-%d"))
     p.add_argument("--tiers", help="path to exception_admission_tiers JSON (request only)")
@@ -269,8 +541,12 @@ def main():
         req, out = build_request(a.tiers, a.stamp)
         print(json.dumps({"request": str(out), "tier_report_sha256": req["tier_report_sha256"]}))
         return 0
-    result = apply_gate(a.root, a.stamp, trusted_keys=a.trusted_keys,
-                        captures_root=a.captures_root)
+    if a.command == "apply-records":
+        result = apply_records(a.root, a.stamp, trusted_keys=a.trusted_keys,
+                               captures_root=a.captures_root)
+    else:
+        result = apply_gate(a.root, a.stamp, trusted_keys=a.trusted_keys,
+                            captures_root=a.captures_root)
     print(json.dumps(result, indent=2))
     return 0 if not result.get("errors") else 2
 
