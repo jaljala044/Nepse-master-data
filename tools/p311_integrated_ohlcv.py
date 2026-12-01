@@ -11,8 +11,14 @@ from collections import defaultdict
 ROOT=Path("."); EV=ROOT/"evidence"; SD=ROOT/"data/staging"
 RECON=EV/"p213_reconstructed_ohlcv_v2"
 OUT=EV/"p311_chronology_ohlcv"
+import hashlib
+def _sha(p):
+    try: return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+    except Exception: return None
+CLS_PATH=EV/"p306_chronology_classification.csv"
+CLS_SHA=_sha(CLS_PATH)
 CLS={}
-for r in csv.DictReader(open(EV/"p306_chronology_classification.csv")):
+for r in csv.DictReader(open(CLS_PATH)):
     CLS[(r["date"],r["source"])]=r["class"]
 
 def load_txs(date, source):
@@ -87,12 +93,28 @@ def aggregate(txs, chrono):
         out[sym]=rec
     return out
 
+def _stats_from_output(path):
+    st=defaultdict(int)
+    if not path.exists(): return st
+    for r in csv.DictReader(open(path)):
+        st[f"class_{r.get('chronology','')}"]+=1
+        st["oc_eligible" if r.get("oc_status")=="VERIFIED" else "oc_ineligible"]+=1
+    return st
+
 def main():
     OUT.mkdir(exist_ok=True)
-    ckpt=OUT/"_checkpoint.json"; done=set()
-    if ckpt.exists(): done=set(json.loads(ckpt.read_text()).get("completed",[]))
+    ckpt=OUT/"_checkpoint.json"
+    ckpt_data=json.loads(ckpt.read_text()) if ckpt.exists() else {}
+    done=set(ckpt_data.get("completed",[]))
+    # refuse resume if classification artifact changed
+    if ckpt_data.get("cls_sha256") and ckpt_data["cls_sha256"]!=CLS_SHA:
+        raise SystemExit("FATAL: p306 classification hash changed; restart required")
     dates=sorted(f.stem for f in RECON.glob("20*.csv"))
     stats=defaultdict(int)
+    # rebuild cumulative stats from existing outputs for idempotent reruns
+    for d in done:
+        for k,v in _stats_from_output(OUT/f"{d}.csv").items(): stats[k]+=v
+    input_hashes={"p306_classification_sha256":CLS_SHA}
     for d in dates:
         if d in done: continue
         rows=list(csv.DictReader(open(RECON/f"{d}.csv")))
@@ -120,7 +142,10 @@ def main():
         with open(tmp,"w",newline="") as f:
             w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(out_rows)
         tmp.rename(OUT/f"{d}.csv")
-        done.add(d); ckpt.write_text(json.dumps({"completed":sorted(done)}))
+        done.add(d)
+        ckpt.write_text(json.dumps({"completed":sorted(done),
+            "cls_sha256":CLS_SHA,"input_hashes":input_hashes,
+            "stats":dict(stats)}))
     summ={"task":"P311_P312","dates":len(dates),"stats":dict(stats),"admitted_records":0}
     (EV/"p311_integrated_ohlcv_summary.json").write_text(json.dumps(summ,indent=1))
     print(json.dumps(summ,indent=1))
