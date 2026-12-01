@@ -5,9 +5,9 @@ across all staged floorsheet lineages, with contract-level validation.
 Evidence safeguard (per project provenance rules): floorsheet contract
 records from Kaggle/HF/mirror publishers are exchange-origin *content* but
 NOT authenticated primary captures. A symbol is classified
-PRIMARY_EXECUTION_VERIFIED only when an authenticated exchange-origin
-record (pinned NEPSE official daily-security-prices capture) covers the
-first-trade date; otherwise it receives a contract-tape tier.
+Official daily price/volume captures can corroborate daily activity but
+do not alone certify a first executed contract. The primary execution tier
+is reserved for authenticated exchange-origin contract-level evidence.
 
 Per file: SHA-256 pinned. Per first-date contract set: contract-ID
 date-prefix match, qty>0, rate>0, amount ~= qty*rate, unique IDs,
@@ -29,6 +29,7 @@ Outputs: evidence/lifecycle_floorsheet_first_trade_sweep_<stamp>.{json,csv}
 """
 import argparse
 import csv
+from datetime import date
 import gzip
 import hashlib
 import io
@@ -36,6 +37,8 @@ import json
 import re
 from collections import defaultdict
 from pathlib import Path
+
+DATE_MISMATCH_COUNTS = defaultdict(int)
 
 LINEAGES = {
     "nepse_historical_zip": "data/staging/nepse_historical_floorsheet",
@@ -82,6 +85,16 @@ def clean_num(s: str) -> float:
     return float(str(s).replace(",", "").replace('"', "").strip())
 
 
+def normalize_trade_date(value: str) -> str:
+    """Return an ISO session date or empty string for invalid input."""
+    raw = str(value or "").strip()
+    candidate = raw[:10].replace("/", "-")
+    try:
+        return date.fromisoformat(candidate).isoformat()
+    except ValueError:
+        return ""
+
+
 def file_trade_date(path: Path, adapter: dict) -> str:
     """Extract YYYY-MM-DD from filename or parent dir name."""
     name = path.name
@@ -124,8 +137,9 @@ def validate_contracts(contracts: list) -> dict:
         "price_max": max(rates) if rates else "",
         "volume": (int(sum(qtys)) if qtys and all(
             float(q).is_integer() for q in qtys) else sum(qtys)) if qtys else "",
-        "validation_pass": (len(set(ids)) == n and qty_pos == n
-                            and rate_pos == n and amt_ok == n),
+        "validation_pass": (len(set(ids)) == n and all(str(x).strip() for x in ids)
+                            and id_ok == n and qty_pos == n and rate_pos == n
+                            and amt_ok == n),
     }
 
 
@@ -146,12 +160,19 @@ def main() -> int:
     lifecycle = {r["symbol"]: r for r in csv.DictReader(open(life_path, newline=""))}
     targets = {s for s, r in lifecycle.items() if r["instrument_type"] == "equity"}
 
-    # stockId -> symbol for yonepse
+    # Pin baseline and stock-ID mapping inputs alongside every scanned source file.
+    input_files = [{
+        "lineage": "lifecycle_baseline", "path": life_path.relative_to(root).as_posix(),
+        "bytes": life_path.stat().st_size, "sha256": sha256_bytes(life_path.read_bytes()),
+    }]
     stock_map = {}
     for lg in ("yonepse_api_gaps", "yonepse_api_tail"):
         p = root / LINEAGES[lg] / "stocks.json"
         if p.is_file():
-            for sid, v in json.loads(p.read_text()).items():
+            raw_map = p.read_bytes()
+            input_files.append({"lineage": lg + "_stock_map", "path": p.relative_to(root).as_posix(),
+                                "bytes": len(raw_map), "sha256": sha256_bytes(raw_map)})
+            for sid, v in json.loads(raw_map).items():
                 stock_map[sid] = v
 
     # earliest (date -> contract list) per (lineage, symbol); we only need
@@ -185,6 +206,9 @@ def main() -> int:
             except OSError:
                 continue
             digest = sha256_bytes(raw)
+            relpath = path.relative_to(root).as_posix()
+            input_files.append({"lineage": lineage, "path": relpath,
+                                "bytes": len(raw), "sha256": digest})
             files_seen[lineage] += 1
             # parse from bytes (cheap re-wrap for csv kinds)
             for sym, contract, qty, rate, amount, fdate in _iter_from_bytes(
@@ -194,11 +218,13 @@ def main() -> int:
                 key = (lineage, sym)
                 cur = best.get(key)
                 if cur is None or fdate < cur["date"]:
-                    best[key] = {"date": fdate, "contracts": [(sym, contract, qty, rate, amount, fdate)],
-                                 "file": path.relative_to(root).as_posix(),
-                                 "sha256": digest}
-                elif fdate == cur["date"] and cur["file"] == path.relative_to(root).as_posix():
+                    best[key] = {"date": fdate,
+                                 "contracts": [(sym, contract, qty, rate, amount, fdate)],
+                                 "file": relpath, "sha256": digest,
+                                 "files": {relpath: digest}}
+                elif fdate == cur["date"]:
                     cur["contracts"].append((sym, contract, qty, rate, amount, fdate))
+                    cur.setdefault("files", {})[relpath] = digest
         print(f"{lineage}: {files_seen[lineage]} files", flush=True)
 
     # per-symbol rollup
@@ -206,12 +232,16 @@ def main() -> int:
     for (lg, sym), rec in best.items():
         sym_dates[sym].append((lg, rec["date"]))
 
-    # authenticated official daily-security-prices coverage (exchange
-    # primary capture, SHA-manifest pinned upstream)
+    # Official daily price/volume can corroborate activity, but is not a
+    # raw execution-contract record and cannot certify first execution.
     official = defaultdict(set)
     op = ev / "nepse_daily_security_prices_2026-11-19_24.csv"
     if op.is_file():
-        for r in csv.DictReader(open(op, newline="")):
+        raw_official = op.read_bytes()
+        input_files.append({"lineage": "nepse_official_daily_price_volume",
+                            "path": op.relative_to(root).as_posix(),
+                            "bytes": len(raw_official), "sha256": sha256_bytes(raw_official)})
+        for r in csv.DictReader(io.StringIO(raw_official.decode("utf-8-sig"))):
             if r["symbol"] in targets:
                 try:
                     if float(r["volume"]) > 0:
@@ -233,7 +263,7 @@ def main() -> int:
                 "earliest_contract_date": "", "lineages_at_earliest": "",
                 "n_contracts": "", "price_min": "", "price_max": "",
                 "volume": "", "contract_validation": "",
-                "official_primary_covers": "",
+                "official_daily_activity_corroborates": "",
                 "tier": "NO_FLOORSHEET_COVERAGE",
                 "lifecycle_relation": ("NO_LIFECYCLE" if not lv else "UNCHECKED"),
             })
@@ -250,7 +280,7 @@ def main() -> int:
         # official primary check
         off_hit = earliest in official.get(sym, set())
         if off_hit:
-            tier = "PRIMARY_EXECUTION_VERIFIED"
+            tier = "OFFICIAL_DAILY_ACTIVITY_CORROBORATED"
         elif len(agreeing) >= 2:
             tier = "CONTRACT_TAPE_MULTI_LINEAGE_AGREE"
         elif stats.get("validation_pass"):
@@ -263,8 +293,11 @@ def main() -> int:
                    else "LATER_THAN_LIFECYCLE")
         else:
             rel = "LIFECYCLE_BLANK"
-        pins = ";".join(f"{lg}:{rec['sha256'][:16]}"
-                        for lg, d, rec in at_earliest)
+        pins = ";".join(
+            f"{lg}:{path}:{digest}"
+            for lg, d, rec in at_earliest
+            for path, digest in sorted(rec.get("files", {rec["file"]: rec["sha256"]}).items())
+        )
         out_rows.append({
             "symbol": sym, "security_id": life["security_id"],
             "lifecycle_valid_from": lv,
@@ -277,7 +310,7 @@ def main() -> int:
             "price_max": stats.get("price_max", ""),
             "volume": stats.get("volume", ""),
             "contract_validation": "PASS" if stats.get("validation_pass") else "FAIL",
-            "official_primary_covers": "yes" if off_hit else "no",
+            "official_daily_activity_corroborates": "yes" if off_hit else "no",
             "first_date_file_pins": pins,
             "tier": tier,
             "lifecycle_relation": rel,
@@ -291,10 +324,17 @@ def main() -> int:
         w.writerows(out_rows)
 
     from collections import Counter
+    input_manifest = {"kind": "lifecycle_floorsheet_input_manifest_v1",
+                      "stamp": args.stamp, "files_scanned": len(input_files),
+                      "files": input_files, "date_mismatch_rows": dict(DATE_MISMATCH_COUNTS)}
+    input_manifest_path = ev / f"lifecycle_floorsheet_input_manifest_{args.stamp}.json"
+    input_manifest_path.write_text(json.dumps(input_manifest, indent=2) + "\n")
     manifest = {
         "kind": "lifecycle_floorsheet_first_trade_sweep",
         "stamp": args.stamp,
         "symbols": len(out_rows),
+        "input_manifest": input_manifest_path.name,
+        "input_manifest_sha256": sha256_bytes(input_manifest_path.read_bytes()),
         "lineages": {lg: {"files": files_seen[lg],
                           "dir": LINEAGES[lg]} for lg in LINEAGES},
         "tier_counts": dict(Counter(r["tier"] for r in out_rows)),
@@ -332,7 +372,10 @@ def _iter_from_bytes(raw: bytes, path: Path, lineage: str, adapter: dict,
             return
         elif kind == "yonepse_json":
             doc = json.loads(raw)
-            day = doc.get("date") or fdate
+            day = normalize_trade_date(doc.get("date") or fdate)
+            if fdate and day and normalize_trade_date(fdate) != day:
+                DATE_MISMATCH_COUNTS[lineage] += len(doc.get("transactions", []))
+                return
             for t in doc.get("transactions", []):
                 sid = str(t[1])
                 sym = (stock_map.get(sid) or {}).get("symbol", "")
@@ -352,10 +395,17 @@ def _iter_from_bytes(raw: bytes, path: Path, lineage: str, adapter: dict,
             qty = clean_num(row[adapter["qty"]])
             rate = clean_num(row[adapter["rate"]])
             amount = clean_num(row[adapter["amount"]])
+            row_date = fdate
+            if "date_col" in adapter:
+                normalized_row_date = normalize_trade_date(row[adapter["date_col"]])
+                if not normalized_row_date or (fdate and normalize_trade_date(fdate) != normalized_row_date):
+                    DATE_MISMATCH_COUNTS[lineage] += 1
+                    continue
+                row_date = normalized_row_date
         except (ValueError, IndexError):
             continue
         if sym:
-            yield (sym, contract, qty, rate, amount, fdate)
+            yield (sym, contract, qty, rate, amount, row_date)
 
 
 if __name__ == "__main__":
