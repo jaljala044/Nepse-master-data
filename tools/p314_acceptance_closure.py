@@ -70,7 +70,7 @@ DEPENDENCY_OWNERS = {
 A6_REQUIRED_COLS = ["gap_id", "trade_date", "symbol", "field",
                     "candidate_value", "source_file", "source_sha256",
                     "source_binding", "verification_status", "requires",
-                    "match_kind", "evidence_class"]
+                    "match_kind", "evidence_class", "ca_dependency"]
 
 
 class DuplicateConflict(Exception):
@@ -142,7 +142,8 @@ def load_agent6_candidates():
             # match_kind is turnover-specific (EXACT/TOLERANCE); close
             # candidates legitimately carry it empty.
             req_cols = ["source_file", "source_sha256", "source_binding",
-                        "verification_status", "requires", "evidence_class"]
+                        "verification_status", "requires", "evidence_class",
+                        "ca_dependency"]
             if r.get("field") == "turnover":
                 req_cols.append("match_kind")
             for c in req_cols:
@@ -188,10 +189,21 @@ def load_dependency_acceptances():
         if (d.get("decision") or d.get("kind")) not in (
                 "ACCEPTED", "DEPENDENCY_ACCEPTED", "approved"):
             continue
+        # Agent-4 price-basis (and every named owner) must be covered by
+        # the acceptance artifact — partial-owner acceptance never
+        # promotes a candidate.
+        owners = set(d.get("owners_accepted") or d.get("dependency_owners")
+                     or d.get("owners") or [])
         for c in d.get("candidates", []):
-            accepted[(c.get("gap_id"), c.get("field"))] = {
+            field = c.get("field")
+            need = set(DEPENDENCY_OWNERS.get(
+                DEPENDENCY_STATE.get(field), []))
+            if not need <= owners:
+                continue
+            accepted[(c.get("gap_id"), field)] = {
                 "artifact": p.name, "decision": d.get("decision"),
-                "reviewer": d.get("reviewer")}
+                "reviewer": d.get("reviewer"),
+                "owners_accepted": sorted(owners)}
     return accepted
 
 
@@ -308,6 +320,8 @@ def verify_request_integrity(request, ident=None):
             return False, f"pending_candidate_promoted_without_acceptance:{f}"
         if not cand.get("source_sha256") or not cand.get("source_binding"):
             return False, "pending_candidate_missing_provenance"
+        if not cand.get("price_basis_restriction"):
+            return False, "pending_candidate_missing_price_basis_restriction"
     # unresolved fields must not appear in corrected_fields
     for f in request.get("unresolved_fields", []):
         if f in corr:
@@ -380,6 +394,7 @@ def build():
                     "verification_status": cand["verification_status"],
                     "evidence_class": cand["evidence_class"],
                     "ca_dependency": cand.get("ca_dependency", ""),
+                    "price_basis_restriction": cand.get("ca_dependency", ""),
                     "agent7_flag": cand.get("agent7_flag", ""),
                     "source_file": cand["source_file"],
                     "source_sha256": cand["source_sha256"],
@@ -504,6 +519,11 @@ def build():
             "verified_against_files": True,
         },
         "dependency_acceptances_found": len(acceptances),
+        "agent4_price_basis_enforcement":
+            "all 291 pending candidates carry ca_dependency="
+            "AGENT4_PRICE_BASIS_REVIEW; promotion requires acceptance "
+            "artifacts covering EVERY named owner (agent4 price-basis "
+            "included) — partial-owner acceptance never promotes",
         "dependency_states": {
             "HOLD_CHRONOLOGY_AND_CLOSE_SEMANTICS":
                 "172 close candidates — requires Agent-7 chronology + "

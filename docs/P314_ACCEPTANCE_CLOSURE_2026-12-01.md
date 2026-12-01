@@ -12,7 +12,7 @@ P313 adopted all 291 Agent-6 candidates into `corrected_fields`. Agent-6's own f
 
 | Task | Result |
 |---|---|
-| T01 Dependency states | 172 close → `HOLD_CHRONOLOGY_AND_CLOSE_SEMANTICS`; 119 turnover → `HOLD_DEDUP_AND_ROUNDING_VALIDATION`. Promotion requires an accepted dependency artifact binding the Agent-6 v1 package sha256 + exact gap_id/field — `load_dependency_acceptances()` found **0** → **0 promoted**. Evidence preserved per-candidate. |
+| T01 Dependency states | 172 close → `HOLD_CHRONOLOGY_AND_CLOSE_SEMANTICS`; 119 turnover → `HOLD_DEDUP_AND_ROUNDING_VALIDATION`. Promotion requires an accepted dependency artifact binding the Agent-6 v1 package sha256 + exact gap_id/field **and covering every named owner** (Agent-4 price-basis, Agent-5 dedup, Agent-7 chronology) — `load_dependency_acceptances()` found **0** → **0 promoted**. Evidence preserved per-candidate. |
 | T02 Provenance | Handoff manifest sha256s verified against actual CSVs. Loader rejects any candidate missing `source_file`/`source_sha256`/`source_binding`/`verification_status`/`requires`/`evidence_class` (+`match_kind` for turnover). Each pending candidate carries file path, SHA-256, dup-group/contract binding, match kind, CA dependency, Agent-7 flag. |
 | T03 Request integrity | Requests now bind `security_id`, `conflicting_source_values` (dissenting group values), `release_gate_binding` — a P159 pointer (`kind=p159_record_admission_pointer`, `rule_version=p159.v1`, `record_sha256` via `tools/release_gate.py`) to `apply-records`. `verify_request_integrity()` rejects stale methodology, contract mismatch, nonzero admission, hash tampering, pending-candidate promotion without acceptance, unresolved fields in corrected set, and gate-binding mismatch. |
 | T04 Duplicate protection | Strict `_put` loaders for P312 requests (exact 1,352 coverage), P312 field-status, and Agent-6 candidates (exact 291 coverage): identical duplicates idempotent, **conflicting duplicates raise `DuplicateConflict`**. |
@@ -20,6 +20,14 @@ P313 adopted all 291 Agent-6 candidates into `corrected_fields`. Agent-6's own f
 | T06 Interface tests | 11 tests exercise loaders (conflicting dups, missing provenance, coverage), integrity verification (tampered values, promoted-without-acceptance, stale methodology, nonzero admission, unresolved smuggling, gate-binding), pending-state separation, open-carry scoping. |
 | T07 Versioned package | `p314_acceptance_manifest` reports categories separately (below). |
 | T08 Delivery | This doc + PR #40 update; Agent-2 contract below. |
+
+## Agent-4 price-basis enforcement
+
+All 291 pending candidates carry `ca_dependency=AGENT4_PRICE_BASIS_REVIEW (p301 ca_basis=UNRESOLVED_NO_EXDATE_EVIDENCE)`, now surfaced as `price_basis_restriction` on every pending candidate. `load_dependency_acceptances()` only counts an artifact whose `owners_accepted`/`dependency_owners` covers **every** owner for that dependency state — a chronology-only or dedup-only acceptance can never promote a candidate. `verify_request_integrity()` rejects pending candidates lacking the restriction. The 7,543 consensus-corrected fields and all P307/P312/P313/Agent-6 evidence versions are preserved unmodified.
+
+## Agent-3 admission coordination
+
+Requests bind the existing authenticated path unchanged: `release_gate_binding` → `tools/release_gate.py apply-records` (P159 per-record approvals, `p159.v1`) under `p150.approval.v1`. Agent-3's latest work (PR #43 `agent3/p165-identity-recovery`) is identity-domain (ISIN/listing/lifecycle) and explicitly scopes OHLCV tiers as unaffected — no OHLCV dependency acceptance issued; no contract conflict. No self-approval path exists.
 
 ## Acceptance counts
 
