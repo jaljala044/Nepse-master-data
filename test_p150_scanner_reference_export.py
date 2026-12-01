@@ -4,6 +4,7 @@ import importlib.util
 import json
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -11,6 +12,10 @@ SPEC = importlib.util.spec_from_file_location(
     "export_scanner_reference_bundle", ROOT / "tools" / "export_scanner_reference_bundle.py")
 MOD = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MOD)
+SPEC2 = importlib.util.spec_from_file_location(
+    "p150_authenticated_authorization", ROOT / "tools" / "p150_authenticated_authorization.py")
+AUTH = importlib.util.module_from_spec(SPEC2)
+SPEC2.loader.exec_module(AUTH)
 
 MASTER_HEADER = ["security_id", "symbol", "isin", "instrument_type", "permitted_to_trade",
                  "active_status", "classification_trading_start_date", "lifecycle_valid_from",
@@ -29,6 +34,10 @@ def write_csv(path, header, rows):
 def write_json(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, indent=2, sort_keys=True) + "\n")
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def make_root(root):
@@ -87,6 +96,46 @@ def make_root(root):
                 "reasons": "missing_or_invalid_evidence", "ato_classification": "", "verification_status": "D_QUARANTINED"}])
 
 
+def valid_admission(root, use="security_master_identity", sid="100", vf="2020-01-01", vt="2021-01-01"):
+    source = root / "evidence" / "admission_source.json"
+    write_json(source, {"fixture": "synthetic_authorized_decision"})
+    return {
+        "kind": "authenticated_admission_decision",
+        "decision_id": "dec-1",
+        "security_id": sid,
+        "approved_lifecycle_interval": {"valid_from": vf, "valid_to": vt},
+        "evidence_ids": ["evidence/security_identity_lifecycle_master_2026-11-29.csv#PRIM"],
+        "source_artifact": {"path": "evidence/admission_source.json", "sha256": sha(source)},
+        "reviewer": "independent-reviewer",
+        "decided_at": datetime.now(timezone.utc).isoformat(),
+        "policy_version": AUTH.POLICY_VERSION,
+        "permitted_use": use,
+        "authorization": "APPROVED",
+        "independent_review": True,
+    }
+
+
+def valid_quarantine(root):
+    source = root / "evidence" / "quarantine_source.json"
+    write_json(source, {"fixture": "synthetic_quarantine_resolution"})
+    return {
+        "kind": "quarantine_resolution_decision",
+        "decision_id": "qdec-1",
+        "independent_decision_id": "independent-qdec-1",
+        "quarantine_key": {"security_id": "300", "symbol": "UNV", "trade_date": "2026-01-01", "price_basis": "raw"},
+        "original_exception": {"exception_id": "exc-1", "evidence_ref": "quarantine/ohlcv_quarantined_2026.csv#1"},
+        "supporting_evidence_ids": ["evidence/p0_841_quarantined_ohlcv_investigation_2026-11-30.json"],
+        "source_artifact": {"path": "evidence/quarantine_source.json", "sha256": sha(source)},
+        "reviewer": "independent-reviewer",
+        "decided_at": datetime.now(timezone.utc).isoformat(),
+        "policy_version": AUTH.POLICY_VERSION,
+        "permitted_use": "ohlcv_quarantine_release",
+        "resolution": "RELEASE_FROM_QUARANTINE",
+        "authorization": "APPROVED",
+        "independent_review": True,
+    }
+
+
 class ScannerReferenceExportTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -105,19 +154,49 @@ class ScannerReferenceExportTest(unittest.TestCase):
         self.assertEqual(data["admitted_records"], 0)
         self.assertFalse(data["production_activation"])
         self.assertEqual(data["status"], "review_only")
+        self.assertEqual(data["rejected_count"], 0)
         by_symbol = {r["symbol"]: r for r in data["records"]}
         self.assertEqual(by_symbol["PRIM"]["evidence_tier"], "primary_nepse_notice")
-        self.assertTrue(by_symbol["PRIM"]["stable_id_verified"])
-        self.assertTrue(by_symbol["PRIM"]["effective_date_verified"])
+        self.assertFalse(by_symbol["PRIM"]["stable_id_verified"])
+        self.assertFalse(by_symbol["PRIM"]["effective_date_verified"])
         self.assertEqual(by_symbol["PRIM"]["valid_from"], "2020-01-01")
         self.assertEqual(by_symbol["PRIM"]["valid_to"], "2021-01-01")
-        self.assertEqual(by_symbol["SEC"]["evidence_tier"], "secondary_notice")
-        self.assertFalse(by_symbol["SEC"]["stable_id_verified"])
-        self.assertFalse(by_symbol["SEC"]["effective_date_verified"])
-        self.assertEqual(by_symbol["UNV"]["evidence_tier"], "unverified")
-        self.assertEqual(by_symbol["UNV"]["valid_from"], "2010-01-01")
         attrs = {a["symbol"]: a for a in data["attributes"]}
+        self.assertEqual(attrs["PRIM"]["identity_evidence_classification"], "primary_notice")
+        self.assertFalse(attrs["PRIM"]["production_authorized"])
         self.assertEqual(attrs["UNV"]["valid_from_basis"], "classification_trading_start_date_unverified")
+        self.assertEqual(attrs["UNV"]["established_first_executed_trade_date"], "")
+
+    def test_authenticated_admission_binds_verification_flags(self):
+        AUTH.export(self.root, "2099-01-01", [valid_admission(self.root)])
+        self.export()
+        data = json.loads((self.root / "evidence/scanner_security_master_2099-01-01.json").read_text())
+        by_symbol = {r["symbol"]: r for r in data["records"]}
+        self.assertTrue(by_symbol["PRIM"]["stable_id_verified"])
+        self.assertTrue(by_symbol["PRIM"]["effective_date_verified"])
+        self.assertFalse(by_symbol["SEC"]["stable_id_verified"])
+        attrs = {a["symbol"]: a for a in data["attributes"]}
+        self.assertEqual(attrs["PRIM"]["admission_decision_id"], "dec-1")
+        self.assertEqual(attrs["PRIM"]["permitted_use"], "security_master_identity")
+
+    def test_malformed_and_conflicting_lifecycle_dates_are_rejected(self):
+        write_csv(self.root / MOD.SECURITY_MASTER_CSV, MASTER_HEADER, [
+            {"security_id": "100", "symbol": "BAD", "isin": "", "instrument_type": "equity",
+             "permitted_to_trade": "Y", "active_status": "A", "classification_trading_start_date": "2020-01-01",
+             "lifecycle_valid_from": "not-a-date", "lifecycle_valid_to": "2021-01-01",
+             "lifecycle_evidence_status": "unverified", "lifecycle_evidence_uri": "",
+             "first_executed_trade_date": "", "lifecycle_event_count": "0"},
+            {"security_id": "100", "symbol": "DUP", "isin": "", "instrument_type": "equity",
+             "permitted_to_trade": "Y", "active_status": "A", "classification_trading_start_date": "2020-01-01",
+             "lifecycle_valid_from": "2020-01-01", "lifecycle_valid_to": "2020-06-01",
+             "lifecycle_evidence_status": "unverified", "lifecycle_evidence_uri": "",
+             "first_executed_trade_date": "", "lifecycle_event_count": "0"},
+        ])
+        self.export()
+        data = json.loads((self.root / "evidence/scanner_security_master_2099-01-01.json").read_text())
+        self.assertEqual(data["record_count"], 0)
+        self.assertEqual(data["rejected_count"], 2)
+        self.assertTrue(all(r["reasons"] for r in data["rejected_records"]))
 
     def test_corporate_actions_are_never_adjustment_or_scanner_eligible(self):
         self.export()
@@ -129,14 +208,18 @@ class ScannerReferenceExportTest(unittest.TestCase):
             self.assertFalse(cand["adjustment_eligible"])
             self.assertFalse(cand["adjustment_factor_verified"])
             self.assertFalse(cand["scanner_record_eligible"])
+            self.assertFalse(cand["identity_verified"])
+            self.assertFalse(cand["production_authorized"])
         by_kind = {c["action_id"].split(":")[0]: c for c in data["candidates"]}
         self.assertEqual(by_kind["zeuton"]["ex_date_status"], "unresolved_nepali_fy_label")
         self.assertIsNone(by_kind["zeuton"]["ex_date"])
-        self.assertIsNone(by_kind["zeuton"]["factor"])
-        self.assertEqual(by_kind["reviewed"]["factor"], "0.9708750000")
-        self.assertEqual(by_kind["suspect"]["classification"], "candidate_unverified")
+        self.assertEqual(by_kind["zeuton"]["identity_resolution_status"], "unresolved_missing_symbol_or_effective_date")
+        self.assertEqual(by_kind["reviewed"]["identity_resolution_status"], "resolved_effective_dated_unverified")
+        self.assertEqual(by_kind["reviewed"]["security_id"], "200")
+        self.assertEqual(by_kind["suspect"]["security_id"], "300")
 
     def test_bundle_adapters_artifacts_and_unavailable_states(self):
+        AUTH.export(self.root, "2099-01-01")
         self.export()
         bundle = json.loads((self.root / "evidence/scanner_reference_bundle_2099-01-01.json").read_text())
         self.assertEqual(bundle["admitted_records"], 0)
@@ -150,18 +233,31 @@ class ScannerReferenceExportTest(unittest.TestCase):
         self.assertEqual(statuses["broker_identities"], "unavailable")
         self.assertEqual(statuses["historical_eligibility"], "review_only")
         self.assertEqual(statuses["release_gate"], "review_only")
+        self.assertEqual(statuses["authenticated_admission"], "NO_AUTHORIZED_ADMISSIONS")
+        self.assertEqual(statuses["quarantine_resolution"], "NO_AUTHORIZED_RESOLUTIONS")
         self.assertEqual(bundle["adapters"]["quarantine"]["partition_record_count"], 1)
         self.assertTrue(all(e["rights_cleared"] is False and e["admission_allowed"] is False
                             for e in bundle["adapters"]["source_rights"]["entries"]))
         self.assertFalse(bundle["adapters"]["release_gate"]["canonical_security_master_admission"])
         generated = {a["path"]: a for a in bundle["artifacts"]}
         for path in ["evidence/scanner_security_master_2099-01-01.json",
-                     "evidence/scanner_corporate_actions_2099-01-01.json"]:
+                     "evidence/scanner_corporate_actions_2099-01-01.json",
+                     "evidence/authenticated_admission_manifest_2099-01-01.json",
+                     "evidence/quarantine_resolution_manifest_2099-01-01.json"]:
             self.assertIn(path, generated)
-            self.assertEqual(generated[path]["sha256"],
-                             hashlib.sha256((self.root / path).read_bytes()).hexdigest())
+            self.assertEqual(generated[path]["sha256"], sha(self.root / path))
+
+    def test_quarantine_resolution_manifest_does_not_release_without_decision(self):
+        AUTH.export(self.root, "2099-01-01")
+        manifest = json.loads((self.root / "evidence/quarantine_resolution_manifest_2099-01-01.json").read_text())
+        self.assertEqual(manifest["authorized_resolution_count"], 0)
+        self.assertEqual(manifest["resolutions"], [])
+        self.assertEqual(manifest["admitted_records"], 0)
+        bundle = MOD.export(self.root, "2099-01-01")
+        data = json.loads((self.root / bundle["bundle"]).read_text()) if isinstance(bundle, dict) and "bundle" in bundle else None
 
     def test_regeneration_is_deterministic(self):
+        AUTH.export(self.root, "2099-01-01")
         self.export()
         first_bundle = (self.root / "evidence/scanner_reference_bundle_2099-01-01.json").read_bytes()
         first_sm = (self.root / "evidence/scanner_security_master_2099-01-01.json").read_bytes()
@@ -178,6 +274,11 @@ class ScannerReferenceExportTest(unittest.TestCase):
             MOD.validate_bundle(bad, self.root)
         bad = dict(bundle)
         bad["production_activation"] = True
+        with self.assertRaises(ValueError):
+            MOD.validate_bundle(bad, self.root)
+        bad = json.loads(json.dumps(bundle))
+        bad["adapters"]["security_master"]["records"][0]["stable_id_verified"] = True
+        bad["adapters"]["security_master"]["records"][0]["effective_date_verified"] = True
         with self.assertRaises(ValueError):
             MOD.validate_bundle(bad, self.root)
 

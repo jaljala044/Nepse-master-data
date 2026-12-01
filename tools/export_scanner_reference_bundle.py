@@ -31,8 +31,11 @@ P0_841_ROWS = "evidence/p0_841_quarantined_ohlcv_rows_2026-11-30.csv"
 RELEASE_REQUEST = "evidence/release_gate_request_2026-11-29.json"
 RELEASE_APPROVAL = "evidence/release_gate_approval.json"
 RELEASE_ADMISSION = "evidence/release_admission_2026-11-29.json"
+ADMISSION_MANIFEST = "evidence/authenticated_admission_manifest_2026-12-01.json"
+QUARANTINE_MANIFEST = "evidence/quarantine_resolution_manifest_2026-12-01.json"
 
 PRIMARY_SECURITY_TIERS = {"primary_nepse_notice", "primary_cdsc_record"}
+AUTHORIZATION_USES = {"security_master_identity", "security_master_valuation", "valuation"}
 SECURITY_TIERS = PRIMARY_SECURITY_TIERS | {
     "secondary_notice", "secondary_first_trade_archive_match",
     "historical_archive_inference", "current_snapshot_only", "unverified",
@@ -70,6 +73,58 @@ def iso_date(value):
     return value if d.isoformat() == value else None
 
 
+def lifecycle_date(value):
+    """Return (date_or_None, error_or_None). Empty is absent; malformed nonempty is an error."""
+    if value is None or (isinstance(value, str) and not value.strip()):
+        return None, None
+    parsed = iso_date(value.strip())
+    if parsed is None:
+        return None, "malformed_date"
+    return parsed, None
+
+
+def canonical_security_id(value):
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return str(value) if 1 <= value <= 9999999999 else None
+    if isinstance(value, str) and value.isdigit() and len(value) <= 10:
+        n = int(value)
+        return value if str(n) == value and n >= 1 else None
+    return None
+
+
+def load_json(path):
+    p = Path(path)
+    return json.loads(p.read_text()) if p.is_file() else None
+
+
+def authorized_admissions(root, stamp):
+    doc = load_json(Path(root) / "evidence" / f"authenticated_admission_manifest_{stamp}.json")
+    out = {}
+    for adm in (doc or {}).get("admissions", []):
+        if adm.get("authorization") != "APPROVED" or adm.get("independent_review") is not True:
+            continue
+        if adm.get("permitted_use") not in AUTHORIZATION_USES:
+            continue
+        sid = canonical_security_id(adm.get("security_id"))
+        if sid:
+            out.setdefault(sid, []).append(adm)
+    return out
+
+
+def admission_covers(adm, valid_from, valid_to):
+    interval = adm.get("approved_lifecycle_interval") or {}
+    avf, avt = interval.get("valid_from"), interval.get("valid_to")
+    if not avf or valid_from < avf:
+        return False
+    if avt is None:
+        return True
+    if valid_to is None:
+        return False
+    return valid_to <= avt
+
+
 def artifact(root, kind, path, status, record_count=None, notes="", schema_version="1.0"):
     p = Path(root) / path
     out = {
@@ -103,29 +158,64 @@ def security_tier(status, uri):
 
 def build_security_master(root, stamp):
     rows = read_csv(Path(root) / SECURITY_MASTER_CSV)
-    by_symbol = {r["symbol"]: r for r in rows}
-    records = []
-    attributes = []
-    for r in sorted(rows, key=lambda x: x["symbol"]):
-        symbol = r["symbol"].strip().upper()
-        sid = r["security_id"].strip()
+    admissions = authorized_admissions(root, stamp)
+    records, attributes, rejected, intervals = [], [], [], []
+    seen_symbols, seen_ids = {}, {}
+    for r in sorted(rows, key=lambda x: x.get("symbol", "")):
+        symbol = (r.get("symbol") or "").strip().upper()
+        sid = canonical_security_id(r.get("security_id"))
+        reasons = []
+        if not symbol:
+            reasons.append("missing_symbol")
+        if sid is None:
+            reasons.append("invalid_security_id")
+        if symbol in seen_symbols:
+            reasons.append("duplicate_symbol")
+            seen_symbols[symbol].append(sid)
+        else:
+            seen_symbols[symbol] = [sid]
+        if sid and sid in seen_ids:
+            reasons.append("duplicate_security_id")
+            seen_ids[sid].append(symbol)
+        elif sid:
+            seen_ids[sid] = [symbol]
+        lvf, lvf_err = lifecycle_date(r.get("lifecycle_valid_from"))
+        lvt, lvt_err = lifecycle_date(r.get("lifecycle_valid_to"))
+        cts, cts_err = lifecycle_date(r.get("classification_trading_start_date"))
+        if lvf_err or lvt_err or cts_err:
+            reasons.append("malformed_lifecycle_date")
+        valid_from = lvf or cts
+        valid_to = lvt
+        valid_from_basis = "lifecycle_valid_from" if lvf else ("classification_trading_start_date_unverified" if cts else "")
+        if valid_from is None:
+            reasons.append("missing_valid_from")
+        if valid_to and valid_from and valid_to < valid_from:
+            reasons.append("inverted_lifecycle_interval")
         tier = security_tier(r.get("lifecycle_evidence_status", ""), r.get("lifecycle_evidence_uri", ""))
-        primary = tier in PRIMARY_SECURITY_TIERS
-        valid_from = iso_date(r.get("lifecycle_valid_from")) or iso_date(r.get("classification_trading_start_date"))
-        valid_to = iso_date(r.get("lifecycle_valid_to"))
-        evidence_id = r.get("lifecycle_evidence_uri") or f"master-export:{stamp}:security_identity_lifecycle_master:{symbol}"
-        status = "active" if r.get("permitted_to_trade") == "Y" and r.get("active_status") == "A" else "inactive"
+        if r.get("instrument_type", "").lower() not in INSTRUMENT_TYPES:
+            reasons.append("invalid_instrument_type")
+        if reasons:
+            rejected.append({"symbol": symbol, "security_id": r.get("security_id", ""), "reasons": sorted(set(reasons))})
+            continue
+        covering = [a for a in admissions.get(sid, []) if admission_covers(a, valid_from, valid_to)]
+        authorized = bool(covering)
+        verified = authorized and tier in PRIMARY_SECURITY_TIERS
+        decision_id = covering[0]["decision_id"] if covering else ""
+        permitted_use = covering[0]["permitted_use"] if covering else ""
+        evidence_class = ("primary_notice" if tier in PRIMARY_SECURITY_TIERS else
+                          "secondary_notice" if tier in {"secondary_notice", "secondary_first_trade_archive_match"} else
+                          "unverified" if tier == "unverified" else "current_snapshot_only")
         records.append({
             "security_id": sid,
             "symbol": symbol,
             "instrument_type": (r.get("instrument_type") or "equity").lower(),
-            "status": status,
+            "status": "active" if r.get("permitted_to_trade") == "Y" and r.get("active_status") == "A" else "inactive",
             "valid_from": valid_from,
             "valid_to": valid_to,
-            "evidence_id": evidence_id,
+            "evidence_id": r.get("lifecycle_evidence_uri") or f"master-export:{stamp}:security_identity_lifecycle_master:{symbol}",
             "evidence_tier": tier,
-            "stable_id_verified": bool(primary),
-            "effective_date_verified": bool(primary),
+            "stable_id_verified": verified,
+            "effective_date_verified": verified,
         })
         attributes.append({
             "security_id": sid,
@@ -140,8 +230,37 @@ def build_security_master(root, stamp):
             "lifecycle_evidence_uri": r.get("lifecycle_evidence_uri", ""),
             "first_executed_trade_date": r.get("first_executed_trade_date", ""),
             "lifecycle_event_count": r.get("lifecycle_event_count", ""),
-            "valid_from_basis": "lifecycle_valid_from" if iso_date(r.get("lifecycle_valid_from")) else "classification_trading_start_date_unverified",
+            "valid_from_basis": valid_from_basis,
+            "identity_evidence_classification": evidence_class,
+            "production_authorized": authorized,
+            "production_verified": verified,
+            "admission_decision_id": decision_id,
+            "permitted_use": permitted_use,
+            "lifecycle_coverage_status": "review_only_interval",
+            "established_first_executed_trade_date": "",
         })
+        intervals.append({"security_id": sid, "symbol": symbol, "valid_from": valid_from,
+                          "valid_to": valid_to, "evidence_tier": tier})
+    # Conflicting effective-dated intervals for the same security identity are rejected.
+    by_sid = {}
+    for rec in records:
+        by_sid.setdefault(rec["security_id"], []).append(rec)
+    conflicted = set()
+    for sid, recs in by_sid.items():
+        if len({r["symbol"] for r in recs}) <= 1:
+            continue
+        for i, a in enumerate(recs):
+            for b in recs[i + 1:]:
+                if a["valid_from"] <= (b["valid_to"] or "9999-12-31") and b["valid_from"] <= (a["valid_to"] or "9999-12-31"):
+                    conflicted.add(a["symbol"])
+                    conflicted.add(b["symbol"])
+    if conflicted:
+        keep_records = [r for r in records if r["symbol"] not in conflicted]
+        keep_attrs = [a for a in attributes if a["symbol"] not in conflicted]
+        keep_intervals = [i for i in intervals if i["symbol"] not in conflicted]
+        for sym in sorted(conflicted):
+            rejected.append({"symbol": sym, "security_id": "", "reasons": ["conflicting_effective_dated_intervals"]})
+        records, attributes, intervals = keep_records, keep_attrs, keep_intervals
     return {
         "schema_version": "scanner_security_master.v1",
         "bundle_version": BUNDLE_VERSION,
@@ -152,18 +271,31 @@ def build_security_master(root, stamp):
         "source_csv": SECURITY_MASTER_CSV,
         "source_csv_sha256": sha256_file(Path(root) / SECURITY_MASTER_CSV),
         "record_count": len(records),
+        "rejected_count": len(rejected),
+        "rejected_records": rejected,
         "records": records,
         "attributes": attributes,
-        "notes": "Scanner temporal_registry-compatible fields are in records; master-data attributes are preserved separately. Unverified identities never resolve as primary.",
+        "identity_intervals": intervals,
+        "notes": "Scanner temporal_registry-compatible fields are in records; master-data attributes are preserved separately. Verification flags are bound only to authenticated admission decisions; evidence tier alone never authorizes production use.",
     }
 
 
-def _security_id_for_symbol(master_attrs, symbol):
-    return next((a["security_id"] for a in master_attrs if a["symbol"] == symbol), "")
+def resolve_identity(intervals, symbol, on_date):
+    if not symbol or not on_date:
+        return "", "unresolved_missing_symbol_or_effective_date"
+    matches = [i for i in intervals if i.get("symbol") == symbol and i.get("valid_from") and i["valid_from"] <= on_date
+               and (i.get("valid_to") is None or on_date <= i["valid_to"])]
+    sids = {i.get("security_id") for i in matches if i.get("security_id")}
+    if len(sids) > 1:
+        return "", "ambiguous_multiple_security_ids"
+    if len(sids) == 1:
+        return next(iter(sids)), "resolved_effective_dated_unverified"
+    return "", "unresolved_no_effective_interval"
 
 
-def build_corporate_actions(root, stamp, master_attrs):
+def build_corporate_actions(root, stamp, security_master):
     candidates = []
+    intervals = security_master.get("identity_intervals", [])
     for path, kind in [(CORP_REVIEWED_CSV, "reviewed_secondary"), (CORP_ZEUTON_CSV, "zeuton_unverified"), (CORP_SUSPECT_CSV, "suspect_register")]:
         src = Path(root) / path
         if not src.is_file():
@@ -171,7 +303,15 @@ def build_corporate_actions(root, stamp, master_attrs):
         src_sha = sha256_file(src)
         for idx, r in enumerate(read_csv(src)):
             symbol = (r.get("symbol") or "").strip().upper()
-            sid = _security_id_for_symbol(master_attrs, symbol)
+            identity_raw = r.get("event_date") if kind != "zeuton_unverified" else ""
+            identity_date = iso_date(identity_raw) if identity_raw else None
+            sid, identity_status = resolve_identity(intervals, symbol, identity_date)
+            identity_fields = {
+                "identity_resolution_status": identity_status,
+                "identity_as_of_date": identity_date,
+                "identity_verified": False,
+                "production_authorized": False,
+            }
             if kind == "reviewed_secondary":
                 ex = iso_date(r.get("event_date"))
                 announced = iso_date(r.get("announced_date"))
@@ -200,6 +340,7 @@ def build_corporate_actions(root, stamp, master_attrs):
                     "ex_date_status": "verified_date" if ex else "missing",
                     "source_path": path,
                     "source_sha256": src_sha,
+                    **identity_fields,
                 })
             elif kind == "zeuton_unverified":
                 detail = r.get("detail_raw") or ""
@@ -226,6 +367,7 @@ def build_corporate_actions(root, stamp, master_attrs):
                     "ex_date_status": "unresolved_nepali_fy_label",
                     "source_path": path,
                     "source_sha256": src_sha,
+                    **identity_fields,
                 })
             else:
                 ex = iso_date(r.get("event_date"))
@@ -254,6 +396,7 @@ def build_corporate_actions(root, stamp, master_attrs):
                     "ex_date_status": "verified_date" if ex else "missing",
                     "source_path": path,
                     "source_sha256": src_sha,
+                    **identity_fields,
                 })
     candidates.sort(key=lambda x: (x["symbol"], x["action_id"]))
     return {
@@ -417,7 +560,7 @@ def validate_bundle(bundle, root):
         errors.append("admitted_records_not_zero")
     if bundle.get("production_activation") is not False:
         errors.append("production_activation_not_false")
-    for key in ["security_master", "corporate_actions", "quarantine", "source_rights", "sector_membership", "broker_identities", "historical_eligibility", "release_gate"]:
+    for key in ["security_master", "corporate_actions", "quarantine", "source_rights", "sector_membership", "broker_identities", "historical_eligibility", "release_gate", "authenticated_admission", "quarantine_resolution"]:
         if key not in bundle.get("adapters", {}):
             errors.append(f"missing_adapter:{key}")
     for art in bundle.get("artifacts", []):
@@ -437,14 +580,28 @@ def validate_bundle(bundle, root):
         if rec.get("evidence_tier") not in SECURITY_TIERS:
             errors.append(f"bad_evidence_tier:{rec.get('symbol')}")
         primary = rec.get("evidence_tier") in PRIMARY_SECURITY_TIERS
-        if bool(rec.get("stable_id_verified")) != primary or bool(rec.get("effective_date_verified")) != primary:
+        attr = next((a for a in sm.get("attributes", []) if a.get("symbol") == rec.get("symbol")), {})
+        expected = bool(attr.get("production_verified")) and primary
+        if bool(rec.get("stable_id_verified")) != expected or bool(rec.get("effective_date_verified")) != expected:
             errors.append(f"verification_flag_mismatch:{rec.get('symbol')}")
+        if expected and (not attr.get("admission_decision_id") or not attr.get("permitted_use")):
+            errors.append(f"verification_flag_without_admission:{rec.get('symbol')}")
+    for rej in sm.get("rejected_records", []):
+        if not rej.get("reasons"):
+            errors.append(f"rejected_record_without_reason:{rej.get('symbol')}")
     ca = bundle["adapters"]["corporate_actions"]
     for cand in ca.get("candidates", []):
         if cand.get("adjustment_eligible") is not False or cand.get("adjustment_factor_verified") is not False:
             errors.append(f"corporate_action_adjustment_not_disabled:{cand.get('action_id')}")
         if cand.get("scanner_record_eligible") is not False:
             errors.append(f"corporate_action_scanner_record_unexpected:{cand.get('action_id')}")
+        if cand.get("security_id") and cand.get("identity_resolution_status") not in {"resolved_effective_dated_unverified", "resolved_effective_dated_verified"}:
+            errors.append(f"corporate_action_unverified_identity_claim:{cand.get('action_id')}")
+        if not cand.get("security_id") and cand.get("identity_resolution_status") not in {"unresolved_missing_symbol_or_effective_date", "unresolved_no_effective_interval", "ambiguous_multiple_security_ids"}:
+            errors.append(f"corporate_action_missing_identity_status:{cand.get('action_id')}")
+    for adm in bundle["adapters"].get("authenticated_admission", {}).get("admissions", []):
+        if adm.get("permitted_use") in {"exception_ledger_tier_a_research", "tier_a_exception_ledger_research", "release_gate_tier_a", "research_only"}:
+            errors.append(f"research_approval_in_admission_manifest:{adm.get('decision_id')}")
     if errors:
         raise ValueError(";".join(errors))
     return True
@@ -453,13 +610,15 @@ def validate_bundle(bundle, root):
 def export(root, stamp=STAMP_DEFAULT):
     root = Path(root)
     sm = build_security_master(root, stamp)
-    ca = build_corporate_actions(root, stamp, sm["attributes"])
+    ca = build_corporate_actions(root, stamp, sm)
     quarantine = build_quarantine(root)
     source_rights = build_source_rights(root)
     sector = build_sector_membership(root)
     broker = build_broker_identities(root)
     eligibility = build_historical_eligibility(root)
     release = build_release_gate(root)
+    admission_manifest = load_json(Path(root) / "evidence" / f"authenticated_admission_manifest_{stamp}.json")
+    quarantine_manifest = load_json(Path(root) / "evidence" / f"quarantine_resolution_manifest_{stamp}.json")
     adapters = {
         "security_master": sm,
         "corporate_actions": ca,
@@ -469,6 +628,8 @@ def export(root, stamp=STAMP_DEFAULT):
         "broker_identities": broker,
         "historical_eligibility": eligibility,
         "release_gate": release,
+        "authenticated_admission": admission_manifest or {"status": "unavailable", "admitted_records": 0, "production_activation": False},
+        "quarantine_resolution": quarantine_manifest or {"status": "unavailable", "admitted_records": 0, "production_activation": False},
     }
     out_sm = root / "evidence" / f"scanner_security_master_{stamp}.json"
     out_ca = root / "evidence" / f"scanner_corporate_actions_{stamp}.json"
@@ -485,6 +646,11 @@ def export(root, stamp=STAMP_DEFAULT):
         artifact(root, "historical_eligibility_source", SEGMENT_CSV, "review_only", None, "Segment eligibility input."),
         artifact(root, "source_rights_registry", SOURCE_REGISTRY, "review_only", None, "Source registry used for rights adapter."),
     ]
+    for kind, manifest_path in [("authenticated_admission_manifest", f"evidence/authenticated_admission_manifest_{stamp}.json"),
+                                ("quarantine_resolution_manifest", f"evidence/quarantine_resolution_manifest_{stamp}.json")]:
+        p = Path(root) / manifest_path
+        if p.is_file():
+            artifacts.append(artifact(root, kind, manifest_path, "review_only", None, "Independent authorization manifest; empty without authorized decisions."))
     for q in quarantine["partition_files"]:
         artifacts.append({
             "kind": "quarantine_partition",
