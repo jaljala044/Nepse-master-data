@@ -1,0 +1,53 @@
+{
+ "artifact": "p309_p308_hardening",
+ "generated_at": "2026-12-01T19:57:27+00:00",
+ "command": "tools/p309_p308_hardening.py run",
+ "python_version": "3.15.2",
+ "pinned_commits": {
+  "p266_commit": "dd0dadf56e6625c30e38b428ce724234d5de6e14",
+  "p272_commit": "af4a7fdd5a19e5f71259f156eee74a0df8c1d735",
+  "p301_commit": "48061409078b19ec642aa162250af9f4c168f463",
+  "p306_commit": "c64422617ff1af52d64d97b914277ac35aeb754d",
+  "p307_commit": "074aee95c50b1b573c8840d4882e7ff1d3310d8c",
+  "p308_commit": "f4c441c6779df82a368c222ac36fe6ccda211d22"
+ },
+ "inputs_sha256": {
+  "p266_gap_inventory_2015_2016_2026-12-01.csv": "cdcec98eeff7f5ac2aab8a5b7e4571c56be6530e2a890fedd1f9c953f25c6c2f",
+  "p272_ohlcv_conflict_adjudication_2026-12-01.csv": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+  "p301_ohlcv_conflict_adjudication_2026-12-01.csv": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+  "p306_consensus_review_package_2026-12-01.csv": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+  "p307_consensus_candidate_audit_2026-12-01.csv": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+  "p307_ohlcv_adjudication_reconciliation_2026-12-01.csv": "27b9b5ac1932af17e133d4d7e1cef4c9850b58c07b90b454d5d68918dc35833e",
+  "p308_field_corrections_2026-12-01.csv": "ec5dc221ec4721ce45d7c43e5a04d4717dcd490062a41d4988b6ba1cf6718bc0",
+  "p308_admission_requests_2026-12-01.csv": "ba0b686f5bbe173fee1a1b623ac6ab052f476c3f96aedb00c968bf5b64999128",
+  "p248_ca_adjustment_readiness.json": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+  "p286_chronology_audit.json": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+  "p217_security_identity_master.csv": "78d92c65705aa1c4616f139f231aca7746c19071d2df4363f7656d965029cfc8",
+  "p159_ohlcv_source_reconciliation_2026-12-01.json": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0"
+ },
+ "counts": {
+  "fields_total": 16,
+  "fields_source_verified": 16,
+  "fields_source_mismatch": 0,
+  "fields_blocked": 10,
+  "fields_proposed": 6,
+  "payloads_emitted": 14,
+  "payloads_reproducible": true,
+  "requests_with_blocked_fields": 8,
+  "requests_fully_actionable_fields": 6,
+  "lineage_pairs_proven": 16,
+  "approvals": 0,
+  "admissions": 0,
+  "admitted_records": 0
+ },
+ "hardening_fixes": [
+  "blocked fields carry proposed_value absent + actionable=false",
+  "p307_commit pinned 074aee95",
+  "full reproducible JSON payloads persisted per request",
+  "source values re-verified against pinned artifacts",
+  "lineage independence proven via artifact provenance + P159",
+  "control values verified against verified OHLCV CSVs"
+ ],
+ "admitted_records": 0,
+ "production_activation": false
+}
