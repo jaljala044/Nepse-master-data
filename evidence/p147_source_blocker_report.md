@@ -37,3 +37,17 @@
 - No live NEPSE capture was performed or is claimed.
 - The synthetic fixture under `evidence/captures/` is test data only.
 - `admitted_records=0`; no lifecycle record promoted or dated.
+
+## P148 update (2026-12-01)
+
+Capture intake hardened (`tools/p147_capture_intake.py`): path confinement,
+symlink/traversal rejection, global duplicate-ID detection across all import
+indexes, flock-serialized transactional batch import with post-copy SHA-256
+verification and rollback, synthetic/secondary promotion blocks, corrected
+ISIN pattern (NPE + 9 chars). 21 adversarial tests in
+`test_p148_capture_intake_security.py`; see
+`docs/P148_CAPTURE_INTAKE_SECURITY_REVIEW.md` and
+`evidence/p148_adversarial_test_manifest.json`.
+
+Source availability unchanged: NEPSE API still unreachable; owner/credentialed
+capture remains the only path to primary evidence.

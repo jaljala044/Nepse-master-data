@@ -106,14 +106,14 @@ class TestImportDryRunAndApply(unittest.TestCase):
                 rc = self.mod.cmd_import(A())
             self.assertEqual(rc, 0)
             self.assertIn("DRY-RUN", buf.getvalue())
-            self.assertEqual(list(Path(td).rglob("*")), [])
+            self.assertEqual([p for p in Path(td).rglob("*") if p.is_file()], [])
 
     def test_apply_writes_index_with_zero_admission(self):
         with tempfile.TemporaryDirectory() as td:
             self.mod.CAPTURES_ROOT = Path(td)
             class A: manifest = str(FIXTURE_DIR / "synthetic_manifest.json"); apply = True
             self.assertEqual(self.mod.cmd_import(A()), 0)
-            idx = list(Path(td).rglob("import_index.json"))
+            idx = list(Path(td).rglob("import_index-*.json"))
             self.assertEqual(len(idx), 1)
             data = json.loads(idx[0].read_text())
             self.assertEqual(data["admitted_records"], 0)

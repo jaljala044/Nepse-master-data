@@ -65,7 +65,7 @@
         },
         "parsed_path": {"type": "string"},
         "security_id": {"type": ["integer", "string", "null"]},
-        "isin": {"type": ["string", "null"], "pattern": "^NPE[0-9A-Z]{8}$|^$"},
+        "isin": {"type": ["string", "null"], "pattern": "^NPE[0-9A-Z]{9}$|^$"},
         "symbol": {"type": ["string", "null"]},
         "effective_date": {"type": ["string", "null"], "format": "date"},
         "document_kind": {
