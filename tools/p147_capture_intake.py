@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import fcntl
 import hashlib
+import importlib.util
 import json
 import os
 import re
@@ -37,6 +38,7 @@ import sys
 import uuid
 from datetime import date, datetime, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 CAPTURES_ROOT = ROOT / "evidence" / "captures"
@@ -62,9 +64,20 @@ REQUIRED_FIELDS = [
 ]
 ALLOWED_FIELDS = set(REQUIRED_FIELDS) | {
     "parsed_path", "security_id", "isin", "symbol",
-    "effective_date", "document_kind", "notes",
+    "effective_date", "document_kind", "notes", "authority_basis",
 }
 AUTHORITIES = {"official", "secondary", "synthetic"}
+AUTHORITY_BASES = {
+    "declared_label", "owner_attested",
+    "authenticated_endpoint", "authenticated_document",
+}
+# Document-issuer prefixes trusted for official document_id references.
+TRUSTED_DOC_ISSUERS = {"NEPSE", "SEBON", "CDSC"}
+SECURITY_ID_MAX = 9_999_999_999
+TOP_LEVEL_ALLOWED = {
+    "manifest_version", "generated_at", "generated_by", "captures",
+    "admitted_records", "notes",
+}
 DOC_KINDS = {
     "security_classification", "listing_notice", "trading_commencement",
     "corporate_action", "isin_allotment", "daily_bulletin",
@@ -100,6 +113,84 @@ def _valid_date(value) -> bool:
     except ValueError:
         return False
     return True
+
+
+def _hash_file(path: Path, chunk_size: int = 1 << 20) -> tuple[str, int]:
+    """Streaming SHA-256 + byte count; never loads the whole file."""
+    h = hashlib.sha256()
+    n = 0
+    with open(path, "rb") as f:
+        while True:
+            chunk = f.read(chunk_size)
+            if not chunk:
+                break
+            h.update(chunk)
+            n += len(chunk)
+    return h.hexdigest(), n
+
+
+def _source_ref_kind(src: str) -> str | None:
+    """'url' | 'doc_id' | None for a well-formed source reference."""
+    if URL_RE.match(src):
+        return "url"
+    if DOC_ID_RE.match(src):
+        return "doc_id"
+    return None
+
+
+_OFFICIAL_HOSTS_CACHE: frozenset | None = None
+
+
+def _official_hosts() -> frozenset:
+    """Trusted official URL hosts, sourced from the P150 public-capture
+    adapter's OFFICIAL_HOSTS so intake and fetch share one allowlist.
+    Fail-closed: if the adapter module cannot be loaded the allowlist is
+    empty and every official URL claim is untrusted."""
+    global _OFFICIAL_HOSTS_CACHE
+    if _OFFICIAL_HOSTS_CACHE is None:
+        try:
+            spec = importlib.util.spec_from_file_location(
+                "p150_public_source_capture",
+                Path(__file__).with_name("p150_public_source_capture.py"))
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            _OFFICIAL_HOSTS_CACHE = frozenset(mod.OFFICIAL_HOSTS)
+        except Exception:
+            _OFFICIAL_HOSTS_CACHE = frozenset()
+    return _OFFICIAL_HOSTS_CACHE
+
+
+def _trusted_official_origin(src: str, kind: str) -> bool:
+    """True when an official claim's source reference resolves to a
+    trusted issuer origin (exact host allowlist for URLs shared with the
+    P150 fetch adapter; issuer prefix for document ids)."""
+    if kind == "url":
+        host = (urlparse(src).hostname or "").lower()
+        return host in _official_hosts()
+    if kind == "doc_id":
+        issuer = src.split("/", 1)[0].upper()
+        return issuer in TRUSTED_DOC_ISSUERS
+    return False
+
+
+def _provenance_status(cap: dict, ref_kind: str | None) -> str:
+    """Derived provenance label kept strictly separate from the declared
+    source_authority. AUTHENTICATED_* requires an authenticated_* basis AND
+    a trusted official origin; everything else is a declaration only."""
+    auth = cap.get("source_authority")
+    basis = cap.get("authority_basis", "declared_label")
+    if auth == "synthetic":
+        return "SYNTHETIC"
+    if auth == "secondary":
+        return "SECONDARY_DECLARED"
+    if auth == "official":
+        if basis in ("authenticated_endpoint", "authenticated_document") \
+                and ref_kind and _trusted_official_origin(
+                    str(cap.get("source_url_or_document_id", "")), ref_kind):
+            return "AUTHENTICATED_" + basis.removeprefix(
+                "authenticated_").upper()
+        return "DECLARED_OFFICIAL_UNVERIFIED"
+    return "UNKNOWN"
 
 
 def _resolve_raw(raw_path, base_dir: Path) -> tuple[Path | None, str | None]:
@@ -237,6 +328,11 @@ def validate_manifest(manifest: dict, base_dir: Path,
                       check_prior_ids: bool = True) -> list[str]:
     """Return list of validation errors; empty means valid."""
     errors: list[str] = []
+    if not isinstance(manifest, dict):
+        return ["manifest is not a JSON object"]
+    unknown_top = set(manifest) - TOP_LEVEL_ALLOWED
+    if unknown_top:
+        errors.append(f"manifest: unknown top-level fields {sorted(unknown_top)}")
     now = datetime.now(timezone.utc)
     if manifest.get("manifest_version") != "p147.v1":
         errors.append("manifest_version must be 'p147.v1'")
@@ -286,20 +382,40 @@ def validate_manifest(manifest: dict, base_dir: Path,
             errors.append(f"{tag}: admitted_records must be 0 or absent")
         if cap.get("source_authority") not in AUTHORITIES:
             errors.append(f"{tag}: source_authority must be one of {sorted(AUTHORITIES)}")
+        basis = cap.get("authority_basis", "declared_label")
+        if basis not in AUTHORITY_BASES:
+            errors.append(f"{tag}: authority_basis must be one of {sorted(AUTHORITY_BASES)}")
+        elif basis.startswith("authenticated") \
+                and cap.get("source_authority") != "official":
+            errors.append(f"{tag}: authenticated provenance requires source_authority 'official'")
         for req in ("source_url_or_document_id", "capture_environment",
                     "content_type", "parser_version"):
             v = cap.get(req)
             if not isinstance(v, str) or not v.strip():
                 errors.append(f"{tag}: {req} missing or empty")
         src = cap.get("source_url_or_document_id")
-        if isinstance(src, str) and src.strip() and \
-                not (URL_RE.match(src) or DOC_ID_RE.match(src)):
-            errors.append(f"{tag}: source_url_or_document_id malformed")
+        ref_kind = None
+        if isinstance(src, str) and src.strip():
+            ref_kind = _source_ref_kind(src.strip())
+            if ref_kind is None:
+                errors.append(f"{tag}: source_url_or_document_id malformed")
+            elif cap.get("source_authority") == "official" \
+                    and not _trusted_official_origin(src.strip(), ref_kind):
+                errors.append(
+                    f"{tag}: official claim uses untrusted source origin "
+                    f"(host/issuer not in allowlist)")
         ret = _parse_ts(cap.get("retrieved_at"))
         if ret is None:
             errors.append(f"{tag}: retrieved_at missing or not timezone-aware ISO-8601")
         elif ret > now:
             errors.append(f"{tag}: retrieved_at is in the future")
+        ed0 = cap.get("effective_date")
+        if ed0 is not None and ed0 != "" and ret is not None \
+                and _valid_date(ed0) \
+                and date.fromisoformat(ed0) > ret.date():
+            errors.append(
+                f"{tag}: effective_date {ed0} is after retrieved_at date "
+                f"{ret.date()} (point-in-time inconsistency)")
         sha = cap.get("sha256")
         if not isinstance(sha, str) or not HEX64.match(sha):
             errors.append(f"{tag}: sha256 must be 64 lowercase hex chars")
@@ -311,12 +427,15 @@ def validate_manifest(manifest: dict, base_dir: Path,
         if rerr:
             errors.append(f"{tag}: {rerr}")
         elif resolved is not None:
-            data = resolved.read_bytes()
-            if isinstance(bs, int) and len(data) != bs:
-                errors.append(f"{tag}: byte_size mismatch ({len(data)} != {bs})")
-            if isinstance(sha, str) and HEX64.match(sha) and \
-                    hashlib.sha256(data).hexdigest() != sha:
-                errors.append(f"{tag}: sha256 mismatch for {raw}")
+            try:
+                fsha, fsize = _hash_file(resolved)
+            except OSError as e:
+                errors.append(f"{tag}: unreadable raw_path: {e}")
+            else:
+                if isinstance(bs, int) and fsize != bs:
+                    errors.append(f"{tag}: byte_size mismatch ({fsize} != {bs})")
+                if isinstance(sha, str) and HEX64.match(sha) and fsha != sha:
+                    errors.append(f"{tag}: sha256 mismatch for {raw}")
         ed = cap.get("effective_date")
         if ed is not None and not _valid_date(ed):
             errors.append(f"{tag}: effective_date must be a real YYYY-MM-DD date")
@@ -373,15 +492,19 @@ def _sanitized_filename(cid: str, raw_path: str) -> str:
 
 
 def _copy_verify(src: Path, tmp: Path, cap: dict) -> str | None:
-    """Copy src to tmp, verify size+sha256. Returns error or None."""
+    """Copy src to tmp, then stream-verify byte count + SHA-256 of the
+    staged copy. Never buffers the artifact in memory."""
     try:
         shutil.copyfile(src, tmp)
-        data = tmp.read_bytes()
     except OSError as e:
         return f"copy failed: {e}"
-    if len(data) != cap["byte_size"]:
-        return f"copied size {len(data)} != declared {cap['byte_size']}"
-    if hashlib.sha256(data).hexdigest() != cap["sha256"]:
+    try:
+        fsha, fsize = _hash_file(tmp)
+    except OSError as e:
+        return f"post-copy read failed: {e}"
+    if fsize != cap["byte_size"]:
+        return f"copied size {fsize} != declared {cap['byte_size']}"
+    if fsha != cap["sha256"]:
         return "copied sha256 mismatch (post-copy verification failed)"
     return None
 
@@ -485,8 +608,13 @@ def cmd_import(args) -> int:
                     raise RuntimeError(f"{cap['capture_id']}: {perr}")
                 published.append(dest)
                 staged.remove(tmp)
+                _src = str(cap.get("source_url_or_document_id", "")).strip()
                 records.append({
                     **cap,
+                    "authority_basis": cap.get("authority_basis",
+                                               "declared_label"),
+                    "provenance_status": _provenance_status(
+                        cap, _source_ref_kind(_src) if _src else None),
                     "stored_path": _rel(dest),
                     "admitted_records": 0,
                 })
