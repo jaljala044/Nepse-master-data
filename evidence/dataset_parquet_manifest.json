@@ -2,27 +2,6 @@
  "kind": "dataset_parquet_manifest",
  "files": [
   {
-   "src": "partially_verified/ohlcv/ohlcv_partial_2012.csv",
-   "dst": "dataset_parquet/partially_verified/ohlcv/ohlcv_partial_2012.parquet",
-   "rows": 3359,
-   "sha256": "cb925552f1571653bf88f08bda38f8f825bff9bce91df73f3030592e72eb9944",
-   "bytes": 62936
-  },
-  {
-   "src": "partially_verified/ohlcv/ohlcv_partial_2013.csv",
-   "dst": "dataset_parquet/partially_verified/ohlcv/ohlcv_partial_2013.parquet",
-   "rows": 4213,
-   "sha256": "4adeed967efd479d6d7b17e7340f7fc300fb2e5870488f7183103e05bbbd9055",
-   "bytes": 77125
-  },
-  {
-   "src": "partially_verified/ohlcv/ohlcv_partial_2014.csv",
-   "dst": "dataset_parquet/partially_verified/ohlcv/ohlcv_partial_2014.parquet",
-   "rows": 5470,
-   "sha256": "a1b77bcb44d0fb94c14ebf7c5f89596f388be61b40c759432e2cf3fa4f3a4ce7",
-   "bytes": 100742
-  },
-  {
    "src": "partially_verified/ohlcv/ohlcv_partial_2015.csv",
    "dst": "dataset_parquet/partially_verified/ohlcv/ohlcv_partial_2015.parquet",
    "rows": 6854,
@@ -109,16 +88,16 @@
   {
    "src": "partially_verified/ohlcv_monthly/ohlcv_monthly.csv",
    "dst": "dataset_parquet/partially_verified/ohlcv_monthly/ohlcv_monthly.parquet",
-   "rows": 11249,
-   "sha256": "6f557c6d6ddd734d7db1bcd5855fd090380f325ab09b1eddb408a26d8ad2cb93",
-   "bytes": 233703
+   "rows": 9741,
+   "sha256": "e113c45439240a91f5b08240882d2dff4feb2121e6ef55fe56dcd74cb532a220",
+   "bytes": 206644
   },
   {
    "src": "partially_verified/ohlcv_weekly/ohlcv_weekly.csv",
    "dst": "dataset_parquet/partially_verified/ohlcv_weekly/ohlcv_weekly.parquet",
-   "rows": 42489,
-   "sha256": "f851c7cf15503f65cc9db3d8cdeff903fa9f48ac9c87c6c6c8cb59709fe3ac74",
-   "bytes": 752104
+   "rows": 37310,
+   "sha256": "316a03d3cb7011429ba7058f8c835bc561966ce6fdfa6c9a94670c6f269b4157",
+   "bytes": 715196
   },
   {
    "src": "quarantine/ohlcv_quarantined_2009.csv",
@@ -133,34 +112,6 @@
    "rows": 73,
    "sha256": "40d88c1ea0e1ac3e1b9e5a627b9b2059ce438a00c7e5bc4b793bab1c91d5b61b",
    "bytes": 5594
-  },
-  {
-   "src": "quarantine/ohlcv_quarantined_2011.csv",
-   "dst": "dataset_parquet/quarantine/ohlcv_quarantined_2011.parquet",
-   "rows": 89,
-   "sha256": "501e1feffecf10fd4ec2ce78e7dac5ee4881e4ba91f860dd59d9fbc93d8ed762",
-   "bytes": 5949
-  },
-  {
-   "src": "quarantine/ohlcv_quarantined_2012.csv",
-   "dst": "dataset_parquet/quarantine/ohlcv_quarantined_2012.parquet",
-   "rows": 3575,
-   "sha256": "07793fef1593692315934feee2ec3293170f27a75d6d33c99e7b49c14041e9a4",
-   "bytes": 68305
-  },
-  {
-   "src": "quarantine/ohlcv_quarantined_2013.csv",
-   "dst": "dataset_parquet/quarantine/ohlcv_quarantined_2013.parquet",
-   "rows": 4138,
-   "sha256": "084f6639daab81e0f2ce2d9d3f08b04e0ab881dda0115f6f288a8d84be2b81b8",
-   "bytes": 79289
-  },
-  {
-   "src": "quarantine/ohlcv_quarantined_2014.csv",
-   "dst": "dataset_parquet/quarantine/ohlcv_quarantined_2014.parquet",
-   "rows": 4901,
-   "sha256": "5a5dde5c4686dfadc83c094266005c082315d3b0186e2f945a2ac7170e3c2095",
-   "bytes": 96111
   },
   {
    "src": "quarantine/ohlcv_quarantined_2015.csv",
@@ -256,9 +207,9 @@
   {
    "src": "verified/broker/broker_monthly_summary.csv",
    "dst": "dataset_parquet/verified/broker/broker_monthly_summary.parquet",
-   "rows": 1839428,
-   "sha256": "f27d14ef936a37e106fda4b83c7fcae0b589d3a27a1c21898deca8770ac6c837",
-   "bytes": 76714253
+   "rows": 1794654,
+   "sha256": "2f868e9f73584fe1e155319d209d696468b20cb00b9bc49332161de1122518d2",
+   "bytes": 75253132
   },
   {
    "src": "verified/broker/broker_net_position_summary.csv",
@@ -277,16 +228,9 @@
   {
    "src": "verified/broker/broker_weekly_summary.csv",
    "dst": "dataset_parquet/verified/broker/broker_weekly_summary.parquet",
-   "rows": 6100654,
-   "sha256": "8a13b301b9c7f7c6b8fce78388467ced4f2687e5c57d7650d8d374020f3e5bc2",
-   "bytes": 217123637
-  },
-  {
-   "src": "verified/broker/daily/broker_daily_2014.csv",
-   "dst": "dataset_parquet/verified/broker/daily/broker_daily_2014.parquet",
-   "rows": 219257,
-   "sha256": "e907997854b5de45f44ae7268a7148655ee3ba42404cf38997f26637ddcad0e4",
-   "bytes": 6550626
+   "rows": 5989748,
+   "sha256": "4fd9f375ac78ec502645d337470e5b3ca017c08e9b7fff83341a3dfc4b4b507d",
+   "bytes": 213604438
   },
   {
    "src": "verified/broker/daily/broker_daily_2015.csv",
@@ -389,9 +333,9 @@
   {
    "src": "verified/floorsheet/bulk_transactions.csv",
    "dst": "dataset_parquet/verified/floorsheet/bulk_transactions.parquet",
-   "rows": 10123,
-   "sha256": "abd2528c3d5187b027703809d4d2cb20074d48f8bd88beac99df55214541b568",
-   "bytes": 234839
+   "rows": 10021,
+   "sha256": "7accf980cbf0c0ef356dc68e76ee8cd8bc4e0333a2730e54d5a7c929ff3d2f34",
+   "bytes": 231907
   },
   {
    "src": "verified/fundamentals/quarterly_reports_menace.csv",
@@ -403,9 +347,9 @@
   {
    "src": "verified/market_sentiment/market_breadth_daily.csv",
    "dst": "dataset_parquet/verified/market_sentiment/market_breadth_daily.parquet",
-   "rows": 3152,
-   "sha256": "d00ef2edd6a5f189ac6235fa24ccd2b87ac1836c05dcaea9ac4bed5c23f79621",
-   "bytes": 39675
+   "rows": 2560,
+   "sha256": "4da29f41584755fa96a7323607450171dc1b3c356b0c8a4721192ec67312a638",
+   "bytes": 34599
   },
   {
    "src": "verified/market_sentiment/market_summary_daily.csv",
@@ -424,9 +368,9 @@
   {
    "src": "verified/ohlcv/by_symbol/AHPC.csv",
    "dst": "dataset_parquet/verified/ohlcv/by_symbol/AHPC.parquet",
-   "rows": 2780,
-   "sha256": "5a7f9642dd3f57400cccc4cd97181646faeb83610f4cf8376a2411c79a11d988",
-   "bytes": 72919
+   "rows": 2341,
+   "sha256": "0b6a1392928d335fee96dc207630889df98bc31a93f42402123dd5aa9c487e5a",
+   "bytes": 64996
   },
   {
    "src": "verified/ohlcv/by_symbol/AKJCL.csv",
@@ -683,9 +627,9 @@
   {
    "src": "verified/ohlcv/by_symbol/FMDBL.csv",
    "dst": "dataset_parquet/verified/ohlcv/by_symbol/FMDBL.parquet",
-   "rows": 2485,
-   "sha256": "1baf36096bada7cb26568a4d692877c4813a60fe627b9e8aa08f353fb452fb38",
-   "bytes": 69191
+   "rows": 2383,
+   "sha256": "34b3474e9ec39110e6bba5be631b04107aa2e9bf311c03e1b677d7d593eb74c4",
+   "bytes": 67131
   },
   {
    "src": "verified/ohlcv/by_symbol/FOWAD.csv",
@@ -914,9 +858,9 @@
   {
    "src": "verified/ohlcv/by_symbol/KMCDB.csv",
    "dst": "dataset_parquet/verified/ohlcv/by_symbol/KMCDB.parquet",
-   "rows": 2271,
-   "sha256": "c8f04a6d9c57cae2e7d8807d4e03b64a19d2604e122fb606c4a40da9d044e1c9",
-   "bytes": 65662
+   "rows": 2160,
+   "sha256": "bac6b55f52712324e652982ffa22b36b286e87fe34566b08021710df6f96f766",
+   "bytes": 63432
   },
   {
    "src": "verified/ohlcv/by_symbol/KPCL.csv",
@@ -949,9 +893,9 @@
   {
    "src": "verified/ohlcv/by_symbol/LLBS.csv",
    "dst": "dataset_parquet/verified/ohlcv/by_symbol/LLBS.parquet",
-   "rows": 2417,
-   "sha256": "78974a7d33fa2c4150d3efe291701744ca700c9a002826b36196b7d3d7fa3f21",
-   "bytes": 68141
+   "rows": 2400,
+   "sha256": "c51d1cb19dda4a1935755980bfafb286ff542c43ae9c40d3976b070168175972",
+   "bytes": 67669
   },
   {
    "src": "verified/ohlcv/by_symbol/MABEL.csv",
@@ -1033,9 +977,9 @@
   {
    "src": "verified/ohlcv/by_symbol/MFIL.csv",
    "dst": "dataset_parquet/verified/ohlcv/by_symbol/MFIL.parquet",
-   "rows": 2151,
-   "sha256": "ed3a94f24f522383d445804c3fefbfd87c4fc501594e139e83916701a10475ad",
-   "bytes": 61379
+   "rows": 2138,
+   "sha256": "deb948c3eb4e44f8ae3569c42b85baf851402746ba451c75ade2b6bbf1cbf2be",
+   "bytes": 61023
   },
   {
    "src": "verified/ohlcv/by_symbol/MHCL.csv",
@@ -1117,9 +1061,9 @@
   {
    "src": "verified/ohlcv/by_symbol/MPFL.csv",
    "dst": "dataset_parquet/verified/ohlcv/by_symbol/MPFL.parquet",
-   "rows": 1769,
-   "sha256": "534d86f8e8d040fbbcbe7f53d89aad8579e31df9f9794a76ee20a6d6b782bc4c",
-   "bytes": 54908
+   "rows": 1707,
+   "sha256": "f8e5e17c332df09bad70a81744d7433c82da8f3ad827ecb9c5c96765f937cc0a",
+   "bytes": 53759
   },
   {
    "src": "verified/ohlcv/by_symbol/MSHL.csv",
@@ -1145,9 +1089,9 @@
   {
    "src": "verified/ohlcv/by_symbol/NBL.csv",
    "dst": "dataset_parquet/verified/ohlcv/by_symbol/NBL.parquet",
-   "rows": 2821,
-   "sha256": "11dc0ffc3cf5a7f3d303311b9db4f0930f69e0a6c2a8b3759cbbbb58663b2c37",
-   "bytes": 73526
+   "rows": 2490,
+   "sha256": "ce9950de7fd9043aa3d9c53f1c4cce3720cf83bcd147e68f9ab5eecaa36061f2",
+   "bytes": 67075
   },
   {
    "src": "verified/ohlcv/by_symbol/NESDO.csv",
@@ -1194,9 +1138,9 @@
   {
    "src": "verified/ohlcv/by_symbol/NLG.csv",
    "dst": "dataset_parquet/verified/ohlcv/by_symbol/NLG.parquet",
-   "rows": 2575,
-   "sha256": "36833135bddf3555a66711704cd508fcd2c3dac0369cb64146c52414e9e964f9",
-   "bytes": 71617
+   "rows": 2389,
+   "sha256": "281af7c69bcfb4ce05cbf1a65d121bab440e77c51e96ff52a817bfeaac7757fc",
+   "bytes": 68232
   },
   {
    "src": "verified/ohlcv/by_symbol/NMB.csv",
@@ -1495,9 +1439,9 @@
   {
    "src": "verified/ohlcv/by_symbol/SHPC.csv",
    "dst": "dataset_parquet/verified/ohlcv/by_symbol/SHPC.parquet",
-   "rows": 2651,
-   "sha256": "38e67b3195ad3a289293cca7b30be0d86bacdde0313dbcb48eb16ac38f2a093e",
-   "bytes": 72348
+   "rows": 2486,
+   "sha256": "4734cfba217a63a7599e0211e142228cfb8629471e1189d7f3fef44e4da2e659",
+   "bytes": 69170
   },
   {
    "src": "verified/ohlcv/by_symbol/SIFC.csv",
@@ -1516,9 +1460,9 @@
   {
    "src": "verified/ohlcv/by_symbol/SINDU.csv",
    "dst": "dataset_parquet/verified/ohlcv/by_symbol/SINDU.parquet",
-   "rows": 2121,
-   "sha256": "0c85163caec22c6f11bc1fd5d744b37de034a3d84140881d19e6a70170817dec",
-   "bytes": 60617
+   "rows": 2102,
+   "sha256": "0585d7d947bbda24f9c7521c58f3f23b51537f46f14aa9c8e439305df385ec7a",
+   "bytes": 60158
   },
   {
    "src": "verified/ohlcv/by_symbol/SIPD.csv",
@@ -1537,9 +1481,9 @@
   {
    "src": "verified/ohlcv/by_symbol/SKBBL.csv",
    "dst": "dataset_parquet/verified/ohlcv/by_symbol/SKBBL.parquet",
-   "rows": 2376,
-   "sha256": "5eb5f40b5d57742a5b52708663f07a48fa8e4cdaa4855f952922019a2f2f5359",
-   "bytes": 67179
+   "rows": 2200,
+   "sha256": "ef0ecd1d938922215f47210d6aceb500c843dfd10233377c5cf597b04d36c9c1",
+   "bytes": 63624
   },
   {
    "src": "verified/ohlcv/by_symbol/SKHEL.csv",
@@ -1558,9 +1502,9 @@
   {
    "src": "verified/ohlcv/by_symbol/SLBBL.csv",
    "dst": "dataset_parquet/verified/ohlcv/by_symbol/SLBBL.parquet",
-   "rows": 2315,
-   "sha256": "bde0ff504fe66c5e8a7400c9e001be2052f0cb161b1cc1bf4e0e104ca3605fa6",
-   "bytes": 66714
+   "rows": 2225,
+   "sha256": "f4b66dd39445a9532d2edd3860d631e2ea78f0cf6fa03b39fe6f7b87b1fbab05",
+   "bytes": 64672
   },
   {
    "src": "verified/ohlcv/by_symbol/SLBSL.csv",
@@ -1843,27 +1787,6 @@
    "bytes": 13258
   },
   {
-   "src": "verified/ohlcv/daily/ohlcv_verified_2012.csv",
-   "dst": "dataset_parquet/verified/ohlcv/daily/ohlcv_verified_2012.parquet",
-   "rows": 191,
-   "sha256": "13109e5dced7130ad9e2f4cb927ddeb66f8432631dd41c301b649953ca3842da",
-   "bytes": 8146
-  },
-  {
-   "src": "verified/ohlcv/daily/ohlcv_verified_2013.csv",
-   "dst": "dataset_parquet/verified/ohlcv/daily/ohlcv_verified_2013.parquet",
-   "rows": 450,
-   "sha256": "f6a19beb779c9c7a2a1340ad12e520c0978edded1eae6db9bfce212ccf2fc041",
-   "bytes": 13770
-  },
-  {
-   "src": "verified/ohlcv/daily/ohlcv_verified_2014.csv",
-   "dst": "dataset_parquet/verified/ohlcv/daily/ohlcv_verified_2014.parquet",
-   "rows": 1084,
-   "sha256": "29f9973fd8889bcb3e413b83d6017b0edd15872f5981e0ec740a84be45419de5",
-   "bytes": 25507
-  },
-  {
    "src": "verified/ohlcv/daily/ohlcv_verified_2015.csv",
    "dst": "dataset_parquet/verified/ohlcv/daily/ohlcv_verified_2015.parquet",
    "rows": 1446,
@@ -1950,16 +1873,16 @@
   {
    "src": "verified/ohlcv/monthly/ohlcv_monthly.csv",
    "dst": "dataset_parquet/verified/ohlcv/monthly/ohlcv_monthly.parquet",
-   "rows": 13272,
-   "sha256": "712dac85638d571df5a242113101877c7f68937dd2d9c10cdaa877eaa68941da",
-   "bytes": 278296
+   "rows": 13076,
+   "sha256": "8bf259190832217957ea4fd97fc5ccd7b80654bf657bf02f90695273fdbcf4b7",
+   "bytes": 274551
   },
   {
    "src": "verified/ohlcv/weekly/ohlcv_weekly.csv",
    "dst": "dataset_parquet/verified/ohlcv/weekly/ohlcv_weekly.parquet",
-   "rows": 53851,
-   "sha256": "f74ae06ee554409adacebaf8ee45cae53877331ffd82b9abd99e87f97b0762d0",
-   "bytes": 937503
+   "rows": 53192,
+   "sha256": "07826b9a47c5666d40e9c235a3b044d6687e891360ad5deeb5d50837b519388b",
+   "bytes": 927152
   },
   {
    "src": "verified/sector/sector_data_daily.csv",
@@ -1971,25 +1894,25 @@
   {
    "src": "verified/sector/sector_history.csv",
    "dst": "dataset_parquet/verified/sector/sector_history.parquet",
-   "rows": 64066,
-   "sha256": "77500c0da6ef0a0b3627a190960a62052933ee0661b5c17e1211bb52bbb1e1f2",
-   "bytes": 1915007
+   "rows": 55152,
+   "sha256": "08eed764b04bb789db5bf0c248f34195d1c92568a3e73e7f792e1f42d1037f9b",
+   "bytes": 1716074
   },
   {
    "src": "verified/sector/sector_rotation_monthly.csv",
    "dst": "dataset_parquet/verified/sector/sector_rotation_monthly.parquet",
-   "rows": 3413,
-   "sha256": "d58c191a0a56a956bfdf35b88f087379d04ca0350dddedaff0cc78c1142f3161",
-   "bytes": 27226
+   "rows": 2947,
+   "sha256": "ff44edda4ba1bf131c82f84b84b9cd6060e0bae53ce5ca25e9d9e36832c95d0d",
+   "bytes": 24107
   },
   {
    "src": "verified/sector/sector_rotation_weekly.csv",
    "dst": "dataset_parquet/verified/sector/sector_rotation_weekly.parquet",
-   "rows": 14486,
-   "sha256": "c6a7801d1aa3aec429bf1c61d4471b783873e9566460b3ef0d95b365d9cecbe5",
-   "bytes": 96381
+   "rows": 12477,
+   "sha256": "c986305780d56768db00504f1aa3e84e3615fb17421b1f52df9aff6eb912150b",
+   "bytes": 83846
   }
  ],
  "errors": [],
- "note": "broker_weekly_summary required sample_size=-1 (broker_number D01 beyond default sample)"
+ "note": "Regenerated 2026-12-02 post 2011-2014 purge: entries reflect parquet files present on disk; src null where CSV partition was purged."
 }
