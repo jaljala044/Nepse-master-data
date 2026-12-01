@@ -1,0 +1,296 @@
+{
+ "artifact": "p307_verified_value_recovery",
+ "generated": "2026-12-01",
+ "gap_records": 1352,
+ "lineage_check": {
+  "srijan": {
+   "identical_records": 720,
+   "compared": 720
+  },
+  "zeuton": {
+   "identical_records": 721,
+   "compared": 721
+  },
+  "chukul": {
+   "identical_records": 582,
+   "compared": 721
+  }
+ },
+ "batches": [
+  {
+   "batch": 0,
+   "records": 14,
+   "records_with_corrections": 14,
+   "correction_requests": 14,
+   "field_status_counts": {
+    "open:CORRECTED": 4,
+    "high:CORRECTED": 14,
+    "low:CORRECTED": 14,
+    "close:CORRECTED": 14,
+    "volume:CORRECTED": 14,
+    "turnover:UNRESOLVED_SINGLE_SOURCE": 6,
+    "txn_count:UNRESOLVED_SINGLE_SOURCE": 14,
+    "open:UNRESOLVED_SINGLE_SOURCE": 10,
+    "turnover:CORRECTED": 8
+   }
+  },
+  {
+   "batch": 1,
+   "records": 100,
+   "records_with_corrections": 100,
+   "correction_requests": 100,
+   "field_status_counts": {
+    "open:CORRECTED": 100,
+    "high:CORRECTED": 100,
+    "low:CORRECTED": 100,
+    "close:CORRECTED": 100,
+    "volume:CORRECTED": 100,
+    "turnover:CORRECTED": 96,
+    "txn_count:UNRESOLVED_SINGLE_SOURCE": 100,
+    "turnover:UNRESOLVED_SINGLE_SOURCE": 4
+   }
+  },
+  {
+   "batch": 2,
+   "records": 100,
+   "records_with_corrections": 100,
+   "correction_requests": 100,
+   "field_status_counts": {
+    "open:CORRECTED": 100,
+    "high:CORRECTED": 100,
+    "low:CORRECTED": 100,
+    "close:CORRECTED": 99,
+    "volume:CORRECTED": 100,
+    "turnover:CORRECTED": 100,
+    "txn_count:UNRESOLVED_SINGLE_SOURCE": 100,
+    "close:UNRESOLVED_SINGLE_SOURCE": 1
+   }
+  },
+  {
+   "batch": 3,
+   "records": 100,
+   "records_with_corrections": 100,
+   "correction_requests": 100,
+   "field_status_counts": {
+    "open:CORRECTED": 100,
+    "high:CORRECTED": 100,
+    "low:CORRECTED": 100,
+    "close:CORRECTED": 97,
+    "volume:CORRECTED": 100,
+    "turnover:CORRECTED": 100,
+    "txn_count:UNRESOLVED_SINGLE_SOURCE": 100,
+    "close:UNRESOLVED_SINGLE_SOURCE": 3
+   }
+  },
+  {
+   "batch": 4,
+   "records": 100,
+   "records_with_corrections": 100,
+   "correction_requests": 100,
+   "field_status_counts": {
+    "open:CORRECTED": 82,
+    "high:CORRECTED": 100,
+    "low:CORRECTED": 100,
+    "close:CORRECTED": 90,
+    "volume:CORRECTED": 100,
+    "turnover:CORRECTED": 95,
+    "txn_count:UNRESOLVED_SINGLE_SOURCE": 100,
+    "open:UNRESOLVED_SINGLE_SOURCE": 18,
+    "close:UNRESOLVED_SINGLE_SOURCE": 10,
+    "turnover:UNRESOLVED_SINGLE_SOURCE": 5
+   }
+  },
+  {
+   "batch": 5,
+   "records": 100,
+   "records_with_corrections": 100,
+   "correction_requests": 100,
+   "field_status_counts": {
+    "open:UNRESOLVED_SINGLE_SOURCE": 36,
+    "high:CORRECTED": 100,
+    "low:CORRECTED": 100,
+    "close:UNRESOLVED_SINGLE_SOURCE": 20,
+    "volume:CORRECTED": 100,
+    "turnover:CORRECTED": 100,
+    "txn_count:UNRESOLVED_SINGLE_SOURCE": 100,
+    "close:CORRECTED": 80,
+    "open:CORRECTED": 64
+   }
+  },
+  {
+   "batch": 6,
+   "records": 100,
+   "records_with_corrections": 100,
+   "correction_requests": 100,
+   "field_status_counts": {
+    "open:CORRECTED": 81,
+    "high:CORRECTED": 100,
+    "low:CORRECTED": 100,
+    "close:CORRECTED": 84,
+    "volume:CORRECTED": 100,
+    "turnover:CORRECTED": 92,
+    "txn_count:UNRESOLVED_SINGLE_SOURCE": 100,
+    "close:UNRESOLVED_SINGLE_SOURCE": 16,
+    "turnover:UNRESOLVED_SINGLE_SOURCE": 8,
+    "open:UNRESOLVED_SINGLE_SOURCE": 19
+   }
+  },
+  {
+   "batch": 7,
+   "records": 100,
+   "records_with_corrections": 100,
+   "correction_requests": 100,
+   "field_status_counts": {
+    "open:CORRECTED": 78,
+    "high:CORRECTED": 100,
+    "low:CORRECTED": 100,
+    "close:CORRECTED": 79,
+    "volume:CORRECTED": 100,
+    "turnover:CORRECTED": 87,
+    "txn_count:UNRESOLVED_SINGLE_SOURCE": 100,
+    "open:UNRESOLVED_SINGLE_SOURCE": 22,
+    "close:UNRESOLVED_SINGLE_SOURCE": 21,
+    "turnover:UNRESOLVED_SINGLE_SOURCE": 13
+   }
+  },
+  {
+   "batch": 8,
+   "records": 100,
+   "records_with_corrections": 100,
+   "correction_requests": 100,
+   "field_status_counts": {
+    "open:CORRECTED": 98,
+    "high:CORRECTED": 100,
+    "low:CORRECTED": 100,
+    "close:CORRECTED": 99,
+    "volume:CORRECTED": 100,
+    "turnover:CORRECTED": 89,
+    "txn_count:UNRESOLVED_SINGLE_SOURCE": 100,
+    "turnover:UNRESOLVED_SINGLE_SOURCE": 11,
+    "open:UNRESOLVED_SINGLE_SOURCE": 2,
+    "close:UNRESOLVED_SINGLE_SOURCE": 1
+   }
+  },
+  {
+   "batch": 9,
+   "records": 100,
+   "records_with_corrections": 100,
+   "correction_requests": 100,
+   "field_status_counts": {
+    "open:CORRECTED": 84,
+    "high:CORRECTED": 100,
+    "low:CORRECTED": 100,
+    "close:CORRECTED": 86,
+    "volume:CORRECTED": 100,
+    "turnover:CORRECTED": 88,
+    "txn_count:UNRESOLVED_SINGLE_SOURCE": 100,
+    "turnover:UNRESOLVED_SINGLE_SOURCE": 12,
+    "open:UNRESOLVED_SINGLE_SOURCE": 16,
+    "close:UNRESOLVED_SINGLE_SOURCE": 14
+   }
+  },
+  {
+   "batch": 10,
+   "records": 100,
+   "records_with_corrections": 100,
+   "correction_requests": 100,
+   "field_status_counts": {
+    "open:CORRECTED": 89,
+    "high:CORRECTED": 100,
+    "low:CORRECTED": 100,
+    "close:CORRECTED": 94,
+    "volume:CORRECTED": 100,
+    "turnover:CORRECTED": 78,
+    "txn_count:UNRESOLVED_SINGLE_SOURCE": 100,
+    "turnover:UNRESOLVED_SINGLE_SOURCE": 22,
+    "open:UNRESOLVED_SINGLE_SOURCE": 11,
+    "close:UNRESOLVED_SINGLE_SOURCE": 6
+   }
+  },
+  {
+   "batch": 11,
+   "records": 100,
+   "records_with_corrections": 100,
+   "correction_requests": 100,
+   "field_status_counts": {
+    "open:CORRECTED": 94,
+    "high:CORRECTED": 100,
+    "low:CORRECTED": 100,
+    "close:CORRECTED": 96,
+    "volume:CORRECTED": 100,
+    "turnover:CORRECTED": 87,
+    "txn_count:UNRESOLVED_SINGLE_SOURCE": 100,
+    "turnover:UNRESOLVED_SINGLE_SOURCE": 13,
+    "open:UNRESOLVED_SINGLE_SOURCE": 6,
+    "close:UNRESOLVED_SINGLE_SOURCE": 4
+   }
+  },
+  {
+   "batch": 12,
+   "records": 100,
+   "records_with_corrections": 100,
+   "correction_requests": 100,
+   "field_status_counts": {
+    "open:CORRECTED": 97,
+    "high:CORRECTED": 100,
+    "low:CORRECTED": 100,
+    "close:CORRECTED": 99,
+    "volume:CORRECTED": 100,
+    "turnover:CORRECTED": 72,
+    "txn_count:UNRESOLVED_SINGLE_SOURCE": 100,
+    "open:UNRESOLVED_SINGLE_SOURCE": 3,
+    "turnover:UNRESOLVED_SINGLE_SOURCE": 28,
+    "close:UNRESOLVED_SINGLE_SOURCE": 1
+   }
+  },
+  {
+   "batch": 13,
+   "records": 100,
+   "records_with_corrections": 100,
+   "correction_requests": 100,
+   "field_status_counts": {
+    "open:CORRECTED": 20,
+    "high:CORRECTED": 100,
+    "low:CORRECTED": 100,
+    "close:CORRECTED": 40,
+    "volume:CORRECTED": 100,
+    "turnover:UNRESOLVED_SINGLE_SOURCE": 8,
+    "txn_count:UNRESOLVED_SINGLE_SOURCE": 100,
+    "turnover:CORRECTED": 92,
+    "open:UNRESOLVED_SINGLE_SOURCE": 80,
+    "close:UNRESOLVED_SINGLE_SOURCE": 60
+   }
+  },
+  {
+   "batch": 14,
+   "records": 38,
+   "records_with_corrections": 38,
+   "correction_requests": 38,
+   "field_status_counts": {
+    "open:UNRESOLVED_SINGLE_SOURCE": 35,
+    "high:CORRECTED": 38,
+    "low:CORRECTED": 38,
+    "close:UNRESOLVED_SINGLE_SOURCE": 22,
+    "volume:CORRECTED": 38,
+    "turnover:CORRECTED": 38,
+    "txn_count:UNRESOLVED_SINGLE_SOURCE": 38,
+    "close:CORRECTED": 16,
+    "open:CORRECTED": 3
+   }
+  }
+ ],
+ "source_file_hashes": {
+  "chukul_2015": {
+   "path": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv",
+   "sha256": "4772e6357e14961320a00b18e0c3636956f3aedd3be48ef9d1c9f93999405862"
+  },
+  "chukul_2016": {
+   "path": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+   "sha256": "31a4203c3edc2403d4544ea131a875f771dcc7a429eed14bd2b1db945287741d"
+  },
+  "zeuton": {
+   "path": "data/staging/zeuton/nepse_prices.csv",
+   "sha256": "a1687aa46e29be7e2901fa932e4c7a59d79aa2e08e8e7cd200bdae42d17ace38"
+  }
+ }
+}
