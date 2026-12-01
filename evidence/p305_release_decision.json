@@ -1,0 +1,35 @@
+{
+ "task": "P305",
+ "generated": "2026-12-01",
+ "eligible_fields": {
+  "high_low_volume_turnover_txn_count": "ELIGIBLE_RESEARCH for all recon dates (order-independent)",
+  "open_close": "ELIGIBLE only for 129600 VERIFIED_CHRONOLOGY symbol-rows; HOLD for 431665 FILE_ORDER_ONLY/MIXED_ORDER"
+ },
+ "coverage": {
+  "expected_sessions": 3576,
+  "recon_dates": 2644,
+  "missing_sessions": 941,
+  "missing_with_floorsheet_source": 172,
+  "missing_daily_only": 769
+ },
+ "ca_readiness": "NOT_READY \u2014 0 ex-dates extracted; 80 suspects ledgered; 18 unresolved",
+ "broker_readiness": "SNAPSHOT_ONLY \u2014 49 SEBON brokers parsed; no code mapping, no effective dates",
+ "source_independence": "chukul only independent lineage; kaggle/rajeevpaudel/hf mirrors-or-unproven",
+ "tests": {
+  "local": "test_p296 6/6 + test_p304 10/10 PASS",
+  "hosted_ci": "UNVERIFIED \u2014 not checked"
+ },
+ "independent_review": "P260-262 external reviews absent \u2014 UNVERIFIED",
+ "blockers": [
+  "431665 open/close rows chronology-unresolved",
+  "941 missing sessions (172 recon-skips to investigate)",
+  "CA ex-dates absent",
+  "broker code mapping absent",
+  "release-gate signature absent"
+ ],
+ "decision": "PARTIAL_RESEARCH_ONLY",
+ "admitted_records": 0,
+ "production_activation": false,
+ "training_eligibility": false,
+ "backtest_eligibility": false
+}
