@@ -1,0 +1,146 @@
+{
+ "admitted_records": 0,
+ "artifact": "p267_local_archive_candidates",
+ "decision_counts": {
+  "CALENDAR_CONFLICT": 0,
+  "NOT_FOUND": 7,
+  "NO_TRADE_SUPPORTED": 0,
+  "PARTIAL": 0,
+  "QUARANTINE": 0,
+  "RECOVERED": 6
+ },
+ "generated_at": "2026-12-01T18:11:46+00:00",
+ "per_date": {
+  "2015-02-18": {
+   "calendar_status": "verified_open",
+   "decision": "RECOVERED",
+   "gap_id": "P266-SES-2015-02-18",
+   "n_candidates": 256,
+   "need": "ohlcv",
+   "reason": "200 valid ohlcv candidate(s) (100 distinct payloads), 153 symbols, best file 151 rows; floorsheet-crosscheck 148/150 symbols (99%)"
+  },
+  "2015-02-26": {
+   "calendar_status": "verified_open",
+   "decision": "RECOVERED",
+   "gap_id": "P266-SES-2015-02-26",
+   "n_candidates": 396,
+   "need": "ohlcv",
+   "reason": "340 valid ohlcv candidate(s) (149 distinct payloads), 136 symbols, best file 135 rows; floorsheet-crosscheck 133/134 symbols (99%)"
+  },
+  "2015-05-25": {
+   "calendar_status": "verified_open",
+   "decision": "RECOVERED",
+   "gap_id": "P266-SES-2015-05-25",
+   "n_candidates": 260,
+   "need": "ohlcv",
+   "reason": "204 valid ohlcv candidate(s) (86 distinct payloads), 48 symbols, best file 48 rows; floorsheet-crosscheck 47/49 symbols (96%)"
+  },
+  "2015-06-01": {
+   "calendar_status": "verified_open",
+   "decision": "NOT_FOUND",
+   "gap_id": "P266-FS-2015-06-01",
+   "n_candidates": 408,
+   "need": "floorsheet",
+   "reason": "floorsheet file(s) present but contain zero records (2 empty); other artifacts: floorsheet,index,ohlcv,other"
+  },
+  "2015-07-26": {
+   "calendar_status": "verified_open",
+   "decision": "RECOVERED",
+   "gap_id": "P266-SES-2015-07-26",
+   "n_candidates": 498,
+   "need": "ohlcv",
+   "reason": "446 valid ohlcv candidate(s) (186 distinct payloads), 115 symbols, best file 114 rows; floorsheet-crosscheck 111/111 symbols (100%)"
+  },
+  "2015-12-06": {
+   "calendar_status": "verified_open",
+   "decision": "RECOVERED",
+   "gap_id": "P266-SES-2015-12-06",
+   "n_candidates": 234,
+   "need": "ohlcv",
+   "reason": "178 valid ohlcv candidate(s) (89 distinct payloads), 116 symbols, best file 115 rows; floorsheet-crosscheck 112/112 symbols (100%)"
+  },
+  "2015-12-27": {
+   "calendar_status": "verified_open",
+   "decision": "RECOVERED",
+   "gap_id": "P266-SES-2015-12-27",
+   "n_candidates": 250,
+   "need": "ohlcv",
+   "reason": "190 valid ohlcv candidate(s) (95 distinct payloads), 127 symbols, best file 124 rows; floorsheet-crosscheck 121/123 symbols (98%)"
+  },
+  "2016-02-21": {
+   "calendar_status": "verified_open",
+   "decision": "NOT_FOUND",
+   "gap_id": "P266-FS-2016-02-21",
+   "n_candidates": 510,
+   "need": "floorsheet",
+   "reason": "floorsheet file(s) present but contain zero records (2 empty); other artifacts: floorsheet,index,ohlcv,other"
+  },
+  "2016-04-05": {
+   "calendar_status": "verified_open",
+   "decision": "NOT_FOUND",
+   "gap_id": "P266-FS-2016-04-05",
+   "n_candidates": 558,
+   "need": "floorsheet",
+   "reason": "floorsheet file(s) present but contain zero records (2 empty); other artifacts: floorsheet,index,ohlcv,other"
+  },
+  "2016-08-08": {
+   "calendar_status": "verified_open",
+   "decision": "NOT_FOUND",
+   "gap_id": "P266-FS-2016-08-08",
+   "n_candidates": 614,
+   "need": "floorsheet",
+   "reason": "floorsheet file(s) present but contain zero records (2 empty); other artifacts: floorsheet,index,ohlcv,other"
+  },
+  "2016-08-09": {
+   "calendar_status": "verified_open",
+   "decision": "NOT_FOUND",
+   "gap_id": "P266-FS-2016-08-09",
+   "n_candidates": 484,
+   "need": "floorsheet",
+   "reason": "floorsheet file(s) present but contain zero records (2 empty); other artifacts: floorsheet,index,ohlcv,other"
+  },
+  "2016-08-10": {
+   "calendar_status": "verified_open",
+   "decision": "NOT_FOUND",
+   "gap_id": "P266-FS-2016-08-10",
+   "n_candidates": 662,
+   "need": "floorsheet",
+   "reason": "floorsheet file(s) present but contain zero records (2 empty); other artifacts: floorsheet,index,ohlcv,other"
+  },
+  "2016-11-30": {
+   "calendar_status": "verified_open",
+   "decision": "NOT_FOUND",
+   "gap_id": "P266-FS-2016-11-30",
+   "n_candidates": 632,
+   "need": "floorsheet",
+   "reason": "floorsheet file(s) present but contain zero records (2 empty); other artifacts: floorsheet,index,ohlcv,other"
+  }
+ },
+ "scope_dates": [
+  "2015-06-01",
+  "2016-02-21",
+  "2016-04-05",
+  "2016-08-08",
+  "2016-08-09",
+  "2016-08-10",
+  "2016-11-30",
+  "2015-02-18",
+  "2015-02-26",
+  "2015-05-25",
+  "2015-07-26",
+  "2015-12-06",
+  "2015-12-27"
+ ],
+ "staging_roots": [
+  "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging",
+  "/private/tmp/nepse-p131-pr/data/staging",
+  "/Users/mac/Desktop/nepse-master-data/data/staging"
+ ],
+ "stats": {
+  "files_content_hit": 858,
+  "files_name_hit": 102,
+  "files_scanned": 45046,
+  "skipped_compressed": 0,
+  "skipped_oversize": 0
+ }
+}
