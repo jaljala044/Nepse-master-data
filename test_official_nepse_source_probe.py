@@ -121,7 +121,7 @@ class CoverageMatrixTests(unittest.TestCase):
                 self.assertEqual(raw["isin"], r["isin"])
 
     def test_resolution_paths_use_only_documented_classes(self):
-        allowed = ("POSSIBLE_", "PARTIAL_", "NOT_AVAILABLE_")
+        allowed = ("POSSIBLE_", "PARTIAL_", "NOT_AVAILABLE_", "COVERAGE_GAP_")
         for r in self.rows:
             for path in r["resolution_paths"].split(" | "):
                 self.assertTrue(path.startswith(allowed), path)

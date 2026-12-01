@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import re
 import sys
@@ -36,6 +37,18 @@ from urllib.parse import urljoin, urlparse
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+
+
+def _load_attestation_module():
+    """P154: load the sibling attestation tool for assemble-time verify."""
+    p = Path(__file__).resolve().parent / "p154_capture_attestation.py"
+    spec = importlib.util.spec_from_file_location("p154_attestation", p)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+_p154 = _load_attestation_module()
 
 OFFICIAL_HOSTS = {
     "nepalstock.com.np", "www.nepalstock.com.np", "newweb.nepalstock.com",
@@ -349,6 +362,30 @@ def cmd_assemble(args) -> int:
                     print(f"ERROR: fragment {fp.name} official claim lacks "
                           f"request_url/final_url provenance")
                     return 1
+            # P154: fetch-time attestation. A sibling .attest.json must
+            # verify against the operator-held key — a present-but-invalid
+            # or unverifiable attestation rejects the whole assemble.
+            # Absent attestation is allowed but flagged DECLARED_UNATTESTED
+            # so pre-P154 captures (e.g. Agent-4 NEPSE/CDSC) stay compatible
+            # without ever being upgraded to verified authenticity.
+            attest_file = _p154.attest_path(fp)
+            attestation_status = "DECLARED_UNATTESTED"
+            attestation_sha = None
+            if attest_file.is_file():
+                try:
+                    key = _p154.load_key(getattr(args, "attest_key_file", None))
+                except _p154.AttestationError as e:
+                    print(f"ERROR: fragment {fp.name} has attestation but "
+                          f"key unavailable: {e}")
+                    return 1
+                problems = _p154.verify_attestation(fp, attest_file, key)
+                if problems:
+                    print(f"ERROR: fragment {fp.name} attestation INVALID: "
+                          + "; ".join(problems))
+                    return 1
+                attestation_status = "VERIFIED"
+                attestation_sha = hashlib.sha256(
+                    attest_file.read_bytes()).hexdigest()
             if not rec.get("raw_path"):
                 print(f"ERROR: fragment {fp.name} has no raw artifact")
                 return 1
@@ -381,6 +418,8 @@ def cmd_assemble(args) -> int:
                 "security_id": rec.get("security_id"),
                 "isin": rec.get("isin"),
                 "effective_date": rec.get("effective_date"),
+                "attestation_status": attestation_status,
+                "attestation_sha256": attestation_sha,
                 "notes": (f"p150 fetch: request={rec.get('request_url')} "
                           f"final={rec.get('final_url')} "
                           f"redirects={rec.get('redirects')} "
@@ -426,6 +465,9 @@ def main() -> int:
     pa = sub.add_parser("assemble")
     pa.add_argument("--fragments", nargs="+", required=True)
     pa.add_argument("--manifest-out", required=True)
+    pa.add_argument("--attest-key-file", default=None,
+                    help="P154: key file (outside repo) or env "
+                         "NEPSE_CAPTURE_KEY to verify fragment attestations")
     pa.set_defaults(fn=cmd_assemble)
     args = ap.parse_args()
     return args.fn(args)

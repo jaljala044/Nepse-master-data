@@ -64,7 +64,9 @@ REQUIRED_FIELDS = [
 ALLOWED_FIELDS = set(REQUIRED_FIELDS) | {
     "parsed_path", "security_id", "isin", "symbol",
     "effective_date", "document_kind", "notes",
+    "attestation_status", "attestation_sha256",
 }
+ATTESTATION_STATUSES = {"VERIFIED", "DECLARED_UNATTESTED"}
 AUTHORITIES = {"official", "secondary", "synthetic"}
 DOC_KINDS = {
     "security_classification", "listing_notice", "trading_commencement",
@@ -396,6 +398,17 @@ def validate_manifest(manifest: dict, base_dir: Path,
                         errors.append(f"{tag}: parsed_path escapes manifest directory")
                 except (OSError, RuntimeError):
                     errors.append(f"{tag}: parsed_path unresolvable")
+        # P154: attestation fields are informational provenance only —
+        # intake cannot verify HMAC signatures, so VERIFIED never upgrades
+        # authority; it is recorded verbatim for reviewer audit.
+        ats = cap.get("attestation_status")
+        if ats is not None and ats not in ATTESTATION_STATUSES:
+            errors.append(f"{tag}: attestation_status must be one of "
+                          f"{sorted(ATTESTATION_STATUSES)}")
+        atsh = cap.get("attestation_sha256")
+        if atsh is not None and not (isinstance(atsh, str)
+                                     and HEX64.match(atsh)):
+            errors.append(f"{tag}: attestation_sha256 must be 64 hex chars")
         dk = cap.get("document_kind")
         if dk is not None:
             if dk not in DOC_KINDS:
