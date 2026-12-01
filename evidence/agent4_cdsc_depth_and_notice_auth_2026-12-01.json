@@ -1,0 +1,97 @@
+{
+  "artifact": "agent4_cdsc_depth_and_notice_auth",
+  "generated_at": "2026-12-01T06:07:46.017794+00:00",
+  "admitted_records": 0,
+  "cdsc": {
+    "authority": "Central Depository System & Clearing Ltd (CDSC), Nepal",
+    "host": "cdsc.com.np (apex; www.cdsc.com.np connect-timeouts)",
+    "captures_dir": "evidence/captures/cdsc_2026-12-01/",
+    "pages": [
+      {
+        "url": "https://cdsc.com.np/",
+        "status": 200,
+        "note": "portal"
+      },
+      {
+        "url": "https://cdsc.com.np/circulars",
+        "status": 200,
+        "rows": 34,
+        "pdf_links": 33,
+        "bs_date_range": "2071-10-15..2082-12-22",
+        "content": "operational procedures only: fees, demat, client mapping, corporate-action PROCEDURES (not per-company events), death/BO-BO transfer"
+      },
+      {
+        "url": "https://cdsc.com.np/circularCM",
+        "status": 200,
+        "rows": 6,
+        "note": "capital-market member circulars (PAN etc.)"
+      },
+      {
+        "url": "https://cdsc.com.np/circularDP",
+        "status": 200,
+        "rows": 8,
+        "note": "DP-facing circulars (eKYC)"
+      },
+      {
+        "url": "https://cdsc.com.np/circularRTA",
+        "status": 200,
+        "rows": 5,
+        "note": "RTA circulars incl. 'merged/acquired companies unified trading' 2078-03-21 (~2021-06-30 AD) and 'bonus/right shares after BO-to-BO' 2079-04-23; PDFs are image-scanned (no text layer)"
+      },
+      {
+        "url": "https://cdsc.com.np/circularbank",
+        "status": 200,
+        "rows": 1
+      },
+      {
+        "url": "https://cdsc.com.np/Home/pressrelease",
+        "status": 200,
+        "rows": 51,
+        "pdf_links": 50,
+        "note": "public-relations releases (Global Money Week etc.), BS 2075-2082; /pressrelease 302-redirects here"
+      },
+      {
+        "url": "https://cdsc.com.np/BondandDebenture",
+        "status": 200,
+        "rows": 83,
+        "note": "debt instruments only (debentures/agri bonds) with ISIN, RTA, amounts — no equity lifecycle"
+      },
+      {
+        "url": "https://cdsc.com.np/ipolist",
+        "status": 200,
+        "rows": 6,
+        "note": "current IPO issues only (AEL, KPLL, NABILGF as of 2026-12-01); zero cohort symbols"
+      },
+      {
+        "url": "https://cdsc.com.np/tmpannualevent",
+        "status": 200,
+        "note": "CDSC internal events — irrelevant"
+      },
+      {
+        "url": "https://cdsc.com.np/cdsgallery",
+        "status": 200,
+        "note": "photo gallery — irrelevant"
+      },
+      {
+        "url": "https://iporesult.cdsc.com.np/",
+        "status": 200,
+        "note": "WAF 'Request Rejected' for curl UA; browser-grade headers may be required"
+      }
+    ],
+    "pdf_captured": {
+      "file": "rta_merger_2078-03-21.pdf",
+      "sha256": "da391579a1e0a6a8089d631090af53ce3090da4777ef6c83e8b54cbbfc5cc8c0",
+      "bytes": 329862,
+      "note": "CDSC circularRTA merger/acquisition unified-trading procedure circular; image-scanned PDF (no text layer)"
+    },
+    "depth_verdict": "SHALLOW_FOR_EQUITY_LIFECYCLE: no public per-company listing dates, ISIN assignments/changes, symbol/name changes, or per-security merger/restructuring records found in CDSC public lists as of 2026-12-01. Circulars are member-facing PROCEDURES (incl. corporate-action and merger-unified-trading procedures), press releases are PR, IPO list is current-window only, bond table is debt-only. Image-scanned PDFs cannot be text-verified for embedded company lists without OCR — residual uncertainty documented, not assumed empty.",
+    "resolves_for_77_cohort": "NONE_DIRECTLY — no per-symbol records; POSSIBLE_* paths in the 2026-12-01 matrix are downgraded to COVERAGE_GAP"
+  },
+  "nepse_notice_auth": {
+    "endpoint": "https://www.nepalstock.com/api/web/notice/all?page=N (SPA-discovered; bare /api/web/notice/ also 401)",
+    "finding": "HTTP 401 'WARNING: UNAUTHORIZED ACCESS' persists with browser UA. The www.nepalstock.com Angular SPA uses OAuth bearer tokens (oAuthTokenService refresh flow, Authorization header) — this is a USER-AUTHENTICATED app, distinct from the anonymous-token nepalstock.com.np API. The anonymous Salter flow does NOT legitimately apply: token endpoint lives on nepalstock.com.np and www.nepalstock.com expects user session tokens.",
+    "legitimate_access": "requires authorized user credentials — NOT held and NOT to be fabricated/bypassed",
+    "alternative": "nepalstock.com.np /api/nots/news/notice/all serves NEPSE member notices (219 items) without auth but covers broker/member notices, not listing circulars",
+    "status": "BLOCKED_AUTH — no anonymous path identified"
+  }
+}
