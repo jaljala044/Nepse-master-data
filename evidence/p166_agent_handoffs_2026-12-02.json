@@ -1,0 +1,953 @@
+{
+ "admitted_records": 0,
+ "agent1_gate_interface": {
+  "admission_path": "tools/release_gate.py apply-records",
+  "binding": "P159 record keys [security_id, trade_date, price_basis] + record_sha256 + per-record approval bound to evidence_sha256; verified against release_gate.record_sha256 semantics",
+  "contract": "p150.approval.v1",
+  "note": "Agent-1 OHLCV correction values are NOT modified by this tool; his requests enter the existing P159 path unchanged. Agent-6 candidates are not independently promoted.",
+  "status": "VERIFIED",
+  "verification": {
+   "approval_contract": "p150.approval.v1",
+   "artifact": "/tmp/p314req.json",
+   "artifact_kind": "p314_acceptance_requests",
+   "artifact_sha256": "45559aa07d259bb1ecf1da57d4fd1db64f2822a74bfbd4d51cc542d598a36049",
+   "bindings_checked": 1352,
+   "bindings_missing": 0,
+   "method": "recomputed release_gate.record_sha256(key) for every release_gate_binding and compared to the bound value",
+   "methodology_version": "p314_acceptance_v1",
+   "mismatch_count": 0,
+   "record_sha256_mismatches": [],
+   "requests_total": 1352,
+   "verified": true
+  }
+ },
+ "agent2_admission_states": {
+  "policy": "Unresolved identity records restrict ONLY the affected securities/fields; unrelated application features and validated datasets are unaffected.",
+  "records": [
+   {
+    "admission_state": "DEPENDENCY_BLOCKED",
+    "approval_state": "NO_REQUEST_EXISTS",
+    "feature_eligibility": {
+     "lifecycle": "blocked_until_evidence",
+     "listing_dates": "blocked_no_direct_evidence"
+    },
+    "field": "listing_trading_date_candidate",
+    "request_id": null,
+    "restrictions": [
+     "no P165 review request exists \u2014 candidate rests on classification-capture metadata only, lacks document-level direct evidence"
+    ],
+    "security_id": null,
+    "symbol": "BPCL"
+   },
+   {
+    "admission_state": "DEPENDENCY_BLOCKED",
+    "approval_state": "NO_REQUEST_EXISTS",
+    "feature_eligibility": {
+     "lifecycle": "blocked_until_evidence",
+     "listing_dates": "blocked_no_direct_evidence"
+    },
+    "field": "listing_trading_date_candidate",
+    "request_id": null,
+    "restrictions": [
+     "no P165 review request exists \u2014 candidate rests on classification-capture metadata only, lacks document-level direct evidence"
+    ],
+    "security_id": null,
+    "symbol": "CBBL"
+   },
+   {
+    "admission_state": "DEPENDENCY_BLOCKED",
+    "approval_state": "NO_REQUEST_EXISTS",
+    "feature_eligibility": {
+     "lifecycle": "blocked_until_evidence",
+     "listing_dates": "blocked_no_direct_evidence"
+    },
+    "field": "listing_trading_date_candidate",
+    "request_id": null,
+    "restrictions": [
+     "no P165 review request exists \u2014 candidate rests on classification-capture metadata only, lacks document-level direct evidence"
+    ],
+    "security_id": null,
+    "symbol": "MNBBL"
+   },
+   {
+    "admission_state": "DEPENDENCY_BLOCKED",
+    "approval_state": "NO_REQUEST_EXISTS",
+    "feature_eligibility": {
+     "lifecycle": "blocked_until_evidence",
+     "listing_dates": "blocked_no_direct_evidence"
+    },
+    "field": "listing_trading_date_candidate",
+    "request_id": null,
+    "restrictions": [
+     "no P165 review request exists \u2014 candidate rests on classification-capture metadata only, lacks document-level direct evidence"
+    ],
+    "security_id": null,
+    "symbol": "SADBL"
+   },
+   {
+    "admission_state": "REVIEW_READY",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "not_applicable",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "blocked_until_approval"
+    },
+    "field": "listing_on_nepse",
+    "request_id": "p165-8c205a6a2e4d5ce7",
+    "restrictions": [],
+    "security_id": "385",
+    "symbol": "ALICL"
+   },
+   {
+    "admission_state": "DEPENDENCY_BLOCKED",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "not_applicable",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "blocked_until_approval"
+    },
+    "field": "share_trading_commencement",
+    "request_id": "p165-4f65e9482dc57b32",
+    "restrictions": [
+     "listing_vs_commencement_semantics_conflict"
+    ],
+    "security_id": "385",
+    "symbol": "ALICL"
+   },
+   {
+    "admission_state": "DEPENDENCY_BLOCKED",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "not_applicable",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "blocked_until_approval"
+    },
+    "field": "successor_share_listing",
+    "request_id": "p165-977a2e617a984c74",
+    "restrictions": [
+     "agent4_corporate_action_evidence_domain"
+    ],
+    "security_id": "134",
+    "symbol": "HBL"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-9c9248e91397f57c",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "195",
+    "symbol": "BNL"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-6a176e7c77f4f3fb",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "164",
+    "symbol": "CBBL"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-2bb92203ca4b7945",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "166",
+    "symbol": "DDBL"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-b1a44a12124a2522",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "137",
+    "symbol": "EBL"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-13fae99122dce52f",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "274",
+    "symbol": "EDBL"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-1610f77e7b524aab",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "263",
+    "symbol": "GMFIL"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-70e7aaf603fc7d63",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "134",
+    "symbol": "HBL"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-67cd90f6677e08a9",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "273",
+    "symbol": "ICFC"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-4233ef57a548e25d",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "186",
+    "symbol": "IGI"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-037f64c2749ef7f0",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "188",
+    "symbol": "LICN"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-d25c7f17f106bb29",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "141",
+    "symbol": "LSL"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-cc6e8dbf86eb6fc5",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "172",
+    "symbol": "NABBC"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-300853b65342564a",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "194",
+    "symbol": "NFS"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-4f65e2cd9cfcf7f7",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "183",
+    "symbol": "NIL"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-0da1778ae1e2dc7a",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "704",
+    "symbol": "NMBMF"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-c0ba3b0dfd658860",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "149",
+    "symbol": "OHL"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-ef7573d77e9ced2f",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "184",
+    "symbol": "PRIN"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-54989f153d560410",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "177",
+    "symbol": "RBCL"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-0f3d9bf6f0186524",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "587",
+    "symbol": "RLFL"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-8cd1cfe4189a83b6",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "472",
+    "symbol": "SADBL"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-3eba2c50feb1a28a",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "185",
+    "symbol": "SALICO"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-e4e3087557f09c5d",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "133",
+    "symbol": "SCB"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-71719514761035cb",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "182",
+    "symbol": "SPIL"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-64a442ebabcf2fc3",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "5982",
+    "symbol": "SRLI"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-f45a958efde0d4db",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "268",
+    "symbol": "SWBBL"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-c0adde555193bc02",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "706",
+    "symbol": "SWMF"
+   },
+   {
+    "admission_state": "EVIDENCE_INCOMPLETE",
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "feature_eligibility": {
+     "isin": "restricted_reference_only",
+     "lifecycle": "blocked_until_approval",
+     "listing_dates": "not_applicable"
+    },
+    "field": "isin",
+    "request_id": "p165-b7b0f671e830f014",
+    "restrictions": [
+     "no_retrospective_identity_assignment",
+     "no_historical_isin_continuity_claim",
+     "reference_use_only_pending_effective_date_evidence"
+    ],
+    "security_id": "219",
+    "symbol": "UNL"
+   }
+  ]
+ },
+ "agent6_identity_references": {
+  "policy": "ISIN references are current-identity only; no historical continuity or retrospective assignment may be derived.",
+  "references": [
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE172A00004",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "195",
+    "symbol": "BNL",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE046A00000",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "164",
+    "symbol": "CBBL",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE110A00004",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "166",
+    "symbol": "DDBL",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE016A00003",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "137",
+    "symbol": "EBL",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE051A00000",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "274",
+    "symbol": "EDBL",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE126A00000",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "263",
+    "symbol": "GMFIL",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE019A00007",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "134",
+    "symbol": "HBL",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE128A00006",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "273",
+    "symbol": "ICFC",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE205A00002",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "186",
+    "symbol": "IGI",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE204A00005",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "188",
+    "symbol": "LICN",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE004A00009",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "141",
+    "symbol": "LSL",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE076A00007",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "172",
+    "symbol": "NABBC",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE144A00003",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "194",
+    "symbol": "NFS",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE207A00008",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "183",
+    "symbol": "NIL",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE266A00004",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "704",
+    "symbol": "NMBMF",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE167A00004",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "149",
+    "symbol": "OHL",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE199A00007",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "184",
+    "symbol": "PRIN",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE213A00006",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "177",
+    "symbol": "RBCL",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE224A00003",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "587",
+    "symbol": "RLFL",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE093A00002",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "472",
+    "symbol": "SADBL",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE214A00004",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "185",
+    "symbol": "SALICO",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE033A00008",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "133",
+    "symbol": "SCB",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE211A00000",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "182",
+    "symbol": "SPIL",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE382A00009",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "5982",
+    "symbol": "SRLI",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE102A00001",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "268",
+    "symbol": "SWBBL",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE262A00003",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "706",
+    "symbol": "SWMF",
+    "usable_for": "current_security_reference_only"
+   },
+   {
+    "approval_state": "PENDING_INDEPENDENT_REVIEW",
+    "isin": "NPE188A00000",
+    "restrictions": [
+     "no_historical_isin_continuity_claim",
+     "no_retrospective_identity_assignment",
+     "effective_date_unknown"
+    ],
+    "security_id": "219",
+    "symbol": "UNL",
+    "usable_for": "current_security_reference_only"
+   }
+  ]
+ },
+ "generated_at": "2026-12-01T21:23:07.214855+00:00",
+ "handoff_version": "p166.v1",
+ "methodology_version": "p166.v1"
+}

@@ -1,0 +1,21 @@
+{
+ "admitted_records": 0,
+ "consumer": "agent8/canonical-release",
+ "generated_at": "2026-12-01T21:23:06.493910+00:00",
+ "interface_version": "p166.v1",
+ "release_admission_view": {
+  "admitted": 0,
+  "domain": "security_identity_lifecycle",
+  "keys": [],
+  "kind": "release_admission",
+  "manifest_version": "p166.manifest.v1",
+  "note": "Empty unless every record carries a verified identity_record_approval. Agent-8's engine consumes release_admission artifacts; this view is the identity-domain projection \u2014 it admits nothing by itself."
+ },
+ "restrictions": [
+  "no canonical admission without verified human approval",
+  "no retrospective ISIN identity assignment",
+  "listing date != trading commencement date",
+  "unresolved identities restrict only affected securities"
+ ],
+ "upstream_contract": "identity_record_approval (HMAC-attested, operator keyring) -> p166 manifest -> this view"
+}
