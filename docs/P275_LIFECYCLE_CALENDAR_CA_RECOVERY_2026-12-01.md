@@ -101,13 +101,35 @@ RBCL promotion preconditions). Separate branch + draft PR; Agent-1 P269 and
 Agents 3/4 concurrent work untouched (no shared files modified).
 
 ## Task 10 — Continuous recovery
-Remaining unowned gaps after this pass:
-- 6 unverified lifecycle rows need pre-2014 floorsheets or NEPSE listing notices
-  (API retention ceiling; news feed starts ~late-2021 per symbol).
-- 16 CA suspects predate the official news feed; zeuton BS-year labels
-  unresolved → need NEPSE archived notices or SEBON filings.
-- GBLBS/GILB/NMBMF microfinance cohort: determine whether CSV floorsheet
-  lineage omits laghubitta symbols (extend P139 analysis to non-HLBSL).
+Executed follow-ups:
+
+1. **Microfinance floorsheet-omission extended (P139 generalization)**.
+   Zeuton OHLCV bars for the conflicting cohort show *real* trading —
+   consecutive verified-session bars with varying OHLC and positive volume
+   (GBLBS ramp 2015-11-25→12-02, GILB 2015-12-22+, NMBMF IPO ramp
+   337→580 over 2015-12-23→31, HLBSL 2015-11-26+). Since the OHLCV lineage
+   is the NEPSE history API and the bars are geometrically valid, the CSV
+   floorsheet lineage demonstrably omitted these laghubitta/microfinance
+   symbols before ~2018 — the P139 defect is **not HLBSL-specific**.
+   Consequence: floorsheet-absence cannot disprove trading for this cohort;
+   GBLBS/GILB/NMBMF stay `unverified` pending an independent tape source
+   (none exists locally for 2015–2018).
+2. **RBCL corroboration strengthened**: zeuton bar 2015-06-22
+   (O=5100 H=5202 C=5202 V=11) exactly matches the floorsheet transaction
+   (11 @ 5202.0) — OHLCV and transaction tape agree on price, qty, date.
+3. **MNBBL**: zeuton bars from 2011-11-03 (below project period) —
+   consistent with floorsheet presence from the 2014-05-05 coverage start;
+   first trade predates all archives → stays `unverified`.
+4. **CA feed-coverage gap confirmed**: NEPSE `application/dividend|agm`
+   endpoints 404 via authenticated client; the 16 pre-2021 suspects have no
+   reachable dated official source locally. Zeuton BS-year clauses remain
+   the only secondary evidence (unconverted per convention).
+
+Remaining unowned gaps (genuine source-access blockers):
+- 6 unverified lifecycle rows need pre-2014 floorsheets or NEPSE listing
+  notices (API retention ceiling).
+- 16 CA suspects predate the official news feed; need NEPSE archived
+  notices or SEBON filings.
 - Upstream correction candidate: scanner-pro calendar 2021-03-07 →
-  `verified_open` (floorsheet-backed), and aabishkar2 label-shift finding
-  re-adjudication for that date.
+  `verified_open` (floorsheet-backed); aabishkar2 label-shift finding for
+  that date superseded.
