@@ -62,3 +62,13 @@ full provenance embedded per batch, readiness now reflects actual imports.
 15 archive-integrity tests + 10 defect-review tests added; 64 intake tests
 total green. Source availability unchanged — credentialed capture still
 required.
+
+## P150 update (2026-12-01)
+
+Public capture adapter implemented (`tools/p150_public_source_capture.py`,
+15 tests). Live probes confirm network-level unreachability, not source
+absence: nepalstock.com.np TLS/HTTP stall, nepse.com.np DNS failure,
+cdsc.com.np connect timeout. Per-source diagnostics + reproduction commands
+in `evidence/p150_public_source_capture_results_2026-12-01.json`. Acquisition
+requires an unrestricted host or GitHub Actions runner; the public API needs
+no credentials. `admitted_records=0`.
