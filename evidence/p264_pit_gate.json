@@ -1,0 +1,20 @@
+{
+ "task": "P264",
+ "generated": "2026-12-01",
+ "recon_dates": 2644,
+ "calendar_issues": [
+  {
+   "date": "2016-09-04",
+   "issue": "not_in_calendar"
+  }
+ ],
+ "issue_count": 1,
+ "timestamp_anomalies": 0,
+ "pit_rules": [
+  "no future-dated bars in verified partition",
+  "chukul UTC->NPT conversion verified",
+  "effective-dated identity required for joins",
+  "CA ex-dates not inferred from fiscal labels"
+ ],
+ "admitted_records": 0
+}
