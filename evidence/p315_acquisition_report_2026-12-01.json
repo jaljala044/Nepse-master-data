@@ -1,0 +1,35 @@
+{
+ "artifact": "p315_acquisition_report",
+ "generated": "2026-12-01",
+ "scope": {
+  "start": "2017-01-01",
+  "sessions_missing_all_bars": 153,
+  "first": "2018-11-06",
+  "last": "2026-06-26"
+ },
+ "acquisition": {
+  "nepse_official_today_price": "BLOCKED_NO_HISTORICAL_DEPTH \u2014 endpoint serves 'today' snapshots only; pinned captures cover 2025-11-27\u21922026-11-27 daily increments, cannot query arbitrary past sessions",
+  "new_downloads": 0,
+  "note": "all 153 sessions already present in staged secondary sources; no duplicate downloads performed"
+ },
+ "staged_source_coverage": {
+  "srijan_sessions": 153,
+  "chukul_sessions": 147,
+  "floorsheet_recon_sessions": 152,
+  "sharesansar_sessions": "Tier-D corroboration only"
+ },
+ "bytes_downloaded": 0,
+ "source_artifacts_hashed": 805,
+ "source_hash_manifest": "evidence/p315_source_hash_manifest_2026-12-01.csv",
+ "records": {
+  "symbol_date_pairs_evaluated": 47438,
+  "recovery_candidates": 35527,
+  "unresolved_pairs": 11911
+ },
+ "field_status_counts": {
+  "UNRESOLVED_SINGLE_SOURCE": 25342,
+  "CANDIDATE_CONSENSUS": 259286
+ },
+ "admitted_records": 0,
+ "production_activation": false
+}

@@ -1,0 +1,27 @@
+{
+ "artifact": "p315_recovery_candidates",
+ "generated": "2026-12-01",
+ "methodology_version": "p315_historical_recovery_v1",
+ "approval_contract": "p150.approval.v1",
+ "lineage_groups": {
+  "G_SRIJAN": "srijan+zeuton+ibliss (documented same lineage)",
+  "G_CHUKUL": "chukul_historydata+ten_year(chukul_*)",
+  "G_FS": "p213 floorsheet recon; H/L/V/T only"
+ },
+ "full_provenance_artifact": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/p315_recovery_candidates_full_2026-12-01.json",
+ "year_shards": {
+  "2018": "p315_recovery_candidates_2018_2026-12-01.json",
+  "2020": "p315_recovery_candidates_2020_2026-12-01.json",
+  "2021": "p315_recovery_candidates_2021_2026-12-01.json",
+  "2024": "p315_recovery_candidates_2024_2026-12-01.json",
+  "2025": "p315_recovery_candidates_2025_2026-12-01.json",
+  "2026": "p315_recovery_candidates_2026_2026-12-01.json"
+ },
+ "record_candidates": 35527,
+ "symbol_date_pairs": 47438,
+ "field_status_counts": {
+  "UNRESOLVED_SINGLE_SOURCE": 25342,
+  "CANDIDATE_CONSENSUS": 259286
+ },
+ "admitted_records": 0
+}
