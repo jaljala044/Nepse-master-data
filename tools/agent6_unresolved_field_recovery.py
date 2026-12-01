@@ -40,6 +40,7 @@ Outputs (review-only; admitted_records=0):
   evidence/agent6_unresolved_field_recovery_2026-12-01.json
 """
 import csv, json, hashlib, os, sys
+from decimal import Decimal
 from pathlib import Path
 from collections import defaultdict, Counter
 
@@ -53,19 +54,24 @@ TARGET_FIELDS = ("open", "close", "turnover")
 
 
 def num(x):
+    """Exact decimal parse — no binary float anywhere in evidence math (T05)."""
     try:
         if x is None or str(x).strip() == "":
             return None
-        return float(str(x).replace(",", ""))
+        return Decimal(str(x).replace(",", "").strip())
     except Exception:
         return None
 
 
 def canon(v):
+    """Canonical output: int when integral else normalized decimal string."""
     if v is None:
         return None
-    f = float(v)
-    return int(f) if f == int(f) else round(f, 6)
+    d = v if isinstance(v, Decimal) else Decimal(str(v))
+    d = d.normalize()
+    if d == d.to_integral_value():
+        return int(d)
+    return format(d.normalize(), "f")
 
 
 def sha256_file(p):
@@ -96,7 +102,7 @@ def load_p307_corrected_close_turnover():
             if (r["status"] == "CORRECTED" and r["field"] in ("close", "turnover")
                     and r["trade_date"] < "2017"):
                 out.setdefault((r["symbol"], r["trade_date"]), {})[
-                    r["field"]] = float(r["corrected_value"])
+                    r["field"]] = Decimal(r["corrected_value"])
     return out
 
 
@@ -161,34 +167,46 @@ def floorsheet_path(date):
             / f"{date.replace('-', '_')}_floorsheet.csv")
 
 
-def aggregate_floorsheet(date, symbols):
-    """Order-independent floorsheet metrics + extreme-ID rates per symbol."""
+D0 = Decimal("0")
+
+
+def aggregate_floorsheet(date, symbols, collect_bindings=False):
+    """Order-independent floorsheet metrics + extreme-ID rates per symbol.
+
+    All arithmetic in Decimal (T05). When collect_bindings=True, also keeps
+    per-symbol source-row bindings: the max-Transact.No contract row (close
+    candidate) and duplicate-contract groups (turnover dedup evidence) (T04/T06).
+    """
     p = floorsheet_path(date)
     if not p.exists():
         return None, "missing_file"
+    file_sha = sha256_file(p)
     agg = {}
     with open(p, newline="", errors="replace") as f:
-        for r in csv.DictReader(f):
+        for lineno, r in enumerate(csv.DictReader(f), start=2):
             s = r.get("Symbol")
             if s not in symbols:
                 continue
             try:
                 tid = int(r["Transact. No."])
-                q = float(r["Quantity"])
-                amt = float(r["Amount"])
-                rate = float(r["Rate"])
+                q = num(r["Quantity"])
+                amt = num(r["Amount"])
+                rate = num(r["Rate"])
             except Exception:
                 continue
+            if q is None or amt is None or rate is None:
+                continue
             a = agg.setdefault(s, {
-                "n_contracts": 0, "volume_all": 0.0, "turnover_all": 0.0,
-                "volume_lot10": 0.0, "turnover_lot10": 0.0,
-                "volume_dedup": 0.0, "turnover_dedup": 0.0,
-                "amt_all": 0.0, "qty_all": 0.0,
-                "amt_lot10": 0.0, "qty_lot10": 0.0,
+                "n_contracts": 0, "volume_all": D0, "turnover_all": D0,
+                "volume_lot10": D0, "turnover_lot10": D0,
+                "volume_dedup": D0, "turnover_dedup": D0,
+                "amt_all": D0, "qty_all": D0,
+                "amt_lot10": D0, "qty_lot10": D0,
                 "n_oddlot": 0, "n_dup_rows": 0,
                 "min_id": None, "max_id": None,
                 "first_file_rate": None, "last_file_rate": None,
-                "_seen": set()})
+                "_seen": {}, "_dup_groups": defaultdict(list),
+                "_max_row": None})
             a["n_contracts"] += 1
             a["volume_all"] += q
             a["turnover_all"] += amt
@@ -203,8 +221,13 @@ def aggregate_floorsheet(date, symbols):
                 a["n_oddlot"] += 1
             if tid in a["_seen"]:
                 a["n_dup_rows"] += 1
+                if collect_bindings:
+                    a["_dup_groups"][tid].append(
+                        {"row": lineno, "qty": str(q), "rate": str(rate),
+                         "amount": str(amt)})
             else:
-                a["_seen"].add(tid)
+                a["_seen"][tid] = {"row": lineno, "qty": q, "rate": rate,
+                                   "amount": amt}
                 a["volume_dedup"] += q
                 a["turnover_dedup"] += amt
             if a["first_file_rate"] is None:
@@ -213,13 +236,40 @@ def aggregate_floorsheet(date, symbols):
             if a["min_id"] is None or tid < a["min_id"][0]:
                 a["min_id"] = (tid, rate)
             if a["max_id"] is None or tid > a["max_id"][0]:
-                a["max_id"] = (tid, rate)
+                a["max_id"] = (tid, rate, q, amt, lineno,
+                               r.get("Buyer"), r.get("Seller"))
     for s, a in agg.items():
         a["vwap_all"] = (a["amt_all"] / a["qty_all"]) if a["qty_all"] else None
         a["vwap_lot10"] = (a["amt_lot10"] / a["qty_lot10"]) if a["qty_lot10"] else None
         a["close_tape_maxid"] = a["max_id"][1] if a["max_id"] else None
         a["open_tape_minid"] = a["min_id"][1] if a["min_id"] else None
-        del a["min_id"], a["max_id"], a["amt_all"], a["qty_all"], a["amt_lot10"], a["qty_lot10"], a["_seen"]
+        if collect_bindings:
+            tid, rate, q, amt, ln, buyer, seller = a["max_id"]
+            a["binding_close"] = {
+                "transact_no": tid, "rate": str(rate), "qty": str(q),
+                "amount": str(amt), "file_row": ln,
+                "buyer": buyer, "seller": seller}
+            dups = []
+            for dtid, rows in a["_dup_groups"].items():
+                first = a["_seen"].get(dtid)
+                dups.append({
+                    "transact_no": dtid,
+                    "dup_rows": len(rows) + (1 if first else 0),
+                    "kept_row": first["row"] if first else None,
+                    "kept_qty": str(first["qty"]) if first else None,
+                    "kept_rate": str(first["rate"]) if first else None,
+                    "kept_amount": str(first["amount"]) if first else None,
+                    "extra_rows": rows})
+            a["binding_turnover"] = {
+                "n_contracts_raw": a["n_contracts"],
+                "n_unique_contracts": len(a["_seen"]),
+                "n_dup_rows": a["n_dup_rows"],
+                "dup_groups": dups}
+        del a["min_id"], a["max_id"], a["amt_all"], a["qty_all"], \
+            a["amt_lot10"], a["qty_lot10"], a["_seen"], a["_dup_groups"], \
+            a["_max_row"]
+        a["source_file"] = str(p)
+        a["source_sha256"] = file_sha
     return agg, None
 
 
@@ -250,28 +300,50 @@ def close_verdict(fs_close, pub):
     return out
 
 
+TOL_ABS = Decimal("10")
+TOL_REL = Decimal("0.0005")  # 0.05%
+
+
 def turnover_match(a, b):
     """Published turnover = dedup sum(Amount) up to per-contract rounding.
 
-    Empirical noise on this dataset: |diff| <= 8 on values up to ~1.2e8
-    (per-contract Amount rounding accumulation). Genuine conflicts are
-    >=4e4 absolute AND >=0.29% relative. Threshold: abs<=10 or <=0.05%.
+    Exact-Decimal comparison first; tolerance only for documented rounding
+    noise (|diff| <= 10 or <=0.05% relative — T05: tolerance is NEVER exact
+    consensus and is flagged as such downstream).
     """
     if a is None or b is None:
         return False
-    d = abs(float(a) - float(b))
-    return d <= max(10.0, 0.0005 * max(abs(float(a)), abs(float(b))))
+    da = a if isinstance(a, Decimal) else Decimal(str(a))
+    db = b if isinstance(b, Decimal) else Decimal(str(b))
+    d = abs(da - db)
+    return d <= max(TOL_ABS, TOL_REL * max(abs(da), abs(db)))
+
+
+def turnover_match_kind(a, b):
+    """'EXACT', 'TOLERANCE' or None — distinguishes exact agreement from
+    tolerance-based agreement (T04)."""
+    if a is None or b is None:
+        return None
+    da = a if isinstance(a, Decimal) else Decimal(str(a))
+    db = b if isinstance(b, Decimal) else Decimal(str(b))
+    if da == db:
+        return "EXACT"
+    if turnover_match(da, db):
+        return "TOLERANCE"
+    return None
 
 
 def turnover_verdict(fs_all, fs_lot, fs_dedup, pub, recon):
     cand = {"floorsheet_turnover_all": canon(fs_all),
             "floorsheet_turnover_lot10": canon(fs_lot),
             "floorsheet_turnover_dedup": canon(fs_dedup)}
+    pubv_raw = {}
     pubv = {}
     for name in ("chukul", "srijan"):
         rec = pub.get(name)
         v = rec.get("turnover") if rec else None
         if v is not None:
+            pubv_raw[name] = v
             pubv[name] = canon(v)
     if recon and recon.get("turnover") is not None:
         cand["recon_v2_turnover"] = canon(recon["turnover"])
@@ -283,15 +355,28 @@ def turnover_verdict(fs_all, fs_lot, fs_dedup, pub, recon):
     if not vals:
         cand["verdict"] = "NO_DATA"
         return cand
-    # which candidate set does each published value match?
-    match_all = [n for n, v in pubv.items() if turnover_match(v, cand["floorsheet_turnover_all"])]
-    match_lot = [n for n, v in pubv.items() if turnover_match(v, cand["floorsheet_turnover_lot10"])]
-    match_dedup = [n for n, v in pubv.items() if turnover_match(v, cand["floorsheet_turnover_dedup"])]
+    # which candidate set does each published value match, and how (T04)
+    def _matches(target):
+        out = []
+        kinds = {}
+        for n, v in pubv_raw.items():
+            k = turnover_match_kind(v, target)
+            if k:
+                out.append(n)
+                kinds[n] = k
+        return out, kinds
+    match_all, kinds_all = _matches(fs_all)
+    match_lot, kinds_lot = _matches(fs_lot)
+    match_dedup, kinds_dedup = _matches(fs_dedup)
     cand["match_tolerance"] = "abs<=10 or rel<=0.05% (rounding-noise bound; " \
-                             "genuine conflicts >=0.29% rel)"
+                             "genuine conflicts >=0.29% rel); EXACT vs " \
+                             "TOLERANCE distinguished per source"
     cand["published_matching_all_contracts"] = match_all
     cand["published_matching_lot10"] = match_lot
     cand["published_matching_dedup"] = match_dedup
+    cand["dedup_match_kinds"] = kinds_dedup
+    cand["all_match_kinds"] = kinds_all
+    cand["lot_match_kinds"] = kinds_lot
     if match_dedup and set(match_dedup) == set(pubv):
         cand["verdict"] = "ALL_PUBLISHED_MATCH_DEDUP_TURNOVER"
     elif match_all and set(match_all) == set(pubv):
@@ -313,10 +398,15 @@ def open_record(pub):
         v = rec.get("open") if rec else None
         if v is not None:
             votes[name] = canon(v)
-    same = len(set(votes.values())) == 1 and votes
+    same = len(votes) >= 2 and len(set(votes.values())) == 1
+    if len(votes) < 2:
+        verdict = "SINGLE_PUBLISHED_SOURCE_NO_NEW_EVIDENCE"
+    elif same:
+        verdict = "PUBLISHED_AGREE_NO_NEW_EVIDENCE"
+    else:
+        verdict = "BLOCKED_NO_VERIFIED_CHRONOLOGY"
     return {"published_open_votes": votes,
-            "verdict": "BLOCKED_NO_VERIFIED_CHRONOLOGY" if not same
-                       else "PUBLISHED_AGREE_NO_NEW_EVIDENCE",
+            "verdict": verdict,
             "note": "floorsheet open requires verified execution chronology "
                     "(P286/P296: kaggle FILE_ORDER_ONLY); not reconstructed "
                     "from unordered floorsheet per assignment T08"}
@@ -368,7 +458,7 @@ def main():
     rows = []
     fs_cache = {}
     for d in sorted(by_date):
-        agg, err = aggregate_floorsheet(d, by_date[d])
+        agg, err = aggregate_floorsheet(d, by_date[d], collect_bindings=True)
         fs_cache[d] = (agg or {}, err)
 
     cal = calibration(corrected)
@@ -397,6 +487,8 @@ def main():
                 "fs_first_file_rate": canon(fsa["first_file_rate"]),
                 "fs_last_file_rate": canon(fsa["last_file_rate"]),
                 "fs_n_oddlot": fsa["n_oddlot"],
+                "fs_source_file": fsa.get("source_file", ""),
+                "fs_source_sha256": fsa.get("source_sha256", ""),
             })
         for f in TARGET_FIELDS:
             if f not in fields:
@@ -421,6 +513,12 @@ def main():
     # >=2 distinct lineage groups report the same value. New groups added by
     # this recovery: G_FS_CLOSE (floorsheet max-contract-ID rate) and
     # G_FS_TURNOVER_DEDUP (unique-Transact.No sum(Amount)).
+    EVIDENCE_CLASS = ("DERIVATION_FROM_EXISTING_FLOORSHEET — not a new "
+                      "independent source acquisition; computed from the "
+                      "kaggle/merolagani_csv contract tape already staged "
+                      "(P213 recon lineage). Not exchange-certified: the "
+                      "floorsheet mirror's upstream official provenance is "
+                      "unverified.")
     cand_rows = []
     for r in rows:
         # raw rows carry verdict fields at top level; 'published' is a dict
@@ -428,19 +526,39 @@ def main():
         if isinstance(pub, str):
             pub = json.loads(pub)
         s, d, f = r["symbol"], r["trade_date"], r["field"]
+        fsa = (fs_cache.get(d, ({}, None))[0] or {}).get(s) or {}
+        src_file = fsa.get("source_file", "")
+        src_sha = fsa.get("source_sha256", "")
+        binding = (fsa.get("binding_close") if f == "close"
+                   else fsa.get("binding_turnover") if f == "turnover"
+                   else None)
+        base_cand = {
+            "gap_id": r["gap_id"], "trade_date": d, "symbol": s,
+            "field": f,
+            "evidence_class": EVIDENCE_CLASS,
+            "source_file": src_file, "source_sha256": src_sha,
+            "source_binding": json.dumps(binding, sort_keys=True)
+                              if binding else "",
+            "verification_status": "RESEARCH_EVIDENCE_PENDING_INDEPENDENT_REVIEW",
+            "ca_dependency": "AGENT4_PRICE_BASIS_REVIEW "
+                             "(p301 ca_basis=UNRESOLVED_NO_EXDATE_EVIDENCE)",
+            "requires": "independent_reviewer_approval_and_release_gate",
+            "admitted_records": 0}
         if f == "close" and r["verdict"] == "FLOORSHEET_CORROBORATES_SRIJAN_ONLY":
-            cand_rows.append({
-                "gap_id": r["gap_id"], "trade_date": d, "symbol": s,
-                "field": "close",
+            cand_rows.append({**base_cand,
                 "candidate_value": pub["srijan"],
                 "supporting_groups": "G_SRIJAN,G_FS_CLOSE_TAPE_MAXID",
                 "dissenting_groups": "G_CHUKUL",
                 "floorsheet_close_maxid": r.get("floorsheet_close_maxid"),
                 "chukul_close": pub.get("chukul"),
                 "srijan_close": pub.get("srijan"),
-                "confidence": "SECONDARY_CONSENSUS_FLOORSHEET_TAPE",
-                "requires": "independent_reviewer_approval_and_release_gate",
-                "admitted_records": 0})
+                "field_semantics": "last-trade price = rate of max-"
+                                   "Transact.No contract (empirical 99.4% "
+                                   "on corrected closes; chronology "
+                                   "unverified per P286)",
+                "agent7_flag": "contract_id_max_serial_empirical_"
+                               "chronology_unverified",
+                "confidence": "SECONDARY_CONSENSUS_FLOORSHEET_TAPE"})
         elif f == "turnover" and r["verdict"] == "ALL_PUBLISHED_MATCH_DEDUP_TURNOVER":
             # all published values agree with dedup floorsheet turnover
             val = pub.get("srijan", pub.get("chukul"))
@@ -449,25 +567,34 @@ def main():
                 groups.append("G_SRIJAN")
             if "chukul" in pub:
                 groups.append("G_CHUKUL")
-            cand_rows.append({
-                "gap_id": r["gap_id"], "trade_date": d, "symbol": s,
-                "field": "turnover",
+            kinds = r.get("dedup_match_kinds") or "{}"
+            if isinstance(kinds, str):
+                kinds = json.loads(kinds)
+            match_kind = ";".join(f"{k}={v}" for k, v in kinds.items())
+            cand_rows.append({**base_cand,
                 "candidate_value": val,
                 "supporting_groups": ",".join(groups),
                 "dissenting_groups": "",
                 "floorsheet_turnover_dedup": r.get("floorsheet_turnover_dedup"),
                 "floorsheet_turnover_all": r.get("floorsheet_turnover_all"),
                 "published": json.dumps(pub, sort_keys=True),
-                "confidence": "SECONDARY_CONSENSUS_FLOORSHEET_TAPE",
-                "requires": "independent_reviewer_approval_and_release_gate",
-                "admitted_records": 0})
+                "match_kind": match_kind or "EXACT",
+                "field_semantics": "sum(Amount) over unique Transact.No "
+                                   "(published turnover convention; dedup "
+                                   "derivation, tolerance<=0.05% rel only "
+                                   "for rounding noise)",
+                "confidence": "SECONDARY_CONSENSUS_FLOORSHEET_TAPE"})
 
     cand_csv = EV / f"agent6_correction_candidates_{STAMP}.csv"
     cand_fields = ["gap_id", "trade_date", "symbol", "field", "candidate_value",
                    "supporting_groups", "dissenting_groups",
                    "floorsheet_close_maxid", "chukul_close", "srijan_close",
                    "floorsheet_turnover_dedup", "floorsheet_turnover_all",
-                   "published", "confidence", "requires", "admitted_records"]
+                   "published", "match_kind", "field_semantics",
+                   "agent7_flag", "evidence_class", "source_file",
+                   "source_sha256", "source_binding",
+                   "verification_status", "ca_dependency",
+                   "confidence", "requires", "admitted_records"]
     with open(cand_csv, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cand_fields)
         w.writeheader()
@@ -540,17 +667,50 @@ def main():
         "correction_candidates": len(cand_rows),
         "candidate_breakdown": dict(Counter(r["field"] for r in cand_rows)),
         "candidate_gap_ids": [r["gap_id"] for r in cand_rows],
+        "turnover_match_kind_counts": {
+            "exact_only": sum(1 for r in cand_rows
+                              if r["field"] == "turnover"
+                              and "TOLERANCE" not in (r.get("match_kind") or "")),
+            "contains_tolerance": sum(1 for r in cand_rows
+                                      if r["field"] == "turnover"
+                                      and "TOLERANCE" in (r.get("match_kind") or "")),
+        },
+        "open_accounting": {
+            "total_unresolved_open_fields": 258,
+            "blocked_no_verified_chronology": 257,
+            "single_published_source": ["P266-OHV-2016-09-04-BARUN "
+                                        "(chukul open=399 only; srijan "
+                                        "absent — explains the 257-vs-258 "
+                                        "reporting difference: 257 "
+                                        "chronology-blocked + 1 "
+                                        "single-source)"],
+            "note": "P313 additionally withheld 2 contested-semantics opens "
+                    "(JSLBB/NGPL 2016-09-25) -> 260 open UNRESOLVED there",
+        },
         "residual_unresolved": {
-            "open": "257 fields — no verified chronology; official open "
-                    "unavailable pre-2025-12; min-ID rate rejected (2.3%)",
+            "open": "258 fields — 257 chronology-blocked + 1 single-source "
+                    "(BARUN 2016-09-04); official open unavailable "
+                    "pre-2025-12; min-ID rate rejected (2.3%)",
             "close": "7 fields — 5 missing floorsheet coverage "
-                     "(2016-03-16/21), 2 floorsheet third-values "
-                     "(BARUN 2016-09-04, SHINE 2016-12-01)",
+                     "(2016-03-16/21 files absent from kaggle archive), "
+                     "2 floorsheet third-values (BARUN 2016-09-04, "
+                     "SHINE 2016-12-01)",
             "turnover": "11 fields — floorsheet tape incomplete/thin on "
-                        "2015-07-27 & 2016-08-01 clusters + NBL gaps; "
-                        "srijan retained single-source",
+                        "2015-07-27 (102KB file) & 2016-08-01 clusters + "
+                        "NBL 2016-04-28/05-25; srijan retained "
+                        "single-source; NLG 2016-09-04 has no published "
+                        "turnover at all",
             "txn_count": "1352 — floorsheet-only by nature; no independent "
                          "published trade-count source found",
+        },
+        "dependency_owners": {
+            "agent4": "price-basis/CA compatibility review for all 291 "
+                      "candidates (ca_basis unresolved upstream)",
+            "agent7": "chronology + close-semantics verification for the "
+                      "172 close candidates (agent7_flag per row)",
+            "agent5": "turnover dedup evidence package (source_binding "
+                      "column: contract IDs, file sha256, dup groups, "
+                      "exact-vs-tolerance match_kind)",
         },
         "inputs_sha256": {},
         "admitted_records": 0,
@@ -568,6 +728,54 @@ def main():
             summary["inputs_sha256"][label] = "dir:" + str(len(list(p.glob('*.csv')))) + " files"
     out_json = EV / f"agent6_unresolved_field_recovery_{STAMP}.json"
     out_json.write_text(json.dumps(summary, indent=1))
+
+    # T09: one versioned handoff manifest binding the package
+    handoff = {
+        "artifact": "agent6_final_handoff",
+        "version": "agent6_final_handoff_v1",
+        "generated": STAMP,
+        "baseline_commit": "dbada5e89b170e6c28726f968fbfa46b34bfc297",
+        "supersedes_note": "P313 (Agent-1 PR #39-line) already adopted all "
+                           "291 candidates from the v0 package; this v1 "
+                           "package adds Decimal-exact recomputation, "
+                           "per-candidate source bindings (contract IDs, "
+                           "file SHA-256, dup groups), exact-vs-tolerance "
+                           "match kinds, pending-verification flags, CA/"
+                           "chronology dependency owners, and the "
+                           "257-vs-258 open accounting. Candidate set "
+                           "unchanged: 172 close + 119 turnover.",
+        "candidate_package": cand_csv.name,
+        "candidate_package_sha256": sha256_file(cand_csv),
+        "evidence_package": out_csv.name,
+        "evidence_package_sha256": sha256_file(out_csv),
+        "counts": {
+            "candidates_total": len(cand_rows),
+            "close": sum(1 for r in cand_rows if r["field"] == "close"),
+            "turnover": sum(1 for r in cand_rows if r["field"] == "turnover"),
+            "immediately_reviewable": "all 291 — evidence complete pending "
+                                      "independent review; close rows "
+                                      "additionally gated on Agent-7 "
+                                      "chronology/semantics verification",
+            "blocked": "opens 258 (chronology/official-open), close 7, "
+                       "turnover 11, txn_count 1352 (optional)",
+        },
+        "restrictions": [
+            "SECONDARY_CONSENSUS_FLOORSHEET_TAPE — derivation from existing "
+            "floorsheet, NOT a new independent acquisition and NOT "
+            "exchange-certified",
+            "close candidates: chronology unverified (P286) — Agent-7 "
+            "verification required before any admission",
+            "turnover tolerance matches are rounding-noise agreements, "
+            "never exact consensus",
+            "no self-approval, no canonical admission, no production "
+            "activation",
+        ],
+        "dependency_owners": summary["dependency_owners"],
+        "admitted_records": 0,
+        "production_activation": False,
+    }
+    (EV / "agent6_final_handoff_v1.json").write_text(
+        json.dumps(handoff, indent=1))
 
     vc = Counter(r["verdict"] for r in rows)
     print(f"rows={len(rows)} symbol_dates={len(pairs)} top10={summary['top10_symbol_dates']}")
