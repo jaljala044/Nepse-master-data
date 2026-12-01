@@ -148,6 +148,12 @@ def build_payload(fragment: Path, rec: dict) -> dict:
     return {k: payload.get(k) for k in PAYLOAD_FIELDS}
 
 
+def key_id(key: bytes) -> str:
+    """Public signer identifier — SHA-256 of key material, truncated.
+    Identifies the key for audit/rotation without revealing it."""
+    return "k_" + hashlib.sha256(key).hexdigest()[:16]
+
+
 def sign(payload: dict, key: bytes) -> str:
     return "hmac-sha256:" + hmac.new(
         key, _canonical(payload), hashlib.sha256).hexdigest()
@@ -172,10 +178,12 @@ def cmd_attest(args) -> int:
     if out.exists():
         print(f"ERROR: refusing to overwrite {out}")
         return 1
+    payload = build_payload(frag, rec)
     doc = {
         "attestation_version": ATTEST_VERSION,
-        "payload": build_payload(frag, rec),
-        "signature": sign(build_payload(frag, rec), key),
+        "signer_key_id": key_id(key),
+        "payload": payload,
+        "signature": sign(payload, key),
     }
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n")
