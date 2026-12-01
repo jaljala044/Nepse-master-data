@@ -14,9 +14,17 @@ no lifecycle inference, no identity resolution, `admitted_records=0`.
   deterministic reference (`reference_id` = sha256 of
   endpoint|company_id|record_id|doc_index|identifier), and writes
   `evidence/p158_document_reference_inventory.json`.
-- `download` — resumable, bounded-parallel (default 4 workers,
-  per-worker pacing `--delay`, `--timeout`, `--max-retries` with
-  exponential backoff, `--max-bytes` cap) fetcher. Emits
+- `download` — resumable, bounded-parallel fetcher. Default is
+  `--workers 4` with per-worker pacing `--delay 0.6`, `--timeout 60`,
+  `--max-retries 3`, `--max-bytes 50 MiB`. **Aggregate request rate is
+  bounded by workers ÷ delay per worker** (default ≈ 6.7 req/s ceiling),
+  but observed throughput is server-latency/bandwidth-bound
+  (~0.5–2 MB/s aggregate); higher worker counts do not increase it.
+  Actual acquisition runs: bulk pass `--workers 8 --delay 0.4`,
+  throttle-recovery pass `--workers 4 --delay 0.8 --max-retries 4`
+  (the tool default worker count). The ledger records the
+  `workers`/`delay_s`/`max_retries`/`timeout_s`/`max_bytes` of every
+  run. Emits
   p150/p147-compatible fragments: `fragments/<capture_id>.fetch.json`
   plus content-addressed payloads `payloads/content-<sha256[:24]>.bin`.
 - `assemble` — thin wrapper over `tools/p150_public_source_capture.py
@@ -77,6 +85,9 @@ manifest. P154/P156/P157 attestation flow is untouched — fragments are
   rerunning `download`; consistent with repo convention for large
   regenerable artifacts). The acquisition ledger + inventory preserve
   every hash so regenerated payloads verify byte-identically.
+- `evidence/p158_payload_accessibility_manifest_2026-12-01.json` —
+  committed index mapping every payload to sha256, size, path and all
+  capture/reference/symbol associations (see Agent 3 section below).
 - `evidence/p158_document_reference_inventory.json`,
   `evidence/p158_acquisition_ledger.json` — committed.
 
@@ -92,26 +103,40 @@ manifest. P154/P156/P157 attestation flow is untouched — fragments are
   status is made or permitted from these filings.
 - www.nepalstock.com OAuth notice API remains out of scope (P153).
 
-## Acquisition status (live ledger)
+## Acquisition status (final, 2026-12-01)
 
 `evidence/p158_acquisition_ledger.json` is the authoritative per-reference
-audit. As of the first complete pass + retry pass:
+audit. Final outcome for all **2,842** references:
 
-- references extracted: **2,842** (all with deterministic ids)
-- unique fetch URLs: 2,842
-- valid PDFs acquired: ~1,000+ unique payloads (~2 GB, gitignored,
-  content-addressed `payloads/content-<sha>.bin`)
-- p147.v1 manifest assembly verified end-to-end via
-  `p150_public_source_capture.py assemble` (DECLARED_UNATTESTED
-  fragments, unchanged contract)
-- quarantined: HTML/non-PDF/error bodies — never enter inventory
-- `unavailable` entries are transient transport failures and are
-  **retried on every resume** (not terminal); the retry pass is
-  recovering the large-report tail of the inventory.
+| Outcome | References |
+|---|---|
+| downloaded (new valid PDF) | 2,668 |
+| duplicate_content (shared payload) | 67 |
+| skipped_existing (verified on resume) | 45 |
+| quarantined (non-PDF/error body) | 61 |
+| unavailable | 1 |
 
-The downloader is resumable by design: interrupting and rerunning the
-same command skips verified fragments and retries only unfinished or
-transiently-failed references.
+- **2,780 references → 2,780 p147.v1 captures** in
+  `evidence/p158_intake_manifest_2026-12-01.json` (all
+  DECLARED_UNATTESTED; assemble verified end-to-end).
+- **2,711 unique payload objects**, ~5.1 GB on disk
+  (content-addressed, gitignored); 5.58 GB summed over references
+  including duplicates. Payload↔capture/reference/symbol index:
+  `evidence/p158_payload_accessibility_manifest_2026-12-01.json`.
+- The single `unavailable`: EDBL AGM doc submitted 2021-09-08 —
+  HTTP 500 on **both** `encryptedId` and `fileLocation` fetch paths
+  (genuinely unavailable server-side, not transient).
+- Quarantine reasons: 57 bodies failing PDF magic+EOF+parse
+  (HTML/error/JPEG content), 4 missing EOF marker.
+- Run configurations used: bulk `--workers 8 --delay 0.4`, recovery
+  `--workers 4 --delay 0.8 --max-retries 4`, final `--workers 4
+  --delay 0.6 --max-retries 4` (tool default = 4 workers; aggregate
+  pacing is latency/bandwidth-bound, not worker-bound). An
+  `encryptedId`→`fileLocation` fallback was added mid-run for expired
+  document tokens; the one true failure above exhausted both paths.
+- ~43 orphan payload files exist from interrupted early runs (bytes
+  written before their fragment); they are unreferenced, harmless, and
+  excluded from both manifests.
 
 ## Operational rerun
 
@@ -124,7 +149,32 @@ python3 tools/p158_official_document_acquisition.py download \
 python3 tools/p158_official_document_acquisition.py assemble \
   --out-dir evidence/captures/p158_nepse_filing_2026-12-01/acquisition \
   --manifest-out evidence/p158_intake_manifest.json
+python3 tools/p158_official_document_acquisition.py payload-manifest \
+  --out-dir evidence/captures/p158_nepse_filing_2026-12-01/acquisition \
+  --manifest-out evidence/p158_payload_accessibility_manifest_2026-12-01.json
 ```
+
+### Agent 3 retrieval & verification
+
+Payload `.bin` files are **not in git** (bulk, regenerable). On this
+host they live at
+`evidence/captures/p158_nepse_filing_2026-12-01/acquisition/payloads/content-<sha256[:24]>.bin`.
+`evidence/p158_payload_accessibility_manifest_2026-12-01.json` lists
+every payload's sha256, byte size, repo-relative `raw_path`, and all
+`capture_id`/`reference_id`/`symbol`/`endpoint` associations. To
+verify a file:
+
+```bash
+cd evidence/captures/p158_nepse_filing_2026-12-01/acquisition
+shasum -a 256 payloads/content-<sha>.bin   # must equal manifest sha256
+```
+
+Each `fragments/<capture_id>.fetch.json` carries the full provenance
+(request/final URL, status, content type, retrieval timestamp, method,
+source_authority=official, symbol, security_id, isin, submittedDate as
+`effective_date`, byte_size, sha256, validation_problems, raw_path, and
+the `p158` reference block). Quarantined/invalid references have ledger
+outcomes only — no fragment, no payload.
 
 Safe to interrupt and rerun: verified fragments are skipped, the ledger
 merges prior outcomes (`--no-resume-ledger` resets), payloads are never

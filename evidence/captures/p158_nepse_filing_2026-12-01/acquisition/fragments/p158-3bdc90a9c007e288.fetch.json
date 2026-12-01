@@ -1,0 +1,38 @@
+{
+ "byte_size": 4112135,
+ "capture_environment": "local-cli p158",
+ "capture_id": "p158-3bdc90a9c007e288",
+ "content_type": "application/pdf",
+ "document_kind": "other",
+ "effective_date": "2024-02-05",
+ "final_url": "https://nepalstock.com.np/api/nots/application/fetchFiles?encryptedId=817fba0a2e431e3ecad2c86f5f4f7d39de2256f23fd9c4d64f86c3f76a7df79ccf7930f488603e77c8e4e4b61c10e6f1163985c71e6ddd826ba65ef077ee5cc4",
+ "hops": [
+  {
+   "status": 200,
+   "url": "https://nepalstock.com.np/api/nots/application/fetchFiles?encryptedId=817fba0a2e431e3ecad2c86f5f4f7d39de2256f23fd9c4d64f86c3f76a7df79ccf7930f488603e77c8e4e4b61c10e6f1163985c71e6ddd826ba65ef077ee5cc4"
+  }
+ ],
+ "http_status": 200,
+ "isin": "NPE266A00004",
+ "p158": {
+  "document_type": 54,
+  "endpoint": "reports",
+  "fiscal_year": "2023-2024",
+  "news_type": null,
+  "record_id": 34552,
+  "reference_id": "1ba1494a426906708e33",
+  "report_type": "Quarterly Report"
+ },
+ "raw_path": "payloads/content-c3afe2a4072051acba0680a4.bin",
+ "redirects": [],
+ "request_url": "https://nepalstock.com.np/api/nots/application/fetchFiles?encryptedId=817fba0a2e431e3ecad2c86f5f4f7d39de2256f23fd9c4d64f86c3f76a7df79ccf7930f488603e77c8e4e4b61c10e6f1163985c71e6ddd826ba65ef077ee5cc4",
+ "retrieval_method": "nepse_client_anonymous_token httpx-get",
+ "retrieved_at": "2026-12-01T15:07:37+00:00",
+ "security_id": "704",
+ "server_date_future": false,
+ "sha256": "c3afe2a4072051acba0680a435f91fb558051fc5f0b16f59743ff93dd335fd8d",
+ "source_authority": "official",
+ "symbol": "NMBMF",
+ "transport_error": null,
+ "validation_problems": []
+}

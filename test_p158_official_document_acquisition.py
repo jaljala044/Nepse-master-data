@@ -213,12 +213,73 @@ class TestFragmentRecord(unittest.TestCase):
 
 
 class TestContentDedup(unittest.TestCase):
-    def test_same_bytes_same_content_path(self):
-        # two different URLs, identical PDF bytes -> one payload path
+    def test_two_refs_identical_bytes_share_one_payload(self):
+        """Two distinct references (different URLs -> different
+        capture_ids) returning identical PDF bytes must produce ONE
+        shared payload object and TWO independent provenance records."""
         body = _mini_pdf()
         sha = acq._sha256(body)
-        self.assertEqual(f"payloads/content-{sha[:24]}.bin",
-                         f"payloads/content-{sha[:24]}.bin")
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td)
+            content_seen: dict = {}
+
+            # reference A
+            cid_a = "p158-" + acq._sha256(b"https://x/docA")[:16]
+            cid_b = "p158-" + acq._sha256(b"https://x/docB")[:16]
+            self.assertNotEqual(cid_a, cid_b)
+
+            rel_a, is_new_a = acq._store_payload(sha, body, out_dir,
+                                                 content_seen)
+            rel_b, is_new_b = acq._store_payload(sha, body, out_dir,
+                                                 content_seen)
+            self.assertTrue(is_new_a)
+            self.assertFalse(is_new_b)
+            self.assertEqual(rel_a, rel_b)
+
+            # exactly one payload object on disk
+            payloads = list((out_dir / "payloads").glob("*.bin"))
+            self.assertEqual(len(payloads), 1)
+            self.assertEqual(payloads[0].name,
+                             f"content-{sha[:24]}.bin")
+
+            # two independent provenance records, same payload, distinct ids
+            def _result():
+                return {"http_status": 200, "body": body,
+                        "headers": {"Content-Type": "application/pdf"},
+                        "final_url": "https://x/", "error": None,
+                        "attempts": 1}
+            rec_a = acq._fragment_record(cid_a, "https://x/docA",
+                                         _result(), rel_a, "SYM_A", 1,
+                                         "ISIN_A", "2024-01-01", "agm",
+                                         "corporate_action",
+                                         {"reference_id": "refA"})
+            rec_b = acq._fragment_record(cid_b, "https://x/docB",
+                                         _result(), rel_b, "SYM_B", 2,
+                                         "ISIN_B", "2024-01-02", "reports",
+                                         "other", {"reference_id": "refB"})
+            self.assertEqual(rec_a["capture_id"], cid_a)
+            self.assertEqual(rec_b["capture_id"], cid_b)
+            self.assertEqual(rec_a["raw_path"], rec_b["raw_path"])
+            self.assertEqual(rec_a["sha256"], rec_b["sha256"])
+            self.assertEqual(rec_a["symbol"], "SYM_A")
+            self.assertEqual(rec_b["symbol"], "SYM_B")
+            self.assertEqual(rec_a["p158"]["reference_id"], "refA")
+            self.assertEqual(rec_b["p158"]["reference_id"], "refB")
+            self.assertEqual(rec_a["validation_problems"], [])
+            self.assertEqual(rec_b["validation_problems"], [])
+
+    def test_payload_hash_mismatch_raises(self):
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td)
+            content_seen: dict = {}
+            sha = acq._sha256(_mini_pdf())
+            acq._store_payload(sha, _mini_pdf(), out_dir, content_seen)
+            # corrupt the stored object, then attempt same-sha store
+            target = out_dir / f"payloads/content-{sha[:24]}.bin"
+            target.write_bytes(b"corrupted")
+            content_seen.clear()
+            with self.assertRaises(RuntimeError):
+                acq._store_payload(sha, _mini_pdf(), out_dir, content_seen)
 
 
 class TestInventoryArtifact(unittest.TestCase):
