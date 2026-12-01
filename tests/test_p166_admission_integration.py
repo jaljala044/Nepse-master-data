@@ -26,8 +26,13 @@ p166 = _load("p166_integration",
              ROOT / "tools" / "p166_admission_integration.py")
 p165 = _load("p165_recovery",
              ROOT / "tools" / "p165_identity_recovery.py")
+p154 = _load("p154_attestation",
+             ROOT / "tools" / "p154_capture_attestation.py")
 reg = _load("progress_register_update",
             ROOT / "tools" / "progress_register_update.py")
+
+TEST_KEY = bytes(range(32))
+TEST_KEY2 = bytes(range(32, 64))
 
 
 def _request(rid="req-1", symbol="TEST", field="isin",
@@ -66,13 +71,18 @@ class ApprovalFixture(unittest.TestCase):
             w = csv.writer(fh)
             w.writerow(["security_id", "symbol", "isin"])
             w.writerow(["999", "TEST", "NPE046A00000"])
+        # operator keyring OUTSIDE the repo (tmp dir qualifies)
+        self.keyring_path = self.tmp / "keyring.json"
+        self.keyring_path.write_text(json.dumps({"keys": [{
+            "key_id": p154.key_id(TEST_KEY),
+            "key_hex": TEST_KEY.hex()}]}))
+        self.keyring = p166._p156().load_keyring(str(self.keyring_path))
         self.root = self.tmp
         self.req = _request()
 
-    def _approval(self, **over):
+    def _payload(self, **over):
         exp = p166.expected_approval(self.req, self.root)
-        a = {
-            "kind": p166.IDENTITY_APPROVAL_KIND,
+        p = {
             "decision": "APPROVED",
             "request_id": exp["request_id"],
             "request_sha256": exp["request_sha256"],
@@ -83,13 +93,26 @@ class ApprovalFixture(unittest.TestCase):
             "submitted_by": exp["submitted_by"],
             "effective_dates": {"isin_effective": "unknown"},
             "restrictions": ["no_retrospective_assignment"],
-            "source_hashes": {"classification": "ab" * 32},
+            "source_hashes": {},
             "reviewer": "independent-reviewer-1",
             "decided_at": "2026-12-01T00:00:00+00:00",
             "rationale": "verified against pinned capture",
         }
-        a.update(over)
-        return a
+        p.update(over)
+        return p
+
+    def _approval(self, payload=None, key=TEST_KEY, **over):
+        payload = payload if payload is not None else self._payload()
+        payload.update(over)
+        return {
+            "kind": p166.IDENTITY_APPROVAL_KIND,
+            "attestation": {
+                "attestation_version": p166.APPROVAL_ATTEST_VERSION,
+                "signer_key_id": p154.key_id(key),
+                "payload": payload,
+                "signature": p154.sign(payload, key),
+            },
+        }
 
     def _write_approval(self, approval):
         d = self.root / p166.IDENTITY_APPROVALS_DIR
@@ -97,69 +120,143 @@ class ApprovalFixture(unittest.TestCase):
         (d / f"{self.req['request_id']}.json").write_text(
             json.dumps(approval))
 
-    def test_valid_approval_verifies(self):
-        self._write_approval(self._approval())
-        v = p166.verify_identity_approval(self.root, self.req)
-        self.assertEqual(v["errors"], [])
-        self.assertEqual(v["state"], "APPROVED")
+    def _verify(self):
+        return p166.verify_identity_approval(self.root, self.req,
+                                             self.keyring)
 
     def test_missing_approval_blocked(self):
-        v = p166.verify_identity_approval(self.root, self.req)
+        v = self._verify()
         self.assertEqual(v["state"], "BLOCKED_APPROVAL")
         self.assertTrue(any("missing_or_unreadable" in e
                             for e in v["errors"]))
 
+    def test_valid_attested_approval_verifies(self):
+        self._write_approval(self._approval())
+        v = self._verify()
+        self.assertEqual(v["errors"], [])
+        self.assertEqual(v["state"], "APPROVED")
+        self.assertEqual(v["signer_key_id"], p154.key_id(TEST_KEY))
+
+    def test_unsigned_approval_rejected(self):
+        # legacy flat approval without attestation must NOT verify
+        self._write_approval({"kind": p166.IDENTITY_APPROVAL_KIND,
+                              "decision": "APPROVED",
+                              "reviewer": "independent-reviewer-1"})
+        v = self._verify()
+        self.assertIn("unsigned_approval_not_accepted", v["errors"])
+
+    def test_missing_keyring_fails_closed(self):
+        self._write_approval(self._approval())
+        v = p166.verify_identity_approval(self.root, self.req, {})
+        self.assertIn("key_unavailable", v["errors"])
+        self.assertEqual(v["state"], "KEY_UNAVAILABLE")
+
+    def test_unknown_signer_rejected(self):
+        doc = self._approval()
+        doc["attestation"]["signer_key_id"] = "k_" + "0" * 16
+        self._write_approval(doc)
+        v = self._verify()
+        self.assertIn("unknown_signer", v["errors"])
+        self.assertEqual(v["state"], "UNKNOWN_SIGNER")
+
+    def test_forged_signature_rejected(self):
+        doc = self._approval()
+        doc["attestation"]["signature"] = "hmac-sha256:" + "f" * 64
+        self._write_approval(doc)
+        v = self._verify()
+        self.assertIn("invalid_signature_forged_or_altered", v["errors"])
+
+    def test_signed_payload_tamper_rejected(self):
+        # alter signed payload without re-signing -> signature mismatch
+        doc = self._approval()
+        doc["attestation"]["payload"]["proposed_value_sha256"] = "ff" * 32
+        self._write_approval(doc)
+        v = self._verify()
+        self.assertTrue(any("invalid_signature" in e
+                            for e in v["errors"]))
+
     def test_stale_request_hash_rejected(self):
-        self._write_approval(self._approval(request_sha256="ff" * 32))
-        v = p166.verify_identity_approval(self.root, self.req)
+        # sign a payload bound to a DIFFERENT request hash
+        p = self._payload(request_sha256="ff" * 32)
+        self._write_approval(self._approval(payload=p))
+        v = self._verify()
         self.assertIn("request_sha256_mismatch_stale_approval",
                       v["errors"])
 
     def test_altered_identity_rejected(self):
-        rk = dict(self.req["record_key"], symbol="OTHER")
-        self._write_approval(self._approval(record_key=rk))
-        v = p166.verify_identity_approval(self.root, self.req)
+        p = self._payload(record_key={"symbol": "OTHER", "field": "isin",
+                                      "security_id": "999"})
+        self._write_approval(self._approval(payload=p))
+        v = self._verify()
         self.assertIn("record_key_mismatch_altered_identity",
                       v["errors"])
 
     def test_unauthorized_self_approval_rejected(self):
         self._write_approval(self._approval(reviewer="agent3"))
-        v = p166.verify_identity_approval(self.root, self.req)
+        v = self._verify()
         self.assertIn("unauthorized_reviewer_self_approval",
                       v["errors"])
 
     def test_reviewer_equals_submitter_rejected(self):
         self._write_approval(self._approval(
             reviewer="p165_pipeline", submitted_by="p165_pipeline"))
-        v = p166.verify_identity_approval(self.root, self.req)
+        v = self._verify()
         self.assertTrue(any("self_approval" in e or "equals_submitter"
                             in e for e in v["errors"]))
 
     def test_incomplete_approval_rejected(self):
-        a = self._approval()
-        del a["effective_dates"]
-        del a["restrictions"]
-        self._write_approval(a)
-        v = p166.verify_identity_approval(self.root, self.req)
+        p = self._payload()
+        del p["effective_dates"]
+        del p["restrictions"]
+        self._write_approval(self._approval(payload=p))
+        v = self._verify()
         self.assertIn("missing_binding_field:effective_dates",
                       v["errors"])
         self.assertIn("missing_binding_field:restrictions",
                       v["errors"])
 
+    def test_revoked_approval_rejected(self):
+        self._write_approval(self._approval())
+        (self.root / "evidence" /
+         "identity_approval_revocations.json").write_text(json.dumps({
+            "kind": "identity_approval_revocations",
+            "revocations": [{"request_id": self.req["request_id"],
+                             "reason": "evidence withdrawn",
+                             "revoked_by": "operator",
+                             "revoked_at": "2026-12-01T00:00:00Z"}]}))
+        v = self._verify()
+        self.assertTrue(any("approval_revoked" in e
+                            for e in v["errors"]))
+
+    def test_source_hash_verified_and_mismatch_rejected(self):
+        # real repo file hash -> verifies; wrong hash -> rejected
+        real = self.root / "evidence" / "src.bin"
+        real.write_bytes(b"payload-bytes")
+        import hashlib
+        good = hashlib.sha256(b"payload-bytes").hexdigest()
+        p = self._payload(source_hashes={
+            "src": {"path": "evidence/src.bin", "sha256": good}})
+        self._write_approval(self._approval(payload=p))
+        self.assertEqual(self._verify()["errors"], [])
+        p2 = self._payload(source_hashes={
+            "src": {"path": "evidence/src.bin",
+                    "sha256": "00" * 32}})
+        self._write_approval(self._approval(payload=p2))
+        v = self._verify()
+        self.assertIn("source_artifact_hash_mismatch:src", v["errors"])
+
     def test_template_never_verifies(self):
-        # decision=PENDING_REVIEW template must fail closed
         exp = p166.expected_approval(self.req, self.root)
-        tmpl = {"kind": p166.IDENTITY_APPROVAL_KIND,
-                "decision": "PENDING_REVIEW",
-                **{k: exp[k] for k in
-                   ("request_id", "request_sha256", "record_key",
-                    "proposed_value_sha256", "original_value_sha256",
-                    "methodology_version", "submitted_by")},
-                "effective_dates": {}, "restrictions": [],
-                "source_hashes": {}, "reviewer": "",
-                "decided_at": "", "rationale": ""}
-        self._write_approval(tmpl)
-        v = p166.verify_identity_approval(self.root, self.req)
+        payload = {"decision": "PENDING_REVIEW",
+                   **{k: exp[k] for k in
+                      ("request_id", "request_sha256", "record_key",
+                       "proposed_value_sha256", "original_value_sha256",
+                       "methodology_version", "submitted_by")},
+                   "effective_dates": {}, "restrictions": [],
+                   "source_hashes": {}, "reviewer": "",
+                   "decided_at": "", "rationale": ""}
+        self._write_approval(self._approval(payload=payload))
+        v = self._verify()
         self.assertEqual(v["state"], "BLOCKED_APPROVAL")
 
 
@@ -250,6 +347,53 @@ class ManifestTests(unittest.TestCase):
         self.assertTrue(all(not r["admitted"] for r in m["records"]))
 
 
+class Agent1VerificationTests(unittest.TestCase):
+    def test_verify_agent1_bindings_synthetic(self):
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__("shutil").rmtree(
+            tmp, ignore_errors=True))
+        p = tmp / "reqs.json"
+        key = ["360", "2015-01-01", "raw"]
+        good = p166._sha256_obj({"kind": "release_record", "key": key})
+        # compute via release_gate for authenticity
+        import importlib.util as iu
+        spec = iu.spec_from_file_location(
+            "rg", ROOT / "tools" / "release_gate.py")
+        rg = iu.module_from_spec(spec)
+        spec.loader.exec_module(rg)
+        good = rg.record_sha256(key)
+        doc = {"artifact": "test", "approval_contract": "p150.approval.v1",
+               "methodology_version": "p314.v1",
+               "requests": [
+                   {"gap_id": "g1",
+                    "release_gate_binding": {"key": key,
+                                             "record_sha256": good}},
+                   {"gap_id": "g2",
+                    "release_gate_binding": {"key": ["1", "2020-01-01",
+                                                   "raw"],
+                                             "record_sha256": "bad"}}]}
+        p.write_text(json.dumps(doc))
+        r = p166.verify_agent1_bindings(p)
+        self.assertEqual(r["requests_total"], 2)
+        self.assertEqual(r["bindings_checked"], 2)
+        self.assertEqual(r["mismatch_count"], 1)
+        self.assertFalse(r["verified"])
+        self.assertEqual(r["record_sha256_mismatches"], ["g2"])
+
+
+class Agent8InterfaceTests(unittest.TestCase):
+    def test_empty_fail_closed_view(self):
+        e = p166.build_eligibility(ROOT)
+        a = p166.build_approvals(ROOT, {})
+        m = p166.build_manifests(ROOT, e, a)
+        i = p166.build_agent8_interface(ROOT, m)
+        view = i["release_admission_view"]
+        self.assertEqual(view["kind"], "release_admission")
+        self.assertEqual(view["admitted"], 0)
+        self.assertEqual(view["keys"], [])
+        self.assertEqual(i["admitted_records"], 0)
+
+
 class RegisterGuardTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
@@ -313,6 +457,37 @@ class RegisterGuardTests(unittest.TestCase):
         v = reg.verify(self.reg)
         self.assertTrue(v["ok"])
         self.assertEqual(v["entry_headers"], 2)
+
+    def test_baseline_and_historical_verification(self):
+        b = reg.make_baseline(self.reg)
+        self.assertEqual(b["entry_header_count"], 2)
+        # prepend a new entry; baseline headers must all survive
+        reg.prepend(self.reg, "## newer entry\nbody\n")
+        v = reg.verify(self.reg, b)
+        self.assertTrue(v["ok"])
+        self.assertEqual(v["missing_baseline_headers"], [])
+        # simulate history loss: rewrite file without an old header
+        self.reg.write_text("## newer entry\nbody\n")
+        v2 = reg.verify(self.reg, b)
+        self.assertFalse(v2["ok"])
+        self.assertIn("## old entry one", v2["missing_baseline_headers"])
+
+    def test_expect_head_guard(self):
+        # not a git worktree -> expect-head must refuse
+        with self.assertRaises(ValueError):
+            reg.prepend(self.reg, "## x\ny\n",
+                        expect_head="0" * 40)
+        # wrong sha inside a real worktree also refuses
+        real = ROOT / "docs" / "P166_ADMISSION_INTEGRATION_AND_RELEASE_READINESS.md"
+        regfile = real.parent / "_tmp_register_test.md"
+        regfile.write_text("## a\nx\n")
+        self.addCleanup(lambda: (regfile.unlink(missing_ok=True), Path(str(regfile)+".lock").unlink(missing_ok=True)))
+        with self.assertRaises(ValueError):
+            reg.prepend(regfile, "## b\ny\n", expect_head="0" * 40)
+        # correct head succeeds
+        head = reg._git_head(ROOT)
+        r = reg.prepend(regfile, "## b\ny\n", expect_head=head)
+        self.assertEqual(r["status"], "prepended")
 
 
 if __name__ == "__main__":

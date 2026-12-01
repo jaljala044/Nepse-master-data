@@ -48,29 +48,46 @@ Every staged row and every request has an explicit disposition.
 Integrity validity is reported separately (`integrity_valid` flag) —
 valid hashes never imply sufficient factual evidence.
 
-## T04 — Authenticated approval binding
+## T04 — Authenticated approval binding (hardened 2026-12-02)
 
-`verify_identity_approval()` requires `identity_record_approval`
-artifacts binding: request_id, request evidence_sha256, complete
+`verify_identity_approval()` now requires an **HMAC-attested**
+approval: the approval file is an envelope
+`{kind, attestation:{attestation_version:"p166.v1", signer_key_id,
+payload, signature}}` where `payload` IS the complete approval
+content and `signature` is the P154 `hmac-sha256` scheme over the
+canonical payload, verified against the **operator keyring**
+(`p156.load_keyring` — keyrings inside the repo are refused; missing
+keyring → `KEY_UNAVAILABLE`, unknown signer → `UNKNOWN_SIGNER`, bad
+signature → `INVALID_ATTESTATION`). Reviewer authority comes from the
+authenticated signer key, not name comparison; reviewer must still be
+non-empty, non-agent, and ≠ submitted_by.
+
+The signed payload binds: request_id, request evidence_sha256,
 record_key, proposed_value_sha256, **original_value_sha256** (canonical
 master row), effective_dates, restrictions, source_hashes,
-methodology_version, reviewer, timezone-aware decided_at, rationale.
-Rejects: missing/unreadable, wrong kind, non-APPROVED decision, stale
-request hash, altered record_key/proposed/original values, methodology
-mismatch, missing binding fields, empty/future timestamps, missing
-rationale, **self-approval** (reviewer ∈ agent identities or
-reviewer == submitted_by). `build_approvals` emits per-request
-PENDING_REVIEW templates that can never verify.
+methodology_version, decision, reviewer, decided_at, rationale.
+Additionally: **revocations** (`evidence/identity_approval_revocations.json`
+→ `approval_revoked`), **actual source artifact hashes**
+(`source_hashes` entries `{path, sha256}` verified against repo files;
+bare strings recorded declared-only), stale/altered/incomplete
+rejection as before. Unsigned legacy approvals →
+`unsigned_approval_not_accepted`. `build_approvals --trusted-keys`
+emits attested-envelope PENDING_REVIEW templates that can never
+verify; states now include KEY_UNAVAILABLE/UNKNOWN_SIGNER/
+INVALID_ATTESTATION.
 
-## T05 — Agent-1 gate interface (PR #40)
+## T05 — Agent-1 gate interface (PR #40, verified 2026-12-02)
 
-**Verified, not assumed:** all **1,352** requests in Agent-1's
+`verify_agent1_bindings()` now computes the check **deterministically
+at run time** against a pinned artifact (`--agent1-requests PATH`) —
+the earlier hardcoded numbers are gone. Latest run against Agent-1's
 `p314_acceptance_requests_2026-12-01.json` (@ `p313/consolidated-
-correction`, sha256 `45559aa0…`) have `release_gate_binding.
-record_sha256` values that recompute correctly via
-`release_gate.record_sha256(key)` — **0 mismatches**. His contract
-`p150.approval.v1` + P159 `apply-records` path is compatible; his
-correction values are unmodified; Agent-6 candidates are not promoted.
+correction`, sha256 `45559aa0…`): **1,352/1,352 bindings checked,
+0 mismatches, verified=true** → `evidence/p166_agent1_interface_
+verification.json`. His `p150.approval.v1` + P159 `apply-records`
+path is compatible; his correction values are unmodified; Agent-6
+candidates are not promoted. Result: `VERIFIED` in
+`p166_agent_handoffs`.
 
 ## T06 — ISIN temporal restrictions
 
@@ -107,24 +124,34 @@ record eligibility + approval state + restrictions; `released=0`,
   effective_date_unknown.
 - **Agent-1:** interface verification block (above).
 
-## T10 — Register truncation fix
+## T10 — Register truncation fix (extended 2026-12-02)
 
 `tools/progress_register_update.py` — atomic prepend via flock +
 tmp-file/fsync/os.replace; refuses empty entries, sha256-pinned
 concurrency (`--expect-sha256`), non-additive writes, and **any loss
-of `## ` entry headers**; idempotent on duplicate headers; `verify`
-mode reports structure. This register update itself was written through
-the new tool (dogfooded).
+of `## ` entry headers**; idempotent on duplicate headers. New:
+`baseline` subcommand records sha256 + full header list;
+`verify --baseline` proves every recorded header survives;
+`prepend --expect-head` pins the containing worktree's git HEAD so
+concurrent commits across separate workspaces are rejected. This
+register update was written through the tool.
+
+## Agent-8 release interface (T04-acquisition-track)
+
+`evidence/p166_agent8_release_interface_2026-12-02.json` — projects
+approved identity records into the `release_admission` view Agent-8's
+`canonical_release.py` consumes. Currently `admitted=0, keys=[]`
+(fail-closed); keys appear only for HMAC-verified APPROVED records.
 
 ## T11 — Tests
 
-`tests/test_p166_admission_integration.py` — 23 tests: valid/missing/
-stale/altered/unauthorized/self/incomplete approvals, template
-non-verification, eligibility classes (ISIN incomplete, page-evidence
-ready, dependency-blocked, integrity-failure), reconcile accounting
-(33/30/4/1), determinism, handoff scoping, manifest zero-release,
-register guard (header preservation ×3 prepends, sha-pin refusal,
-empty refusal, idempotent no-op, 8-thread concurrency, verify).
+`tests/test_p166_admission_integration.py` — 34 tests: attested
+approvals (valid/missing-keyring/unknown-signer/forged/tampered/
+stale/altered/self/incomplete/revoked/source-hash), unsigned rejection,
+template non-verification, eligibility classes, reconcile accounting,
+handoffs, manifest zero-release, Agent-1 synthetic binding verifier,
+Agent-8 empty fail-closed view, register guard (header preservation,
+baseline history verification, expect-head, sha-pin, concurrency).
 
 ## Artifacts
 

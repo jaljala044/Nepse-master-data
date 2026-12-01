@@ -44,10 +44,37 @@ MASTER_CSV = "evidence/security_identity_lifecycle_master_2026-11-29.csv"
 
 IDENTITY_APPROVAL_KIND = "identity_record_approval"
 IDENTITY_APPROVALS_DIR = "evidence/identity_record_approvals"
+IDENTITY_REVOCATIONS = "evidence/identity_approval_revocations.json"
+APPROVAL_ATTEST_VERSION = "p166.v1"
 
 # Request generator identities that may never self-approve.
 NON_REVIEWER_IDENTITIES = {"agent3", "devin", "self", "system",
                            "p165_pipeline", "p166_pipeline"}
+
+
+def _p154():
+    p = Path(__file__).resolve().parent / "p154_capture_attestation.py"
+    spec = importlib.util.spec_from_file_location("p154_attestation", p)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _p156():
+    p = Path(__file__).resolve().parent / "p156_admission_verification.py"
+    spec = importlib.util.spec_from_file_location(
+        "p156_admission_verification", p)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _load_keyring(path):
+    """Operator keyring via the P156 loader — refuses keyrings inside
+    the repo; returns {} when no path supplied (fail-closed upstream)."""
+    if not path:
+        return {}
+    return _p156().load_keyring(str(path))
 
 
 def _sha256_obj(obj) -> str:
@@ -319,22 +346,140 @@ def expected_approval(request: dict, root: Path) -> dict:
     }
 
 
-def verify_identity_approval(root: Path, request: dict) -> dict:
-    """T04: fail-closed approval verification for identity-domain
-    requests. Rejects missing, unauthorized, stale, altered or
-    incomplete approvals. Returns {errors, approval, state}."""
+def _approval_content_sha(approval: dict) -> str:
+    return _sha256_obj(approval)
+
+
+def _check_revocations(root: Path, request: dict,
+                       approval: dict) -> list[str]:
+    """T02: revoked approvals are rejected. Revocation list is an
+    operator artifact at evidence/identity_approval_revocations.json."""
+    path = Path(root) / IDENTITY_REVOCATIONS
+    if not path.exists():
+        return []
+    try:
+        doc = _load(path)
+    except (OSError, ValueError):
+        return ["revocation_list_unreadable"]
+    revs = doc.get("revocations") or []
+    hits = []
+    asha = _approval_content_sha(approval)
+    for r in revs:
+        if r.get("request_id") == request["request_id"] or \
+                r.get("approval_sha256") == asha:
+            hits.append(r.get("reason") or "revoked")
+    return [f"approval_revoked:{h}" for h in hits]
+
+
+def _verify_source_hashes(root: Path, source_hashes) -> list[str]:
+    """T02: entries of shape {label: {path, sha256}} are verified
+    against actual repo files; bare-string sha256 entries are recorded
+    as declared-only (external artifacts not present in repo)."""
+    errors = []
+    if not isinstance(source_hashes, dict):
+        return ["source_hashes_not_object"]
+    for label, entry in source_hashes.items():
+        if isinstance(entry, str):
+            continue  # declared-only external hash
+        if not isinstance(entry, dict):
+            errors.append(f"source_hash_malformed:{label}")
+            continue
+        rel, want = entry.get("path"), entry.get("sha256")
+        if not rel or not want:
+            errors.append(f"source_hash_incomplete:{label}")
+            continue
+        fp = Path(root) / rel
+        try:
+            fp.resolve().relative_to(Path(root).resolve())
+        except ValueError:
+            errors.append(f"source_hash_path_escape:{label}")
+            continue
+        if not fp.is_file():
+            errors.append(f"source_artifact_missing:{label}")
+            continue
+        if _sha256_file(fp) != want:
+            errors.append(f"source_artifact_hash_mismatch:{label}")
+    return errors
+
+
+def _attestation_errors(root: Path, request: dict, doc: dict,
+                        keyring: dict) -> tuple[list[str], dict | None]:
+    """T01/T02: authenticate the approval envelope. Returns
+    (errors, payload). The signed payload IS the approval content —
+    every binding field is inside the HMAC-covered bytes."""
+    errors = []
+    att = doc.get("attestation")
+    if not isinstance(att, dict):
+        return ["unsigned_approval_not_accepted"], None
+    if att.get("attestation_version") != APPROVAL_ATTEST_VERSION:
+        errors.append("attestation_version_mismatch")
+    payload = att.get("payload")
+    sig = att.get("signature")
+    kid = att.get("signer_key_id")
+    if not isinstance(payload, dict) or not isinstance(sig, str) \
+            or not kid:
+        errors.append("malformed_attestation")
+        return errors, None
+    # fail closed when the operator keyring is unavailable
+    if not keyring:
+        errors.append("key_unavailable")
+        return errors, payload
+    key = keyring.get(kid)
+    if key is None:
+        errors.append("unknown_signer")
+        return errors, payload
+    import hmac as _hmac
+    expected = _p154().sign(payload, key)
+    if not _hmac.compare_digest(sig, expected):
+        errors.append("invalid_signature_forged_or_altered")
+        return errors, payload
+    return errors, payload
+
+
+def verify_identity_approval(root: Path, request: dict,
+                             keyring: dict | None = None) -> dict:
+    """T01/T02/T04: fail-closed approval verification.
+
+    Requires an HMAC-attested approval (P154 signature scheme over the
+    canonical payload) signed by a key in the operator keyring. The
+    signed payload binds the complete record identity, original and
+    proposed values, effective dates, restrictions, source hashes and
+    methodology version. Rejects missing, unsigned, forged, stale,
+    altered, revoked, incomplete or self approvals."""
+    root = Path(root)
+    keyring = keyring if keyring is not None else {}
     errors = []
     path = approval_path_for(root, request["request_id"])
     try:
-        approval = _load(path)
+        doc = _load(path)
     except (OSError, ValueError) as e:
         return {"errors": [f"approval_missing_or_unreadable:{e}"],
                 "approval": None, "state": "BLOCKED_APPROVAL"}
-    if approval.get("kind") != IDENTITY_APPROVAL_KIND:
+    if doc.get("kind") != IDENTITY_APPROVAL_KIND:
         errors.append("approval_kind_mismatch")
+    att_errors, approval = _attestation_errors(root, request, doc,
+                                               keyring)
+    errors.extend(att_errors)
+    if att_errors:
+        # authentication failure dominates — report the specific
+        # fail-closed state, mirroring P156 decision states
+        if "key_unavailable" in att_errors:
+            state = "KEY_UNAVAILABLE"
+        elif "unknown_signer" in att_errors:
+            state = "UNKNOWN_SIGNER"
+        elif any("invalid_signature" in e or "malformed" in e
+                 or "unsigned" in e or "version" in e
+                 for e in att_errors):
+            state = "INVALID_ATTESTATION"
+        else:
+            state = "BLOCKED_APPROVAL"
+        return {"errors": errors, "approval": doc, "state": state}
+    if approval is None:
+        return {"errors": errors, "approval": doc,
+                "state": "INVALID_ATTESTATION"}
+    # ---- semantic checks on the signed payload ----
     if approval.get("decision") != "APPROVED":
         errors.append("decision_not_approved")
-    # complete record identity binding
     for field in ("request_id", "record_key", "proposed_value_sha256",
                   "original_value_sha256", "methodology_version",
                   "effective_dates", "restrictions", "source_hashes"):
@@ -356,8 +501,9 @@ def verify_identity_approval(root: Path, request: dict) -> dict:
     if approval.get("methodology_version") != \
             expect["methodology_version"]:
         errors.append("methodology_version_mismatch")
-    # unauthorized / self-approval rejection
+    # ---- authenticated reviewer authority ----
     reviewer = str(approval.get("reviewer") or "").strip()
+    signer = str(doc.get("attestation", {}).get("signer_key_id") or "")
     if not reviewer:
         errors.append("missing_reviewer")
     elif reviewer.lower() in NON_REVIEWER_IDENTITIES:
@@ -365,7 +511,14 @@ def verify_identity_approval(root: Path, request: dict) -> dict:
     submitter = str(approval.get("submitted_by") or "").strip().lower()
     if reviewer and submitter and reviewer.lower() == submitter:
         errors.append("reviewer_equals_submitter")
-    # timestamp sanity
+    if not signer:
+        errors.append("missing_signer_key_id")
+    # ---- revocation ----
+    errors.extend(_check_revocations(root, request, approval))
+    # ---- actual source artifact hashes ----
+    errors.extend(_verify_source_hashes(
+        root, approval.get("source_hashes")))
+    # ---- timestamp sanity ----
     try:
         decided = datetime.fromisoformat(str(approval.get("decided_at")))
         if decided.utcoffset() is None:
@@ -377,33 +530,34 @@ def verify_identity_approval(root: Path, request: dict) -> dict:
     if not str(approval.get("rationale") or "").strip():
         errors.append("missing_rationale")
     state = "APPROVED" if not errors else "BLOCKED_APPROVAL"
-    return {"errors": errors, "approval": approval, "state": state}
+    return {"errors": errors, "approval": approval, "state": state,
+            "signer_key_id": signer or None,
+            "approval_sha256": _approval_content_sha(approval)}
 
 
-def build_approvals(root: Path) -> dict:
-    """T04: evaluate every P165 request against the approval directory.
-    Also emits the canonical approval template a human reviewer fills
-    in — the template itself is NOT an approval."""
+def build_approvals(root: Path, keyring: dict | None = None) -> dict:
+    """T01-T04: evaluate every P165 request against the approval
+    directory. Also emits the attested approval envelope a human
+    reviewer signs — the template itself is NOT an approval and can
+    never verify (empty signature, PENDING_REVIEW decision)."""
+    root = Path(root)
+    keyring = keyring if keyring is not None else {}
     requests = _load(root / P165_REQUESTS)
     results = []
     templates = []
     for r in requests["requests"]:
-        v = verify_identity_approval(root, r)
+        v = verify_identity_approval(root, r, keyring)
         results.append({
             "request_id": r["request_id"],
             "symbol": r["record_key"]["symbol"],
             "field": r["record_key"]["field"],
             "state": v["state"],
+            "signer_key_id": v.get("signer_key_id"),
+            "approval_sha256": v.get("approval_sha256"),
             "errors": v["errors"],
         })
         exp = expected_approval(r, root)
-        templates.append({
-            "_comment": ("TEMPLATE ONLY — not an approval. A human "
-                         "reviewer copies this to "
-                         f"{IDENTITY_APPROVALS_DIR}/<request_id>.json, "
-                         "sets decision=APPROVED, reviewer, decided_at "
-                         "and rationale, then reruns this tool."),
-            "kind": IDENTITY_APPROVAL_KIND,
+        payload = {
             "decision": "PENDING_REVIEW",
             **{k: exp[k] for k in
                ("request_id", "request_sha256", "record_key",
@@ -415,6 +569,22 @@ def build_approvals(root: Path) -> dict:
             "reviewer": "",
             "decided_at": "",
             "rationale": "",
+        }
+        templates.append({
+            "_comment": ("TEMPLATE ONLY — not an approval. A human "
+                         "reviewer fills the payload, signs it with "
+                         "the P154 HMAC scheme (p154_capture_"
+                         "attestation.sign) using an operator keyring "
+                         "key, and writes the envelope to "
+                         f"{IDENTITY_APPROVALS_DIR}/<request_id>.json. "
+                         "Then rerun with --trusted-keys."),
+            "kind": IDENTITY_APPROVAL_KIND,
+            "attestation": {
+                "attestation_version": APPROVAL_ATTEST_VERSION,
+                "signer_key_id": "",
+                "payload": payload,
+                "signature": "",
+            },
         })
     approved = sum(1 for x in results if x["state"] == "APPROVED")
     return {
@@ -422,13 +592,17 @@ def build_approvals(root: Path) -> dict:
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "methodology_version": METHODOLOGY_VERSION,
         "approval_dir": IDENTITY_APPROVALS_DIR,
+        "attestation_version": APPROVAL_ATTEST_VERSION,
+        "trusted_keyring_supplied": bool(keyring),
         "requests_evaluated": len(results),
         "approved": approved,
         "results": results,
         "approval_templates": templates,
-        "note": ("Templates carry decision=PENDING_REVIEW and empty "
-                 "reviewer/decided_at — they can never verify as "
-                 "approvals. No signature or approval is generated."),
+        "note": ("Templates carry decision=PENDING_REVIEW and an empty "
+                 "signature — they can never verify as approvals. "
+                 "Approvals require an HMAC attestation signed by a "
+                 "key in the operator keyring (outside the repo). "
+                 "No signature or approval is generated here."),
         "admitted_records": 0,
     }
 
@@ -505,7 +679,8 @@ def build_manifests(root: Path, eligibility: dict,
 # ---------------------------------------------------------------- handoff -
 
 def build_handoff(root: Path, eligibility: dict,
-                  reconcile: dict | None = None) -> dict:
+                  reconcile: dict | None = None,
+                  agent1_result: dict | None = None) -> dict:
     """T05/T09: machine-readable states for Agent-2 (application
     consumption), Agent-6 (sector identity refs) and Agent-1 (gate
     interface confirmation)."""
@@ -580,31 +755,106 @@ def build_handoff(root: Path, eligibility: dict,
                        "assignment may be derived."),
         },
         "agent1_gate_interface": {
-            "status": "CONFIRMED_COMPATIBLE",
+            "status": ("VERIFIED" if agent1_result and
+                       agent1_result.get("verified") else
+                       "NOT_RUN_ARTIFACT_UNAVAILABLE"),
             "contract": "p150.approval.v1",
             "admission_path": "tools/release_gate.py apply-records",
             "binding": ("P159 record keys [security_id, trade_date, "
                         "price_basis] + record_sha256 + per-record "
                         "approval bound to evidence_sha256; verified "
                         "against release_gate.record_sha256 semantics"),
+            "verification": agent1_result,
             "note": ("Agent-1 OHLCV correction values are NOT "
                      "modified by this tool; his requests enter the "
                      "existing P159 path unchanged. Agent-6 "
                      "candidates are not independently promoted."),
-            "interface_verification": {
-                "artifact": ("evidence/p314_acceptance_requests_"
-                             "2026-12-01.json @ p313/consolidated-"
-                             "correction"),
-                "artifact_sha256":
-                    "45559aa07d259bb1ecf1da57d4fd1db64f2822a74bfbd4d5"
-                    "1cc542d598a36049",
-                "requests_checked": 1352,
-                "record_sha256_mismatches": 0,
-                "method": ("recomputed release_gate.record_sha256(key) "
-                           "for every request's release_gate_binding "
-                           "and compared to the bound value"),
-            },
         },
+        "admitted_records": 0,
+    }
+
+
+# ------------------------------------------------- Agent-1 verification --
+
+def verify_agent1_bindings(requests_path: Path) -> dict:
+    """T03: deterministic verification of Agent-1's release_gate_binding
+    record_sha256 values against tools/release_gate.py. Computed at run
+    time — never hardcoded."""
+    import importlib.util as _iu
+    spec = _iu.spec_from_file_location(
+        "release_gate", Path(__file__).resolve().parent
+        / "release_gate.py")
+    rg = _iu.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    path = Path(requests_path)
+    doc = _load(path)
+    requests = doc.get("requests") or []
+    mismatches, missing, checked = [], 0, 0
+    for r in requests:
+        gb = r.get("release_gate_binding") or {}
+        key = gb.get("key")
+        if not key:
+            missing += 1
+            continue
+        checked += 1
+        if rg.record_sha256(key) != gb.get("record_sha256"):
+            mismatches.append(r.get("gap_id") or r.get("request_id"))
+    return {
+        "artifact": str(path),
+        "artifact_sha256": _sha256_file(path),
+        "artifact_kind": doc.get("artifact"),
+        "approval_contract": doc.get("approval_contract"),
+        "methodology_version": doc.get("methodology_version"),
+        "requests_total": len(requests),
+        "bindings_checked": checked,
+        "bindings_missing": missing,
+        "record_sha256_mismatches": mismatches,
+        "mismatch_count": len(mismatches),
+        "verified": checked > 0 and not mismatches and not missing,
+        "method": ("recomputed release_gate.record_sha256(key) for "
+                   "every release_gate_binding and compared to the "
+                   "bound value"),
+    }
+
+
+# ------------------------------------------------------------- Agent-8 --
+
+def build_agent8_interface(root: Path, manifest: dict) -> dict:
+    """T04: authenticated admission interface for Agent-8's release
+    engine. Projects identity-domain approval state into the
+    release_admission view his engine consumes — admitted keys appear
+    ONLY for APPROVED (HMAC-verified) records; with no approvals this
+    is an empty, fail-closed view."""
+    admitted_keys = []
+    for rec in manifest["records"]:
+        if rec["release_state"] == "RELEASED":
+            admitted_keys.append({
+                "domain": "security_identity_lifecycle",
+                "request_id": rec["request_id"],
+                "record_key": {"symbol": rec["symbol"],
+                               "field": rec["field"],
+                               "security_id": rec.get("security_id")},
+            })
+    return {
+        "interface_version": TOOL_VERSION,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "consumer": "agent8/canonical-release",
+        "upstream_contract": ("identity_record_approval (HMAC-attested, "
+                              "operator keyring) -> p166 manifest -> "
+                              "this view"),
+        "release_admission_view": {
+            "kind": "release_admission",
+            "domain": "security_identity_lifecycle",
+            "manifest_version": manifest["manifest_version"],
+            "admitted": len(admitted_keys),
+            "keys": admitted_keys,
+            "note": ("Empty unless every record carries a verified "
+                     "identity_record_approval. Agent-8's engine "
+                     "consumes release_admission artifacts; this view "
+                     "is the identity-domain projection — it admits "
+                     "nothing by itself."),
+        },
+        "restrictions": manifest.get("restrictions_global", []),
         "admitted_records": 0,
     }
 
@@ -625,28 +875,40 @@ def _write(out: Path, name: str, obj) -> None:
                             + "\n")
 
 
-def run_all(root: Path, stamp: str, out_dir: Path) -> dict:
+def run_all(root: Path, stamp: str, out_dir: Path,
+            trusted_keys: str | None = None,
+            agent1_requests: str | None = None) -> dict:
+    root = Path(root)
+    keyring = _load_keyring(trusted_keys)
     reconcile = build_reconcile(root)
     eligibility = build_eligibility(root)
-    approvals = build_approvals(root)
+    approvals = build_approvals(root, keyring)
     manifest = build_manifests(root, eligibility, approvals)
-    handoff = build_handoff(root, eligibility, reconcile)
+    agent8 = build_agent8_interface(root, manifest)
+    agent1 = (verify_agent1_bindings(Path(agent1_requests))
+              if agent1_requests else None)
+    handoff = build_handoff(root, eligibility, reconcile, agent1)
     suffix = f"_{stamp}"
     outputs = {
         "p166_staged_request_reconciliation": reconcile,
         "p166_eligibility_classification": eligibility,
         "p166_admission_approvals": approvals,
         "p166_release_manifest": manifest,
+        "p166_agent8_release_interface": agent8,
         "p166_agent_handoffs": handoff,
     }
     for name, obj in outputs.items():
         _write(out_dir, f"{name}{suffix}.json", obj)
         _write(out_dir, f"{name}.json", obj)
+    if agent1:
+        _write(out_dir, "p166_agent1_interface_verification.json",
+               agent1)
     return {"stamp": stamp,
             "staged_rows": reconcile["staged_rows_total"],
             "requests": reconcile["requests_total"],
             "approved": approvals["approved"],
             "released": manifest["counts"]["released"],
+            "agent1_verified": bool(agent1 and agent1["verified"]),
             "admitted_records": 0}
 
 
@@ -654,17 +916,26 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("reconcile", "eligibility", "approvals", "manifests",
-                 "handoff", "all"):
+                 "handoff", "agent8", "all"):
         sp = sub.add_parser(name)
         sp.add_argument("--root", default=".")
         sp.add_argument("--stamp", default=None)
         sp.add_argument("--out-dir", default="evidence")
+        sp.add_argument("--trusted-keys", default=None,
+                        help="operator keyring JSON (outside repo) "
+                             "for attested-approval verification")
+        sp.add_argument("--agent1-requests", default=None,
+                        help="path to Agent-1 p314 acceptance "
+                             "requests JSON for deterministic "
+                             "binding verification")
     args = ap.parse_args()
     root = Path(args.root)
     stamp = args.stamp or datetime.now(timezone.utc).strftime(
         "%Y-%m-%d")
     if args.cmd == "all":
-        print(json.dumps(run_all(root, stamp, Path(args.out_dir)),
+        print(json.dumps(run_all(root, stamp, Path(args.out_dir),
+                                 getattr(args, "trusted_keys", None),
+                                 getattr(args, "agent1_requests", None)),
                          indent=1))
         return 0
     if args.cmd == "reconcile":
@@ -674,17 +945,28 @@ def main() -> int:
         obj = build_eligibility(root)
         name = "p166_eligibility_classification"
     elif args.cmd == "approvals":
-        obj = build_approvals(root)
+        keyring = _load_keyring(getattr(args, "trusted_keys", None))
+        obj = build_approvals(root, keyring)
         name = "p166_admission_approvals"
     elif args.cmd == "manifests":
+        keyring = _load_keyring(getattr(args, "trusted_keys", None))
         e = build_eligibility(root)
-        a = build_approvals(root)
+        a = build_approvals(root, keyring)
         obj = build_manifests(root, e, a)
         name = "p166_release_manifest"
+    elif args.cmd == "agent8":
+        keyring = _load_keyring(getattr(args, "trusted_keys", None))
+        e = build_eligibility(root)
+        a = build_approvals(root, keyring)
+        m = build_manifests(root, e, a)
+        obj = build_agent8_interface(root, m)
+        name = "p166_agent8_release_interface"
     else:
         e = build_eligibility(root)
         r = build_reconcile(root)
-        obj = build_handoff(root, e, r)
+        a1 = (verify_agent1_bindings(Path(args.agent1_requests))
+              if getattr(args, "agent1_requests", None) else None)
+        obj = build_handoff(root, e, r, a1)
         name = "p166_agent_handoffs"
     _write(Path(args.out_dir), f"{name}_{stamp}.json", obj)
     print(json.dumps({"written": f"{name}_{stamp}.json",

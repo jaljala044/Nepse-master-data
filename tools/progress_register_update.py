@@ -48,8 +48,22 @@ def _headers(text: str) -> list[str]:
     return [m.group(0).strip() for m in HEADER_RE.finditer(text)]
 
 
+def _git_head(repo_dir: Path):
+    """Current HEAD of the git worktree containing repo_dir.
+    Returns None when not inside a git worktree."""
+    import subprocess
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(repo_dir), "rev-parse", "HEAD"],
+            capture_output=True, text=True, timeout=15)
+        return out.stdout.strip() if out.returncode == 0 else None
+    except Exception:
+        return None
+
+
 def prepend(register: Path, entry_text: str,
             expect_sha256: str | None = None,
+            expect_head: str | None = None,
             lock_timeout: float = 10.0) -> dict:
     register = Path(register)
     lock_path = register.with_suffix(register.suffix + ".lock")
@@ -65,6 +79,20 @@ def prepend(register: Path, entry_text: str,
                     raise TimeoutError(
                         f"register lock timeout: {lock_path}")
                 time.sleep(0.05)
+        # cross-workspace concurrency guard: the caller can pin the git
+        # HEAD it based its entry on; a moved HEAD means another agent
+        # committed register changes this update wasn't built against.
+        if expect_head:
+            head = _git_head(register.parent)
+            if head is None:
+                raise ValueError(
+                    "--expect-head supplied but register is not inside "
+                    "a git worktree — cannot verify")
+            if head != expect_head:
+                raise ValueError(
+                    f"git HEAD mismatch: expected {expect_head}, found "
+                    f"{head} — concurrent register update detected; "
+                    "rebase your entry and retry")
         existed = register.exists()
         old = register.read_bytes() if existed else b""
         old_sha = sha256_bytes(old) if existed else None
@@ -129,11 +157,11 @@ def prepend(register: Path, entry_text: str,
             os.close(lock_fd)
 
 
-def verify(register: Path) -> dict:
+def verify(register: Path, baseline: dict | None = None) -> dict:
     register = Path(register)
     text = register.read_text()
     headers = _headers(text)
-    return {
+    result = {
         "path": str(register),
         "bytes": len(text.encode()),
         "entry_headers": len(headers),
@@ -141,6 +169,39 @@ def verify(register: Path) -> dict:
         "nonempty": bool(text.strip()),
         "ok": bool(text.strip()) and len(headers) > 0,
     }
+    if baseline:
+        # historical-content verification: every entry header recorded
+        # in the baseline must still be present — history cannot be
+        # silently removed by any later update.
+        missing = [h for h in baseline.get("entry_headers", [])
+                   if h not in headers]
+        result["baseline_sha256"] = baseline.get("sha256")
+        result["baseline_headers"] = len(baseline.get(
+            "entry_headers", []))
+        result["missing_baseline_headers"] = missing
+        result["ok"] = result["ok"] and not missing
+    return result
+
+
+def make_baseline(register: Path) -> dict:
+    """Record the current register's sha256 + full entry-header list.
+    Store this JSON; later `verify --baseline` proves no recorded
+    history was lost."""
+    register = Path(register)
+    text = register.read_text()
+    return {
+        "kind": "progress_register_baseline",
+        "path": str(register),
+        "sha256": sha256_bytes(text.encode()),
+        "entry_headers": _headers(text),
+        "entry_header_count": len(_headers(text)),
+        "generated_at": __import__("datetime").datetime.now(
+            __import__("datetime").timezone.utc).isoformat(),
+    }
+
+
+def _load_json(path):
+    return json.loads(Path(path).read_text())
 
 
 def main() -> int:
@@ -150,17 +211,30 @@ def main() -> int:
     sp.add_argument("register")
     sp.add_argument("entry_file")
     sp.add_argument("--expect-sha256", default=None)
+    sp.add_argument("--expect-head", default=None,
+                    help="require the containing git worktree HEAD to "
+                         "equal this SHA (cross-workspace concurrency)")
     sp.add_argument("--lock-timeout", type=float, default=10.0)
     sp = sub.add_parser("verify")
     sp.add_argument("register")
+    sp.add_argument("--baseline", default=None,
+                    help="baseline JSON from `baseline` subcommand; "
+                         "verify every recorded header survives")
+    sp = sub.add_parser("baseline")
+    sp.add_argument("register")
     a = ap.parse_args()
+    if a.cmd == "baseline":
+        print(json.dumps(make_baseline(Path(a.register)), indent=1))
+        return 0
     if a.cmd == "verify":
-        print(json.dumps(verify(Path(a.register)), indent=1))
+        baseline = _load_json(a.baseline) if a.baseline else None
+        print(json.dumps(verify(Path(a.register), baseline), indent=1))
         return 0
     entry = Path(a.entry_file).read_text()
     try:
         result = prepend(Path(a.register), entry,
                          expect_sha256=a.expect_sha256,
+                         expect_head=a.expect_head,
                          lock_timeout=a.lock_timeout)
     except (ValueError, TimeoutError) as e:
         print(json.dumps({"status": "refused", "error": str(e)},
