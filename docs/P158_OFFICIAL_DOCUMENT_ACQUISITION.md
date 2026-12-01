@@ -92,6 +92,27 @@ manifest. P154/P156/P157 attestation flow is untouched — fragments are
   status is made or permitted from these filings.
 - www.nepalstock.com OAuth notice API remains out of scope (P153).
 
+## Acquisition status (live ledger)
+
+`evidence/p158_acquisition_ledger.json` is the authoritative per-reference
+audit. As of the first complete pass + retry pass:
+
+- references extracted: **2,842** (all with deterministic ids)
+- unique fetch URLs: 2,842
+- valid PDFs acquired: ~1,000+ unique payloads (~2 GB, gitignored,
+  content-addressed `payloads/content-<sha>.bin`)
+- p147.v1 manifest assembly verified end-to-end via
+  `p150_public_source_capture.py assemble` (DECLARED_UNATTESTED
+  fragments, unchanged contract)
+- quarantined: HTML/non-PDF/error bodies — never enter inventory
+- `unavailable` entries are transient transport failures and are
+  **retried on every resume** (not terminal); the retry pass is
+  recovering the large-report tail of the inventory.
+
+The downloader is resumable by design: interrupting and rerunning the
+same command skips verified fragments and retries only unfinished or
+transiently-failed references.
+
 ## Operational rerun
 
 ```bash

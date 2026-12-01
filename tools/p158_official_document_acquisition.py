@@ -439,13 +439,20 @@ def cmd_download(args) -> int:
               "references": [], "summary": {}}
     if ledger_path.exists() and args.resume_ledger:
         old = json.loads(ledger_path.read_text())
-        ledger["references"] = old.get("references", [])
+        # drop prior 'unavailable' entries: they are transient and will be
+        # re-attempted this run, so each reference keeps one outcome.
+        ledger["references"] = [
+            r for r in old.get("references", [])
+            if r.get("outcome") != "unavailable"]
         ledger["prior_runs"] = old.get("prior_runs", 0) + 1
 
+    # 'unavailable' is NOT terminal: transport errors (AssertionError,
+    # NepseNetworkError, 5xx/429 exhaustion) are transient and must be
+    # retried on resume. Only verified outcomes are skipped.
     done_ids = {r["reference_id"] for r in ledger["references"]
                 if r["outcome"] in ("downloaded", "duplicate_content",
-                                    "quarantined", "unavailable",
-                                    "invalid", "skipped_existing")}
+                                    "quarantined", "invalid",
+                                    "skipped_existing")}
     content_seen: dict[str, str] = {}  # sha256 -> raw_rel
     for r in ledger["references"]:
         if r.get("content_sha256") and r.get("raw_path"):
