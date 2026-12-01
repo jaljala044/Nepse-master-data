@@ -1,0 +1,33 @@
+{
+ "artifact": "p313_consolidation_manifest",
+ "generated": "2026-12-01",
+ "canonical_package": "p313_consolidated_requests_2026-12-01.json",
+ "supersedes": {
+  "p307_pr33": "preserved as historical version",
+  "p312_pr39": "superseded by p313 (adds Agent-6 adoption + T02 fix)",
+  "p308_pr32_p14_consensus_gaps": "SUBSUMED \u2014 P312/P313 covers all 1,352 gaps incl. the 14; P309's 6 proposed values match P312 consensus values exactly; P309's 10 blocked fields carried dissenting control values and are correctly not adopted \u2014 P313 proposes the P306-consensus values"
+ },
+ "p309_field_mapping": "16 staged fields map 1:1 to P312 gap_id+field; no duplicate requests emitted",
+ "agent6_adoption": {
+  "turnover": 119,
+  "close": 172
+ },
+ "agent6_candidates_total": 291,
+ "agent6_not_adopted": "opens remain chronology-blocked (257); txn_count single-source; residuals per Agent-6 doc",
+ "agent7_pr36": "NOT_CONSUMED \u2014 chronology-integrated rebuild lacks independent acceptance (no reviews); pending",
+ "txn_count_policy": "OPTIONAL_NOT_IN_CANONICAL_SCHEMA \u2014 verified/ohlcv/daily has no txn_count column; retained as explicitly unavailable, non-blocking",
+ "rejected_open_semantics": [
+  "P266-OHV-2016-09-25-JSLBB",
+  "P266-OHV-2016-09-25-NGPL"
+ ],
+ "counts": {
+  "requests": 1352,
+  "validated_partial": 1352,
+  "rejected": 0,
+  "open_withheld": 2,
+  "agent6_close_adopted": 172,
+  "agent6_turnover_adopted": 119
+ },
+ "admitted_records": 0,
+ "production_activation": false
+}
