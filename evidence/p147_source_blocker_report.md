@@ -51,3 +51,14 @@ ISIN pattern (NPE + 9 chars). 21 adversarial tests in
 
 Source availability unchanged: NEPSE API still unreachable; owner/credentialed
 capture remains the only path to primary evidence.
+
+## P149 update (2026-12-01)
+
+Intake further hardened: fail-closed archive scan (any damaged index blocks
+imports), os.link-only no-clobber publish (rename fallback removed),
+failed-batch preservation with diagnostics, read-only archive audit tool
+(`tools/p149_capture_archive_audit.py`, real archive CLEAN), manifest bytes +
+full provenance embedded per batch, readiness now reflects actual imports.
+15 archive-integrity tests + 10 defect-review tests added; 64 intake tests
+total green. Source availability unchanged — credentialed capture still
+required.

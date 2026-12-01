@@ -35,7 +35,7 @@ import re
 import shutil
 import sys
 import uuid
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -92,6 +92,16 @@ def _parse_ts(value) -> datetime | None:
     return dt.astimezone(timezone.utc)
 
 
+def _valid_date(value) -> bool:
+    if not isinstance(value, str) or not DATE_RE.match(value):
+        return False
+    try:
+        datetime.strptime(value, "%Y-%m-%d")
+    except ValueError:
+        return False
+    return True
+
+
 def _resolve_raw(raw_path, base_dir: Path) -> tuple[Path | None, str | None]:
     """Resolve raw_path safely. Returns (path, error)."""
     if not isinstance(raw_path, str) or not raw_path:
@@ -108,6 +118,10 @@ def _resolve_raw(raw_path, base_dir: Path) -> tuple[Path | None, str | None]:
     base_resolved = base_dir.resolve()
     if resolved != base_resolved and base_resolved not in resolved.parents:
         return None, f"path escapes manifest directory: {raw_path}"
+    if not resolved.is_file():
+        return None, f"raw_path is not a regular file: {raw_path}"
+    if not resolved.is_file():
+        return None, f"raw_path is not a regular file: {raw_path}"
     if resolved.suffix.lower() not in ALLOWED_SUFFIXES:
         return None, f"unexpected file type: {resolved.suffix or '(none)'}"
     return resolved, None
@@ -119,19 +133,103 @@ def _safe_capture_id(cid) -> str | None:
     return cid
 
 
-def _iter_prior_capture_ids(captures_root: Path) -> set[str]:
-    ids: set[str] = set()
-    if not captures_root.is_dir():
-        return ids
-    for idx in captures_root.rglob("import_index*.json"):
+INDEX_REQUIRED = ("admitted_records", "artifact", "captures")
+INDEX_ENTRY_REQUIRED = ("capture_id", "stored_path", "sha256", "byte_size")
+
+
+def _resolve_stored_path(stored, captures_root: Path) -> Path | None:
+    """Resolve an index stored_path; must land inside captures_root."""
+    if not isinstance(stored, str) or not stored:
+        return None
+    p = Path(stored)
+    candidates = [p] if p.is_absolute() else [ROOT / p, captures_root / p]
+    for c in candidates:
         try:
-            data = json.loads(idx.read_text())
-        except Exception:
+            r = c.resolve(strict=True)
+        except (OSError, RuntimeError):
             continue
-        for cap in data.get("captures", []):
-            if isinstance(cap, dict) and cap.get("capture_id"):
-                ids.add(cap["capture_id"])
-    return ids
+        root_r = captures_root.resolve()
+        if r == root_r or root_r in r.parents:
+            return r
+    return None
+
+
+def scan_capture_archive(captures_root: Path) -> tuple[set[str], list[str]]:
+    """Fail-closed scan of every import index under captures_root.
+
+    Returns (capture_ids, errors). ANY unreadable/malformed/invalid index or
+    artifact reference is an error — indexes are never silently skipped.
+    """
+    ids: set[str] = set()
+    errors: list[str] = []
+    if not captures_root.is_dir():
+        return ids, errors
+    indexes = sorted(captures_root.rglob("import_index*.json"))
+    seen_paths: dict[str, str] = {}
+    for idx in indexes:
+        rel = _rel(idx)
+        try:
+            raw = idx.read_bytes()
+        except OSError as e:
+            errors.append(f"import index unreadable: {rel}: {e}")
+            continue
+        try:
+            data = json.loads(raw)
+        except Exception as e:
+            errors.append(f"import index malformed JSON: {rel}: {e}")
+            continue
+        if not isinstance(data, dict):
+            errors.append(f"import index not an object: {rel}")
+            continue
+        for f in INDEX_REQUIRED:
+            if f not in data:
+                errors.append(f"import index {rel}: missing field '{f}'")
+        if data.get("admitted_records") != 0:
+            errors.append(f"import index {rel}: admitted_records != 0")
+        caps = data.get("captures")
+        if not isinstance(caps, list):
+            errors.append(f"import index {rel}: captures not a list")
+            continue
+        for j, cap in enumerate(caps):
+            etag = f"import index {rel} captures[{j}]"
+            if not isinstance(cap, dict):
+                errors.append(f"{etag}: not an object")
+                continue
+            for f in INDEX_ENTRY_REQUIRED:
+                if f not in cap:
+                    errors.append(f"{etag}: missing field '{f}'")
+            cid = cap.get("capture_id")
+            if not isinstance(cid, str) or not CAPTURE_ID_RE.match(cid):
+                errors.append(f"{etag}: invalid capture_id")
+            elif cid in ids:
+                errors.append(f"{etag}: duplicate capture_id '{cid}' across archive")
+            else:
+                ids.add(cid)
+            sp = cap.get("stored_path")
+            sha = cap.get("sha256")
+            bs = cap.get("byte_size")
+            if not isinstance(sha, str) or not HEX64.match(sha):
+                errors.append(f"{etag}: invalid sha256")
+            if not isinstance(bs, int) or isinstance(bs, bool) or bs < 1:
+                errors.append(f"{etag}: invalid byte_size")
+            resolved = _resolve_stored_path(sp, captures_root)
+            if resolved is None:
+                errors.append(f"{etag}: stored_path escapes archive or missing: {sp}")
+                continue
+            sp_key = str(resolved)
+            if sp_key in seen_paths and seen_paths[sp_key] != rel:
+                errors.append(f"{etag}: artifact referenced by multiple indexes: {sp}")
+            seen_paths[sp_key] = rel
+            try:
+                blob = resolved.read_bytes()
+            except OSError as e:
+                errors.append(f"{etag}: artifact unreadable: {sp}: {e}")
+                continue
+            if len(blob) != bs:
+                errors.append(f"{etag}: artifact size {len(blob)} != index {bs}")
+            if hashlib.sha256(blob).hexdigest() != sha:
+                errors.append(f"{etag}: artifact sha256 mismatch: {sp}")
+    return ids, errors
 
 
 def validate_manifest(manifest: dict, base_dir: Path,
@@ -139,11 +237,18 @@ def validate_manifest(manifest: dict, base_dir: Path,
                       check_prior_ids: bool = True) -> list[str]:
     """Return list of validation errors; empty means valid."""
     errors: list[str] = []
+    now = datetime.now(timezone.utc)
     if manifest.get("manifest_version") != "p147.v1":
         errors.append("manifest_version must be 'p147.v1'")
-    if _parse_ts(manifest.get("generated_at")) is None:
+    gen = _parse_ts(manifest.get("generated_at"))
+    if gen is None:
         errors.append("generated_at missing or not timezone-aware ISO-8601")
-    if not manifest.get("generated_by"):
+    elif gen > datetime.now(timezone.utc):
+        errors.append("generated_at is in the future")
+    elif gen > now:
+        errors.append("generated_at is in the future")
+    if not isinstance(manifest.get("generated_by"), str) or \
+            not manifest.get("generated_by").strip():
         errors.append("generated_by missing")
     if manifest.get("admitted_records") not in (0, None):
         errors.append("manifest admitted_records must be 0 or absent")
@@ -153,8 +258,13 @@ def validate_manifest(manifest: dict, base_dir: Path,
         return errors
 
     root = captures_root if captures_root is not None else CAPTURES_ROOT
-    seen_ids: set[str] = set(_iter_prior_capture_ids(root)) if check_prior_ids else set()
-    now = datetime.now(timezone.utc)
+    prior_ids: set[str] = set()
+    if check_prior_ids:
+        prior_ids, archive_errors = scan_capture_archive(root)
+        errors.extend(archive_errors)
+        if archive_errors:
+            return errors  # fail closed: never import against a damaged archive
+    seen_ids: set[str] = set(prior_ids)
     for i, cap in enumerate(captures):
         if not isinstance(cap, dict):
             errors.append(f"captures[{i}]: not an object")
@@ -176,19 +286,20 @@ def validate_manifest(manifest: dict, base_dir: Path,
             errors.append(f"{tag}: admitted_records must be 0 or absent")
         if cap.get("source_authority") not in AUTHORITIES:
             errors.append(f"{tag}: source_authority must be one of {sorted(AUTHORITIES)}")
+        for req in ("source_url_or_document_id", "capture_environment",
+                    "content_type", "parser_version"):
+            v = cap.get(req)
+            if not isinstance(v, str) or not v.strip():
+                errors.append(f"{tag}: {req} missing or empty")
         src = cap.get("source_url_or_document_id")
-        if isinstance(src, str) and src:
-            if not (URL_RE.match(src) or DOC_ID_RE.match(src)):
-                errors.append(f"{tag}: source_url_or_document_id malformed")
+        if isinstance(src, str) and src.strip() and \
+                not (URL_RE.match(src) or DOC_ID_RE.match(src)):
+            errors.append(f"{tag}: source_url_or_document_id malformed")
         ret = _parse_ts(cap.get("retrieved_at"))
         if ret is None:
             errors.append(f"{tag}: retrieved_at missing or not timezone-aware ISO-8601")
         elif ret > now:
             errors.append(f"{tag}: retrieved_at is in the future")
-        if not cap.get("capture_environment"):
-            errors.append(f"{tag}: capture_environment missing")
-        if not cap.get("content_type"):
-            errors.append(f"{tag}: content_type missing")
         sha = cap.get("sha256")
         if not isinstance(sha, str) or not HEX64.match(sha):
             errors.append(f"{tag}: sha256 must be 64 lowercase hex chars")
@@ -199,29 +310,52 @@ def validate_manifest(manifest: dict, base_dir: Path,
         resolved, rerr = _resolve_raw(raw, base_dir)
         if rerr:
             errors.append(f"{tag}: {rerr}")
-        elif resolved is not None and resolved.is_file():
+        elif resolved is not None:
             data = resolved.read_bytes()
             if isinstance(bs, int) and len(data) != bs:
                 errors.append(f"{tag}: byte_size mismatch ({len(data)} != {bs})")
             if isinstance(sha, str) and HEX64.match(sha) and \
                     hashlib.sha256(data).hexdigest() != sha:
                 errors.append(f"{tag}: sha256 mismatch for {raw}")
-        if cap.get("effective_date") and not DATE_RE.match(str(cap["effective_date"])):
-            errors.append(f"{tag}: effective_date must be YYYY-MM-DD")
+        ed = cap.get("effective_date")
+        if ed is not None and not _valid_date(ed):
+            errors.append(f"{tag}: effective_date must be a real YYYY-MM-DD date")
+        pp = cap.get("parsed_path")
+        if pp is not None:
+            _, perr = _resolve_raw(pp, base_dir)
+            if perr:
+                errors.append(f"{tag}: parsed_path {perr}")
         sym = cap.get("symbol")
-        if sym is not None and sym != "" and not SYMBOL_RE.match(str(sym)):
+        if sym is not None and not SYMBOL_RE.match(str(sym)):
             errors.append(f"{tag}: symbol malformed")
         isin = cap.get("isin")
         if isin:
             if not ISIN_RE.match(str(isin)):
                 errors.append(f"{tag}: isin malformed")
         sid = cap.get("security_id")
-        if sid is not None and sid != "":
-            if isinstance(sid, int):
-                if sid < 0:
-                    errors.append(f"{tag}: security_id negative")
-            elif not SECURITY_ID_RE.match(str(sid)):
+        if sid is not None:
+            if isinstance(sid, bool):
                 errors.append(f"{tag}: security_id malformed")
+            elif isinstance(sid, int):
+                if sid < 1 or sid > 9999999999:
+                    errors.append(f"{tag}: security_id must be a positive integer <= 9999999999")
+            elif isinstance(sid, str):
+                if not sid.isdigit() or len(sid) > 10 or int(sid) < 1 or \
+                        sid != str(int(sid)):
+                    errors.append(f"{tag}: security_id must be a canonical positive integer")
+            else:
+                errors.append(f"{tag}: security_id malformed")
+        pp = cap.get("parsed_path")
+        if pp is not None and pp != "":
+            if isinstance(pp, str) and (pp.startswith("/") or ".." in Path(pp).parts):
+                errors.append(f"{tag}: parsed_path traversal/absolute rejected")
+            else:
+                try:
+                    rp = (base_dir / pp).resolve()
+                    if base_dir.resolve() not in rp.parents and rp != base_dir.resolve():
+                        errors.append(f"{tag}: parsed_path escapes manifest directory")
+                except (OSError, RuntimeError):
+                    errors.append(f"{tag}: parsed_path unresolvable")
         dk = cap.get("document_kind")
         if dk is not None:
             if dk not in DOC_KINDS:
@@ -253,21 +387,20 @@ def _copy_verify(src: Path, tmp: Path, cap: dict) -> str | None:
 
 
 def _publish_no_clobber(tmp: Path, dest: Path) -> str | None:
-    """Atomically publish tmp as dest; fails if dest exists."""
+    """Atomically publish tmp as dest via hardlink; never overwrites.
+
+    os.link fails FileExistsError on collision and OSError on filesystems
+    without hardlink support — both reject the import. No rename fallback:
+    rename can overwrite an existing destination.
+    """
     try:
-        os.link(tmp, dest)  # hardlink: atomic, fails FileExistsError if dest exists
+        os.link(tmp, dest)
         tmp.unlink()
         return None
     except FileExistsError:
         return f"destination exists, refusing overwrite: {_rel(dest)}"
-    except OSError:
-        try:
-            os.rename(tmp, dest) if not dest.exists() else None
-        except OSError as e:
-            return f"publish failed: {e}"
-        if dest.exists():
-            return None
-        return "publish failed"
+    except OSError as e:
+        return f"publication primitive unsupported or failed: {e}"
 
 
 def _acquire_lock(captures_root: Path):
@@ -296,7 +429,9 @@ def cmd_validate(args) -> int:
 
 def cmd_import(args) -> int:
     mpath = Path(args.manifest).resolve()
-    manifest = json.loads(mpath.read_text())
+    manifest_bytes = mpath.read_bytes()
+    manifest = json.loads(manifest_bytes)
+    manifest_sha256 = hashlib.sha256(manifest_bytes).hexdigest()
     errors = validate_manifest(manifest, mpath.parent)
     if errors:
         for e in errors:
@@ -333,6 +468,9 @@ def cmd_import(args) -> int:
         staged: list[Path] = []
         records = []
         try:
+            # Preserve the exact manifest bytes inside the batch for provenance.
+            manifest_stored = batch_dir / f"manifest-{batch_id}.json"
+            manifest_stored.write_bytes(manifest_bytes)
             for cap in manifest["captures"]:
                 src, _ = _resolve_raw(cap["raw_path"], mpath.parent)
                 fname = _sanitized_filename(cap["capture_id"], cap["raw_path"])
@@ -348,13 +486,8 @@ def cmd_import(args) -> int:
                 published.append(dest)
                 staged.remove(tmp)
                 records.append({
-                    "capture_id": cap["capture_id"],
+                    **cap,
                     "stored_path": _rel(dest),
-                    "sha256": cap["sha256"], "byte_size": cap["byte_size"],
-                    "source_authority": cap["source_authority"],
-                    "document_kind": cap.get("document_kind"),
-                    "symbol": cap.get("symbol"), "isin": cap.get("isin"),
-                    "effective_date": cap.get("effective_date"),
                     "admitted_records": 0,
                 })
             # Index is written last, atomically, unique name per batch.
@@ -365,7 +498,10 @@ def cmd_import(args) -> int:
                 "artifact": "p147_capture_import_index",
                 "batch_id": batch_id,
                 "imported_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                "manifest": _rel(mpath),
+                "manifest_source_path": _rel(mpath),
+                "manifest_sha256": manifest_sha256,
+                "manifest_byte_size": len(manifest_bytes),
+                "manifest_stored_path": _rel(manifest_stored),
                 "captures": records,
             }, indent=1) + "\n"
             idx_tmp.write_text(payload)
@@ -375,22 +511,34 @@ def cmd_import(args) -> int:
             os.link(idx_tmp, idx_dest)
             idx_tmp.unlink()
         except Exception as e:
-            # Roll back: remove everything this batch published/staged.
-            for p in published + staged:
-                try:
-                    p.unlink(missing_ok=True)
-                except OSError:
-                    pass
-            for p in batch_dir.glob(".tmp-*"):
-                try:
-                    p.unlink(missing_ok=True)
-                except OSError:
-                    pass
+            # P149: never destroy imported bytes. Preserve the incomplete
+            # batch as failed-<id> with a diagnostic; the archive audit flags
+            # it until an operator resolves it explicitly.
+            diag = {
+                "admitted_records": 0,
+                "artifact": "p149_failed_batch_diagnostic",
+                "batch_id": batch_id,
+                "failed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "error": str(e),
+                "manifest": _rel(mpath),
+                "published_count": len(published),
+                "note": "incomplete batch preserved for operator review; "
+                        "no index was written; do not delete without audit",
+            }
+            failed_dir = batch_dir.parent / f"failed-{batch_id}"
             try:
-                batch_dir.rmdir()
+                batch_dir.rename(failed_dir)
+                (failed_dir / "failure_diagnostic.json").write_text(
+                    json.dumps(diag, indent=1) + "\n")
+                print(f"ERROR: import failed; batch preserved at {_rel(failed_dir)}: {e}")
             except OSError:
-                pass
-            print(f"ERROR: import failed, batch rolled back: {e}")
+                try:
+                    (batch_dir / "failure_diagnostic.json").write_text(
+                        json.dumps(diag, indent=1) + "\n")
+                except OSError:
+                    pass
+                print(f"ERROR: import failed; batch left at {_rel(batch_dir)} "
+                      f"with diagnostic: {e}")
             return 1
         print(f"IMPORTED {len(records)} capture(s) -> {_rel(batch_dir)} "
               f"(batch {batch_id}); admitted_records=0")
@@ -400,8 +548,44 @@ def cmd_import(args) -> int:
         lock.close()
 
 
+def _iter_import_records(captures_root: Path):
+    records: list[dict] = []
+    errors: list[str] = []
+    if not captures_root.is_dir():
+        return records, errors
+    for idx in sorted(captures_root.rglob("import_index*.json")):
+        try:
+            data = json.loads(idx.read_text())
+        except Exception as e:
+            errors.append(f"index malformed JSON: {_rel(idx)}: {e}")
+            continue
+        if not isinstance(data, dict):
+            errors.append(f"index not an object: {_rel(idx)}")
+            continue
+        caps = data.get("captures")
+        if not isinstance(caps, list):
+            errors.append(f"index captures not a list: {_rel(idx)}")
+            continue
+        for cap in caps:
+            if isinstance(cap, dict):
+                records.append(cap)
+    return records, errors
+
+
+def _norm_sid(value):
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return str(value) if 1 <= value <= 9999999999 else None
+    if isinstance(value, str) and value.isdigit() and len(value) <= 10:
+        n = int(value)
+        return str(n) if n >= 1 else None
+    return None
+
+
 def cmd_readiness(args) -> int:
     matrix = json.loads(MATRIX_JSON.read_text())
+    import_records, import_errors = _iter_import_records(CAPTURES_ROOT)
     rows = []
     for sym in matrix["symbols"]:
         missing = {
@@ -423,11 +607,38 @@ def cmd_readiness(args) -> int:
                         "historical ISIN change log"]
         if sym["sparse_or_relisted_review"]:
             missing += ["re-listing/restructuring record for pre-archive period"]
+        sid = _norm_sid(sym.get("security_id"))
+        isin = sym.get("isin")
+        matched = []
+        for rec in import_records:
+            if rec.get("symbol") == sym["symbol"] or \
+                    (isin and rec.get("isin") == isin) or \
+                    (sid and _norm_sid(rec.get("security_id")) == sid):
+                matched.append({
+                    "capture_id": rec.get("capture_id"),
+                    "source_authority": rec.get("source_authority"),
+                    "document_kind": rec.get("document_kind"),
+                    "effective_date": rec.get("effective_date"),
+                    "symbol": rec.get("symbol"), "isin": rec.get("isin"),
+                    "security_id": rec.get("security_id"),
+                    "retrieved_at": rec.get("retrieved_at"),
+                    "source_ref": rec.get("source_url_or_document_id"),
+                    "stored_path": rec.get("stored_path"),
+                    "sha256": rec.get("sha256"),
+                })
+        if any(r.get("source_authority") == "official" for r in matched):
+            capture_readiness = "OFFICIAL_CAPTURE_PRESENT_REVIEW"
+        elif matched:
+            capture_readiness = "SECONDARY_OR_SYNTHETIC_CAPTURE_ONLY_REVIEW"
+        else:
+            capture_readiness = "NO_MATCHING_IMPORT"
         rows.append({
             "symbol": sym["symbol"], "cohort": sym["cohort"],
             "p146_status": sym["status"], "tier": sym["tier"],
             "identity_boundary_case": sym["identity_boundary_case"],
             "missing_primary_artifacts": missing,
+            "matched_imported_captures": matched,
+            "capture_readiness": capture_readiness,
             "request_queue_priority": 1 if sym["status"] == "PARTIAL_PRIMARY" else 2,
             "admitted_records": 0,
         })
@@ -441,6 +652,16 @@ def cmd_readiness(args) -> int:
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "basis": "p146_primary_evidence_matrix_2026-12-01.json",
         "capture_requests": len(rows),
+        "import_scan": {
+            "captures_root": _rel(CAPTURES_ROOT),
+            "imported_capture_records": len(import_records),
+            "archive_errors": import_errors,
+            "symbols_with_official_capture": sum(
+                1 for r in rows
+                if r["capture_readiness"] == "OFFICIAL_CAPTURE_PRESENT_REVIEW"),
+            "symbols_with_any_capture": sum(
+                1 for r in rows if r["matched_imported_captures"]),
+        },
         "symbols": rows,
     }
     READINESS_OUT.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
