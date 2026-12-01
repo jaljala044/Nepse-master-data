@@ -1,0 +1,54 @@
+{
+ "task": "P298",
+ "generated": "2026-12-01",
+ "states": [
+  "NOT_RUN",
+  "RUNNING",
+  "IMPLEMENTATION_COMPLETE",
+  "ARTIFACTS_PRESENT",
+  "EVIDENCE_VERIFIED",
+  "ACCEPTED",
+  "BLOCKED",
+  "FAILED",
+  "MISSING_ARTIFACTS"
+ ],
+ "stage_states": {
+  "P236_P239_recon_v2": "ARTIFACTS_PRESENT",
+  "P240_reconciliation": "MISSING_ARTIFACTS",
+  "P242_adversarial_tests": "FAILED",
+  "P244_independent_audit": "BLOCKED",
+  "P245_chukul_recovery": "ARTIFACTS_PRESENT",
+  "P246_lineage": "ARTIFACTS_PRESENT",
+  "P247_lifecycle": "ARTIFACTS_PRESENT",
+  "P248_ca_audit": "ARTIFACTS_PRESENT",
+  "P249_broker": "ARTIFACTS_PRESENT",
+  "P250_calendar": "MISSING_ARTIFACTS",
+  "P251_benchmark": "MISSING_ARTIFACTS",
+  "P252_quality_model": "ARTIFACTS_PRESENT",
+  "P253_eligibility": "ARTIFACTS_PRESENT",
+  "P254_scanner_contract": "MISSING_ARTIFACTS",
+  "P255_acceptance": "BLOCKED",
+  "P256_corrected_audit": "BLOCKED",
+  "P257_schema_adapter": "BLOCKED",
+  "P258_lifecycle_temporal": "BLOCKED",
+  "P259_harness_v1": "ARTIFACTS_PRESENT",
+  "P263_benchmark_expanded": "BLOCKED",
+  "P264_pit_gate": "ARTIFACTS_PRESENT",
+  "P265_final_acceptance": "BLOCKED",
+  "P281_chukul_verify": "BLOCKED"
+ },
+ "state_counts": {
+  "ARTIFACTS_PRESENT": 10,
+  "MISSING_ARTIFACTS": 4,
+  "FAILED": 1,
+  "BLOCKED": 8
+ },
+ "rules_enforced": [
+  "existence!=COMPLETE",
+  "hashes pinned",
+  "deps require verified state",
+  "stale evidence rejected",
+  "exit-0 != acceptance"
+ ],
+ "admitted_records": 0
+}
