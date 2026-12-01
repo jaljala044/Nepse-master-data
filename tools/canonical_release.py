@@ -81,17 +81,51 @@ TIER_TO_PARTITION = {
 OHLCV_FIELDS = ["open", "high", "low", "close", "volume"]
 CALENDAR_OPEN = {"verified_open", "verified_exceptional_open"}
 
-# Dependency binding (T01): artifact versions this engine was built
-# against. Recorded into every manifest for reproducibility.
+# Dependency binding (T01/T04): exact commit SHAs + acceptance status.
+# Mutable branch names are recorded for traceability only; the SHA is
+# the binding. status: delivered = artifact exists on its branch;
+# accepted = independently reviewed/merged; blocked = not usable.
 DEPENDENCIES = {
-    "pr35_purge_2011_2014": "chore/purge-2011-2014@502ac911",
-    "pr36_reconstruction_integrity": "p316/p320-reconstruction-integrity",
-    "pr37_correction_staging_hardening": "p309/p308-hardening",
-    "pr39_correction_pipeline_integrity": "p312/correction-integrity",
-    "pr40_consolidated_correction": "p313/consolidated-correction",
-    "pr41_floorsheet_broker_readiness": "p321/floorsheet-broker-intelligence",
-    "pr42_unresolved_field_recovery": "agent6/ohlcv-evidence-recovery",
-    "scanner_contract": "evidence/p254_scanner_data_contract.json",
+    "pr35_purge_2011_2014": {
+        "ref": "chore/purge-2011-2014", "sha": "502ac9117b07",
+        "artifact_sha256": None, "status": "delivered",
+        "note": "window gate + tier purges; builder enforces scope "
+                "independently"},
+    "pr36_reconstruction_integrity": {
+        "ref": "p316/p320-reconstruction-integrity",
+        "sha": "da2c073a2e6e", "artifact_sha256": None,
+        "status": "delivered"},
+    "pr37_correction_staging_hardening": {
+        "ref": "p309/p308-hardening", "sha": "88722d399026",
+        "artifact_sha256": None, "status": "delivered"},
+    "pr39_correction_pipeline_integrity": {
+        "ref": "p312/correction-integrity", "sha": "6fe7fa0c22f2",
+        "artifact_sha256": None, "status": "delivered"},
+    "pr40_consolidated_correction": {
+        "ref": "p313/consolidated-correction", "sha": "44d23a147b60",
+        "artifact_sha256": None, "status": "delivered"},
+    "pr41_floorsheet_broker_readiness": {
+        "ref": "p321/floorsheet-broker-intelligence",
+        "sha": "1c8b76d1835f", "artifact_sha256": None,
+        "status": "delivered"},
+    "pr42_unresolved_field_recovery": {
+        "ref": "agent6/ohlcv-evidence-recovery", "sha": "c75d515339f9",
+        "artifact_sha256": None, "status": "delivered"},
+    "pr43_p165_identity_recovery": {
+        "ref": "agent3/p165-identity-recovery", "sha": "25b0f6bc28b3",
+        "artifact_sha256": None, "status": "delivered"},
+    "pr44_p166_admission_integration": {
+        "ref": "agent3/p166-admission-integration",
+        "sha": "020bf3e23b44",
+        "contract": "p166.identity_record_approval.v1",
+        "artifact_sha256": None, "status": "delivered_unmerged",
+        "note": "identity-domain approval contract consumed by "
+                "verify_identity_approvals(); artifacts absent until "
+                "merge -> security_identity dataset BLOCKED"},
+    "scanner_contract": {
+        "ref": "evidence/p254_scanner_data_contract.json",
+        "sha": None, "artifact_sha256": "computed_at_build",
+        "status": "accepted_local"},
 }
 
 
@@ -239,6 +273,373 @@ def admitted_keys(root: Path, ctx):
 
 
 # ---------------------------------------------------------------------
+# T02 — P166 identity-domain admission integration
+# ---------------------------------------------------------------------
+IDENTITY_APPROVAL_KIND = "identity_record_approval"
+IDENTITY_APPROVALS_DIR = "evidence/identity_record_approvals"
+P165_REQUESTS = "evidence/p165_admission_requests.json"
+# Mirrors p166_admission_integration.NON_REVIEWER_IDENTITIES — request
+# generators may never self-approve.
+NON_REVIEWER_IDENTITIES = {"agent3", "devin", "self", "system",
+                           "p165_pipeline", "p166_pipeline"}
+
+
+def verify_identity_approvals(root: Path):
+    """Consume Agent-3 P166 (PR #44) identity_record_approval contract.
+
+    Fail-closed per record: kind, decision, complete binding fields,
+    request/record/value/methodology hash equality, reviewer not a
+    generator identity, reviewer != submitter, sane timestamps.
+    Returns {"state", "checked", "approved", "blocked", "errors"}.
+    Absent artifacts -> state BLOCKED_APPROVAL (never fabricated)."""
+    req_path = root / P165_REQUESTS
+    out = {"state": "BLOCKED_APPROVAL", "checked": 0, "approved": 0,
+           "blocked": 0, "errors": [], "records": []}
+    if not req_path.exists():
+        out["errors"].append("p165_requests_absent")
+        return out
+    try:
+        requests = load_json(req_path).get("requests", [])
+    except Exception as e:
+        out["errors"].append(f"p165_requests_unreadable:{e}")
+        return out
+    appr_dir = root / IDENTITY_APPROVALS_DIR
+    for req in requests:
+        out["checked"] += 1
+        rid = req.get("request_id")
+        errs = []
+        apath = appr_dir / f"{rid}.json"
+        try:
+            appr = load_json(apath)
+        except Exception as e:
+            errs.append(f"approval_missing_or_unreadable:{e}")
+            appr = None
+        if appr is not None:
+            if appr.get("kind") != IDENTITY_APPROVAL_KIND:
+                errs.append("approval_kind_mismatch")
+            if appr.get("decision") != "APPROVED":
+                errs.append("decision_not_approved")
+            for field in ("request_id", "record_key",
+                          "proposed_value_sha256",
+                          "original_value_sha256", "methodology_version",
+                          "effective_dates", "restrictions",
+                          "source_hashes"):
+                if field not in appr:
+                    errs.append(f"missing_binding_field:{field}")
+            if appr.get("request_id") != rid:
+                errs.append("request_id_mismatch")
+            reviewer = str(appr.get("reviewer") or "").strip()
+            if not reviewer:
+                errs.append("missing_reviewer")
+            elif reviewer.lower() in NON_REVIEWER_IDENTITIES:
+                errs.append("unauthorized_reviewer_self_approval")
+            submitter = str(appr.get("submitted_by") or "").strip().lower()
+            if reviewer and submitter and reviewer.lower() == submitter:
+                errs.append("reviewer_equals_submitter")
+            try:
+                decided = datetime.fromisoformat(
+                    str(appr.get("decided_at")))
+                if decided.utcoffset() is None:
+                    errs.append("decided_at_missing_timezone")
+                elif decided > datetime.now(timezone.utc):
+                    errs.append("decided_at_in_future")
+            except (TypeError, ValueError):
+                errs.append("decided_at_invalid")
+            if not str(appr.get("rationale") or "").strip():
+                errs.append("missing_rationale")
+        if errs:
+            out["blocked"] += 1
+            out["records"].append({"request_id": rid, "state":
+                                   "BLOCKED_APPROVAL", "errors": errs})
+        else:
+            out["approved"] += 1
+            out["records"].append({"request_id": rid,
+                                   "state": "APPROVED"})
+    out["errors"].extend(e for r in out["records"] for e in
+                         r.get("errors", []))
+    if out["checked"] and out["blocked"] == 0:
+        out["state"] = "APPROVED"
+    elif out["approved"]:
+        out["state"] = "PARTIAL"
+    return out
+
+
+# ---------------------------------------------------------------------
+# T03 — frozen record integrity
+# ---------------------------------------------------------------------
+def canonical_row_digest(row: dict) -> str:
+    """Digest binding the approved business key to its exact values
+    and provenance. A matching key with changed values yields a
+    different digest."""
+    keep = {k: row.get(k, "") for k in
+            ("candidate_set", "security_id", "symbol", "trade_date",
+             "price_basis", "open", "high", "low", "close", "volume",
+             "source_id", "provenance_ref")}
+    return hashlib.sha256(
+        json.dumps(keep, sort_keys=True, separators=(",", ":"))
+        .encode()).hexdigest()
+
+
+def row_digest_set(root: Path, keyset: set):
+    """Recompute the approved-row digest set from live candidate
+    sources for the admitted keys (first occurrence wins, matching
+    build order)."""
+    digests = set()
+    seen = set()
+    for path in sorted((root / "evidence")
+                       .glob("admission_candidates_*.csv")):
+        with open(path, newline="", encoding="utf-8-sig") as f:
+            for row in csv.DictReader(f):
+                k = (row.get("security_id"), row.get("trade_date"),
+                     row.get("price_basis") or "raw")
+                if k not in keyset or k in seen:
+                    continue
+                seen.add(k)
+                digests.add(canonical_row_digest(row))
+    return digests
+
+
+# ---------------------------------------------------------------------
+# T05 — concurrency-safe pointer + revocation
+# ---------------------------------------------------------------------
+class ReleaseLock:
+    """O_EXCL lockfile guarding CURRENT/PREVIOUS updates. A stale lock
+    (older than STALE_SECONDS) is broken; a fresh one rejects."""
+    STALE_SECONDS = 300
+
+    def __init__(self, out_root: Path):
+        self.path = out_root / ".release.lock"
+        self.out_root = out_root
+        self.acquired = False
+
+    def acquire(self):
+        self.out_root.mkdir(parents=True, exist_ok=True)
+        try:
+            fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, f"{os.getpid()} {utcnow()}".encode())
+            os.close(fd)
+            self.acquired = True
+            return True
+        except FileExistsError:
+            try:
+                age = datetime.now(timezone.utc).timestamp() - \
+                    self.path.stat().st_mtime
+                if age > self.STALE_SECONDS:
+                    self.path.unlink()
+                    return self.acquire()
+            except OSError:
+                pass
+            return False
+
+    def release(self):
+        if self.acquired:
+            try:
+                self.path.unlink()
+            except OSError:
+                pass
+            self.acquired = False
+
+    def __enter__(self):
+        if not self.acquire():
+            raise RuntimeError("release_lock_held")
+        return self
+
+    def __exit__(self, *a):
+        self.release()
+
+
+def revocation_status(root: Path, approval_sha256: str):
+    """Check for post-approval revocation artifacts. Returns
+    (revoked: bool, detail: str)."""
+    # explicit revocation record bound to this approval
+    rev = root / "evidence" / "release_gate_revocations.json"
+    if rev.exists():
+        try:
+            data = load_json(rev)
+            items = data.get("revocations", data if isinstance(
+                data, list) else [])
+            for r in items:
+                if r.get("approval_sha256") == approval_sha256 or \
+                        r.get("revoked") is True and \
+                        r.get("approval_sha256") in (None, approval_sha256):
+                    return True, f"revocation_record:{r.get('reason','')}"
+        except Exception:
+            return True, "revocation_file_unreadable"
+    # approval artifact itself may carry revoked flag
+    appr = root / "evidence" / "release_gate_approval.json"
+    try:
+        a = load_json(appr)
+        if a.get("revoked") is True or a.get("decision") == "REVOKED":
+            return True, "approval_marked_revoked"
+        if a.get("valid_until"):
+            try:
+                vu = datetime.fromisoformat(str(a["valid_until"]))
+                if vu.tzinfo is None:
+                    vu = vu.replace(tzinfo=timezone.utc)
+                if vu < datetime.now(timezone.utc):
+                    return True, "approval_expired"
+            except Exception:
+                return True, "valid_until_invalid"
+    except Exception:
+        pass
+    return False, ""
+
+
+# ---------------------------------------------------------------------
+# T09 — multi-dataset partitions
+# ---------------------------------------------------------------------
+DATASET_PRODUCERS = {
+    "floorsheet": {
+        "path": "verified/floorsheet/bulk_transactions.csv",
+        "date_col": "trade_date",
+        "scope": "bulk_candidate_only",
+        "status": "partial_producer",
+    },
+    "broker_aggregates": {
+        "path": "verified/broker/daily/broker_daily_YYYY.csv",
+        "date_col": "date",
+        "scope": "local_only_gitignored",
+        "status": "unavailable_in_worktree",
+    },
+    "market_indices": {
+        "path": "verified/market_sentiment/market_summary_daily.csv",
+        "date_col": "date",
+        "scope": "market_level",
+        "status": "available",
+    },
+    "sector_indices": {
+        "path": "verified/sector/sector_data_daily.csv",
+        "date_col": "date",
+        "scope": "sector_level",
+        "status": "available",
+    },
+    "sector_history": {
+        "path": "verified/sector/sector_history.csv",
+        "date_col": "date",
+        "scope": "includes_NE PSE_index_rows",
+        "status": "available",
+    },
+    "security_identities": {
+        "path": "security_master/security_master.csv",
+        "date_col": None,
+        "scope": "reference_register",
+        "status": "reference_only",
+    },
+    "corporate_actions": {
+        "path": "verified/corporate_actions/corporate_actions.csv",
+        "date_col": "event_date",
+        "scope": "event_level",
+        "status": "available",
+    },
+}
+
+
+def emit_dataset_partition(root: Path, stage: Path, name: str,
+                           spec: dict):
+    """Copy the eligible (>=2015) slice of a producer dataset into the
+    release partition. Never fabricates; unavailable producers get an
+    explicit state in partition_index."""
+    rel = {"records": 0, "status": spec["status"], "file": None,
+           "excluded_window": 0, "pre2011": 0}
+    src = root / spec["path"]
+    # year-glob producers
+    candidates = []
+    if "YYYY" in spec["path"]:
+        import glob as _g
+        candidates = sorted(Path(root).glob(
+            spec["path"].replace("YYYY", "*")))
+    elif src.exists():
+        candidates = [src]
+    rows_out = []
+    fields = None
+    for p in candidates:
+        with open(p, newline="", encoding="utf-8-sig",
+                  errors="replace") as f:
+            rdr = csv.DictReader(f)
+            if fields is None:
+                fields = rdr.fieldnames
+            dc = spec.get("date_col")
+            for row in rdr:
+                if dc:
+                    d = parse_date(row.get(dc))
+                    if d is None:
+                        continue
+                    if d < date(2011, 1, 1):
+                        rel["pre2011"] += 1
+                        continue
+                    if date(2011, 1, 1) <= d <= date(2014, 12, 31):
+                        rel["excluded_window"] += 1
+                        continue
+                rows_out.append(row)
+    if rows_out and fields:
+        outdir = stage / "datasets" / name
+        outdir.mkdir(parents=True, exist_ok=True)
+        out = outdir / f"{name}.csv"
+        with open(out, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=fields)
+            w.writeheader()
+            w.writerows(rows_out)
+        rel["file"] = str(out.relative_to(stage))
+        rel["records"] = len(rows_out)
+        rel["status"] = "released"
+    elif spec["status"] == "reference_only" and src.exists():
+        # reference registers are bound by hash, not row-copied
+        rel["records"] = sum(1 for _ in open(src)) - 1
+        rel["status"] = "reference_bound"
+        rel["sha256"] = sha256_file(src)
+    else:
+        rel["status"] = "unavailable"
+        rel["reason"] = ("producer_absent_or_empty; contract defined, "
+                         "no records fabricated")
+    return rel
+
+
+# ---------------------------------------------------------------------
+# T08 — duplicate admission reconciliation
+# ---------------------------------------------------------------------
+def reconcile_duplicates(held_csv: Path):
+    """Classify held duplicate_admitted_key rows: identical values vs
+    conflicting values vs overlapping provenance. Never selects a
+    winner."""
+    groups = defaultdict(list)
+    if not held_csv.exists():
+        return {"groups": 0, "identical": 0, "conflicting": 0}
+    with open(held_csv, newline="", errors="replace") as f:
+        rdr = csv.DictReader(f)
+        fields = [c for c in (rdr.fieldnames or []) if c != "reason"]
+        for row in rdr:
+            if row.get("reason") != "duplicate_admitted_key":
+                continue
+            k = (row.get("security_id"), row.get("trade_date"),
+                 row.get("price_basis") or "raw")
+            groups[k].append(row)
+    identical = conflicting = 0
+    conflict_samples = []
+    for k, rows in groups.items():
+        sigs = {tuple(sorted((c, row.get(c, "")) for c in fields
+                             if c not in ("candidate_set", "source_id",
+                                          "source_record",
+                                          "provenance_ref")))
+                for row in rows}
+        # also compare provenance columns separately
+        provs = {tuple(row.get(c, "") for c in
+                       ("candidate_set", "source_id", "provenance_ref"))
+                 for row in rows}
+        if len(sigs) == 1 and len(provs) == 1:
+            identical += 1
+        else:
+            conflicting += 1
+            if len(conflict_samples) < 1000:
+                conflict_samples.append({"key": list(k),
+                                         "rows": len(rows),
+                                         "distinct_value_sets": len(sigs),
+                                         "distinct_provenance": len(provs)})
+    return {"groups": len(groups), "identical": identical,
+            "conflicting": conflicting,
+            "conflict_samples": conflict_samples}
+
+
+# ---------------------------------------------------------------------
 # reference data
 # ---------------------------------------------------------------------
 def load_reference(root: Path):
@@ -307,6 +708,7 @@ def cmd_build(root: Path, admission: Path, out_root: Path,
     canon_by_year = defaultdict(list)
     archive_rows = []
     seen = set()
+    admitted_digests = set()
     latest_session = max(cal) if cal else ""
 
     cand_files = sorted((root / "evidence").glob("admission_candidates_*.csv"))
@@ -331,6 +733,7 @@ def cmd_build(root: Path, admission: Path, out_root: Path,
                     counts["held_duplicate"] += 1
                     continue
                 seen.add(k)
+                admitted_digests.add(canonical_row_digest(row))
                 # historical scope enforcement (T03)
                 if d < EXCLUDED_START:
                     archive_rows.append(row)
@@ -391,6 +794,59 @@ def cmd_build(root: Path, admission: Path, out_root: Path,
             w.writerow([reason] + [row.get(k, "") for k in
                                    (list(row.keys()))])
 
+    # T09: multi-dataset partitions (eligible producers only)
+    datasets = {}
+    for name, spec in DATASET_PRODUCERS.items():
+        datasets[name] = emit_dataset_partition(root, stage, name, spec)
+
+    # T08: duplicate reconciliation over the held ledger
+    dup_report = reconcile_duplicates(held_path)
+    (stage / "held" / "duplicate_reconciliation.json").write_text(
+        json.dumps(dup_report, indent=1, sort_keys=True) + "\n")
+
+    # T03: frozen approved-row digests (all admitted first-occurrence
+    # rows, any partition) + consumed source artifacts
+    src_artifacts = {}
+    for p in sorted((root / "evidence").glob("admission_candidates_*.csv")):
+        src_artifacts[p.name] = sha256_file(p)
+
+    # T10: versioned scanner-facing manifest (feature eligibility,
+    # provenance, missing-data restrictions, coverage)
+    scanner_manifest = {
+        "kind": "scanner_release_manifest",
+        "schema_version": SCHEMA_VERSION,
+        "release": gen_id,
+        "manifest_sha256": None,  # filled after manifest write
+        "datasets": {
+            name: {"status": d.get("status"),
+                   "records": d.get("records"),
+                   "file": d.get("file")}
+            for name, d in datasets.items()},
+        "feature_eligibility": {
+            "ohlcv_fields": "eligible_canonical_only",
+            "chronology_status": "verified_open_sessions_only",
+            "ca_adjustment": "UNADJUSTED_raw_only_no_inference",
+            "broker_coverage": "unavailable_until_producer_approved",
+            "source_provenance": "per_record_provenance_ref",
+            "dataset_scope": "trade_date>=2015-01-01; "
+                             "2011-2014 excluded; pre-2011 archive only",
+            "quarantine": "held_records_never_scanner_visible",
+        },
+        "missing_data_restrictions": [
+            "no synthetic prices for missing sessions",
+            "no confirmed no-trade inference from absent rows",
+            "unverified lifecycle symbols excluded from canonical",
+        ],
+        "coverage": {
+            "canonical_records": counts.get("canonical", 0),
+            "canonical_years": sorted(canon_by_year),
+            "held_records": counts.get("held", 0),
+            "excluded_window": counts.get("excluded_window_records", 0),
+        },
+    }
+    (stage / "scanner_manifest.json").write_text(
+        json.dumps(scanner_manifest, indent=1, sort_keys=True) + "\n")
+
     files = []
     for p in sorted(stage.rglob("*")):
         if p.is_file():
@@ -424,6 +880,20 @@ def cmd_build(root: Path, admission: Path, out_root: Path,
         },
         "counts": dict(counts),
         "partitions": build_partition_index(counts),
+        "datasets": datasets,
+        "duplicate_reconciliation": {
+            "groups": dup_report["groups"],
+            "identical": dup_report["identical"],
+            "conflicting": dup_report["conflicting"],
+            "ledger": "held/duplicate_reconciliation.json",
+        },
+        "frozen_records": {
+            "admitted_row_digests_sha256": sha256_bytes(
+                "".join(sorted(admitted_digests)).encode()),
+            "admitted_row_count": len(admitted_digests),
+            "canonical_row_count": counts.get("canonical", 0),
+            "source_artifacts": src_artifacts,
+        },
         "files": files,
         "quarantine_refs": {
             "tier_D_source": "quarantine/ohlcv_quarantined_*.csv",
@@ -509,8 +979,12 @@ def load_manifest(gen_dir: Path):
     return load_json(gen_dir / "manifest.json")
 
 
-def verify_release(gen_dir: Path):
-    """Deterministic validation. Returns (errors, manifest)."""
+def verify_release(gen_dir: Path, root: Path = None):
+    """Deterministic validation. Returns (errors, manifest).
+
+    With root provided, additionally re-validates the live approval
+    chain, revocation status, consumed source-artifact hashes and
+    frozen approved-row digests (T03/T05)."""
     errors = []
     try:
         man = load_manifest(gen_dir)
@@ -544,7 +1018,58 @@ def verify_release(gen_dir: Path):
                 if f["path"].startswith("canonical/"))
     if canon != (man.get("counts") or {}).get("canonical"):
         errors.append("canonical_count_mismatch")
+    # dataset partitions present for every declared producer
+    for name in DATASET_PRODUCERS:
+        if name not in (man.get("datasets") or {}):
+            errors.append(f"dataset_partition_missing:{name}")
+    if root is not None:
+        errors.extend(_verify_live_binding(gen_dir, man, root))
     return errors, man
+
+
+def _verify_live_binding(gen_dir: Path, man: dict, root: Path):
+    """T03/T05 deep checks against live evidence: approval chain,
+    revocation, source artifact hashes, frozen row digests."""
+    errors = []
+    ap = man.get("approval") or {}
+    # revocation check (live)
+    revoked, detail = revocation_status(root, ap.get("approval_sha256"))
+    if revoked:
+        errors.append(f"approval_revoked:{detail}")
+    # live approval chain still valid
+    adm_name = ap.get("admission_artifact")
+    adm_path = root / "evidence" / adm_name if adm_name else None
+    if adm_path and adm_path.exists():
+        aerr, _ = verify_admission_chain(root, adm_path)
+        errors.extend(f"live_chain:{e}" for e in aerr)
+    else:
+        errors.append("admission_artifact_missing")
+    # consumed source artifacts unchanged
+    frozen = man.get("frozen_records") or {}
+    for name, expected in (frozen.get("source_artifacts") or {}).items():
+        p = root / "evidence" / name
+        try:
+            if sha256_file(p) != expected:
+                errors.append(f"source_artifact_modified:{name}")
+        except OSError:
+            errors.append(f"source_artifact_missing:{name}")
+    # frozen admitted-row digests: recompute from live candidates
+    want = frozen.get("admitted_row_digests_sha256")
+    if want:
+        # rebuild keyset from admission artifact keys
+        try:
+            adm = load_json(adm_path) if adm_path else {}
+            keys = {(k[0], k[1], k[2] if len(k) > 2 else "raw")
+                    for k in adm.get("keys", [])}
+            if keys:
+                got = sha256_bytes(
+                    "".join(sorted(row_digest_set(root, keys)))
+                    .encode())
+                if got != want:
+                    errors.append("approved_values_modified")
+        except Exception as e:
+            errors.append(f"digest_recompute_failed:{e}")
+    return errors
 
 
 def scan_window_rows(csv_path: Path) -> int:
@@ -562,22 +1087,22 @@ def current_generation(out_root: Path):
     return p.read_text().strip() if p.exists() else None
 
 
-def cmd_activate(root: Path, out_root: Path, gen_id: str,
-                 require_approval: bool = True):
+def cmd_activate(root: Path, out_root: Path, gen_id: str):
     gen_dir = out_root / "generations" / gen_id
-    errors, man = verify_release(gen_dir)
+    try:
+        with ReleaseLock(out_root):
+            return _activate_locked(root, out_root, gen_dir, gen_id)
+    except RuntimeError as e:
+        return {"ok": False, "errors": [str(e)]}
+
+
+def _activate_locked(root: Path, out_root: Path, gen_dir: Path,
+                     gen_id: str):
+    # full live revalidation: manifest, file digests, approval chain,
+    # revocation, frozen record digests (T05)
+    errors, man = verify_release(gen_dir, root=root)
     if errors:
         return {"ok": False, "errors": errors}
-    if require_approval:
-        # re-verify live approval chain, not just manifest claims
-        adm_name = (man.get("approval") or {}).get("admission_artifact")
-        adm_path = root / "evidence" / adm_name if adm_name else None
-        if not adm_path or not adm_path.exists():
-            return {"ok": False, "errors": ["admission_artifact_missing"]}
-        aerr, _ = verify_admission_chain(root, adm_path)
-        # approval may have been superseded; require chain still valid
-        if aerr:
-            return {"ok": False, "errors": aerr}
     cur = current_generation(out_root)
     if cur == gen_id:
         return {"ok": False, "errors": ["generation_already_active"]}
@@ -600,15 +1125,30 @@ def cmd_activate(root: Path, out_root: Path, gen_id: str,
     return {"ok": True, "active": gen_id, "previous": cur, "errors": []}
 
 
-def cmd_rollback(out_root: Path):
+def cmd_rollback(root: Path, out_root: Path):
+    try:
+        with ReleaseLock(out_root):
+            return _rollback_locked(root, out_root)
+    except RuntimeError as e:
+        return {"ok": False, "errors": [str(e)]}
+
+
+def _rollback_locked(root: Path, out_root: Path):
     prev_p = out_root / "PREVIOUS"
     cur_p = out_root / "CURRENT"
     if not prev_p.exists() or not prev_p.read_text().strip():
         return {"ok": False, "errors": ["no_previous_generation"]}
     prev = prev_p.read_text().strip()
     cur = cur_p.read_text().strip() if cur_p.exists() else ""
-    if not (out_root / "generations" / prev).exists():
+    prev_dir = out_root / "generations" / prev
+    if not prev_dir.exists():
         return {"ok": False, "errors": ["previous_generation_missing"]}
+    # T05: revalidate the rollback target before switching — a tampered
+    # previous generation must not be restorable.
+    errs, _ = verify_release(prev_dir, root=root)
+    if errs:
+        return {"ok": False, "errors": [f"rollback_target_invalid:{e}"
+                                         for e in errs]}
     tmp = out_root / "CURRENT.tmp"
     tmp.write_text(prev + "\n")
     os.replace(tmp, cur_p)
@@ -728,13 +1268,20 @@ def cmd_acceptance(root: Path, gen_dir: Path, stamp: str):
     errors, man = verify_release(gen_dir)
     if errors:
         return {"ok": False, "errors": errors}
+    # T06: active-scope denominators — only certified sessions on/after
+    # 2015-01-01 count toward readiness. Pre-2015 sessions are reported
+    # separately as archive scope, never as coverage denominators.
     cal, master = load_reference(root)
-    open_dates = sorted(d for d, s in cal.items() if s in CALENDAR_OPEN)
+    active_start = CANONICAL_START.isoformat()
+    open_dates_all = sorted(d for d, s in cal.items() if s in CALENDAR_OPEN)
+    open_dates = [d for d in open_dates_all if d >= active_start]
+    pre2015_sessions = len(open_dates_all) - len(open_dates)
     canon_files = [f for f in man["files"]
                    if f["path"].startswith("canonical/")]
 
     per_year = Counter()
     per_symbol = Counter()
+    sym_dates = defaultdict(set)
     held_reasons = Counter()
     total_canon = 0
     held_path = gen_dir / "held" / "held_records.csv"
@@ -747,16 +1294,19 @@ def cmd_acceptance(root: Path, gen_dir: Path, stamp: str):
                   errors="replace") as fh:
             for row in csv.DictReader(fh):
                 total_canon += 1
-                per_year[row["trade_date"][:4]] += 1
+                td = row["trade_date"]
+                per_year[td[:4]] += 1
                 per_symbol[row["symbol"]] += 1
+                sym_dates[row["symbol"]].add(td)
 
-    # coverage vs calendar
+    # coverage vs calendar (active scope only)
     cal_year = Counter(d[:4] for d in open_dates)
     coverage_year = {y: {"sessions": cal_year.get(y, 0),
                          "records": per_year.get(y, 0)}
-                     for y in sorted(set(cal_year) | set(per_year))}
+                     for y in sorted(set(cal_year) | set(per_year))
+                     if y >= "2015"}
 
-    # rolling windows from latest open session
+    # rolling windows from latest ACTIVE open session
     latest = open_dates[-1] if open_dates else None
     def years_back(n):
         return date(int(latest[:4]) - n, int(latest[5:7]),
@@ -779,10 +1329,52 @@ def cmd_acceptance(root: Path, gen_dir: Path, stamp: str):
         if w5 and d >= w5.isoformat():
             sessions5 += 1
 
-    # lifecycle coverage
-    syms = {r["symbol"] for r in master.values()}
-    covered = set(per_symbol)
-    lifecycle_cov = (len(covered & syms) / len(syms)) if syms else 0.0
+    # T07: effective-dated lifecycle coverage — expected sessions per
+    # symbol = certified open sessions inside its lifecycle window.
+    session_set = set(open_dates)
+    sym_coverage = []
+    covered_symbols = 0
+    warmup_ok = 0
+    for sid_sym, m in master.items():
+        sym = m["symbol"]
+        vf = parse_date(m.get("lifecycle_valid_from")) or \
+            parse_date(m.get("first_executed_trade_date"))
+        vt = parse_date(m.get("lifecycle_valid_to"))
+        start = max(vf or CANONICAL_START, CANONICAL_START)
+        end = min(vt, parse_date(latest)) if vt and latest else \
+            (parse_date(latest) if latest else CANONICAL_START)
+        if start > end:
+            continue
+        expected = sum(1 for d in session_set
+                       if start.isoformat() <= d <= end.isoformat())
+        if expected == 0:
+            continue
+        observed = len({d for d in sym_dates.get(sym, set())
+                        if start.isoformat() <= d <= end.isoformat()})
+        missing = expected - observed
+        # contiguous history: longest run of observed sessions
+        obs_sorted = sorted(d for d in sym_dates.get(sym, set())
+                            if start.isoformat() <= d <= end.isoformat())
+        max_gap = 0
+        prev_idx = None
+        sess_idx = {d: i for i, d in enumerate(open_dates)}
+        for d in obs_sorted:
+            if prev_idx is not None:
+                max_gap = max(max_gap, sess_idx.get(d, 0) - prev_idx - 1)
+            prev_idx = sess_idx.get(d, 0)
+        cov = observed / expected if expected else 0.0
+        sym_coverage.append({
+            "symbol": sym, "expected_sessions": expected,
+            "observed_sessions": observed, "missing": missing,
+            "coverage": round(cov, 4), "max_session_gap": max_gap,
+            "warmup_200_sufficient": observed >= 200,
+        })
+        if observed:
+            covered_symbols += 1
+        if observed >= 200:
+            warmup_ok += 1
+    full_cov = sum(1 for s in sym_coverage if s["missing"] == 0)
+    lifecycle_cov = (covered_symbols / len(master)) if master else 0.0
 
     gates = {
         "canonical_nonempty": total_canon > 0,
@@ -799,6 +1391,12 @@ def cmd_acceptance(root: Path, gen_dir: Path, stamp: str):
         "generated_at_utc": utcnow(),
         "generation_id": man.get("generation_id"),
         "methodology_version": METHODOLOGY_VERSION,
+        "scope": {
+            "active_start": active_start,
+            "pre2015_sessions_excluded_from_denominators":
+                pre2015_sessions,
+            "active_sessions": len(open_dates),
+        },
         "eligible_record_counts": {
             "canonical": total_canon,
             "archive_pre2011": (man.get("counts") or {})
@@ -812,15 +1410,23 @@ def cmd_acceptance(root: Path, gen_dir: Path, stamp: str):
         },
         "held_record_counts": dict(held_reasons),
         "held_total": sum(held_reasons.values()),
+        "duplicate_reconciliation": man.get("duplicate_reconciliation"),
         "coverage_by_year": coverage_year,
         "coverage_by_security": {
-            "distinct_symbols": len(per_symbol),
+            "symbols_in_master": len(master),
+            "symbols_with_canonical_rows": covered_symbols,
             "lifecycle_coverage_ratio": round(lifecycle_cov, 4),
+            "symbols_fully_covered": full_cov,
+            "symbols_warmup_200_sufficient": warmup_ok,
+            "per_symbol": sorted(sym_coverage,
+                                 key=lambda s: s["coverage"])[:50],
+            "per_symbol_truncated": len(sym_coverage) > 50,
         },
         "coverage_by_dataset": {
             "ohlcv": total_canon,
-            "floorsheet": "referenced_not_emitted",
-            "calendar": len(open_dates),
+            **{k: (v.get("records"), v.get("status"))
+               for k, v in (man.get("datasets") or {}).items()},
+            "calendar_active_sessions": len(open_dates),
             "security_master": len(master),
         },
         "rolling_windows": {
@@ -971,7 +1577,7 @@ def cmd_rehearsal(root: Path):
         # second generation then rollback
         b2 = cmd_build(troot, adm_path, out, "syn02")
         a2 = cmd_activate(troot, out, "rel-syn02")
-        rb = cmd_rollback(out)
+        rb = cmd_rollback(troot, out)
         results["steps"].append(("rollback", rb["ok"],
                                  (rb.get("active"), rb.get("errors"))))
         # tamper: corrupt a canonical file then verify must fail
@@ -1013,7 +1619,6 @@ def main():
     ac = sub.add_parser("activate")
     ac.add_argument("generation")
     ac.add_argument("--out", default="releases")
-    ac.add_argument("--no-approval-check", action="store_true")
 
     rb = sub.add_parser("rollback")
     rb.add_argument("--out", default="releases")
@@ -1030,7 +1635,7 @@ def main():
         r = cmd_build(root, Path(args.admission), Path(args.out),
                       args.stamp, args.max_rows)
     elif args.cmd == "verify":
-        errs, man = verify_release(Path(args.release))
+        errs, man = verify_release(Path(args.release), root=root)
         r = {"ok": not errs, "errors": errs,
              "generation_id": (man or {}).get("generation_id")}
     elif args.cmd == "contract":
@@ -1039,10 +1644,9 @@ def main():
     elif args.cmd == "acceptance":
         r = cmd_acceptance(root, Path(args.release), args.stamp)
     elif args.cmd == "activate":
-        r = cmd_activate(root, Path(args.out), args.generation,
-                         require_approval=not args.no_approval_check)
+        r = cmd_activate(root, Path(args.out), args.generation)
     elif args.cmd == "rollback":
-        r = cmd_rollback(Path(args.out))
+        r = cmd_rollback(root, Path(args.out))
     elif args.cmd == "status":
         r = cmd_status(Path(args.out))
     elif args.cmd == "rehearsal":

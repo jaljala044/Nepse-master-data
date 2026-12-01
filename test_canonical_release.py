@@ -264,7 +264,7 @@ class TestActivationSafety(unittest.TestCase):
             cr.cmd_build(root, adm, out, "t02")
             cr.cmd_activate(root, out, "rel-t01")
             cr.cmd_activate(root, out, "rel-t02")
-            rb = cr.cmd_rollback(out)
+            rb = cr.cmd_rollback(root, out)
             self.assertTrue(rb["ok"])
             self.assertEqual(rb["active"], "rel-t01")
             self.assertEqual(cr.cmd_status(out)["current"], "rel-t01")
@@ -279,6 +279,135 @@ class TestActivationSafety(unittest.TestCase):
             (root / "evidence/release_gate_approval.json").unlink()
             a = cr.cmd_activate(root, out, gid)
             self.assertFalse(a["ok"])
+
+    def test_revocation_record_blocks_activation(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, adm = make_fixture(td)
+            out = root / "releases"
+            r = cr.cmd_build(root, adm, out, "t01")
+            gid = r["generation_id"]
+            appr_sha = json.loads((root / "evidence"
+                                   / "release_admission_syn.json")
+                                  .read_text())["approval_sha256"]
+            (root / "evidence/release_gate_revocations.json").write_text(
+                json.dumps({"revocations": [
+                    {"approval_sha256": appr_sha,
+                     "revoked": True, "reason": "test_revocation"}]}))
+            a = cr.cmd_activate(root, out, gid)
+            self.assertFalse(a["ok"])
+            self.assertTrue(any("approval_revoked" in e
+                                for e in a["errors"]))
+
+    def test_tampered_rollback_target_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, adm = make_fixture(td)
+            out = root / "releases"
+            cr.cmd_build(root, adm, out, "t01")
+            cr.cmd_build(root, adm, out, "t02")
+            cr.cmd_activate(root, out, "rel-t01")
+            cr.cmd_activate(root, out, "rel-t02")
+            # tamper the PREVIOUS generation after it was active
+            g1 = out / "generations" / "rel-t01"
+            victim = next((g1 / "canonical").glob("*.csv"))
+            victim.write_text(victim.read_text() + "tamper\n")
+            rb = cr.cmd_rollback(root, out)
+            self.assertFalse(rb["ok"])
+            self.assertTrue(any("rollback_target_invalid" in e
+                                for e in rb["errors"]))
+
+    def test_modified_values_under_approved_key_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, adm = make_fixture(td)
+            out = root / "releases"
+            r = cr.cmd_build(root, adm, out, "t01")
+            self.assertTrue(r["ok"], r.get("errors"))
+            gdir = Path(r["dir"])
+            # post-approval: change a candidate value under same key
+            cp = root / "evidence/admission_candidates_syn.csv"
+            rows = list(csv.reader(open(cp, newline="")))
+            hdr = rows[0]
+            ci = hdr.index("close")
+            for row in rows[1:]:
+                if row[hdr.index("trade_date")] == "2015-01-01":
+                    row[ci] = "999.9"  # forged value, same business key
+            with open(cp, "w", newline="") as f:
+                csv.writer(f).writerows(rows)
+            errs, _ = cr.verify_release(gdir, root=root)
+            self.assertTrue(
+                any("approved_values_modified" in e or
+                    "source_artifact_modified" in e for e in errs),
+                errs)
+
+    def test_concurrent_activation_lock(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, adm = make_fixture(td)
+            out = root / "releases"
+            cr.cmd_build(root, adm, out, "t01")
+            # simulate a held fresh lock
+            lock = cr.ReleaseLock(out)
+            self.assertTrue(lock.acquire())
+            a = cr.cmd_activate(root, out, "rel-t01")
+            self.assertFalse(a["ok"])
+            self.assertIn("release_lock_held", a["errors"])
+            lock.release()
+
+    def test_dataset_partition_scope_enforced(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, adm = make_fixture(td)
+            # producer file with pre-2015 + in-window + active rows
+            fd = root / "verified/floorsheet"
+            fd.mkdir(parents=True)
+            with open(fd / "bulk_transactions.csv", "w",
+                      newline="") as f:
+                w = csv.writer(f)
+                w.writerow(["trade_date", "symbol", "quantity"])
+                w.writerow(["2010-06-01", "TEST", "1"])
+                w.writerow(["2013-06-01", "TEST", "2"])
+                w.writerow(["2015-06-01", "TEST", "3"])
+            r = cr.cmd_build(root, adm, out := root / "releases", "t01")
+            self.assertTrue(r["ok"], r.get("errors"))
+            ds = r and json.loads(
+                (Path(r["dir"]) / "manifest.json").read_text()
+            )["datasets"]["floorsheet"]
+            self.assertEqual(ds["records"], 1)
+            self.assertEqual(ds["excluded_window"], 1)
+            self.assertEqual(ds["pre2011"], 1)
+
+
+class TestP166IdentityApprovals(unittest.TestCase):
+    def test_absent_requests_blocked(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, _ = make_fixture(td)
+            res = cr.verify_identity_approvals(root)
+            self.assertEqual(res["state"], "BLOCKED_APPROVAL")
+
+    def test_self_approval_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, _ = make_fixture(td)
+            (root / "evidence/p165_admission_requests.json").write_text(
+                json.dumps({"requests": [{
+                    "request_id": "r1",
+                    "record_key": {"field": "listing_on_nepse",
+                                   "security_id": "1",
+                                   "symbol": "TEST"}}]}))
+            adir = root / "evidence/identity_record_approvals"
+            adir.mkdir(parents=True)
+            (adir / "r1.json").write_text(json.dumps({
+                "kind": "identity_record_approval",
+                "decision": "APPROVED", "request_id": "r1",
+                "record_key": {"field": "x"},
+                "proposed_value_sha256": "a" * 64,
+                "original_value_sha256": "b" * 64,
+                "methodology_version": "p165.v1",
+                "effective_dates": {}, "restrictions": [],
+                "source_hashes": {},
+                "reviewer": "agent3", "submitted_by": "agent3",
+                "decided_at": "2026-12-01T00:00:00+00:00",
+                "rationale": "self"}))
+            res = cr.verify_identity_approvals(root)
+            self.assertEqual(res["state"], "BLOCKED_APPROVAL")
+            self.assertTrue(any("unauthorized_reviewer" in e
+                                for e in res["errors"]))
 
 
 if __name__ == "__main__":
