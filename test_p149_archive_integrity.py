@@ -34,7 +34,7 @@ def _good_cap(d: Path, cid="t-001", raw="a.json", data=b'{"x":1}\n', **over):
     cap = {
         "capture_id": cid,
         "source_authority": "official",
-        "source_url_or_document_id": "https://example.com/doc/1",
+        "source_url_or_document_id": "https://nepalstock.com.np/doc/1",
         "retrieved_at": "2026-12-01T00:00:00+00:00",
         "capture_environment": "test",
         "content_type": "application/json",

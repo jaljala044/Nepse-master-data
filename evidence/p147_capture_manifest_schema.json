@@ -35,6 +35,11 @@
           "enum": ["official", "secondary", "synthetic"],
           "description": "official = NEPSE/SEBON/regulator-published artifact; synthetic = test fixture, never admissible as primary evidence"
         },
+        "authority_basis": {
+          "enum": ["declared_label", "owner_attested", "authenticated_endpoint", "authenticated_document"],
+          "default": "declared_label",
+          "description": "P150: how official provenance is asserted. authenticated_* requires source_authority 'official' and a trusted source origin (P150 adapter OFFICIAL_HOSTS or NEPSE/SEBON/CDSC document issuer). Declared labels are never promoted to authenticated provenance."
+        },
         "source_url_or_document_id": {
           "type": "string", "minLength": 1,
           "description": "Full https URL or stable document/circular identifier"
