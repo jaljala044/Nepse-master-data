@@ -21,6 +21,17 @@ CLS={}
 for r in csv.DictReader(open(CLS_PATH)):
     CLS[(r["date"],r["source"])]=r["class"]
 
+SOURCE_PATHS={
+ "hf":lambda d: SD/"hf_floorsheet"/f"{d}.csv.gz",
+ "chukul_bydate":lambda d: SD/"chukul_floorsheet"/"bydate"/f"{d}.json",
+ "kaggle":lambda d: SD/"kaggle_floorsheet"/"NEPSE_data"/d[:4]/f"{d.replace('-','_')}_floorsheet.csv",
+ "rajeevpaudel":lambda d: SD/"rajeevpaudel_floorsheet_raw"/"data"/"floorsheet"/d[:4]/f"{d}.csv",
+}
+def input_sha(date,source):
+    fn=SOURCE_PATHS.get(source)
+    if not fn: return None
+    return _sha(fn(date))
+
 def load_txs(date, source):
     out=[]
     try:
@@ -76,7 +87,9 @@ def aggregate(txs, chrono):
     for t in txs:
         sym=t.get("symbol")
         if not sym: continue
-        try: rate=Decimal(str(t["rate"])); qty=Decimal(str(t["qty"]))
+        try:
+            rate=Decimal(str(t["rate"])); qty=Decimal(str(t["qty"]))
+            if not (rate.is_finite() and qty.is_finite()): raise ValueError("nonfinite")
         except Exception: agg[sym]["bad"]+=1; continue
         if rate<=0 or qty<=0: agg[sym]["bad"]+=1; continue
         a=agg[sym]; a["rates"].append(rate); a["qty"]+=qty; a["turn"]+=rate*qty; a["n"]+=1
@@ -109,6 +122,16 @@ def main():
     # refuse resume if classification artifact changed
     if ckpt_data.get("cls_sha256") and ckpt_data["cls_sha256"]!=CLS_SHA:
         raise SystemExit("FATAL: p306 classification hash changed; restart required")
+    # verify recorded input hashes still match (fail closed on mutation)
+    old_hashes=ckpt_data.get("input_hashes",{})
+    bad=[]
+    for key,h in old_hashes.items():
+        if key=="p306_classification_sha256": continue
+        d,src=key.split("|",1)
+        cur=input_sha(d,src)
+        if cur!=h: bad.append(key)
+    if bad:
+        raise SystemExit(f"FATAL: {len(bad)} consumed inputs changed; restart required: {bad[:5]}")
     dates=sorted(f.stem for f in RECON.glob("20*.csv"))
     stats=defaultdict(int)
     # rebuild cumulative stats from existing outputs for idempotent reruns
@@ -143,6 +166,10 @@ def main():
             w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(out_rows)
         tmp.rename(OUT/f"{d}.csv")
         done.add(d)
+        # pin every consumed source file hash for this date
+        for src in by_src:
+            h=input_sha(d,src)
+            if h: input_hashes[f"{d}|{src}"]=h
         ckpt.write_text(json.dumps({"completed":sorted(done),
             "cls_sha256":CLS_SHA,"input_hashes":input_hashes,
             "stats":dict(stats)}))

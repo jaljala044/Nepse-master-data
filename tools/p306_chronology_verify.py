@@ -14,8 +14,21 @@ from collections import Counter
 ROOT=Path("."); EV=ROOT/"evidence"; SD=ROOT/"data/staging"
 RECON=EV/"p213_reconstructed_ohlcv_v2"
 
-def seq_ok_chukul(t): return t.get("id") is not None
-def seq_ok_hf(t): return bool(t.get("id")) and str(t["id"]).isdigit()
+def _seq_numeric(v):
+    """Strict numeric seq: int/float finite or digit string; reject bool/None/NaN/mixed."""
+    if v is None or isinstance(v,bool): return None
+    if isinstance(v,int): return v
+    if isinstance(v,float):
+        import math; return int(v) if math.isfinite(v) and v==int(v) else None
+    s=str(v).strip()
+    return int(s) if s.isdigit() else None
+
+def seq_ok_chukul(t):
+    # chukul `id`: documented autoincrement acquisition sequence; must be numeric
+    return _seq_numeric(t.get("id")) is not None
+
+def seq_ok_hf(t):
+    return _seq_numeric(t.get("id")) is not None
 
 def classify_chukul(date):
     p=SD/"chukul_floorsheet"/"bydate"/f"{date}.json"
@@ -24,10 +37,10 @@ def classify_chukul(date):
     if not tx: return [],"EMPTY"
     n=len(tx); have=sum(1 for t in tx if seq_ok_chukul(t))
     if have<n: return tx,f"PARTIAL_SEQ:{have}/{n}"
-    ids=[t["id"] for t in tx]
+    ids=[_seq_numeric(t["id"]) for t in tx]
     if len(set(ids))<n: return tx,"DUP_SEQ"
     mono=all(ids[i]<ids[i+1] for i in range(n-1))
-    # strict monotonic in file order => file order == id order; id is autoincrement => chronology justified
+    # strict monotonic + full numeric coverage + uniqueness; id semantics=acquisition order
     return tx,("VERIFIED_CHRONOLOGY" if mono else "MIXED_ORDER")
 
 def classify_hf(date):
@@ -38,7 +51,7 @@ def classify_hf(date):
     if not tx: return [],"EMPTY"
     n=len(tx); have=sum(1 for t in tx if seq_ok_hf(t))
     if have<n: return tx,f"PARTIAL_SEQ:{have}/{n}"
-    ids=[int(t["id"]) for t in tx]
+    ids=[_seq_numeric(t["id"]) for t in tx]
     if len(set(ids))<n: return tx,"DUP_SEQ"
     mono=all(ids[i]<ids[i+1] for i in range(n-1))
     # id=YYYYMMDD+serial: monotonic confirms file order==id order only; serial-vs-time unverified
@@ -59,7 +72,8 @@ def classify_rajeevpaudel(date):
     return tx,"FILE_ORDER_ONLY"
 
 def classify_yonepse(date):
-    # locate yonepse files
+    # locate yonepse files; record parse failures, never silent
+    errs=[]
     for base in [SD/"yonepse_floorsheet_tail",SD/"yonepse_floorsheet_gaps"]:
         if not base.exists(): continue
         for p in base.rglob(f"*{date}*"):
@@ -67,8 +81,10 @@ def classify_yonepse(date):
                 j=json.loads(p.read_text())
                 tx=j if isinstance(j,list) else j.get("transactions",[])
                 if tx: return tx,"FILE_ORDER_ONLY"
-            except Exception: pass
-    return None,"missing"
+                errs.append(f"{p.name}:empty_transactions")
+            except Exception as e:
+                errs.append(f"{p.name}:{type(e).__name__}")
+    return None,("malformed:"+";".join(errs[:3])) if errs else "missing"
 
 CLASSIFIERS={"chukul_bydate":classify_chukul,"hf":classify_hf,"kaggle":classify_kaggle,
              "rajeevpaudel":classify_rajeevpaudel,"yonepse":classify_yonepse}

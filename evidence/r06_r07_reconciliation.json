@@ -1,0 +1,18 @@
+{
+ "task": "R06_R07",
+ "generated": "2026-12-01",
+ "r06_353_discrepancy": {
+  "resolution": "exactly the 353 symbol rows of manually reconstructed 2026-07-24.csv (chukul MIXED_ORDER); 561265+353=561618; verified by row count",
+  "symbol_date_keys": "evidence/p311_chronology_ohlcv/2026-07-24.csv (353 rows)"
+ },
+ "r07_2434_discrepancy": {
+  "equation": "recon_input 564052 + added_2026_07_24 353 - non_emitted_unsupported 2787 = emitted 561618",
+  "non_emitted_by_source": {
+   "samir_repo": 705,
+   "mazinod13": 2082
+  },
+  "proof": "per-(symbol,source) set difference recon-vs-output = 2787 rows, all unsupported sources; no other exclusions",
+  "counting_units": "input=recon symbol-source rows; output=emitted symbol rows; bridge=+353 added date -2787 unsupported loads"
+ },
+ "admitted_records": 0
+}
