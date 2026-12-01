@@ -147,6 +147,90 @@ class Fixture(unittest.TestCase):
         a = p162.access_manifest(self.acq, self.led_path)
         self.assertEqual(a["payloads_hash_mismatch"], [self.sha])
         self.assertFalse(a["payloads"][0]["hash_verified"])
+        # P162 fix: mismatch alone must also block raw-artifact access
+        self.assertTrue(a["blocked_raw_artifact_access"])
+
+    def test_access_manifest_valid_payload_permits_access(self):
+        a = p162.access_manifest(self.acq, self.led_path)
+        self.assertTrue(a["payloads"][0]["exists"])
+        self.assertTrue(a["payloads"][0]["hash_verified"])
+        self.assertFalse(a["blocked_raw_artifact_access"])
+
+    def test_queue_valid_payload_accessible_and_hash_verified(self):
+        q = p162.build_queue(self.inv_path, self.led_path, self.acq,
+                             verify_hashes=False, pdf_classify=False)
+        e = q["entries"][0]
+        self.assertTrue(e["payload_present"])
+        self.assertTrue(e["payload_hash_verified"])
+        self.assertTrue(e["accessible"])
+
+    def test_queue_missing_payload_not_accessible(self):
+        (self.acq / "payloads" / f"content-{self.sha[:24]}.bin").unlink()
+        q = p162.build_queue(self.inv_path, self.led_path, self.acq,
+                             verify_hashes=False, pdf_classify=True)
+        e = q["entries"][0]
+        self.assertFalse(e["payload_present"])
+        self.assertFalse(e["payload_hash_verified"])
+        self.assertFalse(e["accessible"])
+        self.assertEqual(e["pdf_basis"], "not_run")
+
+    def test_queue_hash_mismatch_blocks_access_and_pdf(self):
+        # Corrupted payload: present on disk but wrong bytes -> the
+        # recorded SHA-256 cannot be reproduced, so the document must
+        # never be accessible or PDF-verified.
+        (self.acq / "payloads" / f"content-{self.sha[:24]}.bin"
+         ).write_bytes(b"corrupted-payload")
+        q = p162.build_queue(self.inv_path, self.led_path, self.acq,
+                             verify_hashes=False, pdf_classify=True)
+        e = q["entries"][0]
+        self.assertTrue(e["payload_present"])
+        self.assertFalse(e["payload_hash_verified"])
+        self.assertFalse(e["accessible"])
+        self.assertEqual(e["pdf_basis"], "not_run")
+        self.assertIsNone(e["pdf_category"])
+        self.assertEqual(e["classification_basis"], "metadata_only")
+
+    def test_access_manifest_byte_size_mismatch_blocks(self):
+        # Ledger records a wrong byte_size -> fail closed even though
+        # the payload bytes hash correctly is impossible here; the
+        # recorded size itself is inconsistent with the artifact.
+        self.ledger["references"][0]["byte_size"] = 999999
+        self.led_path.write_text(json.dumps(self.ledger))
+        a = p162.access_manifest(self.acq, self.led_path)
+        self.assertEqual(a["payloads_size_mismatch"], [self.sha])
+        self.assertTrue(a["blocked_raw_artifact_access"])
+        q = p162.build_queue(self.inv_path, self.led_path, self.acq,
+                             verify_hashes=False, pdf_classify=False)
+        self.assertFalse(q["entries"][0]["accessible"])
+        self.assertFalse(q["entries"][0]["payload_size_verified"])
+
+    def test_all_command_verifies_hashes_by_default(self):
+        # `all` must hash-verify by default: a corrupted payload yields
+        # accessible=false and blocked_raw_artifact_access=true without
+        # any opt-out flag.
+        (self.acq / "payloads" / f"content-{self.sha[:24]}.bin"
+         ).write_bytes(b"corrupted-payload")
+        out = self.tmp / "out"
+        out.mkdir()
+        argv = ["p162", "all", "--inventory", str(self.inv_path),
+                "--ledger", str(self.led_path),
+                "--acquisition-dir", str(self.acq),
+                "--out-dir", str(out), "--stamp", "t1"]
+        old = sys.argv
+        sys.argv = argv
+        try:
+            self.assertEqual(p162.main(), 0)
+        finally:
+            sys.argv = old
+        q = json.loads((out / "p162_document_review_queue_t1.json")
+                       .read_text())
+        a = json.loads((out / "p162_payload_accessibility_t1.json")
+                       .read_text())
+        self.assertEqual(q["hash_verification"], "enabled")
+        self.assertFalse(q["entries"][0]["accessible"])
+        self.assertFalse(q["entries"][0]["payload_hash_verified"])
+        self.assertTrue(a["blocked_raw_artifact_access"])
+        self.assertEqual(a["payloads_hash_mismatch"], [self.sha])
 
     def test_queue_fields_and_determinism(self):
         q1 = p162.build_queue(self.inv_path, self.led_path, self.acq,

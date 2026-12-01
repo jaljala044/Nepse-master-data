@@ -303,7 +303,8 @@ def access_manifest(acquisition_dir: Path,
             "content_sha256": sha, "raw_path": rp,
             "byte_size": lr.get("byte_size"),
             "referenced_by": 0, "exists": False,
-            "hash_verified": False, "actual_size": None})
+            "hash_verified": False, "size_verified": None,
+            "actual_size": None})
         entry["referenced_by"] += 1
     results = []
     for sha in sorted(payloads):
@@ -316,7 +317,15 @@ def access_manifest(acquisition_dir: Path,
                 e["hash_verified"] = _sha256_file(p) == sha
             except OSError:
                 e["hash_verified"] = False
+            # byte_size is verified whenever the ledger records it;
+            # null (e.g. skipped_existing) asserts nothing.
+            if e["byte_size"] is not None:
+                e["size_verified"] = \
+                    e["actual_size"] == e["byte_size"]
         results.append(e)
+    def _ok(r):
+        return (r["exists"] and r["hash_verified"]
+                and r["size_verified"] is not False)
     return {
         "access_version": TOOL_VERSION,
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -326,30 +335,44 @@ def access_manifest(acquisition_dir: Path,
         "payloads_present": sum(1 for r in results if r["exists"]),
         "payloads_hash_verified": sum(1 for r in results
                                       if r["hash_verified"]),
+        "payloads_size_verified": sum(
+            1 for r in results if r["size_verified"]),
         "payloads_missing": [r["content_sha256"] for r in results
                              if not r["exists"]],
         "payloads_hash_mismatch": [r["content_sha256"] for r in results
                                    if r["exists"] and not r["hash_verified"]],
+        "payloads_size_mismatch": [
+            r["content_sha256"] for r in results
+            if r["size_verified"] is False],
         "payloads": results,
-        "blocked_raw_artifact_access":
-            any(not r["exists"] for r in results),
+        # Fail closed: a missing payload, SHA-256 mismatch or recorded
+        # byte-size mismatch blocks raw-artifact access.
+        "blocked_raw_artifact_access": any(not _ok(r) for r in results),
         "admitted_records": 0,
     }
 
 
 def build_queue(inventory_path: Path, ledger_path: Path,
                 acquisition_dir: Path, verify_hashes: bool = False,
-                pdf_classify: bool = True) -> dict:
+                pdf_classify: bool = True, access: dict | None = None
+                ) -> dict:
     inv = _load(inventory_path)
     led = _load(ledger_path)
     inv_by_id = {r["reference_id"]: r for r in inv.get("references", [])}
     frag_dir = acquisition_dir / "fragments"
-    payload_ok = {}
+    # Payload accessibility is ALWAYS hash-verified, regardless of
+    # verify_hashes: a corrupted or missing payload must never be
+    # classified accessible or PDF-verified. verify_hashes only controls
+    # whether a precomputed access manifest is reused to avoid a second
+    # hashing pass; `access` supplies that manifest when already run.
+    payload_state = {}
     if verify_hashes:
-        # reuse access pass results
-        am = access_manifest(acquisition_dir, ledger_path)
-        payload_ok = {p["content_sha256"]: p["hash_verified"]
-                      for p in am["payloads"]}
+        am = access if access is not None else access_manifest(
+            acquisition_dir, ledger_path)
+        payload_state = {p["content_sha256"]:
+                         (p["exists"], p["hash_verified"],
+                          p["size_verified"] is not False)
+                         for p in am["payloads"]}
 
     entries = []
     for lr in led.get("references", []):
@@ -366,19 +389,34 @@ def build_queue(inventory_path: Path, ledger_path: Path,
             frag = _load(fp)
         resolved_rp = _payload_relpath(
             lr.get("content_sha256"), lr.get("raw_path"))
-        pp = acquisition_dir / (resolved_rp or "")
-        payload_present = pp.is_file()
-        payload_verified = payload_ok.get(lr.get("content_sha256")) \
-            if verify_hashes else None
-        accessible = payload_present and \
-            (payload_verified is not False)
+        sha = lr.get("content_sha256")
+        if sha in payload_state:
+            payload_present, payload_verified, payload_size_ok = \
+                payload_state[sha]
+        else:
+            pp = acquisition_dir / (resolved_rp or "")
+            payload_present = bool(resolved_rp) and pp.is_file()
+            payload_verified = False
+            payload_size_ok = True
+            if payload_present:
+                try:
+                    payload_verified = _sha256_file(pp) == sha
+                    if lr.get("byte_size") is not None:
+                        payload_size_ok = \
+                            pp.stat().st_size == lr["byte_size"]
+                except OSError:
+                    payload_verified = False
+            payload_state[sha] = (payload_present, payload_verified,
+                                  payload_size_ok)
+        accessible = (payload_present and payload_verified
+                      and payload_size_ok)
 
         meta_cat = _meta_category(iref)
         meta_conf = _meta_confidence(iref, meta_cat)
         pdf = {"category": None, "confidence": None, "basis": "not_run",
                "evidence": []}
         if pdf_classify and accessible:
-            pdf = _pdf_classify(pp)
+            pdf = _pdf_classify(acquisition_dir / resolved_rp)
 
         pdf_cat = pdf["category"]
         pdf_meaningful = pdf_cat not in (None, "unclassified")
@@ -411,6 +449,7 @@ def build_queue(inventory_path: Path, ledger_path: Path,
             "raw_path": resolved_rp,
             "payload_present": payload_present,
             "payload_hash_verified": payload_verified,
+            "payload_size_verified": payload_size_ok,
             "accessible": accessible,
             "preliminary_category": meta_cat,
             "preliminary_confidence": meta_conf,
@@ -439,7 +478,9 @@ def build_queue(inventory_path: Path, ledger_path: Path,
         "ledger": str(ledger_path),
         "ledger_generated_at": led.get("generated_at"),
         "pdf_classification": "enabled" if pdf_classify else "disabled",
-        "hash_verification": "enabled" if verify_hashes else "disabled",
+        # Queue accessibility is always hash-verified; this flag records
+        # whether a separate access-manifest pass was reused.
+        "hash_verification": "enabled" if verify_hashes else "inline",
         "documents_queued": len(entries),
         "documents_accessible": sum(1 for e in entries if e["accessible"]),
         "by_classification": dict(Counter(e["classification"]
@@ -462,7 +503,7 @@ def main() -> int:
     common.add_argument("--stamp", default=None)
     for name in ("reconcile", "access", "queue", "all"):
         sp = sub.add_parser(name, parents=[common])
-        if name == "queue":
+        if name in ("queue", "all"):
             sp.add_argument("--no-pdf", action="store_true")
             sp.add_argument("--no-hash-verify", action="store_true")
         sp.set_defaults(fn=name)
@@ -484,11 +525,12 @@ def main() -> int:
                            "references_pending_in_ledger",
                            "missing_fragments", "fragment_mismatches",
                            "missing_payloads")}, indent=1))
+    access_result = None
     if args.cmd in ("access", "all"):
-        a = access_manifest(acq, led)
+        access_result = access_manifest(acq, led)
         (out / f"p162_payload_accessibility_{stamp}.json").write_text(
-            json.dumps(a, indent=1, sort_keys=True) + "\n")
-        print(json.dumps({k: a[k] for k in
+            json.dumps(access_result, indent=1, sort_keys=True) + "\n")
+        print(json.dumps({k: access_result[k] for k in
                           ("payloads_total", "payloads_present",
                            "payloads_hash_verified",
                            "blocked_raw_artifact_access")}, indent=1))
@@ -496,7 +538,8 @@ def main() -> int:
         q = build_queue(inv, led, acq,
                         verify_hashes=not getattr(args, "no_hash_verify",
                                                   True),
-                        pdf_classify=not getattr(args, "no_pdf", False))
+                        pdf_classify=not getattr(args, "no_pdf", False),
+                        access=access_result)
         (out / f"p162_document_review_queue_{stamp}.json").write_text(
             json.dumps(q, indent=1, sort_keys=True) + "\n")
         print(json.dumps({k: q[k] for k in

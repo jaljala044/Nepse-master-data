@@ -36,8 +36,22 @@ Output: `evidence/p162_reconciliation_<stamp>.json`.
 per unique payload — `content_sha256`, resolved `raw_path`
 (content-addressed `payloads/content-<sha[:24]>.bin` when the ledger
 records none), existence, actual size, and a **full SHA-256 re-hash**
-verification. `blocked_raw_artifact_access=true` iff any referenced
-payload is absent or fails hash verification.
+verification. `blocked_raw_artifact_access=true` iff **any** referenced
+payload is absent, fails hash verification, **or** disagrees with the
+recorded `byte_size` (when the ledger records one) — a corrupted or
+mis-sized payload blocks access exactly like a missing one (fail
+closed). Per-payload `size_verified` is `null` when the ledger records
+no size (e.g. `skipped_existing`).
+
+Payload accessibility in the review queue is **always verified**,
+independent of any flag: `accessible=true` requires payload presence, a
+reproduced SHA-256 **and** a matching recorded byte size, so a
+corrupted payload is never
+classified accessible and never reaches PDF classification
+(`pdf_basis="not_run"`, `classification_basis` falls back to
+`metadata_only`). `--no-hash-verify` on `queue`/`all` only controls
+whether the standalone access manifest is reused; it does not disable
+per-payload verification. `all` verifies hashes by default.
 
 Payloads are gitignored bulk artifacts; accessibility is verified on
 the acquisition host only. Other environments must re-run `download`
@@ -109,37 +123,60 @@ python3 tools/p162_document_review_queue.py all \
   --out-dir evidence --stamp 2026-12-01
 ```
 
-## Results (snapshot)
+## Results — final P158 reconciliation (closed acquisition)
 
-Ledger snapshot `generated_at=2026-12-01T11:51:57Z` — **Agent 4's retry
-pass was still running**; numbers below are a point-in-time reconcile,
-not final. Re-run `all` after acquisition completes.
+Final inputs: P158 commit `04bed771` — inventory 2,842 references,
+ledger `generated_at=2026-12-01T15:58:04Z`, fragments extracted from the
+committed tree (2,780 `*.fetch.json`), payloads resolved on the
+acquisition host (2,711 gitignored content-addressed files). Earlier
+`2026-12-01` snapshots are preserved alongside the `-final` artifacts.
 
-- **Reconciliation:** 2,842 inventory references; 1,859 recorded in
-  ledger (1,722 downloaded / 48 duplicate_content / 45 skipped_existing
-  / 44 quarantined); **983 pending** (in-flight or awaiting retry).
-  0 ledger refs outside inventory; **0 missing fragments, 0 fragment
-  mismatches, 0 missing payloads**.
-- **Accessibility:** 1,765 unique payloads — **all present, all
-  SHA-256 re-hash verified**; `blocked_raw_artifact_access=false`.
-- **Queue:** 1,815 documents queued (all accessible), sorted by
-  deterministic priority. Classification: `financial_report` 1,054,
-  `agm_dividend` 552, `bonus_rights` 93, `merger_acquisition` 50,
-  `isin_identity` 42, `listing_commencement` 24. Basis:
-  `pdf_verified` 383 / `metadata_only` 1,432. Top of queue: 24
-  PDF-verified `listing_commencement` candidates (e.g. CBBL filings
-  quoting "shares … listed on Nepal Stock Exchange", page 1).
+- **Reconciliation:** 2,842/2,842 references in both inventory and
+  ledger — **downloaded 2,668 / duplicate_content 67 /
+  skipped_existing 45 / quarantined 61 / unavailable 1** (the single
+  unavailable is the EDBL AGM document submitted 2021-09-08). 0 pending,
+  0 ledger refs outside inventory, **0 missing fragments, 0 fragment
+  mismatches, 0 missing payloads**. Valid captures 2,780 (2,668 +
+  67 + 45); unique payload objects 2,711. The 61 quarantined
+  references remain quarantined and are never queued.
+- **Accessibility:** 2,711 unique payloads — **all present, all
+  SHA-256 re-hash verified** (byte sizes consistent); 
+  `blocked_raw_artifact_access=false`. Payloads are local gitignored
+  files on the acquisition host; other environments must re-run
+  `download` (resumable, hash-verified) — no redownloads or overwrites
+  were performed.
+- **Queue:** 2,780 documents queued (every payload-bearing capture),
+  all `accessible=true` with reproduced SHA-256 + byte size. Primary
+  classification: `financial_report` 1,555, `agm_dividend` 872,
+  `bonus_rights` 133, `merger_acquisition` 92, `isin_identity` 103,
+  `listing_commencement` 25. Basis: `pdf_verified` 667 /
+  `metadata_only` 2,113 — the 2,113 PDFs parsed cleanly but contained
+  no category keywords, so they fall back to metadata classification.
+  All 667 PDF-verified entries carry page number + verbatim excerpt
+  (top of queue: 25 `listing_commencement` candidates, e.g. CBBL
+  filings quoting "shares … listed on Nepal Stock Exchange", p.1–2).
+- **Not reviewed:** 62 references never enter the queue — 61
+  quarantined (validation failures, remain quarantined) + 1 unavailable
+  (EDBL AGM 2021-09-08). No payload was missing, mismatched or
+  size-inconsistent, so no `BLOCKED_RAW_ARTIFACT_ACCESS` case arose;
+  the flag logic is covered by tests.
 
-Artifacts: `evidence/p162_reconciliation_2026-12-01.json`,
-`evidence/p162_payload_accessibility_2026-12-01.json`,
-`evidence/p162_document_review_queue_2026-12-01.json` plus canonical
-`evidence/p162_payload_accessibility_manifest.json` and
-`evidence/p162_document_review_queue.json` (identical content).
+Artifacts: `evidence/p162_reconciliation_2026-12-01-final.json`,
+`evidence/p162_payload_accessibility_2026-12-01-final.json`,
+`evidence/p162_document_review_queue_2026-12-01-final.json` plus
+canonical `evidence/p162_payload_accessibility_manifest.json` and
+`evidence/p162_document_review_queue.json` (final content). Earlier
+`2026-12-01` snapshots retained as historical evidence.
 
 ## Tests
 
-`tests/test_p162_document_review_queue.py` — 11 tests: outcome/pending
+`tests/test_p162_document_review_queue.py` — 17 tests: outcome/pending
 reconciliation, missing fragment/payload detection, fragment field
 mismatch, orphan ledger refs, hash-verified/missing/corrupt payload
-access, queue field completeness, deterministic output, duplicate
-payloads, malformed metadata, metadata category mapping.
+access (missing **or** mismatched SHA-256 ⇒
+`blocked_raw_artifact_access=true`), valid-payload access permitted,
+missing/corrupt payload ⇒ `accessible=false` + `pdf_basis="not_run"`,
+`all` verifies hashes by default (CLI-level), recorded byte-size
+mismatch ⇒ `accessible=false` + access blocked, queue field
+completeness, deterministic output, duplicate payloads, malformed
+metadata, metadata category mapping.
