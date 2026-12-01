@@ -33,7 +33,8 @@ def p184():
             data = json.load(open(p))
         except Exception:
             continue
-        t, o, h, l, c, v = (data.get(k, []) for k in "tohlcv")
+        t, o, h, l, c = (data.get(k, []) for k in ("t", "o", "h", "l", "c"))
+        v = data.get("vol", [])
         for i, ts in enumerate(t):
             import datetime as _dt
             utc = _dt.datetime.fromtimestamp(ts, _dt.timezone.utc).date()

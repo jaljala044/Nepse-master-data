@@ -2,9 +2,15 @@
  "task": "P184",
  "generated": "2026-12-01",
  "classification": {
-  "chukul_only_bar": 5712
+  "chukul_only_bar": 5712,
+  "identical": 349064,
+  "close_only": 4475,
+  "ohl_price_discrepancy": 36565,
+  "price_and_volume_discrepancy": 2643,
+  "volume_only": 2987,
+  "chukul_null_field": 9
  },
- "divergence_register_rows": 0,
+ "divergence_register_rows": 46670,
  "note": "register CSV written separately; volume-only/close-only differences are typical last-trade vs settlement basis; ohl_price_discrepancy needs corporate-action join",
  "admitted_records": 0
 }
