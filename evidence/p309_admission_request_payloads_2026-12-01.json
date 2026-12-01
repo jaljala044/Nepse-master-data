@@ -1,0 +1,1693 @@
+{
+ "summary": {
+  "artifact": "p309_admission_request_payloads",
+  "generated_at": "2026-12-01T19:57:27+00:00",
+  "count": 14,
+  "pinned_commits": {
+   "p266_commit": "dd0dadf56e6625c30e38b428ce724234d5de6e14",
+   "p272_commit": "af4a7fdd5a19e5f71259f156eee74a0df8c1d735",
+   "p301_commit": "48061409078b19ec642aa162250af9f4c168f463",
+   "p306_commit": "c64422617ff1af52d64d97b914277ac35aeb754d",
+   "p307_commit": "074aee95c50b1b573c8840d4882e7ff1d3310d8c",
+   "p308_commit": "f4c441c6779df82a368c222ac36fe6ccda211d22"
+  },
+  "admitted_records": 0,
+  "production_activation": false
+ },
+ "payloads": [
+  {
+   "request_id": "P309-AR-P266-OHV-2015-08-06-KMCDB",
+   "gap_id": "P266-OHV-2015-08-06-KMCDB",
+   "trade_date": "2015-08-06",
+   "symbol": "KMCDB",
+   "security_id": "593",
+   "status": "PENDING_INDEPENDENT_REVIEW",
+   "approved_by": "",
+   "admitted_records": 0,
+   "proposed_record": {
+    "gap_id": "P266-OHV-2015-08-06-KMCDB",
+    "symbol": "KMCDB",
+    "trade_date": "2015-08-06",
+    "security_id": "593",
+    "identity_master_present": true,
+    "fields": {
+     "volume": {
+      "actionable": true,
+      "status": "PROPOSED_PENDING_REVIEW",
+      "proposed_value": "4194",
+      "basis": "SECONDARY_CONSENSUS_REVIEW",
+      "agreeing_sources": [
+       "control+srijan"
+      ],
+      "source_values": {
+       "recon": "4214",
+       "control": "4194",
+       "srijan": "4194"
+      },
+      "ca_flag": "NOT_APPLICABLE"
+     },
+     "open": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "1200.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "1254.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "low": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "1190.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "1254.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "turnover": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "proposed_record_sha256": "1d6f1a18454d0d9a3141c3239da230cc3d482fe72cdb4b9f1a2bf871296652e0",
+   "lineage_provenance": {
+    "recon": {
+     "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-08-06.csv",
+     "artifact_sha256": "1ef111736dbe6d7c3e4112391b2d0bcb03eef722a5d7b2be3242a6cbc280f1e8",
+     "declared_lineage": "merolagani_csv",
+     "declared_source": "kaggle",
+     "ordering": "VERIFIED_CONTRACT_ORDER",
+     "lineage_class": "floorsheet_tape"
+    },
+    "control": {
+     "artifact": "verified/ohlcv/daily/ohlcv_verified_2015.csv",
+     "artifact_sha256": "e96090c8e3d5fa93a9563258812549ece196231b56a3e5528d433dc751131f0e",
+     "source_id": "chukul_historydata_2026-11-29",
+     "provenance_ref": "dbb2f253d8bcb11090ee77d2b3a505dea95c98658f6bbbf9386449d257368aa0:KMCDB.json",
+     "tier": "A_VERIFIED_PENDING_RELEASE",
+     "price_basis": "raw",
+     "lineage_class": "chukul_nepse_api"
+    },
+    "srijan": {
+     "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-08-06.csv",
+     "artifact_sha256": "74e0bf6a39d98848dc17245012a795eba6edd889bb38a7cb4b66e2cca3ab3eb6",
+     "lineage_class": "sharesansar",
+     "lineage_evidence": "evidence/p159_ohlcv_source_reconciliation_2026-12-01.json"
+    }
+   },
+   "p159_lineage_evidence_sha256": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+   "input_sha256": {
+    "p306_csv": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+    "p307_audit": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+    "p308_fields": "ec5dc221ec4721ce45d7c43e5a04d4717dcd490062a41d4988b6ba1cf6718bc0",
+    "p272_csv": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+    "p301_csv": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+    "p248_ca": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+    "p286_audit": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+    "p159_lineage": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+    "p217_identity": "78d92c65705aa1c4616f139f231aca7746c19071d2df4363f7656d965029cfc8"
+   },
+   "control_provenance_ref": "dbb2f253d8bcb11090ee77d2b3a505dea95c98658f6bbbf9386449d257368aa0:KMCDB.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "blocked_fields": [],
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission"
+  },
+  {
+   "request_id": "P309-AR-P266-OHV-2015-08-06-SHPC",
+   "gap_id": "P266-OHV-2015-08-06-SHPC",
+   "trade_date": "2015-08-06",
+   "symbol": "SHPC",
+   "security_id": "591",
+   "status": "PENDING_INDEPENDENT_REVIEW",
+   "approved_by": "",
+   "admitted_records": 0,
+   "proposed_record": {
+    "gap_id": "P266-OHV-2015-08-06-SHPC",
+    "symbol": "SHPC",
+    "trade_date": "2015-08-06",
+    "security_id": "591",
+    "identity_master_present": true,
+    "fields": {
+     "volume": {
+      "actionable": true,
+      "status": "PROPOSED_PENDING_REVIEW",
+      "proposed_value": "9790",
+      "basis": "SECONDARY_CONSENSUS_REVIEW",
+      "agreeing_sources": [
+       "control+srijan"
+      ],
+      "source_values": {
+       "recon": "9808",
+       "control": "9790",
+       "srijan": "9790"
+      },
+      "ca_flag": "NOT_APPLICABLE"
+     },
+     "open": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "692.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "710.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "low": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "678.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "705.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "turnover": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "proposed_record_sha256": "19557a8b15f61bf1ec061121601754e0a85e71bcfe6c577ba523ba913317c4e8",
+   "lineage_provenance": {
+    "recon": {
+     "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-08-06.csv",
+     "artifact_sha256": "1ef111736dbe6d7c3e4112391b2d0bcb03eef722a5d7b2be3242a6cbc280f1e8",
+     "declared_lineage": "merolagani_csv",
+     "declared_source": "kaggle",
+     "ordering": "VERIFIED_CONTRACT_ORDER",
+     "lineage_class": "floorsheet_tape"
+    },
+    "control": {
+     "artifact": "verified/ohlcv/daily/ohlcv_verified_2015.csv",
+     "artifact_sha256": "e96090c8e3d5fa93a9563258812549ece196231b56a3e5528d433dc751131f0e",
+     "source_id": "chukul_historydata_2026-11-29",
+     "provenance_ref": "dff3992c2f2b53574d620bc4c246c0f159ff75a6585dc0f83e85f397bdef1dff:SHPC.json",
+     "tier": "A_VERIFIED_PENDING_RELEASE",
+     "price_basis": "raw",
+     "lineage_class": "chukul_nepse_api"
+    },
+    "srijan": {
+     "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-08-06.csv",
+     "artifact_sha256": "74e0bf6a39d98848dc17245012a795eba6edd889bb38a7cb4b66e2cca3ab3eb6",
+     "lineage_class": "sharesansar",
+     "lineage_evidence": "evidence/p159_ohlcv_source_reconciliation_2026-12-01.json"
+    }
+   },
+   "p159_lineage_evidence_sha256": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+   "input_sha256": {
+    "p306_csv": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+    "p307_audit": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+    "p308_fields": "ec5dc221ec4721ce45d7c43e5a04d4717dcd490062a41d4988b6ba1cf6718bc0",
+    "p272_csv": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+    "p301_csv": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+    "p248_ca": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+    "p286_audit": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+    "p159_lineage": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+    "p217_identity": "78d92c65705aa1c4616f139f231aca7746c19071d2df4363f7656d965029cfc8"
+   },
+   "control_provenance_ref": "dff3992c2f2b53574d620bc4c246c0f159ff75a6585dc0f83e85f397bdef1dff:SHPC.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "blocked_fields": [],
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission"
+  },
+  {
+   "request_id": "P309-AR-P266-OHV-2015-11-03-BARUN",
+   "gap_id": "P266-OHV-2015-11-03-BARUN",
+   "trade_date": "2015-11-03",
+   "symbol": "BARUN",
+   "security_id": "686",
+   "status": "PENDING_INDEPENDENT_REVIEW",
+   "approved_by": "",
+   "admitted_records": 0,
+   "proposed_record": {
+    "gap_id": "P266-OHV-2015-11-03-BARUN",
+    "symbol": "BARUN",
+    "trade_date": "2015-11-03",
+    "security_id": "686",
+    "identity_master_present": true,
+    "fields": {
+     "volume": {
+      "actionable": false,
+      "status": "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS",
+      "reason": "P306 proposed value contradicts its own consensus verdict",
+      "original_recon_value": "620",
+      "dissent_detail": "recon=620|control=560|srijan=620"
+     },
+     "open": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "378.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "378.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "low": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "357.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "368.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "turnover": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "proposed_record_sha256": "bd8c4978bb2b12f9dd381694f08c61daf07f98362cd6d94623178296a66ce0c2",
+   "lineage_provenance": {
+    "recon": {
+     "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-11-03.csv",
+     "artifact_sha256": "dbb8f25fdcb77d83a933890bc80622fde131be47302e9bddb723df2112d78045",
+     "declared_lineage": "merolagani_csv",
+     "declared_source": "kaggle",
+     "ordering": "VERIFIED_CONTRACT_ORDER",
+     "lineage_class": "floorsheet_tape"
+    },
+    "control": {
+     "artifact": "verified/ohlcv/daily/ohlcv_verified_2015.csv",
+     "artifact_sha256": "e96090c8e3d5fa93a9563258812549ece196231b56a3e5528d433dc751131f0e",
+     "source_id": "chukul_historydata_2026-11-29",
+     "provenance_ref": "2545f43286f34100b94c2eb624e8dcfd4a8d4230f8a447a9c1300123a3e7cb51:BARUN.json",
+     "tier": "A_VERIFIED_PENDING_RELEASE",
+     "price_basis": "raw",
+     "lineage_class": "chukul_nepse_api"
+    },
+    "srijan": {
+     "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-11-03.csv",
+     "artifact_sha256": "e785a0f856c46525a1aa08964f86675578b0d8e1f4c992be92645974b5ef6c19",
+     "lineage_class": "sharesansar",
+     "lineage_evidence": "evidence/p159_ohlcv_source_reconciliation_2026-12-01.json"
+    }
+   },
+   "p159_lineage_evidence_sha256": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+   "input_sha256": {
+    "p306_csv": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+    "p307_audit": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+    "p308_fields": "ec5dc221ec4721ce45d7c43e5a04d4717dcd490062a41d4988b6ba1cf6718bc0",
+    "p272_csv": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+    "p301_csv": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+    "p248_ca": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+    "p286_audit": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+    "p159_lineage": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+    "p217_identity": "78d92c65705aa1c4616f139f231aca7746c19071d2df4363f7656d965029cfc8"
+   },
+   "control_provenance_ref": "2545f43286f34100b94c2eb624e8dcfd4a8d4230f8a447a9c1300123a3e7cb51:BARUN.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "blocked_fields": [
+    "volume"
+   ],
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission"
+  },
+  {
+   "request_id": "P309-AR-P266-OHV-2015-11-03-LLBS",
+   "gap_id": "P266-OHV-2015-11-03-LLBS",
+   "trade_date": "2015-11-03",
+   "symbol": "LLBS",
+   "security_id": "618",
+   "status": "PENDING_INDEPENDENT_REVIEW",
+   "approved_by": "",
+   "admitted_records": 0,
+   "proposed_record": {
+    "gap_id": "P266-OHV-2015-11-03-LLBS",
+    "symbol": "LLBS",
+    "trade_date": "2015-11-03",
+    "security_id": "618",
+    "identity_master_present": true,
+    "fields": {
+     "volume": {
+      "actionable": false,
+      "status": "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS",
+      "reason": "P306 proposed value contradicts its own consensus verdict",
+      "original_recon_value": "651",
+      "dissent_detail": "recon=651|control=100|srijan=651"
+     },
+     "open": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "815.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "815.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "low": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "815.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "815.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "turnover": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "proposed_record_sha256": "83fa992c6a62e3861a2fc91d6a45e4ac0814bff70ba1e3eeefacdd0c68d16a08",
+   "lineage_provenance": {
+    "recon": {
+     "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-11-03.csv",
+     "artifact_sha256": "dbb8f25fdcb77d83a933890bc80622fde131be47302e9bddb723df2112d78045",
+     "declared_lineage": "merolagani_csv",
+     "declared_source": "kaggle",
+     "ordering": "VERIFIED_CONTRACT_ORDER",
+     "lineage_class": "floorsheet_tape"
+    },
+    "control": {
+     "artifact": "verified/ohlcv/daily/ohlcv_verified_2015.csv",
+     "artifact_sha256": "e96090c8e3d5fa93a9563258812549ece196231b56a3e5528d433dc751131f0e",
+     "source_id": "chukul_historydata_2026-11-29",
+     "provenance_ref": "aa16a54864e4f7865d1d57a84762e585b8aa972d497c8d10819cb1f1445448b0:LLBS.json",
+     "tier": "A_VERIFIED_PENDING_RELEASE",
+     "price_basis": "raw",
+     "lineage_class": "chukul_nepse_api"
+    },
+    "srijan": {
+     "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-11-03.csv",
+     "artifact_sha256": "e785a0f856c46525a1aa08964f86675578b0d8e1f4c992be92645974b5ef6c19",
+     "lineage_class": "sharesansar",
+     "lineage_evidence": "evidence/p159_ohlcv_source_reconciliation_2026-12-01.json"
+    }
+   },
+   "p159_lineage_evidence_sha256": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+   "input_sha256": {
+    "p306_csv": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+    "p307_audit": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+    "p308_fields": "ec5dc221ec4721ce45d7c43e5a04d4717dcd490062a41d4988b6ba1cf6718bc0",
+    "p272_csv": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+    "p301_csv": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+    "p248_ca": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+    "p286_audit": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+    "p159_lineage": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+    "p217_identity": "78d92c65705aa1c4616f139f231aca7746c19071d2df4363f7656d965029cfc8"
+   },
+   "control_provenance_ref": "aa16a54864e4f7865d1d57a84762e585b8aa972d497c8d10819cb1f1445448b0:LLBS.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "blocked_fields": [
+    "volume"
+   ],
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission"
+  },
+  {
+   "request_id": "P309-AR-P266-OHV-2015-11-03-NBL",
+   "gap_id": "P266-OHV-2015-11-03-NBL",
+   "trade_date": "2015-11-03",
+   "symbol": "NBL",
+   "security_id": "517",
+   "status": "PENDING_INDEPENDENT_REVIEW",
+   "approved_by": "",
+   "admitted_records": 0,
+   "proposed_record": {
+    "gap_id": "P266-OHV-2015-11-03-NBL",
+    "symbol": "NBL",
+    "trade_date": "2015-11-03",
+    "security_id": "517",
+    "identity_master_present": true,
+    "fields": {
+     "volume": {
+      "actionable": false,
+      "status": "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS",
+      "reason": "P306 proposed value contradicts its own consensus verdict",
+      "original_recon_value": "10587",
+      "dissent_detail": "recon=10587|control=10187|srijan=10587"
+     },
+     "open": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "260.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "261.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "low": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "252.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "253.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "turnover": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "proposed_record_sha256": "45e4e2f786f0222bd3157fb3567c666b83c2e864ce3eec2fe1ca0b96c3f6bcb4",
+   "lineage_provenance": {
+    "recon": {
+     "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-11-03.csv",
+     "artifact_sha256": "dbb8f25fdcb77d83a933890bc80622fde131be47302e9bddb723df2112d78045",
+     "declared_lineage": "merolagani_csv",
+     "declared_source": "kaggle",
+     "ordering": "VERIFIED_CONTRACT_ORDER",
+     "lineage_class": "floorsheet_tape"
+    },
+    "control": {
+     "artifact": "verified/ohlcv/daily/ohlcv_verified_2015.csv",
+     "artifact_sha256": "e96090c8e3d5fa93a9563258812549ece196231b56a3e5528d433dc751131f0e",
+     "source_id": "chukul_historydata_2026-11-29",
+     "provenance_ref": "8973ee6ca8b3d18560fa32c4b54acb4993d6501069aec1394f12cf9563b0765a:NBL.json",
+     "tier": "A_VERIFIED_PENDING_RELEASE",
+     "price_basis": "raw",
+     "lineage_class": "chukul_nepse_api"
+    },
+    "srijan": {
+     "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-11-03.csv",
+     "artifact_sha256": "e785a0f856c46525a1aa08964f86675578b0d8e1f4c992be92645974b5ef6c19",
+     "lineage_class": "sharesansar",
+     "lineage_evidence": "evidence/p159_ohlcv_source_reconciliation_2026-12-01.json"
+    }
+   },
+   "p159_lineage_evidence_sha256": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+   "input_sha256": {
+    "p306_csv": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+    "p307_audit": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+    "p308_fields": "ec5dc221ec4721ce45d7c43e5a04d4717dcd490062a41d4988b6ba1cf6718bc0",
+    "p272_csv": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+    "p301_csv": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+    "p248_ca": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+    "p286_audit": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+    "p159_lineage": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+    "p217_identity": "78d92c65705aa1c4616f139f231aca7746c19071d2df4363f7656d965029cfc8"
+   },
+   "control_provenance_ref": "8973ee6ca8b3d18560fa32c4b54acb4993d6501069aec1394f12cf9563b0765a:NBL.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "blocked_fields": [
+    "volume"
+   ],
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission"
+  },
+  {
+   "request_id": "P309-AR-P266-OHV-2015-11-29-NMB",
+   "gap_id": "P266-OHV-2015-11-29-NMB",
+   "trade_date": "2015-11-29",
+   "symbol": "NMB",
+   "security_id": "238",
+   "status": "PENDING_INDEPENDENT_REVIEW",
+   "approved_by": "",
+   "admitted_records": 0,
+   "proposed_record": {
+    "gap_id": "P266-OHV-2015-11-29-NMB",
+    "symbol": "NMB",
+    "trade_date": "2015-11-29",
+    "security_id": "238",
+    "identity_master_present": true,
+    "fields": {
+     "low": {
+      "actionable": true,
+      "status": "PROPOSED_PENDING_REVIEW",
+      "proposed_value": "404.0",
+      "basis": "SECONDARY_CONSENSUS_REVIEW",
+      "agreeing_sources": [
+       "control+srijan"
+      ],
+      "source_values": {
+       "recon": "274.0",
+       "control": "404.0",
+       "srijan": "404"
+      },
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "open": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "417.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "417.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "415.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "volume": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "8963",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "NOT_APPLICABLE"
+     },
+     "turnover": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "proposed_record_sha256": "dfd84865c20c388b53414e7f433c0a8d3f53f567a8f637b79952d81c075daf8c",
+   "lineage_provenance": {
+    "recon": {
+     "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-11-29.csv",
+     "artifact_sha256": "c257627ba620a188a92f05a0b069a6bd577c0b2eccb377a213b4b1e40cb507e7",
+     "declared_lineage": "merolagani_csv",
+     "declared_source": "kaggle",
+     "ordering": "VERIFIED_CONTRACT_ORDER",
+     "lineage_class": "floorsheet_tape"
+    },
+    "control": {
+     "artifact": "verified/ohlcv/daily/ohlcv_verified_2015.csv",
+     "artifact_sha256": "e96090c8e3d5fa93a9563258812549ece196231b56a3e5528d433dc751131f0e",
+     "source_id": "chukul_historydata_2026-11-29",
+     "provenance_ref": "2cf16bde57606f5e3ab78ed40c2cb4396933223b8ef2100a5bb31cfb21f610b6:NMB.json",
+     "tier": "A_VERIFIED_PENDING_RELEASE",
+     "price_basis": "raw",
+     "lineage_class": "chukul_nepse_api"
+    },
+    "srijan": {
+     "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-11-29.csv",
+     "artifact_sha256": "7c5f7be53b3f5e4136c32c54513f540e6a0f55af9bcaefae8c8540ce2a373045",
+     "lineage_class": "sharesansar",
+     "lineage_evidence": "evidence/p159_ohlcv_source_reconciliation_2026-12-01.json"
+    }
+   },
+   "p159_lineage_evidence_sha256": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+   "input_sha256": {
+    "p306_csv": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+    "p307_audit": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+    "p308_fields": "ec5dc221ec4721ce45d7c43e5a04d4717dcd490062a41d4988b6ba1cf6718bc0",
+    "p272_csv": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+    "p301_csv": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+    "p248_ca": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+    "p286_audit": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+    "p159_lineage": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+    "p217_identity": "78d92c65705aa1c4616f139f231aca7746c19071d2df4363f7656d965029cfc8"
+   },
+   "control_provenance_ref": "2cf16bde57606f5e3ab78ed40c2cb4396933223b8ef2100a5bb31cfb21f610b6:NMB.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "blocked_fields": [],
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission"
+  },
+  {
+   "request_id": "P309-AR-P266-OHV-2016-01-17-NBL",
+   "gap_id": "P266-OHV-2016-01-17-NBL",
+   "trade_date": "2016-01-17",
+   "symbol": "NBL",
+   "security_id": "517",
+   "status": "PENDING_INDEPENDENT_REVIEW",
+   "approved_by": "",
+   "admitted_records": 0,
+   "proposed_record": {
+    "gap_id": "P266-OHV-2016-01-17-NBL",
+    "symbol": "NBL",
+    "trade_date": "2016-01-17",
+    "security_id": "517",
+    "identity_master_present": true,
+    "fields": {
+     "volume": {
+      "actionable": false,
+      "status": "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS",
+      "reason": "P306 proposed value contradicts its own consensus verdict",
+      "original_recon_value": "170631",
+      "dissent_detail": "recon=170631|control=156131|srijan=170631"
+     },
+     "open": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "328.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "335.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "low": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "319.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "330.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "turnover": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "proposed_record_sha256": "c978b5cf9ec0ac11293fb51ac2f18a6793a0f588573834028e96ad8a811b0213",
+   "lineage_provenance": {
+    "recon": {
+     "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-01-17.csv",
+     "artifact_sha256": "9181317cf69ed5075e56e63fc46288cbf7a562916d24f7e5368e22371223b4b2",
+     "declared_lineage": "merolagani_csv",
+     "declared_source": "kaggle",
+     "ordering": "VERIFIED_CONTRACT_ORDER",
+     "lineage_class": "floorsheet_tape"
+    },
+    "control": {
+     "artifact": "verified/ohlcv/daily/ohlcv_verified_2016.csv",
+     "artifact_sha256": "56e4bf191a6af48920cd51a6e6add5da0f73f45a7e1a3d8790970da125f3c65d",
+     "source_id": "chukul_historydata_2026-11-29",
+     "provenance_ref": "8973ee6ca8b3d18560fa32c4b54acb4993d6501069aec1394f12cf9563b0765a:NBL.json",
+     "tier": "A_VERIFIED_PENDING_RELEASE",
+     "price_basis": "raw",
+     "lineage_class": "chukul_nepse_api"
+    },
+    "srijan": {
+     "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-01-17.csv",
+     "artifact_sha256": "b3bc76850f938fcfc07dc82a5bae0540f2f254aca35aa07648ca0e046c7b9a2a",
+     "lineage_class": "sharesansar",
+     "lineage_evidence": "evidence/p159_ohlcv_source_reconciliation_2026-12-01.json"
+    }
+   },
+   "p159_lineage_evidence_sha256": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+   "input_sha256": {
+    "p306_csv": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+    "p307_audit": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+    "p308_fields": "ec5dc221ec4721ce45d7c43e5a04d4717dcd490062a41d4988b6ba1cf6718bc0",
+    "p272_csv": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+    "p301_csv": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+    "p248_ca": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+    "p286_audit": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+    "p159_lineage": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+    "p217_identity": "78d92c65705aa1c4616f139f231aca7746c19071d2df4363f7656d965029cfc8"
+   },
+   "control_provenance_ref": "8973ee6ca8b3d18560fa32c4b54acb4993d6501069aec1394f12cf9563b0765a:NBL.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "blocked_fields": [
+    "volume"
+   ],
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission"
+  },
+  {
+   "request_id": "P309-AR-P266-OHV-2016-01-17-NLG",
+   "gap_id": "P266-OHV-2016-01-17-NLG",
+   "trade_date": "2016-01-17",
+   "symbol": "NLG",
+   "security_id": "559",
+   "status": "PENDING_INDEPENDENT_REVIEW",
+   "approved_by": "",
+   "admitted_records": 0,
+   "proposed_record": {
+    "gap_id": "P266-OHV-2016-01-17-NLG",
+    "symbol": "NLG",
+    "trade_date": "2016-01-17",
+    "security_id": "559",
+    "identity_master_present": true,
+    "fields": {
+     "low": {
+      "actionable": false,
+      "status": "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS",
+      "reason": "P306 proposed value contradicts its own consensus verdict",
+      "original_recon_value": "790.0",
+      "dissent_detail": "recon=790.0|control=800.0|srijan=790"
+     },
+     "volume": {
+      "actionable": false,
+      "status": "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS",
+      "reason": "P306 proposed value contradicts its own consensus verdict",
+      "original_recon_value": "1057",
+      "dissent_detail": "recon=1057|control=357|srijan=1057"
+     },
+     "open": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "800.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "810.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "800.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "turnover": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "proposed_record_sha256": "1d248413e824baf834c81949a7798f76b79e663fda2a74f25710e8b91f1c15f8",
+   "lineage_provenance": {
+    "recon": {
+     "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-01-17.csv",
+     "artifact_sha256": "9181317cf69ed5075e56e63fc46288cbf7a562916d24f7e5368e22371223b4b2",
+     "declared_lineage": "merolagani_csv",
+     "declared_source": "kaggle",
+     "ordering": "VERIFIED_CONTRACT_ORDER",
+     "lineage_class": "floorsheet_tape"
+    },
+    "control": {
+     "artifact": "verified/ohlcv/daily/ohlcv_verified_2016.csv",
+     "artifact_sha256": "56e4bf191a6af48920cd51a6e6add5da0f73f45a7e1a3d8790970da125f3c65d",
+     "source_id": "chukul_historydata_2026-11-29",
+     "provenance_ref": "8bf06bc09584228d3368b9f9d3e3f8cf694141169bae9c695c72030a242289ab:NLG.json",
+     "tier": "A_VERIFIED_PENDING_RELEASE",
+     "price_basis": "raw",
+     "lineage_class": "chukul_nepse_api"
+    },
+    "srijan": {
+     "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-01-17.csv",
+     "artifact_sha256": "b3bc76850f938fcfc07dc82a5bae0540f2f254aca35aa07648ca0e046c7b9a2a",
+     "lineage_class": "sharesansar",
+     "lineage_evidence": "evidence/p159_ohlcv_source_reconciliation_2026-12-01.json"
+    }
+   },
+   "p159_lineage_evidence_sha256": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+   "input_sha256": {
+    "p306_csv": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+    "p307_audit": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+    "p308_fields": "ec5dc221ec4721ce45d7c43e5a04d4717dcd490062a41d4988b6ba1cf6718bc0",
+    "p272_csv": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+    "p301_csv": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+    "p248_ca": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+    "p286_audit": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+    "p159_lineage": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+    "p217_identity": "78d92c65705aa1c4616f139f231aca7746c19071d2df4363f7656d965029cfc8"
+   },
+   "control_provenance_ref": "8bf06bc09584228d3368b9f9d3e3f8cf694141169bae9c695c72030a242289ab:NLG.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "blocked_fields": [
+    "low",
+    "volume"
+   ],
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission"
+  },
+  {
+   "request_id": "P309-AR-P266-OHV-2016-05-12-FMDBL",
+   "gap_id": "P266-OHV-2016-05-12-FMDBL",
+   "trade_date": "2016-05-12",
+   "symbol": "FMDBL",
+   "security_id": "490",
+   "status": "PENDING_INDEPENDENT_REVIEW",
+   "approved_by": "",
+   "admitted_records": 0,
+   "proposed_record": {
+    "gap_id": "P266-OHV-2016-05-12-FMDBL",
+    "symbol": "FMDBL",
+    "trade_date": "2016-05-12",
+    "security_id": "490",
+    "identity_master_present": true,
+    "fields": {
+     "volume": {
+      "actionable": false,
+      "status": "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS",
+      "reason": "P306 proposed value contradicts its own consensus verdict",
+      "original_recon_value": "11250",
+      "dissent_detail": "recon=11250|control=7000|srijan=11250"
+     },
+     "open": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "1320.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "1377.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "low": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "1312.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "1350.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "turnover": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "proposed_record_sha256": "460ecd61bc309cc9fdd79d10bd57250dafafd8ad7463bdaa0c7eaccfe8d1f684",
+   "lineage_provenance": {
+    "recon": {
+     "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-05-12.csv",
+     "artifact_sha256": "0f172eb368a4e8d1ac405cd86b655749976994017873b42f694c6a0b71cdcb51",
+     "declared_lineage": "merolagani_csv",
+     "declared_source": "kaggle",
+     "ordering": "VERIFIED_CONTRACT_ORDER",
+     "lineage_class": "floorsheet_tape"
+    },
+    "control": {
+     "artifact": "verified/ohlcv/daily/ohlcv_verified_2016.csv",
+     "artifact_sha256": "56e4bf191a6af48920cd51a6e6add5da0f73f45a7e1a3d8790970da125f3c65d",
+     "source_id": "chukul_historydata_2026-11-29",
+     "provenance_ref": "5dce28096a18589ddf9a9d1546f04702c4fa5d29794c188fe24f381007732c6b:FMDBL.json",
+     "tier": "A_VERIFIED_PENDING_RELEASE",
+     "price_basis": "raw",
+     "lineage_class": "chukul_nepse_api"
+    },
+    "srijan": {
+     "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-05-12.csv",
+     "artifact_sha256": "3a1672628699fa2bfb89ecbfe136d1556680d84b12826ee94a13e257dbdc5238",
+     "lineage_class": "sharesansar",
+     "lineage_evidence": "evidence/p159_ohlcv_source_reconciliation_2026-12-01.json"
+    }
+   },
+   "p159_lineage_evidence_sha256": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+   "input_sha256": {
+    "p306_csv": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+    "p307_audit": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+    "p308_fields": "ec5dc221ec4721ce45d7c43e5a04d4717dcd490062a41d4988b6ba1cf6718bc0",
+    "p272_csv": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+    "p301_csv": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+    "p248_ca": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+    "p286_audit": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+    "p159_lineage": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+    "p217_identity": "78d92c65705aa1c4616f139f231aca7746c19071d2df4363f7656d965029cfc8"
+   },
+   "control_provenance_ref": "5dce28096a18589ddf9a9d1546f04702c4fa5d29794c188fe24f381007732c6b:FMDBL.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "blocked_fields": [
+    "volume"
+   ],
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission"
+  },
+  {
+   "request_id": "P309-AR-P266-OHV-2016-05-12-LLBS",
+   "gap_id": "P266-OHV-2016-05-12-LLBS",
+   "trade_date": "2016-05-12",
+   "symbol": "LLBS",
+   "security_id": "618",
+   "status": "PENDING_INDEPENDENT_REVIEW",
+   "approved_by": "",
+   "admitted_records": 0,
+   "proposed_record": {
+    "gap_id": "P266-OHV-2016-05-12-LLBS",
+    "symbol": "LLBS",
+    "trade_date": "2016-05-12",
+    "security_id": "618",
+    "identity_master_present": true,
+    "fields": {
+     "high": {
+      "actionable": false,
+      "status": "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS",
+      "reason": "P306 proposed value contradicts its own consensus verdict",
+      "original_recon_value": "2470.0",
+      "dissent_detail": "recon=2470.0|control=2450.0|srijan=2470"
+     },
+     "volume": {
+      "actionable": false,
+      "status": "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS",
+      "reason": "P306 proposed value contradicts its own consensus verdict",
+      "original_recon_value": "518",
+      "dissent_detail": "recon=518|control=248|srijan=518"
+     },
+     "open": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "2445.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "low": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "2445.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "2450.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "turnover": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "proposed_record_sha256": "83598ada9a064e590c6be655da12956b5ec79142a9934ed3d1b6a82e46b76e39",
+   "lineage_provenance": {
+    "recon": {
+     "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-05-12.csv",
+     "artifact_sha256": "0f172eb368a4e8d1ac405cd86b655749976994017873b42f694c6a0b71cdcb51",
+     "declared_lineage": "merolagani_csv",
+     "declared_source": "kaggle",
+     "ordering": "VERIFIED_CONTRACT_ORDER",
+     "lineage_class": "floorsheet_tape"
+    },
+    "control": {
+     "artifact": "verified/ohlcv/daily/ohlcv_verified_2016.csv",
+     "artifact_sha256": "56e4bf191a6af48920cd51a6e6add5da0f73f45a7e1a3d8790970da125f3c65d",
+     "source_id": "chukul_historydata_2026-11-29",
+     "provenance_ref": "aa16a54864e4f7865d1d57a84762e585b8aa972d497c8d10819cb1f1445448b0:LLBS.json",
+     "tier": "A_VERIFIED_PENDING_RELEASE",
+     "price_basis": "raw",
+     "lineage_class": "chukul_nepse_api"
+    },
+    "srijan": {
+     "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-05-12.csv",
+     "artifact_sha256": "3a1672628699fa2bfb89ecbfe136d1556680d84b12826ee94a13e257dbdc5238",
+     "lineage_class": "sharesansar",
+     "lineage_evidence": "evidence/p159_ohlcv_source_reconciliation_2026-12-01.json"
+    }
+   },
+   "p159_lineage_evidence_sha256": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+   "input_sha256": {
+    "p306_csv": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+    "p307_audit": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+    "p308_fields": "ec5dc221ec4721ce45d7c43e5a04d4717dcd490062a41d4988b6ba1cf6718bc0",
+    "p272_csv": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+    "p301_csv": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+    "p248_ca": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+    "p286_audit": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+    "p159_lineage": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+    "p217_identity": "78d92c65705aa1c4616f139f231aca7746c19071d2df4363f7656d965029cfc8"
+   },
+   "control_provenance_ref": "aa16a54864e4f7865d1d57a84762e585b8aa972d497c8d10819cb1f1445448b0:LLBS.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "blocked_fields": [
+    "high",
+    "volume"
+   ],
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission"
+  },
+  {
+   "request_id": "P309-AR-P266-OHV-2016-06-09-NBL",
+   "gap_id": "P266-OHV-2016-06-09-NBL",
+   "trade_date": "2016-06-09",
+   "symbol": "NBL",
+   "security_id": "517",
+   "status": "PENDING_INDEPENDENT_REVIEW",
+   "approved_by": "",
+   "admitted_records": 0,
+   "proposed_record": {
+    "gap_id": "P266-OHV-2016-06-09-NBL",
+    "symbol": "NBL",
+    "trade_date": "2016-06-09",
+    "security_id": "517",
+    "identity_master_present": true,
+    "fields": {
+     "volume": {
+      "actionable": true,
+      "status": "PROPOSED_PENDING_REVIEW",
+      "proposed_value": "47011",
+      "basis": "SECONDARY_CONSENSUS_REVIEW",
+      "agreeing_sources": [
+       "control+srijan"
+      ],
+      "source_values": {
+       "recon": "47511",
+       "control": "47011",
+       "srijan": "47011"
+      },
+      "ca_flag": "NOT_APPLICABLE"
+     },
+     "open": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "470.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "470.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "low": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "461.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "465.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "turnover": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "proposed_record_sha256": "4cdad1661a8e242b9f294b31330d87e89a6409d8458d57f27790ef52050128c5",
+   "lineage_provenance": {
+    "recon": {
+     "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-06-09.csv",
+     "artifact_sha256": "4300e6278d43f9183dc2d2010ab12bf8aa383556d441da3d3e09cf37103e34f5",
+     "declared_lineage": "merolagani_csv",
+     "declared_source": "kaggle",
+     "ordering": "VERIFIED_CONTRACT_ORDER",
+     "lineage_class": "floorsheet_tape"
+    },
+    "control": {
+     "artifact": "verified/ohlcv/daily/ohlcv_verified_2016.csv",
+     "artifact_sha256": "56e4bf191a6af48920cd51a6e6add5da0f73f45a7e1a3d8790970da125f3c65d",
+     "source_id": "chukul_historydata_2026-11-29",
+     "provenance_ref": "8973ee6ca8b3d18560fa32c4b54acb4993d6501069aec1394f12cf9563b0765a:NBL.json",
+     "tier": "A_VERIFIED_PENDING_RELEASE",
+     "price_basis": "raw",
+     "lineage_class": "chukul_nepse_api"
+    },
+    "srijan": {
+     "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-06-09.csv",
+     "artifact_sha256": "855bf5d436ae32789cfa4e31271956723fa3172bbff3e243a0a04881512f5ecb",
+     "lineage_class": "sharesansar",
+     "lineage_evidence": "evidence/p159_ohlcv_source_reconciliation_2026-12-01.json"
+    }
+   },
+   "p159_lineage_evidence_sha256": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+   "input_sha256": {
+    "p306_csv": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+    "p307_audit": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+    "p308_fields": "ec5dc221ec4721ce45d7c43e5a04d4717dcd490062a41d4988b6ba1cf6718bc0",
+    "p272_csv": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+    "p301_csv": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+    "p248_ca": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+    "p286_audit": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+    "p159_lineage": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+    "p217_identity": "78d92c65705aa1c4616f139f231aca7746c19071d2df4363f7656d965029cfc8"
+   },
+   "control_provenance_ref": "8973ee6ca8b3d18560fa32c4b54acb4993d6501069aec1394f12cf9563b0765a:NBL.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "blocked_fields": [],
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission"
+  },
+  {
+   "request_id": "P309-AR-P266-OHV-2016-07-04-NMB",
+   "gap_id": "P266-OHV-2016-07-04-NMB",
+   "trade_date": "2016-07-04",
+   "symbol": "NMB",
+   "security_id": "238",
+   "status": "PENDING_INDEPENDENT_REVIEW",
+   "approved_by": "",
+   "admitted_records": 0,
+   "proposed_record": {
+    "gap_id": "P266-OHV-2016-07-04-NMB",
+    "symbol": "NMB",
+    "trade_date": "2016-07-04",
+    "security_id": "238",
+    "identity_master_present": true,
+    "fields": {
+     "low": {
+      "actionable": true,
+      "status": "PROPOSED_PENDING_REVIEW",
+      "proposed_value": "789.0",
+      "basis": "SECONDARY_CONSENSUS_REVIEW",
+      "agreeing_sources": [
+       "control+srijan"
+      ],
+      "source_values": {
+       "recon": "587.0",
+       "control": "789.0",
+       "srijan": "789"
+      },
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "open": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "800.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "800.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "790.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "volume": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "21718",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "NOT_APPLICABLE"
+     },
+     "turnover": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "proposed_record_sha256": "accc50bfc8bfa09aa2484aa489f4e3c94de73f8668d121e880ef0d7bc446c7a8",
+   "lineage_provenance": {
+    "recon": {
+     "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-07-04.csv",
+     "artifact_sha256": "18602abee0db61df501f27c0c6a051ba371102a94b9770576d15909e556d5a43",
+     "declared_lineage": "merolagani_csv",
+     "declared_source": "kaggle",
+     "ordering": "VERIFIED_CONTRACT_ORDER",
+     "lineage_class": "floorsheet_tape"
+    },
+    "control": {
+     "artifact": "verified/ohlcv/daily/ohlcv_verified_2016.csv",
+     "artifact_sha256": "56e4bf191a6af48920cd51a6e6add5da0f73f45a7e1a3d8790970da125f3c65d",
+     "source_id": "chukul_historydata_2026-11-29",
+     "provenance_ref": "2cf16bde57606f5e3ab78ed40c2cb4396933223b8ef2100a5bb31cfb21f610b6:NMB.json",
+     "tier": "A_VERIFIED_PENDING_RELEASE",
+     "price_basis": "raw",
+     "lineage_class": "chukul_nepse_api"
+    },
+    "srijan": {
+     "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-07-04.csv",
+     "artifact_sha256": "fedd75c301c17e620a35b7739e2c1b74803e37f6c675b8e7de643ef79706e863",
+     "lineage_class": "sharesansar",
+     "lineage_evidence": "evidence/p159_ohlcv_source_reconciliation_2026-12-01.json"
+    }
+   },
+   "p159_lineage_evidence_sha256": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+   "input_sha256": {
+    "p306_csv": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+    "p307_audit": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+    "p308_fields": "ec5dc221ec4721ce45d7c43e5a04d4717dcd490062a41d4988b6ba1cf6718bc0",
+    "p272_csv": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+    "p301_csv": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+    "p248_ca": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+    "p286_audit": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+    "p159_lineage": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+    "p217_identity": "78d92c65705aa1c4616f139f231aca7746c19071d2df4363f7656d965029cfc8"
+   },
+   "control_provenance_ref": "2cf16bde57606f5e3ab78ed40c2cb4396933223b8ef2100a5bb31cfb21f610b6:NMB.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "blocked_fields": [],
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission"
+  },
+  {
+   "request_id": "P309-AR-P266-OHV-2016-07-25-HIDCL",
+   "gap_id": "P266-OHV-2016-07-25-HIDCL",
+   "trade_date": "2016-07-25",
+   "symbol": "HIDCL",
+   "security_id": "2742",
+   "status": "PENDING_INDEPENDENT_REVIEW",
+   "approved_by": "",
+   "admitted_records": 0,
+   "proposed_record": {
+    "gap_id": "P266-OHV-2016-07-25-HIDCL",
+    "symbol": "HIDCL",
+    "trade_date": "2016-07-25",
+    "security_id": "2742",
+    "identity_master_present": true,
+    "fields": {
+     "volume": {
+      "actionable": true,
+      "status": "PROPOSED_PENDING_REVIEW",
+      "proposed_value": "45118",
+      "basis": "SECONDARY_CONSENSUS_REVIEW",
+      "agreeing_sources": [
+       "control+srijan"
+      ],
+      "source_values": {
+       "recon": "45174",
+       "control": "45118",
+       "srijan": "45118"
+      },
+      "ca_flag": "NOT_APPLICABLE"
+     },
+     "open": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "410.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "432.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "low": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "405.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "430.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "turnover": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "proposed_record_sha256": "eec256e3ab5dec30458e1c7c39f94cba0188e2d7b5a4b812d318e3ec7b9ad887",
+   "lineage_provenance": {
+    "recon": {
+     "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-07-25.csv",
+     "artifact_sha256": "ea66fe66e9a8cd877ffb4173bb6975b433fc5c2cf303e866570e98404875950e",
+     "declared_lineage": "merolagani_csv",
+     "declared_source": "kaggle",
+     "ordering": "VERIFIED_CONTRACT_ORDER",
+     "lineage_class": "floorsheet_tape"
+    },
+    "control": {
+     "artifact": "verified/ohlcv/daily/ohlcv_verified_2016.csv",
+     "artifact_sha256": "56e4bf191a6af48920cd51a6e6add5da0f73f45a7e1a3d8790970da125f3c65d",
+     "source_id": "chukul_historydata_2026-11-29",
+     "provenance_ref": "42b57abb14e1846818ef1dd112a3a2f4de4043c6beb74b5b70a52b60b0d157ad:HIDCL.json",
+     "tier": "A_VERIFIED_PENDING_RELEASE",
+     "price_basis": "raw",
+     "lineage_class": "chukul_nepse_api"
+    },
+    "srijan": {
+     "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-07-25.csv",
+     "artifact_sha256": "c052dbb0efcfd040a6bbb239e778d562283398db8ee7a433d6f63ac426d620af",
+     "lineage_class": "sharesansar",
+     "lineage_evidence": "evidence/p159_ohlcv_source_reconciliation_2026-12-01.json"
+    }
+   },
+   "p159_lineage_evidence_sha256": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+   "input_sha256": {
+    "p306_csv": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+    "p307_audit": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+    "p308_fields": "ec5dc221ec4721ce45d7c43e5a04d4717dcd490062a41d4988b6ba1cf6718bc0",
+    "p272_csv": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+    "p301_csv": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+    "p248_ca": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+    "p286_audit": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+    "p159_lineage": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+    "p217_identity": "78d92c65705aa1c4616f139f231aca7746c19071d2df4363f7656d965029cfc8"
+   },
+   "control_provenance_ref": "42b57abb14e1846818ef1dd112a3a2f4de4043c6beb74b5b70a52b60b0d157ad:HIDCL.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "blocked_fields": [],
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission"
+  },
+  {
+   "request_id": "P309-AR-P266-OHV-2016-11-08-JSLBB",
+   "gap_id": "P266-OHV-2016-11-08-JSLBB",
+   "trade_date": "2016-11-08",
+   "symbol": "JSLBB",
+   "security_id": "695",
+   "status": "PENDING_INDEPENDENT_REVIEW",
+   "approved_by": "",
+   "admitted_records": 0,
+   "proposed_record": {
+    "gap_id": "P266-OHV-2016-11-08-JSLBB",
+    "symbol": "JSLBB",
+    "trade_date": "2016-11-08",
+    "security_id": "695",
+    "identity_master_present": true,
+    "fields": {
+     "volume": {
+      "actionable": false,
+      "status": "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS",
+      "reason": "P306 proposed value contradicts its own consensus verdict",
+      "original_recon_value": "1355",
+      "dissent_detail": "recon=1355|control=1345|srijan=1355"
+     },
+     "open": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "3000.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "3100.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "low": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "2901.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "3060.0",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "turnover": {
+      "actionable": false,
+      "status": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "proposed_value": "",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "source_provenance": "control",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "proposed_record_sha256": "b3f4d0f984e15d8cd4729ff83338bb4b0dc9b90ee0081788d8d9ee837b5054c7",
+   "lineage_provenance": {
+    "recon": {
+     "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-11-08.csv",
+     "artifact_sha256": "ee5fe1083fa82d259548c11c8e86168afacd5ae07e74ed3823674c4093d7ec36",
+     "declared_lineage": "merolagani_csv",
+     "declared_source": "kaggle",
+     "ordering": "VERIFIED_CONTRACT_ORDER",
+     "lineage_class": "floorsheet_tape"
+    },
+    "control": {
+     "artifact": "verified/ohlcv/daily/ohlcv_verified_2016.csv",
+     "artifact_sha256": "56e4bf191a6af48920cd51a6e6add5da0f73f45a7e1a3d8790970da125f3c65d",
+     "source_id": "chukul_historydata_2026-11-29",
+     "provenance_ref": "b92e95b5ac45a2ff3ddfcffe0b16d0f58cc712de2a55261c0613f03e086c6398:JSLBB.json",
+     "tier": "A_VERIFIED_PENDING_RELEASE",
+     "price_basis": "raw",
+     "lineage_class": "chukul_nepse_api"
+    },
+    "srijan": {
+     "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-11-08.csv",
+     "artifact_sha256": "4f6c91b85d9b02882d53e33dbb26018de5ab7a8b3b14c572cb04c6056c1617b6",
+     "lineage_class": "sharesansar",
+     "lineage_evidence": "evidence/p159_ohlcv_source_reconciliation_2026-12-01.json"
+    }
+   },
+   "p159_lineage_evidence_sha256": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+   "input_sha256": {
+    "p306_csv": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+    "p307_audit": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+    "p308_fields": "ec5dc221ec4721ce45d7c43e5a04d4717dcd490062a41d4988b6ba1cf6718bc0",
+    "p272_csv": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+    "p301_csv": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+    "p248_ca": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+    "p286_audit": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+    "p159_lineage": "f3fe4de17f7fca2bdc88c4e7c8e160654a511845a87b1a88d0ce5e660cea8bd0",
+    "p217_identity": "78d92c65705aa1c4616f139f231aca7746c19071d2df4363f7656d965029cfc8"
+   },
+   "control_provenance_ref": "b92e95b5ac45a2ff3ddfcffe0b16d0f58cc712de2a55261c0613f03e086c6398:JSLBB.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "blocked_fields": [
+    "volume"
+   ],
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission"
+  }
+ ]
+}
