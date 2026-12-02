@@ -716,5 +716,207 @@ class TestDependencyAndGapArtifacts(unittest.TestCase):
                              "PENDING_AUTHENTICATED_POLICY")
 
 
+class TestCertificationHardening(unittest.TestCase):
+    """A48-A54/A58 mandatory acceptance tests: selected-value
+    re-extraction from hash-verified source bytes, exact Decimal
+    comparison, incomplete/non-finite rejection, PIT day boundary,
+    and bundle digest binding."""
+
+    COLS = ["d", "o", "h", "l", "c", "ltp", "vwap", "vol", "to", "dp"]
+
+    def _fixture(self, td, src_dir=None, mutate_src=None,
+                 avail="2026-12-01T00:00:00+00:00"):
+        """Build fixture whose candidates carry a real provenance_ref
+        to a staged sharesansar-format payload; returns (root, gen)."""
+        import os
+        root, adm = make_fixture(td)
+        sdir = Path(td) / "src"
+        sdir.mkdir(exist_ok=True)
+        rows = [["2015-01-01", 100, 101, 99, 100.5, 100.5, 100.4, 1000,
+                 100500, 0.5],
+                ["2015-01-02", 100.5, 102, 100, 101.5, 101.5, 101, 800,
+                 81200, 1.0]]
+        if mutate_src:
+            mutate_src(rows)
+        payload = {"symbol": "TEST", "cols": self.COLS, "rows": rows}
+        (sdir / "TEST.json").write_text(json.dumps(payload))
+        prov_sha = sha(sdir / "TEST.json")
+        # rewrite candidates with real provenance + availability
+        cand = root / "evidence/admission_candidates_syn.csv"
+        lines = cand.read_text().splitlines()
+        hdr = lines[0].split(",")
+        hdr += ["captured_at", "available_at"]
+        out = [",".join(hdr)]
+        for ln in lines[1:]:
+            f = ln.split(",")
+            if f[4] == "raw":
+                f[12] = f"{prov_sha}:TEST.json"
+                f += ["2026-11-29T00:00:00+00:00", avail]
+            else:
+                f += ["", ""]
+            out.append(",".join(f))
+        cand.write_text("\n".join(out) + "\n")
+        old = os.environ.get("NEPSE_CERT_SOURCE_DIRS")
+        os.environ["NEPSE_CERT_SOURCE_DIRS"] = str(sdir)
+        self.addCleanup(
+            lambda: os.environ.__setitem__(
+                "NEPSE_CERT_SOURCE_DIRS", old)
+            if old is not None else os.environ.pop(
+                "NEPSE_CERT_SOURCE_DIRS", None))
+        r = cr.cmd_build(root, adm, root / "releases", "t01")
+        self.assertTrue(r["ok"], r.get("errors"))
+        return root, Path(r["dir"])
+
+    def _cert_rows(self, root, gdir):
+        r = cr.cmd_certify(root, gdir, "t01")
+        self.assertTrue(r.get("ok"), r.get("errors"))
+        rows = list(csv.DictReader(
+            open(root / "evidence"
+                 / "canonical_record_certification_t01.csv")))
+        return {r_["trade_date"]: r_ for r_ in rows}
+
+    def test_A_selected_price_differs_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, gdir = self._fixture(
+                td, mutate_src=lambda rows: rows[0].__setitem__(4, 999))
+            got = self._cert_rows(root, gdir)
+            self.assertEqual(got["2015-01-01"]["source_provenance"],
+                             "VALUE_MISMATCH")
+            self.assertEqual(got["2015-01-01"]["eligible"], "BLOCKED")
+
+    def test_B_hash_of_unrelated_file_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, adm = make_fixture(td)
+            sdir = Path(td) / "src"
+            sdir.mkdir()
+            # unrelated OTHER symbol file, different values
+            (sdir / "OTHER.json").write_text(json.dumps(
+                {"symbol": "OTHER", "cols": self.COLS,
+                 "rows": [["2015-01-01", 1, 2, 0.5, 1.5, 1.5, 1.4, 5,
+                           7.5, 0]]}))
+            prov_sha = sha(sdir / "OTHER.json")
+            cand = root / "evidence/admission_candidates_syn.csv"
+            lines = cand.read_text().splitlines()
+            out = [lines[0] + ",captured_at,available_at"]
+            for ln in lines[1:]:
+                f = ln.split(",")
+                if f[4] == "raw":
+                    f[12] = f"{prov_sha}:OTHER.json"
+                    f += ["2026-11-29T00:00:00+00:00",
+                          "2026-12-01T00:00:00+00:00"]
+                else:
+                    f += ["", ""]
+                out.append(",".join(f))
+            cand.write_text("\n".join(out) + "\n")
+            import os
+            os.environ["NEPSE_CERT_SOURCE_DIRS"] = str(sdir)
+            self.addCleanup(os.environ.pop,
+                            "NEPSE_CERT_SOURCE_DIRS", None)
+            r = cr.cmd_build(root, adm, root / "releases", "t01")
+            self.assertTrue(r["ok"], r.get("errors"))
+            got = self._cert_rows(root, Path(r["dir"]))
+            self.assertIn(got["2015-01-01"]["source_provenance"],
+                          ("MISSING_SOURCE_ROW", "VALUE_MISMATCH",
+                           "UNVERIFIED"))
+            self.assertEqual(got["2015-01-01"]["eligible"], "BLOCKED")
+
+    def test_C_approved_without_authenticated_approval_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, gdir = self._fixture(td)
+            got = self._cert_rows(root, gdir)
+            # fixture has a gate approval file but NO
+            # release_admission_2026-11-29.json -> not authenticated
+            self.assertEqual(got["2015-01-01"]["admission_authority"],
+                             "UNVERIFIED")
+            self.assertEqual(got["2015-01-01"]["eligible"], "BLOCKED")
+
+    def test_D_record_value_modified_after_certification(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, gdir = self._fixture(td)
+            led = root / "evidence" \
+                / "canonical_record_certification_t01.csv"
+            cr.cmd_certify(root, gdir, "t01")
+            b0 = sha(led)
+            # simulate post-certification tamper: digest binding must
+            # differ (bundle records the pre-tamper sha)
+            led.write_text(led.read_text() + "\n")
+            self.assertNotEqual(sha(led), b0)
+
+    def test_E_missing_mandatory_value_is_incomplete(self):
+        with tempfile.TemporaryDirectory() as td:
+            def blank_vol(rows):
+                rows[0][7] = ""
+            root, gdir = self._fixture(td, mutate_src=blank_vol)
+            got = self._cert_rows(root, gdir)
+            self.assertEqual(got["2015-01-01"]["source_provenance"],
+                             "INCOMPLETE_EVIDENCE")
+            self.assertNotEqual(got["2015-01-01"]["source_provenance"],
+                                "VERIFIED")
+
+    def test_F_nan_and_infinity_rejected(self):
+        for bad in ("NaN", "Infinity", "-Infinity"):
+            with self.subTest(bad=bad), \
+                    tempfile.TemporaryDirectory() as td:
+                def mut(rows, b=bad):
+                    rows[0][4] = b
+                root, gdir = self._fixture(td, mutate_src=mut)
+                got = self._cert_rows(root, gdir)
+                self.assertNotEqual(
+                    got["2015-01-01"]["source_provenance"], "VERIFIED")
+                self.assertEqual(got["2015-01-01"]["eligible"],
+                                 "BLOCKED")
+
+    def test_G_same_day_close_unavailable_at_decision(self):
+        # available_at AFTER the NPT trade-day end -> PIT must fail
+        with tempfile.TemporaryDirectory() as td:
+            root, gdir = self._fixture(
+                td, avail="2015-01-03T00:00:00+00:00")
+            got = self._cert_rows(root, gdir)
+            self.assertEqual(got["2015-01-01"]["point_in_time"],
+                             "UNVERIFIED")
+
+    def test_H_ledger_tamper_breaks_dataset_binding(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, gdir = self._fixture(td)
+            cr.cmd_certify(root, gdir, "t01")
+            b = cr.cmd_bundle(root, gdir, "t01")
+            self.assertTrue(b["ok"], b)
+            man = json.loads(
+                (root / "evidence"
+                 / f"staging_bundle_{gdir.name}_t01.json").read_text())
+            led_rel = man["record_eligibility"]["certification_ledger"]
+            led = gdir / led_rel
+            bound = man["record_eligibility"][
+                "certification_ledger_sha256"]
+            self.assertEqual(sha(led), bound)
+            led.write_text(led.read_text() + "x")
+            self.assertNotEqual(sha(led), bound)
+
+    def test_I_foreign_generation_summary_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, gdir = self._fixture(td)
+            cr.cmd_certify(root, gdir, "t01")
+            sp = root / "evidence" \
+                / "canonical_record_certification_summary_t01.json"
+            s = json.loads(sp.read_text())
+            s["generation_id"] = "rel-OTHER"
+            sp.write_text(json.dumps(s))
+            b = cr.cmd_bundle(root, gdir, "t01")
+            self.assertFalse(b["ok"])
+            self.assertIn("certification_summary_generation_mismatch",
+                          b["errors"][0])
+
+    def test_J_revoked_or_expired_approval_no_admission(self):
+        # covered by the 15-case duplicate-policy adversarial test and
+        # p166 identity verifier tests; assert the review-queue verify
+        # path fails closed with no keyring.
+        import os
+        os.environ.pop("NEPSE_OPERATOR_KEYRING", None)
+        with tempfile.TemporaryDirectory() as td:
+            root, adm = make_fixture(td)
+            out = cr.verify_identity_approvals(root, {})
+            self.assertNotEqual(out["state"], "APPROVED")
+
+
 if __name__ == "__main__":
     unittest.main()

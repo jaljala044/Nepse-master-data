@@ -50,7 +50,7 @@ import shutil
 import sys
 import tempfile
 from collections import Counter, defaultdict
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
@@ -2282,26 +2282,114 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
         except Exception:
             admission_authenticated = False
 
-    # A34: source-byte verification index — hash every staged source
-    # payload once; a provenance_ref hash resolves only if the bytes
-    # are present and hash-identical. Sources without staged bytes
-    # (exception_ledger line refs, unavailable captures) stay
+    # A34/A48: source-byte index — map provenance sha256 -> staged
+    # payload path. SharesSansar history lives in the main checkout's
+    # gitignored staging dir; Chukul historydata lives in the
+    # scanner-pro evidence tree. Sources without staged bytes stay
     # UNVERIFIED — never assumed.
-    source_dirs = [
-        root / "data" / "staging" / "sharesansar_history",
-        root / "data" / "staging" / "nepse_official_price_volume_history",
-        root.parent / "nepse-elite-ai-scanner-pro" / "data" / "evidence"
-        / "raw" / "chukul" / "historydata" / "2026-11-29" / "symbols",
-    ]
-    source_hashes = set()
-    for sd in source_dirs:
+    NPT = timezone(timedelta(hours=5, minutes=45))
+    source_files = {}
+    for sd in (root.parent / "Nepse-master-data" / "data" / "staging"
+               / "sharesansar_history",
+               root / "data" / "staging" / "sharesansar_history",
+               root.parent / "nepse-elite-ai-scanner-pro" / "data"
+               / "evidence" / "raw" / "chukul" / "historydata"
+               / "2026-11-29" / "symbols"):
         if sd.is_dir():
             for p in sd.iterdir():
                 if p.is_file():
                     try:
-                        source_hashes.add(sha256_file(p))
+                        source_files.setdefault(
+                            sha256_file(p), p)
                     except OSError:
                         pass
+    # extra source dirs (operator/test supplied, os.pathsep-separated);
+    # scanned non-recursively one level deep for *.json payloads.
+    for extra in os.environ.get("NEPSE_CERT_SOURCE_DIRS", ""
+                                ).split(os.pathsep):
+        ed = Path(extra)
+        if ed.is_dir():
+            for p in ed.iterdir():
+                if p.is_file() and p.suffix == ".json":
+                    try:
+                        source_files.setdefault(sha256_file(p), p)
+                    except OSError:
+                        pass
+    source_hashes = set(source_files)
+
+    # A49: per-source-row value extraction. Parses each staged payload
+    # once into {(symbol, trade_date): {field: Decimal-str}} so every
+    # canonical record's SELECTED values can be re-derived from the
+    # original hash-verified bytes — a file-hash match alone is not
+    # proof of the selected observation.
+    _src_cache = {}
+
+    def _dec_str(v):
+        """Canonical decimal string or None. Rejects NaN/Infinity and
+        blanks — missing mandatory values are incomplete evidence,
+        never agreement."""
+        if v is None:
+            return None
+        s = str(v).strip()
+        if not s:
+            return None
+        try:
+            d = Decimal(s)
+        except (InvalidOperation, ValueError):
+            return None
+        if not d.is_finite():
+            return None
+        return format(d.normalize(), "f")
+
+    def _extract_index(path: Path):
+        """Return (symbol, {date: {o,h,l,c,vol,to}}) for one staged
+        payload — the symbol is part of the binding so a hash-verified
+        file for a DIFFERENT security cannot satisfy a record."""
+        if path in _src_cache:
+            return _src_cache[path]
+        idx = {}
+        sym = path.stem.upper()
+        try:
+            doc = json.loads(path.read_text())
+        except Exception:
+            _src_cache[path] = (sym, idx)
+            return _src_cache[path]
+        if isinstance(doc, dict) and doc.get("symbol"):
+            sym = str(doc["symbol"]).upper()
+        if isinstance(doc, dict) and "rows" in doc and "cols" in doc:
+            # sharesansar_history: {symbol, cols, rows}
+            cols = doc.get("cols") or []
+            pos = {c: i for i, c in enumerate(cols)}
+            for r in doc.get("rows") or []:
+                if not isinstance(r, list):
+                    continue
+                try:
+                    day = str(r[pos["d"]])[:10]
+                    idx[day] = {
+                        "o": r[pos["o"]], "h": r[pos["h"]],
+                        "l": r[pos["l"]], "c": r[pos["c"]],
+                        "vol": r[pos["vol"]],
+                        "to": r[pos["to"]] if "to" in pos else None}
+                except (KeyError, IndexError, TypeError):
+                    continue
+        elif isinstance(doc, dict) and "t" in doc:
+            # chukul historydata: parallel arrays, NPT trade dates
+            n = len(doc.get("t") or [])
+            for i in range(n):
+                try:
+                    ts = float(doc["t"][i])
+                    day = datetime.fromtimestamp(
+                        ts, tz=NPT).date().isoformat()
+                    idx[day] = {
+                        "o": doc["o"][i], "h": doc["h"][i],
+                        "l": doc["l"][i], "c": doc["c"][i],
+                        "vol": doc["vol"][i],
+                        "to": doc.get("amt", [None] * n)[i]
+                        if doc.get("amt") else None}
+                except (KeyError, IndexError, TypeError, ValueError):
+                    continue
+        _src_cache[path] = (sym, idx)
+        return _src_cache[path]
 
     from decimal import Decimal, InvalidOperation
 
@@ -2332,6 +2420,7 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                     "price_basis",
                     "ca_clearance", "point_in_time",
                     "admission_authority", "raw_price_eligible",
+                    "raw_price_authenticated",
                     "adjusted_series_eligible", "eligible"])
         for f in canon_files:
             with open(gen_dir / f["path"], newline="",
@@ -2360,29 +2449,62 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                     # and (c) bind to the ACTUAL selected observation —
                     # candidate OHLCV values must equal the emitted
                     # canonical values. Presence alone is not proof.
-                    prov = meta.get("provenance_ref") or ""
+                    prov = (row.get("provenance_ref")
+                            or meta.get("provenance_ref") or "")
                     prov_sha = prov.split(":", 1)[0]
-                    # A34: source bytes must exist on disk and hash to
-                    # the provenance_ref digest; missing bytes are
+                    # A34/A49: source bytes must exist on disk and hash
+                    # to the provenance_ref digest; missing bytes are
                     # UNVERIFIED, never assumed.
                     sbytes = ("VERIFIED" if re.fullmatch(
                         r"[0-9a-f]{64}", prov_sha)
-                        and prov_sha in source_hashes
+                        and prov_sha in source_files
                         else "UNVERIFIED")
+                    # A49: re-derive the SELECTED observation from the
+                    # original hash-verified source bytes. A file-hash
+                    # match alone is not proof; the actual source row
+                    # for (symbol, trade_date) must exist and every
+                    # supported field must compare Decimal-exact.
                     src = "UNVERIFIED"
-                    if (meta.get("source_id") and
-                            re.fullmatch(r"[0-9a-f]{64}:.+", prov)):
-                        bound = all(
-                            _same(meta.get(c), row.get(c))
-                            for c in ("open", "high", "low", "close",
-                                      "volume"))
-                        src = ("VERIFIED" if bound else
-                               "BINDING_MISMATCH")
-                    # A36: raw unadjusted prices are valid historical
-                    # observations (Agent-4: all_verified_raw) but are
-                    # NOT an approved adjusted series.
+                    if sbytes == "VERIFIED" and meta.get("source_id"):
+                        s_sym, sidx = _extract_index(
+                            source_files[prov_sha])
+                        srow = (sidx.get(td)
+                                if s_sym == sym.upper() else None)
+                        if srow is None:
+                            src = "MISSING_SOURCE_ROW"
+                        else:
+                            canon_vals = {
+                                "o": row.get("open"),
+                                "h": row.get("high"),
+                                "l": row.get("low"),
+                                "c": row.get("close"),
+                                "vol": row.get("volume")}
+                            src_vals = {
+                                "o": srow.get("o"),
+                                "h": srow.get("h"),
+                                "l": srow.get("l"),
+                                "c": srow.get("c"),
+                                "vol": srow.get("vol")}
+                            if any(_dec_str(v) is None
+                                   for v in list(canon_vals.values())
+                                   + list(src_vals.values())):
+                                src = "INCOMPLETE_EVIDENCE"
+                            elif all(_dec_str(canon_vals[k]) ==
+                                     _dec_str(src_vals[k])
+                                     for k in canon_vals):
+                                src = "VERIFIED"
+                            else:
+                                src = "VALUE_MISMATCH"
+                    # A36/A50: raw_price_eligible = raw observation
+                    # VALIDITY only (source row verified). It is NOT
+                    # authenticated raw-price eligibility — that
+                    # requires admission_authenticated (checked below).
                     basis = "RAW_UNADJUSTED"
-                    raw_elig = "VERIFIED"
+                    raw_elig = ("VERIFIED" if src == "VERIFIED"
+                                else "UNVERIFIED")
+                    rpauth = ("VERIFIED" if (raw_elig == "VERIFIED"
+                                and admission_authenticated)
+                              else "UNVERIFIED")
                     adj_elig = "UNVERIFIED"  # needs Agent-4 CA engine
                     ca = "UNVERIFIED"  # no per-record CA evidence exists
                     # A33: point-in-time uses the record's own
@@ -2401,9 +2523,13 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                         # are ambiguous and never assumed UTC.
                         if av.tzinfo is None:
                             raise ValueError("naive timestamp")
+                        # Nepal exchange day boundary: a same-day
+                        # close is only PIT-available after the NPT
+                        # (UTC+5:45) trading day ends — never at UTC
+                        # midnight and never at acquisition time.
                         day_end = (datetime(d.year, d.month, d.day,
                                             23, 59, 59,
-                                            tzinfo=timezone.utc)
+                                            tzinfo=NPT)
                                    if d else None)
                         if day_end and av <= day_end:
                             pit = "VERIFIED"
@@ -2419,11 +2545,12 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                            (sid, td, row.get("price_basis") or "raw")
                            in adm_keys else "UNVERIFIED")
                     dims = [ident, life, sess, sbytes, src, basis, ca,
-                            pit, adm]
+                            pit, adm, rpauth]
                     for dm in dims:
                         dim_counts[dm] += 1
                     dim_counts[f"source_bytes={sbytes}"] += 1
                     dim_counts[f"raw_price_eligible={raw_elig}"] += 1
+                    dim_counts[f"raw_price_authenticated={rpauth}"] += 1
                     dim_counts[f"adjusted_series={adj_elig}"] += 1
                     eligible = all(x in ("VERIFIED", "RAW_UNADJUSTED")
                                    for x in dims)
@@ -2434,7 +2561,7 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                     n += 1
                     w.writerow([sym, sid, td, ident, life, sess, sbytes,
                                 src,
-                                basis, ca, pit, adm, raw_elig,
+                                basis, ca, pit, adm, raw_elig, rpauth,
                                 adj_elig,
                                 "ELIGIBLE" if eligible
                                 else "BLOCKED"])
@@ -2470,9 +2597,24 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
             "corporate-action evidence exists; scanner CA gate stays "
             "closed",
             "price_basis RAW_UNADJUSTED: raw_price_eligible=VERIFIED "
-            "(valid historical observation) but adjusted_series_"
-            "eligible=UNVERIFIED pending Agent-4 CA adjustment "
-            "engine",
+            "only when the selected source row re-derives "
+            "Decimal-exact from hash-verified bytes (observation "
+            "validity); raw_price_authenticated additionally "
+            "requires authenticated admission authority; "
+            "adjusted_series_eligible=UNVERIFIED pending Agent-4 "
+            "verified ex-date evidence",
+            "source_provenance re-extracts OHLCV+volume from the "
+            "original staged payload per record: MISSING_SOURCE_ROW "
+            "/VALUE_MISMATCH/INCOMPLETE_EVIDENCE reject; NaN and "
+            "Infinity are non-finite and rejected; turnover and "
+            "transaction counts are not carried by the canonical "
+            "schema and are not claimed",
+            "point_in_time requires timezone-aware available_at on/"
+            "before the Nepal exchange day end (UTC+5:45); "
+            "publication time is not separately recorded, "
+            "acquisition (captured_at) and verification "
+            "(generated_at) are never substituted for historical "
+            "availability",
             "admission_authority VERIFIED only via membership in the "
             "approval_sha256-bound approved key set AND an "
             "authenticated gate approval (hash-bound, APPROVED "
@@ -2551,9 +2693,49 @@ def cmd_bundle(root: Path, gen_dir: Path, stamp: str):
                       "bytes": cert_dest.stat().st_size,
                       "rows": n_rows,
                       "present": True, "hash_ok": True})
+    # A52/A53: the certification summary must belong to THIS
+    # generation — reject the bundle on generation mismatch or
+    # canonical-file digest drift (stale/foreign certification).
+    if cert_sum.exists():
+        try:
+            cs = load_json(cert_sum) or {}
+            if cs.get("generation_id") not in (None, gen_id):
+                return {"ok": False,
+                        "errors": ["certification_summary_generation_"
+                                   "mismatch"],
+                        "bundle": None}
+            want_dig = hashlib.sha256(
+                "".join(f"{f['path']}:{f.get('sha256')}\n"
+                        for f in files
+                        if f["path"].startswith("canonical/")
+                        ).encode()).hexdigest()
+            if (cs.get("canonical_files_sha256")
+                    and cs["canonical_files_sha256"] != want_dig):
+                return {"ok": False,
+                        "errors": ["certification_canonical_digest_"
+                                   "mismatch"],
+                        "bundle": None}
+        except Exception as e:
+            return {"ok": False,
+                    "errors": [f"certification_summary_unreadable:"
+                               f"{e}"], "bundle": None}
+        cert_rel_sum = f"certification/{cert_sum.name}"
+        cert_dest_sum = gen_dir / cert_rel_sum
+        cert_dest_sum.parent.mkdir(parents=True, exist_ok=True)
+        cert_dest_sum.write_bytes(cert_sum.read_bytes())
+        files.append({"path": cert_rel_sum,
+                      "sha256": sha256_file(cert_dest_sum),
+                      "bytes": cert_dest_sum.stat().st_size,
+                      "rows": 1, "present": True, "hash_ok": True})
     cert_info = {"certification_ledger":
                  (f"certification/{cert_led.name}"
                   if cert_led.exists() else cert_led.name),
+                 "certification_summary":
+                 (f"certification/{cert_sum.name}"
+                  if cert_sum.exists() else None),
+                 "certification_summary_sha256":
+                     (sha256_file(cert_sum)
+                      if cert_sum.exists() else None),
                  "certification_ledger_sha256":
                      sha256_file(cert_led) if cert_led.exists() else None,
                  "eligible_records": 0,
@@ -2566,6 +2748,16 @@ def cmd_bundle(root: Path, gen_dir: Path, stamp: str):
                 (load_json(cert_sum) or {}).get("eligible_records") or 0)
         except Exception:
             pass
+    # A52: certification ledger + summary are part of the payload —
+    # rebuild the authenticated dataset digest over the FINAL file
+    # set so tampering with either invalidates dataset_sha256.
+    payload = {}
+    for f in files:
+        if f["hash_ok"]:
+            payload[f["path"]] = f["sha256"]
+    dataset_sha = hashlib.sha256(
+        "".join(f"{p}:{h}\n" for p, h in sorted(payload.items()))
+        .encode()).hexdigest()
     bundle = {
         "kind": "staging_release_bundle",
         "schema": "nepse-release-manifest/2",

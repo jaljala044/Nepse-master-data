@@ -72,12 +72,21 @@
    "pull_request": 42,
    "required": false
   },
+  "pr42_regime_engine_v2": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/agent6_market_regime_engine_summary_v2_2026-12-01.json",
+   "artifact_sha256": "8cf4efd56940d760b5b8a24090ab4c95ecbc1059c7c05b382930abf7ef59bd2d",
+   "head_sha": "79cdc59e328e13e14459ce72877075fbc771a7c0",
+   "note": "research-only market-risk evidence; index-level only, no stock-level promotion",
+   "pull_request": 54,
+   "required": false
+  },
   "pr42_unresolved_field_recovery": {
    "acceptance_status": "delivered",
    "artifact_path": "evidence/agent6_final_integration_2026-12-01.json",
    "artifact_sha256": "e67f69f3d94abde8ea65c7ee7a897f3191a5c6f523819f29291c30d380d05d36",
-   "head_sha": "6d466cd250cf08f00bada61a17da8e0bae7cd6c9",
-   "note": "head refreshed 2026-12-02p: final market intelligence integration \u2014 40,870 eligible keys, sector scoring 35,412 rows, health scored 2,721 rows, manifest v2 2,795 files verified; admitted_records=0",
+   "head_sha": "79cdc59e328e13e14459ce72877075fbc771a7c0",
+   "note": "head refreshed 2026-12-02r: market regime & risk intelligence engine + math acceptance M45-M58",
    "pull_request": 42,
    "required": false
   },
@@ -133,12 +142,30 @@
    "pull_request": 48,
    "required": false
   },
+  "pr48_field_clearance_v2": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p_agent4_field_correction_clearance_v2_2026-12-02.json",
+   "artifact_sha256": "eaa55a1fa664195fc5201b5917a5a15d3855be7c847e5d06d09319bae0b32ffd",
+   "head_sha": "361e23a0f163f8c42905c202de2673a93e47412f",
+   "note": "revised 8,141-field dispositions; input hashes enforced; supersedes v1",
+   "pull_request": 48,
+   "required": false
+  },
+  "pr48_june26_p318_decisions": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p_agent4_june26_inputs/p318_june26_record_decisions_a1_673045ad.json",
+   "artifact_sha256": "7cc259d333ce1bd0f1ee0d0de154d457f2972b1114e0f27f001325688b8a65aa",
+   "head_sha": "361e23a0f163f8c42905c202de2673a93e47412f",
+   "note": "Agent-1 P318 June-26 record decisions vendored via Agent-4; sha256 verified = 7cc259d3...65aa",
+   "pull_request": 48,
+   "required": false
+  },
   "pr48_p163_quarantine": {
    "acceptance_status": "delivered",
-   "artifact_path": "evidence/p_agent4_ca_consolidated_events_2026-12-02.json",
-   "artifact_sha256": "6bd0e03280bf85bbfd10df63870f631cab06d17045e132f62978e60b13ba129b",
-   "head_sha": "24547cd5b8e58f5f77897dffe3c678d8ec8cd890",
-   "note": "head refreshed 2026-12-02p: CA round 2 \u2014 backward adjustment engine, unit normalization, NEPSE-app CA acquisition; 291 price-basis verdicts unchanged (all HOLD, no verified ex-dates); adjustment consumer test 565 bars/208 adjusted",
+   "artifact_path": "evidence/p_agent4_field_correction_clearance_v2_2026-12-02.json",
+   "artifact_sha256": "eaa55a1fa664195fc5201b5917a5a15d3855be7c847e5d06d09319bae0b32ffd",
+   "head_sha": "361e23a0f163f8c42905c202de2673a93e47412f",
+   "note": "head refreshed 2026-12-02r: v2 dispositions 8,141 = 7,749 NO_CA_COVERAGE + 371 CA_EVENT_WINDOW_UNVERIFIED + 21 RAW_COMPARABLE; supersedes 6,517 clearance; 222 restrictions preserved; p318 detail artifacts vendored",
    "pull_request": 48,
    "required": false
   },
@@ -171,10 +198,10 @@
   },
   "pr50_agent7_chronology_reconstruction": {
    "acceptance_status": "delivered",
-   "artifact_path": "evidence/t12_review_handoff.json",
-   "artifact_sha256": "b4d39358424328ceac563b1a35fbe08cdf5e74e6c518e264afc17df4744c0c41",
-   "head_sha": "323b7ddebcd5d5e9ee29bfc4a4b16624f6923629",
-   "note": "head refreshed 2026-12-02p: VERIFIED_TIMESTAMP chronology 207 date-source pairs, June-26 reconciliation 267 FULL_MATCH/92 PARTIAL, t05_oc promotion candidates 70,886 rows pending review; open/close still blocked",
+   "artifact_path": "evidence/t13_security_eligibility_ledger.csv.gz",
+   "artifact_sha256": "4faebe9c9a5a9e7899cb13109b6dce19b5316bd83a34745d7be197c85d324c40",
+   "head_sha": "2aad42866c5258258de834bdbcf7f8677ffdbca7",
+   "note": "head refreshed 2026-12-02r: strict per-security ledger 60,647 rows; 70,886 candidates = 58,779 VERIFIED_OC + 1,813 OC_MISMATCH + 24 NO_REFERENCE + 10,270 pair-restricted; June-26 join 0 contradictions; promotion pending review",
    "pull_request": 50,
    "required": false
   },
@@ -223,6 +250,15 @@
    "pull_request": 53,
    "required": false
   },
+  "pr55_agent1_continuous_ingest": {
+   "acceptance_status": "delivered",
+   "artifact_path": "tools/continuous_ingest.py",
+   "artifact_sha256": "3fd7fcbdf41ccf1ff99ba6ca1f696e5789513ef7f44b50c5e9d84c95fa049f20",
+   "head_sha": "40397bd6f61fd2b6eb43bf210f85607452323dd6",
+   "note": "P319-P321 continuous market-data ingestion producer; versioned acquisition output; research-staging adapter required",
+   "pull_request": 55,
+   "required": false
+  },
   "scanner_contract": {
    "acceptance_status": "accepted_local",
    "artifact_path": "evidence/p254_scanner_data_contract.json",
@@ -232,17 +268,53 @@
    "pull_request": null,
    "required": true
   },
+  "scanner_pro_pr542_agent2": {
+   "acceptance_status": "informational",
+   "artifact_path": "evidence/agent3_pr545_gate_files_manifest.json",
+   "artifact_sha256": "eb236249964c80f9d3b833b545a52fe8de9285f20c9376e547c42b97fba523cc",
+   "head_sha": "05d0058cb5f105dcece92248a7fd9fddb3b5eff1",
+   "note": "Agent-2 V31-V43 acceptance progress; valuation producer auth",
+   "pull_request": 542,
+   "required": false
+  },
   "scanner_pro_pr545_backtest_engine": {
    "acceptance_status": "delivered_unmerged",
    "artifact_path": "evidence/agent3_pr545_gate_files_manifest.json",
    "artifact_sha256": "eb236249964c80f9d3b833b545a52fe8de9285f20c9376e547c42b97fba523cc",
-   "head_sha": "3cd7bcb927f07136ec887243db9efb7e4c666730",
-   "note": "quantitative backtesting engine: canonical_data_admission + historical_segment_eligibility gates vendored read-only under vendor/pr545/; consumer SHA pinned",
+   "head_sha": "74cc692c9f7b8887ee6640a7479e5639d89d8595",
+   "note": "v3 @74cc692c: reconciled order-level ledger, verified-calendar settlement; gate contract unchanged",
    "pull_request": 545,
+   "required": false
+  },
+  "scanner_pro_pr546_agent9_consumer": {
+   "acceptance_status": "delivered_unmerged",
+   "artifact_path": "evidence/agent3_pr545_gate_files_manifest.json",
+   "artifact_sha256": "eb236249964c80f9d3b833b545a52fe8de9285f20c9376e547c42b97fba523cc",
+   "head_sha": "bda0c10d4049e732f5727036d5b9024f5520356d",
+   "note": "staging_release_refresh v2: generation pointer + views + digests + --verify-db + transactional rollback; executed INTEGRATION_PASS on rel-2026-12-02n bundle",
+   "pull_request": 546,
+   "required": false
+  },
+  "scanner_pro_pr547_agent2": {
+   "acceptance_status": "informational",
+   "artifact_path": "evidence/agent3_pr545_gate_files_manifest.json",
+   "artifact_sha256": "eb236249964c80f9d3b833b545a52fe8de9285f20c9376e547c42b97fba523cc",
+   "head_sha": "8e1b5fd0ed923ae760d884a25bbabe2db34e11fe",
+   "note": "Agent-2 timing/identity/tamper authentication V44-V51,V53",
+   "pull_request": 547,
+   "required": false
+  },
+  "scanner_pro_pr549_agent11": {
+   "acceptance_status": "informational",
+   "artifact_path": "evidence/agent3_pr545_gate_files_manifest.json",
+   "artifact_sha256": "eb236249964c80f9d3b833b545a52fe8de9285f20c9376e547c42b97fba523cc",
+   "head_sha": "55cdcc9adcfca239208430c264c0aac92c35c02b",
+   "note": "Agent-11 QA acceptance tracking; exact-head CI recorded",
+   "pull_request": 549,
    "required": false
   }
  },
- "generated_at_utc": "2026-12-02T10:32:00.298538+00:00",
+ "generated_at_utc": "2026-12-02T00:00:00+00:00",
  "kind": "release_dependency_registry",
  "note": "Exact-SHA dependency bindings for canonical release engine. status: delivered=open PR artifact verified by hash; accepted=independently merged/reviewed (none yet); blocked=required but unavailable. Delivered != accepted. artifact_path present in tree => bytes hash-verified at build; absent => remote-pinned SHA only (delivered, not accepted).",
  "registry_note": "updated 2026-12-02o: pr46->673045ad (P318), pr48->bb9b97c9, pr50->d2536fd7; pr53 added. All delivered, none independently accepted.",

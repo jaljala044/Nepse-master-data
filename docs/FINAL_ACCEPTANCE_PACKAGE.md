@@ -21,7 +21,31 @@ delivery message and visible on PR #45.
 | A46 human review | `tools/review_queue.py` individual APPROVE/REJECT/DEFER signing via P154/P166 + keyring | this doc §3 |
 | A47 latest deps | PR #48 `24547cd5`, PR #42 `6d466cd2`, PR #50 `323b7ddb`, scanner-pro PR #545 `3cd7bcb9` vendored/pinned | `release_dependency_registry_2026-12-02.json` (27 deps) |
 
-## 2. Actual counts (certification stamp `2026-12-02p`)
+## 2. Actual counts (certification stamp `2026-12-02q`, hardened A48–A54/A58)
+
+- Canonical records certified: **211,311** (unchanged candidate set)
+- Eligible records: **0**
+- `source_provenance`: **173,997 VERIFIED** — every byte-resolvable
+  record re-derived Decimal-exact OHLCV+volume from the original
+  staged payload (0 mismatches, 0 missing rows); **37,314 UNVERIFIED**
+  (exception_ledger/nepse_official lack staged payloads)
+- `raw_price_eligible` (observation validity): 173,997 VERIFIED /
+  37,314 UNVERIFIED — no longer unconditional
+- `raw_price_authenticated`: **0 VERIFIED** — requires authenticated
+  admission authority (absent)
+- `point_in_time`: **0 VERIFIED** — `available_at` postdates every
+  trade date; NPT (UTC+5:45) day boundary enforced
+- `source_bytes`: 173,997 VERIFIED / 37,314 UNVERIFIED
+- New reject states proven by tests: VALUE_MISMATCH,
+  MISSING_SOURCE_ROW, INCOMPLETE_EVIDENCE, non-finite rejection
+- Bundle now embeds certification ledger AND summary in
+  `dataset_sha256`; `cmd_bundle` rejects foreign-generation or
+  digest-drifted certification summaries
+
+### Prior round counts (stamp `2026-12-02p`, superseded)
+
+- `source_bytes` VERIFIED was 127,777 (chukul only); sharesansar
+  staged bytes now resolved via the main-checkout staging path.
 
 - Canonical records certified: **211,311** (unchanged candidate set)
 - Eligible records: **0** — blocking dims: `ca_clearance`,
@@ -31,6 +55,10 @@ delivery message and visible on PR #45.
 - `source_bytes=VERIFIED`: 127,777 / `UNVERIFIED`: 83,534
 - Authenticated approvals: **0/149** (148 identity + 1 dup policy) —
   `NEPSE_OPERATOR_KEYRING` absent; engine generates none
+- Review categories (`review_categories_latest.json`): A
+  evidence-complete **147**, B missing-bytes 0, C conflicting 0,
+  D unresolved-identity 1, E chronology/CA 0; prioritized first
+  batch = 10 requests with per-request reviewer checklist
 - Scanner-eligible records: **0**; warmup 50/150/200/252: **0**
 - Backtest eligibility: **BLOCKED** (Agent-3 PR #545 gates reject)
 - Readiness: BUILD_PASS ✅ / INTEGRITY_PASS ✅ /
@@ -110,6 +138,34 @@ gate `e6f41480`):
 - Backtest: `validate_and_admit_ohlcv_csv` →
   `admission_allowed=false`; `evaluate_historical_segment` →
   `status=blocked`.
+
+## 5b. Latest producer integrations (2026-12-02r refresh)
+
+- Agent-4 PR #48 `361e23a0`: v2 field-correction dispositions
+  8,141 = 7,749 NO_CA_COVERAGE_FOR_PERIOD + 371
+  CA_EVENT_WINDOW_UNVERIFIED + 21 RAW_COMPARABLE (supersedes the
+  6,517 clearance; 222 earlier restrictions preserved);
+  `p318_june26_record_decisions_a1_673045ad.json` vendored —
+  sha256 verified `7cc259d3…65aa`; certified/rejected field-request
+  artifacts vendored.
+- Agent-7 PR #50 `2aad4286`: strict per-security eligibility ledger
+  `t13_security_eligibility_ledger.csv.gz` (60,647 rows); 70,886
+  candidates = 58,779 VERIFIED_OC + 1,813 OC_MISMATCH + 24
+  NO_REFERENCE + 10,270 pair-restricted; June-26 join: 0
+  contradictions (154 P318 time_order_oc + 205 tape order, 340
+  VERIFIED_OC / 19 RESTRICTED). Promotion still requires review.
+- Agent-1 PR #55 `40397bd6`: P319–P321 continuous ingestion producer
+  + `p318_continuous_handoff` (quarantine evidence transfer; nothing
+  admitted).
+- Agent-6 PR #54 `79cdc59e`: regime/risk engine v2 (research-only,
+  index-level).
+- Scanner-pro: Agent-3 PR #545 `74cc692c` (backtest v3), Agent-9
+  PR #546 `bda0c10d` (consumer v2 — generation pointer, views,
+  digests, transactional rollback), Agent-2 PRs #542/#547,
+  Agent-11 PR #549. Agent-5 latest `p321/floorsheet-broker-
+  intelligence` @ `1c8b76d1` (unchanged; broker-dedup restrictions
+  preserved).
+- Dependency registry: **35 entries**, all artifact hashes verified.
 
 ## 6. Remaining external blockers
 

@@ -44,7 +44,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-QUEUE = "evidence/release_review_queue_2026-12-02o.json"
+QUEUE_GLOB = "release_review_queue_*.json"
 IDENTITY_REQUEST_FILES = [
     "evidence/p165_admission_requests.json",
     "evidence/p169_admission_requests_v2_2026-12-02.json",
@@ -79,8 +79,19 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def load_queue() -> dict:
-    return json.loads((ROOT / QUEUE).read_text())
+def queue_path(explicit: str | None = None) -> Path:
+    """Versioned queue selection: explicit path or newest
+    evidence/release_review_queue_*.json — never a hardcoded stamp."""
+    if explicit:
+        return Path(explicit)
+    cands = sorted((ROOT / "evidence").glob(QUEUE_GLOB))
+    if not cands:
+        raise SystemExit("ERROR: no review queue artifact found")
+    return cands[-1]
+
+
+def load_queue(explicit: str | None = None) -> dict:
+    return json.loads(queue_path(explicit).read_text())
 
 
 def iter_identity_requests():
@@ -101,9 +112,9 @@ def find_request(request_id: str):
     return None, None
 
 
-def cmd_list(_args) -> int:
-    q = load_queue()
-    print(f"queue: {QUEUE}")
+def cmd_list(args) -> int:
+    q = load_queue(getattr(args, "queue", None))
+    print(f"queue: {queue_path(getattr(args, 'queue', None))}")
     print(f"generation: {q.get('generation_id')}  "
           f"admitted_records: {q.get('admitted_records')}")
     for name, sec in q.get("sections", {}).items():
@@ -160,7 +171,7 @@ def cmd_show(args) -> int:
               f"({'present' if appr.exists() else 'absent'})")
         return 0
     # fall back to queue-level entries
-    q = load_queue()
+    q = load_queue(getattr(args, "queue", None))
     for name, sec in q.get("sections", {}).items():
         blob = json.dumps(sec)
         if rid in blob:
@@ -379,9 +390,11 @@ def cmd_keyring_init(args) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("list")
+    p = sub.add_parser("list")
+    p.add_argument("--queue", default=None)
     p = sub.add_parser("show")
     p.add_argument("request_id")
+    p.add_argument("--queue", default=None)
     p = sub.add_parser("sign")
     p.add_argument("--request-id", required=True,
                    help="request id, or __duplicate_policy__")
@@ -396,13 +409,104 @@ def main() -> int:
     p.add_argument("--expires-at", default=None)
     p.add_argument("--force", action="store_true")
     sub.add_parser("verify")
+    sub.add_parser("categorize")
     p = sub.add_parser("keyring-init")
     p.add_argument("--out", required=True)
     p.add_argument("--force", action="store_true")
     args = ap.parse_args()
     return {"list": cmd_list, "show": cmd_show, "sign": cmd_sign,
             "verify": cmd_verify,
-            "keyring-init": cmd_keyring_init}[args.cmd](args)
+            "keyring-init": cmd_keyring_init,
+            "categorize": cmd_categorize}[args.cmd](args)
+
+
+def cmd_categorize(args) -> int:
+    """T03: categorize every identity request for human triage and emit
+    a prioritized first batch (<=10 evidence-complete requests).
+
+    Categories:
+      A evidence-complete   — sha256 evidence present, identity
+                              resolved, no integrity flags
+      B missing source bytes— no sha256-bearing evidence entries
+      C conflicting values  — producer integrity flags present
+      D unresolved identity — no security_id or master row absent
+      E chronology/CA restriction — restrictions or lifecycle-date
+                              semantics needing extra evidence
+      F duplicate-policy    — handled separately (__duplicate_policy__)
+    """
+    import csv as _csv
+    master_syms = set()
+    mp = ROOT / "evidence" / "security_master.csv"
+    if not mp.exists():
+        for cand in (ROOT / "evidence").glob("security_master*.csv"):
+            mp = cand
+            break
+    if mp.exists():
+        with open(mp, newline="", encoding="utf-8-sig") as fh:
+            for r in _csv.DictReader(fh):
+                master_syms.add(r.get("symbol"))
+    cats = {"A": [], "B": [], "C": [], "D": [], "E": []}
+    for req, rel in iter_identity_requests():
+        rid = req.get("request_id")
+        rk = req.get("record_key") or {}
+        ev = req.get("evidence") or []
+        has_sha = any(e.get("sha256") or e.get("document_sha256")
+                      for e in ev)
+        integrity = req.get("_integrity_errors") or []
+        no_sid = not rk.get("security_id")
+        sym_unknown = (rk.get("symbol")
+                       and master_syms and rk["symbol"] not in master_syms)
+        sem = str(req.get("event_semantics") or "").lower()
+        restricted = (bool(req.get("restrictions"))
+                      or any(w in sem for w in
+                             ("corporate", "chronolog", "split",
+                              "dividend", "bonus", "right")))
+        if not ev or not has_sha:
+            cats["B"].append(rid)
+        elif integrity:
+            cats["C"].append(rid)
+        elif no_sid or sym_unknown:
+            cats["D"].append(rid)
+        elif restricted:
+            cats["E"].append(rid)
+        else:
+            cats["A"].append(rid)
+    batch = []
+    for rid in cats["A"][:10]:
+        req, _ = find_request(rid)
+        rk = req.get("record_key") or {}
+        batch.append({
+            "request_id": rid,
+            "symbol": rk.get("symbol"),
+            "field": rk.get("field"),
+            "reviewer_must_verify": [
+                "source document bytes match evidence sha256",
+                "proposed_value matches the cited document",
+                "security_id/symbol binding is correct",
+                "no conflicting observation in evidence",
+                "restrictions acceptable for research use"],
+        })
+    out = {
+        "kind": "human_review_categories",
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "queue": queue_path(getattr(args, "queue", None)).name,
+        "categories": {k: {"count": len(v), "request_ids": v}
+                       for k, v in cats.items()},
+        "duplicate_policy": "category F — sign via "
+                            "--request-id __duplicate_policy__",
+        "prioritized_first_batch": batch,
+        "note": ("categories are triage heuristics; every decision "
+                 "still requires individual human review and an "
+                 "externally-keyed signature. Category A requests "
+                 "are evidence-complete candidates for consideration "
+                 "— NOT pre-approved."),
+        "admitted_records": 0,
+    }
+    op = ROOT / "evidence" / "review_categories_latest.json"
+    op.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+    print(json.dumps({k: len(v) for k, v in cats.items()}))
+    print(f"batch={len(batch)} -> {op}")
+    return 0
 
 
 if __name__ == "__main__":
