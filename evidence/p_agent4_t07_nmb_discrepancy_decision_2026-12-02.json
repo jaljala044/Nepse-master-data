@@ -27,9 +27,10 @@
    },
    "day_context": "all other 27 NMB contracts traded 404.0-417.0; single print ~32% below range",
    "decision": "RETAIN_DAILY_BAR_LOW",
-   "decision_basis": "trade_scope_exclusion",
-   "reasoning": "Floorsheet volume (8963) and turnover (3104379.0) EXACTLY match the official daily bar, proving the contract is a genuine counted exchange transaction, not a phantom row. The NEPSE-published OHLC low (404.0, consistent across chukul/zeuton/srijan/sharesansar - one NEPSE-history lineage) does not admit this print into the low. Interpretation: the print is outside the exchange OHLC scope for that session (e.g. negotiated/busted trade retained in the reported contract feed) while still counted in session totals. No corporate action matches (p224_ca_attribution_register: NO_MATCHING_EVENT_IN_AVAILABLE_DATA). Not a majority vote: decided on volume+turnover inclusion plus OHLC-scope semantics.",
-   "open_items": "broker identities 49/58 HOLD_IDENTITY_UNVERIFIED (p249); no independent 2015 floorsheet lineage on disk to test alternate scope hypothesis"
+   "decision_basis": "trade_scope_inferred",
+   "reasoning": "Floorsheet volume (8963) and turnover (3104379.0) EXACTLY match the official daily bar, proving the contract is a genuine counted exchange transaction, not a phantom row. The NEPSE-published OHLC low (404.0, consistent across chukul/zeuton/srijan/sharesansar - one NEPSE-history lineage) does not admit this print into the low. Interpretation: the print is outside the exchange OHLC scope for that session (e.g. negotiated/busted trade retained in the reported contract feed) while still counted in session totals. No corporate action matches (p224_ca_attribution_register: NO_MATCHING_EVENT_IN_AVAILABLE_DATA). Not a majority vote: decided on volume+turnover inclusion plus OHLC-scope semantics. [REVISED T08: scope-exclusion mechanism is INFERRED \u2014 no exchange rule document or authoritative OHLC-eligibility evidence was acquired; negotiated/busted characterization withdrawn pending primary evidence]",
+   "open_items": "broker identities 49/58 HOLD_IDENTITY_UNVERIFIED (p249); no independent 2015 floorsheet lineage on disk to test alternate scope hypothesis",
+   "scope_exclusion_classification": "INFERRED_UNTIL_INDEPENDENTLY_SUPPORTED"
   },
   {
    "symbol": "NMB",
@@ -53,11 +54,12 @@
    },
    "day_context": "all other 104 NMB contracts traded ~789-800; single print ~26% below range; same broker pair 49<->58 as 2015-11-29 (crossed direction)",
    "decision": "RETAIN_DAILY_BAR_LOW",
-   "decision_basis": "trade_scope_exclusion",
-   "reasoning": "Identical pattern: floorsheet qty 21718 and amount sum 17094639 match official daily bar volume/turnover (srijan reports turnover 17094640, 1-NPR rounding); official low 789.0 stands. Same broker pair recurring across the two dates is consistent with a repeated negotiated/off-OHLC-scope dealing pattern rather than random corruption.",
-   "open_items": "same as above"
+   "decision_basis": "trade_scope_inferred",
+   "reasoning": "Identical pattern: floorsheet qty 21718 and amount sum 17094639 match official daily bar volume/turnover (srijan reports turnover 17094640, 1-NPR rounding); official low 789.0 stands. Same broker pair recurring across the two dates is consistent with a repeated negotiated/off-OHLC-scope dealing pattern rather than random corruption. [REVISED T08: scope-exclusion mechanism is INFERRED \u2014 no exchange rule document or authoritative OHLC-eligibility evidence was acquired; negotiated/busted characterization withdrawn pending primary evidence]",
+   "open_items": "same as above",
+   "scope_exclusion_classification": "INFERRED_UNTIL_INDEPENDENTLY_SUPPORTED"
   }
  ],
  "global_check": "p226_ohlcv_reconciliation.csv flags ONLY these two 'low' mismatches across all symbols/years between floorsheet-reconstructed and verified OHLCV - the phenomenon is isolated, not systemic floorsheet noise",
- "conclusion": "Both discrepancies resolved as OHLC-scope exclusions: canonical daily low remains 404.0 (2015-11-29) and 789.0 (2016-07-04). Floorsheet-derived lows of 274.0/587.0 are real reported contracts outside exchange OHLC scope; they must not be used to 'correct' the daily bar, and the daily bar must not be used to delete the contract records (they remain valid floorsheet evidence for volume/turnover)."
+ "conclusion": "Both discrepancies: anomalous contracts are genuine counted transactions (volume+turnover match) that the official daily low does not reflect. Canonical lows 404.0/789.0 retained on official-bar authority; the EXPLANATION (OHLC-scope exclusion) is INFERRED, not independently verified. No claim of negotiated trading or broker misconduct is made."
 }

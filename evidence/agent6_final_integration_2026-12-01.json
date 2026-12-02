@@ -1,0 +1,41 @@
+{
+ "artifact": "agent6_final_integration",
+ "generated": "2026-12-01",
+ "baseline_commit": "51213c487dd315945ddfd385662942297915e6aa",
+ "T01_eligible_keys": 40870,
+ "T01_conflicted_keys_excluded": 3,
+ "T03_sector_scoring": {
+  "rows": 35412,
+  "file": "agent6_sector_scoring_inputs_2026-12-01.csv",
+  "unavailable": [
+   "volume_expansion",
+   "broker_participation"
+  ]
+ },
+ "T04_health_scored": {
+  "rows": 2721,
+  "file": "agent6_market_health_scored_2026-12-01.csv",
+  "regime_counts": {
+   "UNSCORED_INSUFFICIENT_INPUTS": 208,
+   "SIDEWAYS": 839,
+   "CORRECTION": 343,
+   "MARKDOWN": 483,
+   "DISTRIBUTION": 326,
+   "BULL": 354,
+   "MARKUP": 98,
+   "ACCUMULATION": 70
+  }
+ },
+ "T05_broker": "UNAVAILABLE_NO_EFFECTIVE_MEMBERSHIP",
+ "T06_manifest_v2": {
+  "files": 2795,
+  "verified_ok": 2795,
+  "modified": 0,
+  "missing": 0,
+  "aggregate": "01a50fd4ff83222857b7344d5704f7efc22a0445fbfed577885312a1f8706ab0"
+ },
+ "T07_agent8": "hash-bound partitions in evidence/ + research/; consumer acceptance requires Agent-8 pipeline",
+ "T08_backtest_interface": "agent6_backtest_interface_v1.json",
+ "admitted_records": 0,
+ "production_activation": false
+}

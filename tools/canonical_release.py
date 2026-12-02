@@ -2254,19 +2254,69 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
     adm_keys = set()
     adm_doc = None
     adm_path = root / "evidence" / "release_admission_2026-11-29.json"
+    approval_sha = None
     if adm_path.exists():
         try:
             adm_doc = load_json(adm_path)
+            approval_sha = adm_doc.get("approval_sha256")
             for k in adm_doc.get("keys", []):
                 adm_keys.add(tuple(str(x) for x in k))
         except Exception:
             adm_doc = None
+            approval_sha = None
 
-    def _f(v):
+    # A34: authenticate the admission evidence itself — the approval
+    # artifact must exist, hash to approval_sha256, and carry an
+    # APPROVED decision with a named non-empty reviewer. Anything else
+    # leaves the approved key set unusable (fail closed).
+    admission_authenticated = False
+    gate_path = root / "evidence" / "release_gate_approval.json"
+    if adm_doc and approval_sha and gate_path.exists():
         try:
-            return float(str(v).strip())
-        except (TypeError, ValueError):
+            if (sha256_file(gate_path) == approval_sha and
+                    str(adm_doc.get("decision", "")).upper()
+                    == "APPROVED" and
+                    str((load_json(gate_path) or {}).get(
+                        "reviewer") or "").strip()):
+                admission_authenticated = True
+        except Exception:
+            admission_authenticated = False
+
+    # A34: source-byte verification index — hash every staged source
+    # payload once; a provenance_ref hash resolves only if the bytes
+    # are present and hash-identical. Sources without staged bytes
+    # (exception_ledger line refs, unavailable captures) stay
+    # UNVERIFIED — never assumed.
+    source_dirs = [
+        root / "data" / "staging" / "sharesansar_history",
+        root / "data" / "staging" / "nepse_official_price_volume_history",
+        root.parent / "nepse-elite-ai-scanner-pro" / "data" / "evidence"
+        / "raw" / "chukul" / "historydata" / "2026-11-29" / "symbols",
+    ]
+    source_hashes = set()
+    for sd in source_dirs:
+        if sd.is_dir():
+            for p in sd.iterdir():
+                if p.is_file():
+                    try:
+                        source_hashes.add(sha256_file(p))
+                    except OSError:
+                        pass
+
+    from decimal import Decimal, InvalidOperation
+
+    def _d(v):
+        try:
+            s = str(v).strip()
+            return Decimal(s) if s else None
+        except (InvalidOperation, TypeError, ValueError):
             return None
+
+    def _same(a, b):
+        da, db = _d(a), _d(b)
+        if da is None or db is None:
+            return da is None and db is None
+        return da == db
 
     csv_path = root / "evidence" / \
         f"canonical_record_certification_{stamp}.csv"
@@ -2278,7 +2328,8 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
         w = csv.writer(out)
         w.writerow(["symbol", "security_id", "trade_date",
                     "identity", "lifecycle", "session",
-                    "source_provenance", "price_basis",
+                    "source_bytes", "source_provenance",
+                    "price_basis",
                     "ca_clearance", "point_in_time",
                     "admission_authority", "raw_price_eligible",
                     "adjusted_series_eligible", "eligible"])
@@ -2309,13 +2360,20 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                     # and (c) bind to the ACTUAL selected observation —
                     # candidate OHLCV values must equal the emitted
                     # canonical values. Presence alone is not proof.
+                    prov = meta.get("provenance_ref") or ""
+                    prov_sha = prov.split(":", 1)[0]
+                    # A34: source bytes must exist on disk and hash to
+                    # the provenance_ref digest; missing bytes are
+                    # UNVERIFIED, never assumed.
+                    sbytes = ("VERIFIED" if re.fullmatch(
+                        r"[0-9a-f]{64}", prov_sha)
+                        and prov_sha in source_hashes
+                        else "UNVERIFIED")
                     src = "UNVERIFIED"
                     if (meta.get("source_id") and
-                            re.fullmatch(r"[0-9a-f]{64}:.+",
-                                         meta.get("provenance_ref")
-                                         or "")):
+                            re.fullmatch(r"[0-9a-f]{64}:.+", prov)):
                         bound = all(
-                            _f(meta.get(c)) == _f(row.get(c))
+                            _same(meta.get(c), row.get(c))
                             for c in ("open", "high", "low", "close",
                                       "volume"))
                         src = ("VERIFIED" if bound else
@@ -2339,8 +2397,10 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                     try:
                         av = datetime.fromisoformat(
                             str(avail).replace("Z", "+00:00"))
+                        # strict timezone handling: naive timestamps
+                        # are ambiguous and never assumed UTC.
                         if av.tzinfo is None:
-                            av = av.replace(tzinfo=timezone.utc)
+                            raise ValueError("naive timestamp")
                         day_end = (datetime(d.year, d.month, d.day,
                                             23, 59, 59,
                                             tzinfo=timezone.utc)
@@ -2351,13 +2411,18 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                         pass
                     # A35: admission authority = membership in the
                     # approved key set of the release admission
-                    # artifact (approval_sha256-bound), not construction.
-                    adm = ("VERIFIED" if adm_keys and
+                    # artifact — and that artifact must itself be
+                    # authenticated (approval_sha256-bound gate
+                    # approval with APPROVED decision + reviewer).
+                    adm = ("VERIFIED" if admission_authenticated
+                           and adm_keys and
                            (sid, td, row.get("price_basis") or "raw")
                            in adm_keys else "UNVERIFIED")
-                    dims = [ident, life, sess, src, basis, ca, pit, adm]
+                    dims = [ident, life, sess, sbytes, src, basis, ca,
+                            pit, adm]
                     for dm in dims:
                         dim_counts[dm] += 1
+                    dim_counts[f"source_bytes={sbytes}"] += 1
                     dim_counts[f"raw_price_eligible={raw_elig}"] += 1
                     dim_counts[f"adjusted_series={adj_elig}"] += 1
                     eligible = all(x in ("VERIFIED", "RAW_UNADJUSTED")
@@ -2367,7 +2432,8 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                     if raw_elig == "VERIFIED":
                         raw_ok += 1
                     n += 1
-                    w.writerow([sym, sid, td, ident, life, sess, src,
+                    w.writerow([sym, sid, td, ident, life, sess, sbytes,
+                                src,
                                 basis, ca, pit, adm, raw_elig,
                                 adj_elig,
                                 "ELIGIBLE" if eligible
@@ -2408,9 +2474,19 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
             "eligible=UNVERIFIED pending Agent-4 CA adjustment "
             "engine",
             "admission_authority VERIFIED only via membership in the "
-            "approval_sha256-bound approved key set",
-            "source_provenance VERIFIED only when candidate OHLCV "
-            "values bind exactly to the emitted canonical row",
+            "approval_sha256-bound approved key set AND an "
+            "authenticated gate approval (hash-bound, APPROVED "
+            "decision, named reviewer)",
+            "source_bytes VERIFIED only when the provenance_ref "
+            "sha256 resolves to bytes present in staged source "
+            "payloads; exception_ledger/nepse_official line refs "
+            "without staged payloads remain UNVERIFIED",
+            "OHLCV/volume compared with exact Decimal equality "
+            "(no float rounding); turnover/transaction counts are "
+            "absent from candidate schema and not claimed",
+            "point_in_time rejects naive/invalid timestamps; only "
+            "timezone-aware available_at on/before trade_date end "
+            "counts",
             "eligible requires ALL dimensions; current count reflects "
             "missing CA/PIT evidence, not data defects",
         ],
@@ -2460,7 +2536,24 @@ def cmd_bundle(root: Path, gen_dir: Path, stamp: str):
         f"canonical_record_certification_{stamp}.csv"
     cert_sum = root / "evidence" / \
         f"canonical_record_certification_summary_{stamp}.json"
-    cert_info = {"certification_ledger": cert_led.name,
+    # embed the certification ledger into the payload so consumers
+    # (Agent 9 schema-v2 contract) can verify the record_eligibility
+    # binding against actual bytes, not just a declared hash.
+    if cert_led.exists():
+        cert_rel = f"certification/{cert_led.name}"
+        cert_dest = gen_dir / cert_rel
+        cert_dest.parent.mkdir(parents=True, exist_ok=True)
+        cert_dest.write_bytes(cert_led.read_bytes())
+        n_rows = max(0, len(cert_led.read_text(
+            encoding="utf-8-sig").splitlines()) - 1)
+        files.append({"path": cert_rel,
+                      "sha256": sha256_file(cert_dest),
+                      "bytes": cert_dest.stat().st_size,
+                      "rows": n_rows,
+                      "present": True, "hash_ok": True})
+    cert_info = {"certification_ledger":
+                 (f"certification/{cert_led.name}"
+                  if cert_led.exists() else cert_led.name),
                  "certification_ledger_sha256":
                      sha256_file(cert_led) if cert_led.exists() else None,
                  "eligible_records": 0,
