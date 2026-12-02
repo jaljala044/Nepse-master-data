@@ -1,0 +1,30 @@
+{
+ "artifact": "agent6_market_intelligence_api",
+ "version": "v2",
+ "supersedes": "v1 (math defects M45-M53)",
+ "generated": "2026-12-01",
+ "datasets": {
+  "breadth": "evidence/agent6_breadth_intelligence_v2_2026-12-01.csv",
+  "regime": "evidence/agent6_market_regime_v2_2026-12-01.csv",
+  "sector_rotation": "evidence/agent6_sector_rotation_intelligence_v2_2026-12-01.csv",
+  "risk_dashboard": "evidence/agent6_market_risk_dashboard_v2_2026-12-01.csv",
+  "exposure_rules": "evidence/agent6_market_exposure_rules_v2_2026-12-01.csv"
+ },
+ "v1_datasets_preserved": true,
+ "decision_date_isolation": "filter date <= decision_date; no forward-filled fields; ranks are cross-sectional per date",
+ "confidence_semantics": {
+  "RESEARCH_ONLY_TIER_A_NOT_AGENT8_AUTHENTICATED": "Tier-A verified OHLCV \u2014 research-only, NOT Agent-8 authenticated eligibility",
+  "SECONDARY_INDEX_LINEAGE": "secondary index sources",
+  "UNAVAILABLE": "component absent \u2014 excluded from denominators, never neutral-filled"
+ },
+ "consumer_rejections": [
+  "missing dataset",
+  "date > decision_date",
+  "score outside 0-100",
+  "UNAVAILABLE scored as neutral",
+  "risk LOW with zero available components",
+  "AGGRESSIVE with coverage < 0.75 or UNSCORED inputs"
+ ],
+ "admitted_records": 0,
+ "production_activation": false
+}
