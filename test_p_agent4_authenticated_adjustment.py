@@ -54,16 +54,18 @@ def signed_event(**kw):
 
 
 def rows():
+    base = {"security_id": "1",
+            "available_at": "2024-06-01T00:00:00+00:00"}
     return [
-        {"symbol": "TEST", "trade_date": "2024-06-01",
-         "open": "1000", "high": "1000", "low": "1000", "close": "1000",
-         "provenance_ref": "test-fixture"},
-        {"symbol": "TEST", "trade_date": "2024-06-20",
-         "open": "500", "high": "500", "low": "500", "close": "500",
-         "provenance_ref": "test-fixture"},
-        {"symbol": "TEST", "trade_date": "2024-07-01",
-         "open": "500", "high": "500", "low": "500", "close": "500",
-         "provenance_ref": "test-fixture"},
+        dict(base, symbol="TEST", trade_date="2024-06-01",
+             open="1000", high="1000", low="1000", close="1000",
+             provenance_ref="test-fixture"),
+        dict(base, symbol="TEST", trade_date="2024-06-20",
+             open="500", high="500", low="500", close="500",
+             provenance_ref="test-fixture"),
+        dict(base, symbol="TEST", trade_date="2024-07-01",
+             open="500", high="500", low="500", close="500",
+             provenance_ref="test-fixture"),
         {"symbol": "TEST", "trade_date": "not-a-date",
          "open": "1", "high": "1", "low": "1", "close": "1"},
     ]
@@ -242,11 +244,13 @@ class TestAdjustmentMath(unittest.TestCase):
             ev, keyring=KEYRING, cutoff=datetime(2025, 1, 1,
                                                  tzinfo=timezone.utc))
         self.assertTrue(ok, reasons)
-        self.assertAlmostEqual(norm["factor"], 0.7222222222, 6)
+        self.assertAlmostEqual(float(norm["factor"]), 0.7222222222, 6)
         self.assertEqual(norm["factor_authority"], "THEORETICAL")
 
     def test_factor_authority_exchange_flagged(self):
-        pl = payload(factor_authority="EXCHANGE_VERIFIED")
+        pl = payload(factor_authority="EXCHANGE_VERIFIED",
+                     exchange_evidence={"source_hashes": {
+                         "exch": {"path": SRC, "sha256": SRC_SHA}}})
         ev = {"symbol": "TEST", "event_type": "BONUS",
               "effective_date": "2024-06-16",
               "approval": make_test_approval(pl, KEY)}
@@ -260,7 +264,7 @@ class TestAdjustmentMath(unittest.TestCase):
         out, rep = authenticated_adjust(
             rows(), [signed_event()], decision_cutoff=CUTOFF,
             keyring=KEYRING)
-        self.assertEqual(rep["rows_rejected_bad_dates"], 1)
+        self.assertEqual(rep["rows_rejected"]["bad_dates_or_availability"], 1)
         self.assertTrue(all(r["trade_date"] != "not-a-date" for r in out))
 
     def test_unresolved_boundary_blocks_eligibility(self):
@@ -434,7 +438,7 @@ class TestRound5Acceptance(unittest.TestCase):
             ev, keyring=KEYRING, cutoff=datetime(2025, 1, 1,
                                                  tzinfo=timezone.utc))
         self.assertTrue(ok)
-        self.assertAlmostEqual(norm["factor"], 0.5, 9)
+        self.assertAlmostEqual(float(norm["factor"]), 0.5, 9)
         pl2 = payload(event_type="RIGHTS", quantity_ratio="0.5",
                       subscription_price="100", reference_price="600",
                       factor=round(650 / 900, 10))
@@ -445,8 +449,129 @@ class TestRound5Acceptance(unittest.TestCase):
             ev2, keyring=KEYRING, cutoff=datetime(2025, 1, 1,
                                                   tzinfo=timezone.utc))
         self.assertTrue(ok2)
-        self.assertAlmostEqual(norm2["factor"], 0.7222222222, 6)
+        self.assertAlmostEqual(float(norm2["factor"]), 0.7222222222, 6)
         self.assertEqual(norm2["factor_authority"], "THEORETICAL")
+
+
+class TestRound6Acceptance(unittest.TestCase):
+    """C48-C57 acceptance cases."""
+
+    def _adj(self, evs, rs=None, **kw):
+        return authenticated_adjust(rs if rs is not None else rows(),
+                                    evs, decision_cutoff=CUTOFF,
+                                    keyring=KEYRING, **kw)
+
+    def test_r6_C_row_without_availability_blocked(self):
+        rs = rows()
+        del rs[0]["available_at"]
+        del rs[0]["security_id"]
+        rs[0]["research_use"] = True  # isolate availability gate
+        out, rep = self._adj([signed_event()], rs)
+        dates = {r["trade_date"] for r in out}
+        self.assertNotIn("2024-06-01", dates)
+        self.assertEqual(
+            rep["rows_rejected"]["missing_availability_timestamp"], 1)
+
+    def test_r6_D_symbol_only_without_security_id_blocked(self):
+        rs = rows()
+        for r in rs[:3]:
+            r.pop("security_id", None)
+        out, rep = self._adj([signed_event()], rs)
+        self.assertEqual(rep["rows_adjusted"], 0)
+        self.assertEqual(
+            rep["rows_rejected"]["missing_security_identity"], 3)
+
+    def test_r6_D2_symbol_only_research_label_allowed(self):
+        rs = rows()
+        for r in rs[:3]:
+            r.pop("security_id", None)
+            r["research_use"] = True
+        out, rep = self._adj([signed_event()], rs)
+        self.assertEqual(rep["rows_adjusted"], 1)
+        adj = [r for r in out if "close_raw" in r]
+        self.assertEqual(adj[0]["identity_binding"],
+                         "symbol_only_research")
+
+    def test_r6_E_source_id_without_bytes_blocked(self):
+        rs = rows()
+        rs[0]["source_id"] = "src-1"  # no source_bytes -> blocked
+        out, rep = self._adj([signed_event()], rs)
+        self.assertEqual(
+            rep["rows_rejected"]["source_id_without_verified_bytes"], 1)
+
+    def test_r6_F_unsupported_attestation_version_rejected(self):
+        ev = signed_event()
+        ev["approval"]["attestation"]["attestation_version"] =             "p999ca.v9"
+        ok, reasons, _ = authenticate_event(
+            ev, keyring=KEYRING,
+            cutoff=datetime(2025, 1, 1, tzinfo=timezone.utc))
+        self.assertFalse(ok)
+        self.assertTrue(any("unsupported_attestation_version" in r
+                            for r in reasons))
+
+    def test_r6_G_registry_revoked_signer_rejected(self):
+        reg = {"revoked_key_ids": [KID]}
+        ok, reasons, _ = authenticate_event(
+            signed_event(), keyring=KEYRING,
+            cutoff=datetime(2025, 1, 1, tzinfo=timezone.utc),
+            signer_registry=reg)
+        self.assertFalse(ok)
+        self.assertTrue(any("signer_revoked_by_registry" in r
+                            for r in reasons))
+
+    def test_r6_G2_registry_scope_excludes_symbol(self):
+        reg = {"scopes": {KID: {"symbols": ["OTHER"]}}}
+        ok, reasons, _ = authenticate_event(
+            signed_event(), keyring=KEYRING,
+            cutoff=datetime(2025, 1, 1, tzinfo=timezone.utc),
+            signer_registry=reg)
+        self.assertFalse(ok)
+
+    def test_r6_H_conflicting_approvals_quarantined(self):
+        ev1 = signed_event()
+        ev2 = signed_event()
+        # second approval: same CA identity, different factor (0.6)
+        pl2 = payload(quantity_ratio="1.5", factor=0.4)
+        ev2["approval"] = make_test_approval(pl2, KEY)
+        ev2["quantity_ratio"] = "1.5"
+        ev2["factor"] = 0.4
+        out, rep = self._adj([ev1, ev2])
+        self.assertEqual(rep["rows_adjusted"], 0)
+        self.assertEqual(rep["events_quarantined_conflicting"], 2)
+        self.assertTrue(any(
+            any("conflicting_approvals_quarantined" in x
+                for x in r["reasons"])
+            for r in rep["authentication"]["rejected"]))
+
+    def test_r6_I_exchange_verified_without_evidence_downgraded(self):
+        ev = signed_event(factor_authority="EXCHANGE_VERIFIED")
+        ok, _, norm = authenticate_event(
+            ev, keyring=KEYRING,
+            cutoff=datetime(2025, 1, 1, tzinfo=timezone.utc))
+        self.assertTrue(ok)
+        self.assertEqual(norm["factor_authority"], "THEORETICAL")
+        self.assertIn("downgraded", norm["authority_note"])
+
+    def test_r6_C51_missing_acquired_at_rejected(self):
+        ev = signed_event()
+        ev["approval"]["attestation"]["payload"]["acquired_at"] = None
+        # re-sign since payload changed
+        pl = dict(ev["approval"]["attestation"]["payload"])
+        pl["acquired_at"] = None
+        ev["approval"] = make_test_approval(pl, KEY)
+        ok, reasons, _ = authenticate_event(
+            ev, keyring=KEYRING,
+            cutoff=datetime(2025, 1, 1, tzinfo=timezone.utc))
+        self.assertFalse(ok)
+        self.assertTrue(any("missing_acquisition_timestamp" in r
+                            for r in reasons))
+
+    def test_r6_C56_bad_ohlc_geometry_blocked(self):
+        rs = rows()
+        rs[0]["high"] = "500"  # high < open/close -> invalid geometry
+        out, rep = self._adj([signed_event()], rs)
+        self.assertEqual(rep["rows_rejected"]["invalid_ohlc_geometry"],
+                         1)
 
 
 if __name__ == "__main__":

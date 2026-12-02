@@ -42,7 +42,7 @@ EV = ROOT / "evidence"
 INP = EV / "p_agent4_june26_inputs" / \
     "p318_rejected_field_requests_2026-12-02.json"
 CONSOL = EV / "p_agent4_ca_consolidated_events_2026-12-02.json"
-OUT = EV / "p_agent4_field_correction_clearance_v3_2026-12-02.json"
+OUT = EV / "p_agent4_field_correction_clearance_v4_2026-12-02.json"
 
 EXPECTED_INPUT_SHA256 = \
     "0913a0af571f678a7f1455e61f555d4bdec866719ba4017d3f33fa4509947e8a"
@@ -153,15 +153,32 @@ def main():
         cov = coverage.get(sym)
         sym_fys = set(cov.get("fys", [])) if cov else set()
         era_min = COVERAGE_ERA_MIN_FY
-        # C30-C34 v3: coverage is per-FY, never span-inferred; the app
+        # C30-C34 v4: coverage is per-FY, never span-inferred; the app
         # feed effectively covers FY2076+ — earlier periods are
         # NO_CA_COVERAGE_FOR_PERIOD regardless of symbol presence.
+        # Missing disclosures are UNKNOWN, not absence: a request FY
+        # inside the covered era but absent from the symbol's FY set
+        # is UNRESOLVED_COVERAGE_FOR_PERIOD, never auto-clearance.
         request_in_era = any(f[:4] >= era_min for f in window)
-        symbol_has_era = any(f[:4] >= era_min for f in sym_fys)
+        era_fys = {f for f in sym_fys if f[:4] >= era_min}
+        symbol_has_era = bool(era_fys)
+        window_era_fys = {f for f in window if f[:4] >= era_min}
+        period_covered = bool(window_era_fys & era_fys)
+        in_span_gap = bool(
+            window_era_fys and era_fys
+            and min(f[:4] for f in window_era_fys)
+                >= min(f[:4] for f in era_fys)
+            and max(f[:4] for f in window_era_fys)
+                <= max(f[:4] for f in era_fys))
         if cov is None:
             dec = "NO_CA_COVERAGE"
-        elif not request_in_era or not symbol_has_era:
+        elif not request_in_era or not symbol_has_era \
+                or not period_covered and not in_span_gap:
             dec = "NO_CA_COVERAGE_FOR_PERIOD"
+        elif not period_covered and in_span_gap:
+            # FY2076 & FY2083 covered, FY2080 missing -> unknown, not
+            # absence of corporate actions (acceptance case B)
+            dec = "UNRESOLVED_COVERAGE_FOR_PERIOD"
         else:
             prox = timedelta(days=PROXIMITY_DAYS)
             in_window = []
@@ -194,9 +211,9 @@ def main():
         })
 
     out = {
-        "artifact": "p_agent4_field_correction_clearance_v3",
+        "artifact": "p_agent4_field_correction_clearance_v4",
         "generated": "2026-12-02", "agent": 4, "task": "T02/C30-C34",
-        "supersedes": ["p_agent4_field_correction_clearance_2026-12-02.json","p_agent4_field_correction_clearance_v2_2026-12-02.json"],
+        "supersedes": ["p_agent4_field_correction_clearance_2026-12-02.json","p_agent4_field_correction_clearance_v2_2026-12-02.json","p_agent4_field_correction_clearance_v3_2026-12-02.json"],
         "input_hash_enforced": {
             "rejections_sha256": actual_in,
             "consolidated_sha256": actual_co,

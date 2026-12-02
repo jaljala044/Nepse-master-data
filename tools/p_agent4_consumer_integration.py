@@ -24,7 +24,7 @@ EV = ROOT / "evidence"
 OUT = EV / "p_agent4_consumer_integration_2026-12-02.json"
 BARS = ROOT / "verified/ohlcv/by_symbol/AHL.csv"
 TODAY = date(2026, 12, 2)
-CUTOFF = "2024-12-31T00:00:00+00:00"
+CUTOFF = "2026-12-02T00:00:00+00:00"
 DEMO_KEY = b"agent4-demo-key-not-an-operator-key-0001"
 
 
@@ -54,6 +54,16 @@ def demo_payload(**kw):
 
 def main():
     rows = list(csv.DictReader(open(BARS, newline="", encoding="utf-8-sig")))
+    # v4 row gates: certified adjustment requires availability timestamp
+    # and byte-verified source evidence. The verified bars file IS the
+    # byte-verifiable container of each observation; availability = the
+    # dataset verification stamp (2026-11-29). Rows are copied, never
+    # mutated on disk.
+    bars_sha = sha256_file(BARS)
+    for r in rows:
+        r["available_at"] = "2026-11-29T00:00:00+00:00"
+        r["source_bytes"] = {"path": "verified/ohlcv/by_symbol/AHL.csv",
+                             "sha256": bars_sha}
     keyring = {"k_demo": DEMO_KEY}
     kid = "k_demo"
     # sign with key whose public id matches keyring entry
@@ -88,7 +98,7 @@ def main():
         "blocked_event": {"label": "DECLARED_UNATTESTED_no_approval"},
         "authentication": rep["authentication"],
         "rows_adjusted": rep["rows_adjusted"],
-        "rows_rejected_bad_dates": rep.get("rows_rejected_bad_dates", 0),
+        "rows_rejected": rep.get("rows_rejected", {}),
         "pit_rows_dropped": rep.get("pit_rows_dropped", 0),
         "unresolved_boundaries": rep.get("unresolved_boundaries", []),
         "sample_adjusted_row": adjusted[0] if adjusted else None,
@@ -109,7 +119,7 @@ def main():
         "agent7_price_basis": {
             "may_use": "field clearance RAW_COMPARABLE = raw-vs-raw "
                        "only",
-            "artifact": "evidence/p_agent4_field_correction_clearance_v2_"
+            "artifact": "evidence/p_agent4_field_correction_clearance_v4_"
                         "2026-12-02.json"},
         "agent8_record_certification": {
             "may_use": "hash-bound inputs + operator keyring approvals "
@@ -118,7 +128,7 @@ def main():
                 "june26_clearance": sha256_file(
                     EV / "p_agent4_june26_ca_clearance_2026-12-02.json"),
                 "field_clearance": sha256_file(
-                    EV / "p_agent4_field_correction_clearance_v2_2026-12-02"
+                    EV / "p_agent4_field_correction_clearance_v4_2026-12-02"
                     ".json"),
                 "consolidated_events": sha256_file(
                     EV / "p_agent4_ca_consolidated_events_2026-12-02.json"),
