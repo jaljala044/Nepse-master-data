@@ -1,0 +1,29 @@
+{
+ "task": "P310",
+ "generated": "2026-12-01",
+ "re_run_stages": [
+  "P296 chronology v3",
+  "P306 chronology verify",
+  "P307 skip recovery",
+  "P308 adversarial",
+  "P309 calendar audit"
+ ],
+ "test_results": {
+  "test_p296_chronology": "6/6 PASS",
+  "test_p308_adversarial": "10/10 PASS",
+  "test_p267_gap_ledger": "4/4 PASS",
+  "test_p304_adversarial": "10/10 PASS"
+ },
+ "hosted_ci": "UNVERIFIED \u2014 not independently checked this run",
+ "independent_audit": "self-audit only; external P260-262 reviews absent",
+ "key_reconciliations": {
+  "941_missing": "= 909 pre-2015 out-of-scope + 32 in-scope (31 EMPTY files + 1 reconstructable 2026-07-24)",
+  "172_skips": "= 140 pre-2015 kaggle + 32 in-scope (31 empty + 1 reconstructable)"
+ },
+ "open_close_eligibility": "129600 VERIFIED_CHRONOLOGY rows eligible; rest HOLD pending chronology",
+ "decision": "PARTIAL_RESEARCH_ONLY",
+ "admitted_records": 0,
+ "production_activation": false,
+ "training_eligibility": false,
+ "backtest_eligibility": false
+}

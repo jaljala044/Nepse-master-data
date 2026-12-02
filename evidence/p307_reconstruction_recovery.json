@@ -1,0 +1,16 @@
+{
+ "task": "P307",
+ "generated": "2026-12-01",
+ "ledger_rows": 172,
+ "out_of_scope_2014": 140,
+ "in_scope": 32,
+ "in_scope_reconstructable": [
+  "2026-07-24"
+ ],
+ "in_scope_empty": 31,
+ "finding": "140/172 skips are 2014 dates (pre-2015 scope, kaggle coverage) \u2014 not recon failures; in-scope skips are EMPTY header-only files",
+ "recovered": 0,
+ "unresolved": 32,
+ "excluded": 140,
+ "admitted_records": 0
+}

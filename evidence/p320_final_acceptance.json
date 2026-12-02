@@ -1,0 +1,29 @@
+{
+ "task": "P320",
+ "generated": "2026-12-01",
+ "implementation": "COMPLETE \u2014 p311 checkpoint stats+hash pinning, p317 tests, p318 revalidation, p319 recount",
+ "local_tests": {
+  "test_p317_production_adversarial": "17/17 PASS",
+  "test_p313": "13/13",
+  "test_p308": "10/10",
+  "test_p296": "6/6"
+ },
+ "evidence_independently_verified": "PARTIAL \u2014 p318 spot revalidation 60/60 match; full 2644 re-parse not rerun this session",
+ "hosted_ci": "UNVERIFIED",
+ "release_accepted": false,
+ "open_close_eligible_rows": 127947,
+ "open_close_ineligible_rows": 433671,
+ "unresolved_blockers": [
+  "433671 oc-ineligible rows",
+  "31 empty in-scope sources",
+  "CA ex-dates",
+  "broker mapping",
+  "release signature",
+  "2016-09-04 conflict"
+ ],
+ "decision": "PARTIAL_RESEARCH_ONLY",
+ "admitted_records": 0,
+ "production_activation": false,
+ "training_eligibility": false,
+ "backtest_eligibility": false
+}
