@@ -52,6 +52,17 @@ def main():
             if r.get("instrument_type") == "equity" and r.get("security_id"):
                 symbols.setdefault(r["symbol"], int(r["security_id"]))
 
+    # --symbols-file: JSON list of {"symbol","security_id"} (e.g. P170
+    # ordinary-equity register) — used to expand beyond security_master.
+    if "--symbols-file" in sys.argv:
+        i = sys.argv.index("--symbols-file")
+        reg = json.loads(Path(sys.argv[i + 1]).read_text())
+        rows = reg.get("records", reg) if isinstance(reg, dict) else reg
+        for r in rows:
+            sid = r.get("security_id")
+            if r.get("symbol") and sid:
+                symbols.setdefault(r["symbol"], int(sid))
+
     ledger_path = CAPDIR / "fetch_ledger.jsonl"
     done = set()
     if ledger_path.exists():
