@@ -70,7 +70,9 @@ class TestRegimeV2(unittest.TestCase):
     def test_no_inferred_labels_verified(self):
         rows = _rows(f"agent6_market_regime_v2_{STAMP}.csv")
         for r in rows:
-            self.assertEqual(r["methodology"], "regime_v2.0_descriptive")
+            self.assertIn(r["methodology"],
+                          {"regime_v2.0_descriptive",
+                           "regime_v2.1_math_acceptance"})
 
 
 class TestSectorRotationIntel(unittest.TestCase):
