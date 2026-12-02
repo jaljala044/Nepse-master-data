@@ -107,6 +107,39 @@ class TestDupGroups(unittest.TestCase):
         self.assertEqual(ev, [])
 
 
+class TestNormCode(unittest.TestCase):
+    """v3 fix: kaggle serializes broker/txn ids as floats on ~72
+    dates ("95.0", "2023121305003468.0"); integral decimals normalize,
+    non-numeric codes stay ineligible."""
+
+    def test_integral_decimal_codes_normalized(self):
+        self.assertEqual(m._norm_code("95.0"), "95")
+        self.assertEqual(m._norm_code("19.00"), "19")
+        self.assertEqual(m._norm_code(19.0), "19")
+        self.assertEqual(m._norm_code("2023121305003468.0"),
+                         "2023121305003468")
+
+    def test_non_numeric_and_fractional_preserved(self):
+        self.assertEqual(m._norm_code("D01"), "D01")
+        self.assertEqual(m._norm_code("95.5"), "95.5")
+        self.assertEqual(m._norm_code(""), "")
+        self.assertEqual(m._norm_code(None), "")
+
+    def test_decimal_code_rows_now_eligible(self):
+        t = txn(buyer="58.0", seller="14.0", tno="100.0")
+        # _norm_code is applied at file-parse layer; simulate by
+        # checking the normalized form classifies clean
+        tn = txn(buyer=m._norm_code("58.0"),
+                 seller=m._norm_code("14.0"),
+                 tno=m._norm_code("100.0"))
+        flags, rok, vok, _ = m.classify_row(tn, "verified_open")
+        self.assertTrue(rok and vok)
+        self.assertEqual(tn["buyer"], "58")
+        # and the raw form would have been rejected
+        _, rok2, _, _ = m.classify_row(t, "verified_open")
+        self.assertFalse(rok2)
+
+
 class TestAccumLayout(unittest.TestCase):
     def test_research_and_verified_tiers(self):
         from collections import defaultdict

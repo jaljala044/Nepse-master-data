@@ -66,7 +66,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "evidence"
 STAMP = "2026-12-01"
-METHODOLOGY_VERSION = "p322-v2"
+METHODOLOGY_VERSION = "p322-v3"
 
 DEFAULT_ARCHIVE_ROOT = Path(
     "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data")
@@ -288,6 +288,19 @@ def _list_source_files(archive_root: Path, src: str):
     return out
 
 
+def _norm_code(v):
+    """Normalize broker/txn identifiers: kaggle serializes some dates
+    with float formatting ("95.0", "2023121305003468.0") — strip the
+    decimal tail only when the value is numerically integral.
+    Non-numeric codes (e.g. "D01") are preserved and remain
+    ineligible."""
+    s = str(v or "").strip()
+    dv = dec(s)
+    if dv is not None and dv == dv.to_integral_value():
+        return str(int(dv))
+    return s
+
+
 def _iter_file(src: str, fp: Path, sha: str):
     """Yield normalized txn dicts for one per-date file."""
     if src == "kaggle_floorsheet":
@@ -297,10 +310,10 @@ def _iter_file(src: str, fp: Path, sha: str):
             for r in csv.DictReader(f):
                 yield {
                     "date": fdate,
-                    "tno": (r.get("Transact. No.") or "").strip(),
+                    "tno": _norm_code(r.get("Transact. No.")),
                     "symbol": (r.get("Symbol") or "").strip(),
-                    "buyer": (r.get("Buyer") or "").strip(),
-                    "seller": (r.get("Seller") or "").strip(),
+                    "buyer": _norm_code(r.get("Buyer")),
+                    "seller": _norm_code(r.get("Seller")),
                     "qty": dec(r.get("Quantity")),
                     "rate": dec(r.get("Rate")),
                     "amount": dec(r.get("Amount")),
@@ -313,10 +326,10 @@ def _iter_file(src: str, fp: Path, sha: str):
             for r in csv.DictReader(f):
                 yield {
                     "date": fdate,
-                    "tno": (r.get("contract_no") or "").strip(),
+                    "tno": _norm_code(r.get("contract_no")),
                     "symbol": (r.get("stock_symbol") or "").strip(),
-                    "buyer": (r.get("buyer") or "").strip(),
-                    "seller": (r.get("seller") or "").strip(),
+                    "buyer": _norm_code(r.get("buyer")),
+                    "seller": _norm_code(r.get("seller")),
                     "qty": dec(r.get("quantity")),
                     "rate": dec(r.get("rate")),
                     "amount": dec(r.get("amount")),
@@ -336,10 +349,10 @@ def _iter_file(src: str, fp: Path, sha: str):
                 continue
             yield {
                 "date": fdate,
-                "tno": str(r.get("transaction") or "").strip(),
+                "tno": _norm_code(r.get("transaction")),
                 "symbol": str(r.get("symbol") or "").strip(),
-                "buyer": str(r.get("buyer") or "").strip(),
-                "seller": str(r.get("seller") or "").strip(),
+                "buyer": _norm_code(r.get("buyer")),
+                "seller": _norm_code(r.get("seller")),
                 "qty": dec(r.get("quantity")),
                 "rate": dec(r.get("rate")),
                 "amount": dec(r.get("amount")),

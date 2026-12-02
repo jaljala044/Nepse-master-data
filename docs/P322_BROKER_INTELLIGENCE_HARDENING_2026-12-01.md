@@ -2,9 +2,9 @@
 
 **Status:** research-only · `admitted_records=0` · `production_activation=false`
 **Base:** PR #41 head `1c8b76d1` (P321 preserved byte-identically)
-**Methodology version:** `p322-v2`
+**Methodology version:** `p322-v3`
 **Tool:** `tools/p322_broker_intelligence_hardening.py` (`run` / `validate`)
-**Tests:** `test_p322_broker_intelligence_hardening.py` (22 tests)
+**Tests:** `test_p322_broker_intelligence_hardening.py` (23 tests)
 
 ## What changed vs P321
 
@@ -81,6 +81,13 @@ amount; non-empty **numeric** transaction id; row date == file date;
 calendar status `verified_open` for the file date. Malformed
 identifiers (`TXN_ID_SYNTAX`, `BUYER_CODE_SYNTAX`,
 `SELLER_CODE_SYNTAX`) are rejected, not merely flagged.
+
+**v3 parser fix:** the first full-history run exposed that kaggle
+serializes broker codes and transaction ids as floats on ~72 dates
+(`95.0`, `2023121305003468.0`), silently zeroing those dates'
+eligibility. `_norm_code` strips the decimal tail only for
+numerically-integral values at the file-parse layer; genuinely
+non-numeric codes (e.g. `D01`) are preserved and remain ineligible.
 
 ## T05 — Participation mathematics (defect B05 fixed)
 
