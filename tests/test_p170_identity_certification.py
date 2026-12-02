@@ -57,7 +57,8 @@ class TestHardenedResolver(unittest.TestCase):
     def test_malformed_trade_date_blocked(self):
         d = p170.certified_resolve(ROOT, symbol="NABIL", trade_date="15-06-2018")
         self.assertEqual(d["decision"], "BLOCKED")
-        self.assertIn("malformed_trade_date", d["errors"])
+        self.assertIn(d["errors"][0],
+                      ("malformed_trade_date", "invalid_calendar_date"))
 
     def test_identity_resolution_never_sufficient(self):
         # no trade_date -> IDENTITY_RESOLVED at best, never VERIFIED

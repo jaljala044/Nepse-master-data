@@ -108,9 +108,14 @@ def certified_resolve(root: Path, symbol=None, security_id=None,
     sym = (symbol or "").strip().upper() or None
     sid = str(security_id).strip() if security_id else None
     td = (trade_date or "").strip() or None
-    if td and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", td):
-        return {"decision": "BLOCKED", "symbol": sym,
-                "errors": ["malformed_trade_date"], "admitted_records": 0}
+    if td:
+        try:
+            from datetime import date as _date
+            _date.fromisoformat(td)
+        except ValueError:
+            return {"decision": "BLOCKED", "symbol": sym,
+                    "errors": ["invalid_calendar_date"],
+                    "admitted_records": 0}
 
     id_index = {i["security_id"]: i for i in ident["identities"]}
     sym_index = defaultdict(list)
