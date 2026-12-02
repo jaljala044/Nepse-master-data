@@ -25,7 +25,8 @@ from collections import defaultdict
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-ARC = Path("/Users/mac/Desktop/Nepse Elite V3.01/nepse-master-data")
+ARC = Path(__import__("os").environ.get(
+    "NEPSE_MASTER_DATA_ROOT", Path(__file__).resolve().parents[1]))
 STG = ARC / "data/staging"
 EV = ROOT / "evidence"
 STAMP = "2026-12-01"

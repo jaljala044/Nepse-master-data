@@ -24,8 +24,11 @@ class SharesansarAcquisitionTest(unittest.TestCase):
         self.assertGreater(self.manifest["records_total"], 0)
 
     def test_raw_payloads_hashed(self):
+        # staging dir is gitignored/local-only — verify hashes when present
         raw = Path("/Users/mac/Desktop/Nepse Elite V3.01/"
                    "nepse-master-data/data/staging/sharesansar_index_history")
+        if not raw.exists():
+            self.skipTest("local staging archive not present")
         files = list(raw.glob("idx*_*.json"))
         self.assertGreater(len(files), 50)
         for f in files[:10]:

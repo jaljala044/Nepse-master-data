@@ -19,7 +19,8 @@ from collections import defaultdict
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-ARC = Path("/Users/mac/Desktop/Nepse Elite V3.01/nepse-master-data")
+ARC = Path(__import__("os").environ.get(
+    "NEPSE_MASTER_DATA_ROOT", Path(__file__).resolve().parents[1]))
 EV = ROOT / "evidence"
 RAW = ARC / "data/staging/sharesansar_index_history"
 STAMP = "2026-12-01"
