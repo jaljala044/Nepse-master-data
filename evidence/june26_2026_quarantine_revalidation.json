@@ -1,0 +1,24 @@
+{
+ "admitted_records": 0,
+ "calendar_evidence": "calendar/trading_calendar.csv (NEPSE_OFFICIAL_PRICE_VOLUME_HISTORY, 359 securities, sha256 0b38d92f353cbac3c158165f7e4ab07888fb4a465063f40332c3eb0bce81b796)",
+ "generated_at_utc": "2026-12-02T00:00:00+00:00",
+ "interpretation": "session-level quarantine is a conservative false-positive risk: flag was per-symbol repeated-adjacent suspicion, applied to ALL rows of the date including independent official-source bars; requires record-level revalidation, not blanket promotion or blanket rejection",
+ "kind": "june26_2026_quarantine_revalidation_handoff",
+ "ledger": "evidence/june26_2026_quarantine_revalidation.csv",
+ "quarantine_origin": "admission_evidence_repeats_2026-11-29.csv flags 354 (symbol,date) pairs on this date from scanner-pro artifact repeated_adjacent_ohlcv_candidates.csv (run 14985599288); every candidate row then assigned D_QUARANTINED via repeats_quarantine_match + quarantine_scope_independent_acceptance_required",
+ "records": 633,
+ "repeats_flags": 354,
+ "required_revalidation": [
+  "compare each official today-price bar vs adjacent sessions for genuine repetition vs legitimate unchanged prices",
+  "verify sharesansar 274 rows independently (same NEPSE-history lineage - not independent corroboration)",
+  "confirm no timestamp/execution-order ambiguity (Agent7: chronology UNAVAILABLE)",
+  "submit field-level eligibility per t04_field_eligibility gates before any admission request"
+ ],
+ "session": "2026-06-26",
+ "session_status": "verified_open",
+ "target": "agent1/p316-p317 quarantine-resolution workflow",
+ "tier_assignments_2026_06_26": {
+  "nepse_official": "359 D_QUARANTINED",
+  "sharesansar_history": "unassigned/absent"
+ }
+}

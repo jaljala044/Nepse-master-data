@@ -506,6 +506,49 @@ class TestP166IdentityApprovals(unittest.TestCase):
                                 for e in res2["errors"]),
                             res2["errors"])
 
+    def test_duplicate_policy_fail_closed_and_bound(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "evidence").mkdir(parents=True)
+            req = root / ("evidence/duplicate_resolution_policy_request_"
+                          "2026-12-02k.json")
+            req.write_text(json.dumps({"kind":
+                                       "duplicate_resolution_policy"}))
+            want = hashlib.sha256(req.read_bytes()).hexdigest()
+            good = {"kind": "duplicate_admission_policy",
+                    "decision": "APPROVED", "request_sha256": want,
+                    "reviewer": "chatgpt_work",
+                    "decided_at": "2026-12-02T00:00:00+00:00",
+                    "rationale": "count once, preserve provenance",
+                    "policy": "count_once_keep_provenance"}
+            appr = root / "evidence/duplicate_admission_policy_approval.json"
+            appr.write_text(json.dumps(good))
+            self.assertEqual(cr.verify_duplicate_policy(root)["state"],
+                             "APPROVED")
+            for bad, frag in (
+                ({"decision": "APPROVED"}, "kind_mismatch"),
+                ({**good, "kind": "identity_record_approval"},
+                 "kind_mismatch"),
+                ({**good, "decision": "REJECTED"}, "not_approved"),
+                ({**good, "request_sha256": "0" * 64}, "sha256_mismatch"),
+                ({**good, "reviewer": "agent8"}, "unauthorized_reviewer"),
+                ({**good, "decided_at": "2030-01-01T00:00:00+00:00"},
+                 "in_future"),
+                ({**good, "decided_at": "not-a-date"},
+                 "decided_at_invalid"),
+                ({**good, "rationale": ""}, "missing_rationale"),
+            ):
+                appr.write_text(json.dumps(bad))
+                res = cr.verify_duplicate_policy(root)
+                self.assertEqual(res["state"],
+                                 "PENDING_AUTHENTICATED_POLICY")
+                self.assertTrue(any(frag in e for e in res["errors"]),
+                                res)
+            appr.unlink()
+            self.assertEqual(cr.verify_duplicate_policy(root)["state"],
+                             "PENDING_AUTHENTICATED_POLICY")
+
     def test_p168_requests_route_through_same_workflow(self):
         """T05: P168 restricted requests are evaluated by the same
         P166 verifier — blocked without signed approvals, counted
@@ -514,7 +557,7 @@ class TestP166IdentityApprovals(unittest.TestCase):
             root, _ = make_fixture(td)
             (root / "evidence/p165_admission_requests.json"
              ).write_text(json.dumps({"requests": []}))
-            (root / "evidence/p168_admission_requests_2026-12-02.json"
+            (root / "evidence/p169_admission_requests_v2_2026-12-02.json"
              ).write_text(json.dumps({"requests": [{
                  "request_id": "p168-x", "kind":
                  "security_identity_admission_request",

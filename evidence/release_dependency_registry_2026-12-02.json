@@ -27,6 +27,15 @@
    "pull_request": 37,
    "required": false
   },
+  "pr38_p164_listing_isin_review": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p164_listing_isin_review_2026-12-01.json",
+   "artifact_sha256": "31a93aa67483922905111e9e803a1546be34e5854b0cd367a2b8420863a14d24",
+   "head_sha": "dec0762b8690bb4db75fa33a2e6e172fbd2b08b3",
+   "note": "Agent3 P164 primary-source listing/ISIN review; artifact not vendored (reference only)",
+   "pull_request": 38,
+   "required": false
+  },
   "pr39_correction_pipeline_integrity": {
    "acceptance_status": "delivered",
    "artifact_path": "tools/p312_correction_integrity.py",
@@ -57,9 +66,9 @@
   "pr42_unresolved_field_recovery": {
    "acceptance_status": "delivered",
    "artifact_path": "tools/agent6_unresolved_field_recovery.py",
-   "artifact_sha256": "0bab8e21e3a4fce511e6fa95251151976c68bea0889bd01a72508a89cdcab008",
-   "head_sha": "1df83bd7b001366ae671e060efeeb533fc5b6647",
-   "note": "unresolved field recovery (head refreshed 2026-12-02; artifact bytes unchanged)",
+   "artifact_sha256": "4aa910488743987f774d6faf3f418aefe41574ae12646d2e3ab9c1770be852aa",
+   "head_sha": "a82bac41444d8af9dfa17c9fdec5271198340ee1",
+   "note": "unresolved field recovery (head+artifact refreshed 2026-12-02n; differs from pr40 artifact)",
    "pull_request": 42,
    "required": false
   },
@@ -85,8 +94,8 @@
    "acceptance_status": "delivered",
    "artifact_path": "evidence/p315_recovery_candidates_2026-12-01.csv",
    "artifact_sha256": "7119c2a6d1e6d8add71d46672fa86214e26b120042fbbdb5e64de7b71b2e29de",
-   "head_sha": "c12b383ce1f55852248bb86e2cdbcec28dc5fc79",
-   "note": "P315 field-level recovery candidates (35527 records, CANDIDATE_CONSENSUS/UNRESOLVED_SINGLE_SOURCE; admitted_records=0 - reconciliation only, not admitted)",
+   "head_sha": "03dd415ee6dab5661a5b2bece618caa26e8f5b5d",
+   "note": "P315/P316/P317 acquisition+quarantine resolution (head refreshed 2026-12-02n; p315 artifact bytes unchanged)",
    "pull_request": 46,
    "required": false
   },
@@ -126,6 +135,33 @@
    "pull_request": 49,
    "required": true
   },
+  "pr50_agent7_chronology_reconstruction": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/t07_eligibility_gate_results.json",
+   "artifact_sha256": "41e482b5cb0ad63ba53931fbb7cd29507fb1d8005e11b7aa1731df85f94dbac6",
+   "head_sha": "b177fafb502cfb0f79e9d32912e687d28c713093",
+   "note": "Agent7 P213/T05-T07 chronology+reconstruction; FAIL_CLOSED gate, oc unresolved; 15,424 incremental rows evaluated, 0 admitted",
+   "pull_request": 50,
+   "required": false
+  },
+  "pr51_p169_lifecycle_recovery": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p169_admission_requests_v2_2026-12-02.json",
+   "artifact_sha256": "0ae001fbc5ae966acf4f0d3cf1043dab99da0da86ab3faffb3f8271f77836ddc",
+   "head_sha": "5dd83d47f2a9e8eb03de9aedc8e17a8694950c9a",
+   "note": "P169 lifecycle recovery; supersedes p168 request contract (same 118 ids, p169.v1 + evidence_sha256)",
+   "pull_request": 51,
+   "required": false
+  },
+  "pr52_p170_identity_certification": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p170_instrument_classification_2026-12-02.json",
+   "artifact_sha256": "24c97d688e9d67fcb05fbeb6e1728425a5c087b01243c19d8b6a2682ac86ebaa",
+   "head_sha": "ca3ea601cb18c28f8a53e3558ce43fce2ab5e45e",
+   "note": "P170 hardened identity certification; supersedes p169/p168 classification (0 unclassified); agent8 integration cases all BLOCKED_APPROVAL",
+   "pull_request": 52,
+   "required": false
+  },
   "scanner_contract": {
    "acceptance_status": "accepted_local",
    "artifact_path": "evidence/p254_scanner_data_contract.json",
@@ -139,5 +175,6 @@
  "generated_at_utc": "2026-12-02T00:00:00+00:00",
  "kind": "release_dependency_registry",
  "note": "Exact-SHA dependency bindings for canonical release engine. status: delivered=open PR artifact verified by hash; accepted=independently merged/reviewed (none yet); blocked=required but unavailable. Delivered != accepted. artifact_path present in tree => bytes hash-verified at build; absent => remote-pinned SHA only (delivered, not accepted).",
+ "registry_note": "updated 2026-12-02n: pr38/50/51/52 added; pr42 artifact+head refreshed; pr46 head refreshed (P316/P317). All delivered, none independently accepted.",
  "schema_version": 1
 }

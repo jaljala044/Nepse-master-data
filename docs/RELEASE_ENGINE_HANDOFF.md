@@ -58,7 +58,7 @@ python3 tools/canonical_release.py --root . rehearsal
   keyring via `NEPSE_OPERATOR_KEYRING`). Unsigned approvals are rejected
   even with all metadata fields present; absent keyring →
   `KEY_UNAVAILABLE`. No approvals exist → `BLOCKED_APPROVAL`.
-- Dependencies: registry binds PR #35–#47 to full 40-char SHAs +
+- Dependencies: registry binds PRs #35–#52 to full 40-char SHAs +
   artifact SHA-256s. Required deps must be locally byte-verifiable;
   delivered != accepted.
 - Dataset partitions carry `admission_state`: `APPROVED` reserved for

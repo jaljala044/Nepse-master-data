@@ -290,9 +290,21 @@ def verify_dependencies(root: Path):
 IDENTITY_APPROVAL_KIND = "identity_record_approval"
 IDENTITY_APPROVALS_DIR = "evidence/identity_record_approvals"
 P165_REQUESTS = "evidence/p165_admission_requests.json"
-P168_REQUESTS = "evidence/p168_admission_requests_2026-12-02.json"
-P168_CLASSIFICATION = ("evidence/p168_instrument_classification_"
+# T03: P169 (PR #51) supersedes P168 (PR #49) request/classification
+# contracts — same 118 request_ids updated to p169.v1 with
+# evidence_sha256 bindings; evaluated once, never double-counted.
+P169_REQUESTS = "evidence/p169_admission_requests_v2_2026-12-02.json"
+P169_CLASSIFICATION = ("evidence/p169_instrument_classification_"
                        "2026-12-02.json")
+# T03: P170 (PR #52) supersedes P169/P168 classification — same 490
+# ordinary-equity set, all 25 previously-unclassified now resolved
+# (promoter_share 290). Requests remain the p169.v1 set; no p170
+# request contract exists, so nothing is double-counted.
+P170_CLASSIFICATION = ("evidence/p170_instrument_classification_"
+                       "2026-12-02.json")
+P170_REQUESTS = None  # no p170 request artifact delivered
+P168_REQUESTS = P169_REQUESTS  # backwards-compatible alias
+CLASSIFICATION_CANDIDATES = (P170_CLASSIFICATION, P169_CLASSIFICATION)
 # Operator keyring path (outside the repo; P156 loader refuses
 # in-repo keyrings). Unsigned approvals can never verify.
 KEYRING_ENV = "NEPSE_OPERATOR_KEYRING"
@@ -891,6 +903,13 @@ def cmd_build(root: Path, admission: Path, out_root: Path,
 
     # T08: duplicate reconciliation over the held ledger
     dup_report = reconcile_duplicates(held_path)
+    dup_policy = verify_duplicate_policy(root)
+    dup_report["resolution_policy"]["verification"] = dup_policy
+    if dup_policy["state"] == "APPROVED":
+        dup_report["resolution_policy"]["state"] = "APPROVED"
+        dup_report["resolution_policy"]["dedup_applied"] = True
+        dup_report["resolution_policy"]["approved_policy"] = \
+            dup_policy.get("policy")
     (stage / "held" / "duplicate_reconciliation.json").write_text(
         json.dumps(dup_report, indent=1, sort_keys=True) + "\n")
 
@@ -944,14 +963,16 @@ def cmd_build(root: Path, admission: Path, out_root: Path,
     # reference evidence only; the tradable universe is unchanged
     # until authenticated admission.
     instrument_classification = None
-    p168c = root / P168_CLASSIFICATION
-    if p168c.exists():
+    p168c = next((root / p for p in CLASSIFICATION_CANDIDATES
+                  if (root / p).exists()), None)
+    if p168c is not None:
         try:
             cdoc = load_json(p168c)
             instrument_classification = {
                 "artifact": p168c.name,
                 "sha256": sha256_file(p168c),
-                "methodology_version": cdoc.get("methodology_version"),
+                "methodology_version": cdoc.get("methodology_version")
+                or cdoc.get("classification_version"),
                 "counts": cdoc.get("counts"),
                 "ordinary_equity_candidates":
                     (cdoc.get("counts") or {}).get("ordinary_equity"),
@@ -1686,6 +1707,63 @@ def cmd_acceptance(root: Path, gen_dir: Path, stamp: str):
             "coverage_ledger": str(led)}
 
 
+DUP_POLICY_KIND = "duplicate_admission_policy"
+DUP_POLICY_REQUEST = ("evidence/duplicate_resolution_policy_request_"
+                      "2026-12-02k.json")
+DUP_POLICY_APPROVAL = "evidence/duplicate_admission_policy_approval.json"
+
+
+def verify_duplicate_policy(root: Path):
+    """T04: authenticated verification path for the duplicate-counting
+    policy. Requires a human approval artifact bound by SHA-256 to the
+    policy request file, non-generator reviewer, sane timestamp.
+    Fail-closed: absent/forged/stale -> PENDING_AUTHENTICATED_POLICY.
+    Never generates or verifies real signatures itself — the approval
+    artifact IS the authenticated act (same trust model as the
+    release-gate approval)."""
+    out = {"state": "PENDING_AUTHENTICATED_POLICY", "errors": []}
+    req_path = Path(root) / DUP_POLICY_REQUEST
+    appr_path = Path(root) / DUP_POLICY_APPROVAL
+    if not appr_path.exists():
+        out["errors"].append("policy_approval_absent")
+        return out
+    try:
+        appr = load_json(appr_path)
+    except Exception as e:
+        out["errors"].append(f"policy_approval_unreadable:{e}")
+        return out
+    if appr.get("kind") != DUP_POLICY_KIND:
+        out["errors"].append("policy_kind_mismatch")
+    if appr.get("decision") != "APPROVED":
+        out["errors"].append("decision_not_approved")
+    if req_path.exists():
+        want = sha256_file(req_path)
+        if appr.get("request_sha256") != want:
+            out["errors"].append("request_sha256_mismatch_stale")
+    else:
+        out["errors"].append("policy_request_absent")
+    reviewer = str(appr.get("reviewer") or "").strip().lower()
+    if not reviewer:
+        out["errors"].append("missing_reviewer")
+    elif reviewer in ("agent8", "devin", "self", "system",
+                      "p166_pipeline"):
+        out["errors"].append("unauthorized_reviewer_self_approval")
+    try:
+        decided = datetime.fromisoformat(str(appr.get("decided_at")))
+        if decided.utcoffset() is None:
+            out["errors"].append("decided_at_missing_timezone")
+        elif decided > datetime.now(timezone.utc):
+            out["errors"].append("decided_at_in_future")
+    except (TypeError, ValueError):
+        out["errors"].append("decided_at_invalid")
+    if not str(appr.get("rationale") or "").strip():
+        out["errors"].append("missing_rationale")
+    if not out["errors"]:
+        out["state"] = "APPROVED"
+        out["policy"] = appr.get("policy") or appr.get("rule")
+    return out
+
+
 def cmd_coverage_gaps(root: Path, gen_dir: Path, stamp: str):
     """T04: exact missing security-date gap lists for Agent 1.
 
@@ -2005,6 +2083,127 @@ def cmd_decision_coverage(root: Path, gen_dir: Path, stamp: str):
     return summary
 
 
+def cmd_certify(root: Path, gen_dir: Path, stamp: str):
+    """T02: record-level evidence eligibility for every canonical
+    OHLCV record. Each record is certified across seven dimensions
+    using existing evidence only — missing evidence is reported
+    UNVERIFIED, never assumed."""
+    errors, man = verify_release(gen_dir)
+    if errors:
+        return {"ok": False, "errors": errors}
+    cal, master = load_reference(root)
+    open_dates = {d for d, s in cal.items() if s in CALENDAR_OPEN}
+    canon_files = [f for f in man.get("files", [])
+                   if f["path"].startswith("canonical/")]
+
+    # first-occurrence candidate provenance (same order as build)
+    cand_meta = {}
+    for path in sorted((root / "evidence")
+                       .glob("admission_candidates_*.csv")):
+        with open(path, newline="", encoding="utf-8-sig") as f:
+            for row in csv.DictReader(f):
+                k = (row.get("security_id"), row.get("trade_date"),
+                     row.get("price_basis") or "raw")
+                if k not in cand_meta:
+                    cand_meta[k] = row
+
+    csv_path = root / "evidence" / \
+        f"canonical_record_certification_{stamp}.csv"
+    dim_counts = Counter()
+    n = 0
+    sym_ok = Counter()
+    with open(csv_path, "w", newline="") as out:
+        w = csv.writer(out)
+        w.writerow(["symbol", "security_id", "trade_date",
+                    "identity", "lifecycle", "session",
+                    "source_provenance", "price_basis",
+                    "ca_clearance", "point_in_time",
+                    "admission_authority", "eligible"])
+        for f in canon_files:
+            with open(gen_dir / f["path"], newline="",
+                      errors="replace") as fh:
+                for row in csv.DictReader(fh):
+                    sym = row["symbol"]
+                    sid = row["security_id"]
+                    td = row["trade_date"]
+                    d = parse_date(td)
+                    m = master.get((sid, sym), {})
+                    # identity: master row with ISIN + instrument type
+                    ident = "VERIFIED" if (m.get("isin") and
+                            m.get("instrument_type")) else "UNVERIFIED"
+                    # lifecycle: effective-dated window covers date
+                    vf = parse_date(m.get("lifecycle_valid_from")) or \
+                        parse_date(m.get("first_executed_trade_date"))
+                    vt = parse_date(m.get("lifecycle_valid_to"))
+                    life = ("VERIFIED" if vf and d >= vf and
+                            (not vt or d <= vt) else "UNVERIFIED")
+                    sess = ("VERIFIED" if td in open_dates
+                            else "UNVERIFIED")
+                    meta = cand_meta.get(
+                        (sid, td, row.get("price_basis") or "raw"), {})
+                    src = ("VERIFIED" if meta.get("source_id") and
+                           meta.get("provenance_ref") else "UNVERIFIED")
+                    basis = "RAW_UNADJUSTED"
+                    ca = "UNVERIFIED"  # no per-record CA evidence exists
+                    # point-in-time: evidence must predate decision
+                    pit = "UNVERIFIED"
+                    avail = meta.get("available_at") or \
+                        meta.get("captured_at") or ""
+                    try:
+                        av = datetime.fromisoformat(
+                            str(avail).replace("Z", "+00:00"))
+                        if av.tzinfo is None:
+                            av = av.replace(tzinfo=timezone.utc)
+                        if av <= datetime.now(timezone.utc):
+                            pit = "VERIFIED"
+                    except (TypeError, ValueError):
+                        pass
+                    adm = "VERIFIED"  # canonical rows are admitted by
+                                      # construction (frozen digests)
+                    dims = [ident, life, sess, src, basis, ca, pit, adm]
+                    for dm in dims:
+                        dim_counts[dm] += 1
+                    eligible = all(x in ("VERIFIED", "RAW_UNADJUSTED")
+                                   for x in dims)
+                    if eligible:
+                        sym_ok[sym] += 1
+                    n += 1
+                    w.writerow([sym, sid, td, ident, life, sess, src,
+                                basis, ca, pit, adm,
+                                "ELIGIBLE" if eligible
+                                else "BLOCKED"])
+
+    summary = {
+        "kind": "canonical_record_certification",
+        "schema_version": SCHEMA_VERSION,
+        "generated_at_utc": utcnow(),
+        "generation_id": man.get("generation_id"),
+        "records": n,
+        "dimension_counts": dict(dim_counts),
+        "eligible_records": sum(sym_ok.values()),
+        "blocked_records": n - sum(sym_ok.values()),
+        "symbols_with_eligible_records": len(sym_ok),
+        "ledger": csv_path.name,
+        "notes": [
+            "ca_clearance UNVERIFIED for every record - no per-record "
+            "corporate-action evidence exists; scanner CA gate stays "
+            "closed",
+            "price_basis is RAW_UNADJUSTED - not an approved adjusted "
+            "basis",
+            "eligible requires ALL dimensions; current count reflects "
+            "missing CA/PIT evidence, not data defects",
+        ],
+        "admitted_records": 0,
+    }
+    out_json = root / "evidence" / \
+        f"canonical_record_certification_summary_{stamp}.json"
+    out_json.write_text(json.dumps(summary, indent=1,
+                                   sort_keys=True) + "\n")
+    summary["ok"] = True
+    summary["summary_json"] = out_json.name
+    return summary
+
+
 def cmd_bundle(root: Path, gen_dir: Path, stamp: str):
     """T09: versioned, hash-bound staging release bundle for Agent 9.
 
@@ -2026,23 +2225,68 @@ def cmd_bundle(root: Path, gen_dir: Path, stamp: str):
                       "hash_ok": (p.is_file() and
                                   sha256_file(p) == f.get("sha256"))})
     sm_path = gen_dir / "scanner_manifest.json"
+    payload = {}
+    for f in files:
+        if f["hash_ok"]:
+            payload[f["path"]] = f["sha256"]
+    if sm_path.exists():
+        payload["scanner_manifest.json"] = sha256_file(sm_path)
+    payload["manifest.json"] = sha256_file(gen_dir / "manifest.json")
+    dataset_sha = hashlib.sha256(
+        "".join(f"{p}:{h}\n" for p, h in sorted(payload.items()))
+        .encode()).hexdigest()
+    cert_led = root / "evidence" / \
+        f"canonical_record_certification_{stamp}.csv"
+    cert_sum = root / "evidence" / \
+        f"canonical_record_certification_summary_{stamp}.json"
+    cert_info = {"certification_ledger": cert_led.name,
+                 "certification_ledger_sha256":
+                     sha256_file(cert_led) if cert_led.exists() else None,
+                 "eligible_records": 0,
+                 "rule": "record consumable only if ALL certification "
+                         "dimensions VERIFIED; ca_clearance and "
+                         "price_basis currently block every record"}
+    if cert_sum.exists():
+        try:
+            cert_info["eligible_records"] = int(
+                (load_json(cert_sum) or {}).get("eligible_records") or 0)
+        except Exception:
+            pass
     bundle = {
         "kind": "staging_release_bundle",
+        "schema": "nepse-release-manifest/2",
         "schema_version": SCHEMA_VERSION,
         "generated_at_utc": utcnow(),
         "generation_id": gen_id,
+        "release_id": gen_id,
+        "bundle_id": f"staging_bundle_{gen_id}_{stamp}",
         "release_manifest_sha256": sha256_file(gen_dir / "manifest.json"),
         "scanner_manifest_sha256": (sha256_file(sm_path)
                                     if sm_path.exists() else None),
         "parent_release": man.get("parent_release"),
         "files": files,
+        "payload_sha256": payload,
+        "dataset_sha256": dataset_sha,
+        "record_eligibility": cert_info,
         "dataset_admission_states": {
             k: v.get("admission_state")
             for k, v in (man.get("datasets") or {}).items()},
         "identity_admission_state":
             (man.get("identity_admission") or {}).get("state"),
+        "activation": {
+            "requires_authenticated_release_gate": True,
+            "self_activation": "FORBIDDEN"},
         "staging_only": True,
         "production_activation": False,
+        "research_only": True,
+        "restrictions": [
+            "no BUY signals from uncertified records",
+            "research_only/reference_bound partitions are not admitted "
+            "data",
+            "broker_aggregates producer unavailable",
+            "identity corrections BLOCKED_APPROVAL pending signed P166 "
+            "approvals",
+            "duplicate resolution PENDING_AUTHENTICATED_POLICY"],
         "note": "research-only staging bundle; blocked/unavailable "
                 "datasets emit no scanner signals",
         "admitted_records": 0,
@@ -2236,6 +2480,10 @@ def main():
     dc.add_argument("release")
     dc.add_argument("--stamp", required=True)
 
+    ce = sub.add_parser("certify")
+    ce.add_argument("release")
+    ce.add_argument("--stamp", required=True)
+
     ac = sub.add_parser("activate")
     ac.add_argument("generation")
     ac.add_argument("--out", default="releases")
@@ -2270,6 +2518,8 @@ def main():
     elif args.cmd == "decision":
         r = cmd_decision_coverage(root, Path(args.release),
                                   args.stamp)
+    elif args.cmd == "certify":
+        r = cmd_certify(root, Path(args.release), args.stamp)
     elif args.cmd == "activate":
         r = cmd_activate(root, Path(args.out), args.generation)
     elif args.cmd == "rollback":
