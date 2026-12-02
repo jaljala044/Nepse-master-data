@@ -1,27 +1,40 @@
 #!/usr/bin/env python3
-"""Agent-4 T07 — field-level CA-basis clearance for P318 rejections.
+"""Agent-4 round-4 T02 — field-level CA-basis clearance v2 (C30–C34).
 
 Consumes Agent-1's p318_rejected_field_requests (8,141 fields,
-CA_BASIS_UNRESOLVED) and emits a per-field decision distinguishing:
+CA_BASIS_UNRESOLVED). v2 changes vs round 3:
 
-  RAW_COMPARABLE_NO_CA_IN_WINDOW — no bonus/rights/cash-dividend event
-      for the symbol whose fiscal-year window covers the request date
-      (+/-1 FY margin). Raw-vs-raw field comparability is supported;
-      adjusted-series eligibility is NOT implied (no verified ex-dates).
-  CA_EVENT_WINDOW_UNVERIFIED    — a CA event exists for the symbol in the
-      FY window but has no verified effective/ex date -> stays HOLD.
-  CA_EVENT_WINDOW_VERIFIED      — event with verified effective date in
-      window (none expected currently; reserved).
-  NO_CA_COVERAGE                — symbol outside acquisition cohort.
+  * INPUT HASH ENFORCEMENT — expected sha256 of the rejection file is
+    embedded; processing ABORTS on mismatch (acceptance case C).
+  * SECURITY-PERIOD COVERAGE — per-symbol evidence coverage span
+    (min/max record dates) is computed; a request date outside the
+    covered period yields NO_CA_COVERAGE_FOR_PERIOD — historical CA
+    absence is NEVER inferred from recent symbol presence (case A).
+  * VERIFIED DATE PROXIMITY — an event is relevant when its FY window
+    matches OR its verified dates (agm_date/book_close_date) fall
+    within +/-PROXIMITY_DAYS of the request date — events outside a
+    narrow declaration window but near the disputed date stay in
+    scope (case B).
+  * FY mapping remains approximate at BS boundaries (documented);
+    verified event dates provide the authoritative anchors.
+  * AGM-approved declarations without effective dates stay
+    CA_EVENT_WINDOW_UNVERIFIED — approval != effective date (case D).
 
-FY mapping (approximate, boundary-safe): BS FY = AD+57 for Aug-Dec,
-AD+56 for Jan-Jul; boundary months Jul/Apr emit both candidate FYs and
-the record is flagged fy_boundary=True (conservative: treated as
-in-window if EITHER candidate FY has an event).
+Decisions:
+  RAW_COMPARABLE_NO_CA_IN_WINDOW  — coverage present for the period,
+      no CA event in window; raw-vs-raw comparability only.
+  CA_EVENT_WINDOW_UNVERIFIED      — CA event in window, no verified
+      effective/ex date -> HOLD.
+  CA_EVENT_WINDOW_VERIFIED        — verified effective date in window.
+  NO_CA_COVERAGE                   — symbol never acquired.
+  NO_CA_COVERAGE_FOR_PERIOD        — symbol covered but request date
+      outside evidence span.
 """
+import hashlib
 import json
 import sys
 from collections import Counter, defaultdict
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,109 +42,155 @@ EV = ROOT / "evidence"
 INP = EV / "p_agent4_june26_inputs" / \
     "p318_rejected_field_requests_2026-12-02.json"
 CONSOL = EV / "p_agent4_ca_consolidated_events_2026-12-02.json"
-NORM = EV / "p_agent4_ca_events_normalized_2026-12-02.jsonl"
-OUT = EV / "p_agent4_field_correction_clearance_2026-12-02.json"
+COV = EV / "p_agent4_ca_symbol_coverage_2026-12-02.json"
+OUT = EV / "p_agent4_field_correction_clearance_v2_2026-12-02.json"
+
+EXPECTED_INPUT_SHA256 = \
+    "0913a0af571f678a7f1455e61f555d4bdec866719ba4017d3f33fa4509947e8a"
+EXPECTED_CONSOL_SHA256 = \
+    "6bd0e03280bf85bbfd10df63870f631cab06d17045e132f62978e60b13ba129b"
+PROXIMITY_DAYS = 200
+COVERAGE_MARGIN_DAYS = 400
+
+
+def sha256_file(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def parse_d(s):
+    try:
+        return date.fromisoformat(str(s)[:10])
+    except (TypeError, ValueError):
+        return None
 
 
 def bs_fy_candidates(iso_date):
-    """Return (set_of_BS_fy_strings, boundary_flag)."""
     y, m, _ = map(int, iso_date.split("-"))
     if m >= 8:
         return {f"{y + 57}-{y + 58}"}, False
     if m <= 6:
         return {f"{y + 56}-{y + 57}"}, False
-    # July or April boundary months -> both candidates
     if m == 7:
         return {f"{y + 56}-{y + 57}", f"{y + 57}-{y + 58}"}, True
     return {f"{y + 55}-{y + 56}", f"{y + 56}-{y + 57}"}, True
 
 
 def fy_neighbors(fy):
-    """fy '2078-2079' -> {'2077-2078','2078-2079','2079-2080'}."""
     a, b = fy.split("-")
     a, b = int(a), int(b)
     return {f"{a-1}-{b-1}", fy, f"{a+1}-{b+1}"}
 
 
 def main():
-    rej = json.loads(INP.read_text())["rejections"]
+    # C: hash enforcement — abort before processing on mismatch
+    actual_in = sha256_file(INP)
+    actual_co = sha256_file(CONSOL)
+    if actual_in != EXPECTED_INPUT_SHA256:
+        print(json.dumps({"error": "input_hash_mismatch",
+                          "expected": EXPECTED_INPUT_SHA256,
+                          "actual": actual_in}), file=sys.stderr)
+        return 2
+    if actual_co != EXPECTED_CONSOL_SHA256:
+        print(json.dumps({"error": "consolidated_hash_mismatch",
+                          "expected": EXPECTED_CONSOL_SHA256,
+                          "actual": actual_co}), file=sys.stderr)
+        return 2
 
-    # symbol -> set of FYs (BS) with bonus/rights events, plus whether any
-    # event in those FYs has a verified effective date (none currently —
-    # all DECLARED_UNATTESTED).
-    events_by_sym = defaultdict(list)
+    rej = json.loads(INP.read_text())["rejections"]
     cons = json.loads(CONSOL.read_text())["events"]
+    coverage = json.loads(COV.read_text())
+
+    # symbol -> events with FY + verified dates
+    events_by_sym = defaultdict(list)
     for kind in ("bonus_share", "rights_issue", "cash_dividend"):
         for e in cons.get(kind, []):
             events_by_sym[e["symbol"]].append(
-                {"kind": kind, "fy": e.get("fy"), "added_date":
-                 e.get("added_date"),
-                 "verified_exdate": e.get("ex_date_verified")})
-    # AGM book closures have real dates; include as FY-window events
+                {"kind": kind, "fy": e.get("fy"),
+                 "dates": [parse_d(e.get("added_date"))],
+                 "verified_exdate": False})
     for e in cons.get("agm_book_closure", []):
-        bd = e.get("book_close_date") or ""
-        if bd:
-            y, m, _ = map(int, bd.split("-"))
-            fy = f"{y+57}-{y+58}" if m >= 7 else f"{y+56}-{y+57}"
-            events_by_sym[e["symbol"]].append(
-                {"kind": "agm_book_closure", "fy": fy,
-                 "date": bd, "verified_exdate": False})
-
-    # acquisition coverage = symbols present in normalized records
-    covered = set()
-    if NORM.exists():
-        for line in open(NORM):
-            try:
-                covered.add(json.loads(line).get("symbol"))
-            except json.JSONDecodeError:
-                pass
+        bd, ad = parse_d(e.get("book_close_date")), \
+            parse_d(e.get("agm_date"))
+        y = (bd or ad)
+        fy = None
+        if y:
+            fy = f"{y.year+57}-{y.year+58}" if y.month >= 7 \
+                else f"{y.year+56}-{y.year+57}"
+        events_by_sym[e["symbol"]].append(
+            {"kind": "agm_book_closure", "fy": fy,
+             "dates": [d for d in (bd, ad) if d],
+             "verified_exdate": False})
 
     results = []
     counts = Counter()
-    sym_counts = Counter()
     for r in rej:
         gk = r["gap_key"]
         iso, sym = gk.split(":", 1)
+        req = parse_d(iso)
         fys, boundary = bs_fy_candidates(iso)
         window = set()
         for fy in fys:
             window |= fy_neighbors(fy)
-        evs = events_by_sym.get(sym, [])
-        in_window = [e for e in evs if e.get("fy") in window]
-        verified = [e for e in in_window if e.get("verified_exdate")]
 
-        if sym not in covered:
+        cov = coverage.get(sym)
+        if cov is None:
             dec = "NO_CA_COVERAGE"
-        elif verified:
-            dec = "CA_EVENT_WINDOW_VERIFIED"
-        elif in_window:
-            dec = "CA_EVENT_WINDOW_UNVERIFIED"
         else:
-            dec = "RAW_COMPARABLE_NO_CA_IN_WINDOW"
+            cs, ce = parse_d(cov["coverage_start"]), \
+                parse_d(cov["coverage_end"])
+            margin = timedelta(days=COVERAGE_MARGIN_DAYS)
+            if req and ((cs and req < cs - margin) or
+                        (ce and req > ce + margin)):
+                dec = "NO_CA_COVERAGE_FOR_PERIOD"
+            else:
+                prox = timedelta(days=PROXIMITY_DAYS)
+                in_window = []
+                for e in events_by_sym.get(sym, []):
+                    fy_hit = e.get("fy") in window
+                    date_hit = any(
+                        abs((d - req).days) <= PROXIMITY_DAYS
+                        for d in e["dates"] if d and req)
+                    if fy_hit or date_hit:
+                        in_window.append(e)
+                verified = [e for e in in_window
+                            if e.get("verified_exdate")]
+                if verified:
+                    dec = "CA_EVENT_WINDOW_VERIFIED"
+                elif in_window:
+                    dec = "CA_EVENT_WINDOW_UNVERIFIED"
+                else:
+                    dec = "RAW_COMPARABLE_NO_CA_IN_WINDOW"
         counts[dec] += 1
-        sym_counts[(sym, dec)] += 1
         results.append({
             "gap_key": gk, "field": r["field"], "decision": dec,
             "fy_candidates": sorted(fys), "fy_boundary": boundary,
-            "ca_events_in_window": len(in_window),
-            "semantics": ("raw-vs-raw field comparability only; "
-                          "adjusted-series eligibility requires verified "
-                          "effective dates and authenticated events"),
+            "coverage": ({"start": cov["coverage_start"],
+                          "end": cov["coverage_end"],
+                          "n_records": cov["n_records"]}
+                         if cov else None),
+            "semantics": "raw-vs-raw comparability only; adjusted-series "
+                         "eligibility requires C26-C29 authenticated "
+                         "events with verified effective dates",
         })
 
     out = {
-        "artifact": "p_agent4_field_correction_clearance",
-        "generated": "2026-12-02", "agent": 4, "task": "T07",
-        "input": {"path": str(INP.relative_to(ROOT)),
-                  "rejections": len(rej)},
+        "artifact": "p_agent4_field_correction_clearance_v2",
+        "generated": "2026-12-02", "agent": 4, "task": "T02/C30-C34",
+        "supersedes": "p_agent4_field_correction_clearance_2026-12-02.json",
+        "input_hash_enforced": {
+            "rejections_sha256": actual_in,
+            "consolidated_sha256": actual_co},
         "field_decision_counts": dict(counts),
-        "symbols_affected": len({r['gap_key'].split(':',1)[1]
+        "symbols_affected": len({r['gap_key'].split(':', 1)[1]
                                  for r in rej}),
-        "top_symbols": sym_counts.most_common(20),
-        "note": ("RAW_COMPARABLE decisions clear raw-vs-raw comparability "
-                 "ONLY; they do not certify adjusted-series eligibility. "
-                 "Agent-5 transaction restrictions and Agent-7 chronology "
-                 "restrictions are untouched."),
+        "note": ("v2 adds per-period coverage gates and verified-date "
+                 "proximity; counts differ from v1 intentionally. "
+                 "RAW_COMPARABLE = raw-vs-raw only; A5/A7 restrictions "
+                 "untouched."),
         "results": results,
         "admitted_records": 0,
     }
@@ -139,7 +198,8 @@ def main():
     print(json.dumps({"counts": dict(counts),
                       "symbols": out["symbols_affected"],
                       "out": str(OUT)}, indent=1))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

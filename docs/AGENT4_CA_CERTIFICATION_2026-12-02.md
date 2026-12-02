@@ -109,3 +109,30 @@ normalized events, disputed items, dates, calculations, restrictions.
   rejected; contracts emitted for agents 2/3/7/8 with input hashes.
 - **T09 review package v2**: 2,168-record inventory + sha256-bound
   artifacts + explicit approval/rejection evidence.
+
+## Round 4 — final CA authentication (baseline 454a760b)
+
+- **T01 C26–C29**: `p_agent4_authenticated_adjustment.py` rewritten to
+  p167ca.v1 HMAC-attested approvals (P154 sign scheme + P156 keyring).
+  Byte-level source_hashes re-verified from disk; payload binds
+  security_id/symbol/type/effective_date/ratio/unit/factor/dates;
+  factor recomputed (theoretical vs EXCHANGE_VERIFIED distinguished);
+  tz-aware decision_cutoff mandatory; cancelled/superseded rejected;
+  unresolved boundaries block adjusted eligibility; malformed trade
+  dates rejected. 20 tests cover acceptance A–H incl. 100%-bonus
+  factor 0.5 and 50%-rights theoretical factor 0.722222.
+- **T02 C30–C34**: field clearance v2 — input sha256 enforced (abort on
+  mismatch), per-symbol coverage spans (NO_CA_COVERAGE_FOR_PERIOD),
+  verified-date proximity ±200d. Honest recount: 7,749
+  NO_CA_COVERAGE_FOR_PERIOD / 371 CA_EVENT_WINDOW_UNVERIFIED / 21
+  RAW_COMPARABLE — v1's 6,517 clears were over-claimed (2017–21
+  requests predate app coverage FY2076+). 222 FY-overlap restrictions
+  remain HOLD (no verified ex-dates for FY2072–75 windows).
+- **T03**: CDSC SSL-unreachable; Vision OCR re-tested on merger PDF →
+  0 chars (Devanagari unsupported). 39-doc human-review package
+  delivered (hash/title/identity/missing-info/milestones).
+- **T04 C35**: consumer heads inspected (A1 cf1ad4d4, A2 05d0058c/
+  720c5d88, A3 74cc692c, A7 d2536fd7, A8 24ce3587, A11 defd9c72);
+  C16–C35 resolution matrix + executed commands/results emitted.
+  Cross-repo adjusted-series consumption PARTIAL — zero real events
+  are authenticated yet (all DECLARED_UNATTESTED), which is correct.

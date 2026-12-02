@@ -5,5 +5,11 @@
  "finding": "222 CA_FY_WINDOW_OVERLAP_EXDATE_UNVERIFIED decisions remain BLOCKED: the 21 pending-correction symbols (AHPC,API,BARUN,FMDBL,GBBL,HIDCL,JSLBB,KMCDB,LLBS,MFIL,NBL,NGPL,NLG,NMB,SBL,SHINE,SHPC,SINDU,SKBBL,SLBBL,VLBS) have ZERO overlap with the 77-symbol NEPSE application cohort that yielded bookCloseDates; no verified ex-dates exist for those symbols in acquired evidence",
  "new_evidence_available": "453 AGM bookCloseDates + 269 dividend declarations for 77 cohort symbols only",
  "decision": "all 291 price-basis verdicts unchanged; overlaps remain HOLD pending ex-date evidence for the specific symbols",
- "admitted_records": 0
+ "admitted_records": 0,
+ "round4_update": {
+  "coverage_expansion": "490-equity register now covered (980 payloads, 2168 records); all 21 pending symbols have app coverage BUT only for FY2076+ (BS ~2019+ AD); the 222 flagged overlaps concern FY2072-2075 windows (2015-2019) where the app endpoint has ~zero records (1 record for FY2072)",
+  "v2_field_clearance": "p_agent4_field_correction_clearance_v2: request dates 2017-2021 predate app coverage spans -> NO_CA_COVERAGE_FOR_PERIOD; counts 7749/371/21 \u2014 v1 6517 RAW_COMPARABLE was over-claimed and is superseded",
+  "decision": "222 FY-overlap restrictions remain HOLD: no verified ex-dates for the relevant historical periods in any acquired source; zeuton windows are unverified secondary",
+  "admitted_records": 0
+ }
 }

@@ -2,42 +2,52 @@
  "artifact": "p_agent4_consumer_integration",
  "generated": "2026-12-02",
  "agent": 4,
- "task": "T08",
+ "task": "T04/C35",
+ "engine_version": "p167ca.v1",
  "live_demo": {
   "bars_file": "verified/ohlcv/by_symbol/AHL.csv",
   "bars_sha256": "99f7716aef65abe6bb4afbf1663e4909d641288c7a6b9dfba0f4bd913f4af7da",
   "bars_rows": 694,
-  "events_tested": [
-   {
-    "label": "blocked_DECLARED_UNATTESTED",
-    "rejected_reasons": [
-     "C16:unverified_status:DECLARED_UNATTESTED",
-     "C17:units_unverified"
-    ]
-   },
-   {
-    "label": "eligible_VERIFIED_demo_synthetic",
-    "applied_rows": 265
-   }
-  ],
+  "decision_cutoff": "2024-12-31T00:00:00+00:00",
+  "eligible_event": {
+   "label": "signed_synthetic_demo",
+   "factor_authority": "THEORETICAL",
+   "note": "ephemeral demo key \u2014 proves gate mechanics, NOT a real approval"
+  },
+  "blocked_event": {
+   "label": "DECLARED_UNATTESTED_no_approval"
+  },
   "authentication": {
-   "as_of_validated": "2024-12-31",
+   "decision_cutoff": "2024-12-31T00:00:00+00:00",
+   "decision_cutoff_utc": "2024-12-31T00:00:00+00:00",
    "events_authenticated": 1,
    "events_rejected": 1,
    "rejected": [
     {
      "symbol": "AHL",
      "event_type": "BONUS",
-     "event_date": "2024-06-16",
+     "effective_date": "2024-06-16",
      "reasons": [
-      "C16:unverified_status:DECLARED_UNATTESTED",
-      "C17:units_unverified"
+      "C26:missing_or_wrong_approval_kind"
      ]
     }
    ],
-   "strict_pit": true
+   "theoretical_factor_events": [
+    {
+     "symbol": "AHL",
+     "event_date": "2024-06-16"
+    }
+   ]
   },
   "rows_adjusted": 265,
+  "rows_rejected_bad_dates": 0,
+  "pit_rows_dropped": 340,
+  "unresolved_boundaries": [
+   {
+    "symbol": "AHL",
+    "adjusted_eligibility": "BLOCKED_UNRESOLVED_EVENTS"
+   }
+  ],
   "sample_adjusted_row": {
    "security_id": "9150",
    "symbol": "AHL",
@@ -60,36 +70,27 @@
    "low_raw": "298.8",
    "close_raw": "328.6",
    "adjustment_factor_cum": 0.8,
-   "adjustment_events": "BONUS@2024-06-16"
+   "adjustment_events": "BONUS@2024-06-16",
+   "adjusted_eligibility": "BLOCKED_UNRESOLVED_EVENTS"
   },
-  "raw_preserved": true,
-  "pit_rows_dropped": 340
+  "raw_preserved": true
  },
  "consumer_contracts": {
   "agent2_scanner_indicators": {
-   "may_use": "adjusted research overlay series only",
-   "must_not": "overwrite canonical raw prices; use events failing authentication",
-   "required_event_gates": [
-    "C16",
-    "C17",
-    "C18",
-    "C19"
-   ],
+   "may_use": "adjusted research overlay from C26-C29 authenticated events only",
+   "must_not": "authorize BUY on THEORETICAL-factor overlays or unresolved-boundary symbols; overwrite raw",
    "artifact": "tools/p_agent4_authenticated_adjustment.py"
   },
   "agent3_backtesting": {
-   "may_use": "backward-adjusted series with explicit as_of per backtest window",
-   "must_not": "use events with available_at > as_of; include rows with trade_date > as_of when strict_pit",
-   "artifact": "tools/p_agent4_backward_adjustment.py"
+   "may_use": "as_of reconstruction requires decision_cutoff + publication_date<=cutoff; strict_pit drops future rows",
+   "must_not": "leak events published after cutoff"
   },
   "agent7_price_basis": {
-   "may_use": "p_agent4_field_correction_clearance decisions; RAW_COMPARABLE = raw-vs-raw only",
-   "must_not": "treat RAW_COMPARABLE as adjusted-series eligibility; override A5/A7 holds",
-   "artifact": "evidence/p_agent4_field_correction_clearance_2026-12-02.json"
+   "may_use": "field clearance RAW_COMPARABLE = raw-vs-raw only",
+   "artifact": "evidence/p_agent4_field_correction_clearance_v2_2026-12-02.json"
   },
   "agent8_record_certification": {
-   "may_use": "hash-bound inputs: june26 clearance, field clearance, consolidated events",
-   "must_not": "admit DECLARED_UNATTESTED events; self-approve",
+   "may_use": "hash-bound inputs + operator keyring approvals (P154 scheme, p167ca.v1)",
    "input_hashes": {
     "june26_clearance": "6f0ab34eea8d4bcd29e68c8d2a58f2afa6b2189af5af1812f234baafea1edfbe",
     "field_clearance": "329048fdd11e361b378b32707d7f211f3687c55688a49662e034d219ef7f2f50",
