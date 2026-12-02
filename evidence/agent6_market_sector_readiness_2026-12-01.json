@@ -80,9 +80,9 @@
   "rows": 2538,
   "date_min": "2015-01-01",
   "date_max": "2026-04-29",
-  "full_tape_rows": 1087,
-  "partial_era_rows": 1451,
-  "partial_file_rows": 146,
+  "nominal_rows": 1086,
+  "partial_era_rows": 1305,
+  "partial_file_rows": 147,
   "published_crosscheck_rows": 68,
   "crosscheck_max_rel_diff": "0.8177728098836314971675101754",
   "caveat": "SCOPE = floorsheet equity universe only \u2014 systematically below published total-market turnover (non-floor instruments excluded; median ~5% under, worse on PARTIAL_FILE rows). pre-2021 rows are LOWER BOUNDS (thin/partial tape). dedup turnover == published per-symbol turnover convention (98.7% calibration)"

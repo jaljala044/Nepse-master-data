@@ -77,6 +77,43 @@ Existing artifacts reused and audited — **no competing correction pipeline**,
   unsupported); every row now binds `source_file_sha256` + explicit
   `scope=FLOORSHEET_EQUITY_UNIVERSE_NOT_TOTAL_MARKET`.
 
+## Integration update (M11–M20 assignment)
+
+- **T01 exact arithmetic**: turnover aggregation rewritten — contract IDs
+  kept as strings, quantities integer, Amount→integer paisa, Decimal only
+  at output; 248 conflicting duplicate contracts rejected across all
+  files, malformed rows quarantined (counted), empty-field drops counted.
+  Coverage classes renamed `FLOORSHEET_SCOPE_FILE_NOMINAL` /
+  `_FILE_PARTIAL` / `_PARTIAL_ERA_PRE2021` (no "complete" claims).
+- **T02 research view**: `research/sector_index/sector_index_research_view_
+  2015_2026.csv` — 41,403 rows, 2,724 unique dates 2015-01-01→2026-11-30,
+  unique (date,sector) keys, candle geometry clean, zero non-session
+  flags. Review-only; canonical untouched.
+- **T04 field semantics**: menace `volume` column VERIFIED = turnover
+  value (NPR), not share volume; hf has separate turnover_volume +
+  total_transaction; semantics table in producer manifest.
+- **T05 ShareSansar index-history API** (new provider, public GET):
+  115 monthly chunks fetched (81 gap-targeted + 34 tail), raw JSON
+  persisted+hashed. Result: **17 new records** (all 2026-11-30, a session
+  beyond prior coverage); 818/821 overlap agree, **3 disagreements**
+  flagged (incl. ShareSansar close=0.0 on 2018-11-06 Manufacturing —
+  suspect source record, not used). The 365 remaining gap (date,sector)
+  pairs are absent in ShareSansar too → genuine multi-source absences
+  (Trading Index methodology gaps etc.), not fabricable.
+- **T03/T08 features**: `agent6_sector_features_pointintime` 38,682 rows
+  (1W/1M/3M/6M returns + RS vs NEPSE per sector-date);
+  `agent6_52w_new_highs_lows` 2,561 dates from verified OHLCV;
+  `agent6_market_health_inputs` regenerated at 2,721 rows bounded
+  2015-01-01→2026-11-30 consuming the merged view.
+- **T09 manifest**: `agent6_market_data_producer_manifest_v1.json` binds
+  all source bytes/sha256/lineage/eligibility; Agent-8 candidate
+  partition path declared.
+- **T06/T07**: market summaries still depth-limited at 2025-11-27
+  (nepalstock unreachable; ShareSansar/Merolagani have no historical
+  summary archive); sector membership remains point-in-time only —
+  Agent-3 official classification captures are as-of snapshots
+  (effective_date=null), no dated history exists.
+
 ## Remaining blockers
 
 - Effective-dated sector membership: needs NEPSE classification history or

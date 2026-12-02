@@ -56,7 +56,9 @@ class MarketIndexAcquisitionTest(unittest.TestCase):
             self.assertEqual(len(r["source_file_sha256"]), 64)
 
     def test_health_inputs_point_in_time(self):
-        self.assertGreater(len(self.health), 6000)
+        self.assertGreater(len(self.health), 2500)
+        self.assertTrue(all(r["date"] >= "2015-01-01"
+                            for r in self.health))
         for r in self.health:
             if r["turnover_floorsheet_scope"]:
                 self.assertIn("FLOORSHEET_SCOPE",

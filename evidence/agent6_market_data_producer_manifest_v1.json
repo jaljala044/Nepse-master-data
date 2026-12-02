@@ -1,0 +1,102 @@
+{
+ "artifact": "agent6_market_data_producer_manifest",
+ "version": "v1",
+ "generated": "2026-12-01",
+ "scope": "2015-01-01 -> 2026-12-01",
+ "outputs": {
+  "research_view": "/private/tmp/agent6-wt/research/sector_index/sector_index_research_view_2015_2026.csv",
+  "sector_features": "/private/tmp/agent6-wt/evidence/agent6_sector_features_pointintime_2026-12-01.csv",
+  "nh_nl_52w": "/private/tmp/agent6-wt/evidence/agent6_52w_new_highs_lows_2026-12-01.csv",
+  "market_health": "/private/tmp/agent6-wt/evidence/agent6_market_health_inputs_2026-12-01.csv",
+  "market_turnover": "/private/tmp/agent6-wt/evidence/agent6_market_turnover_daily_2015_2026.csv",
+  "market_summary_official": "/private/tmp/agent6-wt/evidence/agent6_market_summary_official_2025_2026.csv"
+ },
+ "sources": [
+  {
+   "label": "sector_history_base",
+   "path": "/private/tmp/agent6-wt/verified/sector/sector_history.csv",
+   "sha256": "329930f4500c117482ea70bb57891f66da8cb10c4925c087dc875cd2c432bf7e",
+   "bytes": 6211406
+  },
+  {
+   "label": "acquired_index_records",
+   "path": "/private/tmp/agent6-wt/evidence/agent6_sector_index_acquired_2026-12-01.csv",
+   "sha256": "22c528bb4f19a0b3c5a52046a1a79ffda92f6bce2225fa17d54a32a32ba85c83",
+   "bytes": 396971
+  },
+  {
+   "label": "hf_indices_daily_files",
+   "path": "/Users/mac/Desktop/Nepse Elite V3.01/nepse-master-data/data/staging/hf_indices",
+   "sha256": "DIR",
+   "files": 2671
+  },
+  {
+   "label": "menace_index_files",
+   "path": "/Users/mac/Desktop/Nepse Elite V3.01/nepse-master-data/data/staging/menace_full/data/index/unadjusted",
+   "sha256": "DIR",
+   "files": 4
+  },
+  {
+   "label": "menace_subindex_files",
+   "path": "/Users/mac/Desktop/Nepse Elite V3.01/nepse-master-data/data/staging/menace_full/data/subindices/unadjusted",
+   "sha256": "DIR",
+   "files": 13
+  },
+  {
+   "label": "official_market_summary_capture",
+   "path": "/Users/mac/Desktop/Nepse Elite V3.01/nepse-master-data/nepse_historical_validation/official_market_summary_raw/official_market_summary.csv",
+   "sha256": "81bb78c8f68acd1a5bc06ec099e8bf250042eed4a34255e01f48b1f23b150893",
+   "bytes": 28161
+  },
+  {
+   "label": "verified_ohlcv_partitions",
+   "path": "/private/tmp/agent6-wt/verified/ohlcv/daily",
+   "sha256": "DIR",
+   "files": 15
+  }
+ ],
+ "index_field_semantics": {
+  "menace_full index/subindices 'volume' column": "VERIFIED = turnover_value (matches hf turnover_values exactly, e.g. BANKING 2026-08-26 366,720,439); NOT share volume",
+  "hf_indices turnover_values": "sector turnover in NPR",
+  "hf_indices turnover_volume": "sector traded share volume",
+  "hf_indices total_transaction": "sector contract/transaction count",
+  "menace adjusted/ variants": "price-adjusted basis \u2014 NOT used (raw-basis consistency with dataset)"
+ },
+ "validation": {
+  "view_rows": "see research_view",
+  "geometry_or_session_issues": {},
+  "sector_inception_dates": {
+   "Banking SubIndex": "2015-01-01",
+   "Development Bank Index": "2015-01-01",
+   "Finance Index": "2015-01-01",
+   "Float Index": "2015-01-01",
+   "Hotels And Tourism Index": "2015-01-01",
+   "HydroPower Index": "2015-01-01",
+   "Investment Index": "2021-02-28",
+   "Life Insurance": "2018-01-01",
+   "Manufacturing And Processing": "2015-01-01",
+   "Microfinance Index": "2017-11-01",
+   "Mutual Fund": "2019-05-12",
+   "NEPSE Index": "2015-01-01",
+   "Non Life Insurance": "2018-07-17",
+   "Others Index": "2015-01-01",
+   "Sensitive Float Index": "2015-01-01",
+   "Sensitive Index": "2015-01-01",
+   "Trading Index": "2015-01-01"
+  },
+  "acquired_records_integrated": 1698
+ },
+ "eligibility_restrictions": [
+  "research view is REVIEW-ONLY \u2014 not canonical, not admitted",
+  "menace_full lineage = NEPSE-history-API secondary; hf_indices = HF republication of NEPSE-published values; official index feed requires auth (401) \u2014 treat as secondary until certified",
+  "turnover features are floorsheet-scope (excludes non-floor instruments) except official summary dates >=2025-11-27",
+  "sector membership remains point-in-time snapshot \u2014 no effective-dated history",
+  "52w NH/NL uses verified-tier OHLCV only; min_periods=60 means early-window counts are partial"
+ ],
+ "release_compatible_for_agent8": {
+  "candidate_partition": "research/sector_index/sector_index_research_view_2015_2026.csv",
+  "note": "candidate only \u2014 requires Agent-8 acceptance pipeline"
+ },
+ "admitted_records": 0,
+ "production_activation": false
+}

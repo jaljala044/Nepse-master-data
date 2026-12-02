@@ -83,39 +83,79 @@ def market_turnover():
     """
     rows = []
     for d, p in floorsheet_dates():
+        # Exact ingestion: contract id kept as STRING, quantity integer,
+        # Amount converted to integer paisa (exact, no float). Rows with
+        # non-integer quantity or >2-decimal amount are quarantined, not
+        # coerced. Conflicting duplicate contracts (same symbol+Transact.No
+        # with differing qty/amount) are rejected entirely and counted.
         df = pd.read_csv(
             p, usecols=["Symbol", "Transact. No.", "Quantity", "Amount"],
-            dtype={"Symbol": "string", "Transact. No.": "float64",
-                   "Quantity": "float64", "Amount": "float64"},
-            low_memory=False)
+            dtype=str, keep_default_na=False, low_memory=False)
         n_rows = len(df)
-        df = df.dropna(subset=["Symbol", "Transact. No.", "Amount",
-                               "Quantity"])
-        # dedup by (symbol, contract id): first occurrence wins; sum Amount/Qty
-        # over unique contracts == published turnover convention (98.7% cal.)
-        df = df.drop_duplicates(subset=["Symbol", "Transact. No."],
-                                keep="first")
-        g = df.groupby("Symbol", observed=True)
-        per_sym_turnover = g["Amount"].sum()
-        per_sym_volume = g["Quantity"].sum()
-        total_to = per_sym_turnover.sum()
-        total_vol = per_sym_volume.sum()
-        unique_contracts = int(df.groupby("Symbol", observed=True)
-                               ["Transact. No."].nunique().sum())
+        df = df[(df["Symbol"] != "") & (df["Transact. No."].str.strip() != "")
+                & (df["Amount"].str.strip() != "")
+                & (df["Quantity"].str.strip() != "")].copy()
+        n_empty_dropped = n_rows - len(df)
+
+        amt = df["Amount"].str.strip()
+        parts = amt.str.split(".", expand=True)
+        whole = parts[0]
+        frac = parts[1] if parts.shape[1] > 1 else pd.Series(
+            [""] * len(df), index=df.index)
+        frac3 = parts[2] if parts.shape[1] > 2 else pd.Series(
+            [""] * len(df), index=df.index)
+        bad_amt = (~whole.str.fullmatch(r"\d+")
+                   | frac.str.len().gt(2) | (frac3 != ""))
+        qty = df["Quantity"].str.strip()
+        bad_qty = ~qty.str.fullmatch(r"\d+(\.0+)?")
+        ok = ~(bad_amt | bad_qty)
+        quarantined = int((~ok).sum()) + n_empty_dropped
+        df = df[ok].copy()
+        # paisa = whole*100 + frac padded-right to 2
+        frac2 = (frac[ok].fillna("") + "00").str[:2]
+        df["_paisa"] = (whole[ok].astype("int64") * 100
+                        + frac2.astype("int64"))
+        # integer quantity
+        df["_qty"] = (qty[ok].str.split(".").str[0]
+                      .astype("int64"))
+        df["_tid"] = df["Symbol"].str.strip() + "|" + \
+            df["Transact. No."].str.strip()
+
+        # conflicting duplicates: same _tid with >1 distinct (qty,paisa)
+        nun = df.groupby("_tid", sort=False).agg(
+            qn=("_qty", "nunique"), an=("_paisa", "nunique"))
+        conflict_tids = set(nun[(nun["qn"] > 1) | (nun["an"] > 1)].index)
+        n_conflict_contracts = len(conflict_tids)
+        n_rows_in_conflicts = int(df["_tid"].isin(conflict_tids).sum())
+        df = df[~df["_tid"].isin(conflict_tids)]
+        n_before_dedup = len(df)
+        df = df.drop_duplicates(subset="_tid", keep="first")
+        n_identical_dups = n_before_dedup - len(df)
+
+        g = df.groupby(df["Symbol"].str.strip(), observed=True)
+        total_paisa = int(g["_paisa"].sum().sum())
+        total_qty = int(g["_qty"].sum().sum())
+        unique_contracts = len(df)
         rows.append({
             "trade_date": d,
-            "market_turnover_dedup_npr": canon(Decimal(str(total_to))),
-            "market_volume_dedup": canon(Decimal(str(total_vol))),
+            "market_turnover_dedup_npr": canon(
+                Decimal(total_paisa) / Decimal(100)),
+            "market_volume_dedup": canon(Decimal(total_qty)),
             "symbols_with_contracts": int(g.ngroups),
             "raw_contract_rows": n_rows,
             "unique_contracts": unique_contracts,
-            "duplicate_rows": n_rows - unique_contracts,
+            "duplicate_rows_identical": n_identical_dups,
+            "conflicting_contract_rows_rejected": n_rows_in_conflicts,
+            "conflicting_contracts_rejected": n_conflict_contracts,
+            "quarantined_malformed_rows": quarantined,
             "coverage_class": "PENDING",
             "source": "kaggle_floorsheet/NEPSE_data",
             "source_file": str(p),
             "source_file_sha256": sha256_file(p),
             "scope": "FLOORSHEET_EQUITY_UNIVERSE_NOT_TOTAL_MARKET",
-            "derivation": "sum(Amount) over unique Transact.No per symbol",
+            "derivation": "sum(Amount) over unique Transact.No per symbol "
+                          "(exact paisa arithmetic; conflicting duplicates "
+                          "rejected)",
         })
     # era medians for completeness flagging: pre-2021 files are thin-tape
     # era-wide; post-2021 files should carry ~full equity universe, so flag
@@ -131,9 +171,9 @@ def market_turnover():
         if r["trade_date"] < FULL_TAPE_START:
             r["coverage_class"] = "FLOORSHEET_SCOPE_PARTIAL_ERA_PRE2021"
         elif med_post and r["symbols_with_contracts"] >= 0.8 * med_post:
-            r["coverage_class"] = "FLOORSHEET_SCOPE_COMPLETE_FILE"
+            r["coverage_class"] = "FLOORSHEET_SCOPE_FILE_NOMINAL"
         else:
-            r["coverage_class"] = "FLOORSHEET_SCOPE_PARTIAL_FILE"
+            r["coverage_class"] = "FLOORSHEET_SCOPE_FILE_PARTIAL"
         r["era_median_symbols"] = int(med_post if r["trade_date"] >=
                                     FULL_TAPE_START else med_pre)
     return rows
@@ -260,13 +300,15 @@ def main():
             "rows": len(to_rows),
             "date_min": to_rows[0]["trade_date"],
             "date_max": to_rows[-1]["trade_date"],
-            "full_tape_rows": sum(1 for r in to_rows
-                                  if r["coverage_class"] == "FLOORSHEET_SCOPE_COMPLETE_FILE"),
+            "nominal_rows": sum(1 for r in to_rows
+                                if r["coverage_class"]
+                                == "FLOORSHEET_SCOPE_FILE_NOMINAL"),
             "partial_era_rows": sum(1 for r in to_rows
-                                    if r["coverage_class"].startswith("FLOORSHEET_SCOPE_PARTIAL")),
+                                    if r["coverage_class"]
+                                    == "FLOORSHEET_SCOPE_PARTIAL_ERA_PRE2021"),
             "partial_file_rows": sum(
                 1 for r in to_rows if r["coverage_class"]
-                == "FLOORSHEET_SCOPE_PARTIAL_FILE"),
+                == "FLOORSHEET_SCOPE_FILE_PARTIAL"),
             "published_crosscheck_rows": len(xcheck),
             "crosscheck_max_rel_diff": max(
                 (abs(num(x["floorsheet_dedup"]) - num(x["published_summary"]))

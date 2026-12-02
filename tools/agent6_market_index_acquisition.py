@@ -156,9 +156,15 @@ def market_summary():
 
 def market_health():
     """Agent-2 inputs: index trend, breadth, A/D, turnover expansion,
-    sector participation, NH/NL proxy, volatility. Point-in-time only."""
-    idx = pd.read_csv(ROOT / "verified/sector/sector_history.csv")
+    sector participation, NH/NL proxy, volatility. Point-in-time only.
+    Consumes the merged research view (incl. acquired records) and is
+    bounded at 2015-01-01."""
+    view_csv = ROOT / "research/sector_index/sector_index_research_view_2015_2026.csv"
+    src = view_csv if view_csv.exists() else \
+        ROOT / "verified/sector/sector_history.csv"
+    idx = pd.read_csv(src)
     nepse = idx[idx["sector"] == "NEPSE Index"].sort_values("date")
+    nepse = nepse[nepse["date"] >= "2015-01-01"]
     br = pd.read_csv(ROOT / "verified/market_sentiment/market_breadth_daily.csv")
     # turnover: prefer official summary, else floorsheet-scoped (flagged)
     to = {}

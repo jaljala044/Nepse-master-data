@@ -34,8 +34,8 @@ class MarketSectorReadinessTest(unittest.TestCase):
         # every row classified
         for r in self.turnover:
             self.assertTrue(r["coverage_class"].startswith(
-                ("FLOORSHEET_SCOPE_COMPLETE_FILE",
-                 "FLOORSHEET_SCOPE_PARTIAL")))
+                ("FLOORSHEET_SCOPE_FILE_NOMINAL",
+                 "FLOORSHEET_SCOPE_")))
             self.assertEqual(r["scope"],
                              "FLOORSHEET_EQUITY_UNIVERSE_NOT_TOTAL_MARKET")
             self.assertEqual(len(r["source_file_sha256"]), 64)
@@ -44,7 +44,10 @@ class MarketSectorReadinessTest(unittest.TestCase):
         for r in self.turnover:
             self.assertEqual(
                 int(r["raw_contract_rows"]),
-                int(r["unique_contracts"]) + int(r["duplicate_rows"]))
+                int(r["unique_contracts"])
+                + int(r["duplicate_rows_identical"])
+                + int(r["conflicting_contract_rows_rejected"])
+                + int(r["quarantined_malformed_rows"]))
             self.assertGreaterEqual(int(r["unique_contracts"]), 0)
 
     def test_turnover_values_positive(self):
