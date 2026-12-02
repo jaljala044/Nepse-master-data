@@ -1,0 +1,63 @@
+{
+ "admitted_records": 0,
+ "caveats": [
+  "floorsheet evidence is bulk-candidate tape only; no_transaction_evidence_unresolved is NOT a confirmed non-trading session \u2014 a complete transaction tape is required to confirm non-trading",
+  "missing sessions are never forward-filled or synthesized",
+  "horizon windows anchor at each symbol's last observed session (delisted symbols evaluated on their own lifecycle window)"
+ ],
+ "contiguous_tail_histogram": {
+  "0": 83,
+  "50": 198
+ },
+ "gap_ledger": "release_coverage_gaps_2026-12-02k.csv",
+ "generated_at_utc": "2026-12-02T03:01:40.959072+00:00",
+ "generation_id": "rel-2026-12-02k",
+ "kind": "release_coverage_gap_summary",
+ "per_horizon": {
+  "w150": {
+   "gap_dates": 14078,
+   "no_transaction_evidence_unresolved": 14031,
+   "symbols_deficient": 275,
+   "symbols_evaluated": 281,
+   "trade_evidence_no_canonical_row": 47
+  },
+  "w200": {
+   "gap_dates": 20578,
+   "no_transaction_evidence_unresolved": 20357,
+   "symbols_deficient": 275,
+   "symbols_evaluated": 281,
+   "trade_evidence_no_canonical_row": 221
+  },
+  "w252": {
+   "gap_dates": 26920,
+   "no_transaction_evidence_unresolved": 26612,
+   "symbols_deficient": 275,
+   "symbols_evaluated": 281,
+   "trade_evidence_no_canonical_row": 308
+  },
+  "w50": {
+   "gap_dates": 3857,
+   "no_transaction_evidence_unresolved": 3857,
+   "symbols_deficient": 82,
+   "symbols_evaluated": 281,
+   "trade_evidence_no_canonical_row": 0
+  },
+  "y3": {
+   "gap_dates": 78325,
+   "no_transaction_evidence_unresolved": 76797,
+   "symbols_deficient": 275,
+   "symbols_evaluated": 281,
+   "trade_evidence_no_canonical_row": 1528
+  },
+  "y5": {
+   "gap_dates": 115215,
+   "no_transaction_evidence_unresolved": 113377,
+   "symbols_deficient": 275,
+   "symbols_evaluated": 281,
+   "trade_evidence_no_canonical_row": 1838
+  }
+ },
+ "schema_version": 1,
+ "symbols_evaluated": 281,
+ "warmup_200_contiguous_symbols": 0
+}

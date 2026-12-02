@@ -256,8 +256,6 @@ def verify_dependencies(root: Path):
     errors = []
     if not deps:
         return ["dependency_registry_missing"], deps
-    local_paths = {"scanner_contract":
-                   root / "evidence/p254_scanner_data_contract.json"}
     for name, d in deps.items():
         sha = d.get("head_sha")
         if sha is not None and (not isinstance(sha, str)
@@ -269,19 +267,22 @@ def verify_dependencies(root: Path):
                           "delivered_unmerged", "blocked",
                           "accepted_local", "informational"):
             errors.append(f"dep_bad_status:{name}")
-        # local artifacts must hash-match
-        lp = local_paths.get(name)
-        if lp is not None and want:
-            try:
-                if sha256_file(lp) != want:
-                    errors.append(f"dep_artifact_altered:{name}")
-            except OSError:
-                errors.append(f"dep_artifact_missing:{name}")
+        # T02: verify actual artifact bytes whenever the pinned
+        # artifact_path exists in this tree. Required dependencies
+        # must be locally verifiable — a remote-pinned SHA alone is
+        # not sufficient evidence for a required dep.
+        ap = d.get("artifact_path")
+        lp = root / ap if isinstance(ap, str) else None
+        if lp is not None and lp.is_file():
+            if not want:
+                errors.append(f"dep_artifact_unbound:{name}")
+            elif sha256_file(lp) != want:
+                errors.append(f"dep_artifact_altered:{name}")
+        elif d.get("required"):
+            errors.append(f"dep_artifact_unverifiable:{name}")
         if d.get("required") and status in ("blocked",):
             errors.append(f"dep_required_blocked:{name}")
-        if d.get("required") and want is None and lp is None:
-            # remote artifact hash recorded at registry time; cannot
-            # re-verify without fetching - require it was recorded
+        if d.get("required") and want is None:
             errors.append(f"dep_artifact_unbound:{name}")
     return errors, deps
 
@@ -289,23 +290,51 @@ def verify_dependencies(root: Path):
 IDENTITY_APPROVAL_KIND = "identity_record_approval"
 IDENTITY_APPROVALS_DIR = "evidence/identity_record_approvals"
 P165_REQUESTS = "evidence/p165_admission_requests.json"
-# Mirrors p166_admission_integration.NON_REVIEWER_IDENTITIES — request
-# generators may never self-approve.
-NON_REVIEWER_IDENTITIES = {"agent3", "devin", "self", "system",
-                           "p165_pipeline", "p166_pipeline"}
+# Operator keyring path (outside the repo; P156 loader refuses
+# in-repo keyrings). Unsigned approvals can never verify.
+KEYRING_ENV = "NEPSE_OPERATOR_KEYRING"
 
 
-def verify_identity_approvals(root: Path):
-    """Consume Agent-3 P166 (PR #44) identity_record_approval contract.
+def _load_p166():
+    """Load Agent 3's P166 verifier module (PR #44, vendored at the
+    pinned dependency head). Single source of truth for HMAC-
+    authenticated identity approval verification — this engine does
+    not reimplement the signature scheme."""
+    import importlib.util
+    p = Path(__file__).resolve().parent / "p166_admission_integration.py"
+    spec = importlib.util.spec_from_file_location(
+        "p166_admission_integration", p)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
-    Fail-closed per record: kind, decision, complete binding fields,
-    request/record/value/methodology hash equality, reviewer not a
-    generator identity, reviewer != submitter, sane timestamps.
-    Returns {"state", "checked", "approved", "blocked", "errors"}.
-    Absent artifacts -> state BLOCKED_APPROVAL (never fabricated)."""
-    req_path = root / P165_REQUESTS
+
+def _operator_keyring():
+    """Authorized external operator keyring via the P156 loader.
+    Returns {} when NEPSE_OPERATOR_KEYRING is unset — every attested
+    approval then fails closed as KEY_UNAVAILABLE."""
+    path = os.environ.get(KEYRING_ENV)
+    if not path:
+        return {}
+    try:
+        return _load_p166()._load_keyring(path)
+    except Exception:
+        return {}
+
+
+def verify_identity_approvals(root: Path, keyring=None):
+    """T01: delegate to Agent 3's actual HMAC-authenticated verifier
+    (p166_admission_integration.verify_identity_approval, P154
+    signature scheme, P156 external keyring). Verifies signatures,
+    exact request bindings, source hashes, restrictions and
+    revocations; rejects unsigned approvals even when all metadata
+    fields are present. Fail-closed: absent requests/keyring ->
+    BLOCKED_APPROVAL (never fabricated)."""
+    req_path = Path(root) / P165_REQUESTS
     out = {"state": "BLOCKED_APPROVAL", "checked": 0, "approved": 0,
-           "blocked": 0, "errors": [], "records": []}
+           "blocked": 0, "errors": [], "records": [],
+           "authenticator": "p166_admission_integration."
+                            "verify_identity_approval"}
     if not req_path.exists():
         out["errors"].append("p165_requests_absent")
         return out
@@ -314,60 +343,39 @@ def verify_identity_approvals(root: Path):
     except Exception as e:
         out["errors"].append(f"p165_requests_unreadable:{e}")
         return out
-    appr_dir = root / IDENTITY_APPROVALS_DIR
+    if keyring is None:
+        keyring = _operator_keyring()
+    try:
+        mod = _load_p166()
+    except Exception as e:
+        out["errors"].append(f"p166_verifier_unavailable:{e}")
+        return out
+    if not keyring:
+        out["errors"].append("operator_keyring_absent")
     for req in requests:
         out["checked"] += 1
         rid = req.get("request_id")
-        errs = []
-        apath = appr_dir / f"{rid}.json"
         try:
-            appr = load_json(apath)
+            v = mod.verify_identity_approval(Path(root), req, keyring)
         except Exception as e:
-            errs.append(f"approval_missing_or_unreadable:{e}")
-            appr = None
-        if appr is not None:
-            if appr.get("kind") != IDENTITY_APPROVAL_KIND:
-                errs.append("approval_kind_mismatch")
-            if appr.get("decision") != "APPROVED":
-                errs.append("decision_not_approved")
-            for field in ("request_id", "record_key",
-                          "proposed_value_sha256",
-                          "original_value_sha256", "methodology_version",
-                          "effective_dates", "restrictions",
-                          "source_hashes"):
-                if field not in appr:
-                    errs.append(f"missing_binding_field:{field}")
-            if appr.get("request_id") != rid:
-                errs.append("request_id_mismatch")
-            reviewer = str(appr.get("reviewer") or "").strip()
-            if not reviewer:
-                errs.append("missing_reviewer")
-            elif reviewer.lower() in NON_REVIEWER_IDENTITIES:
-                errs.append("unauthorized_reviewer_self_approval")
-            submitter = str(appr.get("submitted_by") or "").strip().lower()
-            if reviewer and submitter and reviewer.lower() == submitter:
-                errs.append("reviewer_equals_submitter")
-            try:
-                decided = datetime.fromisoformat(
-                    str(appr.get("decided_at")))
-                if decided.utcoffset() is None:
-                    errs.append("decided_at_missing_timezone")
-                elif decided > datetime.now(timezone.utc):
-                    errs.append("decided_at_in_future")
-            except (TypeError, ValueError):
-                errs.append("decided_at_invalid")
-            if not str(appr.get("rationale") or "").strip():
-                errs.append("missing_rationale")
-        if errs:
             out["blocked"] += 1
-            out["records"].append({"request_id": rid, "state":
-                                   "BLOCKED_APPROVAL", "errors": errs})
-        else:
+            out["records"].append({
+                "request_id": rid, "state": "BLOCKED_APPROVAL",
+                "errors": [f"verifier_error:{e}"]})
+            continue
+        st = v.get("state", "BLOCKED_APPROVAL")
+        rec = {"request_id": rid, "state": st,
+               "errors": v.get("errors", [])}
+        if v.get("signer_key_id"):
+            rec["signer_key_id"] = v["signer_key_id"]
+        if v.get("approval_sha256"):
+            rec["approval_sha256"] = v["approval_sha256"]
+        out["records"].append(rec)
+        if st == "APPROVED":
             out["approved"] += 1
-            out["records"].append({"request_id": rid,
-                                   "state": "APPROVED"})
-    out["errors"].extend(e for r in out["records"] for e in
-                         r.get("errors", []))
+        else:
+            out["blocked"] += 1
+            out["errors"].extend(v.get("errors", []))
     if out["checked"] and out["blocked"] == 0:
         out["state"] = "APPROVED"
     elif out["approved"]:
@@ -554,6 +562,20 @@ def emit_dataset_partition(root: Path, stage: Path, name: str,
            "excluded_window": 0, "pre2011": 0,
            "admission_state": "CANDIDATE"}
     src = root / spec["path"]
+    # reference registers are bound by hash, never row-copied into a
+    # research partition
+    if spec["status"] == "reference_only":
+        if src.exists():
+            rel["records"] = max(0, sum(1 for _ in open(src)) - 1)
+            rel["status"] = "reference_bound"
+            rel["admission_state"] = "REFERENCE_BOUND"
+            rel["sha256"] = sha256_file(src)
+        else:
+            rel["status"] = "unavailable"
+            rel["admission_state"] = "BLOCKED"
+            rel["reason"] = ("producer_absent_or_empty; contract "
+                             "defined, no records fabricated")
+        return rel
     # year-glob producers
     candidates = []
     if "YYYY" in spec["path"]:
@@ -593,17 +615,12 @@ def emit_dataset_partition(root: Path, stage: Path, name: str,
             w.writerows(rows_out)
         rel["file"] = str(out.relative_to(stage))
         rel["records"] = len(rows_out)
-        rel["status"] = "released"
-        # T04: only authenticated-admission datasets may claim APPROVED;
-        # verified producer partitions are RESEARCH_ONLY candidates.
+        # T03: "released" is reserved for authenticated-admission
+        # partitions; verified producers are research-only candidates.
         rel["admission_state"] = ("APPROVED" if name == "ohlcv"
                                   else "RESEARCH_ONLY")
-    elif spec["status"] == "reference_only" and src.exists():
-        # reference registers are bound by hash, not row-copied
-        rel["records"] = sum(1 for _ in open(src)) - 1
-        rel["status"] = "reference_bound"
-        rel["admission_state"] = "REFERENCE_BOUND"
-        rel["sha256"] = sha256_file(src)
+        rel["status"] = ("released" if rel["admission_state"]
+                         == "APPROVED" else "research_only")
     else:
         rel["status"] = "unavailable"
         rel["admission_state"] = "BLOCKED"
@@ -633,7 +650,12 @@ def reconcile_duplicates(held_csv: Path):
             groups[k].append(row)
     identical = conflicting = 0
     conflict_samples = []
+    all_fields = []
     for k, rows in groups.items():
+        for row in rows:
+            for c in row.keys():
+                if c not in all_fields:
+                    all_fields.append(c)
         sigs = {tuple(sorted((c, row.get(c, "")) for c in fields
                              if c not in ("candidate_set", "source_id",
                                           "source_record",
@@ -652,9 +674,36 @@ def reconcile_duplicates(held_csv: Path):
                                          "rows": len(rows),
                                          "distinct_value_sets": len(sigs),
                                          "distinct_provenance": len(provs)})
+    # T07: preserve EVERY original source reference — full member
+    # ledger, one row per duplicate member, deterministic order.
+    ledger_path = held_csv.parent / "duplicate_groups.csv"
+    n_members = 0
+    with open(ledger_path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["dup_group_id", "member_index"] + all_fields)
+        for gi, (k, rows) in enumerate(
+                sorted(groups.items(),
+                       key=lambda kv: tuple(str(x) for x in kv[0]))):
+            for mi, row in enumerate(rows):
+                n_members += 1
+                w.writerow([f"g{gi:06d}", mi] +
+                           [row.get(c, "") for c in all_fields])
     return {"groups": len(groups), "identical": identical,
             "conflicting": conflicting,
-            "conflict_samples": conflict_samples}
+            "members": n_members,
+            "member_ledger": ledger_path.name,
+            "conflict_samples": conflict_samples,
+            "resolution_policy": {
+                "state": "PENDING_AUTHENTICATED_POLICY",
+                "dedup_applied": False,
+                "audit_order": ["security_id", "trade_date",
+                                "price_basis", "candidate_set",
+                                "source_id", "source_record",
+                                "provenance_ref"],
+                "note": "deterministic ordering is for audit only; "
+                        "counting/source-selection requires an "
+                        "authenticated duplicate_admission_policy "
+                        "approval artifact — no winners selected"}}
 
 
 # ---------------------------------------------------------------------
@@ -832,6 +881,44 @@ def cmd_build(root: Path, admission: Path, out_root: Path,
     for p in sorted((root / "evidence").glob("admission_candidates_*.csv")):
         src_artifacts[p.name] = sha256_file(p)
 
+    # T01/T08: authenticated identity-domain admission state via the
+    # vendored P166 HMAC verifier (fail-closed without operator
+    # keyring; recorded, never fabricated).
+    identity_admission = verify_identity_approvals(root)
+
+    # T06: PR #47 extended reference universe — restricted reference
+    # evidence only. Never expands the tradable universe or coverage
+    # denominators; new symbols still require instrument
+    # classification, effective-dated identity and authenticated
+    # admission.
+    extended_reference = None
+    p167 = root / ("evidence/p167_security_reference_handoffs_"
+                   "2026-12-02.json")
+    if p167.exists():
+        try:
+            p167doc = load_json(p167)
+            cs = p167doc.get("coverage_summary") or {}
+            extended_reference = {
+                "artifact": p167.name,
+                "sha256": sha256_file(p167),
+                "universe_symbols": cs.get("universe"),
+                "new_vs_master": cs.get("new_vs_master"),
+                "admission_state": "REFERENCE_BOUND",
+                "agent8_candidates_pending_review":
+                    (p167doc.get("agent8_release_candidates") or {})
+                    .get("count"),
+                "tradable_universe":
+                    "unchanged - security_master.csv remains "
+                    "authoritative; expansion requires instrument "
+                    "classification + effective-dated identity + "
+                    "authenticated admission",
+                "admitted_records": 0,
+            }
+        except Exception as e:
+            extended_reference = {"artifact": p167.name,
+                                  "error": str(e),
+                                  "admission_state": "BLOCKED"}
+
     # T10: versioned scanner-facing manifest (feature eligibility,
     # provenance, missing-data restrictions, coverage)
     scanner_manifest = {
@@ -853,6 +940,14 @@ def cmd_build(root: Path, admission: Path, out_root: Path,
             "dataset_scope": "trade_date>=2015-01-01; "
                              "2011-2014 excluded; pre-2011 archive only",
             "quarantine": "held_records_never_scanner_visible",
+            "identity_corrections":
+                f"{identity_admission['state']}:p166_hmac_"
+                "keyring_required",
+            "buy_signal_blockers": [
+                "missing dataset dependencies emit no signals",
+                "BLOCKED/REFERENCE_BOUND partitions are not "
+                "scanner-consumable",
+            ],
         },
         "missing_data_restrictions": [
             "no synthetic prices for missing sessions",
@@ -903,10 +998,15 @@ def cmd_build(root: Path, admission: Path, out_root: Path,
         "counts": dict(counts),
         "partitions": build_partition_index(counts),
         "datasets": datasets,
+        "identity_admission": identity_admission,
+        "extended_reference_universe": extended_reference,
         "duplicate_reconciliation": {
             "groups": dup_report["groups"],
             "identical": dup_report["identical"],
             "conflicting": dup_report["conflicting"],
+            "members": dup_report.get("members", 0),
+            "member_ledger": f"held/{dup_report.get('member_ledger')}",
+            "resolution_policy": dup_report.get("resolution_policy"),
             "ledger": "held/duplicate_reconciliation.json",
         },
         "frozen_records": {
@@ -1535,6 +1635,234 @@ def cmd_acceptance(root: Path, gen_dir: Path, stamp: str):
             "coverage_ledger": str(led)}
 
 
+def cmd_coverage_gaps(root: Path, gen_dir: Path, stamp: str):
+    """T04: exact missing security-date gap lists for Agent 1.
+
+    For every security-master symbol, lists certified open sessions
+    inside its effective-dated lifecycle window (>=2015-01-01) that
+    have no canonical OHLCV row. Horizons: trailing 50/150/200/252
+    sessions anchored at the symbol's last observation, plus rolling
+    3-year and 5-year windows. Each gap is classified against
+    available trade evidence: a floorsheet transaction proves trading
+    occurred (true missing observation); absence of evidence is
+    reported as unresolved — never assumed to be a confirmed
+    non-trading session. No forward-fill, no synthetic prices."""
+    errors, man = verify_release(gen_dir)
+    if errors:
+        return {"ok": False, "errors": errors}
+    cal, master = load_reference(root)
+    open_dates = sorted(d for d, s in cal.items()
+                        if s in CALENDAR_OPEN
+                        and d >= CANONICAL_START.isoformat())
+    if not open_dates:
+        return {"ok": False, "errors": ["no_active_sessions"]}
+    latest = open_dates[-1]
+    latest_d = parse_date(latest)
+
+    sym_dates = defaultdict(set)
+    for f in man.get("files", []):
+        if not f["path"].startswith("canonical/"):
+            continue
+        with open(gen_dir / f["path"], newline="",
+                  errors="replace") as fh:
+            for row in csv.DictReader(fh):
+                sym_dates[row["symbol"]].add(row["trade_date"])
+
+    # floorsheet trade evidence — bulk-candidate tape only (partial
+    # coverage); used to prove a trade occurred, never to prove the
+    # absence of one.
+    fs_trades = set()
+    fs = gen_dir / "datasets" / "floorsheet" / "floorsheet.csv"
+    if fs.exists():
+        with open(fs, newline="", errors="replace") as fh:
+            for row in csv.DictReader(fh):
+                fs_trades.add((row.get("symbol"),
+                               row.get("trade_date")))
+
+    def years_back(n):
+        return date(latest_d.year - n, latest_d.month,
+                    latest_d.day)
+
+    horizons = [("w50", 50), ("w150", 150), ("w200", 200),
+                ("w252", 252)]
+    rolling = [("y3", years_back(3).isoformat()),
+               ("y5", years_back(5).isoformat())]
+
+    csv_path = root / "evidence" / f"release_coverage_gaps_{stamp}.csv"
+    n_rows = 0
+    per_horizon = {h: {"symbols_evaluated": 0, "symbols_deficient": 0,
+                       "gap_dates": 0,
+                       "trade_evidence_no_canonical_row": 0,
+                       "no_transaction_evidence_unresolved": 0}
+                   for h, _ in horizons + rolling}
+    contig_hist = Counter()
+    symbols_evaluated = 0
+
+    with open(csv_path, "w", newline="") as out:
+        w = csv.writer(out)
+        w.writerow(["symbol", "security_id", "horizon",
+                    "window_start", "window_end", "missing_date",
+                    "classification"])
+        for sid_sym, m in sorted(master.items()):
+            sym = m["symbol"]
+            vf = parse_date(m.get("lifecycle_valid_from")) or \
+                parse_date(m.get("first_executed_trade_date"))
+            vt = parse_date(m.get("lifecycle_valid_to"))
+            start = max(vf or CANONICAL_START, CANONICAL_START)
+            end = min(vt, latest_d) if vt else latest_d
+            if start > end:
+                continue
+            sess = [d for d in open_dates
+                    if start.isoformat() <= d <= end.isoformat()]
+            if not sess:
+                continue
+            sess_set = set(sess)
+            obs = {d for d in sym_dates.get(sym, set())
+                   if d in sess_set}
+            symbols_evaluated += 1
+            # contiguous observed tail (same rule as acceptance)
+            contig = 0
+            for d in reversed(sess):
+                if d in obs:
+                    contig += 1
+                elif contig > 0:
+                    break
+            contig_hist[min(contig // 50 * 50, 250)] += 1
+            anchor = max(obs) if obs else sess[-1]
+            windows = []
+            for name, n in horizons:
+                le = [d for d in sess if d <= anchor]
+                windows.append((name, le[-n:]))
+            for name, wstart in rolling:
+                windows.append((name, [d for d in sess
+                                       if d >= wstart and d <= anchor]))
+            for name, window in windows:
+                if not window:
+                    continue
+                per_horizon[name]["symbols_evaluated"] += 1
+                wset = set(window)
+                missing = sorted(wset - obs)
+                if missing:
+                    per_horizon[name]["symbols_deficient"] += 1
+                for d in missing:
+                    cls = ("trade_evidence_no_canonical_row"
+                           if (sym, d) in fs_trades else
+                           "no_transaction_evidence_unresolved")
+                    per_horizon[name]["gap_dates"] += 1
+                    per_horizon[name][cls] += 1
+                    w.writerow([sym, m.get("security_id", ""), name,
+                                window[0], window[-1], d, cls])
+                    n_rows += 1
+
+    summary = {
+        "kind": "release_coverage_gap_summary",
+        "schema_version": SCHEMA_VERSION,
+        "generated_at_utc": utcnow(),
+        "generation_id": man.get("generation_id"),
+        "symbols_evaluated": symbols_evaluated,
+        "contiguous_tail_histogram":
+            {str(k): v for k, v in sorted(contig_hist.items())},
+        "per_horizon": per_horizon,
+        "gap_ledger": csv_path.name,
+        "caveats": [
+            "floorsheet evidence is bulk-candidate tape only; "
+            "no_transaction_evidence_unresolved is NOT a confirmed "
+            "non-trading session — a complete transaction tape is "
+            "required to confirm non-trading",
+            "missing sessions are never forward-filled or synthesized",
+            "horizon windows anchor at each symbol's last observed "
+            "session (delisted symbols evaluated on their own "
+            "lifecycle window)",
+        ],
+        "admitted_records": 0,
+    }
+    # accurate warmup count: recompute per symbol quickly
+    w200 = 0
+    for sid_sym, m in master.items():
+        sym = m["symbol"]
+        vf = parse_date(m.get("lifecycle_valid_from")) or \
+            parse_date(m.get("first_executed_trade_date"))
+        vt = parse_date(m.get("lifecycle_valid_to"))
+        start = max(vf or CANONICAL_START, CANONICAL_START)
+        end = min(vt, latest_d) if vt else latest_d
+        if start > end:
+            continue
+        sess = [d for d in open_dates
+                if start.isoformat() <= d <= end.isoformat()]
+        if not sess:
+            continue
+        sset = set(sess)
+        obs = {d for d in sym_dates.get(sym, set()) if d in sset}
+        c = 0
+        for d in reversed(sess):
+            if d in obs:
+                c += 1
+            elif c > 0:
+                break
+        if c >= 200:
+            w200 += 1
+    summary["warmup_200_contiguous_symbols"] = w200
+    out_json = root / "evidence" / \
+        f"release_coverage_gap_summary_{stamp}.json"
+    out_json.write_text(json.dumps(summary, indent=1,
+                                   sort_keys=True) + "\n")
+    summary["ok"] = True
+    summary["gap_rows"] = n_rows
+    summary["summary_json"] = out_json.name
+    return summary
+
+
+def cmd_bundle(root: Path, gen_dir: Path, stamp: str):
+    """T09: versioned, hash-bound staging release bundle for Agent 9.
+
+    Emits a bundle manifest referencing the generation's manifest,
+    scanner manifest and every file digest — research-only staging,
+    never production activation. Missing/blocked dataset dependencies
+    are carried explicitly so they cannot silently generate signals.
+    """
+    errors, man = verify_release(gen_dir, root=root)
+    if errors:
+        return {"ok": False, "errors": errors}
+    gen_id = man.get("generation_id")
+    files = []
+    for f in man.get("files", []):
+        p = gen_dir / f["path"]
+        files.append({"path": f["path"], "sha256": f.get("sha256"),
+                      "bytes": f.get("bytes"), "rows": f.get("rows"),
+                      "present": p.is_file(),
+                      "hash_ok": (p.is_file() and
+                                  sha256_file(p) == f.get("sha256"))})
+    sm_path = gen_dir / "scanner_manifest.json"
+    bundle = {
+        "kind": "staging_release_bundle",
+        "schema_version": SCHEMA_VERSION,
+        "generated_at_utc": utcnow(),
+        "generation_id": gen_id,
+        "release_manifest_sha256": sha256_file(gen_dir / "manifest.json"),
+        "scanner_manifest_sha256": (sha256_file(sm_path)
+                                    if sm_path.exists() else None),
+        "parent_release": man.get("parent_release"),
+        "files": files,
+        "dataset_admission_states": {
+            k: v.get("admission_state")
+            for k, v in (man.get("datasets") or {}).items()},
+        "identity_admission_state":
+            (man.get("identity_admission") or {}).get("state"),
+        "staging_only": True,
+        "production_activation": False,
+        "note": "research-only staging bundle; blocked/unavailable "
+                "datasets emit no scanner signals",
+        "admitted_records": 0,
+    }
+    out = root / "evidence" / f"staging_bundle_{gen_id}_{stamp}.json"
+    out.write_text(json.dumps(bundle, indent=1, sort_keys=True) + "\n")
+    bad = [f["path"] for f in files if not f["hash_ok"]]
+    return {"ok": not bad, "bundle": out.name, "files": len(files),
+            "hash_mismatches": bad,
+            "dataset_admission_states":
+                bundle["dataset_admission_states"]}
+
+
 def scan_all_scope(gen_dir: Path, man: dict) -> int:
     n = 0
     for f in man.get("files", []):
@@ -1703,6 +2031,14 @@ def main():
     a.add_argument("release")
     a.add_argument("--stamp", required=True)
 
+    g = sub.add_parser("gaps")
+    g.add_argument("release")
+    g.add_argument("--stamp", required=True)
+
+    bu = sub.add_parser("bundle")
+    bu.add_argument("release")
+    bu.add_argument("--stamp", required=True)
+
     ac = sub.add_parser("activate")
     ac.add_argument("generation")
     ac.add_argument("--out", default="releases")
@@ -1730,6 +2066,10 @@ def main():
         r = {"ok": rep.get("ok"), "errors": errs, "report": rep}
     elif args.cmd == "acceptance":
         r = cmd_acceptance(root, Path(args.release), args.stamp)
+    elif args.cmd == "gaps":
+        r = cmd_coverage_gaps(root, Path(args.release), args.stamp)
+    elif args.cmd == "bundle":
+        r = cmd_bundle(root, Path(args.release), args.stamp)
     elif args.cmd == "activate":
         r = cmd_activate(root, Path(args.out), args.generation)
     elif args.cmd == "rollback":

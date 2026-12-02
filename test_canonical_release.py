@@ -387,25 +387,55 @@ class TestActivationSafety(unittest.TestCase):
 
 
 class TestP166IdentityApprovals(unittest.TestCase):
+    """T01: engine delegates to Agent 3's HMAC-authenticated P166
+    verifier. Unsigned approvals are rejected even when every metadata
+    field is present; only P154-signed envelopes from the authorized
+    external keyring can verify."""
+
+    def _requests(self, root):
+        return {"requests": [{
+            "request_id": "r1",
+            "kind": "identity_lifecycle_admission_request",
+            "record_key": {"field": "listing_on_nepse",
+                           "security_id": "1", "symbol": "TEST"},
+            "evidence_sha256": "e" * 64,
+            "methodology_version": "p165.v1",
+            "proposed_value": {"ad_date": "2015-01-01"}}]}
+
+    def _master(self, root):
+        (root / "evidence"
+         / "security_identity_lifecycle_master_2026-11-29.csv"
+         ).write_text("symbol,note\nTEST,x\n")
+
+    def _approval_doc(self, root, payload=None, signature="",
+                      attestation=True):
+        adir = root / "evidence/identity_record_approvals"
+        adir.mkdir(parents=True, exist_ok=True)
+        doc = {"kind": "identity_record_approval"}
+        if attestation:
+            doc["attestation"] = {
+                "attestation_version": "p166.v1",
+                "signer_key_id": "k_test",
+                "payload": payload or {},
+                "signature": signature}
+        else:
+            doc.update(payload or {})
+        (adir / "r1.json").write_text(json.dumps(doc))
+
     def test_absent_requests_blocked(self):
         with tempfile.TemporaryDirectory() as td:
             root, _ = make_fixture(td)
             res = cr.verify_identity_approvals(root)
             self.assertEqual(res["state"], "BLOCKED_APPROVAL")
 
-    def test_self_approval_rejected(self):
+    def test_unsigned_metadata_complete_rejected(self):
+        """All binding fields present but no attestation -> rejected."""
         with tempfile.TemporaryDirectory() as td:
             root, _ = make_fixture(td)
+            self._master(root)
             (root / "evidence/p165_admission_requests.json").write_text(
-                json.dumps({"requests": [{
-                    "request_id": "r1",
-                    "record_key": {"field": "listing_on_nepse",
-                                   "security_id": "1",
-                                   "symbol": "TEST"}}]}))
-            adir = root / "evidence/identity_record_approvals"
-            adir.mkdir(parents=True)
-            (adir / "r1.json").write_text(json.dumps({
-                "kind": "identity_record_approval",
+                json.dumps(self._requests(root)))
+            self._approval_doc(root, attestation=False, payload={
                 "decision": "APPROVED", "request_id": "r1",
                 "record_key": {"field": "x"},
                 "proposed_value_sha256": "a" * 64,
@@ -413,13 +443,166 @@ class TestP166IdentityApprovals(unittest.TestCase):
                 "methodology_version": "p165.v1",
                 "effective_dates": {}, "restrictions": [],
                 "source_hashes": {},
-                "reviewer": "agent3", "submitted_by": "agent3",
+                "reviewer": "human-reviewer",
+                "submitted_by": "agent3-p165",
                 "decided_at": "2026-12-01T00:00:00+00:00",
-                "rationale": "self"}))
-            res = cr.verify_identity_approvals(root)
+                "rationale": "looks fine"})
+            res = cr.verify_identity_approvals(root, keyring={})
             self.assertEqual(res["state"], "BLOCKED_APPROVAL")
-            self.assertTrue(any("unauthorized_reviewer" in e
-                                for e in res["errors"]))
+            self.assertTrue(any("unsigned" in e or "attestation" in e
+                                for e in res["errors"]),
+                            res["errors"])
+
+    def test_signed_approval_accepted_forgery_rejected(self):
+        import p154_capture_attestation as p154
+        import p166_admission_integration as p166
+        with tempfile.TemporaryDirectory() as td:
+            root, _ = make_fixture(td)
+            self._master(root)
+            reqs = self._requests(root)
+            (root / "evidence/p165_admission_requests.json").write_text(
+                json.dumps(reqs))
+            req = reqs["requests"][0]
+            exp = p166.expected_approval(req, root)
+            payload = {
+                "decision": "APPROVED",
+                **{k: exp[k] for k in
+                   ("request_id", "request_sha256", "record_key",
+                    "proposed_value_sha256", "original_value_sha256",
+                    "methodology_version", "submitted_by")},
+                "effective_dates": {}, "restrictions": [],
+                "source_hashes": {},
+                "reviewer": "external-reviewer",
+                "decided_at": "2026-12-01T00:00:00+00:00",
+                "rationale": "verified against source"}
+            key = b"k" * 32
+            kid = p154.key_id(key)
+            sig = p154.sign(payload, key)
+            adir = root / "evidence/identity_record_approvals"
+            adir.mkdir(parents=True, exist_ok=True)
+            (adir / "r1.json").write_text(json.dumps({
+                "kind": "identity_record_approval",
+                "attestation": {
+                    "attestation_version": "p166.v1",
+                    "signer_key_id": kid,
+                    "payload": payload,
+                    "signature": sig}}))
+            res = cr.verify_identity_approvals(
+                root, keyring={kid: key})
+            self.assertEqual(res["state"], "APPROVED", res["errors"])
+            self.assertEqual(res["approved"], 1)
+            # forged signature under same metadata -> rejected
+            (adir / "r1.json").write_text(json.dumps({
+                "kind": "identity_record_approval",
+                "attestation": {
+                    "attestation_version": "p166.v1",
+                    "signer_key_id": kid,
+                    "payload": payload,
+                    "signature": "hmac-sha256:" + "0" * 64}}))
+            res2 = cr.verify_identity_approvals(
+                root, keyring={kid: key})
+            self.assertNotEqual(res2["state"], "APPROVED")
+            self.assertTrue(any("invalid_signature" in e
+                                for e in res2["errors"]),
+                            res2["errors"])
+
+    def test_no_keyring_fails_closed(self):
+        """Validly-signed approval but no operator keyring ->
+        KEY_UNAVAILABLE, never APPROVED."""
+        import p154_capture_attestation as p154
+        import p166_admission_integration as p166
+        with tempfile.TemporaryDirectory() as td:
+            root, _ = make_fixture(td)
+            self._master(root)
+            reqs = self._requests(root)
+            (root / "evidence/p165_admission_requests.json").write_text(
+                json.dumps(reqs))
+            req = reqs["requests"][0]
+            exp = p166.expected_approval(req, root)
+            payload = {
+                "decision": "APPROVED",
+                **{k: exp[k] for k in
+                   ("request_id", "request_sha256", "record_key",
+                    "proposed_value_sha256", "original_value_sha256",
+                    "methodology_version", "submitted_by")},
+                "effective_dates": {}, "restrictions": [],
+                "source_hashes": {},
+                "reviewer": "external-reviewer",
+                "decided_at": "2026-12-01T00:00:00+00:00",
+                "rationale": "verified"}
+            key = b"k" * 32
+            kid = p154.key_id(key)
+            adir = root / "evidence/identity_record_approvals"
+            adir.mkdir(parents=True, exist_ok=True)
+            (adir / "r1.json").write_text(json.dumps({
+                "kind": "identity_record_approval",
+                "attestation": {
+                    "attestation_version": "p166.v1",
+                    "signer_key_id": kid,
+                    "payload": payload,
+                    "signature": p154.sign(payload, key)}}))
+            res = cr.verify_identity_approvals(root, keyring={})
+            self.assertNotEqual(res["state"], "APPROVED")
+            self.assertTrue(any("key_unavailable" in e or
+                                "operator_keyring" in e
+                                for e in res["errors"]),
+                            res["errors"])
+
+
+class TestDependencyAndGapArtifacts(unittest.TestCase):
+    def test_dependency_artifact_altered_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, _ = make_fixture(td)
+            errs, _ = cr.verify_dependencies(root)
+            self.assertEqual(errs, [])
+            # alter the pinned artifact bytes
+            p = root / "evidence/p254_scanner_data_contract.json"
+            p.write_text(p.read_text() + " ")
+            errs, _ = cr.verify_dependencies(root)
+            self.assertTrue(any("dep_artifact_altered" in e
+                                for e in errs), errs)
+
+    def test_required_dependency_unverifiable_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, _ = make_fixture(td)
+            # registry points required dep at a missing artifact
+            reg = root / "evidence/release_dependency_registry_test.json"
+            d = json.loads(reg.read_text())
+            d["dependencies"]["scanner_contract"]["artifact_path"] = \
+                "evidence/does_not_exist.json"
+            reg.write_text(json.dumps(d))
+            errs, _ = cr.verify_dependencies(root)
+            self.assertTrue(any("dep_artifact_unverifiable" in e
+                                for e in errs), errs)
+
+    def test_coverage_gaps_ledger(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, adm = make_fixture(td)
+            r = cr.cmd_build(root, adm, root / "releases", "tg")
+            self.assertTrue(r["ok"], r.get("errors"))
+            g = cr.cmd_coverage_gaps(root, Path(r["dir"]), "tg")
+            self.assertTrue(g["ok"], g.get("errors"))
+            self.assertTrue((root / "evidence"
+                             / "release_coverage_gaps_tg.csv").exists())
+            self.assertTrue((root / "evidence"
+                             / "release_coverage_gap_summary_tg.json")
+                            .exists())
+            self.assertEqual(g["admitted_records"], 0)
+
+    def test_duplicate_member_ledger_preserves_sources(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, adm = make_fixture(td)
+            r = cr.cmd_build(root, adm, root / "releases", "td")
+            self.assertTrue(r["ok"], r.get("errors"))
+            held = Path(r["dir"]) / "held"
+            self.assertTrue((held / "duplicate_groups.csv").exists())
+            man = json.loads(
+                (Path(r["dir"]) / "manifest.json").read_text())
+            dr = man["duplicate_reconciliation"]
+            self.assertEqual(dr["resolution_policy"]["dedup_applied"],
+                             False)
+            self.assertEqual(dr["resolution_policy"]["state"],
+                             "PENDING_AUTHENTICATED_POLICY")
 
 
 if __name__ == "__main__":

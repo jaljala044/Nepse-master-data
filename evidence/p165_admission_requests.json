@@ -1,0 +1,801 @@
+{
+ "admitted_records": 0,
+ "generated_at": "2026-12-01T20:36:26.673040+00:00",
+ "methodology_version": "p165.v1",
+ "note": "Requests bind exact proposed values, original records, evidence hashes, event semantics and methodology version for INDEPENDENT human review. No self-approval; nothing is admitted by this artifact.",
+ "requests": [
+  {
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "exchange_listing_effective_date",
+   "evidence": [
+    {
+     "document_date": "2024-05-12",
+     "document_sha256": "7a20329978009e0b423b825d26e770bbb1fab21f0b0acab04940bbea1bbfefd6",
+     "excerpt": "h instances. 4. Analysis of share transaction and progress of the company The company was listed on Nepal Stock Exchange on date 2067/01/03 and started the share trading on date 2067/01/29. The detail",
+     "p164_reference_id": "2b760189b4aac5474c0e",
+     "page": 1
+    }
+   ],
+   "evidence_sha256": "fbd12cdd19997a1cdb6e82c562b34286ea4e263e5f92b8fabc083b4b2c5201cc",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "ad_date": "2010-04-16",
+    "bs_date_verbatim": "2067/01/03",
+    "conversion_method": "nepali-datetime",
+    "conversion_verified": true
+   },
+   "record_key": {
+    "field": "listing_on_nepse",
+    "security_id": "385",
+    "symbol": "ALICL"
+   },
+   "request_id": "p165-8c205a6a2e4d5ce7",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "first_share_trading_commencement",
+   "evidence": [
+    {
+     "document_date": "2024-05-12",
+     "document_sha256": "7a20329978009e0b423b825d26e770bbb1fab21f0b0acab04940bbea1bbfefd6",
+     "excerpt": "h instances. 4. Analysis of share transaction and progress of the company The company was listed on Nepal Stock Exchange on date 2067/01/03 and started the share trading on date 2067/01/29. The detail",
+     "p164_reference_id": "2b760189b4aac5474c0e",
+     "page": 1
+    }
+   ],
+   "evidence_sha256": "e2f399ecf1ab4c5076d2132f849986594952bd8c653e8b44d81d83e41c78db6e",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "ad_date": "2010-05-12",
+    "bs_date_verbatim": "2067/01/29",
+    "conversion_method": "nepali-datetime",
+    "conversion_verified": false
+   },
+   "record_key": {
+    "field": "share_trading_commencement",
+    "security_id": "385",
+    "symbol": "ALICL"
+   },
+   "request_id": "p165-4f65e9482dc57b32",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "counterparty": "erstwhile Civil Bank Limited",
+   "event_semantics": "merger_successor_shares_listed_on_nepse",
+   "evidence": [
+    {
+     "document_date": "2023-06-02",
+     "document_sha256": "30fa2edc3bf5caf2070253a428cbf76a6c796e5e0d239146f9ba36822a60f3b7",
+     "excerpt": "7,65,03,918.49 number of shares allotted to shareholders of erstwhile Civil Bank Limited were listed on 2079/11/25. Maximum share price, minimum share price, last share price and total number of share",
+     "p164_reference_id": "5ba8ba957218af0a15f4",
+     "page": 1
+    }
+   ],
+   "evidence_sha256": "5d5a20a8e3da6e8f693e16ff66561dcffd209b643c0be08ea6dfb1b5532bb2be",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "ad_date": "2023-03-09",
+    "bs_date_verbatim": "2079/11/25",
+    "conversion_method": "nepali-datetime",
+    "conversion_verified": false
+   },
+   "record_key": {
+    "field": "successor_share_listing",
+    "security_id": "134",
+    "symbol": "HBL"
+   },
+   "request_id": "p165-977a2e617a984c74",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "fd1f1fafaabf5036108e516e97517a2c21fe8eb2f25d8448291c5929a553c01e",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE172A00004",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "195",
+    "symbol": "BNL"
+   },
+   "request_id": "p165-9c9248e91397f57c",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "a6c1b29a21543321583e87c58b610c143682d4bfa4add2721276940304eece65",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE046A00000",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "164",
+    "symbol": "CBBL"
+   },
+   "request_id": "p165-6a176e7c77f4f3fb",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "73165a53c42e0ffefa64387ae8b8cfb0a8aa7e7ca51c14f486fa322d7c8a357a",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE110A00004",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "166",
+    "symbol": "DDBL"
+   },
+   "request_id": "p165-2bb92203ca4b7945",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "e0dc08802fa7f27d9ed2b438c4e5f8c4a4514c8d0c277b91df1526edba891b0d",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE016A00003",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "137",
+    "symbol": "EBL"
+   },
+   "request_id": "p165-b1a44a12124a2522",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "8fa0ce10cfd8142d59bb664d1db33b6a519c371893857ece8eac77f915f60577",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE051A00000",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "274",
+    "symbol": "EDBL"
+   },
+   "request_id": "p165-13fae99122dce52f",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "d270b36be99d5928dc13b6a01809d1c707c80677a5d671bbde0f9c77466614bb",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE126A00000",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "263",
+    "symbol": "GMFIL"
+   },
+   "request_id": "p165-1610f77e7b524aab",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "7de3f1bbf9a1ae786c4177b8e2ae1fe9c87df014dcb92210793cf0cd2271282a",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE019A00007",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "134",
+    "symbol": "HBL"
+   },
+   "request_id": "p165-70e7aaf603fc7d63",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "dcb41e584068956bab5dff83a8167406506f12c5dd755de0683103454255debe",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE128A00006",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "273",
+    "symbol": "ICFC"
+   },
+   "request_id": "p165-67cd90f6677e08a9",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "0d715f7cbb826c3dd273bb36bf77aafdfa351d362731d4d62476e556f8064dbd",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE205A00002",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "186",
+    "symbol": "IGI"
+   },
+   "request_id": "p165-4233ef57a548e25d",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "3a82d3933803c7fb173688504cb09c0212a0fad58f20144bc4e30de6760697ce",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE204A00005",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "188",
+    "symbol": "LICN"
+   },
+   "request_id": "p165-037f64c2749ef7f0",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "9876a64d82504bbc57eb681e667e991a1ad8f3c8bf105a1823bb49e0e3dba1c4",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE004A00009",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "141",
+    "symbol": "LSL"
+   },
+   "request_id": "p165-d25c7f17f106bb29",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "2d0908cdc48d08fffdf10e97c1bd876b5986cdd91b8e27a5ef4bdf798d7a7cd2",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE076A00007",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "172",
+    "symbol": "NABBC"
+   },
+   "request_id": "p165-cc6e8dbf86eb6fc5",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "db477519d38da2bb621327d2c0a4f348adad609a4bd5ff311325255f7f333e65",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE144A00003",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "194",
+    "symbol": "NFS"
+   },
+   "request_id": "p165-300853b65342564a",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "774e43393ff924ca6b237df6d4f1a42796911a6551e969f4f6785b51d5f9dacb",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE207A00008",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "183",
+    "symbol": "NIL"
+   },
+   "request_id": "p165-4f65e2cd9cfcf7f7",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "d3c7a977d68c3378c868af7bbf8191152309b4100fc901843a99d1b3d76451ea",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE266A00004",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "704",
+    "symbol": "NMBMF"
+   },
+   "request_id": "p165-0da1778ae1e2dc7a",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "9e162168a7e82b572857d6613ad97fc35d88546a599b0809c9b2fbf983195099",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE167A00004",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "149",
+    "symbol": "OHL"
+   },
+   "request_id": "p165-c0ba3b0dfd658860",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "e61fcff57d76e604da15c198559bb07670a72cb6d277a037c277ba117b60dadb",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE199A00007",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "184",
+    "symbol": "PRIN"
+   },
+   "request_id": "p165-ef7573d77e9ced2f",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "28163c6399c1f69c077298117079b3caec40316699b4e86ba53b4081f1254b01",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE213A00006",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "177",
+    "symbol": "RBCL"
+   },
+   "request_id": "p165-54989f153d560410",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "d2fa6eecd926ff37ec25047ceb1e23a7b21227094c865d826ba88bb322af7fde",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE224A00003",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "587",
+    "symbol": "RLFL"
+   },
+   "request_id": "p165-0f3d9bf6f0186524",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "75de68b95f82c1f446309d1cb993ce764d0a275bdfc85e4781c5b32e6a99ff4c",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE093A00002",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "472",
+    "symbol": "SADBL"
+   },
+   "request_id": "p165-8cd1cfe4189a83b6",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "75057baa4bdaf1b7003372c182ca673cc482f7887ccc0571f9e2cceffa2c970a",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE214A00004",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "185",
+    "symbol": "SALICO"
+   },
+   "request_id": "p165-3eba2c50feb1a28a",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "52a80f547a006a2e006804fe222af849e456fc42ccaf8469d8a2f467456f171a",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE033A00008",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "133",
+    "symbol": "SCB"
+   },
+   "request_id": "p165-e4e3087557f09c5d",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "501d690b79e986fb1b48f0ebc884dd56fff9f2310b8760bc750b9d9202786967",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE211A00000",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "182",
+    "symbol": "SPIL"
+   },
+   "request_id": "p165-71719514761035cb",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "90530a8397a49f47b62f0b36b1c9050e533e163c8d19679e88ce577e1883d93a",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE382A00009",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "5982",
+    "symbol": "SRLI"
+   },
+   "request_id": "p165-64a442ebabcf2fc3",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "7f87f38a53833df1ffe06eecb79bc53f1184fc438f0b42df931b28fa5f823ab3",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE102A00001",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "268",
+    "symbol": "SWBBL"
+   },
+   "request_id": "p165-f45a958efde0d4db",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "15fd5e95833eafc3c0c1b9e6c46efc6be5126d4127cd26940dfe58c996d45bb5",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE262A00003",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "706",
+    "symbol": "SWMF"
+   },
+   "request_id": "p165-c0adde555193bc02",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "admitted_records": 0,
+   "event_semantics": "isin_assignment_evidence_binding",
+   "evidence": [
+    {
+     "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+     "source": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json",
+     "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1"
+    }
+   ],
+   "evidence_sha256": "e08d4f849ec8aa9606db3007882e4abba386785a46f73efc59bec752d0d62ffa",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p165.v1",
+   "proposed_value": {
+    "isin": "NPE188A00000",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "record_key": {
+    "field": "isin",
+    "security_id": "219",
+    "symbol": "UNL"
+   },
+   "request_id": "p165-b7b0f671e830f014",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  }
+ ],
+ "requests_version": "p165.v1"
+}
