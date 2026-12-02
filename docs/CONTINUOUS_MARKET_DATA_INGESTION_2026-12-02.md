@@ -183,3 +183,82 @@ reports from preserved bytes with zero network, `bundle` exports a
 
 `test_continuous_ingest` — 29 tests (15 original + 14 P320 acceptance).
 All fixture-based; no network in CI.
+
+---
+
+# P321 — Final Acceptance (2026-12-02, baseline cf1ad4d4)
+
+## H49–H62 resolution matrix
+
+| H | Resolution | Evidence |
+|---|---|---|
+| H49 | `verify_stored` now bidirectional: every manifest record checked for existence + sha256 + byte length; every raw file must be manifested; malformed manifest lines fail | TestManifestIntegrity (3 tests) |
+| H50 | Unmanifested raw files rejected | test_unmanifested_raw_file_fails |
+| H51 | Revisions preserved: `.r{n}` for date-keyed AND ShareSansar per-symbol payloads (republished history → `REVISION_OBSERVED`, original retained) | fetch_sharesansar_day revision path |
+| H52 | Strict txn gate: invalid qty/rate/amount or `amount≠qty×rate` (>0.01, no authenticated rounding policy) → excluded from H/L/V/T/txn_count entirely | TestTxnPolicy B |
+| H53 | Conflicting contractId duplicates (different price/timestamp) → both quarantined, neither aggregates; missing contractId → `restricted_no_contract_id`, excluded per Agent-7 t06 policy | TestTxnPolicy C/D |
+| H54 | Normalized rows bind `evidence{file,sha256}`; revised payloads resolve to exact `.r{n}` path+hash | normalize_records + store_raw |
+| H55 | Reserialized-vs-original distinguished: `raw_bytes` preserved verbatim; manifest `bytes` = exact length | store_raw(bytes) |
+| H56 | All state writes atomic; dry-run skips lock file creation AND all source writes incl. ShareSansar | test_dry_run_writes_nothing + lock guard |
+| H57 | `SOURCE_DATE_MISMATCH` quarantine when source-reported date ≠ requested | TestDateValidation |
+| H58 | `UNKNOWN_CALENDAR` state — dates absent from calendar never classified NON_TRADING; `_calendar_staleness` warns on uncovered would-be sessions | status output |
+| H59 | Per-source/session/security retry obligations in state.json + retry_queue prioritized by `run --incremental` | existing + P320 |
+| H60 | Agent-5/Agent-7 coordination: contractId dedup implements Agent-7 t06 policy (353 resolved via contract IDs; 4,443 unresolved flagged); no competing broker-intelligence module built | aggregate_floorsheet_tape docstring |
+| H61 | `PARTIAL_SESSION`, per-security freshness, prev-session adjacent review retained from P320 | unchanged |
+| H62 | Real `nepse-release-manifest/2` bundle + payload dir — verified against consumer REQUIRED_KEYS, not just labelled | consumer dry-run below |
+
+## Actual consumer executions (producer cf1ad4d4→new head)
+
+- **Agent-9 scheduler** `jaljala044/nepse-elite-ai-scanner-pro` PR #546
+  @ `bda0c10d` (`scripts/staging_refresh_orchestrator.sh` +
+  `staging_release_refresh.py`) — inspected exact head.
+- `staging_release_refresh.py --dry-run` on our bundle:
+  `DRY-RUN OK: staging_bundle_rel-2026-11-27a_2026-12-02a files=4
+  rows=706 blocked=[] aggregate=332184cc16eb6602`
+- Full orchestrator run (fixture state dir): manifest validated →
+  applied → checkpoint + freshness recorded, rc=0.
+- Negative tests: `admitted_records=5` → `REJECT rc=2`; corrupted
+  `payload_sha256` binding → `REJECT rc=2`.
+
+## Corrected November 27 reconstruction
+
+Strict txn gate on 42,821 tape transactions: **0 invalid, 0
+conflicting, 0 restricted, 0 arithmetic mismatches, 0 duplicate
+contracts** — tape aggregates now match official exactly
+(e.g. NABIL V=47,616 T=26,501,345.5 txn=300 on both lineages).
+Candidates regenerated: 706 rows (353 official + 353 tape), all
+TRADED — count preserved because evidence was genuinely clean, not
+artificially.
+
+## Calendar investigation (T03)
+
+Certified calendar open-coverage **ends 2026-11-27**. Official
+today-price probe: 11-28/29 empty (non-trading), **11-30 (358 rows),
+12-01 (350), 12-02 (366) are real sessions missing from calendar** —
+coverage gap, not closure. Acquired all three (716/700/732 candidate
+rows each) into staging as `NOT_IN_CALENDAR`/`MISSING_EVIDENCE` —
+calendar owner must certify before they count as sessions.
+`_calendar_staleness` now reports 4 uncovered would-be dates
+(11-29,30,12-01,02) with `stale=true`.
+
+## Operational cycle evidence
+
+Acquisition ✓ (3 new sessions) · partial/retry/interrupt ✓ (P320
+tests) · revision detection ✓ · corruption rejection ✓ (verify +
+consumer REJECT) · research bundle consumption ✓ (orchestrator
+applied, admitted=0) · freshness ✓ · unauthorized admission rejected
+✓ (release_gate BLOCKED_APPROVAL + consumer rc=2).
+
+## Tests
+
+`test_continuous_ingest` — **39 tests** (15 + 14 P320 + 10 P321
+acceptance), all fixture-based.
+
+## Remaining external dependencies
+
+- Calendar owner/Agent-6: certify 2026-11-30→12-02 sessions (evidence
+  staged, official-source verified) and extend calendar coverage.
+- Agent-5: canonical contract-level dedup module (producer dedup is
+  provisional contractId-level per Agent-7 t06).
+- Agent-8: authenticated release-gate approval for any admission.
+- Agent-7: tape O/C chronology (producer emits H/L/V/T only).

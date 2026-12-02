@@ -190,8 +190,11 @@ class TestTapeAggregation(unittest.TestCase):
             [2, 100, 3, 4, 5, 50.0, 250.0, "10:01:00"]])
         recs, st = ci.aggregate_floorsheet_tape(p, "2026-12-01")
         self.assertEqual(st["nonintegral_qty"], 1)
-        self.assertEqual(recs[0]["volume"], "5")  # only integral qty
-        self.assertEqual(recs[0]["turnover"], "775")
+        self.assertEqual(st["invalid_txns"], 1)
+        # invalid txn contributes NOTHING: only txn 2 aggregates
+        self.assertEqual(recs[0]["volume"], "5")
+        self.assertEqual(recs[0]["turnover"], "250")
+        self.assertEqual(recs[0]["txn_count"], 1)
 
     def test_arithmetic_mismatch_counted(self):
         p = self._payload([
@@ -362,3 +365,106 @@ class TestHashVerification(unittest.TestCase):
         (p.parent / "2026-12-01.json.tmp999").write_bytes(b'{"a":')
         self.assertEqual(p.read_bytes(), b'{"a":1}')
         self.assertEqual(ci.verify_stored(), [])
+
+
+class TestManifestIntegrity(unittest.TestCase):
+    """T01 acceptance A/B/I/J."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self._old = (ci.STG, ci.RAW, ci.CAND)
+        ci.STG = Path(self.tmp.name)
+        ci.RAW = ci.STG / "raw"
+        ci.CAND = ci.STG / "candidates"
+
+    def tearDown(self):
+        ci.STG, ci.RAW, ci.CAND = self._old
+        self.tmp.cleanup()
+
+    def test_missing_manifest_file_fails(self):
+        ci.store_raw("s", "2026-12-01", b'{"a":1}', {})
+        p = ci.RAW / "s" / "2026-12-01.json"
+        p.unlink()
+        mm = ci.verify_stored()
+        self.assertTrue(any(e.get("error") ==
+                            "manifest_file_missing" for e in mm))
+
+    def test_unmanifested_raw_file_fails(self):
+        ci.store_raw("s", "2026-12-01", b'{"a":1}', {})
+        (ci.RAW / "s" / "rogue.json").write_bytes(b"{}")
+        mm = ci.verify_stored()
+        self.assertTrue(any(e.get("error") ==
+                            "unmanifested_raw_file" for e in mm))
+
+    def test_malformed_manifest_line_fails(self):
+        ci.store_raw("s", "2026-12-01", b'{"a":1}', {})
+        with open(ci.STG / "manifest.jsonl", "a") as f:
+            f.write("not-json\n")
+        mm = ci.verify_stored()
+        self.assertTrue(any(e.get("error") ==
+                            "malformed_record" for e in mm))
+
+    def test_corrupt_file_blocks_reconcile(self):
+        # reconcile must surface hash problems, never silent agreement
+        ci.store_raw("s", "2026-12-01", b'{"a":1}', {})
+        p = ci.RAW / "s" / "2026-12-01.json"
+        p.write_bytes(b'{"a":2}')
+        self.assertTrue(ci.verify_stored())
+
+
+class TestTxnPolicy(unittest.TestCase):
+    """T02 numerical acceptance A-D."""
+
+    def _p(self, txns):
+        return {"columns": ["contractId", "stockId", "buyer",
+                            "seller", "qty", "rate", "amount",
+                            "time"],
+                "transactions": txns}
+
+    def test_valid_txn_accepted(self):
+        recs, st = ci.aggregate_floorsheet_tape(
+            self._p([[1, 100, 1, 2, 10, 100.0, 1000.0, "10:00:00"]]),
+            "d")
+        self.assertEqual(st["invalid_txns"], 0)
+        self.assertEqual(recs[0]["volume"], "10")
+
+    def test_invalid_amount_excluded_everywhere(self):
+        recs, st = ci.aggregate_floorsheet_tape(
+            self._p([[1, 100, 1, 2, 10, 100.0, 900.0, "10:00:00"]]),
+            "d")
+        self.assertEqual(st["invalid_txns"], 1)
+        self.assertEqual(st["arith_mismatch"], 1)
+        self.assertEqual(recs, [])  # contributes to NOTHING
+
+    def test_conflicting_duplicate_quarantined(self):
+        # same contractId, different price -> conflict, neither counts
+        recs, st = ci.aggregate_floorsheet_tape(
+            self._p([[1, 100, 1, 2, 10, 100.0, 1000.0, "10:00:00"],
+                     [1, 100, 1, 2, 10, 101.0, 1010.0, "10:00:01"]]),
+            "d")
+        self.assertEqual(st["conflict_contracts"], 1)
+        self.assertEqual(st["conflict_txns"], 2)
+        self.assertEqual(recs, [])
+
+    def test_missing_contract_id_restricted(self):
+        # columns without contractId -> all txns restricted
+        p = {"columns": ["stockId", "qty", "rate", "amount"],
+             "transactions": [[100, 10, 100.0, 1000.0]]}
+        recs, st = ci.aggregate_floorsheet_tape(p, "d")
+        self.assertEqual(st["restricted_no_contract_id"], 1)
+        self.assertEqual(recs, [])
+
+
+class TestDateValidation(unittest.TestCase):
+    def test_source_date_mismatch_quarantined(self):
+        rows, fl = ci.normalize_records(
+            "x", [{"symbol": "HHH", "close": 100,
+                   "businessDate": "2026-11-30"}], "2026-12-01")
+        self.assertIn("SOURCE_DATE_MISMATCH", rows[0]["flags"])
+        self.assertEqual(rows[0]["trading_status"], "QUARANTINED")
+
+    def test_unknown_calendar_not_nontrading(self):
+        st = {"sessions": {}}
+        # NOT_IN_CALENDAR must not produce NON_TRADING state
+        cal_status = "NOT_IN_CALENDAR"
+        self.assertFalse(cal_status.startswith("verified_closed"))

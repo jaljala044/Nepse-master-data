@@ -233,33 +233,65 @@ def store_raw(source, day, body: bytes, meta):
 
 
 def verify_stored(source=None, day=None):
-    """Re-hash every raw file against manifest expectations.
-    Returns list of mismatches (empty = all verified)."""
-    mismatches = []
+    """Bidirectional manifest verification (H49-H53):
+    - every manifest record: file exists, sha256 AND byte length match
+    - every raw file: has a manifest record (unmanifested = failure)
+    - malformed manifest lines are verification failures
+    Returns list of problems (empty = fully verified)."""
+    problems = []
+    mf = STG / "manifest.jsonl"
+    manifest = {}   # file -> record
+    malformed = 0
+    if mf.exists():
+        for ln, line in enumerate(mf.read_text().splitlines(), 1):
+            if not line.strip():
+                continue
+            try:
+                rec = json.loads(line)
+                if not isinstance(rec, dict) or \
+                        not rec.get("file") or not rec.get("sha256"):
+                    raise ValueError("missing file/sha256")
+            except Exception:  # noqa: BLE001
+                malformed += 1
+                problems.append({"manifest_line": ln,
+                                 "error": "malformed_record"})
+                continue
+            manifest[rec["file"]] = rec
+    else:
+        problems.append({"error": "manifest_missing"})
+    # expected files
     files = []
     if source:
         base = RAW / source
         files = sorted(base.glob(f"{day}*.json")) if day else \
             sorted(base.glob("*.json"))
-    else:
-        files = sorted(RAW.glob("*/*.json")) if RAW.exists() else []
+    elif RAW.exists():
+        files = sorted(RAW.glob("*/*.json"))
+    seen = set()
     for p in files:
-        actual = sha256_bytes(p.read_bytes())
-        # find manifest record for this file
-        mf = STG / "manifest.jsonl"
-        expected = None
-        if mf.exists():
-            for line in mf.read_text().splitlines():
-                try:
-                    rec = json.loads(line)
-                except Exception:  # noqa: BLE001
-                    continue
-                if rec.get("file") == str(p):
-                    expected = rec.get("sha256")
-        if expected is not None and expected != actual:
-            mismatches.append({"file": str(p), "expected": expected,
-                               "actual": actual})
-    return mismatches
+        sp = str(p)
+        seen.add(sp)
+        rec = manifest.get(sp)
+        if rec is None:
+            problems.append({"file": sp,
+                             "error": "unmanifested_raw_file"})
+            continue
+        body = p.read_bytes()
+        if sha256_bytes(body) != rec["sha256"]:
+            problems.append({"file": sp, "error": "sha256_mismatch",
+                             "expected": rec["sha256"],
+                             "actual": sha256_bytes(body)})
+        if rec.get("bytes") is not None and \
+                len(body) != rec["bytes"]:
+            problems.append({"file": sp, "error": "byte_length_mismatch",
+                             "expected": rec["bytes"],
+                             "actual": len(body)})
+    # manifest entries whose files are missing
+    for path_s, rec in manifest.items():
+        if path_s not in seen and not Path(path_s).exists():
+            problems.append({"file": path_s,
+                             "error": "manifest_file_missing"})
+    return problems
 
 
 def _append_manifest(source, day, path, digest, meta, status="OK"):
@@ -469,14 +501,17 @@ SS_DIR = Path(os.environ.get(
     ROOT / "data" / "staging" / "sharesansar_history_live"))
 
 
-def fetch_sharesansar_day(day, symbols=None, limit=None):
+def fetch_sharesansar_day(day, symbols=None, limit=None,
+                          dry_run=False):
     """Incremental: fetch only symbols whose staged history does not
-    already cover `day`. Returns per-symbol fetch stats."""
+    already cover `day`. Republished changed payloads are preserved as
+    .r{n} revisions — never overwritten. dry_run fetches but writes
+    nothing."""
     if symbols is None:
         sm = load_security_master()
         symbols = sorted(sm)
     stats = {"fetched": 0, "skipped_covered": 0, "failed": 0,
-             "symbols": {}}
+             "revised": 0, "symbols": {}}
     for sym in symbols[:limit] if limit else symbols:
         staged = SS_DIR / f"{sym}.json"
         if staged.exists() and staged.stat().st_size > 0:
@@ -490,15 +525,29 @@ def fetch_sharesansar_day(day, symbols=None, limit=None):
             stats["failed"] += 1
             stats["symbols"][sym] = meta.get("status", "ERROR")
             continue
-        # store into continuous-ingest raw store keyed by date; the
-        # full symbol history is preserved under sharesansar_history
+        digest = sha256_bytes(body)
+        if dry_run:
+            stats["fetched"] += 1
+            stats["symbols"][sym] = "OK_DRYRUN"
+            continue
         p = RAW / "sharesansar_history" / f"{sym}.json"
         _paths()
         p.parent.mkdir(parents=True, exist_ok=True)
+        rev_status = "OK"
+        if p.exists():
+            if sha256_bytes(p.read_bytes()) == digest:
+                stats["skipped_covered"] += 1
+                stats["symbols"][sym] = "UNCHANGED"
+                continue
+            rev = 1
+            while (p.parent / f"{sym}.r{rev}.json").exists():
+                rev += 1
+            p = p.parent / f"{sym}.r{rev}.json"
+            rev_status = "REVISION_OBSERVED"
+            stats["revised"] += 1
         _atomic_write(p, body)
-        digest = sha256_bytes(body)
         _append_manifest("sharesansar_history", day, p, digest,
-                         {"symbol": sym})
+                         {"symbol": sym}, status=rev_status)
         stats["fetched"] += 1
         stats["symbols"][sym] = "OK"
         time.sleep(0.4)  # documented rate limit from pull_sharesansar
@@ -538,16 +587,16 @@ def fetch_yonepse_floorsheet(day):
             "status": "OK", "bytes": len(body), "rows": 0,
             "note": "non-tape payload shape",
             "sha256": sha256_bytes(body)}
+    txn_keys = ("dup_contracts", "conflict_contracts", "conflict_txns",
+                "restricted_no_contract_id", "invalid_txns",
+                "nonintegral_qty", "arith_mismatch")
     return {"records": recs, "raw_bytes": body,
             "tape_symbols": tst["symbols"],
             "tape_transactions": tst["transactions"],
-            **{k: tst[k] for k in ("dup_contracts", "nonintegral_qty",
-                                   "arith_mismatch")}}, {
+            **{k: tst[k] for k in txn_keys}}, {
         "status": "OK", "bytes": len(body), "rows": len(recs),
         "tape_transactions": tst["transactions"],
-        "dup_contracts": tst["dup_contracts"],
-        "nonintegral_qty": tst["nonintegral_qty"],
-        "arith_mismatch": tst["arith_mismatch"],
+        **{k: tst[k] for k in txn_keys},
         "sha256": sha256_bytes(body)}
 
 
@@ -567,20 +616,47 @@ def aggregate_floorsheet_tape(payload, day):
     i_rate = idx.get("rate")
     i_amt = idx.get("amount")
     i_cid = idx.get("contractId")
-    agg = {}
-    seen_contracts = set()
-    dup_contracts = 0
-    nonintegral_qty = 0
-    arith_mismatch = 0
+    i_time = idx.get("time")
+    sig_idx = (i_sid, i_qty, i_rate, i_amt, i_time)
+
+    def _sig(t):
+        return tuple(t[i] if i is not None and i < len(t) else None
+                     for i in sig_idx)
+    # pass 1: group by contractId — conflicting duplicates quarantined
+    by_cid = {}
     for t in txns:
         if not isinstance(t, (list, tuple)) or i_sid is None:
             continue
         cid = t[i_cid] if i_cid is not None and i_cid < len(t) else None
-        if cid is not None:
-            if cid in seen_contracts:
-                dup_contracts += 1
-                continue
-            seen_contracts.add(cid)
+        if cid is None:
+            continue
+        by_cid.setdefault(cid, set()).add(_sig(t))
+    conflict_cids = {c for c, sigs in by_cid.items() if len(sigs) > 1}
+    dup_contracts = 0
+    # pass 2: dedup identical cid rows, quarantine conflicts/invalid
+    agg = {}
+    seen_cid_rows = set()
+    restricted_txns = 0
+    invalid_txns = 0
+    conflict_txns = 0
+    arith_mismatch = 0
+    nonintegral_qty = 0
+    for t in txns:
+        if not isinstance(t, (list, tuple)) or i_sid is None:
+            continue
+        cid = t[i_cid] if i_cid is not None and i_cid < len(t) else None
+        if cid is None:
+            # no contract id -> cannot dedup; restricted evidence,
+            # excluded from eligible aggregates (Agent-7 t06 policy)
+            restricted_txns += 1
+            continue
+        if cid in conflict_cids:
+            conflict_txns += 1
+            continue  # conflicting duplicate: neither observation counts
+        if cid in seen_cid_rows:
+            dup_contracts += 1
+            continue  # identical duplicate row
+        seen_cid_rows.add(cid)
         try:
             sid = str(t[i_sid])
             qty = dec(t[i_qty]) if i_qty is not None else None
@@ -588,27 +664,33 @@ def aggregate_floorsheet_tape(payload, day):
             amt = dec(t[i_amt]) if i_amt is not None else None
         except (IndexError, TypeError):
             continue
-        if qty is not None and rate is not None and \
-                amt is not None and qty.is_finite() and \
-                rate.is_finite() and amt.is_finite():
-            if abs(amt - qty * rate) > Decimal("0.01"):
-                arith_mismatch += 1
+        # strict txn validation: invalid txns contribute NOTHING
         qty_ok = qty is not None and qty.is_finite() and \
             qty == qty.to_integral_value() and qty >= 0
+        rate_ok = rate is not None and rate.is_finite() and rate > 0
+        amt_ok = amt is not None and amt.is_finite() and amt >= 0
+        arith_ok = True
+        if qty is not None and rate is not None and \
+                amt is not None and all(
+                    v.is_finite() for v in (qty, rate, amt)):
+            # no authenticated rounding policy exists -> strict
+            arith_ok = abs(amt - qty * rate) <= Decimal("0.01")
+            if not arith_ok:
+                arith_mismatch += 1
         if qty is not None and not qty_ok:
             nonintegral_qty += 1
+        if not (qty_ok and rate_ok and amt_ok and arith_ok):
+            invalid_txns += 1
+            continue
         a = agg.setdefault(sid, {"volume": Decimal(0),
                                  "turnover": Decimal(0),
                                  "txn_count": 0, "high": None,
                                  "low": None})
-        if qty_ok:
-            a["volume"] += qty
-        if amt is not None and amt.is_finite() and amt >= 0:
-            a["turnover"] += amt
+        a["volume"] += qty
+        a["turnover"] += amt
         a["txn_count"] += 1
-        if rate is not None and rate.is_finite():
-            a["high"] = rate if a["high"] is None else max(a["high"], rate)
-            a["low"] = rate if a["low"] is None else min(a["low"], rate)
+        a["high"] = rate if a["high"] is None else max(a["high"], rate)
+        a["low"] = rate if a["low"] is None else min(a["low"], rate)
     sm = load_security_master()
     id2sym = {str(v["security_id"]): k for k, v in sm.items()
               if v.get("security_id")}
@@ -629,6 +711,10 @@ def aggregate_floorsheet_tape(payload, day):
             "tape_fields_only": True})
     return recs, {"symbols": len(agg), "transactions": len(txns),
                   "dup_contracts": dup_contracts,
+                  "conflict_contracts": len(conflict_cids),
+                  "conflict_txns": conflict_txns,
+                  "restricted_no_contract_id": restricted_txns,
+                  "invalid_txns": invalid_txns,
                   "nonintegral_qty": nonintegral_qty,
                   "arith_mismatch": arith_mismatch}
 
@@ -784,6 +870,15 @@ def normalize_records(source, raw_items, day, prev_bars=None,
         }
         if it.get("tape_fields_only"):
             row["flags"].append("FLOOR_TAPE_FIELDS_ONLY")
+        # source-reported trading date must match requested date —
+        # never relabel silently (H57)
+        src_date = str(it.get("businessDate") or it.get("d") or
+                       it.get("date") or it.get("trading_date") or
+                       "")[:10]
+        if src_date and src_date != day:
+            row["flags"].append("SOURCE_DATE_MISMATCH")
+            flags["SOURCE_DATE_MISMATCH"] = \
+                flags.get("SOURCE_DATE_MISMATCH", 0) + 1
         # ---- validation / quarantine flags (review, not auto-reject)
         o, h, l, c = (dec(vals[k]) for k in
                       ("open", "high", "low", "close"))
@@ -832,7 +927,8 @@ def normalize_records(source, raw_items, day, prev_bars=None,
                 flags.get("REVIEW_IDENTICAL_ADJACENT", 0) + 1
         hard = {"INVALID_GEOMETRY", "NONPOSITIVE_PRICE",
                 "NEGATIVE_VOLUME", "NONINTEGRAL_VOLUME",
-                "CONFLICTING_DUPLICATE_QUARANTINED"}
+                "CONFLICTING_DUPLICATE_QUARANTINED",
+                "SOURCE_DATE_MISMATCH"}
         row["trading_status"] = "QUARANTINED" if hard & \
             set(row["flags"]) else (
             "TRADED" if (vals["close"] is not None or
@@ -988,7 +1084,7 @@ def run_day(day, cal=None, sources=None, sharesansar_limit=None,
     dry_run performs fetches but writes NOTHING (no raw, manifest,
     checkpoint, freshness, state, candidates or report)."""
     cal = cal if cal is not None else load_calendar()
-    lockfh = _lock() if lock else None
+    lockfh = _lock() if (lock and not dry_run) else None
     try:
         return _run_day_inner(day, cal, sources, sharesansar_limit,
                               dry_run)
@@ -1056,7 +1152,8 @@ def _run_day_inner(day, cal, sources, sharesansar_limit, dry_run):
         elif src == "sharesansar_history":
             stats = fetch_sharesansar_day(day,
                                           symbols=sorted(sm) or None,
-                                          limit=sharesansar_limit)
+                                          limit=sharesansar_limit,
+                                          dry_run=dry_run)
             sentry.update(stats)
             src_ok = stats["fetched"] > 0
             src_err = None if src_ok else "all symbols failed"
@@ -1101,14 +1198,15 @@ def _run_day_inner(day, cal, sources, sharesansar_limit, dry_run):
         report["sources"][src] = sentry
         # per source-date state (non-dry-run)
         if not dry_run:
-            if cal_status not in OPEN_STATUSES:
+            if cal_status in OPEN_STATUSES:
+                st_status = ("OK" if src_ok else
+                             "INVALID_PAYLOAD" if sentry.get(
+                                 "status") == "INVALID_PAYLOAD"
+                             else "FAILED")
+            elif cal_status.startswith("verified_closed"):
                 st_status = "NON_TRADING"
-            elif src_ok:
-                st_status = "OK"
-            elif sentry.get("status") in ("INVALID_PAYLOAD",):
-                st_status = "INVALID_PAYLOAD"
             else:
-                st_status = "FAILED"
+                st_status = "UNKNOWN_CALENDAR"  # never assume closed
             record_session_state(st, day, src, st_status,
                                  sha256=src_sha, rows=src_rows,
                                  error=src_err)
@@ -1407,40 +1505,97 @@ def rebuild_day(day, cal=None):
 
 
 def export_staging_bundle(day):
-    """T03: hash-bound staging package for Agent-8's research-only
-    release gate (schema compatible with nepse-release-manifest/2
-    consumption: dataset_sha256 + files[] + admitted_records=0).
-    Refuses to emit anything claiming admission."""
-    files = []
-    for sub in ("candidates",):
-        p = CAND / f"{day}.json"
-        if p.exists():
-            b = p.read_bytes()
-            files.append({"path": str(p), "sha256": sha256_bytes(b),
-                          "bytes": len(b)})
+    """T03/T02: emit a REAL nepse-release-manifest/2 bundle + payload
+    dir consumable by Agent-9's staging_refresh_orchestrator.sh /
+    staging_release_refresh.py (scanner-pro PR #546 @ bda0c10d) and
+    Agent-8's release engine. Schema verified against the consumer's
+    REQUIRED_KEYS — not merely labelled."""
+    payload_dir = STG / "payload" / day
+    payload_dir.mkdir(parents=True, exist_ok=True)
+    entries = []   # (rel_path, abs_path, rows)
+    cand = CAND / f"{day}.json"
+    if cand.exists():
+        entries.append((f"continuous_ingest/candidates_{day}.json",
+                        cand, None))
     rp = STG / f"report_{day}.json"
     if rp.exists():
-        b = rp.read_bytes()
-        files.append({"path": str(rp), "sha256": sha256_bytes(b),
-                      "bytes": len(b)})
-    bundle = {
-        "kind": "continuous_ingest_staging_bundle",
-        "schema": "nepse-release-manifest/2",
-        "bundle_id": f"ci-{day}",
-        "trading_date": day,
-        "generated_at": now_utc(),
+        entries.append((f"continuous_ingest/report_{day}.json",
+                        rp, None))
+    fp = STG / "freshness.json"
+    if fp.exists():
+        entries.append(("continuous_ingest/freshness.json", fp, None))
+    # certification ledger: per-dataset research-only certification
+    ledger = {"kind": "continuous_ingest_certification_ledger",
+              "trading_date": day, "generated_at": now_utc(),
+              "datasets": {}, "admitted_records": 0}
+    for rel, ap, _ in entries:
+        try:
+            d = json.loads(ap.read_text())
+            rows = len(d.get("rows", [])) if isinstance(d, dict) \
+                else 0
+        except Exception:  # noqa: BLE001
+            rows = 0
+        ledger["datasets"][rel] = {
+            "certification": "RESEARCH_ONLY",
+            "rows": rows,
+            "note": "staged candidate; authenticated release gate "
+                    "required before any admission"}
+    lp = payload_dir / "certification_ledger.json"
+    _atomic_write(lp, json.dumps(ledger, indent=1).encode())
+    entries.append(("certification_ledger.json", lp, None))
+    # copy payloads into payload dir under relative paths
+    files = []
+    psha = {}
+    for rel, ap, _rows in entries:
+        dest = payload_dir / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        body = ap.read_bytes()
+        _atomic_write(dest, body)
+        dg = sha256_bytes(body)
+        try:
+            rows = len(json.loads(body).get("rows", []))
+        except Exception:  # noqa: BLE001
+            rows = 0
+        files.append({"path": rel, "sha256": dg, "rows": rows,
+                      "bytes": len(body), "present": True,
+                      "hash_ok": True})
+        psha[rel] = dg
+    lsha = sha256_bytes(lp.read_bytes())
+    dataset_sha = sha256_bytes("".join(
+        f"{f['path']}:{f['sha256']}\n" for f in files).encode())
+    today = datetime.now(NPT).date().isoformat()
+    bid = f"staging_bundle_rel-{day}a_{today}a"
+    man_core = {"schema": "nepse-release-manifest/2",
+                "schema_version": 1,
+                "kind": "staging_release_bundle",
+                "bundle_id": bid,
+                "dataset_sha256": dataset_sha}
+    manifest = dict(man_core)
+    manifest.update({
+        "release_id": f"ci-{day}",
+        "payload_sha256": psha,
         "files": files,
-        "dataset_sha256": sha256_bytes(json.dumps(
-            files, sort_keys=True).encode()),
+        "dataset_admission_states": {
+            "continuous_ingest": "RESEARCH_ONLY"},
         "admitted_records": 0,
-        "release_gate_required": True,
-        "self_activation": "FORBIDDEN",
-        "note": "review-only staging; Agent-8 authenticated gate "
-                "required before any admission"}
-    _paths()
-    out = STG / f"staging_bundle_{day}.json"
-    _atomic_write(out, json.dumps(bundle, indent=1).encode())
-    return bundle
+        "activation": {
+            "requires_authenticated_release_gate": True,
+            "self_activation": "FORBIDDEN"},
+        "staging_only": True,
+        "research_only": True,
+        "production_activation": False,
+        "record_eligibility": {
+            "certification_ledger": "certification_ledger.json",
+            "certification_ledger_sha256": lsha},
+        "release_manifest_sha256": sha256_bytes(json.dumps(
+            man_core, sort_keys=True).encode()),
+        "generated_at": now_utc(),
+        "producer": "agent1/continuous_ingest.py"})
+    mpath = STG / f"staging_bundle_{day}.json"
+    _atomic_write(mpath, json.dumps(manifest, indent=1).encode())
+    return {"manifest": str(mpath), "payload_dir": str(payload_dir),
+            "bundle_id": bid, "dataset_sha256": dataset_sha,
+            "files": len(files), "admitted_records": 0}
 
 
 def status():
@@ -1455,8 +1610,39 @@ def status():
                datetime.now(NPT).date().isoformat(),
                (datetime.now(NPT).date() +
                 timedelta(days=14)).isoformat())[-10:],
+           "calendar_staleness": _calendar_staleness(cal),
            "admitted_records": 0}
     return out
+
+
+def _calendar_staleness(cal):
+    """Warn when certified calendar open-coverage lags observed
+    exchange activity. Missing calendar coverage is NOT verified
+    closure — flagged explicitly."""
+    opens = sorted(d for d, (s, _e) in cal.items()
+                   if s in OPEN_STATUSES)
+    last_open = opens[-1] if opens else None
+    today = datetime.now(NPT).date()
+    # NEPSE trades Sun-Thu (weekday 6,0,1,2,3). Calendar rows ABSENT
+    # for a would-be session are coverage gaps — never closures.
+    nepse_days = {6, 0, 1, 2, 3}
+    uncovered = []
+    if last_open:
+        d = datetime.fromisoformat(last_open).date() + timedelta(days=1)
+        while d <= today:
+            ds = d.isoformat()
+            if d.weekday() in nepse_days and ds not in cal:
+                uncovered.append(ds)
+            d += timedelta(days=1)
+    return {"last_certified_open": last_open,
+            "today_npt": today.isoformat(),
+            "uncovered_session_dates": uncovered[-10:],
+            "warning": ("calendar open-coverage ends " + str(last_open) +
+                        "; " + str(len(uncovered)) +
+                        " would-be session dates lack certified "
+                        "status — ingestion is NOT fully current"
+                        if last_open else "no certified open sessions"),
+            "stale": bool(uncovered)}
 
 
 def main(argv=None):
