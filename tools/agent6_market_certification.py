@@ -251,8 +251,10 @@ def rotation_classification():
         g = g.sort_values("ret_3M", ascending=False)
         n = len(g)
         for rank, (_, r) in enumerate(g.iterrows()):
-            rs = r["rs_3M"] if pd.notna(r["rs_3M"]) else 0.0
             ret = r["ret_3M"]
+            rs = r["rs_3M"]
+            if pd.isna(ret) or pd.isna(rs):
+                continue  # never substitute missing RS/return with zero
             # simple evidence-bound rule: rank + sign of 3M return + RS
             if rank < n * 0.2 and ret > 0 and rs > 0:
                 cls = "LEADING"
