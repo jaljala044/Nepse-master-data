@@ -34,7 +34,11 @@ class MarketSectorReadinessTest(unittest.TestCase):
         # every row classified
         for r in self.turnover:
             self.assertTrue(r["coverage_class"].startswith(
-                ("FULL_TAPE", "PARTIAL")))
+                ("FLOORSHEET_SCOPE_COMPLETE_FILE",
+                 "FLOORSHEET_SCOPE_PARTIAL")))
+            self.assertEqual(r["scope"],
+                             "FLOORSHEET_EQUITY_UNIVERSE_NOT_TOTAL_MARKET")
+            self.assertEqual(len(r["source_file_sha256"]), 64)
 
     def test_turnover_dedup_invariant(self):
         for r in self.turnover:

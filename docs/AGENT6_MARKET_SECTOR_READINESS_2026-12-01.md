@@ -59,6 +59,24 @@ Existing artifacts reused and audited — **no competing correction pipeline**,
 - Sector rotation returns are raw price-index returns — no dividend/CA
   adjustment (consistent with raw-basis dataset; Agent-4 CA caveat applies).
 
+## Acquisition update (same-day, T01–T12 assignment)
+
+- **`agent6_sector_index_acquired_2026-12-01.csv`** — 1,396 genuinely new
+  index records from `menace_full` (NEPSE-history-API lineage, overlap-
+  calibrated vs hf_indices: 39,485 joined rows, median rel diff 0, 136
+  >1% mostly Trading Index). 884 NEW_TAIL (2026-08-27→2026-11-27 beyond
+  hf coverage) + 512 SOURCE_GAP_BACKFILL. Every row carries source file
+  SHA-256.
+- **`agent6_market_summary_official_2025_2026.csv`** — 229 official
+  nepalstock market-summary rows (2025-11-27→2026-11-27); unavailable
+  fields (advancers/decliners/unchanged/mcap) preserved empty.
+- **`agent6_market_health_inputs_2026-12-01.csv`** — 6,420 point-in-time
+  rows for Agent 2 (index close, 20d vol, breadth, A/D, turnover w/
+  official-vs-floorsheet-scope columns).
+- Turnover classes renamed: `FLOORSHEET_SCOPE_*` (FULL_TAPE removed —
+  unsupported); every row now binds `source_file_sha256` + explicit
+  `scope=FLOORSHEET_EQUITY_UNIVERSE_NOT_TOTAL_MARKET`.
+
 ## Remaining blockers
 
 - Effective-dated sector membership: needs NEPSE classification history or

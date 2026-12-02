@@ -113,6 +113,8 @@ def market_turnover():
             "coverage_class": "PENDING",
             "source": "kaggle_floorsheet/NEPSE_data",
             "source_file": str(p),
+            "source_file_sha256": sha256_file(p),
+            "scope": "FLOORSHEET_EQUITY_UNIVERSE_NOT_TOTAL_MARKET",
             "derivation": "sum(Amount) over unique Transact.No per symbol",
         })
     # era medians for completeness flagging: pre-2021 files are thin-tape
@@ -127,11 +129,11 @@ def market_turnover():
     med_pre = statistics.median(pre) if pre else 0
     for r in rows:
         if r["trade_date"] < FULL_TAPE_START:
-            r["coverage_class"] = "PARTIAL_ERA_PRE2021_LOWER_BOUND"
+            r["coverage_class"] = "FLOORSHEET_SCOPE_PARTIAL_ERA_PRE2021"
         elif med_post and r["symbols_with_contracts"] >= 0.8 * med_post:
-            r["coverage_class"] = "FULL_TAPE"
+            r["coverage_class"] = "FLOORSHEET_SCOPE_COMPLETE_FILE"
         else:
-            r["coverage_class"] = "PARTIAL_FILE_SYMBOLS_LT_80PCT_MEDIAN"
+            r["coverage_class"] = "FLOORSHEET_SCOPE_PARTIAL_FILE"
         r["era_median_symbols"] = int(med_post if r["trade_date"] >=
                                     FULL_TAPE_START else med_pre)
     return rows
@@ -259,12 +261,12 @@ def main():
             "date_min": to_rows[0]["trade_date"],
             "date_max": to_rows[-1]["trade_date"],
             "full_tape_rows": sum(1 for r in to_rows
-                                  if r["coverage_class"] == "FULL_TAPE"),
+                                  if r["coverage_class"] == "FLOORSHEET_SCOPE_COMPLETE_FILE"),
             "partial_era_rows": sum(1 for r in to_rows
-                                    if r["coverage_class"].startswith("PARTIAL")),
+                                    if r["coverage_class"].startswith("FLOORSHEET_SCOPE_PARTIAL")),
             "partial_file_rows": sum(
                 1 for r in to_rows if r["coverage_class"]
-                == "PARTIAL_FILE_SYMBOLS_LT_80PCT_MEDIAN"),
+                == "FLOORSHEET_SCOPE_PARTIAL_FILE"),
             "published_crosscheck_rows": len(xcheck),
             "crosscheck_max_rel_diff": max(
                 (abs(num(x["floorsheet_dedup"]) - num(x["published_summary"]))
