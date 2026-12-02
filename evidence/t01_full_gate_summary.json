@@ -1,0 +1,33 @@
+{
+ "task": "T01_full_eligibility_gates",
+ "generated": "2026-12-01",
+ "rows_checked": 561618,
+ "empty_input_rejected": false,
+ "p168_commit": "6ea551a289460552162a918f2b740c260204378b",
+ "p168_identities": 941,
+ "gate_verdict_counts": {
+  "PASS": 2241530,
+  "PASS_EQUITY": 456961,
+  "UNRESOLVED_NO_EXDATE_EVIDENCE": 561618,
+  "BLOCKED_UNRESOLVED_CHRONOLOGY": 561618,
+  "BLOCKED_NO_IDENTITY": 26456,
+  "CONDITIONAL_NON_EQUITY": 77386,
+  "FAIL_TXN_GT_UNIQUE": 4443,
+  "CONFLICT_KNOWN": 141,
+  "FAIL_BAD_ROWS": 5,
+  "CONDITIONAL_TICKER_REUSE": 815,
+  "BLOCKED_NO_CONTRACT_EVIDENCE": 353
+ },
+ "field_decision_counts": {
+  "BLOCKED_UNRESOLVED_CHRONOLOGY": 1123236,
+  "CONDITIONAL_CA_BASIS_UNRESOLVED": 1061218,
+  "ELIGIBLE_RESEARCH": 1590768,
+  "BLOCKED_IDENTITY": 132100,
+  "BLOCKED_G2_dup_contracts": 22215,
+  "BLOCKED_UPSTREAM_GATES": 705,
+  "BLOCKED_G1_tx_integrity": 25,
+  "BLOCKED_DUP_CONTRACT_UNVERIFIED": 1059
+ },
+ "missing_dependency_policy": "BLOCKED never PASS",
+ "admitted_records": 0
+}

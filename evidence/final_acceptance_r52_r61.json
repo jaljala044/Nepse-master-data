@@ -1,0 +1,60 @@
+{
+ "task": "FINAL_ACCEPTANCE_R52_R61",
+ "generated": "2026-12-02",
+ "head_at_generation": "761c04690a3fd271a7828dcbbea9899dddc32c67",
+ "resolution_matrix": {
+  "R52": "RESOLVED \u2014 tz-aware decision timestamp required; missing/malformed/naive/future rejected",
+  "R53": "RESOLVED \u2014 candles bound to (date,symbol,source,file-sha256); hash verified on load",
+  "R54": "RESOLVED \u2014 t17 candles regenerated from T13-accepted txs only (VERIFIED_OC, rounding_diff==0)",
+  "R55": "RESOLVED \u2014 legacy t06 candles never consumed (evidence!=T13_VERIFIED filtered; t17 is sole source)",
+  "R56": "RESOLVED \u2014 rounding-review txs excluded from aggregates; counts preserved in ledger",
+  "R57": "RESOLVED \u2014 timestamp_coverage must be finite and in [0,1] (NaN/inf/-0.1/1.1 rejected)",
+  "R58": "RESOLVED \u2014 conflicting ledger rows quarantine key (LEDGER_CONFLICT)",
+  "R59": "RESOLVED \u2014 verdicts: PASS / PASS_WITH_RESTRICTIONS / REJECTED_*; no unconditional pass",
+  "R60": "RESOLVED \u2014 ambiguity -> explicit sequencing_restricted_features; session envelope documented as assumed not certified",
+  "R61": "RESOLVED \u2014 full producer/consumer SHAs recorded; expected hashes verified (manifest pin + expected_sha param)",
+  "SMC_A_FVG_BULL": "RESOLVED \u2014 zone [c1.high,c3.low] verified",
+  "SMC_B_FVG_BEAR": "RESOLVED \u2014 zone [c3.high,c1.low] verified",
+  "SMC_C_MEDIAN": "RESOLVED \u2014 statistics.median; 1..19 -> 10",
+  "SMC_D_CONTIGUITY": "RESOLVED \u2014 contiguous_triples; missing interval -> no FVG",
+  "SMC_E_SWING_DEDUP": "RESOLVED \u2014 broken levels not re-emitted; new swing required",
+  "SMC_F_NO_LEAKAGE": "RESOLVED \u2014 swings usable only at confirm_idx<=current",
+  "R28-R51": "carried forward \u2014 all prior resolutions preserved"
+ },
+ "t17_candles": {
+  "files": 176,
+  "pairs_done": 176,
+  "manifest_sha256": "fc521fccf8f4e5dbcc898ee00732d5e275b23d194772ba033745fd20a4e30205",
+  "rule": "VERIFIED_OC symbols only; valid txs rounding_diff==0; ambiguous_ties per interval"
+ },
+ "candidate_dispositions": {
+  "VERIFIED_OC": 58779,
+  "RESTRICTED_OC_MISMATCH": 1813,
+  "RESTRICTED_NO_REFERENCE": 24,
+  "RESTRICTED_PAIR_INTEGRITY": 10270,
+  "total": 70886
+ },
+ "rejection_verification": {
+  "checks": 255,
+  "rejected": 255,
+  "leaks": 0,
+  "covers": "31 pair-integrity dates + samples of all RESTRICTED_* classes"
+ },
+ "consumers": {
+  "agent2_smc": "INTEGRATION_PASS \u2014 smc_features executed on 40 real NABIL VERIFIED_OC daily bars @336fcff4",
+  "agent3_backtest": "INTEGRATION_PASS \u2014 eligibility gate on 12 real sessions @cc69617d (t16)",
+  "agent8_canonical": "PARTIAL \u2014 PR#45 not executed against partitions",
+  "agent9_app": "PARTIAL \u2014 PR#546 runtime_generation 13/13 suite pass; no partition readback",
+  "agent11_qa": "PR#549 45/45 pass"
+ },
+ "tests": {
+  "test_t14_v3": "23/23",
+  "test_t13_strict": "19/19",
+  "test_t12_timestamp": "7/7",
+  "test_t09_regression": "10/10",
+  "test_t08_t09_consumers": "12/12"
+ },
+ "status": "READY_FOR_INDEPENDENT_REVIEW",
+ "admitted_records": 0,
+ "implementation_frozen": true
+}

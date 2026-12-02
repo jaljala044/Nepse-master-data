@@ -1,0 +1,101 @@
+{
+ "task": "T18_integration_evidence",
+ "generated": "2026-12-02",
+ "producer": {
+  "repo": "jaljala044/Nepse-master-data",
+  "branch": "t04_t08-incremental-acquisition",
+  "ledger_sha256": "75f6fb78521fdd5185591655680ea6e782ef2250f630d05170636387ad90cb36",
+  "t17_manifest": null
+ },
+ "rejection_verification": {
+  "total_checks": 255,
+  "rejected": 255,
+  "leaks": [],
+  "pair_integrity_dates": 31,
+  "detail": {
+   "pairs": {
+    "2025-11-27|hf": "NO_T13_ROW",
+    "2025-11-30|hf": "NO_T13_ROW",
+    "2025-12-01|hf": "NO_T13_ROW",
+    "2025-12-02|hf": "NO_T13_ROW",
+    "2025-12-03|hf": "NO_T13_ROW",
+    "2025-12-07|hf": "NO_T13_ROW",
+    "2025-12-08|hf": "NO_T13_ROW",
+    "2025-12-09|hf": "NO_T13_ROW",
+    "2025-12-10|hf": "NO_T13_ROW",
+    "2025-12-11|hf": "NO_T13_ROW",
+    "2025-12-14|hf": "NO_T13_ROW",
+    "2025-12-15|hf": "NO_T13_ROW",
+    "2025-12-16|hf": "NO_T13_ROW",
+    "2025-12-17|hf": "NO_T13_ROW",
+    "2025-12-18|hf": "NO_T13_ROW",
+    "2025-12-21|hf": "NO_T13_ROW",
+    "2025-12-22|hf": "NO_T13_ROW",
+    "2025-12-23|hf": "NO_T13_ROW",
+    "2025-12-24|hf": "NO_T13_ROW",
+    "2025-12-28|hf": "NO_T13_ROW",
+    "2025-12-29|hf": "NO_T13_ROW",
+    "2025-12-31|hf": "NO_T13_ROW",
+    "2026-01-01|hf": "NO_T13_ROW",
+    "2026-01-04|hf": "NO_T13_ROW",
+    "2026-01-05|hf": "NO_T13_ROW",
+    "2026-01-06|hf": "NO_T13_ROW",
+    "2026-01-07|hf": "NO_T13_ROW",
+    "2026-01-08|hf": "NO_T13_ROW",
+    "2026-01-12|hf": "NO_T13_ROW",
+    "2026-01-13|hf": "NO_T13_ROW",
+    "2026-01-29|hf": "NO_T13_ROW"
+   },
+   "oc_mismatch": {},
+   "no_reference": {},
+   "pair_candidates": {},
+   "restricted_oc_mismatch": {
+    "tested": 200,
+    "rejected": 200
+   },
+   "restricted_no_reference": {
+    "tested": 24,
+    "rejected": 24
+   },
+   "restricted_dup_conflict": {
+    "tested": 0,
+    "rejected": 0
+   },
+   "restricted_partial_coverage": {
+    "tested": 0,
+    "rejected": 0
+   },
+   "restricted_rounding_review": {
+    "tested": 0,
+    "rejected": 0
+   }
+  }
+ },
+ "agent2_scanner_smc": {
+  "status": "INTEGRATION_PASS",
+  "consumer_head": "336fcff47f3a0abed3f53fa0269b39cf11f5e983",
+  "module": "backend/app/smc_features.py",
+  "input_rows": 40,
+  "input_first": "2026-06-30",
+  "input_last": "2026-08-26",
+  "output_keys": [
+   "status",
+   "as_of_session",
+   "history_sessions",
+   "timeframes",
+   "fvg",
+   "liquidity_sweeps",
+   "premium_discount",
+   "score",
+   "score_note",
+   "evidence_counts",
+   "limitations"
+  ],
+  "caveat": "open/close are first/last EXECUTED prices (T13), not official exchange OC"
+ },
+ "agent3_backtest": "see evidence/t16_integration_results.json (INTEGRATION_PASS @ cc69617d)",
+ "agent8_canonical": "PARTIAL \u2014 PR#45 release engine not executed against partitions",
+ "agent9_application": "PR#546 runtime_generation suite 13/13 pass (generation-manifest consumer)",
+ "agent11_qa": "PR#549 backtest QA suite 45/45 pass",
+ "admitted_records": 0
+}

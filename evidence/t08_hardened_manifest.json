@@ -1,0 +1,67 @@
+{
+ "task": "T08_manifest_checkpoint_hardening",
+ "generated": "2026-12-02",
+ "record_reconciliation": "561,618 p311 + 15,424 t05 = 577,042 field-decision rows (verified)",
+ "artifacts": {
+  "t06_intraday_manifest.json": {
+   "sha256": "c207b15fac03fd25ac7ecc4efc67acdef737be04cfa73a0491f3bf27299f6bbe",
+   "bytes": 182320
+  },
+  "t05_chronology_classification_v2.csv": {
+   "sha256": "7f45fe084ef34962bdf6bd0d12ae7872a67075fabcd26b94b65d6db6e61ce4e4",
+   "bytes": 38545
+  },
+  "t05_oc_promotion_candidates.csv.gz": {
+   "sha256": "4d45b38f51c21043b8e292e7bd19c1f2c9c9109b9dbf1533c289f9c3cd06ab62",
+   "bytes": 830200
+  },
+  "t09_yonepse_timestamp_verification.json": {
+   "sha256": "affe867b25fad24ce5d3fb102437c2c6bc4a7192cd7ec7f93da0abd66f08895c",
+   "bytes": 17362
+  },
+  "t09_mazinod13_timestamp_verification.json": {
+   "sha256": "aec473ff12a33099aea59a229a71586655904d1957c7dd7627785f7e4b0f444e",
+   "bytes": 1844
+  },
+  "t03_2026_06_26_reconciliation.csv": {
+   "sha256": "3d2413d85a7db0d6a67fafea389633a2943fad03bb0a18d18ed371005f30942f",
+   "bytes": 49099
+  },
+  "t04_interval_conservation.json": {
+   "sha256": "b5fc869cb983b1c515bbb4cfaefebabbd109d290b9e594a2a7f05e8caea11798",
+   "bytes": 239
+  },
+  "t06_dup_contract_resolution.json": {
+   "sha256": "d8d752b0607fe45727c807f7ae8c71942dd927d3e5eeb611183a0025b46aef22",
+   "bytes": 740
+  },
+  "t01_field_decisions_p311.csv.gz": {
+   "sha256": "1fd6beee7738bafc89ca5b91c47cb4e2557c8be8f8bdc93807a79b0238f0a272",
+   "bytes": 2918265
+  },
+  "t01_field_decisions_t05.csv.gz": {
+   "sha256": "0a627e25975f59889b3132848db59a28780b5917279ed0076bae224ff083e22d",
+   "bytes": 80108
+  },
+  "p311_chronology_ohlcv/_checkpoint.json": {
+   "sha256": "d296dc201d501a293aee3ecedae3a06b37826534830057303212ea288955a91d",
+   "bytes": 275901
+  },
+  "p311_integrated_ohlcv_summary.json": {
+   "sha256": "70c5c61732d62c18f726a44c4ac4b33fb8880e012e645518fe733a66c451a125",
+   "bytes": 262
+  },
+  "p306_chronology_classification.csv": {
+   "sha256": "bbb7957786a1f8b676d1cf1457c5c1ad47b911460e5f40ebd65b02190f15f770",
+   "bytes": 98709
+  },
+  "t05_incremental_ohlcv/_checkpoint.json": {
+   "sha256": "23a8e177b64ff0017763abcf48957bd1169723a1f930cd5e86f223228af63923",
+   "bytes": 4949
+  }
+ },
+ "checkpoint_invalidation": "p311 checkpoint pins cls_sha256 + 2,680 input hashes; resume fails closed on mutation (F01/R01)",
+ "t06_checkpoint": "evidence/t06_intraday/_checkpoint.json done-list per date",
+ "pr_scope": "PR#50 base p316/p320-reconstruction-integrity; 59+ files scoped to Agent-7 evidence/tools/tests only",
+ "admitted_records": 0
+}
