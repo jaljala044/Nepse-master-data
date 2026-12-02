@@ -1,0 +1,10 @@
+{
+ "task": "T01_chronology_reconciliation",
+ "generated": "2026-12-01",
+ "apparent_contradiction": "f02_chronology_semantics (chukul reversed) vs f02_agent6_closing_validation (172/172 match)",
+ "resolution": "NOT contradictory \u2014 different providers/ID schemes: chukul `id`+`transaction` (acquisition-ordered, reversed vs exchange) vs kaggle `Transact. No.` (merolagani contract serial; max-id empirically = official close 172/172). ID semantics are provider-specific and were NOT transferred.",
+ "chukul_id_semantics": "insertion/acquisition order; reversed vs exchange execution",
+ "kaggle_transact_no_semantics": "contract serial; max value empirically equals official close but chronology still unverified",
+ "srijan_correction": "srijan daily = NEPSE history API lineage, NOT official NEPSE exchange data; labeled accordingly",
+ "admitted_records": 0
+}

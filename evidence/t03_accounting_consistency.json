@@ -1,0 +1,9 @@
+{
+ "task": "T03_final_accounting",
+ "generated": "2026-12-01",
+ "equation": "recon_input 564052 + added_2026_07_24 353 - non_emitted_unsupported 2787 = emitted 561618",
+ "current_emitted": 561618,
+ "note": "561265 figure was pre-2026-07-24-addition run; current checkpoint stats oc_ineligible=561265 refers to recon-derived rows only (353 chukul rows added separately, also oc-ineligible)",
+ "consistency": "all current artifacts agree: p311 stats + f04 ledgers + checkpoint",
+ "admitted_records": 0
+}
