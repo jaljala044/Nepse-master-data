@@ -1,0 +1,100 @@
+{
+ "artifact": "p317_agent8_gap_reconciliation",
+ "generated": "2026-12-02",
+ "agent8_source": {
+  "branch": "agent8/canonical-release",
+  "commit": "d50d7b2e22609a38b7c77447b312b4f15fa68df4",
+  "artifact": "evidence/release_coverage_gaps_2026-12-02k.csv"
+ },
+ "ledger_rows": 258973,
+ "per_horizon_rows": {
+  "w50": 3857,
+  "w150": 14078,
+  "w200": 20578,
+  "w252": 26920,
+  "y3": 78325,
+  "y5": 115215
+ },
+ "classification_counts": {
+  "no_transaction_evidence_unresolved": 255031,
+  "trade_evidence_no_canonical_row": 3942
+ },
+ "unique_symbol_date_pairs": 115215,
+ "trade_evidence_no_canonical_row_unique_pairs": 1838,
+ "bucket_counts_all_pairs": {
+  "already_in_partition": 108157,
+  "no_evidence_anywhere": 7058
+ },
+ "w200_pairs": 20578,
+ "w200_bucket_counts": {
+  "already_in_partition": 20167,
+  "no_evidence_anywhere": 411
+ },
+ "agent8_summary_crosscheck": {
+  "admitted_records": 0,
+  "caveats": [
+   "floorsheet evidence is bulk-candidate tape only; no_transaction_evidence_unresolved is NOT a confirmed non-trading session \u2014 a complete transaction tape is required to confirm non-trading",
+   "missing sessions are never forward-filled or synthesized",
+   "horizon windows anchor at each symbol's last observed session (delisted symbols evaluated on their own lifecycle window)"
+  ],
+  "contiguous_tail_histogram": {
+   "0": 83,
+   "50": 198
+  },
+  "gap_ledger": "release_coverage_gaps_2026-12-02k.csv",
+  "generated_at_utc": "2026-12-02T03:01:40.959072+00:00",
+  "generation_id": "rel-2026-12-02k",
+  "kind": "release_coverage_gap_summary",
+  "per_horizon": {
+   "w150": {
+    "gap_dates": 14078,
+    "no_transaction_evidence_unresolved": 14031,
+    "symbols_deficient": 275,
+    "symbols_evaluated": 281,
+    "trade_evidence_no_canonical_row": 47
+   },
+   "w200": {
+    "gap_dates": 20578,
+    "no_transaction_evidence_unresolved": 20357,
+    "symbols_deficient": 275,
+    "symbols_evaluated": 281,
+    "trade_evidence_no_canonical_row": 221
+   },
+   "w252": {
+    "gap_dates": 26920,
+    "no_transaction_evidence_unresolved": 26612,
+    "symbols_deficient": 275,
+    "symbols_evaluated": 281,
+    "trade_evidence_no_canonical_row": 308
+   },
+   "w50": {
+    "gap_dates": 3857,
+    "no_transaction_evidence_unresolved": 3857,
+    "symbols_deficient": 82,
+    "symbols_evaluated": 281,
+    "trade_evidence_no_canonical_row": 0
+   },
+   "y3": {
+    "gap_dates": 78325,
+    "no_transaction_evidence_unresolved": 76797,
+    "symbols_deficient": 275,
+    "symbols_evaluated": 281,
+    "trade_evidence_no_canonical_row": 1528
+   },
+   "y5": {
+    "gap_dates": 115215,
+    "no_transaction_evidence_unresolved": 113377,
+    "symbols_deficient": 275,
+    "symbols_evaluated": 281,
+    "trade_evidence_no_canonical_row": 1838
+   }
+  },
+  "schema_version": 1,
+  "symbols_evaluated": 281,
+  "warmup_200_contiguous_symbols": 0
+ },
+ "note": "overlapping horizon windows deduplicated by (symbol, missing_date); buckets measure recoverability against ALL partitions + P315/P316 candidates",
+ "admitted_records": 0,
+ "no_evidence_detail_artifact": "p317_agent8_no_evidence_pairs_2026-12-02.csv",
+ "no_evidence_pairs": 7058
+}

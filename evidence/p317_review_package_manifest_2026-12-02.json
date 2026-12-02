@@ -1,0 +1,41 @@
+{
+ "artifact": "p317_review_package_manifest",
+ "generated": "2026-12-02",
+ "branch": "agent1/historical-ohlcv-acquisition-2017-onward",
+ "reproduce": "python3 tools/p317_quarantine_resolution.py",
+ "tests": "python3 -m unittest test_p317_quarantine_resolution",
+ "inputs": {
+  "committed": [
+   "evidence/p316_*_2026-12-02.*",
+   "evidence/p315_*_2026-12-01.*",
+   "quarantine/",
+   "partially_verified/",
+   "verified/ohlcv/daily/",
+   "evidence/p168_*_2026-12-02.json",
+   "evidence/p169_*_2026-12-02.json",
+   "evidence/p223_ca_normalized_events.csv",
+   "evidence/admission_evidence_sessions_2026-11-29.csv"
+  ],
+  "staged_external": [
+   "data/staging/p317_inputs/release_coverage_gaps_2026-12-02k.csv",
+   "data/staging/p315_recovery_candidates_full_2026-12-01.json",
+   "data/staging/p316_recovery_2026-12-02/p316_field_ledger_2026-12-02.csv"
+  ]
+ },
+ "artifacts": {
+  "p317_agent8_gap_reconciliation_2026-12-02.json": "6d42dbc19be5e8b18492d907c79baa3ca374f58b1a3a86c56b7fc4a0a24abfc8",
+  "p317_agent8_handoff_2026-12-02.json": "f0668839e235e8eb856f1066224cb15ecd3907e7d845a692c2442a2e8d8febfc",
+  "p317_expanded_universe_coverage_2026-12-02.json": "d540d339598075f204da1c0a84233993163c1283cfaf2347827af4790e2b88af",
+  "p317_field_correction_requests_2026-12-02.csv": "94adedfc924ed074e08a0871cb4a47c5a97083b7795714b6b75b017a80e02e74",
+  "p317_field_correction_requests_2026-12-02.json": "cda051fb099e6366fb6d57e1a46b93867c473f4fea50082b92154517a7ad337c",
+  "p317_final_report_2026-12-02.json": "51a7acf3626f3f800c19034ed094aec46116d0aeae6eb4ad2b3dd482183e6b88",
+  "p317_inventory_reconciliation_2026-12-02.json": "0ca55996166a78a437fa50345de6e7bbab7f644ca332aaa590ad22cf626dc373",
+  "p317_missing_sessions_probe_2026-12-02.json": "e6aec3e2ec0e3c643424278cc7195f57409e569ba8cee3de906f9fd1f374c04f",
+  "p317_nicl_nabil_investigation_2026-12-02.json": "095f30ca4c6234e4ff22db44f1cd6c97756fb0a70508969518f2ac5b229d72c0",
+  "p317_p315_candidate_reassessment_2026-12-02.json": "3d56ba1e1bce132d271e3084c4ac46a9add908a1e36f83b2ee2fa4877d875714",
+  "p317_quarantine_triage_summary_2026-12-02.json": "9698eb8f8cf5950ac572b1a5f86c221662526502dd4cad35890d4ec811279fac",
+  "p317_staging_manifest_2026-12-02.json": "97ba51f5d9fc5461f070a21d15c66961fd300e9c06db227b25bf550e221f5986"
+ },
+ "staging_manifest": "evidence/p317_staging_manifest_2026-12-02.json",
+ "admitted_records": 0
+}

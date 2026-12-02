@@ -1,0 +1,18 @@
+{
+ "artifact": "p317_nicl_nabil_investigation",
+ "generated": "2026-12-02",
+ "reported_missing_pairs": 1376,
+ "group_counts": {
+  "NO_ROWS_ANY_PARTITION": 1376
+ },
+ "context": {
+  "p168_lifecycle_state": "eligible_trading_candidate (ordinary_equity, trading_start 2007)",
+  "partition_rows_elsewhere": "NICL 1,806 / NABIL 1,999 rows in partial+quarantine tiers 2019-2026, ALL carrying lifecycle_missing_conflicting_or_ineligible",
+  "verified_rows_2017plus": 0,
+  "ca_events": "unverified BONUS_ISSUE/RIGHT_ISSUE, no dates",
+  "p169_lifecycle_dates": "not covered (delisted cohort only)"
+ },
+ "interpretation": "pairs with partition rows are blocked on identity/lifecycle eligibility evidence (Agent-3 domain), NOT missing observations; pairs with no rows anywhere lack staged evidence entirely \u2014 no fabrication",
+ "detail_artifact": "p317_nicl_nabil_detail_2026-12-02.csv",
+ "admitted_records": 0
+}

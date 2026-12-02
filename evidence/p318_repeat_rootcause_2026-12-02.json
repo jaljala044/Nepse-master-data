@@ -1,0 +1,20 @@
+{
+ "artifact": "p318_repeat_rootcause",
+ "generated": "2026-12-02",
+ "records": 38205,
+ "root_cause_counts": {
+  "INVALID_PRICE_OR_EVIDENCE": 75,
+  "IDENTITY_OR_LIFECYCLE_BLOCK": 13428,
+  "GENUINE_REPEAT_OBSERVATION": 18849,
+  "STALE_VENDOR_CARRY": 5853
+ },
+ "origin": {
+  "upstream_rule": "repeated_session_classifier.classify_repeated: identical OHLCV tuple on adjacent accepted sessions -> REPEATED_ON_ADJACENT/_MULTIPLE _ACCEPTED_SESSIONS, status CANDIDATE_REQUIRES_TRADE_EVIDENCE",
+  "inventory": "evidence/admission_evidence_repeats_2026-11-29.csv",
+  "evidence_ref": "github-actions-artifact:scanner-pro#14985599288:repeated_adjacent_ohlcv_candidates.csv",
+  "semantics": "repeats_quarantine_match means the (date,symbol) appears in that inventory \u2014 the bar EQUALS an adjacent session's bar. It is NOT proof of stale carry: illiquid symbols legitimately repeat. Tape adjudication (this artifact) separates the two.",
+  "overlapping_blockers_preserved": "all_groups + reasons carried per record; no record transferred wholesale"
+ },
+ "detail_artifact": "p318_repeat_rootcause_detail_2026-12-02.csv",
+ "admitted_records": 0
+}

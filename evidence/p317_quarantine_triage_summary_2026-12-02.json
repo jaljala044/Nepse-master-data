@@ -1,0 +1,34 @@
+{
+ "artifact": "p317_quarantine_triage_summary",
+ "generated": "2026-12-02",
+ "scope": "quarantine rows on the 146 verified-zero-bar sessions 2017+ that carry quarantined-tier rows (of P315's 153: 146 quarantine + 2 partial-only [2020-05-12/13] + 5 true zero-bar)",
+ "sessions": 146,
+ "records_reviewed": 38205,
+ "group_counts": {
+  "IRRECOVERABLE_CURRENT_EVIDENCE": 75,
+  "AWAITING_TRANSACTION_INTEGRITY": 38066,
+  "AWAITING_IDENTITY_VERIFICATION": 64
+ },
+ "reason_histogram": {
+  "independent_release_gate_not_implemented": 38205,
+  "quarantine_scope_independent_acceptance_required": 38202,
+  "repeats_quarantine_match": 38066,
+  "lifecycle_missing_conflicting_or_ineligible": 13500,
+  "outside_current_equity_snapshot": 2543,
+  "exceptions_quarantine_match": 256,
+  "invalid_ohlcv": 72,
+  "missing_or_invalid_evidence": 3
+ },
+ "groups": {
+  "RECOVERABLE_THROUGH_EXISTING_EVIDENCE": "only gate/session-stale blockers AND independent consensus candidate exists (P315/P316)",
+  "AWAITING_IDENTITY_VERIFICATION": "lifecycle_missing_conflicting_or_ineligible / outside_current_equity_snapshot",
+  "AWAITING_CORPORATE_ACTION_VALIDATION": "symbol has unverified CA events (p223)",
+  "AWAITING_TRANSACTION_INTEGRITY": "repeats/exceptions/duplicate business-key blockers",
+  "AWAITING_INDEPENDENT_ADMISSION": "only independent_release_gate / scope-acceptance blockers remain",
+  "IRRECOVERABLE_CURRENT_EVIDENCE": "invalid_ohlcv / missing_or_invalid_evidence"
+ },
+ "promotion": "NONE \u2014 triage only; no quarantined record promoted",
+ "ca_flagged_records": 26177,
+ "detail_artifact": "p317_quarantine_triage_detail_2026-12-02.csv",
+ "admitted_records": 0
+}

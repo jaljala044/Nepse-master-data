@@ -1,0 +1,30 @@
+{
+ "artifact": "p317_staging_manifest",
+ "generated": "2026-12-02",
+ "staging_dir": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/p317_quarantine_2026-12-02",
+ "inputs_dir": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/p317_inputs",
+ "external_inputs": {
+  "agent8_gap_csv": {
+   "source_branch": "agent8/canonical-release",
+   "source_commit": "d50d7b2e22609a38b7c77447b312b4f15fa68df4",
+   "source_path": "evidence/release_coverage_gaps_2026-12-02k.csv"
+  },
+  "agent3_p168": "vendored evidence/p168_*_2026-12-02.json @6ea551a2",
+  "agent3_p169": "vendored evidence/p169_*_2026-12-02.json @5dd83d47"
+ },
+ "artifacts": {
+  "p317_agent8_no_evidence_pairs_2026-12-02.csv": "c7a3de9bb466f9cccd19955f3a7cf3d6f7ebb01fcb8aff01cf69db549f037218",
+  "p317_expanded_universe_missing_2026-12-02.csv": "74c7d351c77905893af9f4a797a901e882c38c96656e81f9cb8a879394eae42d",
+  "p317_field_requests_full_2026-12-02.json": "32a13ef60228817b5fbdcb9f0f65b70488cccfdd39ed7463aa241c5026ab7f10",
+  "p317_nicl_nabil_detail_2026-12-02.csv": "3b73d328ce735b95ec5e24b2c46aaa41b745501059c2e57ea6e83ae18a426b61",
+  "p317_quarantine_triage_detail_2026-12-02.csv": "4fb1768c0aee2a56dca7610958c96927ae82c31ce273fcc7bf0e5587ef843a0d",
+  "inputs/chukul_bydate_2018-11-11.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "inputs/chukul_bydate_2018-11-12.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "inputs/chukul_bydate_2018-11-13.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "inputs/chukul_bydate_2018-12-05.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "inputs/chukul_bydate_2021-03-07.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "inputs/release_coverage_gap_summary_2026-12-02k.json": "ef0bdf2ff382c97dfc624b5c17ca794567cff4cd5aed564a94f24188bd31aafd",
+  "inputs/release_coverage_gaps_2026-12-02k.csv": "f7989eb81609933f1b551c6646a9e2d040fba366c1eb0dcec2eb7f70e84597fe"
+ },
+ "admitted_records": 0
+}
