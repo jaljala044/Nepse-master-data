@@ -1,5 +1,5 @@
 {
- "total_records": 2039,
+ "total_records": 2168,
  "groups": {
   "ALBSL|2078-2079|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
   "ALICL|2079-2080|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
@@ -12,11 +12,15 @@
   "HDL|2081-2082|Dividend Declaration": "REPEATED_ANNOUNCEMENT",
   "IGI|2078-2079|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
   "ILI|2079-2080|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
+  "JALPA|2078-2079|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
   "JBLB|2081-2082|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
   "JBLB|2078-2079|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
   "KMCDB|2082-2083|Dividend Declaration": "REPEATED_ANNOUNCEMENT",
+  "LGIL|2078-2079|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
   "LICN|2077-2078|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
   "MANDU|2082-2083|Dividend Declaration": "REPEATED_ANNOUNCEMENT",
+  "MEGA|2078-2079|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
+  "MEGA|2077-2078|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
   "MLBBL|2080-2081|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
   "MSLB|2078-2079|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
   "MSLB|2077-2078|Dividend Declaration": "REPEATED_ANNOUNCEMENT",
@@ -25,6 +29,7 @@
   "NMFBS|2078-2079|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
   "NMFBS|2077-2078|Dividend Declaration": "REPEATED_ANNOUNCEMENT",
   "PCBL|2081-2082|Dividend Declaration": "REPEATED_ANNOUNCEMENT",
+  "PICL|2078-2079|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
   "PMLI|2077-2078|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
   "RSDC|2080-2081|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
   "SALICO|2078-2079|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
@@ -33,6 +38,7 @@
   "SHINE|2077-2078|Dividend Declaration": "REPEATED_ANNOUNCEMENT",
   "SICL|2080-2081|Dividend Declaration": "REPEATED_ANNOUNCEMENT",
   "SIFC|2080-2081|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
+  "SIL|2078-2079|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
   "SJLIC|2079-2080|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
   "SLBSL|2078-2079|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
   "SMFBS|2081-2082|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
@@ -41,6 +47,7 @@
   "SPIL|2077-2078|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
   "SWMF|2080-2081|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
   "UAIL|2078-2079|Dividend Declaration": "REPEATED_ANNOUNCEMENT",
+  "ULI|2077-2078|Dividend Declaration": "REVISED_OR_CONFLICTING_PROPOSAL",
   "UNL|2081-2082|Dividend Declaration": "REPEATED_ANNOUNCEMENT"
  },
  "repeated": [
@@ -178,6 +185,18 @@
    "classification": "REVISED_OR_CONFLICTING_PROPOSAL"
   },
   {
+   "symbol": "JALPA",
+   "fy": "2078-2079",
+   "news_type": "Dividend Declaration",
+   "n_records": 2,
+   "distinct_value_sets": 2,
+   "added_dates": [
+    "2022-11-06T10:22:09.527",
+    "2023-05-10T10:04:49.617"
+   ],
+   "classification": "REVISED_OR_CONFLICTING_PROPOSAL"
+  },
+  {
    "symbol": "JBLB",
    "fy": "2081-2082",
    "news_type": "Dividend Declaration",
@@ -215,6 +234,18 @@
    "classification": "REPEATED_ANNOUNCEMENT"
   },
   {
+   "symbol": "LGIL",
+   "fy": "2078-2079",
+   "news_type": "Dividend Declaration",
+   "n_records": 2,
+   "distinct_value_sets": 2,
+   "added_dates": [
+    "2022-12-28T16:21:48.653",
+    "2023-01-25T09:26:25.307"
+   ],
+   "classification": "REVISED_OR_CONFLICTING_PROPOSAL"
+  },
+  {
    "symbol": "LICN",
    "fy": "2077-2078",
    "news_type": "Dividend Declaration",
@@ -237,6 +268,30 @@
     "2026-08-13T11:02:38.583"
    ],
    "classification": "REPEATED_ANNOUNCEMENT"
+  },
+  {
+   "symbol": "MEGA",
+   "fy": "2078-2079",
+   "news_type": "Dividend Declaration",
+   "n_records": 2,
+   "distinct_value_sets": 2,
+   "added_dates": [
+    "2022-11-16T09:48:54.533",
+    "2022-11-29T15:40:40.487"
+   ],
+   "classification": "REVISED_OR_CONFLICTING_PROPOSAL"
+  },
+  {
+   "symbol": "MEGA",
+   "fy": "2077-2078",
+   "news_type": "Dividend Declaration",
+   "n_records": 2,
+   "distinct_value_sets": 2,
+   "added_dates": [
+    null,
+    null
+   ],
+   "classification": "REVISED_OR_CONFLICTING_PROPOSAL"
   },
   {
    "symbol": "MLBBL",
@@ -337,6 +392,18 @@
    "classification": "REPEATED_ANNOUNCEMENT"
   },
   {
+   "symbol": "PICL",
+   "fy": "2078-2079",
+   "news_type": "Dividend Declaration",
+   "n_records": 2,
+   "distinct_value_sets": 2,
+   "added_dates": [
+    "2023-01-02T16:31:58.887",
+    "2023-02-27T17:35:26.633"
+   ],
+   "classification": "REVISED_OR_CONFLICTING_PROPOSAL"
+  },
+  {
    "symbol": "PMLI",
    "fy": "2077-2078",
    "news_type": "Dividend Declaration",
@@ -430,6 +497,18 @@
    "added_dates": [
     "2024-12-04T10:23:00.83",
     "2025-11-25T15:44:18.53"
+   ],
+   "classification": "REVISED_OR_CONFLICTING_PROPOSAL"
+  },
+  {
+   "symbol": "SIL",
+   "fy": "2078-2079",
+   "news_type": "Dividend Declaration",
+   "n_records": 2,
+   "distinct_value_sets": 2,
+   "added_dates": [
+    "2022-11-16T10:28:19.883",
+    "2022-12-23T11:23:18.447"
    ],
    "classification": "REVISED_OR_CONFLICTING_PROPOSAL"
   },
@@ -530,6 +609,18 @@
    "classification": "REPEATED_ANNOUNCEMENT"
   },
   {
+   "symbol": "ULI",
+   "fy": "2077-2078",
+   "news_type": "Dividend Declaration",
+   "n_records": 2,
+   "distinct_value_sets": 2,
+   "added_dates": [
+    "2022-12-28T10:17:46.357",
+    "2023-01-13T17:03:29.447"
+   ],
+   "classification": "REVISED_OR_CONFLICTING_PROPOSAL"
+  },
+  {
    "symbol": "UNL",
    "fy": "2081-2082",
    "news_type": "Dividend Declaration",
@@ -552,9 +643,9 @@
  ],
  "admitted_records": 0,
  "counts": {
-  "records": 2039,
-  "multi_record_groups": 41,
-  "revised_or_conflicting": 29,
+  "records": 2168,
+  "multi_record_groups": 48,
+  "revised_or_conflicting": 36,
   "cancellation_mentions": 1
  }
 }

@@ -77,3 +77,35 @@ normalized events, disputed items, dates, calculations, restrictions.
   book-closures; 374 zeuton (symbol,FY) corroborations
 - Reconciliation: 41 multi-record groups classified
 - Tests: 25 focused OK; full suite pending final run
+
+## Round 3 — clearance & integration (baseline 24547cd5)
+
+- **T01 June-26**: fetched A1 P318@673045ad, A8@24ce3587, A7@d2536fd7.
+  `p_agent4_june26_ca_clearance.py` → 189 priority-tail decisions:
+  150 CA_CLEAR_RAW_COMPARABILITY / 19 EVENT_WINDOW / 14 UNRESOLVED_CONFLICT
+  / 6 NO_COVERAGE. Inputs hash-bound (A1 detail sha 7cc259d3…).
+- **T02 authenticated engine**: `p_agent4_authenticated_adjustment.py` —
+  C16 verified status, C17 verified units, C18 effective date, C19
+  sha256+availability<=as_of; as_of future/garbage rejected; strict PIT
+  drops trade_date>as_of rows. 22 tests OK.
+- **T03 expansion**: P170 490-equity register → 209 remaining (185 D/24 S)
+  acquired via --symbols-file: 418/418 HTTP 200 (mostly empty payloads —
+  endpoint serves active filings only). Totals: 980 files, 2,168 records,
+  608 CA-bearing.
+- **T04 conflicts**: 36 revised/conflicting → 30 FINAL_APPROVED_AT_AGM
+  (agmNotice amounts match one proposal), 5 NO_AGM_EVIDENCE,
+  1 AGM_AMOUNTS_DIFFER, BHPL cancellation unresolved.
+- **T05 predecessors**: NEPSE company-news endpoint (9,231 records,
+  sha256 66aa54e3…) yielded 40 merger-related records for 11/21
+  predecessors; 39 PDFs acquired (sha256 ledger). Ratios still blocked —
+  scanned Devanagari/custom-font PDFs.
+- **T06 OCR**: BLOCKED — no brew/macports/conda/node; torch OCR has no
+  cp315 wheels; kraken needs torch<1.11; tesseract absent; paid APIs
+  prohibited. Documented in blockers evidence.
+- **T07 fields**: 8,141 CA_BASIS_UNRESOLVED → 6,517
+  RAW_COMPARABLE_NO_CA_IN_WINDOW / 1,624 CA_EVENT_WINDOW_UNVERIFIED.
+- **T08 consumers**: `p_agent4_consumer_integration.py` — live demo on
+  AHL verified bars: authenticated event adjusts 265 rows, unattested
+  rejected; contracts emitted for agents 2/3/7/8 with input hashes.
+- **T09 review package v2**: 2,168-record inventory + sha256-bound
+  artifacts + explicit approval/rejection evidence.

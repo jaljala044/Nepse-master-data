@@ -1,0 +1,101 @@
+{
+ "artifact": "p_agent4_consumer_integration",
+ "generated": "2026-12-02",
+ "agent": 4,
+ "task": "T08",
+ "live_demo": {
+  "bars_file": "verified/ohlcv/by_symbol/AHL.csv",
+  "bars_sha256": "99f7716aef65abe6bb4afbf1663e4909d641288c7a6b9dfba0f4bd913f4af7da",
+  "bars_rows": 694,
+  "events_tested": [
+   {
+    "label": "blocked_DECLARED_UNATTESTED",
+    "rejected_reasons": [
+     "C16:unverified_status:DECLARED_UNATTESTED",
+     "C17:units_unverified"
+    ]
+   },
+   {
+    "label": "eligible_VERIFIED_demo_synthetic",
+    "applied_rows": 265
+   }
+  ],
+  "authentication": {
+   "as_of_validated": "2024-12-31",
+   "events_authenticated": 1,
+   "events_rejected": 1,
+   "rejected": [
+    {
+     "symbol": "AHL",
+     "event_type": "BONUS",
+     "event_date": "2024-06-16",
+     "reasons": [
+      "C16:unverified_status:DECLARED_UNATTESTED",
+      "C17:units_unverified"
+     ]
+    }
+   ],
+   "strict_pit": true
+  },
+  "rows_adjusted": 265,
+  "sample_adjusted_row": {
+   "security_id": "9150",
+   "symbol": "AHL",
+   "trade_date": "2023-03-23",
+   "open": 239.04,
+   "high": 262.88,
+   "low": 239.04,
+   "close": 262.88,
+   "volume": "3220",
+   "price_basis": "raw",
+   "candidate_set": "chukul_history",
+   "source_id": "chukul_historydata_2026-11-29",
+   "provenance_ref": "61426016dd96a04755d62411bd243de1abd9ce5be5d8bfc1c5fccf9c3c581a5d:AHL.json",
+   "tier": "A_VERIFIED_PENDING_RELEASE",
+   "reasons": "independent_release_gate_not_implemented|quarantine_scope_independent_acceptance_required",
+   "ato_classification": "",
+   "verification_status": "A_VERIFIED_PENDING_RELEASE",
+   "open_raw": "298.8",
+   "high_raw": "328.6",
+   "low_raw": "298.8",
+   "close_raw": "328.6",
+   "adjustment_factor_cum": 0.8,
+   "adjustment_events": "BONUS@2024-06-16"
+  },
+  "raw_preserved": true,
+  "pit_rows_dropped": 340
+ },
+ "consumer_contracts": {
+  "agent2_scanner_indicators": {
+   "may_use": "adjusted research overlay series only",
+   "must_not": "overwrite canonical raw prices; use events failing authentication",
+   "required_event_gates": [
+    "C16",
+    "C17",
+    "C18",
+    "C19"
+   ],
+   "artifact": "tools/p_agent4_authenticated_adjustment.py"
+  },
+  "agent3_backtesting": {
+   "may_use": "backward-adjusted series with explicit as_of per backtest window",
+   "must_not": "use events with available_at > as_of; include rows with trade_date > as_of when strict_pit",
+   "artifact": "tools/p_agent4_backward_adjustment.py"
+  },
+  "agent7_price_basis": {
+   "may_use": "p_agent4_field_correction_clearance decisions; RAW_COMPARABLE = raw-vs-raw only",
+   "must_not": "treat RAW_COMPARABLE as adjusted-series eligibility; override A5/A7 holds",
+   "artifact": "evidence/p_agent4_field_correction_clearance_2026-12-02.json"
+  },
+  "agent8_record_certification": {
+   "may_use": "hash-bound inputs: june26 clearance, field clearance, consolidated events",
+   "must_not": "admit DECLARED_UNATTESTED events; self-approve",
+   "input_hashes": {
+    "june26_clearance": "6f0ab34eea8d4bcd29e68c8d2a58f2afa6b2189af5af1812f234baafea1edfbe",
+    "field_clearance": "329048fdd11e361b378b32707d7f211f3687c55688a49662e034d219ef7f2f50",
+    "consolidated_events": "6bd0e03280bf85bbfd10df63870f631cab06d17045e132f62978e60b13ba129b"
+   }
+  }
+ },
+ "admitted_records": 0
+}
