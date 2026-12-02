@@ -21,6 +21,9 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from history_boundary import record_in_window
+
 ROOT = Path(__file__).resolve().parent.parent
 EVID = ROOT / "evidence"
 STAMP = "2026-11-29"
@@ -63,6 +66,9 @@ def run(root, stamp):
                     unmatched += 1
                     continue
                 tier, reasons, ato = t
+                if record_in_window(r["trade_date"]):
+                    counts["EXCLUDED_PRE_2015"] += 1
+                    continue
                 sub, prefix = TIER_DIR[tier]
                 year = r["trade_date"][:4]
                 wkey = (sub, prefix, year)
