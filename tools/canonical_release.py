@@ -81,54 +81,6 @@ TIER_TO_PARTITION = {
 OHLCV_FIELDS = ["open", "high", "low", "close", "volume"]
 CALENDAR_OPEN = {"verified_open", "verified_exceptional_open"}
 
-# Dependency binding (T01/T04): exact commit SHAs + acceptance status.
-# Mutable branch names are recorded for traceability only; the SHA is
-# the binding. status: delivered = artifact exists on its branch;
-# accepted = independently reviewed/merged; blocked = not usable.
-DEPENDENCIES = {
-    "pr35_purge_2011_2014": {
-        "ref": "chore/purge-2011-2014", "sha": "502ac9117b07",
-        "artifact_sha256": None, "status": "delivered",
-        "note": "window gate + tier purges; builder enforces scope "
-                "independently"},
-    "pr36_reconstruction_integrity": {
-        "ref": "p316/p320-reconstruction-integrity",
-        "sha": "da2c073a2e6e", "artifact_sha256": None,
-        "status": "delivered"},
-    "pr37_correction_staging_hardening": {
-        "ref": "p309/p308-hardening", "sha": "88722d399026",
-        "artifact_sha256": None, "status": "delivered"},
-    "pr39_correction_pipeline_integrity": {
-        "ref": "p312/correction-integrity", "sha": "6fe7fa0c22f2",
-        "artifact_sha256": None, "status": "delivered"},
-    "pr40_consolidated_correction": {
-        "ref": "p313/consolidated-correction", "sha": "44d23a147b60",
-        "artifact_sha256": None, "status": "delivered"},
-    "pr41_floorsheet_broker_readiness": {
-        "ref": "p321/floorsheet-broker-intelligence",
-        "sha": "1c8b76d1835f", "artifact_sha256": None,
-        "status": "delivered"},
-    "pr42_unresolved_field_recovery": {
-        "ref": "agent6/ohlcv-evidence-recovery", "sha": "c75d515339f9",
-        "artifact_sha256": None, "status": "delivered"},
-    "pr43_p165_identity_recovery": {
-        "ref": "agent3/p165-identity-recovery", "sha": "25b0f6bc28b3",
-        "artifact_sha256": None, "status": "delivered"},
-    "pr44_p166_admission_integration": {
-        "ref": "agent3/p166-admission-integration",
-        "sha": "020bf3e23b44",
-        "contract": "p166.identity_record_approval.v1",
-        "artifact_sha256": None, "status": "delivered_unmerged",
-        "note": "identity-domain approval contract consumed by "
-                "verify_identity_approvals(); artifacts absent until "
-                "merge -> security_identity dataset BLOCKED"},
-    "scanner_contract": {
-        "ref": "evidence/p254_scanner_data_contract.json",
-        "sha": None, "artifact_sha256": "computed_at_build",
-        "status": "accepted_local"},
-}
-
-
 # ---------------------------------------------------------------------
 # helpers
 # ---------------------------------------------------------------------
@@ -273,8 +225,67 @@ def admitted_keys(root: Path, ctx):
 
 
 # ---------------------------------------------------------------------
-# T02 — P166 identity-domain admission integration
-# ---------------------------------------------------------------------
+# Dependency binding (T01/T04): exact full SHAs + artifact SHA-256 +
+# acceptance status loaded from evidence/release_dependency_registry_*.json.
+# Mutable branch names are traceability only. status:
+#   accepted       independently merged/reviewed evidence
+#   delivered      open-PR artifact, hash-verified (NOT accepted evidence)
+#   delivered_unmerged  contract consumed but PR unmerged
+#   blocked        required but unavailable
+#   accepted_local repo-local artifact under review
+DEPENDENCY_REGISTRY_GLOB = "release_dependency_registry_*.json"
+
+
+def load_dependencies(root: Path):
+    """Load latest dependency registry; fall back to empty (fail-closed
+    callers treat missing required deps as errors)."""
+    cands = sorted((root / "evidence").glob(DEPENDENCY_REGISTRY_GLOB))
+    if not cands:
+        return {}
+    try:
+        return load_json(cands[-1]).get("dependencies", {})
+    except Exception:
+        return {}
+
+
+def verify_dependencies(root: Path):
+    """T01: reject missing, altered or unsupported required deps.
+    Delivered PRs are recorded but never treated as accepted evidence.
+    Returns (errors, deps)."""
+    deps = load_dependencies(root)
+    errors = []
+    if not deps:
+        return ["dependency_registry_missing"], deps
+    local_paths = {"scanner_contract":
+                   root / "evidence/p254_scanner_data_contract.json"}
+    for name, d in deps.items():
+        sha = d.get("head_sha")
+        if sha is not None and (not isinstance(sha, str)
+                                or len(sha) != 40):
+            errors.append(f"dep_bad_sha:{name}")
+        want = d.get("artifact_sha256")
+        status = d.get("acceptance_status")
+        if status not in ("accepted", "delivered",
+                          "delivered_unmerged", "blocked",
+                          "accepted_local", "informational"):
+            errors.append(f"dep_bad_status:{name}")
+        # local artifacts must hash-match
+        lp = local_paths.get(name)
+        if lp is not None and want:
+            try:
+                if sha256_file(lp) != want:
+                    errors.append(f"dep_artifact_altered:{name}")
+            except OSError:
+                errors.append(f"dep_artifact_missing:{name}")
+        if d.get("required") and status in ("blocked",):
+            errors.append(f"dep_required_blocked:{name}")
+        if d.get("required") and want is None and lp is None:
+            # remote artifact hash recorded at registry time; cannot
+            # re-verify without fetching - require it was recorded
+            errors.append(f"dep_artifact_unbound:{name}")
+    return errors, deps
+
+
 IDENTITY_APPROVAL_KIND = "identity_record_approval"
 IDENTITY_APPROVALS_DIR = "evidence/identity_record_approvals"
 P165_REQUESTS = "evidence/p165_admission_requests.json"
@@ -540,7 +551,8 @@ def emit_dataset_partition(root: Path, stage: Path, name: str,
     release partition. Never fabricates; unavailable producers get an
     explicit state in partition_index."""
     rel = {"records": 0, "status": spec["status"], "file": None,
-           "excluded_window": 0, "pre2011": 0}
+           "excluded_window": 0, "pre2011": 0,
+           "admission_state": "CANDIDATE"}
     src = root / spec["path"]
     # year-glob producers
     candidates = []
@@ -582,13 +594,19 @@ def emit_dataset_partition(root: Path, stage: Path, name: str,
         rel["file"] = str(out.relative_to(stage))
         rel["records"] = len(rows_out)
         rel["status"] = "released"
+        # T04: only authenticated-admission datasets may claim APPROVED;
+        # verified producer partitions are RESEARCH_ONLY candidates.
+        rel["admission_state"] = ("APPROVED" if name == "ohlcv"
+                                  else "RESEARCH_ONLY")
     elif spec["status"] == "reference_only" and src.exists():
         # reference registers are bound by hash, not row-copied
         rel["records"] = sum(1 for _ in open(src)) - 1
         rel["status"] = "reference_bound"
+        rel["admission_state"] = "REFERENCE_BOUND"
         rel["sha256"] = sha256_file(src)
     else:
         rel["status"] = "unavailable"
+        rel["admission_state"] = "BLOCKED"
         rel["reason"] = ("producer_absent_or_empty; contract defined, "
                          "no records fabricated")
     return rel
@@ -689,6 +707,10 @@ def cmd_build(root: Path, admission: Path, out_root: Path,
     errors, ctx = verify_admission_chain(root, admission)
     if errors:
         return {"ok": False, "errors": errors}
+    dep_errors, deps = verify_dependencies(root)
+    if dep_errors:
+        return {"ok": False, "errors": [f"dependency:{e}"
+                                         for e in dep_errors]}
     keys, kerr = admitted_keys(root, ctx)
     if kerr:
         return {"ok": False, "errors": kerr}
@@ -862,7 +884,7 @@ def cmd_build(root: Path, admission: Path, out_root: Path,
         "methodology_version": METHODOLOGY_VERSION,
         "generated_at_utc": utcnow(),
         "source_commit": git_head(root),
-        "dependencies": DEPENDENCIES,
+        "dependencies": deps,
         "scope": {
             "canonical_start": CANONICAL_START.isoformat(),
             "excluded_window": [EXCLUDED_START.isoformat(),
@@ -1363,27 +1385,83 @@ def cmd_acceptance(root: Path, gen_dir: Path, stamp: str):
                 max_gap = max(max_gap, sess_idx.get(d, 0) - prev_idx - 1)
             prev_idx = sess_idx.get(d, 0)
         cov = observed / expected if expected else 0.0
+        # T03: contiguous eligible tail — walk observed sessions
+        # backward from the latest; any missing certified session or
+        # out-of-window date breaks the run. Indicator warmup (50/150/
+        # 200) requires contiguous history, not just a count.
+        sess_list = [d for d in open_dates
+                     if start.isoformat() <= d <= end.isoformat()]
+        obs_idx = {d: i for i, d in enumerate(sess_list)}
+        have = {d for d in sym_dates.get(sym, set())
+                if d in obs_idx}
+        contig = 0
+        for d in reversed(sess_list):
+            if d in have:
+                contig += 1
+            elif contig > 0:
+                break  # gap after tail start ends contiguity
+            # sessions before first observation are simply absent;
+            # contiguity counts the trailing run only
+        if contig == 0 and have:
+            # trailing sessions all missing -> find last observed and
+            # count backward from it
+            last = max(have)
+            contig = 0
+            for d in reversed(sess_list[:obs_idx[last] + 1]):
+                if d in have:
+                    contig += 1
+                else:
+                    break
         sym_coverage.append({
             "symbol": sym, "expected_sessions": expected,
             "observed_sessions": observed, "missing": missing,
             "coverage": round(cov, 4), "max_session_gap": max_gap,
-            "warmup_200_sufficient": observed >= 200,
+            "contiguous_tail_sessions": contig,
+            "warmup_50_contiguous": contig >= 50,
+            "warmup_150_contiguous": contig >= 150,
+            "warmup_200_contiguous": contig >= 200,
         })
         if observed:
             covered_symbols += 1
-        if observed >= 200:
+        if (sym_coverage and
+                sym_coverage[-1].get("warmup_200_contiguous")):
             warmup_ok += 1
     full_cov = sum(1 for s in sym_coverage if s["missing"] == 0)
     lifecycle_cov = (covered_symbols / len(master)) if master else 0.0
 
+    # T05: derive flags from actual verification, never unconditional
+    provenance_complete = True
+    approval_ok = True
+    try:
+        aerr, _ = verify_admission_chain(
+            root, root / "evidence" / (man.get("approval") or {})
+            .get("admission_artifact", ""))
+        approval_ok = not aerr
+    except Exception:
+        approval_ok = False
+    for f in canon_files:
+        with open(gen_dir / f["path"], newline="",
+                  errors="replace") as fh:
+            for row in csv.DictReader(fh):
+                if not row.get("provenance_ref") or                         not row.get("source_id"):
+                    provenance_complete = False
+                    break
+            if not provenance_complete:
+                break
+
+    dep_errors, deps_map = verify_dependencies(root)
     gates = {
         "canonical_nonempty": total_canon > 0,
         "scope_clean": scan_all_scope(gen_dir, man) == 0,
         "three_year_coverage": rows3 > 0 and sessions3 > 0,
         "five_year_coverage": rows5 > 0 and sessions5 > 0,
         "lifecycle_coverage_gt_50pct": lifecycle_cov > 0.5,
-        "no_synthetic_prices": True,  # engine never fabricates rows
-        "approval_chain_valid": True,  # verify_release passed
+        "no_synthetic_prices": provenance_complete,
+        "approval_chain_valid": approval_ok,
+        "dependencies_verified": not dep_errors,
+        "dataset_admission_states": {
+            k: v.get("admission_state")
+            for k, v in (man.get("datasets") or {}).items()},
     }
     report = {
         "kind": "release_acceptance_report",
@@ -1417,10 +1495,11 @@ def cmd_acceptance(root: Path, gen_dir: Path, stamp: str):
             "symbols_with_canonical_rows": covered_symbols,
             "lifecycle_coverage_ratio": round(lifecycle_cov, 4),
             "symbols_fully_covered": full_cov,
-            "symbols_warmup_200_sufficient": warmup_ok,
+            "symbols_warmup_200_contiguous": warmup_ok,
             "per_symbol": sorted(sym_coverage,
-                                 key=lambda s: s["coverage"])[:50],
-            "per_symbol_truncated": len(sym_coverage) > 50,
+                                 key=lambda s: s["symbol"]),
+            "per_symbol_ledger":
+                f"evidence/release_security_coverage_{stamp}.csv",
         },
         "coverage_by_dataset": {
             "ohlcv": total_canon,
@@ -1437,15 +1516,23 @@ def cmd_acceptance(root: Path, gen_dir: Path, stamp: str):
         },
         "acceptance_gates": gates,
         "failed_gates": [k for k, v in gates.items() if not v],
-        "external_dependencies": DEPENDENCIES,
+        "external_dependencies": deps_map,
+        "dependency_verification_errors": dep_errors,
         "scanner_compatibility": "see contract subcommand",
         "backtesting_eligibility": "blocked_pending_independent_review",
         "ai_training_eligibility": "blocked_pending_independent_review",
         "production_activation_eligibility": "blocked_no_human_release",
     }
+    led = root / "evidence" / f"release_security_coverage_{stamp}.csv"
+    with open(led, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(sym_coverage[0].keys())
+                           if sym_coverage else ["symbol"])
+        w.writeheader()
+        w.writerows(sym_coverage)
     out = root / "evidence" / f"release_acceptance_report_{stamp}.json"
     out.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
-    return {"ok": True, "report": str(out), "gates": gates}
+    return {"ok": True, "report": str(out), "gates": gates,
+            "coverage_ledger": str(led)}
 
 
 def scan_all_scope(gen_dir: Path, man: dict) -> int:

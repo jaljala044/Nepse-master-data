@@ -59,6 +59,18 @@ def make_fixture(td, mutate=None):
         for d in ["2014-12-31", "2015-01-01", "2015-01-02"]:
             w.writerow(["syn", "1", "TEST", d, "raw", "100", "101",
                         "99", "100.5", "1000", "syn", "1", "aa"])
+    # minimal dependency registry + scanner contract for strict builds
+    (troot / "evidence/p254_scanner_data_contract.json").write_text(
+        json.dumps({"kind": "scanner_data_contract", "version": "test"}))
+    reg = {"kind": "release_dependency_registry", "dependencies": {
+        "scanner_contract": {
+            "head_sha": None,
+            "artifact_path": "evidence/p254_scanner_data_contract.json",
+            "artifact_sha256": sha(
+                troot / "evidence/p254_scanner_data_contract.json"),
+            "acceptance_status": "accepted_local", "required": True}}}
+    (troot / "evidence/release_dependency_registry_test.json"
+     ).write_text(json.dumps(reg))
     tiers = {"report": {"reviewed": 4, "tiers": {"A": 3, "D": 1},
                         "admitted": 0}}
     tp = troot / "evidence/exception_admission_tiers_syn.json"
