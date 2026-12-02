@@ -25,6 +25,7 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 import shutil
 import sys
 from datetime import date, datetime, timezone
@@ -99,13 +100,14 @@ def _parse_iso(s: str):
             return datetime.strptime(s, fmt).date()
         except ValueError:
             pass
-    # ISO week "2014-W21" or "2014W21"
-    try:
-        iso = s.replace("-W", "W").replace("/W", "W")
-        dt = datetime.strptime(iso + "-1", "%YW%W-%w")
-        return dt.date()
-    except ValueError:
-        pass
+    # ISO-8601 week "2015-W01" / "2015W01" — must use fromisocalendar;
+    # strptime %W is NOT ISO (week 01 can start in the prior year).
+    m = re.match(r"^(\d{4})-?W(\d{1,2})$", s, re.IGNORECASE)
+    if m:
+        try:
+            return date.fromisocalendar(int(m.group(1)), int(m.group(2)), 1)
+        except ValueError:
+            return None
     # Monthly period "2014-05" / "2014-5"
     try:
         y, m = s.split("-")[:2]
@@ -170,9 +172,9 @@ def record_in_window(col: str, value: str) -> bool:
         # the window (all YYYY-MM in 2011..2014 qualify).
         return in_window(date(d.year, d.month, 1))
     if kind == "week":
-        # ISO week start inside the window -> excluded; boundary weeks
-        # that straddle are kept conservatively.
-        return in_window(d)
+        # Exclude any ISO week overlapping the window — boundary weeks
+        # like 2015-W01 (Mon 2014-12-29) contain in-window days.
+        return d <= WINDOW_END and (d + __import__("datetime").timedelta(days=6)) >= WINDOW_START
     return in_window(d)
 
 

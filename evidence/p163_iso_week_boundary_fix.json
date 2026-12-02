@@ -1,0 +1,27 @@
+{
+  "kind": "p163_iso_week_boundary_fix",
+  "files": [
+    {
+      "path": "verified/ohlcv/weekly/ohlcv_weekly.csv",
+      "col": "period",
+      "rows_kept": 53182,
+      "rows_removed": 669,
+      "sha256": "fc660974a46ae06adaf998dd1be4f0c36aa7a72fe96f3eee49933a443dc7c252"
+    },
+    {
+      "path": "partially_verified/ohlcv_weekly/ohlcv_weekly.csv",
+      "col": "period",
+      "rows_kept": 37273,
+      "rows_removed": 5216,
+      "sha256": "138c593318dc8b9456785838a634d5d9d7952faf6c0792322c749355a918109e"
+    },
+    {
+      "path": "verified/sector/sector_rotation_weekly.csv",
+      "col": "period",
+      "rows_kept": 12465,
+      "rows_removed": 2021,
+      "sha256": "01e7261683fd78194a74e97c08a01aebd48b50fb38b397ea07f28fa57469007e"
+    }
+  ],
+  "note": "ISO-week parsing corrected to date.fromisocalendar; weeks overlapping 2011-01-01..2014-12-31 now excluded (e.g. 2015-W01 starts 2014-12-29)"
+}
