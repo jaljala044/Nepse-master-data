@@ -1,0 +1,15 @@
+{
+ "task": "T13_security_ledger",
+ "pairs": 207,
+ "symbols_ledgered": 60647,
+ "decision_counts": {
+  "RESTRICTED_PAIR_INTEGRITY": 31,
+  "VERIFIED_OC": 58779,
+  "RESTRICTED_OC_MISMATCH": 1813,
+  "RESTRICTED_NO_REFERENCE": 24
+ },
+ "invalid_records_total": {},
+ "candidate_rows": 70886,
+ "note": "per-symbol decisions; session-level agreement never promotes mismatched symbols",
+ "admitted_records": 0
+}
