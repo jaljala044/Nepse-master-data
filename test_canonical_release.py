@@ -506,6 +506,28 @@ class TestP166IdentityApprovals(unittest.TestCase):
                                 for e in res2["errors"]),
                             res2["errors"])
 
+    def test_p168_requests_route_through_same_workflow(self):
+        """T05: P168 restricted requests are evaluated by the same
+        P166 verifier — blocked without signed approvals, counted
+        separately, never auto-promoted."""
+        with tempfile.TemporaryDirectory() as td:
+            root, _ = make_fixture(td)
+            (root / "evidence/p165_admission_requests.json"
+             ).write_text(json.dumps({"requests": []}))
+            (root / "evidence/p168_admission_requests_2026-12-02.json"
+             ).write_text(json.dumps({"requests": [{
+                 "request_id": "p168-x", "kind":
+                 "security_identity_admission_request",
+                 "record_key": {"field": "security_identity",
+                                "security_id": "9", "symbol": "ZZZ"},
+                 "methodology_version": "p168.v1",
+                 "proposed_value": {"instrument_class": "equity"},
+                 "restrictions": [], "status": "PENDING"}]}))
+            res = cr.verify_identity_approvals(root, keyring={})
+            self.assertEqual(res["p168_requests"], 1)
+            self.assertEqual(res["state"], "BLOCKED_APPROVAL")
+            self.assertEqual(res["blocked"], 1)
+
     def test_no_keyring_fails_closed(self):
         """Validly-signed approval but no operator keyring ->
         KEY_UNAVAILABLE, never APPROVED."""

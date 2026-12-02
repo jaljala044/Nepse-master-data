@@ -14,11 +14,11 @@ self-approves or activates a release.
 | P165 requests (vendored, PR #43/44) | `evidence/p165_admission_requests.json` | 30 identity admission requests |
 | P167 reference universe (vendored, PR #47 @ `89b22557`) | `evidence/p167_security_reference_handoffs_2026-12-02.json` | 952 symbols, REFERENCE_BOUND only |
 | P315 reconciliation | `evidence/p315_candidate_reconciliation_2026-12-02.json` | 47,438 new pairs vs canonical, admitted=0 |
-| Latest candidate | `releases/generations/rel-2026-12-02k/` (gitignored) | `manifest.json` + `scanner_manifest.json` |
-| Acceptance report | `evidence/release_acceptance_report_2026-12-02k.json` | derived gates only |
-| Security coverage ledger | `evidence/release_security_coverage_2026-12-02k.csv` | complete, untruncated (281 symbols) |
-| Coverage gap ledger | `evidence/release_coverage_gaps_2026-12-02k.csv` + `_summary_*.json` | exact missing security-date lists for Agent 1 |
-| Staging bundle | `evidence/staging_bundle_rel-2026-12-02k_2026-12-02k.json` | hash-bound, research-only |
+| Latest candidate | `releases/generations/rel-2026-12-02m/` (gitignored) | `manifest.json` + `scanner_manifest.json` |
+| Acceptance report | `evidence/release_acceptance_report_2026-12-02m.json` | derived gates only |
+| Security coverage ledger | `evidence/release_security_coverage_2026-12-02m.csv` | complete, untruncated (281 symbols) |
+| Coverage gap ledger | `evidence/release_coverage_gaps_2026-12-02m.csv` + `_summary_*.json` | exact missing security-date lists for Agent 1 |
+| Staging bundle | `evidence/staging_bundle_rel-2026-12-02m_2026-12-02m.json` | hash-bound, research-only |
 | Duplicate reconciliation | `<gen>/held/duplicate_reconciliation.json` + `duplicate_groups.csv` | 37,699 groups, all source refs preserved |
 
 ## Reproduce

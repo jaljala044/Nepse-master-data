@@ -13,8 +13,8 @@
    "acceptance_status": "delivered",
    "artifact_path": "tools/p296_chronology_ohlcv.py",
    "artifact_sha256": "83df0c8b2fe379bc85f36eb823efacc264707923cf44a22def5aa1275abb68fe",
-   "head_sha": "eac724795590ef7c6f63de40a8a94f8b3bb2052a",
-   "note": "chronology/PIT reconstruction artifacts",
+   "head_sha": "64df8c6f5dc46e1542509661175e93cbd574ea3e",
+   "note": "chronology/PIT reconstruction artifacts (head refreshed 2026-12-02; artifact bytes unchanged)",
    "pull_request": 36,
    "required": false
   },
@@ -58,8 +58,8 @@
    "acceptance_status": "delivered",
    "artifact_path": "tools/agent6_unresolved_field_recovery.py",
    "artifact_sha256": "0bab8e21e3a4fce511e6fa95251151976c68bea0889bd01a72508a89cdcab008",
-   "head_sha": "11edac06f9103501666a6034ce9655929f8a1a4c",
-   "note": "unresolved field recovery",
+   "head_sha": "1df83bd7b001366ae671e060efeeb533fc5b6647",
+   "note": "unresolved field recovery (head refreshed 2026-12-02; artifact bytes unchanged)",
    "pull_request": 42,
    "required": false
   },
@@ -98,6 +98,33 @@
    "note": "P167 952-symbol reference universe handoffs - restricted reference evidence only, not tradable universe",
    "pull_request": 47,
    "required": false
+  },
+  "pr48_p163_quarantine": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p163_quarantine_manifest.json",
+   "artifact_sha256": "4976a13afcb0104e57d6436c9edadf348b3c97b71f07e53f595b5292a572e8ad",
+   "head_sha": "f943429d07d053b7636c1e10383dbb669206d684",
+   "note": "P163 move-to-quarantine approach for 2011-2014 - alternative mechanism to PR #35 hard purge; scope conflict resolved by owner merge order; engine enforces exclusion independently",
+   "pull_request": 48,
+   "required": false
+  },
+  "pr49_p168_admission_requests": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p168_admission_requests_2026-12-02.json",
+   "artifact_sha256": "a01df338409077c71212fca311d6e049728c6c6071ef81e3fb2192958f9fd18d",
+   "head_sha": "6ea551a289460552162a918f2b740c260204378b",
+   "note": "118 security_identity_admission_request records (p168.v1) - evaluated by p166 verifier, all BLOCKED pending signed approvals",
+   "pull_request": 49,
+   "required": true
+  },
+  "pr49_p168_identity_classification": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p168_instrument_classification_2026-12-02.json",
+   "artifact_sha256": "603b64232aede443204449400d197974beacf598c75210ddd2cb63acfad1fb8c",
+   "head_sha": "6ea551a289460552162a918f2b740c260204378b",
+   "note": "P168 instrument classification (490 ordinary equity / 124 promoter / 3 pref / 90 debenture / 74 MF / 171 unclassified) + 118 restricted admission requests routed through P166 workflow; artifacts vendored byte-identical",
+   "pull_request": 49,
+   "required": true
   },
   "scanner_contract": {
    "acceptance_status": "accepted_local",

@@ -290,6 +290,9 @@ def verify_dependencies(root: Path):
 IDENTITY_APPROVAL_KIND = "identity_record_approval"
 IDENTITY_APPROVALS_DIR = "evidence/identity_record_approvals"
 P165_REQUESTS = "evidence/p165_admission_requests.json"
+P168_REQUESTS = "evidence/p168_admission_requests_2026-12-02.json"
+P168_CLASSIFICATION = ("evidence/p168_instrument_classification_"
+                       "2026-12-02.json")
 # Operator keyring path (outside the repo; P156 loader refuses
 # in-repo keyrings). Unsigned approvals can never verify.
 KEYRING_ENV = "NEPSE_OPERATOR_KEYRING"
@@ -331,17 +334,33 @@ def verify_identity_approvals(root: Path, keyring=None):
     fields are present. Fail-closed: absent requests/keyring ->
     BLOCKED_APPROVAL (never fabricated)."""
     req_path = Path(root) / P165_REQUESTS
+    p168_path = Path(root) / P168_REQUESTS
     out = {"state": "BLOCKED_APPROVAL", "checked": 0, "approved": 0,
            "blocked": 0, "errors": [], "records": [],
+           "p165_requests": 0, "p168_requests": 0,
            "authenticator": "p166_admission_integration."
                             "verify_identity_approval"}
-    if not req_path.exists():
+    requests = []
+    if req_path.exists():
+        try:
+            requests += load_json(req_path).get("requests", [])
+            out["p165_requests"] = len(requests)
+        except Exception as e:
+            out["errors"].append(f"p165_requests_unreadable:{e}")
+            return out
+    else:
         out["errors"].append("p165_requests_absent")
-        return out
-    try:
-        requests = load_json(req_path).get("requests", [])
-    except Exception as e:
-        out["errors"].append(f"p165_requests_unreadable:{e}")
+    # T05: P168 restricted instrument-classification requests go
+    # through the SAME authenticated approval workflow — never
+    # auto-promoted into the tradable universe.
+    if p168_path.exists():
+        try:
+            preq = load_json(p168_path).get("requests", [])
+            out["p168_requests"] = len(preq)
+            requests += preq
+        except Exception as e:
+            out["errors"].append(f"p168_requests_unreadable:{e}")
+    if not requests:
         return out
     if keyring is None:
         keyring = _operator_keyring()
@@ -919,6 +938,37 @@ def cmd_build(root: Path, admission: Path, out_root: Path,
                                   "error": str(e),
                                   "admission_state": "BLOCKED"}
 
+    # T05: P168 instrument classification — separates the 490
+    # ordinary-equity candidates from promoter/preference/debenture/
+    # mutual-fund/unclassified securities. Restricted classes are
+    # reference evidence only; the tradable universe is unchanged
+    # until authenticated admission.
+    instrument_classification = None
+    p168c = root / P168_CLASSIFICATION
+    if p168c.exists():
+        try:
+            cdoc = load_json(p168c)
+            instrument_classification = {
+                "artifact": p168c.name,
+                "sha256": sha256_file(p168c),
+                "methodology_version": cdoc.get("methodology_version"),
+                "counts": cdoc.get("counts"),
+                "ordinary_equity_candidates":
+                    (cdoc.get("counts") or {}).get("ordinary_equity"),
+                "restricted_classes": {
+                    k: v for k, v in (cdoc.get("counts") or {}).items()
+                    if k != "ordinary_equity"},
+                "admission_state": "RESEARCH_ONLY",
+                "tradable_universe":
+                    "unchanged - only authenticated admissions via "
+                    "P166 workflow may promote identities",
+                "admitted_records": 0,
+            }
+        except Exception as e:
+            instrument_classification = {"artifact": p168c.name,
+                                         "error": str(e),
+                                         "admission_state": "BLOCKED"}
+
     # T10: versioned scanner-facing manifest (feature eligibility,
     # provenance, missing-data restrictions, coverage)
     scanner_manifest = {
@@ -1000,6 +1050,7 @@ def cmd_build(root: Path, admission: Path, out_root: Path,
         "datasets": datasets,
         "identity_admission": identity_admission,
         "extended_reference_universe": extended_reference,
+        "instrument_classification": instrument_classification,
         "duplicate_reconciliation": {
             "groups": dup_report["groups"],
             "identical": dup_report["identical"],
@@ -1812,6 +1863,148 @@ def cmd_coverage_gaps(root: Path, gen_dir: Path, stamp: str):
     return summary
 
 
+def cmd_decision_coverage(root: Path, gen_dir: Path, stamp: str):
+    """T02: coverage measured against ONE common certified decision
+    date (latest verified-open session), never per-symbol anchors.
+
+    Per symbol reports: lifecycle window, last observation, certified
+    sessions elapsed since last observation, remaining expected vs
+    observed sessions, and a class separating stale symbols, missing
+    observations (floorsheet trade evidence), confirmed non-trading
+    candidates and unresolved lifecycle states. Stale symbols cannot
+    appear current merely because their trailing observations are
+    contiguous."""
+    errors, man = verify_release(gen_dir)
+    if errors:
+        return {"ok": False, "errors": errors}
+    cal, master = load_reference(root)
+    open_dates = sorted(d for d, s in cal.items()
+                        if s in CALENDAR_OPEN
+                        and d >= CANONICAL_START.isoformat())
+    if not open_dates:
+        return {"ok": False, "errors": ["no_active_sessions"]}
+    decision = open_dates[-1]
+    decision_d = parse_date(decision)
+
+    sym_dates = defaultdict(set)
+    for f in man.get("files", []):
+        if not f["path"].startswith("canonical/"):
+            continue
+        with open(gen_dir / f["path"], newline="",
+                  errors="replace") as fh:
+            for row in csv.DictReader(fh):
+                sym_dates[row["symbol"]].add(row["trade_date"])
+
+    fs_trades = set()
+    fs = gen_dir / "datasets" / "floorsheet" / "floorsheet.csv"
+    if fs.exists():
+        with open(fs, newline="", errors="replace") as fh:
+            for row in csv.DictReader(fh):
+                fs_trades.add((row.get("symbol"),
+                               row.get("trade_date")))
+
+    csv_path = root / "evidence" / \
+        f"release_decision_coverage_{stamp}.csv"
+    classes = Counter()
+    n = 0
+    with open(csv_path, "w", newline="") as out:
+        w = csv.writer(out)
+        w.writerow(["symbol", "security_id", "lifecycle_valid_from",
+                    "lifecycle_valid_to", "expected_sessions",
+                    "observed_sessions", "last_observed",
+                    "sessions_since_last_obs", "trailing50_missing",
+                    "trailing50_trade_evidence", "class"])
+        for sid_sym, m in sorted(master.items()):
+            sym = m["symbol"]
+            vf = parse_date(m.get("lifecycle_valid_from")) or \
+                parse_date(m.get("first_executed_trade_date"))
+            vt = parse_date(m.get("lifecycle_valid_to"))
+            start = max(vf or CANONICAL_START, CANONICAL_START)
+            end = min(vt, decision_d) if vt else decision_d
+            lifecycle_unresolved = not (
+                m.get("lifecycle_valid_from") or
+                m.get("first_executed_trade_date"))
+            if start > end:
+                cls = ("unresolved_lifecycle"
+                       if lifecycle_unresolved else "lifecycle_ended")
+                w.writerow([sym, m.get("security_id", ""),
+                            m.get("lifecycle_valid_from", ""),
+                            m.get("lifecycle_valid_to", ""),
+                            0, 0, "", "", 0, 0, cls])
+                classes[cls] += 1
+                continue
+            sess = [d for d in open_dates
+                    if start.isoformat() <= d <= end.isoformat()]
+            if not sess:
+                continue
+            sset = set(sess)
+            obs = {d for d in sym_dates.get(sym, set()) if d in sset}
+            expected = len(sess)
+            observed = len(obs)
+            last_obs = max(obs) if obs else ""
+            since = (sum(1 for d in sess if d > last_obs)
+                     if last_obs else expected)
+            # trailing 50 certified sessions before decision date:
+            # missing rows with vs without floorsheet trade evidence
+            t50 = sess[-50:]
+            t50_missing = [d for d in t50 if d not in obs]
+            t50_ev = sum(1 for d in t50_missing
+                         if (sym, d) in fs_trades)
+            window_current = (not vt) or vt >= decision
+            if not obs:
+                cls = ("unresolved_lifecycle"
+                       if lifecycle_unresolved
+                       else "no_canonical_observations")
+            elif lifecycle_unresolved:
+                cls = "unresolved_lifecycle"
+            elif not window_current:
+                cls = "lifecycle_ended"
+            elif since > 0:
+                cls = "stale_missing_observations" \
+                    if t50_ev else "stale_unresolved_sessions"
+            else:
+                cls = "current"
+            classes[cls] += 1
+            n += 1
+            w.writerow([sym, m.get("security_id", ""),
+                        m.get("lifecycle_valid_from", ""),
+                        m.get("lifecycle_valid_to", ""),
+                        expected, observed, last_obs, since,
+                        len(t50_missing), t50_ev, cls])
+
+    summary = {
+        "kind": "release_decision_coverage",
+        "schema_version": SCHEMA_VERSION,
+        "generated_at_utc": utcnow(),
+        "generation_id": man.get("generation_id"),
+        "decision_date": decision,
+        "decision_date_status": cal.get(decision),
+        "symbols_evaluated": n,
+        "class_counts": dict(classes),
+        "ledger": csv_path.name,
+        "notes": [
+            "common certified decision date for ALL symbols - "
+            "stale symbols cannot appear current via contiguous "
+            "trailing observations",
+            "stale_missing_observations = floorsheet trade evidence "
+            "exists for recent missing sessions (true gaps)",
+            "stale_unresolved_sessions = no trade evidence; likely "
+            "no-trade/suspension but unconfirmed without complete "
+            "transaction tape",
+            "confirmed non-trading requires a complete floorsheet "
+            "tape - bulk-candidate tape is partial",
+        ],
+        "admitted_records": 0,
+    }
+    out_json = root / "evidence" / \
+        f"release_decision_coverage_summary_{stamp}.json"
+    out_json.write_text(json.dumps(summary, indent=1,
+                                   sort_keys=True) + "\n")
+    summary["ok"] = True
+    summary["summary_json"] = out_json.name
+    return summary
+
+
 def cmd_bundle(root: Path, gen_dir: Path, stamp: str):
     """T09: versioned, hash-bound staging release bundle for Agent 9.
 
@@ -2039,6 +2232,10 @@ def main():
     bu.add_argument("release")
     bu.add_argument("--stamp", required=True)
 
+    dc = sub.add_parser("decision")
+    dc.add_argument("release")
+    dc.add_argument("--stamp", required=True)
+
     ac = sub.add_parser("activate")
     ac.add_argument("generation")
     ac.add_argument("--out", default="releases")
@@ -2070,6 +2267,9 @@ def main():
         r = cmd_coverage_gaps(root, Path(args.release), args.stamp)
     elif args.cmd == "bundle":
         r = cmd_bundle(root, Path(args.release), args.stamp)
+    elif args.cmd == "decision":
+        r = cmd_decision_coverage(root, Path(args.release),
+                                  args.stamp)
     elif args.cmd == "activate":
         r = cmd_activate(root, Path(args.out), args.generation)
     elif args.cmd == "rollback":
