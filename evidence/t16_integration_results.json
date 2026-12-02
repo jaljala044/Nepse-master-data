@@ -1,0 +1,59 @@
+{
+ "task": "T03_cross_repo_integration",
+ "generated": "2026-12-02",
+ "producer": {
+  "repo": "jaljala044/Nepse-master-data",
+  "branch": "t04_t08-incremental-acquisition",
+  "ledger": "evidence/t13_security_eligibility_ledger.csv.gz",
+  "ledger_sha256": "75f6fb78521fdd5185591655680ea6e782ef2250f630d05170636387ad90cb36"
+ },
+ "consumer": {
+  "repo": "jaljala044/nepse-elite-ai-scanner-pro",
+  "pr": 545,
+  "module": "backend/app/historical_segment_eligibility.py",
+  "head": "cc69617d898478fea30bfe6f187e67dfd7433ca1"
+ },
+ "command": "python3 tools/t16_cross_repo_integration.py (imports consumer module by path)",
+ "segment": {
+  "symbol": "NABIL",
+  "sessions": 12,
+  "first": "2026-08-11",
+  "last": "2026-08-26"
+ },
+ "cases": {
+  "A_eligible_path_synthetic_rights": {
+   "status": "exploratory_only",
+   "eligible": true,
+   "non_rights_reasons": [],
+   "rights_blocked_count": 0,
+   "reason_count": 0
+  },
+  "B_real_unverified_rights": {
+   "status": "blocked",
+   "eligible": false,
+   "non_rights_reasons": [],
+   "rights_blocked_count": 12,
+   "reason_count": 12
+  },
+  "C_lookahead_available_at": {
+   "status": "blocked",
+   "eligible": false,
+   "non_rights_reasons": [
+    "lookahead_available_after_cutoff:2026-08-26"
+   ],
+   "rights_blocked_count": 0,
+   "reason_count": 1
+  },
+  "D_missing_bar": {
+   "status": "blocked",
+   "eligible": false,
+   "non_rights_reasons": [
+    "missing_bar:2026-08-26"
+   ],
+   "rights_blocked_count": 0,
+   "reason_count": 1
+  }
+ },
+ "note": "open/close are FIRST/LAST EXECUTED prices (T13 semantics), not official exchange OC; rights_status 'approved' only in synthetic case A to exercise consumer mechanics \u2014 no admission implied",
+ "admitted_records": 0
+}

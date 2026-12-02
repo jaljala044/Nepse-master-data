@@ -1,16 +1,17 @@
-"""T13/R28-R33/R38: strict transaction-integrity validation for timestamped floorsheets.
+"""T13/R28-R33/R38 + R43/R44/R49/R50: strict transaction-integrity validation.
 
-Per-record validation (fail-closed):
- - timestamp: strict HH:MM:SS[.ffffff], h<24 m<60 s<60, microseconds preserved,
-   interpreted as Asia/Kathmandu local session time
- - contract id: required, all digits
- - quantity: positive INTEGER
- - rate/amount: finite positive Decimal; amount == rate*qty (Decimal, <=0.01 tol)
- - duplicates: identical contract_id + identical fields -> benign (count once,
-   flagged); same contract_id + conflicting fields -> QUARANTINE group
- - symbol-level eligibility: a symbol is VERIFIED only when its own timestamp
-   coverage is complete AND its open/close agree with reference; session-level
-   agreement never promotes an individual mismatched symbol.
+v2 changes (methodology t13-strict-timestamp-2.0.0):
+ - timestamps participate in duplicate comparison (same contract_id + same
+   financials but DIFFERENT timestamp = conflicting chronology, not benign dup)
+ - duplicate key includes ALL available identity fields: symbol, contract id,
+   price, quantity, amount, buyer, seller member ids, timestamp
+ - ordering key is INTEGER microseconds since midnight (no float drift)
+ - historical session/phase bounds enforced (configurable; see SESSION_*)
+ - arithmetic deviations <= 0.01 are NOT auto-accepted: they are preserved as
+   rounding_review flags requiring an authenticated rounding rule; only exact
+   Decimal equality is clean. Deviations > 0.01 remain invalid.
+ - per-record normalized tuple:
+   (us:int, ts_str, cid, sym, qty, rate, amt, buyer, seller, rounding_diff)
 """
 import re, json, hashlib
 from decimal import Decimal, InvalidOperation
@@ -18,16 +19,26 @@ from pathlib import Path
 
 TS_RE=re.compile(r"^(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,6}))?$")
 
+# NEPSE continuous-session envelope (Asia/Kathmandu). Bounds are configurable;
+# observed hf envelope is 10:45:00-14:59:59.978736. Phase boundaries
+# (pre-open/closing auction) are NOT certified -> records inside bounds carry
+# no phase claim; only outside-bounds records are rejected.
+SESSION_START_US=((10*60+0)*60)*1_000_000   # 10:00:00 NPT
+SESSION_END_US  =((15*60+15)*60)*1_000_000  # 15:15:00 NPT
+ROUNDING_TOL=Decimal("0.01")
+
 def parse_ts(t):
-    """Return (seconds_float_with_micro, canonical_str) or None. Rejects 25:70:99."""
+    """Return (us:int microseconds since midnight, canonical_str) or None.
+    Rejects 25:70:99. Microsecond precision preserved as integer."""
     if not isinstance(t,str): return None
     m=TS_RE.match(t.strip())
     if not m: return None
     h,mi,s=int(m.group(1)),int(m.group(2)),int(m.group(3))
     if h>23 or mi>59 or s>59: return None
     frac=m.group(4) or ""
-    us=int(frac.ljust(6,"0")[:6]) if frac else 0
-    return h*3600+mi*60+s+us/1e6, f"{h:02d}:{mi:02d}:{s:02d}"+(f".{frac}" if frac else "")
+    us_frac=int(frac.ljust(6,"0")[:6]) if frac else 0
+    us=((h*60+mi)*60+s)*1_000_000+us_frac
+    return us, f"{h:02d}:{mi:02d}:{s:02d}"+(f".{frac}" if frac else "")
 
 def dpos(s):
     try:
@@ -41,44 +52,64 @@ def valid_qty(q):
         return v if v.is_finite() and v>0 and v==v.to_integral_value() else None
     except (InvalidOperation,ValueError,TypeError): return None
 
+def _field(rec,name):
+    v=rec.get(name)
+    return "" if v is None else str(v).strip()
+
 def validate_tx(rec, ts_field="time", cid_field="contract_no", sym_field="stock_symbol",
-                qty_field="quantity", rate_field="rate", amt_field="amount"):
-    """Return (ok, reason, normalized). normalized=(sec,ts_str,cid,sym,qty,rate,amt)."""
+                qty_field="quantity", rate_field="rate", amt_field="amount",
+                buyer_field="buyer", seller_field="seller"):
+    """Return (ok, reason, rounding_review_flag, normalized).
+    normalized=(us,ts_str,cid,sym,qty,rate,amt,buyer,seller,rounding_diff).
+    ok=True with rounding_diff>0 means arithmetic deviation <=0.01 awaiting an
+    authenticated rounding rule (preserved separately, not silently accepted)."""
     pts=parse_ts(rec.get(ts_field,""))
-    if pts is None: return False,"invalid_timestamp",None
-    sec,ts_str=pts
-    cid=str(rec.get(cid_field) or "").strip()
-    if not cid.isdigit(): return False,"missing_or_invalid_contract_id",None
+    if pts is None: return False,"invalid_timestamp",False,None
+    us,ts_str=pts
+    if us<SESSION_START_US or us>SESSION_END_US:
+        return False,"outside_session_phase",False,None
+    cid=_field(rec,cid_field)
+    if not cid.isdigit(): return False,"missing_or_invalid_contract_id",False,None
     sym=rec.get(sym_field)
-    if not sym: return False,"missing_symbol",None
+    if not sym: return False,"missing_symbol",False,None
     qty=valid_qty(rec.get(qty_field))
-    if qty is None: return False,"invalid_quantity",None
+    if qty is None: return False,"invalid_quantity",False,None
     rate=dpos(rec.get(rate_field))
-    if rate is None: return False,"invalid_rate",None
+    if rate is None: return False,"invalid_rate",False,None
     amt=dpos(rec.get(amt_field))
-    if amt is None: return False,"invalid_amount",None
-    # arithmetic: amount == rate*qty within 0.01 (exchange 2dp rounding)
+    if amt is None: return False,"invalid_amount",False,None
     diff=abs(amt-rate*qty)
-    if diff>Decimal("0.01"): return False,f"amount_mismatch:{diff}",None
-    return True,"ok",(sec,ts_str,cid,str(sym),qty,rate,amt)
+    if diff>ROUNDING_TOL: return False,f"amount_mismatch:{diff}",False,None
+    rounding = diff>0
+    return True,"ok",rounding,(us,ts_str,cid,str(sym),qty,rate,amt,
+                               _field(rec,buyer_field),_field(rec,seller_field),diff)
+
+def dup_key(t):
+    """Full identity key for duplicate comparison: every available field incl
+    timestamp (integer us) and broker member ids."""
+    return (t[0],t[2],t[3],t[4],t[5],t[6],t[7],t[8],t[9])
 
 def dedup_group(txs):
-    """txs: list of normalized tuples. Returns (unique_txs, benign_dups, quarantine_groups).
-    benign dup = same contract_id AND identical (sym,qty,rate,amt).
-    conflict = same contract_id, different fields -> quarantine."""
+    """txs: list of normalized tuples. Returns (unique_txs, benign_dups,
+    quarantine_groups, rounding_review_count).
+    benign dup = identical dup_key (incl. timestamp). ANY field difference —
+    including timestamp — under the same contract_id is a CONFLICT and the
+    whole contract group is quarantined."""
     by_cid={}
     for t in txs:
-        cid=t[2]; key=(t[3],t[4],t[5],t[6])
-        by_cid.setdefault(cid,[]).append((t,key))
-    unique=[];benign=0;quar=[]
+        by_cid.setdefault(t[2],[]).append(t)
+    unique=[];benign=0;quar=[];rounding=0
     for cid,lst in by_cid.items():
-        keys={k for _,k in lst}
+        keys={dup_key(t) for t in lst}
+        rounding+=sum(1 for t in lst if t[9]>0)
         if len(keys)==1:
-            unique.append(lst[0][0]); benign+=len(lst)-1
+            unique.append(lst[0]); benign+=len(lst)-1
         else:
             quar.append({"contract_id":cid,"rows":len(lst),
-                         "variants":[{"sym":k[0],"qty":str(k[1]),"rate":str(k[2]),"amt":str(k[3])} for k in keys]})
-    return unique,benign,quar
+                "variants":[{"us":k[0],"sym":k[2],"qty":str(k[3]),"rate":str(k[4]),
+                             "amt":str(k[5]),"buyer":k[6],"seller":k[7],"rounding":str(k[8])}
+                            for k in keys]})
+    return unique,benign,quar,rounding
 
 def sha256_file(p):
     try: return hashlib.sha256(Path(p).read_bytes()).hexdigest()
