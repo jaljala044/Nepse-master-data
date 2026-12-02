@@ -7,7 +7,7 @@
  "incremental_rows": 15424,
  "timestamp_verified_dates": 168,
  "intraday_intervals": "SESSION/5m/15m/30m/60m",
- "field_decisions_rows": 576042,
+ "field_decisions_rows": 577042,
  "eligible_fields_summary": "see t01_full_gate_summary.json field_decision_counts",
  "blocked": "open/close all rows (chronology unresolved except t06 VERIFIED_TIMESTAMP candidates pending review); 32 NO_LOCAL_SOURCE sessions; 4,443 dup-contract rows; 26,456 no-identity rows; 5 bad-row records",
  "regression": "test_t08_t09_consumers 12/12, test_t09_regression 10/10",
@@ -16,5 +16,6 @@
  "admitted_records": 0,
  "production_activation": false,
  "training_eligibility": false,
- "backtest_eligibility": false
+ "backtest_eligibility": false,
+ "field_decisions_note": "561,618 p311 + 15,424 t05 incremental = 577,042 (corrects earlier 576,042 typo)"
 }
