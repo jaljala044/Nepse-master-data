@@ -56,11 +56,14 @@ def signed_event(**kw):
 def rows():
     return [
         {"symbol": "TEST", "trade_date": "2024-06-01",
-         "open": "1000", "high": "1000", "low": "1000", "close": "1000"},
+         "open": "1000", "high": "1000", "low": "1000", "close": "1000",
+         "provenance_ref": "test-fixture"},
         {"symbol": "TEST", "trade_date": "2024-06-20",
-         "open": "500", "high": "500", "low": "500", "close": "500"},
+         "open": "500", "high": "500", "low": "500", "close": "500",
+         "provenance_ref": "test-fixture"},
         {"symbol": "TEST", "trade_date": "2024-07-01",
-         "open": "500", "high": "500", "low": "500", "close": "500"},
+         "open": "500", "high": "500", "low": "500", "close": "500",
+         "provenance_ref": "test-fixture"},
         {"symbol": "TEST", "trade_date": "not-a-date",
          "open": "1", "high": "1", "low": "1", "close": "1"},
     ]
@@ -135,7 +138,7 @@ class TestForgedAndTampered(unittest.TestCase):
             ev, keyring=KEYRING, cutoff=datetime(2025, 1, 1,
                                                  tzinfo=timezone.utc))
         self.assertFalse(ok)
-        self.assertTrue(any("cancelled" in r for r in reasons))
+        self.assertTrue(any("not_approved" in r or "CANCELLED" in r for r in reasons))
 
     def test_unknown_signer_rejected(self):
         pl = payload()
@@ -280,6 +283,170 @@ class TestAdjustmentMath(unittest.TestCase):
         authenticated_adjust(rs, [signed_event()], decision_cutoff=CUTOFF,
                              keyring=KEYRING)
         self.assertEqual(rs, snap)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class TestRound5Acceptance(unittest.TestCase):
+    """C36-C47 / acceptance A-K."""
+
+    def _ev(self, **kw):
+        return signed_event(**kw)
+
+    def test_r5_A_hash_only_no_bytes_rejected(self):
+        pl = payload(source_hashes={"decl": "a" * 64})  # string only
+        ev = {"symbol": "TEST", "event_type": "BONUS",
+              "effective_date": "2024-06-16",
+              "approval": make_test_approval(pl, KEY)}
+        ok, reasons, _ = authenticate_event(
+            ev, keyring=KEYRING, cutoff=datetime(2025, 1, 1,
+                                                 tzinfo=timezone.utc))
+        self.assertFalse(ok)
+        self.assertTrue(any("bytes_inaccessible" in r for r in reasons))
+
+    def test_r5_B_missing_publication_rejected(self):
+        pl = payload(publication_date=None)
+        ev = {"symbol": "TEST", "event_type": "BONUS",
+              "effective_date": "2024-06-16",
+              "approval": make_test_approval(pl, KEY)}
+        ok, reasons, _ = authenticate_event(
+            ev, keyring=KEYRING, cutoff=datetime(2025, 1, 1,
+                                                 tzinfo=timezone.utc))
+        self.assertFalse(ok)
+        self.assertTrue(any("publication_timestamp" in r for r in reasons))
+
+    def test_r5_C_acquired_after_cutoff_rejected(self):
+        pl = payload(acquired_at="2025-06-01T00:00:00+00:00")
+        ev = {"symbol": "TEST", "event_type": "BONUS",
+              "effective_date": "2024-06-16",
+              "approval": make_test_approval(pl, KEY)}
+        ok, reasons, _ = authenticate_event(
+            ev, keyring=KEYRING, cutoff=datetime(2025, 1, 1,
+                                                 tzinfo=timezone.utc))
+        self.assertFalse(ok)
+        self.assertTrue(any("acquired_after_cutoff" in r for r in reasons))
+
+    def test_r5_D_future_effective_no_premature_adjust(self):
+        pl = payload(effective_date="2025-03-01",
+                     publication_date="2024-12-01T00:00:00+00:00")
+        # 2025-03-01 is a Saturday -> also weekday check; use Sunday
+        pl["effective_date"] = "2025-03-02"
+        ev = {"symbol": "TEST", "event_type": "BONUS",
+              "effective_date": "2025-03-02",
+              "approval": make_test_approval(pl, KEY)}
+        ok, reasons, _ = authenticate_event(
+            ev, keyring=KEYRING, cutoff=datetime(2025, 1, 1,
+                                                 tzinfo=timezone.utc))
+        self.assertFalse(ok)
+        self.assertTrue(any("future_effective" in r for r in reasons))
+
+    def test_r5_D2_friday_effective_rejected(self):
+        pl = payload(effective_date="2024-06-14")  # Friday
+        ev = {"symbol": "TEST", "event_type": "BONUS",
+              "effective_date": "2024-06-14",
+              "approval": make_test_approval(pl, KEY)}
+        ok, reasons, _ = authenticate_event(
+            ev, keyring=KEYRING, cutoff=datetime(2025, 1, 1,
+                                                 tzinfo=timezone.utc))
+        self.assertFalse(ok)
+        self.assertTrue(any("weekday" in r for r in reasons))
+
+    def test_r5_E_security_A_approval_for_B_rejected(self):
+        # event claims symbol TEST/sid 1 but payload binds OTHER/2
+        pl = payload(symbol="OTHER", security_id="2")
+        ev = {"symbol": "TEST", "event_type": "BONUS",
+              "effective_date": "2024-06-16",
+              "approval": make_test_approval(pl, KEY)}
+        ok, reasons, _ = authenticate_event(
+            ev, keyring=KEYRING, cutoff=datetime(2025, 1, 1,
+                                                 tzinfo=timezone.utc))
+        self.assertFalse(ok)
+        self.assertTrue(any("mismatch" in r for r in reasons))
+
+    def test_r5_F_only_unresolved_blocks_eligibility(self):
+        # one bad event only -> symbol blocked even with no applied event
+        bad = signed_event()
+        bad["approval"]["attestation"]["payload"]["factor"] = 0.9
+        out, rep = authenticated_adjust(rows(), [bad],
+                                        decision_cutoff=CUTOFF,
+                                        keyring=KEYRING)
+        self.assertEqual(rep["authentication"]["events_authenticated"], 0)
+        self.assertTrue(rep["unresolved_boundaries"])
+        self.assertTrue(all(r.get("adjusted_eligibility") ==
+                            "BLOCKED_UNRESOLVED_EVENTS" for r in out))
+
+    def test_r5_G_negative_ratio_and_sub_price_rejected(self):
+        for kw in ({"quantity_ratio": "-0.5"},
+                   {"event_type": "RIGHTS", "quantity_ratio": "0.5",
+                    "subscription_price": "-100",
+                    "reference_price": "600",
+                    "factor": 0.9}):
+            pl = payload(**kw)
+            ev = {"symbol": "TEST", "event_type": pl["event_type"],
+                  "effective_date": "2024-06-16",
+                  "approval": make_test_approval(pl, KEY)}
+            ok, reasons, _ = authenticate_event(
+                ev, keyring=KEYRING, cutoff=datetime(2025, 1, 1,
+                                                     tzinfo=timezone.utc))
+            self.assertFalse(ok, kw)
+
+    def test_r5_H_duplicate_event_applied_once(self):
+        ev = signed_event()
+        out, rep = authenticated_adjust(
+            rows(), [ev, dict(ev)], decision_cutoff=CUTOFF,
+            keyring=KEYRING)
+        self.assertEqual(rep["authentication"]["events_authenticated"], 1)
+        self.assertEqual(rep.get("events_deduplicated"), 1)
+        pre = [r for r in out if r["trade_date"] == "2024-06-01"][0]
+        self.assertAlmostEqual(float(pre["close"]), 500.0, 3)  # not 333
+
+    def test_r5_I_revoked_and_expired_rejected(self):
+        for kw in ({"revoked": True},
+                   {"expires_at": "2024-06-01T00:00:00+00:00"}):
+            pl = payload(**kw)
+            ev = {"symbol": "TEST", "event_type": "BONUS",
+                  "effective_date": "2024-06-16",
+                  "approval": make_test_approval(pl, KEY)}
+            ok, reasons, _ = authenticate_event(
+                ev, keyring=KEYRING, cutoff=datetime(2025, 1, 1,
+                                                     tzinfo=timezone.utc))
+            self.assertFalse(ok, kw)
+
+    def test_r5_J_row_available_after_cutoff_rejected(self):
+        rs = rows()
+        rs[0]["available_at"] = "2025-06-01T00:00:00+00:00"
+        out, rep = authenticated_adjust(rs, [signed_event()],
+                                        decision_cutoff=CUTOFF,
+                                        keyring=KEYRING)
+        dates = [r["trade_date"] for r in out]
+        # the 2024-06-01 row (only pre-event dated row w/ avail) dropped
+        self.assertNotIn("2024-06-01", dates)
+
+    def test_r5_K_math_references_preserved(self):
+        # 100% bonus factor 0.5; 50% rights theoretical 0.722222
+        pl = payload(quantity_ratio="1.0", factor=0.5)
+        ev = {"symbol": "TEST", "event_type": "BONUS",
+              "effective_date": "2024-06-16",
+              "approval": make_test_approval(pl, KEY)}
+        ok, _, norm = authenticate_event(
+            ev, keyring=KEYRING, cutoff=datetime(2025, 1, 1,
+                                                 tzinfo=timezone.utc))
+        self.assertTrue(ok)
+        self.assertAlmostEqual(norm["factor"], 0.5, 9)
+        pl2 = payload(event_type="RIGHTS", quantity_ratio="0.5",
+                      subscription_price="100", reference_price="600",
+                      factor=round(650 / 900, 10))
+        ev2 = {"symbol": "TEST", "event_type": "RIGHTS",
+               "effective_date": "2024-06-16",
+               "approval": make_test_approval(pl2, KEY)}
+        ok2, _, norm2 = authenticate_event(
+            ev2, keyring=KEYRING, cutoff=datetime(2025, 1, 1,
+                                                  tzinfo=timezone.utc))
+        self.assertTrue(ok2)
+        self.assertAlmostEqual(norm2["factor"], 0.7222222222, 6)
+        self.assertEqual(norm2["factor_authority"], "THEORETICAL")
 
 
 if __name__ == "__main__":

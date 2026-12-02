@@ -46,6 +46,7 @@ import math
 import re
 import sys
 from datetime import date, datetime, timezone
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -126,16 +127,20 @@ def validate_decision_cutoff(cutoff):
 
 
 def _verify_source_hashes(root, source_hashes):
-    """Re-hash every declared source artifact from disk. Returns errors."""
+    """Re-hash every declared source artifact from disk. Returns errors.
+
+    C36/C37: hash-only strings are NOT accepted for certified
+    adjustment — every entry must resolve to accessible original
+    source bytes under root whose sha256 matches."""
     errors = []
     if not isinstance(source_hashes, dict) or not source_hashes:
         return ["source_hashes_missing"]
     root_r = Path(root).resolve()
     for label, entry in source_hashes.items():
         if isinstance(entry, str):
-            if not SHA256_RE.match(entry):
-                errors.append(f"source_hash_malformed:{label}")
-            continue  # declared-only external hash
+            # declared-only hash: no accessible bytes -> reject
+            errors.append(f"source_bytes_inaccessible:{label}")
+            continue
         if not isinstance(entry, dict):
             errors.append(f"source_hash_malformed:{label}")
             continue
@@ -171,6 +176,8 @@ def _recompute_factor(payload):
         ratio = float(payload.get("quantity_ratio"))
     except (TypeError, ValueError):
         return None, "bad_quantity_ratio"
+    if not math.isfinite(ratio) or ratio <= 0:
+        return None, "nonpositive_quantity_ratio"  # C43/G
     unit = str(payload.get("unit") or "ratio").lower()
     if unit == "percent":
         ratio = ratio / 100.0
@@ -188,7 +195,9 @@ def _recompute_factor(payload):
             ref = float(payload.get("reference_price"))
         except (TypeError, ValueError):
             return None, "missing_rights_prices"
-        if ref <= 0:
+        if not math.isfinite(sub) or sub <= 0:
+            return None, "invalid_subscription_price"  # C43/G
+        if ref <= 0 or not math.isfinite(ref):
             return None, "bad_reference_price"
         f = (ref + ratio * sub) / (ref * (1.0 + ratio))
     else:
@@ -257,8 +266,25 @@ def authenticate_event(ev, root=ROOT, keyring=None, cutoff=None):
         return False, reasons + [f"C27:payload_event_mismatch:{m}"
                                  for m in mism], payload
 
-    if str(payload.get("status") or "APPROVED") != "APPROVED":
-        return False, reasons + ["C28:cancelled_or_superseded"], payload
+    # C40: explicit signed approval status — APPROVED required verbatim
+    if payload.get("status") != "APPROVED":
+        return False, reasons + ["C40:approval_not_approved:" +
+                                 str(payload.get("status"))], payload
+    # C41: revocation + expiry + signer scope
+    if payload.get("revoked"):
+        return False, reasons + ["C41:approval_revoked"], payload
+    exp, eerr = _parse_ts(payload.get("expires_at"))
+    if payload.get("expires_at") and (eerr or
+                                    (cutoff is not None and exp <= cutoff)):
+        return False, reasons + ["C41:approval_expired"], payload
+    scope = payload.get("signer_scope")
+    if isinstance(scope, dict) and scope.get("symbols") is not None:
+        if payload.get("symbol") not in scope["symbols"]:
+            return False, reasons + ["C41:signer_scope_excludes_symbol"], \
+                payload
+    # security identity must be bound (C42)
+    if not payload.get("security_id"):
+        return False, reasons + ["C42:missing_security_id"], payload
 
     # factor recompute binds ratio+unit+type+prices -> factor
     f_recomputed, ferr = _recompute_factor(payload)
@@ -276,20 +302,40 @@ def authenticate_event(ev, root=ROOT, keyring=None, cutoff=None):
     if serrs:
         return False, reasons + [f"C27:{s}" for s in serrs], payload
 
-    # date separation + cutoff enforcement
-    pub, perr = _parse_ts(payload.get("publication_date"))
-    if perr and payload.get("publication_date"):
-        return False, reasons + [f"C28:{perr}:publication_date"], payload
-    for tf in ("announcement_date", "book_close_date", "acquired_at"):
+    # C39: publication timestamp REQUIRED and <= cutoff; acquisition
+    # timestamp must also be <= cutoff (evidence availability cutoff)
+    if cutoff is None:
+        return False, reasons + ["C28:missing_decision_cutoff"], payload
+    pub_raw = payload.get("publication_date")
+    if not pub_raw:
+        return False, reasons + ["C39:missing_publication_timestamp"], \
+            payload
+    pub, perr = _parse_ts(pub_raw)
+    if perr:
+        return False, reasons + [f"C39:{perr}:publication_date"], payload
+    if pub > cutoff:
+        return False, reasons + ["C28:publication_after_cutoff"], payload
+    acq, aerr = _parse_ts(payload.get("acquired_at"))
+    if payload.get("acquired_at") and (aerr or acq > cutoff):
+        return False, reasons + ["C39:evidence_acquired_after_cutoff"], \
+            payload
+    for tf in ("announcement_date", "book_close_date"):
         v = payload.get(tf)
         if v:
             _, e2 = _parse_ts(v)
             if e2:
                 return False, reasons + [f"C28:{e2}:{tf}"], payload
-    if cutoff is None:
-        return False, reasons + ["C28:missing_decision_cutoff"], payload
-    if pub is not None and pub > cutoff:
-        return False, reasons + ["C28:publication_after_cutoff"], payload
+    # effective date: valid, not future-effective vs cutoff, and a
+    # plausible NEPSE trading weekday (Sun-Thu; Fri/Sat rejected)
+    eff = _d(payload.get("effective_date"))
+    if eff is None:
+        return False, reasons + ["C18:missing_or_invalid_effective_date"], \
+            payload
+    if eff > cutoff.date():
+        return False, reasons + ["C44:future_effective_event"], payload
+    if eff.weekday() in (4, 5):  # Fri/Sat — NEPSE never trades
+        return False, reasons + ["C44:effective_date_non_trading_weekday"], \
+            payload
     # effective_date must be a valid date (already checked via _d)
     norm = {
         "symbol": payload.get("symbol"),
@@ -343,26 +389,102 @@ def authenticated_adjust(rows, events, decision_cutoff, root=ROOT,
                 or e.get("event_date"),
                 "reasons": reasons})
 
-    # backward adjustment over authenticated events only
-    from p_agent4_backward_adjustment import backward_adjust
-    held = [{"symbol": r["symbol"], "event_type": r["event_type"],
-             "event_date": r["effective_date"], "factor": None,
-             "decision": "HOLD:authentication_failed"}
-            for r in rejected]
-    eng_events = [{"symbol": e["symbol"], "event_type": e["event_type"],
-                   "event_date": e["effective_date"],
-                   "factor": e["factor"], "decision": "OK",
-                   "factor_authority": e["factor_authority"]}
-                  for e in usable]
-    # rows with malformed trade_date are rejected, not adjusted
-    clean_rows, bad_rows = [], 0
+    # C45: dedupe identical authenticated events — same
+    # (security_id, event_type, effective_date, factor) applies once
+    n_before_dedupe = len(usable)
+    seen_ev, deduped = set(), []
+    for e in usable:
+        k = (str(e.get("security_id")), e["event_type"],
+             e["effective_date"], str(e["factor"]))
+        if k not in seen_ev:
+            seen_ev.add(k)
+            deduped.append(e)
+    n_deduped = n_before_dedupe - len(deduped)
+    usable = deduped
+
+    # Decimal-based backward adjustment; rows must bind to the event's
+    # security identity and carry provenance; availability cutoff
+    # enforced per row.
+    by_sid, by_name = {}, {}
+    for e in usable:
+        ed = _d(e["effective_date"])
+        if ed is not None and ed <= cutoff_dt.date():
+            sid = str(e.get("security_id") or "")
+            if sid:
+                by_sid.setdefault(sid, []).append(e)
+            by_name.setdefault(e["symbol"], []).append(e)
+    for v in list(by_sid.values()) + list(by_name.values()):
+        v.sort(key=_event_sort_key)
+
+    clean_rows, bad_rows, unbound_rows = [], 0, 0
+    out = []
     for r in rows:
-        if _d(r.get("trade_date")) is None:
+        td = _d(r.get("trade_date"))
+        if td is None:
             bad_rows += 1
             continue
-        clean_rows.append(r)
-    out, report = backward_adjust(clean_rows, eng_events + held,
-                                  as_of=None)
+        # row availability: explicit timestamps must be <= cutoff (J)
+        avail = r.get("available_at") or r.get("captured_at")
+        if avail:
+            adt, aerr = _parse_ts(avail)
+            if aerr or (adt is not None and adt > cutoff_dt):
+                bad_rows += 1
+                continue
+        nr = dict(r)
+        # identity binding: security_id rows bind by sid; symbol-only
+        # rows bind by symbol and are flagged weaker binding
+        row_sid = str(r.get("security_id") or "")
+        if row_sid:
+            evs = by_sid.get(row_sid)
+            binding = "security_id"
+        else:
+            evs = by_name.get(str(r.get("symbol") or ""))
+            binding = "symbol_only"
+        if evs and td is not None:
+            row_sym = str(r.get("symbol") or "")
+            if row_sym:
+                evs = [e for e in evs if e["symbol"] == row_sym]
+            prod = Decimal("1")
+            used = []
+            for e in evs:
+                ed = _d(e["effective_date"])
+                # row must not postdate the event's effective date for
+                # backward adjustment of pre-event bars only
+                if ed is not None and td < ed:
+                    prod *= Decimal(str(e["factor"]))
+                    used.append(e)
+            if used:
+                # require provenance for certified adjustment
+                if not (r.get("provenance_ref") or r.get("source_id")):
+                    unbound_rows += 1
+                    out.append(nr)
+                    continue
+                for k in ("open", "high", "low", "close"):
+                    try:
+                        v = Decimal(str(r.get(k)))
+                    except (InvalidOperation, TypeError, ValueError):
+                        v = None
+                    if v is not None:
+                        nr[k + "_raw"] = r.get(k)
+                        nr[k] = str((v * prod).quantize(
+                            Decimal("0.0001")))
+                nr["adjustment_factor_cum"] = str(prod.normalize())
+                nr["adjustment_events"] = ";".join(
+                    f'{e["event_type"]}@{e["effective_date"]}'
+                    for e in used)
+                nr["factor_authority"] = ";".join(sorted(
+                    {e["factor_authority"] for e in used}))
+                nr["identity_binding"] = binding
+        out.append(nr)
+    report = {
+        "as_of": None,
+        "events_applied": sorted({(e["symbol"], e["effective_date"],
+                                   e["event_type"], e["factor"])
+                                  for e in usable}),
+        "events_deduplicated": n_deduped,
+        "rows_adjusted": sum(1 for r in out if "close_raw" in r),
+        "admitted_records": 0,
+    }
     report["authentication"] = {
         "decision_cutoff": decision_cutoff,
         "decision_cutoff_utc": cutoff_dt.isoformat(),
@@ -373,17 +495,24 @@ def authenticated_adjust(rows, events, decision_cutoff, root=ROOT,
             {"symbol": e["symbol"], "event_date": e["effective_date"]}
             for e in usable
             if e["factor_authority"] != "EXCHANGE_VERIFIED"],
+        "cancelled_or_superseded_preserved": [
+            r for r in rejected
+            if any("not_approved" in x or "revoked" in x or "expired" in x
+                   for x in r["reasons"])],
     }
-    # unresolved boundaries: symbol has both applied and rejected events
+    # unresolved boundaries: ANY symbol with a rejected CA event is
+    # ineligible for adjusted series even if nothing was applied (F)
     applied_syms = {e["symbol"] for e in usable}
     rejected_syms = {r["symbol"] for r in rejected if r["symbol"]}
-    unresolved = sorted(applied_syms & rejected_syms)
+    unresolved = sorted(rejected_syms)
     report["unresolved_boundaries"] = [
         {"symbol": s,
-         "adjusted_eligibility": "BLOCKED_UNRESOLVED_EVENTS"}
+         "adjusted_eligibility": "BLOCKED_UNRESOLVED_EVENTS",
+         "had_authenticated_event": s in applied_syms}
         for s in unresolved]
     for r in out:
-        if r.get("symbol") in unresolved:
+        sym = r.get("symbol")
+        if sym in unresolved:
             r["adjusted_eligibility"] = "BLOCKED_UNRESOLVED_EVENTS"
     if strict_pit:
         before = len(out)
@@ -391,7 +520,7 @@ def authenticated_adjust(rows, events, decision_cutoff, root=ROOT,
                if _d(r.get("trade_date")) is None
                or _d(r.get("trade_date")) <= cutoff_dt.date()]
         report["pit_rows_dropped"] = before - len(out)
-    report["rows_rejected_bad_dates"] = bad_rows
+    report["rows_rejected_bad_dates"] = bad_rows + unbound_rows
     report["admitted_records"] = 0
     return out, report
 

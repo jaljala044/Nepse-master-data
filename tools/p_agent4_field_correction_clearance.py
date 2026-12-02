@@ -42,13 +42,19 @@ EV = ROOT / "evidence"
 INP = EV / "p_agent4_june26_inputs" / \
     "p318_rejected_field_requests_2026-12-02.json"
 CONSOL = EV / "p_agent4_ca_consolidated_events_2026-12-02.json"
-COV = EV / "p_agent4_ca_symbol_coverage_2026-12-02.json"
-OUT = EV / "p_agent4_field_correction_clearance_v2_2026-12-02.json"
+OUT = EV / "p_agent4_field_correction_clearance_v3_2026-12-02.json"
 
 EXPECTED_INPUT_SHA256 = \
     "0913a0af571f678a7f1455e61f555d4bdec866719ba4017d3f33fa4509947e8a"
 EXPECTED_CONSOL_SHA256 = \
     "6bd0e03280bf85bbfd10df63870f631cab06d17045e132f62978e60b13ba129b"
+COV = EV / "p_agent4_ca_coverage_ledger_v2_2026-12-02.json"
+NORM = EV / "p_agent4_ca_events_normalized_2026-12-02.jsonl"
+EXPECTED_COV_SHA256 = \
+    "08fa4bb93fc2c04e453bd99b9d12b8d469b892d1235b3d2c334f8a4943561dd6"
+EXPECTED_NORM_SHA256 = \
+    "0e8140e92e81af5642a4c4093268f46d433375117cf7e6761a8523016053fbcd"
+COVERAGE_ERA_MIN_FY = "2076"  # app feed effectively covers FY2076+
 PROXIMITY_DAYS = 200
 COVERAGE_MARGIN_DAYS = 400
 
@@ -99,10 +105,18 @@ def main():
                           "expected": EXPECTED_CONSOL_SHA256,
                           "actual": actual_co}), file=sys.stderr)
         return 2
+    for path, want, tag in ((COV, EXPECTED_COV_SHA256, "coverage_ledger"),
+                            (NORM, EXPECTED_NORM_SHA256, "normalized")):
+        act = sha256_file(path)
+        if act != want:
+            print(json.dumps({"error": f"{tag}_hash_mismatch",
+                              "expected": want, "actual": act}),
+                  file=sys.stderr)
+            return 2
 
     rej = json.loads(INP.read_text())["rejections"]
     cons = json.loads(CONSOL.read_text())["events"]
-    coverage = json.loads(COV.read_text())
+    coverage = json.loads(COV.read_text())["symbols"]
 
     # symbol -> events with FY + verified dates
     events_by_sym = defaultdict(list)
@@ -137,33 +151,35 @@ def main():
             window |= fy_neighbors(fy)
 
         cov = coverage.get(sym)
+        sym_fys = set(cov.get("fys", [])) if cov else set()
+        era_min = COVERAGE_ERA_MIN_FY
+        # C30-C34 v3: coverage is per-FY, never span-inferred; the app
+        # feed effectively covers FY2076+ — earlier periods are
+        # NO_CA_COVERAGE_FOR_PERIOD regardless of symbol presence.
+        request_in_era = any(f[:4] >= era_min for f in window)
+        symbol_has_era = any(f[:4] >= era_min for f in sym_fys)
         if cov is None:
             dec = "NO_CA_COVERAGE"
+        elif not request_in_era or not symbol_has_era:
+            dec = "NO_CA_COVERAGE_FOR_PERIOD"
         else:
-            cs, ce = parse_d(cov["coverage_start"]), \
-                parse_d(cov["coverage_end"])
-            margin = timedelta(days=COVERAGE_MARGIN_DAYS)
-            if req and ((cs and req < cs - margin) or
-                        (ce and req > ce + margin)):
-                dec = "NO_CA_COVERAGE_FOR_PERIOD"
+            prox = timedelta(days=PROXIMITY_DAYS)
+            in_window = []
+            for e in events_by_sym.get(sym, []):
+                fy_hit = e.get("fy") in window
+                date_hit = any(
+                    abs((d - req).days) <= PROXIMITY_DAYS
+                    for d in e["dates"] if d and req)
+                if fy_hit or date_hit:
+                    in_window.append(e)
+            verified = [e for e in in_window
+                        if e.get("verified_exdate")]
+            if verified:
+                dec = "CA_EVENT_WINDOW_VERIFIED"
+            elif in_window:
+                dec = "CA_EVENT_WINDOW_UNVERIFIED"
             else:
-                prox = timedelta(days=PROXIMITY_DAYS)
-                in_window = []
-                for e in events_by_sym.get(sym, []):
-                    fy_hit = e.get("fy") in window
-                    date_hit = any(
-                        abs((d - req).days) <= PROXIMITY_DAYS
-                        for d in e["dates"] if d and req)
-                    if fy_hit or date_hit:
-                        in_window.append(e)
-                verified = [e for e in in_window
-                            if e.get("verified_exdate")]
-                if verified:
-                    dec = "CA_EVENT_WINDOW_VERIFIED"
-                elif in_window:
-                    dec = "CA_EVENT_WINDOW_UNVERIFIED"
-                else:
-                    dec = "RAW_COMPARABLE_NO_CA_IN_WINDOW"
+                dec = "RAW_COMPARABLE_NO_CA_IN_WINDOW"
         counts[dec] += 1
         results.append({
             "gap_key": gk, "field": r["field"], "decision": dec,
@@ -178,12 +194,14 @@ def main():
         })
 
     out = {
-        "artifact": "p_agent4_field_correction_clearance_v2",
+        "artifact": "p_agent4_field_correction_clearance_v3",
         "generated": "2026-12-02", "agent": 4, "task": "T02/C30-C34",
-        "supersedes": "p_agent4_field_correction_clearance_2026-12-02.json",
+        "supersedes": ["p_agent4_field_correction_clearance_2026-12-02.json","p_agent4_field_correction_clearance_v2_2026-12-02.json"],
         "input_hash_enforced": {
             "rejections_sha256": actual_in,
-            "consolidated_sha256": actual_co},
+            "consolidated_sha256": actual_co,
+            "coverage_ledger_sha256": EXPECTED_COV_SHA256,
+            "normalized_sha256": EXPECTED_NORM_SHA256},
         "field_decision_counts": dict(counts),
         "symbols_affected": len({r['gap_key'].split(':', 1)[1]
                                  for r in rej}),

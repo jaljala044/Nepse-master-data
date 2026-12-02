@@ -104,19 +104,17 @@ def main():
             if c.get("symbol"):
                 conflict_symbols.add(c["symbol"])
 
-    # normalized records also carry per-symbol coverage; union of symbols
-    # present in any CA-bearing source = acquisition cohort coverage proxy.
+    # coverage ledger v2: per-symbol FY sets from the authenticated
+    # normalized feed (FY2076+ era). Session 2026-06-26 -> BS FY2082/83.
     covered = set(by_symbol.keys())
-    if NORMALIZED.exists():
-        with open(NORMALIZED) as f:
-            for line in f:
-                try:
-                    r = json.loads(line)
-                except json.JSONDecodeError:
-                    continue
-                s = r.get("symbol")
-                if s:
-                    covered.add(s)
+    era_fys = set()
+    cov_path = EVID / "p_agent4_ca_coverage_ledger_v2_2026-12-02.json"
+    if cov_path.exists():
+        cov = json.loads(cov_path.read_text())["symbols"]
+        for sym, rec in cov.items():
+            if any(f[:4] >= "2076" for f in rec.get("fys", [])):
+                covered.add(sym)
+                era_fys.update(rec.get("fys", []))
 
     lo, hi = SESSION - WINDOW_BEFORE, SESSION + WINDOW_AFTER
     results = []
