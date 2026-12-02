@@ -1,0 +1,8 @@
+{
+ "task": "T03_calendar_validation",
+ "generated": "2026-12-01",
+ "new_52_sessions": "all corroborated by srijan daily bars + chukul/yonepse floorsheets (exchange-derived); hf_indices ends 2026-08-26 so independent second source absent for Sep-Nov 2026 \u2014 classified VERIFIED_OPEN on single exchange-API lineage + floorsheet presence",
+ "conflict_2016_09_04": "UNRESOLVED \u2014 Sunday. srijan sessions.json + srijan daily list 2016-09-03 (Sat, 146 symbol bars) but NOT 09-04; hf_indices HAS 2016-09-04 (11 sectors, turnover 1.147B) and kaggle floorsheet has 8,972 contracts dated 2016-09-04, hf_indices LACKS 09-03. Two exchange-derived sources disagree by one day. Calendar NOT changed; recon rows flagged CONFLICT_KNOWN.",
+ "missing_2016_09_03": "session listed in srijan but NO floorsheet tape in any local source -> NO_LOCAL_SOURCE (correct classification)",
+ "admitted_records": 0
+}

@@ -92,10 +92,10 @@
   },
   "pr46_agent1_ohlcv_acquisition": {
    "acceptance_status": "delivered",
-   "artifact_path": "evidence/p315_recovery_candidates_2026-12-01.csv",
-   "artifact_sha256": "7119c2a6d1e6d8add71d46672fa86214e26b120042fbbdb5e64de7b71b2e29de",
-   "head_sha": "03dd415ee6dab5661a5b2bece618caa26e8f5b5d",
-   "note": "P315/P316/P317 acquisition+quarantine resolution (head refreshed 2026-12-02n; p315 artifact bytes unchanged)",
+   "artifact_path": "evidence/p318_june26_decisions_2026-12-02.json",
+   "artifact_sha256": "83fec82b2df3cb6c9478536a629c1a228085569f50bc789a89b61abeeabc5b5d",
+   "head_sha": "673045ad06d972a1477800cbd074d83b510c3ad0",
+   "note": "P315-P318 acquisition+quarantine resolution; P318 adjudicates June-26 (267 admission candidates) + root-causes 38,205 repeats; p315 csv unchanged",
    "pull_request": 46,
    "required": false
   },
@@ -112,8 +112,8 @@
    "acceptance_status": "delivered",
    "artifact_path": "evidence/p163_quarantine_manifest.json",
    "artifact_sha256": "4976a13afcb0104e57d6436c9edadf348b3c97b71f07e53f595b5292a572e8ad",
-   "head_sha": "f943429d07d053b7636c1e10383dbb669206d684",
-   "note": "P163 move-to-quarantine approach for 2011-2014 - alternative mechanism to PR #35 hard purge; scope conflict resolved by owner merge order; engine enforces exclusion independently",
+   "head_sha": "bb9b97c974a297dbfd55e47573242036def1c307",
+   "note": "head refreshed 2026-12-02o: NEPSE-app CA acquisition + consolidated events + 291 price-basis decisions; p163 artifact unchanged",
    "pull_request": 48,
    "required": false
   },
@@ -139,8 +139,8 @@
    "acceptance_status": "delivered",
    "artifact_path": "evidence/t07_eligibility_gate_results.json",
    "artifact_sha256": "41e482b5cb0ad63ba53931fbb7cd29507fb1d8005e11b7aa1731df85f94dbac6",
-   "head_sha": "b177fafb502cfb0f79e9d32912e687d28c713093",
-   "note": "Agent7 P213/T05-T07 chronology+reconstruction; FAIL_CLOSED gate, oc unresolved; 15,424 incremental rows evaluated, 0 admitted",
+   "head_sha": "d2536fd74058c7af92b9d8675af9b0e4f10dd229",
+   "note": "head refreshed 2026-12-02o: full eligibility gates, calendar to 2026-11-27, timestamp-verified intraday (168 dates, gz not vendored); t07 gate artifact unchanged",
    "pull_request": 50,
    "required": false
   },
@@ -162,6 +162,15 @@
    "pull_request": 52,
    "required": false
   },
+  "pr53_p171_identity_integration": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p171_integration_summary_2026-12-02.json",
+   "artifact_sha256": "4330135f72a1611a2d26c8a6df68f168adba6842bbe9da24843483a2cfa6e378",
+   "head_sha": "140eea51a8d01b1a696dca672f07dcbfef29792c",
+   "note": "P171 row-level 577k scan, unresolved register (42 unknown+2 malformed+21 predecessor), consumer tests pass, frozen review manifest; eligibility_verified_rows=0",
+   "pull_request": 53,
+   "required": false
+  },
   "scanner_contract": {
    "acceptance_status": "accepted_local",
    "artifact_path": "evidence/p254_scanner_data_contract.json",
@@ -175,6 +184,6 @@
  "generated_at_utc": "2026-12-02T00:00:00+00:00",
  "kind": "release_dependency_registry",
  "note": "Exact-SHA dependency bindings for canonical release engine. status: delivered=open PR artifact verified by hash; accepted=independently merged/reviewed (none yet); blocked=required but unavailable. Delivered != accepted. artifact_path present in tree => bytes hash-verified at build; absent => remote-pinned SHA only (delivered, not accepted).",
- "registry_note": "updated 2026-12-02n: pr38/50/51/52 added; pr42 artifact+head refreshed; pr46 head refreshed (P316/P317). All delivered, none independently accepted.",
+ "registry_note": "updated 2026-12-02o: pr46->673045ad (P318), pr48->bb9b97c9, pr50->d2536fd7; pr53 added. All delivered, none independently accepted.",
  "schema_version": 1
 }

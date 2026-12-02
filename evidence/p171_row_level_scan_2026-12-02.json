@@ -1,0 +1,318 @@
+{
+ "admitted_records": 0,
+ "agent7_head": "b177fafb502cfb0f79e9d32912e687d28c713093",
+ "eligibility_verified_rows": 0,
+ "g5_reassessment": {
+  "baseline_rows_on_nonmaster_symbols": 180066,
+  "baseline_violations": 180066,
+  "note": "G5 counted rows whose symbol was absent from the 281-symbol master. Rows now covered by the 952-symbol universe resolve at identity level; per-date eligibility remains EFFECTIVE_DATE_UNKNOWN without verified dates.",
+  "rows_now_identity_resolved": 153611,
+  "rows_still_uncovered": 26455
+ },
+ "generated_at": "2026-12-02T05:01:43.237374+00:00",
+ "instrument_class_rows": {
+  "debenture": 25576,
+  "mutual_fund": 52747,
+  "ordinary_equity": 460446,
+  "preference_share": 575,
+  "promoter_share": 11243,
+  "uncovered": 26455
+ },
+ "non_equity_rows": 78323,
+ "per_dir": {
+  "evidence/p311_chronology_ohlcv": {
+   "outcomes": {
+    "DELISTED_CANDIDATE": 62517,
+    "EFFECTIVE_DATE_UNKNOWN": 389620,
+    "NON_EQUITY_DELISTED_CANDIDATE": 20664,
+    "NON_EQUITY_EFFECTIVE_DATE_UNKNOWN": 54689,
+    "PRE_LISTING": 4561,
+    "SUSPENDED_CANDIDATE": 3112,
+    "UNCOVERED_IDENTITY": 26455
+   },
+   "rows": 561618,
+   "uncovered_symbols": 64
+  },
+  "evidence/t05_incremental_ohlcv": {
+   "outcomes": {
+    "EFFECTIVE_DATE_UNKNOWN": 12449,
+    "NON_EQUITY_DELISTED_CANDIDATE": 2,
+    "NON_EQUITY_EFFECTIVE_DATE_UNKNOWN": 2968,
+    "SUSPENDED_CANDIDATE": 5
+   },
+   "rows": 15424,
+   "uncovered_symbols": 0
+  }
+ },
+ "row_outcomes": {
+  "DELISTED_CANDIDATE": 62517,
+  "EFFECTIVE_DATE_UNKNOWN": 402069,
+  "NON_EQUITY_DELISTED_CANDIDATE": 20666,
+  "NON_EQUITY_EFFECTIVE_DATE_UNKNOWN": 57657,
+  "PRE_LISTING": 4561,
+  "SUSPENDED_CANDIDATE": 3117,
+  "UNCOVERED_IDENTITY": 26455
+ },
+ "rows_checked": 577042,
+ "scan_version": "p171-identity-integration-1.0.0",
+ "uncovered_symbol_count": 64,
+ "uncovered_symbol_rows": 26455,
+ "uncovered_symbols_top": [
+  [
+   "NLBBL",
+   2010
+  ],
+  [
+   "LBL",
+   1918
+  ],
+  [
+   "UIC",
+   1778
+  ],
+  [
+   "PLIC",
+   1697
+  ],
+  [
+   "PIC",
+   1675
+  ],
+  [
+   "SLICL",
+   1659
+  ],
+  [
+   "SIC",
+   1603
+  ],
+  [
+   "HGI",
+   1507
+  ],
+  [
+   "RHPC",
+   1474
+  ],
+  [
+   "NIB",
+   1440
+  ],
+  [
+   "NIBPO",
+   1427
+  ],
+  [
+   "SDLBSL",
+   931
+  ],
+  [
+   "NNLB",
+   893
+  ],
+  [
+   "WOMI",
+   840
+  ],
+  [
+   "KLBSL",
+   816
+  ],
+  [
+   "KMFL",
+   607
+  ],
+  [
+   "PLI",
+   499
+  ],
+  [
+   "YETI",
+   478
+  ],
+  [
+   "NSEWA",
+   466
+  ],
+  [
+   "SGI",
+   409
+  ],
+  [
+   "ILFCM",
+   312
+  ],
+  [
+   "SLI",
+   269
+  ],
+  [
+   "NBIL",
+   235
+  ],
+  [
+   "MDBL",
+   227
+  ],
+  [
+   "SNLB",
+   196
+  ],
+  [
+   "VBBL",
+   179
+  ],
+  [
+   "FBBL",
+   148
+  ],
+  [
+   "CDBL",
+   107
+  ],
+  [
+   "CHLBS",
+   83
+  ],
+  [
+   "HBDL",
+   71
+  ],
+  [
+   "VSDBL",
+   62
+  ],
+  [
+   "KFL",
+   56
+  ],
+  [
+   "SLICLP",
+   56
+  ],
+  [
+   "AIC",
+   52
+  ],
+  [
+   "RBS",
+   37
+  ],
+  [
+   "KLBSLP",
+   34
+  ],
+  [
+   "GFL",
+   33
+  ],
+  [
+   "RBSPO",
+   28
+  ],
+  [
+   "PLICPO",
+   21
+  ],
+  [
+   "LBLPO",
+   20
+  ],
+  [
+   "CVMF",
+   19
+  ],
+  [
+   "YETIPO",
+   17
+  ],
+  [
+   "NLBBLP",
+   9
+  ],
+  [
+   "GFLPO",
+   6
+  ],
+  [
+   "UICPO",
+   6
+  ],
+  [
+   "SDLBSLP",
+   5
+  ],
+  [
+   "NBILPO",
+   4
+  ],
+  [
+   "CDBLPO",
+   4
+  ],
+  [
+   "PICPO",
+   4
+  ],
+  [
+   "VBBLPO",
+   3
+  ],
+  [
+   "ARUNPO",
+   3
+  ],
+  [
+   "HGIPO",
+   3
+  ],
+  [
+   "KMBSLP",
+   3
+  ],
+  [
+   "KMBLPO",
+   2
+  ],
+  [
+   "WMBFPO",
+   2
+  ],
+  [
+   "WOMIPO",
+   2
+  ],
+  [
+   "SICPO",
+   2
+  ],
+  [
+   "NICAD 85/86",
+   2
+  ],
+  [
+   "AICPO",
+   1
+  ],
+  [
+   "HBDLPO",
+   1
+  ],
+  [
+   "KFLPO",
+   1
+  ],
+  [
+   "VSDBLP",
+   1
+  ],
+  [
+   "NNLBPO",
+   1
+  ],
+  [
+   "SABSLP",
+   1
+  ]
+ ]
+}

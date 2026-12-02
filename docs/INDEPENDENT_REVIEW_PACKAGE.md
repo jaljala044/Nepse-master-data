@@ -3,9 +3,12 @@
 For ChatGPT Work. Consolidates every pending authenticated decision,
 the evidence behind it, and exact reproduction commands. Nothing in
 this package is an approval; all requests are unsigned templates.
-Updated 2026-12-02n for P169/P170 identity certification, Agent-1
-P316/P317 quarantine resolution, Agent-7 PR #50 reconstruction
-evaluation, and record-level certification.
+Updated 2026-12-02o: Agent-1 P318 June-26 adjudication + quarantine
+root-cause, Agent-4 PR #48 CA/price-basis engine, Agent-3 P171
+identity integration, Agent-7 PR #50 new head, cryptographic
+duplicate-policy verification (A32), hardened record certification
+(A33–A36), generation-bound readiness states (A37–A38), and the
+consolidated review queue `evidence/release_review_queue_2026-12-02o.json`.
 
 ## 1. Pending authenticated requests
 
@@ -45,21 +48,55 @@ evaluation, and record-level certification.
   order; alternatives documented (multi-source attestation,
   lineage-aware counting since OHLCV archives share one NEPSE-history
   lineage).
-- **New authenticated path (T04):** `verify_duplicate_policy()`
-  requires `evidence/duplicate_admission_policy_approval.json` with
-  `kind=duplicate_admission_policy`, `decision=APPROVED`,
-  `request_sha256` bound to the request file bytes, non-generator
-  reviewer, timezone-aware non-future `decided_at`, non-empty
-  rationale. Absent/forged/stale/self-approved →
+- **Authenticated path (T01/A32):** `verify_duplicate_policy()` now
+  requires a P154-HMAC attested envelope
+  (`attestation_version=p166.v1`) signed by an authorized
+  `NEPSE_OPERATOR_KEYRING` key. The signed payload must bind the
+  exact request-file SHA-256, an approved `policy_id` (allowlist of
+  3), `decision=APPROVED`, non-generator reviewer, timezone-aware
+  non-future `decided_at`, optional `expires_at` (expired → reject),
+  and non-empty rationale. Revocations via
+  `evidence/duplicate_policy_revocations.json`. Forged reviewers,
+  unsigned approvals, unknown policies, altered requests, bad
+  signatures and expired approvals all fail closed →
   `PENDING_AUTHENTICATED_POLICY`, `dedup_applied=false`. Adversarial
-  tests: `test_duplicate_policy_fail_closed_and_bound`.
+  coverage: `test_duplicate_policy_fail_closed_and_bound` (15 cases).
 
-### 1d. Agent-1 P317 field-level corrections — 8,348 consensus fields
+### 1d. Agent-1 P317/P318 corrections & quarantine decisions
 
-- `evidence/p317_field_correction_requests_2026-12-02.csv` (+`.json`)
-  — PARTIAL_FIELD_CORRECTION semantics, never complete candles;
-  restrictions: Agent-4 CA basis review, Agent-5 dedup pending,
-  Agent-7 chronology (tape order never used).
+- P317 field corrections: 8,348 requests
+  (`p317_field_correction_requests_2026-12-02.csv`) → P318
+  certification: **207 certified** (128 RECORD_LEVEL_P316 +
+  79 FIELD_LEVEL_P315), **8,141 rejected CA_BASIS_UNRESOLVED**
+  (`p318_field_certification_2026-12-02.json`). Semantics:
+  PARTIAL_FIELD_CORRECTION only — never complete candles.
+- P318 June-26 adjudication (`p318_june26_decisions_2026-12-02.json`):
+  359 official observations evaluated → **267 ADMISSION_CANDIDATE**
+  (tape confirms published), **18 CORRECTION_CANDIDATE** (tape
+  refutes), **74 HOLD** (partial HL/V match). Root cause confirmed:
+  upstream `repeated_adjacent_ohlcv_candidates` rule; tape
+  adjudication now distinguishes genuine repeats (18,849) from stale
+  vendor carry (5,853), identity/lifecycle blocks (13,428) and
+  invalid evidence (75) across 38,205 quarantined records.
+  Record-level detail artifact `p318_june26_record_decisions_*.json`
+  is referenced but NOT committed to PR #46 — flagged
+  AWAITING_DETAIL_ARTIFACT in the review queue.
+- w200 absent pairs probe (`p318_w200_targeted_probe_2026-12-02.json`):
+  411 pairs → 312 NO_TRADES_IN_TAPE (consistent non-trading, needs
+  confirmation before gap closure), 99 NO_TAPE_FILE (still no
+  evidence).
+- SYP decision: PROPOSE_CLOSE_1385 (hold P315 1383).
+- Agent-4 price-basis decisions on 291 disputed candidates
+  (`p_agent4_price_basis_decisions_2026-12-02.json/.csv`):
+  69 PRICE_BASIS_CONSISTENT_RAW, 222 consistent-raw with
+  CA_FY_WINDOW overlap (ex-date unverified); residual holds belong
+  to Agent-5 dedup / Agent-7 chronology.
+- Agent-3 P171 (`p171_*`): row-level scan of 577k reconstructed rows
+  → 0 eligibility_verified; unresolved register 42 genuinely
+  unknown + 2 malformed + 21 predecessor (Agent-4 dependency);
+  G5 reassessment: 153,611 rows now identity-resolved, 26,455 still
+  uncovered; consumer tests all PASS; frozen review manifest pins
+  our engine.
 
 ## 2. Human signing procedure (no signatures generated here)
 
@@ -106,62 +143,85 @@ Release-gate approvals (canonical admission) follow the existing
   `no_transaction_evidence_unresolved` is NOT confirmed non-trading.
 - Session `2026-06-26`: verified_open (official evidence, 359
   securities) but ALL candidate rows Tier-D quarantined
-  (`repeats_quarantine_match` from
-  `admission_evidence_repeats_2026-11-29.csv`) → 189 symbols show an
-  exact 95-session contiguous tail. Record-level revalidation ledger
-  `evidence/june26_2026_quarantine_revalidation.csv` (633 rows:
-  359 official + 274 ShareSansar) delivered to Agent-1's P317
-  workflow; P317 triaged 38,205 quarantined records on 146
-  verified-zero-bar sessions → 0 recoverable through existing
-  evidence (`p317_quarantine_triage_summary_2026-12-02.json`).
-  Note ShareSansar shares the single NEPSE-history OHLCV lineage —
-  not independent corroboration.
+  (`repeats_quarantine_match`) → 189 symbols show an exact 95-session
+  contiguous tail. **P318 adjudication complete** (see §1d): tape
+  confirms 267 published bars → ADMISSION_CANDIDATE pending release
+  gate; 18 corrections; 74 holds. Record-level revalidation ledger
+  `evidence/june26_2026_quarantine_revalidation.csv` (633 rows)
+  remains the input-side handoff. P317 triaged 38,205 quarantined
+  records → root causes now itemized (18,849 genuine repeat
+  observations, 5,853 stale vendor carry, 13,428 identity/
+  lifecycle, 75 invalid). ShareSansar shares the single
+  NEPSE-history OHLCV lineage — not independent corroboration.
 - P315 recovery candidates: 35,527 complete-consensus + 11,911
   unresolved symbol-date pairs reconciled
   (`p315_candidate_reconciliation_v2_2026-12-02.json`), 0 canonical
   overlap. P317 reassessment
   (`p317_p315_candidate_reassessment_2026-12-02.json`): all 35,527
   overlap existing partitions; 0 genuinely new keys.
-- Agent-7 reconstruction (PR #50 @ `b177fafb`): 15,424 incremental
-  rows / 44 sessions evaluated
+- Agent-7 reconstruction (PR #50, head `d2536fd7`): 15,424
+  incremental rows / 44 sessions evaluated
   (`t05_reconstruction_reconciliation_2026-12-02n.json`): 8,947
   overlap canonical, 6,477 new 2026 pairs — ALL
-  `HOLD_UNRESOLVED_ORDER` (open/close unresolved, chronology
-  UNAVAILABLE). T07 eligibility gate verdict FAIL_CLOSED
-  (`t07_eligibility_gate_results.json`). **0 admitted.**
+  `HOLD_UNRESOLVED_ORDER`. New head adds full eligibility gates,
+  calendar to 2026-11-27, timestamp-verified intraday (168 dates,
+  gzipped — not vendored); `t05_bad_records` ledger: 9
+  zero-price/empty contracts excluded, not fabricated.
 - Record-level certification
-  (`canonical_record_certification_2026-12-02n.csv`, 211,311 rows):
-  identity/lifecycle/session/provenance/PIT/admission all VERIFIED,
-  but `ca_clearance=UNVERIFIED` and `price_basis=RAW_UNADJUSTED` on
-  every record → **0 eligible**. Missing evidence is reported, not
-  fabricated.
+  (`canonical_record_certification_2026-12-02o.csv`, 211,311 rows,
+  hardened A33–A36): identity/lifecycle/session verified;
+  `source_provenance` now requires exact OHLCV binding to the
+  selected candidate observation; `admission_authority` verified
+  via membership in the approval-bound approved key set;
+  `point_in_time` requires `available_at` on/before the trade date
+  (acquisition/verification time never substituted) → effectively
+  UNVERIFIED for this research snapshot; `raw_price_eligible` =
+  VERIFIED (valid raw observations) while `adjusted_series_eligible`
+  = UNVERIFIED pending Agent-4's CA adjustment engine (PR #48
+  delivered: consolidated CA events + 291 price-basis decisions);
+  `ca_clearance` UNVERIFIED. **0 fully eligible.**
+- Readiness is now reported as separate states (A38) in every
+  acceptance report: BUILD_PASS / INTEGRITY_PASS /
+  DATA_CERTIFICATION_PASS / SCANNER_READY / BACKTEST_READY /
+  PRODUCTION_READY — overall `BLOCKED_PENDING_DEPENDENCIES` while
+  critical gates remain blocked.
 - Corporate actions / price basis: canonical rows are UNADJUSTED raw;
   scanner requires per-row CA clearance + reviewed price basis —
   currently unmet (see §4).
 
 ## 4. Scanner / consumer compatibility findings
 
-- Agent 9 consumer (`scripts/staging_release_refresh.py`, scanner-pro
-  `deploy/staging-phase1`): shared schema now documented in
-  `docs/RELEASE_BUNDLE_SCHEMA.md` (schema
-  `nepse-release-manifest/2`); `bundle` subcommand emits
-  `payload_sha256` per-file map + `dataset_sha256` binding +
-  `record_eligibility` copied from the certification ledger +
-  `staging_only`/`production_activation=false` + `activation`
-  block. Consumer verified fail-closed: research-only bundle →
-  REJECT; synthetic admitted → DRY-RUN OK; tampered
-  `dataset_sha256` → REJECT; `research_only` admission_state →
-  REJECT; apply writes `.last-applied-<version>` rollback marker.
-  The consumer is NOT weakened; an adapter on the Agent-9 side is
-  still required before any import.
-- Agent 2 runtime gate (`backend/app/scanner_eligibility.assess`):
-  fed real canonical rows with no reviewed evidence → every row
-  rejected. Record-level eligibility manifest:
+- **Agent 9 — executed real integration (2026-12-02o):**
+  `evidence/agent9_manifest_v2_integration_2026-12-02o.json`.
+  Actual `staging_release_refresh.py` consumer run against the real
+  `rel-2026-12-02n` bundle (`nepse-release-manifest/2`):
+  **DRY-RUN OK** — 21 files hash-verified, 338,493 rows,
+  `blocked_datasets=[broker_aggregates]`, `admitted=0`. Six
+  rejection paths verified: self_activation ALLOWED, gate not
+  required, admitted_records without gate evidence, forbidden
+  ADMITTED dataset state, missing dataset_sha256, bad bundle_id —
+  all REJECT rc=2. Consumer unchanged.
+- **Agent 2 — executed real integration (2026-12-02o):**
+  `evidence/agent2_scanner_eligibility_integration_2026-12-02o.json`.
+  Real `scanner_eligibility.assess` on canonical rows → rejected.
+  Labelled fixtures: fully-evidenced synthetic row ACCEPTED
+  (supported path proven); 6 unsupported combinations (missing CA
+  clearance, unverified price basis, future availability, value
+  mismatch, non-equity, unapproved source) all REJECTED.
+- Record-level eligibility manifest:
   `evidence/scanner_record_eligibility_manifest_2026-12-02n.json` —
   211,311 records / 204 symbols, **0 eligible records, 0 eligible
   symbols, 0 warmup-sufficient at every horizon (50/150/200/252)**.
-  BUY stays disabled; no evidence combination currently yields
-  eligibility.
+  BUY stays disabled.
+- **Agent 3 backtesting coordination:** PIT gate tools
+  (`tools/p278_pit_gate.py`, `p297_pit_gate_v2.py`) exist for when
+  point-in-time evidence lands; current certification reports
+  `point_in_time=UNVERIFIED` for historical decisions →
+  `BACKTEST_READY=BLOCKED` in every acceptance report.
+- Bundle schema reference: `docs/RELEASE_BUNDLE_SCHEMA.md`
+  (`nepse-release-manifest/2`). The consumer is NOT weakened; no
+  adapter weakening was needed — the v2 fields are consumed
+  natively.
 
 ## 5. Reproduction commands
 
@@ -176,16 +236,23 @@ python3 tools/canonical_release.py --root . acceptance releases/generations/<gen
 python3 tools/canonical_release.py --root . gaps releases/generations/<gen> --stamp <s>
 python3 tools/canonical_release.py --root . decision releases/generations/<gen> --stamp <s>
 python3 tools/canonical_release.py --root . bundle releases/generations/<gen> --stamp <s>
+python3 tools/canonical_release.py --root . certify releases/generations/<gen> --stamp <s>
 python3 tools/canonical_release.py --root . rehearsal
 python3 -m unittest test_canonical_release   # 30 tests
 ```
 
+Consolidated human review queue (deduplicated, per-record decisions):
+`evidence/release_review_queue_2026-12-02o.json` — 148 identity
+requests + 1 duplicate-policy request + June-26 session decisions +
+411 w200 pairs + 8,348 field corrections + 291 disputed candidates,
+each with evidence hashes and APPROVE/REJECT/DEFER options.
+
 ## 6. Dependency bindings
 
-`evidence/release_dependency_registry_2026-12-02.json` — 19 entries,
-PRs #35–#52, full 40-char SHAs + artifact SHA-256. Required deps
-byte-verified locally at build; delivered ≠ accepted. New this round:
-PR #38 (P164 listing/ISIN review), PR #50 (Agent-7 chronology/
-reconstruction), PR #51 (P169 lifecycle recovery), PR #52 (P170
-identity certification); PR #42 artifact+head and PR #46 head
-refreshed to latest.
+`evidence/release_dependency_registry_2026-12-02.json` — 20 entries,
+PRs #35–#53, full 40-char SHAs + artifact SHA-256. Required deps
+byte-verified locally at build; delivered ≠ accepted. Latest:
+PR #46 → `673045ad` (P318 June-26 adjudication), PR #48 →
+`bb9b97c9` (CA acquisition + price-basis engine), PR #50 →
+`d2536fd7` (full gates + intraday), PR #53 `140eea51` (P171 identity
+integration) added; PR #42 artifact+head refreshed earlier.

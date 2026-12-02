@@ -506,48 +506,94 @@ class TestP166IdentityApprovals(unittest.TestCase):
                                 for e in res2["errors"]),
                             res2["errors"])
 
+    def _signed_policy(self, root, payload_overrides=None,
+                       key=b"k" * 32, sign=True):
+        import p154_capture_attestation as p154
+        req = root / ("evidence/duplicate_resolution_policy_request_"
+                      "2026-12-02k.json")
+        if not req.exists():
+            req.write_text(json.dumps(
+                {"kind": "duplicate_admission_policy_request"}))
+        req_sha = sha(req)
+        payload = {
+            "request_sha256": req_sha, "decision": "APPROVED",
+            "policy_id": "count_once_min_provenance_audit_order",
+            "reviewer": "chatgpt_work",
+            "decided_at": "2026-12-02T00:00:00+00:00",
+            "rationale": "count once, preserve provenance"}
+        payload.update(payload_overrides or {})
+        kid = p154.key_id(key)
+        sig = p154.sign(payload, key) if sign else "hmac-sha256:" + "0" * 64
+        appr = root / "evidence/duplicate_admission_policy_approval.json"
+        appr.write_text(json.dumps({
+            "kind": "duplicate_admission_policy",
+            "attestation": {"attestation_version": "p166.v1",
+                            "signer_key_id": kid, "payload": payload,
+                            "signature": sig}}))
+        return {kid: key}
+
     def test_duplicate_policy_fail_closed_and_bound(self):
-        import hashlib
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             (root / "evidence").mkdir(parents=True)
-            req = root / ("evidence/duplicate_resolution_policy_request_"
-                          "2026-12-02k.json")
-            req.write_text(json.dumps({"kind":
-                                       "duplicate_resolution_policy"}))
-            want = hashlib.sha256(req.read_bytes()).hexdigest()
-            good = {"kind": "duplicate_admission_policy",
-                    "decision": "APPROVED", "request_sha256": want,
-                    "reviewer": "chatgpt_work",
-                    "decided_at": "2026-12-02T00:00:00+00:00",
-                    "rationale": "count once, preserve provenance",
-                    "policy": "count_once_keep_provenance"}
-            appr = root / "evidence/duplicate_admission_policy_approval.json"
-            appr.write_text(json.dumps(good))
+            # absent -> fail closed
             self.assertEqual(cr.verify_duplicate_policy(root)["state"],
-                             "APPROVED")
-            for bad, frag in (
-                ({"decision": "APPROVED"}, "kind_mismatch"),
-                ({**good, "kind": "identity_record_approval"},
-                 "kind_mismatch"),
-                ({**good, "decision": "REJECTED"}, "not_approved"),
-                ({**good, "request_sha256": "0" * 64}, "sha256_mismatch"),
-                ({**good, "reviewer": "agent8"}, "unauthorized_reviewer"),
-                ({**good, "decided_at": "2030-01-01T00:00:00+00:00"},
+                             "PENDING_AUTHENTICATED_POLICY")
+            # valid signed approval -> APPROVED
+            kr = self._signed_policy(root)
+            res = cr.verify_duplicate_policy(root, keyring=kr)
+            self.assertEqual(res["state"], "APPROVED", res["errors"])
+            self.assertEqual(res["policy_id"],
+                             "count_once_min_provenance_audit_order")
+            # unsigned (metadata-complete payload, no valid sig) -> reject
+            kr2 = self._signed_policy(root, sign=False)
+            res = cr.verify_duplicate_policy(root, keyring=kr2)
+            self.assertEqual(res["state"], "PENDING_AUTHENTICATED_POLICY")
+            self.assertIn("invalid_signature", res["errors"])
+            # unknown signer key -> reject
+            res = cr.verify_duplicate_policy(root, keyring={})
+            self.assertIn("operator_keyring_absent", res["errors"])
+            # payload-level rejections (each re-signed correctly)
+            for over, frag in (
+                ({"policy_id": "bogus_policy"}, "unknown_policy_id"),
+                ({"decision": "REJECTED"}, "decision_not_approved"),
+                ({"request_sha256": "0" * 64}, "request_sha256_mismatch"),
+                ({"reviewer": "agent8"}, "unauthorized_reviewer"),
+                ({"decided_at": "2030-01-01T00:00:00+00:00"},
                  "in_future"),
-                ({**good, "decided_at": "not-a-date"},
-                 "decided_at_invalid"),
-                ({**good, "rationale": ""}, "missing_rationale"),
+                ({"decided_at": "not-a-date"}, "decided_at_invalid"),
+                ({"expires_at": "2020-01-01T00:00:00+00:00"},
+                 "approval_expired"),
+                ({"expires_at": "not-a-date"}, "expires_at_invalid"),
+                ({"rationale": ""}, "missing_rationale"),
             ):
-                appr.write_text(json.dumps(bad))
-                res = cr.verify_duplicate_policy(root)
+                kr3 = self._signed_policy(root, payload_overrides=over)
+                res = cr.verify_duplicate_policy(root, keyring=kr3)
                 self.assertEqual(res["state"],
                                  "PENDING_AUTHENTICATED_POLICY")
                 self.assertTrue(any(frag in e for e in res["errors"]),
-                                res)
-            appr.unlink()
-            self.assertEqual(cr.verify_duplicate_policy(root)["state"],
-                             "PENDING_AUTHENTICATED_POLICY")
+                                (frag, res["errors"]))
+            # revocation of the bound request -> reject even signed
+            kr4 = self._signed_policy(root)
+            (root / "evidence/duplicate_policy_revocations.json"
+             ).write_text(json.dumps(
+                 {"revoked_request_sha256": [sha(
+                     root / "evidence/duplicate_resolution_policy_request_"
+                          "2026-12-02k.json")]}))
+            res = cr.verify_duplicate_policy(root, keyring=kr4)
+            self.assertIn("policy_revoked", res["errors"])
+            # legacy unsigned plaintext approval -> reject
+            (root / "evidence/duplicate_policy_revocations.json").unlink()
+            (root / "evidence/duplicate_admission_policy_approval.json"
+             ).write_text(json.dumps(
+                 {"kind": "duplicate_admission_policy",
+                  "decision": "APPROVED", "request_sha256": "x",
+                  "reviewer": "human", "decided_at":
+                  "2026-12-02T00:00:00+00:00", "rationale": "r"}))
+            res = cr.verify_duplicate_policy(root, keyring=kr4)
+            self.assertEqual(res["state"], "PENDING_AUTHENTICATED_POLICY")
+            self.assertIn("attestation_version_unsupported",
+                          res["errors"])
 
     def test_p168_requests_route_through_same_workflow(self):
         """T05: P168 restricted requests are evaluated by the same

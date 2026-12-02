@@ -1,0 +1,20 @@
+{
+ "task": "T10_final_delivery",
+ "generated": "2026-12-02",
+ "recovered_sessions": 0,
+ "new_source_bytes": "ShareSansar file list only; nepalstock auth-blocked",
+ "incremental_sessions_reconstructed": 44,
+ "incremental_rows": 15424,
+ "timestamp_verified_dates": 168,
+ "intraday_intervals": "SESSION/5m/15m/30m/60m",
+ "field_decisions_rows": 576042,
+ "eligible_fields_summary": "see t01_full_gate_summary.json field_decision_counts",
+ "blocked": "open/close all rows (chronology unresolved except t06 VERIFIED_TIMESTAMP candidates pending review); 32 NO_LOCAL_SOURCE sessions; 4,443 dup-contract rows; 26,456 no-identity rows; 5 bad-row records",
+ "regression": "test_t08_t09_consumers 12/12, test_t09_regression 10/10",
+ "identity_resolutions": "P168 941 identities consumed (commit 6ea551a2); identity violations 180,066->26,456 BLOCKED_NO_IDENTITY",
+ "calendar": "52 sessions extended to 2026-11-27; 2016-09-04 conflict UNRESOLVED preserved",
+ "admitted_records": 0,
+ "production_activation": false,
+ "training_eligibility": false,
+ "backtest_eligibility": false
+}

@@ -41,9 +41,11 @@ this engine never creates approvals, only consumes them.
 import argparse
 import csv
 import hashlib
+import hmac
 import io
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -1458,6 +1460,58 @@ def cmd_contract(root: Path, gen_dir: Path):
 # ---------------------------------------------------------------------
 # acceptance / readiness report (T05 + T07 + T11)
 # ---------------------------------------------------------------------
+def _readiness_states(root: Path, man: dict, gates: dict,
+                      stamp: str) -> dict:
+    """A38: explicit per-capability readiness. Each state is derived
+    from actual verification results; BLOCKED states name the
+    blocking dependency. There is intentionally no single
+    'accepted' flag."""
+    build_pass = all(bool(v) for v in gates.values()
+                     if not isinstance(v, dict))
+    integrity_pass = bool(gates.get("approval_chain_valid")) and \
+        bool(gates.get("dependencies_verified")) and \
+        bool(gates.get("no_synthetic_prices"))
+    # data certification: consume the certification summary for this
+    # stamp when present — never assume.
+    cert_state = "BLOCKED_CERTIFICATION_NOT_RUN"
+    cert_path = root / "evidence" / \
+        f"canonical_record_certification_summary_{stamp}.json"
+    if cert_path.exists():
+        try:
+            cs = load_json(cert_path)
+            if cs.get("eligible_records", 0) > 0:
+                cert_state = "DATA_CERTIFICATION_PASS"
+            else:
+                cert_state = ("BLOCKED_NO_ELIGIBLE_RECORDS "
+                              "(ca_clearance/point_in_time unverified)")
+        except Exception:
+            cert_state = "BLOCKED_CERTIFICATION_UNREADABLE"
+    id_state = ((man.get("identity_admission") or {}).get("state")
+                or "UNKNOWN")
+    scanner_blockers = []
+    for k, v in (man.get("datasets") or {}).items():
+        st = v.get("admission_state")
+        if st not in ("APPROVED",):
+            scanner_blockers.append(f"{k}:{st}")
+    if id_state != "APPROVED":
+        scanner_blockers.append(f"identity_admission:{id_state}")
+    scanner_ready = (cert_state == "DATA_CERTIFICATION_PASS" and
+                     not scanner_blockers)
+    return {
+        "BUILD_PASS": "PASS" if build_pass else "FAIL",
+        "INTEGRITY_PASS": "PASS" if integrity_pass else "BLOCKED",
+        "DATA_CERTIFICATION_PASS": cert_state,
+        "SCANNER_READY": ("PASS" if scanner_ready else
+                          "BLOCKED — " + "; ".join(scanner_blockers[:6])),
+        "BACKTEST_READY": "BLOCKED — point_in_time UNVERIFIED for "
+                          "historical decisions (evidence acquired "
+                          "2026-11-29); no PIT store",
+        "PRODUCTION_READY": "BLOCKED — no human release approval; "
+                            "engine cannot self-activate",
+        "overall": "BLOCKED_PENDING_DEPENDENCIES",
+    }
+
+
 def cmd_acceptance(root: Path, gen_dir: Path, stamp: str):
     errors, man = verify_release(gen_dir)
     if errors:
@@ -1688,6 +1742,9 @@ def cmd_acceptance(root: Path, gen_dir: Path, stamp: str):
         },
         "acceptance_gates": gates,
         "failed_gates": [k for k, v in gates.items() if not v],
+        # A38: separated readiness states — never collapse into a
+        # single "accepted" flag while critical gates are blocked.
+        "readiness": _readiness_states(root, man, gates, stamp),
         "external_dependencies": deps_map,
         "dependency_verification_errors": dep_errors,
         "scanner_compatibility": "see contract subcommand",
@@ -1711,17 +1768,76 @@ DUP_POLICY_KIND = "duplicate_admission_policy"
 DUP_POLICY_REQUEST = ("evidence/duplicate_resolution_policy_request_"
                       "2026-12-02k.json")
 DUP_POLICY_APPROVAL = "evidence/duplicate_admission_policy_approval.json"
+DUP_POLICY_REVOCATIONS = "evidence/duplicate_policy_revocations.json"
+# Approved policy identifiers — the only rules a signature may select.
+# Anything else is an unknown policy and fails closed.
+DUP_POLICY_IDS = {
+    "count_once_min_provenance_audit_order":
+        "count each business key once; cite provenance of the "
+        "occurrence minimal under the audit order",
+    "count_once_all_provenance_attestation":
+        "count once, cite ALL provenances (multi-source attestation)",
+    "count_once_per_source_lineage":
+        "count once per unique source lineage (OHLCV archives share "
+        "one NEPSE-history lineage)",
+}
+DUP_POLICY_GENERATORS = ("agent8", "devin", "self", "system",
+                         "p166_pipeline", "p318_pipeline")
 
 
-def verify_duplicate_policy(root: Path):
-    """T04: authenticated verification path for the duplicate-counting
-    policy. Requires a human approval artifact bound by SHA-256 to the
-    policy request file, non-generator reviewer, sane timestamp.
-    Fail-closed: absent/forged/stale -> PENDING_AUTHENTICATED_POLICY.
-    Never generates or verifies real signatures itself — the approval
-    artifact IS the authenticated act (same trust model as the
-    release-gate approval)."""
-    out = {"state": "PENDING_AUTHENTICATED_POLICY", "errors": []}
+def _dup_policy_payload_errors(payload: dict, req_sha: str,
+                               now: datetime) -> list:
+    errs = []
+    if payload.get("request_sha256") != req_sha:
+        errs.append("request_sha256_mismatch_stale")
+    if payload.get("decision") != "APPROVED":
+        errs.append("decision_not_approved")
+    pid = payload.get("policy_id")
+    if pid not in DUP_POLICY_IDS:
+        errs.append("unknown_policy_id")
+    reviewer = str(payload.get("reviewer") or "").strip().lower()
+    if not reviewer:
+        errs.append("missing_reviewer")
+    elif reviewer in DUP_POLICY_GENERATORS:
+        errs.append("unauthorized_reviewer_self_approval")
+    try:
+        decided = datetime.fromisoformat(str(payload.get("decided_at")))
+        if decided.utcoffset() is None:
+            errs.append("decided_at_missing_timezone")
+        elif decided > now:
+            errs.append("decided_at_in_future")
+    except (TypeError, ValueError):
+        errs.append("decided_at_invalid")
+    exp = payload.get("expires_at")
+    if exp is not None:
+        try:
+            e = datetime.fromisoformat(str(exp))
+            if e.utcoffset() is None:
+                errs.append("expires_at_missing_timezone")
+            elif e <= now:
+                errs.append("approval_expired")
+        except (TypeError, ValueError):
+            errs.append("expires_at_invalid")
+    if not str(payload.get("rationale") or "").strip():
+        errs.append("missing_rationale")
+    return errs
+
+
+def verify_duplicate_policy(root: Path, keyring=None):
+    """T01/A32: cryptographic verification of the duplicate-counting
+    policy using the P154 HMAC scheme + P156 external operator keyring
+    (same trust model as identity approvals — no competing auth
+    system). Requires an attested envelope
+    {"kind": "duplicate_admission_policy",
+      "attestation": {"attestation_version": "p166.v1",
+                      "signer_key_id", "payload", "signature"}}
+    whose payload binds the exact request-file SHA-256, an approved
+    policy_id, decision, reviewer, timestamps and optional expiry.
+    Forged reviewer names, unsigned approvals, unknown policies,
+    altered requests, expired approvals and revoked bindings are all
+    rejected. Fail-closed: PENDING_AUTHENTICATED_POLICY."""
+    out = {"state": "PENDING_AUTHENTICATED_POLICY", "errors": [],
+           "authenticator": "p154_hmac+p156_keyring"}
     req_path = Path(root) / DUP_POLICY_REQUEST
     appr_path = Path(root) / DUP_POLICY_APPROVAL
     if not appr_path.exists():
@@ -1734,33 +1850,58 @@ def verify_duplicate_policy(root: Path):
         return out
     if appr.get("kind") != DUP_POLICY_KIND:
         out["errors"].append("policy_kind_mismatch")
-    if appr.get("decision") != "APPROVED":
-        out["errors"].append("decision_not_approved")
-    if req_path.exists():
-        want = sha256_file(req_path)
-        if appr.get("request_sha256") != want:
-            out["errors"].append("request_sha256_mismatch_stale")
-    else:
+        return out
+    att = appr.get("attestation") or {}
+    if att.get("attestation_version") != "p166.v1":
+        out["errors"].append("attestation_version_unsupported")
+        return out
+    payload = att.get("payload")
+    if not isinstance(payload, dict):
+        out["errors"].append("missing_signed_payload")
+        return out
+    if not req_path.exists():
         out["errors"].append("policy_request_absent")
-    reviewer = str(appr.get("reviewer") or "").strip().lower()
-    if not reviewer:
-        out["errors"].append("missing_reviewer")
-    elif reviewer in ("agent8", "devin", "self", "system",
-                      "p166_pipeline"):
-        out["errors"].append("unauthorized_reviewer_self_approval")
-    try:
-        decided = datetime.fromisoformat(str(appr.get("decided_at")))
-        if decided.utcoffset() is None:
-            out["errors"].append("decided_at_missing_timezone")
-        elif decided > datetime.now(timezone.utc):
-            out["errors"].append("decided_at_in_future")
-    except (TypeError, ValueError):
-        out["errors"].append("decided_at_invalid")
-    if not str(appr.get("rationale") or "").strip():
-        out["errors"].append("missing_rationale")
+        return out
+    req_sha = sha256_file(req_path)
+    out["request_sha256"] = req_sha
+    now = datetime.now(timezone.utc)
+    out["errors"] += _dup_policy_payload_errors(payload, req_sha, now)
+    # revocation check: request_sha256 or approval payload hash listed?
+    rev_path = Path(root) / DUP_POLICY_REVOCATIONS
+    if rev_path.exists():
+        try:
+            rev = load_json(rev_path)
+            revoked = set(rev.get("revoked_request_sha256", []) if
+                          isinstance(rev, dict) else rev)
+            if req_sha in revoked:
+                out["errors"].append("policy_revoked")
+        except Exception:
+            out["errors"].append("revocations_unreadable")
+    if not out["errors"]:
+        # cryptographic signature verification — last gate
+        if keyring is None:
+            keyring = _operator_keyring()
+        if not keyring:
+            out["errors"].append("operator_keyring_absent")
+        else:
+            signer = att.get("signer_key_id")
+            key = keyring.get(signer)
+            if key is None:
+                out["errors"].append("unknown_signer_key_id")
+            else:
+                try:
+                    import p154_capture_attestation as p154
+                    want = p154.sign(payload, key)
+                    if not hmac.compare_digest(
+                            str(att.get("signature")), want):
+                        out["errors"].append("invalid_signature")
+                except Exception as e:
+                    out["errors"].append(f"signature_check_error:{e}")
     if not out["errors"]:
         out["state"] = "APPROVED"
-        out["policy"] = appr.get("policy") or appr.get("rule")
+        out["policy_id"] = payload.get("policy_id")
+        out["policy"] = DUP_POLICY_IDS.get(payload.get("policy_id"))
+        out["signer_key_id"] = att.get("signer_key_id")
     return out
 
 
@@ -2107,18 +2248,40 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                 if k not in cand_meta:
                     cand_meta[k] = row
 
+    # A35: authenticated admission authority — the approved key set
+    # embedded in the release admission artifact, verified against
+    # its approval_sha256 binding, NOT assignment by construction.
+    adm_keys = set()
+    adm_doc = None
+    adm_path = root / "evidence" / "release_admission_2026-11-29.json"
+    if adm_path.exists():
+        try:
+            adm_doc = load_json(adm_path)
+            for k in adm_doc.get("keys", []):
+                adm_keys.add(tuple(str(x) for x in k))
+        except Exception:
+            adm_doc = None
+
+    def _f(v):
+        try:
+            return float(str(v).strip())
+        except (TypeError, ValueError):
+            return None
+
     csv_path = root / "evidence" / \
         f"canonical_record_certification_{stamp}.csv"
     dim_counts = Counter()
     n = 0
     sym_ok = Counter()
+    raw_ok = 0
     with open(csv_path, "w", newline="") as out:
         w = csv.writer(out)
         w.writerow(["symbol", "security_id", "trade_date",
                     "identity", "lifecycle", "session",
                     "source_provenance", "price_basis",
                     "ca_clearance", "point_in_time",
-                    "admission_authority", "eligible"])
+                    "admission_authority", "raw_price_eligible",
+                    "adjusted_series_eligible", "eligible"])
         for f in canon_files:
             with open(gen_dir / f["path"], newline="",
                       errors="replace") as fh:
@@ -2141,55 +2304,113 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                             else "UNVERIFIED")
                     meta = cand_meta.get(
                         (sid, td, row.get("price_basis") or "raw"), {})
-                    src = ("VERIFIED" if meta.get("source_id") and
-                           meta.get("provenance_ref") else "UNVERIFIED")
+                    # A34/A35: provenance must (a) name a real admitted
+                    # source, (b) carry a sha256-format provenance_ref,
+                    # and (c) bind to the ACTUAL selected observation —
+                    # candidate OHLCV values must equal the emitted
+                    # canonical values. Presence alone is not proof.
+                    src = "UNVERIFIED"
+                    if (meta.get("source_id") and
+                            re.fullmatch(r"[0-9a-f]{64}:.+",
+                                         meta.get("provenance_ref")
+                                         or "")):
+                        bound = all(
+                            _f(meta.get(c)) == _f(row.get(c))
+                            for c in ("open", "high", "low", "close",
+                                      "volume"))
+                        src = ("VERIFIED" if bound else
+                               "BINDING_MISMATCH")
+                    # A36: raw unadjusted prices are valid historical
+                    # observations (Agent-4: all_verified_raw) but are
+                    # NOT an approved adjusted series.
                     basis = "RAW_UNADJUSTED"
+                    raw_elig = "VERIFIED"
+                    adj_elig = "UNVERIFIED"  # needs Agent-4 CA engine
                     ca = "UNVERIFIED"  # no per-record CA evidence exists
-                    # point-in-time: evidence must predate decision
+                    # A33: point-in-time uses the record's own
+                    # availability timestamp vs the historical trade
+                    # date — never the current verification time.
+                    # available_at is acquisition-side evidence
+                    # availability; publication time is not separately
+                    # recorded, so availability must be on/before the
+                    # trading day to count as PIT-eligible.
                     pit = "UNVERIFIED"
-                    avail = meta.get("available_at") or \
-                        meta.get("captured_at") or ""
+                    avail = meta.get("available_at") or ""
                     try:
                         av = datetime.fromisoformat(
                             str(avail).replace("Z", "+00:00"))
                         if av.tzinfo is None:
                             av = av.replace(tzinfo=timezone.utc)
-                        if av <= datetime.now(timezone.utc):
+                        day_end = (datetime(d.year, d.month, d.day,
+                                            23, 59, 59,
+                                            tzinfo=timezone.utc)
+                                   if d else None)
+                        if day_end and av <= day_end:
                             pit = "VERIFIED"
                     except (TypeError, ValueError):
                         pass
-                    adm = "VERIFIED"  # canonical rows are admitted by
-                                      # construction (frozen digests)
+                    # A35: admission authority = membership in the
+                    # approved key set of the release admission
+                    # artifact (approval_sha256-bound), not construction.
+                    adm = ("VERIFIED" if adm_keys and
+                           (sid, td, row.get("price_basis") or "raw")
+                           in adm_keys else "UNVERIFIED")
                     dims = [ident, life, sess, src, basis, ca, pit, adm]
                     for dm in dims:
                         dim_counts[dm] += 1
+                    dim_counts[f"raw_price_eligible={raw_elig}"] += 1
+                    dim_counts[f"adjusted_series={adj_elig}"] += 1
                     eligible = all(x in ("VERIFIED", "RAW_UNADJUSTED")
                                    for x in dims)
                     if eligible:
                         sym_ok[sym] += 1
+                    if raw_elig == "VERIFIED":
+                        raw_ok += 1
                     n += 1
                     w.writerow([sym, sid, td, ident, life, sess, src,
-                                basis, ca, pit, adm,
+                                basis, ca, pit, adm, raw_elig,
+                                adj_elig,
                                 "ELIGIBLE" if eligible
                                 else "BLOCKED"])
 
+    # A37: bind certification outputs to the exact generation —
+    # manifest digest + digest of the sorted canonical file set.
+    gen_manifest_sha = sha256_file(gen_dir / "manifest.json") \
+        if (gen_dir / "manifest.json").exists() else None
+    canon_digests = hashlib.sha256(
+        "".join(f"{f['path']}:{f.get('sha256')}\n"
+                for f in canon_files).encode()).hexdigest()
     summary = {
         "kind": "canonical_record_certification",
         "schema_version": SCHEMA_VERSION,
         "generated_at_utc": utcnow(),
         "generation_id": man.get("generation_id"),
+        "generation_manifest_sha256": gen_manifest_sha,
+        "canonical_files_sha256": canon_digests,
         "records": n,
         "dimension_counts": dict(dim_counts),
         "eligible_records": sum(sym_ok.values()),
         "blocked_records": n - sum(sym_ok.values()),
+        "raw_price_eligible_records": raw_ok,
         "symbols_with_eligible_records": len(sym_ok),
         "ledger": csv_path.name,
+        "pit_rule": "point_in_time VERIFIED only when the record's "
+                    "available_at is on/before its trade_date; "
+                    "acquisition (captured_at) and verification "
+                    "(generated_at) timestamps are never substituted "
+                    "for historical availability",
         "notes": [
             "ca_clearance UNVERIFIED for every record - no per-record "
             "corporate-action evidence exists; scanner CA gate stays "
             "closed",
-            "price_basis is RAW_UNADJUSTED - not an approved adjusted "
-            "basis",
+            "price_basis RAW_UNADJUSTED: raw_price_eligible=VERIFIED "
+            "(valid historical observation) but adjusted_series_"
+            "eligible=UNVERIFIED pending Agent-4 CA adjustment "
+            "engine",
+            "admission_authority VERIFIED only via membership in the "
+            "approval_sha256-bound approved key set",
+            "source_provenance VERIFIED only when candidate OHLCV "
+            "values bind exactly to the emitted canonical row",
             "eligible requires ALL dimensions; current count reflects "
             "missing CA/PIT evidence, not data defects",
         ],

@@ -1,0 +1,63 @@
+{
+ "task": "T07 NMB price-discrepancy adjudication",
+ "generated": "2026-12-02",
+ "agent": 4,
+ "admitted_records": 0,
+ "cases": [
+  {
+   "symbol": "NMB",
+   "date": "2015-11-29",
+   "field": "low",
+   "daily_bar_value": 404.0,
+   "floorsheet_derived_value": 274.0,
+   "anomalous_contract": {
+    "transaction_no": "201511292849125",
+    "buyer": "49",
+    "seller": "58",
+    "quantity": 4178,
+    "rate": 274.0,
+    "amount": 1144772.0,
+    "amount_arithmetic": "4178*274.0=1144772.0 consistent",
+    "contract_sequence": "unique; neighbours 201511292849124 (PCBL) and 201511292849126 (NABIL) in same feed",
+    "sources": [
+     "data/staging/rajeevpaudel_floorsheet_raw/data/floorsheet/2015/2015-11-29.csv",
+     "data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_11_29_floorsheet.csv"
+    ],
+    "note": "both mirrors are merolagani-lineage; not independent corroboration"
+   },
+   "day_context": "all other 27 NMB contracts traded 404.0-417.0; single print ~32% below range",
+   "decision": "RETAIN_DAILY_BAR_LOW",
+   "decision_basis": "trade_scope_exclusion",
+   "reasoning": "Floorsheet volume (8963) and turnover (3104379.0) EXACTLY match the official daily bar, proving the contract is a genuine counted exchange transaction, not a phantom row. The NEPSE-published OHLC low (404.0, consistent across chukul/zeuton/srijan/sharesansar - one NEPSE-history lineage) does not admit this print into the low. Interpretation: the print is outside the exchange OHLC scope for that session (e.g. negotiated/busted trade retained in the reported contract feed) while still counted in session totals. No corporate action matches (p224_ca_attribution_register: NO_MATCHING_EVENT_IN_AVAILABLE_DATA). Not a majority vote: decided on volume+turnover inclusion plus OHLC-scope semantics.",
+   "open_items": "broker identities 49/58 HOLD_IDENTITY_UNVERIFIED (p249); no independent 2015 floorsheet lineage on disk to test alternate scope hypothesis"
+  },
+  {
+   "symbol": "NMB",
+   "date": "2016-07-04",
+   "field": "low",
+   "daily_bar_value": 789.0,
+   "floorsheet_derived_value": 587.0,
+   "anomalous_contract": {
+    "transaction_no": "201607043554369",
+    "buyer": "58",
+    "seller": "49",
+    "quantity": 455,
+    "rate": 587.0,
+    "amount": 267085.0,
+    "amount_arithmetic": "455*587.0=267085.0 consistent",
+    "contract_sequence": "unique; neighbours 201607043554368 (NICA) and 201607043554370 (SICL)",
+    "sources": [
+     "data/staging/rajeevpaudel_floorsheet_raw/data/floorsheet/2016/2016-07-04.csv",
+     "data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_07_04_floorsheet.csv"
+    ]
+   },
+   "day_context": "all other 104 NMB contracts traded ~789-800; single print ~26% below range; same broker pair 49<->58 as 2015-11-29 (crossed direction)",
+   "decision": "RETAIN_DAILY_BAR_LOW",
+   "decision_basis": "trade_scope_exclusion",
+   "reasoning": "Identical pattern: floorsheet qty 21718 and amount sum 17094639 match official daily bar volume/turnover (srijan reports turnover 17094640, 1-NPR rounding); official low 789.0 stands. Same broker pair recurring across the two dates is consistent with a repeated negotiated/off-OHLC-scope dealing pattern rather than random corruption.",
+   "open_items": "same as above"
+  }
+ ],
+ "global_check": "p226_ohlcv_reconciliation.csv flags ONLY these two 'low' mismatches across all symbols/years between floorsheet-reconstructed and verified OHLCV - the phenomenon is isolated, not systemic floorsheet noise",
+ "conclusion": "Both discrepancies resolved as OHLC-scope exclusions: canonical daily low remains 404.0 (2015-11-29) and 789.0 (2016-07-04). Floorsheet-derived lows of 274.0/587.0 are real reported contracts outside exchange OHLC scope; they must not be used to 'correct' the daily bar, and the daily bar must not be used to delete the contract records (they remain valid floorsheet evidence for volume/turnover)."
+}
