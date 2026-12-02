@@ -120,3 +120,30 @@ Existing artifacts reused and audited — **no competing correction pipeline**,
   reconstructed membership evidence (Agent-3 dependency).
 - Official index feed authentication (Salter token) for T01/T02 upgrade.
 - Pre-2021 floorsheet completeness verification for turnover lower bounds.
+
+## Certification update (M22–M26 assignment)
+
+- **T01 reconciled**: 82 unique chunk payloads persisted (34 tail + 48
+  gap-targeted new downloads; run-2 gap-month calls were largely cache
+  hits). Every payload binds url/retrieved_utc/bytes/sha256. Records:
+  17 new (2026-11-30 tail), 0 incremental second run.
+- **T02 index certification**: 41,403 view records → 40,873
+  GEOMETRY_OK, 160 SEMANTIC_CLOSE_OUTSIDE_RANGE (close outside
+  independently-rounded published band — flagged, preserved), 370
+  GEOMETRY_VIOLATION (open/low-high inconsistencies >0.1%), 0 reject.
+  3 cross-source conflicts preserved with both values.
+- **T03 manifest v1**: 2,795 per-file SHA-256 entries (no directory
+  placeholders), deterministic order, aggregate hash
+  `6bfdf6d8…`; missing_local=[].
+- **T04 features**: sector returns now computed on the full view session
+  calendar (no missing-session compression); valid_* flags per horizon.
+- **T05 health v2**: 2,721 rows; every component carries
+  availability + confidence; missing = UNAVAILABLE, never neutral.
+- **T06 rotation**: 29,488 sector-date classifications
+  (LEADING 5,665 / IMPROVING 4,027 / NEUTRAL 12,120 / WEAKENING 4,204 /
+  LAGGING 3,472); 4 benchmark indices excluded.
+- **T08 gap classes**: 365 pairs → 127 PRE_INCEPTION, 67
+  METHODOLOGY_DISCONTINUITY_CLUSTER_2016, 171
+  UNRESOLVED_MULTI_SOURCE_ABSENT.
+- **T07**: still no effective-dated sector source; Agent-3 P170 gives
+  instrument_class not sector.

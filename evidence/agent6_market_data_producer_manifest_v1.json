@@ -64,7 +64,9 @@
  },
  "validation": {
   "view_rows": "see research_view",
-  "geometry_or_session_issues": {},
+  "geometry_or_session_issues": {
+   "non_session_date": 59
+  },
   "sector_inception_dates": {
    "Banking SubIndex": "2015-01-01",
    "Development Bank Index": "2015-01-01",
@@ -84,7 +86,7 @@
    "Sensitive Index": "2015-01-01",
    "Trading Index": "2015-01-01"
   },
-  "acquired_records_integrated": 1698
+  "acquired_records_integrated": 2217
  },
  "eligibility_restrictions": [
   "research view is REVIEW-ONLY \u2014 not canonical, not admitted",

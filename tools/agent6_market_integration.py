@@ -155,23 +155,29 @@ def sector_features(view):
             for d in s.index:
                 pass  # filled below via merge
         # store as columns in a frame
-    # simpler: build long-format feature records per (date, sector)
+    # T04: reindex every sector onto the FULL session calendar of the view
+    # before shifting — prevents missing-session compression. A return is
+    # only emitted when BOTH endpoints exist on the calendar.
+    cal = piv.index
     out_rows = []
     for sec in sectors:
-        s = piv[sec].dropna()
-        nse = nepse.reindex(s.index)
-        base = {"sector": sec}
-        data = {"date": s.index}
+        s = piv[sec].reindex(cal)
+        nse = nepse.reindex(cal)
+        data = {"date": cal}
         for label, k in periods.items():
-            data[f"ret_{label}"] = (s / s.shift(k) - 1)
-            data[f"rs_{label}"] = data[f"ret_{label}"] - (nse / nse.shift(k) - 1)
+            ret = s / s.shift(k) - 1
+            nret = nse / nse.shift(k) - 1
+            data[f"ret_{label}"] = ret
+            data[f"rs_{label}"] = ret - nret
+            data[f"valid_{label}"] = ret.notna() & nret.notna()
         fdf = pd.DataFrame(data)
         fdf["sector"] = sec
         out_rows.append(fdf)
     feat = pd.concat(out_rows, ignore_index=True)
+    # null out returns where endpoints missing (reindex already NaN;
+    # valid_* flags carry eligibility)
     feat_out = EV / f"agent6_sector_features_pointintime_{STAMP}.csv"
-    feat.to_csv(feat_out, index=False,
-                float_format="%.10f")
+    feat.to_csv(feat_out, index=False, float_format="%.10f")
     return feat_out, len(feat)
 
 
@@ -190,10 +196,15 @@ def nh_nl_52w():
     nh = {d: 0 for d in all_dates}
     nl = {d: 0 for d in all_dates}
     counted = {d: 0 for d in all_dates}
+    nh_full = {d: 0 for d in all_dates}
+    nl_full = {d: 0 for d in all_dates}
+    full_counted = {d: 0 for d in all_dates}
     for sym, parts in closes.items():
         s = pd.concat(parts).sort_index()
         roll_max = s.rolling(252, min_periods=60).max()
         roll_min = s.rolling(252, min_periods=60).min()
+        obs252 = s.rolling(252, min_periods=1).count()
+        full_win = obs252 >= 200  # ~full 52w window vs partial early-window
         is_nh = s >= roll_max
         is_nl = s <= roll_min
         for d in s.index:
@@ -203,17 +214,24 @@ def nh_nl_52w():
                     nh[d] += 1
                 if is_nl.get(d, False):
                     nl[d] += 1
+                if full_win.get(d, False):
+                    nh_full[d] += (1 if is_nh.get(d, False) else 0)
+                    nl_full[d] += (1 if is_nl.get(d, False) else 0)
+                    full_counted[d] += 1
     out = EV / f"agent6_52w_new_highs_lows_{STAMP}.csv"
     with open(out, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["date", "symbols_with_close", "new_high_52w",
-                    "new_low_52w", "basis"])
+                    "new_low_52w", "symbols_full_window", "new_high_52w_full",
+                    "new_low_52w_full", "basis"])
         for d in all_dates:
             if d < SCOPE:
                 continue
-            w.writerow([d, counted[d], nh[d], nl[d],
-                        "verified OHLCV close >= rolling-252d max/min "
-                        "(min_periods=60); raw basis"])
+            w.writerow([d, counted[d], nh[d], nl[d], full_counted[d],
+                        nh_full[d], nl_full[d],
+                        "verified OHLCV close vs rolling-252d max/min; "
+                        "full_window = >=200 obs in window (partial "
+                        "early-window counts reported separately)"])
     return out, sum(1 for d in all_dates if d >= SCOPE)
 
 
