@@ -117,3 +117,69 @@ repo (anonymous token flow only).
   incremental skip relies on staged-file coverage check.
 - Live snapshot delay unknown — labelled, never claimed real-time.
 - Floorsheet O/C intentionally absent pending Agent-7 acceptance.
+
+---
+
+# P320 — Acceptance Hardening (2026-12-02, baseline b8d0304b)
+
+## H34–H48 resolution matrix
+
+| H | Defect | Resolution | Evidence |
+|---|---|---|---|
+| H34 | Raw bytes not preserved exactly | `store_raw` now takes exact `bytes`; P319 JSON-string encoding defect repaired by `repair_encoding_mismatches()` (yonepse 2026-11-27 recovered to manifest sha `9a9fb1c7…`) | `verify` → 0 mismatches |
+| H35 | No per-session/source state | `state.json`: per source-date status OK/FAILED/INVALID_PAYLOAD/NON_TRADING + `retry_queue` | test_failed_session_stays_in_retry_queue |
+| H36 | Checkpoint advanced unconditionally | `advance_contiguous` walks only contiguous satisfied sessions; failed session blocks all later dates | same test: cp ≠ 2026-12-03 |
+| H37 | No retry of missed sessions | `run --incremental` prioritizes `retry_queue` days before window | code + state artifact |
+| H38 | Floats for financials | All OHLCV/turnover emitted as canonical Decimal strings; NaN/Inf/invalid rejected (`_num`, `is_finite`) | TestNumericStrictness |
+| H39 | Non-integral qty accepted | `_qty` integral-nonneg gate; tape aggregation excludes non-integral qty from volume (counts `nonintegral_qty`) | TestTapeAggregation |
+| H40 | No txn arithmetic check | tape validates `amount ≈ qty*rate` (±0.01), counts `arith_mismatch` | test_arithmetic_mismatch_counted |
+| H41 | Contract duplicates inflate | contractId dedup before aggregation; `dup_contracts` counted, volume/turnover cannot inflate (provisional pending Agent-5 canonical module) | test_duplicate_contract_not_inflated |
+| H42 | Conflicting dups silently dropped | identical → `IDENTICAL_DUPLICATE` skip; differing → BOTH retained + `CONFLICTING_DUPLICATE_QUARANTINED` | test_duplicate_key_rejected |
+| H43 | Reconcile compared 5 fields only | now OHLCV+turnover+txn_count; missing-vs-present is `partial_field_coverage`, never a conflict; source bytes hash-verified first; per-row evidence binding | reconcile 2026-11-27 |
+| H44 | Non-atomic writes | `_atomic_write` tmp+fsync+os.replace everywhere; orphan `.tmp*` ignored by verify | test_orphan_tmp_does_not_corrupt |
+| H45 | No concurrency guard | `fcntl` exclusive `.ingest.lock` around run_day | code |
+| H46 | Dry-run mutated state | fully non-mutating: no raw/manifest/checkpoint/freshness/state/candidates/report writes | test_dry_run_writes_nothing |
+| H47 | Failures returned rc=0 | `run`/`--incremental` exit 1 when any required source fails; `verify` exits 1 on mismatch | CLI |
+| H48 | HTTP status/schema unchecked | curl `-w %{http_code}`; non-2xx rejected; per-source schema validation (official `content[]` non-empty, floorsheet `transactions[]`, sharesansar `cols`+`rows`); TLS verification kept ON | code |
+
+Plus: `PARTIAL_SESSION` classification, per-security freshness
+(`freshness.json.securities`), prev-session candidate loading for
+`REVIEW_IDENTICAL_ADJACENT`, calendar-driven session class (Sunday
+verified_open works — no weekday logic), floorsheet aggregates kept
+`FLOOR_TAPE_FIELDS_ONLY` separate from OHLCV, `rebuild` reproduces
+reports from preserved bytes with zero network, `bundle` exports a
+`nepse-release-manifest/2`-compatible staging package
+(`admitted_records=0`, `release_gate_required=true`,
+`self_activation=FORBIDDEN`).
+
+## T03 producer–consumer evidence (2026-12-02)
+
+- **Rebuild (zero network)**: `rebuild --date 2026-11-27` → hash repair
+  + 706 candidate rows reproduced, `CONFIRMED_TRADING`.
+- **Verify**: `verify` → `{"mismatches": [], "verified": true}` across
+  entire raw store.
+- **Reconcile**: 353 pairs — 278 `partial_field_coverage` (all common
+  fields agree; `txn_count` absent on G_PUBLISHED), 0 conflicts,
+  75 single-source, `source_bytes_verified=true`.
+- **Bundle**: `staging_bundle_2026-11-27.json` sha256 `3799c041…`,
+  `admitted_records=0`.
+- **Unauthorized admission**: `tools/release_gate.py apply` →
+  `admitted=0`, `BLOCKED_APPROVAL` (`request_sha256_mismatch` without
+  valid approval).
+- **Agent-9 scheduler**: no Agent-9 branch/module exists in repo —
+  scheduler contract is `run --incremental` CLI (documented); Agent-8
+  `agent8/canonical-release@72d0adbe` already consumes
+  `nepse-release-manifest/2` bundles (evidence
+  `agent9_manifest_v2_integration_2026-12-02o.json`, dry-run OK,
+  6 rejection cases enforced). Cross-repo consumer run =
+  BLOCKED_EXTERNAL (scanner-pro checkout not present).
+- **Agent-5 contract dedup**: canonical module not delivered (Agent-7
+  t06 evidence: 4,443 FAIL_TXN_GT_UNIQUE unresolved pending Agent-5);
+  producer implements provisional contractId dedup flagged as such.
+- **Newer sessions**: none — 2026-11-27 is latest certified open
+  session; zero re-downloads performed for reproduction.
+
+## Tests
+
+`test_continuous_ingest` — 29 tests (15 original + 14 P320 acceptance).
+All fixture-based; no network in CI.

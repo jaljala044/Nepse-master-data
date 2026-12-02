@@ -188,31 +188,78 @@ def _raw_path(source, day):
     return RAW / source / f"{day}.json"
 
 
-def store_raw(source, day, payload_obj, meta):
-    """Persist raw response once; verify hash on re-run. Returns
-    (path, sha256, bytes, skipped_existing)."""
+def _atomic_write(path, data: bytes):
+    """Interruption-safe write: tmp file + fsync + os.replace."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + f".tmp{os.getpid()}")
+    with open(tmp, "wb") as f:
+        f.write(data)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, path)
+
+
+def _lock():
+    """Advisory exclusive lock preventing concurrent ingestion."""
+    import fcntl  # noqa: PLC0415
+    _paths()
+    fh = open(STG / ".ingest.lock", "a+")
+    fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+    return fh
+
+
+def store_raw(source, day, body: bytes, meta):
+    """Persist EXACT original response bytes once; verify hash on
+    re-run; preserve revisions. Returns (path, sha256, skipped)."""
     _paths()
     p = _raw_path(source, day)
     p.parent.mkdir(parents=True, exist_ok=True)
-    body = json.dumps(payload_obj, sort_keys=True, default=str).encode()
     digest = sha256_bytes(body)
     if p.exists() and p.stat().st_size > 0:
         existing = p.read_bytes()
         if sha256_bytes(existing) != digest:
-            # Source republished a different payload for the same date —
-            # preserve both: write a revision-suffixed copy.
             rev = 1
             while (RAW / source / f"{day}.r{rev}.json").exists():
                 rev += 1
             p2 = RAW / source / f"{day}.r{rev}.json"
-            p2.write_bytes(body)
+            _atomic_write(p2, body)
             _append_manifest(source, day, p2, digest, meta,
                              status="REVISION_OBSERVED")
-            return p2, digest, len(body), False
-        return p, digest, len(body), True
-    p.write_bytes(body)
+            return p2, digest, False
+        return p, digest, True
+    _atomic_write(p, body)
     _append_manifest(source, day, p, digest, meta)
-    return p, digest, len(body), False
+    return p, digest, False
+
+
+def verify_stored(source=None, day=None):
+    """Re-hash every raw file against manifest expectations.
+    Returns list of mismatches (empty = all verified)."""
+    mismatches = []
+    files = []
+    if source:
+        base = RAW / source
+        files = sorted(base.glob(f"{day}*.json")) if day else \
+            sorted(base.glob("*.json"))
+    else:
+        files = sorted(RAW.glob("*/*.json")) if RAW.exists() else []
+    for p in files:
+        actual = sha256_bytes(p.read_bytes())
+        # find manifest record for this file
+        mf = STG / "manifest.jsonl"
+        expected = None
+        if mf.exists():
+            for line in mf.read_text().splitlines():
+                try:
+                    rec = json.loads(line)
+                except Exception:  # noqa: BLE001
+                    continue
+                if rec.get("file") == str(p):
+                    expected = rec.get("sha256")
+        if expected is not None and expected != actual:
+            mismatches.append({"file": str(p), "expected": expected,
+                               "actual": actual})
+    return mismatches
 
 
 def _append_manifest(source, day, path, digest, meta, status="OK"):
@@ -327,28 +374,18 @@ def fetch_nepse_today_price(day):
     payload, err = _retry(_do, "nepse_official_today_price", day)
     if err:
         return None, {"error": err, "status": "PROVIDER_OUTAGE"}
-    body, digest, nbytes = None, None, None
-    try:
-        body = json.dumps(payload, sort_keys=True, default=str).encode()
-        digest = sha256_bytes(body)
-        nbytes = len(body)
-    except Exception as e:  # noqa: BLE001
-        return None, {"error": f"serialize:{e}", "status": "PROVIDER_OUTAGE"}
-    # payload shape: dict with a list under a data/results key
-    rows = []
-    if isinstance(payload, dict):
-        for k in ("data", "result", "results", "content", "records"):
-            v = payload.get(k)
-            if isinstance(v, list):
-                rows = v
-                break
-        if not rows and isinstance(payload.get("data"), dict):
-            for k, v in payload["data"].items():
-                if isinstance(v, list):
-                    rows = v
-                    break
-    elif isinstance(payload, list):
-        rows = payload
+    # schema validation: dict with 'content' list of row dicts
+    if not isinstance(payload, dict) or \
+            not isinstance(payload.get("content"), list):
+        return None, {"error": "schema: expected dict.content[]",
+                      "status": "INVALID_PAYLOAD"}
+    rows = payload["content"]
+    if not rows:
+        return None, {"error": "schema: empty content[] for open "
+                      "session", "status": "INVALID_PAYLOAD"}
+    body = json.dumps(payload, sort_keys=True, default=str).encode()
+    digest = sha256_bytes(body)
+    nbytes = len(body)
     meta = {"status": "OK", "http_payload_keys":
             sorted(payload.keys()) if isinstance(payload, dict) else [],
             "raw_rows": len(rows)}
@@ -361,7 +398,7 @@ def fetch_nepse_today_price(day):
         rec["trading_date"] = day
         rec["retrieved_at"] = now_utc()
         recs.append(rec)
-    return {"records": recs, "payload": payload,
+    return {"records": recs, "raw_bytes": body,
             "sha256": digest, "bytes": nbytes,
             "payload_keys": meta["http_payload_keys"],
             "raw_rows": len(rows)}, meta
@@ -370,18 +407,27 @@ def fetch_nepse_today_price(day):
 def http_get_bytes(url, timeout=REQUEST_TIMEOUT):
     """GET via curl — system trust store works where urllib's certifi
     chain fails on hosts behind a TLS-intercepting agent (documented in
-    official_nepse_source_probe / daily_collection)."""
+    official_nepse_source_probe / daily_collection). TLS verification
+    stays ON (no -k). Returns (http_status, body_bytes); raises on
+    transport failure. Caller must reject non-2xx."""
     import subprocess  # noqa: PLC0415
     proc = subprocess.run(
         ["curl", "-gsSL", "--retry", "2",
          "--connect-timeout", str(min(timeout, 20)),
-         "-m", str(timeout), "-A", UA["User-Agent"], url],
+         "-m", str(timeout), "-A", UA["User-Agent"],
+         "-w", "\n%{http_code}", url],
         capture_output=True, timeout=timeout + 15)
     if proc.returncode != 0:
         raise RuntimeError(
             f"curl rc={proc.returncode} "
             f"{proc.stderr.decode(errors='replace')[:200]}")
-    return proc.stdout
+    out = proc.stdout
+    body, _, code = out.rpartition(b"\n")
+    try:
+        status = int(code.strip())
+    except ValueError:
+        status = 0
+    return status, body
 
 
 def fetch_sharesansar_symbol(sym, timeout=REQUEST_TIMEOUT):
@@ -389,7 +435,10 @@ def fetch_sharesansar_symbol(sym, timeout=REQUEST_TIMEOUT):
     url = ("https://omitnomis.github.io/ShareSansarScraper/api/"
            f"history/{sym}.json")
     def _do():
-        return http_get_bytes(url, timeout=timeout)
+        status, body = http_get_bytes(url, timeout=timeout)
+        if not (200 <= status < 300):
+            raise RuntimeError(f"HTTP {status}")
+        return body
     body, err = _retry(lambda: _do(), "sharesansar_history", sym)
     if err:
         return None, {"error": err, "status": "PROVIDER_OUTAGE"}
@@ -446,7 +495,7 @@ def fetch_sharesansar_day(day, symbols=None, limit=None):
         p = RAW / "sharesansar_history" / f"{sym}.json"
         _paths()
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_bytes(body)
+        _atomic_write(p, body)
         digest = sha256_bytes(body)
         _append_manifest("sharesansar_history", day, p, digest,
                          {"symbol": sym})
@@ -464,7 +513,13 @@ def fetch_yonepse_floorsheet(day):
     url = ("https://raw.githubusercontent.com/Shubhamnpk/yonepse/"
            f"main/data/floor_sheet/daily/{day}.json")
     def _do():
-        return http_get_bytes(url, timeout=REQUEST_TIMEOUT)
+        status, body = http_get_bytes(url, timeout=REQUEST_TIMEOUT)
+        if not (200 <= status < 300):
+            raise RuntimeError(f"HTTP {status}")
+        if len(body) < 100:
+            raise RuntimeError(f"suspiciously small payload "
+                               f"({len(body)}B)")
+        return body
     body, err = _retry(lambda: _do(), "yonepse_floorsheet", day)
     if err:
         return None, {"error": err, "status": "PROVIDER_OUTAGE"}
@@ -476,24 +531,56 @@ def fetch_yonepse_floorsheet(day):
     # rate,amount,time), not OHLCV bars. We do NOT reconstruct candles
     # here (Agent-7 owns chronology); we emit order-independent tape
     # aggregates H/L/V/T/txn_count only, flagged FLOOR_TAPE_FIELDS_ONLY.
-    txns = payload.get("transactions") if isinstance(payload, dict) \
-        else None
-    if not isinstance(txns, list):
+    recs, tst = aggregate_floorsheet_tape(payload, day)
+    if recs is None:
         return {"records": [], "raw_bytes": body,
                 "tape_symbols": 0}, {
             "status": "OK", "bytes": len(body), "rows": 0,
             "note": "non-tape payload shape",
             "sha256": sha256_bytes(body)}
+    return {"records": recs, "raw_bytes": body,
+            "tape_symbols": tst["symbols"],
+            "tape_transactions": tst["transactions"],
+            **{k: tst[k] for k in ("dup_contracts", "nonintegral_qty",
+                                   "arith_mismatch")}}, {
+        "status": "OK", "bytes": len(body), "rows": len(recs),
+        "tape_transactions": tst["transactions"],
+        "dup_contracts": tst["dup_contracts"],
+        "nonintegral_qty": tst["nonintegral_qty"],
+        "arith_mismatch": tst["arith_mismatch"],
+        "sha256": sha256_bytes(body)}
+
+
+def aggregate_floorsheet_tape(payload, day):
+    """Contract-deduplicated tape aggregation -> per-symbol
+    order-independent H/L/V/T/txn_count. Returns (recs, stats) or
+    (None, {}) for non-tape payloads. Dedup key = contractId
+    (provisional pending Agent-5 canonical contract-dedup module)."""
+    txns = payload.get("transactions") if isinstance(payload, dict) \
+        else None
+    if not isinstance(txns, list):
+        return None, {}
     cols = payload.get("columns") or []
     idx = {c: i for i, c in enumerate(cols)}
     i_sid = idx.get("stockId")
     i_qty = idx.get("qty")
     i_rate = idx.get("rate")
     i_amt = idx.get("amount")
+    i_cid = idx.get("contractId")
     agg = {}
+    seen_contracts = set()
+    dup_contracts = 0
+    nonintegral_qty = 0
+    arith_mismatch = 0
     for t in txns:
         if not isinstance(t, (list, tuple)) or i_sid is None:
             continue
+        cid = t[i_cid] if i_cid is not None and i_cid < len(t) else None
+        if cid is not None:
+            if cid in seen_contracts:
+                dup_contracts += 1
+                continue
+            seen_contracts.add(cid)
         try:
             sid = str(t[i_sid])
             qty = dec(t[i_qty]) if i_qty is not None else None
@@ -501,16 +588,25 @@ def fetch_yonepse_floorsheet(day):
             amt = dec(t[i_amt]) if i_amt is not None else None
         except (IndexError, TypeError):
             continue
+        if qty is not None and rate is not None and \
+                amt is not None and qty.is_finite() and \
+                rate.is_finite() and amt.is_finite():
+            if abs(amt - qty * rate) > Decimal("0.01"):
+                arith_mismatch += 1
+        qty_ok = qty is not None and qty.is_finite() and \
+            qty == qty.to_integral_value() and qty >= 0
+        if qty is not None and not qty_ok:
+            nonintegral_qty += 1
         a = agg.setdefault(sid, {"volume": Decimal(0),
                                  "turnover": Decimal(0),
                                  "txn_count": 0, "high": None,
                                  "low": None})
-        if qty is not None:
+        if qty_ok:
             a["volume"] += qty
-        if amt is not None:
+        if amt is not None and amt.is_finite() and amt >= 0:
             a["turnover"] += amt
         a["txn_count"] += 1
-        if rate is not None:
+        if rate is not None and rate.is_finite():
             a["high"] = rate if a["high"] is None else max(a["high"], rate)
             a["low"] = rate if a["low"] is None else min(a["low"], rate)
     sm = load_security_master()
@@ -524,18 +620,17 @@ def fetch_yonepse_floorsheet(day):
             "trading_date": day, "retrieved_at": now_utc(),
             "symbol": id2sym.get(sid, f"SID:{sid}"),
             "security_id": sid,
-            "open": None, "high": float(a["high"]) if a["high"] is not None else None,
-            "low": float(a["low"]) if a["low"] is not None else None,
-            "close": None, "volume": float(a["volume"]),
-            "turnover": float(a["turnover"]),
+            "open": None,
+            "high": canon(a["high"]) if a["high"] is not None else None,
+            "low": canon(a["low"]) if a["low"] is not None else None,
+            "close": None, "volume": canon(a["volume"]),
+            "turnover": canon(a["turnover"]),
             "txn_count": a["txn_count"],
             "tape_fields_only": True})
-    return {"records": recs, "raw_bytes": body,
-            "tape_symbols": len(agg),
-            "tape_transactions": len(txns)}, {
-        "status": "OK", "bytes": len(body), "rows": len(recs),
-        "tape_transactions": len(txns),
-        "sha256": sha256_bytes(body)}
+    return recs, {"symbols": len(agg), "transactions": len(txns),
+                  "dup_contracts": dup_contracts,
+                  "nonintegral_qty": nonintegral_qty,
+                  "arith_mismatch": arith_mismatch}
 
 
 def fetch_live_snapshot():
@@ -605,19 +700,51 @@ def run_live():
 
 # ---------------- normalization + validation ----------------
 
+_PRICE_FIELDS = ("open", "high", "low", "close", "prev_close")
+_QTY_FIELDS = ("volume", "turnover")
+
+
 def _num(x):
+    """Decimal-validated finite number -> canonical decimal string.
+    Rejects NaN/Infinity/invalid; returns None when absent."""
+    if x is None or x == "":
+        return None
     d = dec(x)
-    return float(d) if d is not None else None
+    if d is None or not d.is_finite():
+        return None
+    return canon(d)
 
 
-def normalize_records(source, raw_items, day, prev_bars=None):
-    """Convert adapter records to canonical candidate rows and attach
-    quarantine flags. `prev_bars` maps symbol -> prior-session OHLC
-    tuple for identical-adjacent-bar detection. Returns (rows, flags)."""
+def _qty(x):
+    """Integral nonnegative quantity -> int; else None."""
+    v = _num(x)
+    if v is None:
+        return None
+    d = Decimal(v)
+    if d != d.to_integral_value() or d < 0:
+        return None
+    return int(d)
+
+
+def _vals_equal(a, b):
+    da, db = dec(a), dec(b)
+    return da is not None and db is not None and da == db
+
+
+def normalize_records(source, raw_items, day, prev_bars=None,
+                      evidence=None):
+    """Convert adapter records to canonical candidate rows.
+
+    Financial fields are canonical Decimal strings (never floats).
+    Duplicate (symbol,date) keys are ALL retained: identical values ->
+    IDENTICAL_DUPLICATE (skipped), differing values ->
+    CONFLICTING_DUPLICATE_QUARANTINED on both. `prev_bars` maps
+    (source,symbol) or symbol -> prior OHLC tuple for adjacent-repeat
+    review flags. `evidence` binds each row to {file, sha256}.
+    Returns (rows, flag_counts)."""
     rows, flags = [], {}
-    seen = set()
+    by_key = {}
     prev_by_sym = dict(prev_bars or {})
-    # sort for deterministic adjacent-bar comparison
     items = sorted(raw_items, key=lambda r: str(
         r.get("symbol") or r.get("Symbol") or ""))
     for it in items:
@@ -626,80 +753,123 @@ def normalize_records(source, raw_items, day, prev_bars=None):
         sym = str(_first_key(it, _OHLC_KEYS["symbol"]) or "").upper()
         if not sym:
             continue
-        key = (sym, day)
-        if key in seen:
-            flags["DUPLICATE_KEY"] = flags.get("DUPLICATE_KEY", 0) + 1
-            continue
-        seen.add(key)
+        vals = {f: _num(_first_key(it, _OHLC_KEYS[f]))
+                for f in _PRICE_FIELDS + _QTY_FIELDS}
+        vals["txn_count"] = _first_key(it, _OHLC_KEYS["txn_count"])
+        vals["volume"] = _qty(_first_key(it, _OHLC_KEYS["volume"])) \
+            if vals["volume"] is not None else None
+        # volume must be integral; turnover may be fractional -> keep
+        # canonical decimal but flag non-integral volume upstream
+        vraw = _first_key(it, _OHLC_KEYS["volume"])
+        dv = dec(vraw) if vraw is not None else None
+        nonintegral_vol = dv is not None and dv.is_finite() and \
+            dv != dv.to_integral_value()
         row = {
             "symbol": sym, "trading_date": day,
             "source": source, "lineage": LINEAGE.get(source, "?"),
-            "open": _num(_first_key(it, _OHLC_KEYS["open"])),
-            "high": _num(_first_key(it, _OHLC_KEYS["high"])),
-            "low": _num(_first_key(it, _OHLC_KEYS["low"])),
-            "close": _num(_first_key(it, _OHLC_KEYS["close"])),
-            "volume": _num(_first_key(it, _OHLC_KEYS["volume"])),
-            "turnover": _num(_first_key(it, _OHLC_KEYS["turnover"])),
-            "txn_count": _first_key(it, _OHLC_KEYS["txn_count"]),
-            "prev_close": _num(_first_key(it, _OHLC_KEYS["prev_close"])),
+            "open": vals["open"], "high": vals["high"],
+            "low": vals["low"], "close": vals["close"],
+            "volume": vals["volume"], "turnover": vals["turnover"],
+            "txn_count": vals["txn_count"],
+            "prev_close": vals["prev_close"],
             "security_id": str(_first_key(
                 it, _OHLC_KEYS["security_id"]) or ""),
             "exchange_ts": _first_key(it, _OHLC_KEYS["exchange_ts"]),
+            "evidence": evidence or (
+                {"srcfile": it.get("_srcfile")} if it.get("_srcfile")
+                else {}),
+            "obs_class": "COMPLETED_SESSION",
             "trading_status": "MISSING_EVIDENCE",
             "flags": [],
         }
-        # T08 quarantine detection — evidence review, not auto-reject
-        o, h, l, c = (row[k] for k in ("open", "high", "low", "close"))
-        if o is not None and h is not None and l is not None and \
-                c is not None:
-            if not (l <= min(o, c) and h >= max(o, c)):
-                row["flags"].append("INVALID_GEOMETRY")
-                flags["INVALID_GEOMETRY"] = \
-                    flags.get("INVALID_GEOMETRY", 0) + 1
-            for k in ("open", "high", "low", "close"):
-                if row[k] is not None and row[k] <= 0:
-                    row["flags"].append("NONPOSITIVE_PRICE")
-                    flags["NONPOSITIVE_PRICE"] = \
-                        flags.get("NONPOSITIVE_PRICE", 0) + 1
-                    break
-        if row["volume"] is not None:
-            if row["volume"] < 0:
-                row["flags"].append("NEGATIVE_VOLUME")
-            elif row["volume"] != int(row["volume"]):
-                row["flags"].append("NONINTEGRAL_VOLUME")
-        prev = prev_by_sym.get(sym)
-        if prev is not None and all(v is not None for v in (o, h, l, c)):
-            if (o, h, l, c) == prev:
-                row["flags"].append("REVIEW_IDENTICAL_ADJACENT")
-                flags["REVIEW_IDENTICAL_ADJACENT"] = \
-                    flags.get("REVIEW_IDENTICAL_ADJACENT", 0) + 1
         if it.get("tape_fields_only"):
             row["flags"].append("FLOOR_TAPE_FIELDS_ONLY")
-        if any(f.startswith(("INVALID", "NONPOSITIVE", "NEGATIVE",
-                             "NONINTEGRAL")) for f in row["flags"]):
-            row["trading_status"] = "QUARANTINED"
-        elif row["close"] is not None or row["volume"]:
-            row["trading_status"] = "TRADED"
-        prev_by_sym[sym] = (o, h, l, c)
+        # ---- validation / quarantine flags (review, not auto-reject)
+        o, h, l, c = (dec(vals[k]) for k in
+                      ("open", "high", "low", "close"))
+        prices = [dec(vals[k]) for k in _PRICE_FIELDS]
+        if any(p is not None and p <= 0 for p in prices):
+            row["flags"].append("NONPOSITIVE_PRICE")
+            flags["NONPOSITIVE_PRICE"] = \
+                flags.get("NONPOSITIVE_PRICE", 0) + 1
+        if o is not None and h is not None and l is not None and \
+                c is not None and not (l <= min(o, c) and
+                                       h >= max(o, c)):
+            row["flags"].append("INVALID_GEOMETRY")
+            flags["INVALID_GEOMETRY"] = \
+                flags.get("INVALID_GEOMETRY", 0) + 1
+        if row["volume"] is not None and row["volume"] < 0:
+            row["flags"].append("NEGATIVE_VOLUME")
+            flags["NEGATIVE_VOLUME"] = flags.get("NEGATIVE_VOLUME", 0) + 1
+        elif nonintegral_vol:
+            row["flags"].append("NONINTEGRAL_VOLUME")
+            flags["NONINTEGRAL_VOLUME"] = \
+                flags.get("NONINTEGRAL_VOLUME", 0) + 1
+        # ---- duplicate key handling: preserve conflicts
+        key = (sym, day)
+        prior = by_key.get(key)
+        if prior is not None:
+            same = all(_vals_equal(vals[f], prior["_vals"][f])
+                       for f in _PRICE_FIELDS + _QTY_FIELDS) and \
+                vals["txn_count"] == prior["_vals"]["txn_count"]
+            if same:
+                flags["IDENTICAL_DUPLICATE"] = \
+                    flags.get("IDENTICAL_DUPLICATE", 0) + 1
+                continue  # drop exact duplicate
+            row["flags"].append("CONFLICTING_DUPLICATE_QUARANTINED")
+            prior["flags"].append("CONFLICTING_DUPLICATE_QUARANTINED")
+            flags["CONFLICTING_DUPLICATE"] = \
+                flags.get("CONFLICTING_DUPLICATE", 0) + 1
+        # ---- adjacent identical-bar review (never auto-reject)
+        prev = prev_by_sym.get((source, sym)) or prev_by_sym.get(sym)
+        cur_ohlc = tuple(dec(vals[k]) for k in
+                         ("open", "high", "low", "close"))
+        if prev is not None and all(v is not None for v in cur_ohlc) \
+                and all(v is not None for v in prev) \
+                and cur_ohlc == tuple(prev):
+            row["flags"].append("REVIEW_IDENTICAL_ADJACENT")
+            flags["REVIEW_IDENTICAL_ADJACENT"] = \
+                flags.get("REVIEW_IDENTICAL_ADJACENT", 0) + 1
+        hard = {"INVALID_GEOMETRY", "NONPOSITIVE_PRICE",
+                "NEGATIVE_VOLUME", "NONINTEGRAL_VOLUME",
+                "CONFLICTING_DUPLICATE_QUARANTINED"}
+        row["trading_status"] = "QUARANTINED" if hard & \
+            set(row["flags"]) else (
+            "TRADED" if (vals["close"] is not None or
+                         vals["volume"]) else "MISSING_EVIDENCE")
+        row["_vals"] = vals
+        by_key[key] = row
         rows.append(row)
+    for r in rows:
+        r.pop("_vals", None)
     return rows, flags
 
 
 # ---------------- session completeness (T07) ----------------
 
-def classify_session(day, cal_status, per_source):
-    """per_source: {source: {"status":..., "rows":n}}"""
+def classify_session(day, cal_status, per_source, required=None):
+    """per_source: {source: {"status":..., "rows":n}}.
+    required: sources that must succeed for CONFIRMED_TRADING.
+    Partial required coverage -> PARTIAL_SESSION. Missing data never
+    implies non-trading."""
     if cal_status in OPEN_STATUSES:
-        ok = {s: v for s, v in per_source.items()
-              if v.get("status") == "OK" and v.get("rows", 0) > 0}
-        failed = {s: v for s, v in per_source.items()
-                  if v.get("status") == "PROVIDER_OUTAGE"}
-        if failed and not ok:
+        required = required or list(per_source)
+        if not required:
+            return "MISSING_EVIDENCE"
+        ok = {s for s in required
+              if per_source.get(s, {}).get("status") == "OK"
+              and per_source.get(s, {}).get("rows", 0) > 0}
+        any_ok = any(v.get("status") == "OK" and v.get("rows", 0) > 0
+                     for v in per_source.values())
+        failed_statuses = ("PROVIDER_OUTAGE", "INVALID_PAYLOAD",
+                           "FAILED")
+        if len(ok) == len(required):
+            return "CONFIRMED_TRADING"
+        if ok or any_ok:
+            return "PARTIAL_SESSION"
+        if all(v.get("status") in failed_statuses
+               for v in per_source.values()):
             return "PROVIDER_OUTAGE"
-        if ok:
-            total = sum(v.get("rows", 0) for v in ok.values())
-            return "CONFIRMED_TRADING" if total > 0 else \
-                "MISSING_EVIDENCE"
         return "MISSING_EVIDENCE"
     if cal_status.startswith("verified_closed") or \
             cal_status == "VERIFIED_CLOSED":
@@ -709,98 +879,274 @@ def classify_session(day, cal_status, per_source):
 
 # ---------------- orchestration ----------------
 
+# ---------------- state + prev-session evidence ----------------
+
+def state_path():
+    return STG / "state.json"
+
+
+def load_state():
+    p = state_path()
+    if p.exists():
+        try:
+            return json.loads(p.read_text())
+        except Exception:  # noqa: BLE001
+            pass
+    return {"sessions": {}, "retry_queue": []}
+
+
+def save_state(st):
+    _paths()
+    _atomic_write(state_path(),
+                  json.dumps(st, indent=1, default=str).encode())
+
+
+def record_session_state(st, day, source, status, sha256=None,
+                         rows=0, error=None):
+    """Per source-date acquisition state; failed/partial sessions stay
+    in retry_queue until contiguous coverage is satisfied."""
+    sess = st["sessions"].setdefault(day, {"sources": {}})
+    sess["sources"][source] = {
+        "status": status, "sha256": sha256, "rows": rows,
+        "error": error, "updated_at": now_utc()}
+    q = st.setdefault("retry_queue", [])
+    key = f"{day}|{source}"
+    if status in ("OK", "NON_TRADING"):
+        if key in q:
+            q.remove(key)
+    elif key not in q:
+        q.append(key)
+
+
+def advance_contiguous(cp, cal, required_sources):
+    """Advance each required source's checkpoint only across CONTIGUOUS
+    satisfied sessions. A failed session blocks all later dates."""
+    st = load_state()
+    for src in required_sources:
+        cur = cp["sources"].get(src, {}).get("last_completed_date")
+        # walk forward from cur (or earliest open session)
+        days = sorted(d for d, (s, _e) in cal.items()
+                      if s in OPEN_STATUSES and
+                      (cur is None or d > cur))
+        last_ok = cur
+        for d in days:
+            ent = st["sessions"].get(d, {}).get("sources", {}) \
+                .get(src, {})
+            if ent.get("status") == "OK" or \
+                    (ent.get("status") == "NON_TRADING"):
+                last_ok = d
+            else:
+                break  # gap: stop at first unsatisfied session
+        if last_ok and last_ok != cur:
+            cp["sources"].setdefault(src, {})
+            cp["sources"][src]["last_completed_date"] = last_ok
+            cp["sources"][src]["updated_at"] = now_utc()
+
+
+def load_prev_bars(day, cal, sources):
+    """Previous certified open session's staged candidate rows ->
+    {(source,symbol): (o,h,l,c)} for adjacent-repeat review."""
+    days = sorted(d for d, (s, _e) in cal.items()
+                  if s in OPEN_STATUSES and d < day)
+    if not days:
+        return {}
+    prev_day = days[-1]
+    p = CAND / f"{prev_day}.json"
+    out = {}
+    if p.exists():
+        try:
+            d = json.loads(p.read_text())
+            for r in d.get("rows", []):
+                key = (r.get("source"), r.get("symbol"))
+                out[key] = tuple(dec(r.get(k)) for k in
+                                 ("open", "high", "low", "close"))
+        except Exception:  # noqa: BLE001
+            pass
+    return out
+
+
+def update_security_freshness(fresh, rows, day):
+    """Per-security freshness: last observed date per symbol."""
+    secs = fresh.setdefault("securities", {})
+    for r in rows:
+        sym = r.get("symbol")
+        if not sym:
+            continue
+        e = secs.setdefault(sym, {"last_date": None,
+                                  "last_source": None})
+        if e["last_date"] is None or day > e["last_date"]:
+            e["last_date"] = day
+            e["last_source"] = r.get("source")
+
+
+REQUIRED_OHLCV = ["nepse_official_today_price", "yonepse_floorsheet"]
+
+
 def run_day(day, cal=None, sources=None, sharesansar_limit=None,
-            dry_run=False):
-    """Acquire all configured sources for one date. Returns report."""
+            dry_run=False, lock=True):
+    """Acquire all configured sources for one date. Returns report.
+    dry_run performs fetches but writes NOTHING (no raw, manifest,
+    checkpoint, freshness, state, candidates or report)."""
     cal = cal if cal is not None else load_calendar()
+    lockfh = _lock() if lock else None
+    try:
+        return _run_day_inner(day, cal, sources, sharesansar_limit,
+                              dry_run)
+    finally:
+        if lockfh is not None:
+            import fcntl  # noqa: PLC0415
+            fcntl.flock(lockfh.fileno(), fcntl.LOCK_UN)
+            lockfh.close()
+
+
+def _run_day_inner(day, cal, sources, sharesansar_limit, dry_run):
     cp = load_checkpoint()
     fresh = load_freshness()
+    st = load_state()
     sm = load_security_master()
     sources = sources or ["nepse_official_today_price",
                           "sharesansar_history", "yonepse_floorsheet"]
+    cal_status = session_status(cal, day)
     report = {"trading_date": day, "retrieved_at": now_utc(),
-              "calendar_status": session_status(cal, day),
+              "calendar_status": cal_status,
+              "dry_run": dry_run,
               "sources": {}, "session_class": None,
-              "admitted_records": 0}
+              "required_failed": [], "admitted_records": 0}
     all_rows = []
+    prev_bars = load_prev_bars(day, cal, sources)
     for src in sources:
         sentry = {"status": "SKIPPED", "rows": 0}
+        src_ok = False
+        src_sha = None
+        src_rows = 0
+        src_err = None
         if src == "nepse_official_today_price":
             res, meta = fetch_nepse_today_price(day)
             if res is None:
                 sentry.update(meta)
-                update_freshness(fresh, src, day, False,
-                                 meta.get("error"))
+                src_err = meta.get("error")
+                if not dry_run:
+                    update_freshness(fresh, src, day, False, src_err)
             else:
-                p, digest, nbytes, skipped = store_raw(
-                    src, day, res["payload"],
-                    {"sha256": res["sha256"],
-                     "bytes": res["bytes"]})
-                rows, fl = normalize_records(src, res["records"], day)
+                if dry_run:
+                    digest, nbytes = res["sha256"], res["bytes"]
+                    skipped = _raw_path(src, day).exists()
+                else:
+                    p, digest, skipped = store_raw(
+                        src, day, res["raw_bytes"],
+                        {"sha256": res["sha256"],
+                         "bytes": res["bytes"]})
+                    nbytes = res["bytes"]
+                ev = {"file": f"raw/{src}/{day}.json",
+                      "sha256": digest}
+                rows, fl = normalize_records(
+                    src, res["records"], day, prev_bars=prev_bars,
+                    evidence=ev)
                 all_rows.extend(rows)
+                src_ok, src_sha, src_rows = True, digest, len(rows)
                 sentry.update({"status": meta["status"],
                                "rows": len(rows),
                                "sha256": digest, "bytes": nbytes,
                                "raw_rows": res["raw_rows"],
                                "quarantine": fl,
                                "already_staged": skipped})
-                update_freshness(fresh, src, day, True, rows=len(rows))
-                if not skipped:
-                    advance_checkpoint(cp, src, day)
+                if not dry_run:
+                    update_freshness(fresh, src, day, True,
+                                     rows=len(rows))
         elif src == "sharesansar_history":
             stats = fetch_sharesansar_day(day,
                                           symbols=sorted(sm) or None,
                                           limit=sharesansar_limit)
             sentry.update(stats)
-            ok = stats["status"] == "OK" or stats["fetched"] > 0
-            update_freshness(fresh, src, day, ok,
-                             None if ok else "all symbols failed")
-            if ok and not dry_run:
-                advance_checkpoint(cp, src, day)
+            src_ok = stats["fetched"] > 0
+            src_err = None if src_ok else "all symbols failed"
+            if not dry_run:
+                update_freshness(fresh, src, day, src_ok, src_err)
+                if src_ok:
+                    src_sha = "see manifest.jsonl"
         elif src == "yonepse_floorsheet":
             res, meta = fetch_yonepse_floorsheet(day)
             if res is None:
                 sentry.update(meta)
-                update_freshness(fresh, src, day, False,
-                                 meta.get("error"))
+                src_err = meta.get("error")
+                if not dry_run:
+                    update_freshness(fresh, src, day, False, src_err)
             else:
-                store_raw(src, day, res["raw_bytes"].decode(
-                    "utf-8", "replace"),
-                    {"sha256": meta["sha256"],
-                     "bytes": meta["bytes"]})
+                if dry_run:
+                    digest, nbytes = meta["sha256"], meta["bytes"]
+                    skipped = _raw_path(src, day).exists()
+                else:
+                    p, digest, skipped = store_raw(
+                        src, day, res["raw_bytes"],
+                        {"sha256": meta["sha256"],
+                         "bytes": meta["bytes"]})
+                    nbytes = meta["bytes"]
+                ev = {"file": f"raw/{src}/{day}.json",
+                      "sha256": digest}
                 rows, fl = normalize_records(
-                    src, res["records"], day)
+                    src, res["records"], day, prev_bars=prev_bars,
+                    evidence=ev)
                 all_rows.extend(rows)
+                src_ok, src_sha, src_rows = True, digest, len(rows)
                 sentry.update({"status": meta["status"],
                                "rows": len(rows),
-                               "sha256": meta["sha256"],
-                               "bytes": meta["bytes"],
-                               "quarantine": fl})
-                update_freshness(fresh, src, day, True,
-                                 rows=len(rows))
-                advance_checkpoint(cp, src, day)
+                               "sha256": digest, "bytes": nbytes,
+                               "tape_transactions":
+                                   res.get("tape_transactions"),
+                               "quarantine": fl,
+                               "already_staged": skipped})
+                if not dry_run:
+                    update_freshness(fresh, src, day, True,
+                                     rows=len(rows))
         report["sources"][src] = sentry
+        # per source-date state (non-dry-run)
+        if not dry_run:
+            if cal_status not in OPEN_STATUSES:
+                st_status = "NON_TRADING"
+            elif src_ok:
+                st_status = "OK"
+            elif sentry.get("status") in ("INVALID_PAYLOAD",):
+                st_status = "INVALID_PAYLOAD"
+            else:
+                st_status = "FAILED"
+            record_session_state(st, day, src, st_status,
+                                 sha256=src_sha, rows=src_rows,
+                                 error=src_err)
+    required = [s for s in sources
+                if s in REQUIRED_OHLCV or s == "nepse_official_today_price"]
     report["session_class"] = classify_session(
-        day, report["calendar_status"], report["sources"])
+        day, cal_status, report["sources"], required=required)
+    for s in required:
+        ent = report["sources"].get(s, {})
+        if cal_status in OPEN_STATUSES and not (
+                ent.get("status") == "OK" and ent.get("rows", 0) > 0):
+            report["required_failed"].append(s)
     if all_rows and not dry_run:
+        _paths()
         CAND.mkdir(parents=True, exist_ok=True)
         out = CAND / f"{day}.json"
-        out.write_text(json.dumps({
+        _atomic_write(out, json.dumps({
             "trading_date": day, "generated_at": now_utc(),
             "rows": all_rows, "admitted_records": 0,
             "note": "review-only staging candidates; release gate "
-                    "required"}, indent=1, default=str))
+                    "required"}, indent=1, default=str).encode())
         report["candidates_file"] = str(out)
         report["candidate_rows"] = len(all_rows)
-    compute_missing_sessions(fresh, cal)
-    _paths()
-    (STG / "freshness.json").write_text(
-        json.dumps(fresh, indent=2, default=str))
+        update_security_freshness(fresh, all_rows, day)
     if not dry_run:
+        compute_missing_sessions(fresh, cal)
+        _paths()
+        _atomic_write(STG / "freshness.json",
+                      json.dumps(fresh, indent=2,
+                                 default=str).encode())
+        save_state(st)
+        advance_contiguous(cp, cal, required)
         save_checkpoint(cp)
         rp = STG / f"report_{day}.json"
-        rp.write_text(json.dumps(report, indent=2, default=str))
+        _atomic_write(rp, json.dumps(report, indent=2,
+                                     default=str).encode())
         report["report_file"] = str(rp)
+        report["retry_queue"] = st["retry_queue"]
     return report
 
 
@@ -818,13 +1164,20 @@ def run_incremental(target=None, cal=None, max_days=10,
     start = min(starts) if starts else \
         (datetime.now(NPT).date() - timedelta(days=30)).isoformat()
     days = open_sessions_between(cal, start, target)[:max_days]
+    # retry queue first: unresolved earlier sessions take priority
+    st = load_state()
+    retry_days = sorted({k.split("|")[0] for k in
+                         st.get("retry_queue", [])
+                         if k.split("|")[0] <= target})
+    ordered = [d for d in retry_days if d not in days] + days
     reports = []
-    for d in days:
-        # skip dates already fully covered by every source checkpoint
+    for d in ordered[:max_days]:
         reports.append(run_day(d, cal=cal,
                                sharesansar_limit=sharesansar_limit))
     return {"window": {"start_exclusive": start, "target": target,
-                       "sessions": days}, "reports": reports,
+                       "sessions": ordered[:max_days],
+                       "retry_queue": st.get("retry_queue", [])},
+            "reports": reports,
             "admitted_records": 0}
 
 
@@ -880,7 +1233,10 @@ def reconcile_day(day, cal=None):
                 except Exception:  # noqa: BLE001
                     rows = []
         groups[lineage] = rows
+    # verify stored bytes against manifest before trusting evidence
+    hash_problems = verify_stored()
     by_pair = {}
+    ev_index = {}
     for lin, rows in groups.items():
         src_name = ("nepse_official_today_price"
                     if lin == "G_OFFICIAL_NEPSE"
@@ -888,34 +1244,203 @@ def reconcile_day(day, cal=None):
         norm, _fl = normalize_records(src_name, rows, day) \
             if rows else ([], {})
         for r in norm:
+            r["lineage"] = lin
             by_pair.setdefault((r["symbol"], day), {})[lin] = r
-    agree = conflict = single = 0
+            ev_index[(r["symbol"], lin)] = r.get("evidence") or {}
+    agree = conflict = single = partial = 0
     conflicts = []
+    cmp_fields = ("open", "high", "low", "close", "volume",
+                  "turnover", "txn_count")
     for (sym, d), obs in sorted(by_pair.items()):
-        vals = {lin: {k: r.get(k) for k in
-                      ("open", "high", "low", "close", "volume")}
+        vals = {lin: {k: r.get(k) for k in cmp_fields}
                 for lin, r in obs.items()}
         lins = list(vals)
         if len(lins) == 1:
             single += 1
             continue
-        same = all(vals[l] == vals[lins[0]] for l in lins[1:])
-        if same:
-            agree += 1
-        else:
+        base = vals[lins[0]]
+        real_conflict = False
+        missing_only = False
+        for l in lins[1:]:
+            for k in cmp_fields:
+                a, b = base.get(k), vals[l].get(k)
+                if a is None and b is None:
+                    continue
+                if a is None or b is None:
+                    missing_only = True  # unavailable != conflict
+                    continue
+                if not _vals_equal(a, b):
+                    real_conflict = True
+        if real_conflict:
             conflict += 1
             conflicts.append({"symbol": sym, "date": d,
                               "observations": vals})
+        elif missing_only:
+            agree += 0  # neither agree nor conflict: partial coverage
+            partial += 1
+        else:
+            agree += 1
     return {"trading_date": day, "calendar_status":
             session_status(cal, day),
             "pairs_compared": len(by_pair), "agree": agree,
             "conflict": conflict, "single_source_only": single,
+            "partial_field_coverage": partial,
             "lineage_note": "G_PUBLISHED includes chukul/srijan/"
                             "sharesansar republication; only "
                             "G_OFFICIAL_NEPSE and G_FLOORSHEET are "
                             "independent of it",
             "conflicts": conflicts[:500],
+            "source_bytes_verified": len(hash_problems) == 0,
+            "hash_mismatches": hash_problems[:50],
+            "evidence_index": {f"{s}|{l}": ev
+                               for (s, l), ev in
+                               list(ev_index.items())[:500]},
             "admitted_records": 0}
+
+
+def repair_encoding_mismatches():
+    """P320 repair: P319 store_raw JSON-encoded string bodies instead
+    of preserving exact bytes. For each manifest-expected hash, try
+    decoding the stored JSON string back to original bytes; if the
+    recovered bytes hash matches the manifest, atomically rewrite.
+    Returns list of repairs."""
+    repairs = []
+    mf = STG / "manifest.jsonl"
+    if not mf.exists():
+        return repairs
+    expected = {}
+    for line in mf.read_text().splitlines():
+        try:
+            rec = json.loads(line)
+        except Exception:  # noqa: BLE001
+            continue
+        expected[rec.get("file")] = rec.get("sha256")
+    for path_s, want in expected.items():
+        p = Path(path_s)
+        if not p.exists() or want is None:
+            continue
+        body = p.read_bytes()
+        if sha256_bytes(body) == want:
+            continue
+        try:
+            text = json.loads(body)
+            if isinstance(text, str):
+                recovered = text.encode("utf-8")
+                if sha256_bytes(recovered) == want:
+                    _atomic_write(p, recovered)
+                    repairs.append({"file": path_s, "repaired": True})
+                    continue
+        except Exception:  # noqa: BLE001
+            pass
+        repairs.append({"file": path_s, "repaired": False})
+    return repairs
+
+
+def rebuild_day(day, cal=None):
+    """Reproduce candidates + report for `day` purely from preserved
+    raw bytes — zero network. Repairs legacy encoding mismatches,
+    then verifies hashes before use."""
+    cal = cal if cal is not None else load_calendar()
+    repairs = repair_encoding_mismatches()
+    mism = verify_stored()
+    if mism:
+        return {"error": "hash_mismatch", "mismatches": mism[:20],
+                "repairs": repairs}
+    all_rows = []
+    sources_out = {}
+    prev_bars = load_prev_bars(day, cal, [])
+    for src_dir in sorted(RAW.iterdir()) if RAW.exists() else []:
+        if not src_dir.is_dir():
+            continue
+        src = src_dir.name
+        if src == "nepse_live_snapshot":
+            continue
+        hits = sorted(src_dir.glob(f"{day}*.json"))
+        if not hits:
+            continue
+        p = hits[0]
+        body = p.read_bytes()
+        digest = sha256_bytes(body)
+        try:
+            payload = json.loads(body)
+        except Exception:  # noqa: BLE001
+            sources_out[src] = {"status": "INVALID_PAYLOAD"}
+            continue
+        if src == "nepse_official_today_price":
+            items = payload.get("content") or []
+        elif src == "yonepse_floorsheet":
+            recs, _st = aggregate_floorsheet_tape(payload, day)
+            items = recs or []
+        elif src == "sharesansar_history":
+            continue  # per-symbol files; handled by reconcile
+        else:
+            items = []
+        rows, fl = normalize_records(
+            src, items, day, prev_bars=prev_bars,
+            evidence={"file": str(p), "sha256": digest})
+        all_rows.extend(rows)
+        sources_out[src] = {"status": "OK", "rows": len(rows),
+                            "sha256": digest, "bytes": len(body),
+                            "already_staged": True,
+                            "quarantine": fl}
+    report = {"trading_date": day, "rebuilt_from_staging": True,
+              "retrieved_at": now_utc(),
+              "calendar_status": session_status(cal, day),
+              "sources": sources_out,
+              "session_class": classify_session(
+                  day, session_status(cal, day), sources_out,
+                  required=[s for s in sources_out
+                            if s in REQUIRED_OHLCV]),
+              "candidate_rows": len(all_rows),
+              "admitted_records": 0}
+    if all_rows:
+        out = CAND / f"{day}.json"
+        _paths()
+        _atomic_write(out, json.dumps({
+            "trading_date": day, "generated_at": now_utc(),
+            "rebuilt_from_staging": True,
+            "rows": all_rows, "admitted_records": 0,
+            "note": "review-only staging candidates; release gate "
+                    "required"}, indent=1, default=str).encode())
+        report["candidates_file"] = str(out)
+    return report
+
+
+def export_staging_bundle(day):
+    """T03: hash-bound staging package for Agent-8's research-only
+    release gate (schema compatible with nepse-release-manifest/2
+    consumption: dataset_sha256 + files[] + admitted_records=0).
+    Refuses to emit anything claiming admission."""
+    files = []
+    for sub in ("candidates",):
+        p = CAND / f"{day}.json"
+        if p.exists():
+            b = p.read_bytes()
+            files.append({"path": str(p), "sha256": sha256_bytes(b),
+                          "bytes": len(b)})
+    rp = STG / f"report_{day}.json"
+    if rp.exists():
+        b = rp.read_bytes()
+        files.append({"path": str(rp), "sha256": sha256_bytes(b),
+                      "bytes": len(b)})
+    bundle = {
+        "kind": "continuous_ingest_staging_bundle",
+        "schema": "nepse-release-manifest/2",
+        "bundle_id": f"ci-{day}",
+        "trading_date": day,
+        "generated_at": now_utc(),
+        "files": files,
+        "dataset_sha256": sha256_bytes(json.dumps(
+            files, sort_keys=True).encode()),
+        "admitted_records": 0,
+        "release_gate_required": True,
+        "self_activation": "FORBIDDEN",
+        "note": "review-only staging; Agent-8 authenticated gate "
+                "required before any admission"}
+    _paths()
+    out = STG / f"staging_bundle_{day}.json"
+    _atomic_write(out, json.dumps(bundle, indent=1).encode())
+    return bundle
 
 
 def status():
@@ -947,6 +1472,14 @@ def main(argv=None):
     pr.add_argument("--sources", default="")
     sub.add_parser("status")
     sub.add_parser("live", help="intraday/EOD snapshot probe")
+    vr = sub.add_parser("verify", help="re-hash raw store vs manifest")
+    vr.add_argument("--source", default=None)
+    vr.add_argument("--date", default=None)
+    bu = sub.add_parser("bundle", help="export staging bundle")
+    bu.add_argument("--date", required=True)
+    rb = sub.add_parser("rebuild",
+                        help="reproduce report from staged bytes")
+    rb.add_argument("--date", required=True)
     rc = sub.add_parser("reconcile")
     rc.add_argument("--date", required=True)
     args = ap.parse_args(argv)
@@ -956,15 +1489,31 @@ def main(argv=None):
             res = run_incremental(target=args.date,
                                   sharesansar_limit=
                                   args.sharesansar_limit)
+            failed = [r for rep in res["reports"]
+                      for r in rep.get("required_failed", [])]
+            print(json.dumps(res, indent=2, default=str)[:8000])
+            return 1 if failed else 0
         else:
             day = args.date or datetime.now(NPT).date().isoformat()
             res = run_day(day, sources=sources,
                           sharesansar_limit=args.sharesansar_limit,
                           dry_run=args.dry_run)
-        print(json.dumps(res, indent=2, default=str)[:8000])
-        return 0
+            print(json.dumps(res, indent=2, default=str)[:8000])
+            return 1 if res.get("required_failed") else 0
     if args.cmd == "live":
         print(json.dumps(run_live(), indent=2, default=str)[:4000])
+        return 0
+    if args.cmd == "verify":
+        mm = verify_stored(args.source, args.date)
+        print(json.dumps({"mismatches": mm,
+                          "verified": len(mm) == 0}, indent=2))
+        return 0 if not mm else 1
+    if args.cmd == "bundle":
+        print(json.dumps(export_staging_bundle(args.date), indent=2))
+        return 0
+    if args.cmd == "rebuild":
+        print(json.dumps(rebuild_day(args.date), indent=2,
+                         default=str)[:8000])
         return 0
     if args.cmd == "status":
         print(json.dumps(status(), indent=2, default=str)[:8000])

@@ -44,10 +44,16 @@ class TestNormalize(unittest.TestCase):
         self.assertEqual(fl["REVIEW_IDENTICAL_ADJACENT"], 1)
 
     def test_duplicate_key_rejected(self):
+        # identical dup dropped; conflicting dup both retained+flagged
         rows, fl = ci.normalize_records(
-            "x", [row("DDD"), row("DDD", c=106)], "2026-12-01")
+            "x", [row("DDD"), row("DDD")], "2026-12-01")
         self.assertEqual(len(rows), 1)
-        self.assertEqual(fl["DUPLICATE_KEY"], 1)
+        rows2, fl2 = ci.normalize_records(
+            "x", [row("DDD"), row("DDD", c=106)], "2026-12-01")
+        self.assertEqual(len(rows2), 2)
+        self.assertTrue(all("CONFLICTING_DUPLICATE_QUARANTINED" in
+                            r["flags"] for r in rows2))
+        self.assertEqual(fl2["CONFLICTING_DUPLICATE"], 1)
 
     def test_nonintegral_volume_flagged(self):
         r = row("EEE", v=1000.5)
@@ -106,18 +112,18 @@ class TestStoreRaw(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_idempotent_and_revision(self):
-        p, d1, n1, skip1 = ci.store_raw("s", "2026-12-01",
-                                      {"a": 1}, {})
-        p2, d2, n2, skip2 = ci.store_raw("s", "2026-12-01",
-                                       {"a": 1}, {})
+        p, d1, skip1 = ci.store_raw("s", "2026-12-01",
+                                  b'{"a":1}', {})
+        p2, d2, skip2 = ci.store_raw("s", "2026-12-01",
+                                   b'{"a":1}', {})
         self.assertTrue(skip2)
         self.assertEqual(d1, d2)
         # changed payload -> revision preserved, original kept
-        p3, d3, n3, skip3 = ci.store_raw("s", "2026-12-01",
-                                       {"a": 2}, {})
+        p3, d3, skip3 = ci.store_raw("s", "2026-12-01",
+                                   b'{"a":2}', {})
         self.assertFalse(skip3)
         self.assertTrue(p3.name.endswith(".r1.json"))
-        self.assertTrue(p.exists())
+        self.assertEqual(p.read_bytes(), b'{"a":1}')
 
 
 class TestCheckpoint(unittest.TestCase):
@@ -153,3 +159,206 @@ class TestReconcile(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ---------- P320 acceptance cases ----------
+
+class TestTapeAggregation(unittest.TestCase):
+    """T02 acceptance A/C: contract dedup + qty eligibility."""
+
+    def _payload(self, txns):
+        return {"columns": ["contractId", "stockId", "buyer",
+                            "seller", "qty", "rate", "amount",
+                            "time"],
+                "transactions": txns}
+
+    def test_duplicate_contract_not_inflated(self):
+        p = self._payload([
+            [1, 100, 1, 2, 10, 50.0, 500.0, "10:00:00"],
+            [1, 100, 1, 2, 10, 50.0, 500.0, "10:00:00"],  # dup contract
+            [2, 100, 3, 4, 5, 50.0, 250.0, "10:01:00"]])
+        recs, st = ci.aggregate_floorsheet_tape(p, "2026-12-01")
+        self.assertEqual(st["dup_contracts"], 1)
+        r = recs[0]
+        self.assertEqual(r["volume"], "15")   # 10+5, not 25
+        self.assertEqual(r["turnover"], "750")
+        self.assertEqual(r["txn_count"], 2)
+
+    def test_fractional_qty_excluded_from_volume(self):
+        p = self._payload([
+            [1, 100, 1, 2, 10.5, 50.0, 525.0, "10:00:00"],
+            [2, 100, 3, 4, 5, 50.0, 250.0, "10:01:00"]])
+        recs, st = ci.aggregate_floorsheet_tape(p, "2026-12-01")
+        self.assertEqual(st["nonintegral_qty"], 1)
+        self.assertEqual(recs[0]["volume"], "5")  # only integral qty
+        self.assertEqual(recs[0]["turnover"], "775")
+
+    def test_arithmetic_mismatch_counted(self):
+        p = self._payload([
+            [1, 100, 1, 2, 10, 50.0, 999.0, "10:00:00"]])
+        recs, st = ci.aggregate_floorsheet_tape(p, "2026-12-01")
+        self.assertEqual(st["arith_mismatch"], 1)
+
+
+class TestNumericStrictness(unittest.TestCase):
+    def test_nan_inf_rejected(self):
+        self.assertIsNone(ci._num(float("nan")))
+        self.assertIsNone(ci._num(float("inf")))
+        self.assertIsNone(ci._num("abc"))
+        self.assertEqual(ci._num("123.4500"), "123.45")
+
+    def test_missing_turnover_is_none_not_zero(self):
+        rows, _ = ci.normalize_records(
+            "x", [{"symbol": "FFF", "close": 100}], "2026-12-01")
+        self.assertIsNone(rows[0]["turnover"])
+        self.assertIsNone(rows[0]["volume"])
+
+    def test_decimal_exactness(self):
+        rows, _ = ci.normalize_records(
+            "x", [{"symbol": "GGG", "open": "0.1", "close": "0.2",
+                   "high": "0.3", "low": "0.05", "volume": 7}],
+            "2026-12-01")
+        self.assertEqual(rows[0]["open"], "0.1")
+        self.assertEqual(rows[0]["volume"], 7)
+
+
+class TestSessionStates(unittest.TestCase):
+    """T01 acceptance A/B/F + T02 F/G."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self._old = (ci.STG, ci.RAW, ci.CAND)
+        ci.STG = Path(self.tmp.name)
+        ci.RAW = ci.STG / "raw"
+        ci.CAND = ci.STG / "candidates"
+
+    def tearDown(self):
+        ci.STG, ci.RAW, ci.CAND = self._old
+        self.tmp.cleanup()
+
+    def _ok_res(self, n=3):
+        return {"records": [row(f"S{i}") for i in range(n)],
+                "raw_bytes": b'{"content":[]}',
+                "sha256": "x" * 64, "bytes": 12, "raw_rows": n}
+
+    def test_failed_session_stays_in_retry_queue(self):
+        calls = {"n": 0}
+        orig = ci.fetch_nepse_today_price
+        def fake(day):
+            calls["n"] += 1
+            if day == "2026-12-02":
+                return None, {"error": "boom", "status":
+                              "PROVIDER_OUTAGE"}
+            return self._ok_res(), {"status": "OK"}
+        ci.fetch_nepse_today_price = fake
+        ci.fetch_yonepse_floorsheet = lambda d: (
+            self._ok_res(), {"status": "OK", "sha256": "y" * 64,
+                             "bytes": 10})
+        try:
+            cal = {"2026-12-01": ("verified_open", ""),
+                   "2026-12-02": ("verified_open", ""),
+                   "2026-12-03": ("verified_open", "")}
+            for d in ("2026-12-01", "2026-12-02", "2026-12-03"):
+                ci.run_day(d, cal=cal,
+                           sources=["nepse_official_today_price",
+                                    "yonepse_floorsheet"],
+                           lock=False)
+            st = ci.load_state()
+            self.assertIn("2026-12-02|nepse_official_today_price",
+                          st["retry_queue"])
+            self.assertNotIn("2026-12-01|nepse_official_today_price",
+                             st["retry_queue"])
+            # checkpoint must NOT advance past the failed session
+            cp = ci.load_checkpoint()
+            self.assertNotEqual(
+                cp["sources"]["nepse_official_today_price"]
+                ["last_completed_date"], "2026-12-03")
+        finally:
+            ci.fetch_nepse_today_price = orig
+
+    def test_empty_payload_no_checkpoint(self):
+        ci.fetch_nepse_today_price = lambda d: (
+            None, {"error": "schema: empty content[]",
+                   "status": "INVALID_PAYLOAD"})
+        ci.fetch_yonepse_floorsheet = lambda d: (
+            None, {"error": "x", "status": "PROVIDER_OUTAGE"})
+        cal = {"2026-12-01": ("verified_open", "")}
+        rep = ci.run_day("2026-12-01", cal=cal,
+                         sources=["nepse_official_today_price"],
+                         lock=False)
+        self.assertEqual(rep["session_class"], "PROVIDER_OUTAGE")
+        self.assertIn("nepse_official_today_price",
+                      rep["required_failed"])
+        cp = ci.load_checkpoint()
+        self.assertNotIn("nepse_official_today_price",
+                         cp["sources"])
+
+    def test_dry_run_writes_nothing(self):
+        before = set(ci.STG.rglob("*")) if ci.STG.exists() else set()
+        ci.fetch_nepse_today_price = lambda d: (
+            self._ok_res(), {"status": "OK"})
+        ci.fetch_yonepse_floorsheet = lambda d: (
+            self._ok_res(), {"status": "OK", "sha256": "y" * 64,
+                             "bytes": 10})
+        cal = {"2026-12-01": ("verified_open", "")}
+        rep = ci.run_day("2026-12-01", cal=cal, dry_run=True,
+                         lock=False,
+                         sources=["nepse_official_today_price",
+                                  "yonepse_floorsheet"])
+        after = set(ci.STG.rglob("*")) if ci.STG.exists() else set()
+        self.assertEqual(before, after)
+        self.assertTrue(rep["dry_run"])
+
+    def test_partial_session_classification(self):
+        ps = {"a": {"status": "OK", "rows": 5},
+              "b": {"status": "PROVIDER_OUTAGE", "rows": 0}}
+        self.assertEqual(
+            ci.classify_session("d", "verified_open", ps,
+                                required=["a", "b"]),
+            "PARTIAL_SESSION")
+
+    def test_sunday_verified_open_not_closed(self):
+        # 2026-12-06 is a Sunday; calendar status drives classification
+        cal = {"2026-12-06": ("verified_open", "")}
+        ps = {"a": {"status": "OK", "rows": 3}}
+        self.assertEqual(ci.classify_session(
+            "2026-12-06", "verified_open", ps, required=["a"]),
+            "CONFIRMED_TRADING")
+
+    def test_security_freshness_per_symbol(self):
+        fresh = {}
+        rows = [{"symbol": "AAA", "source": "s"},
+                {"symbol": "BBB", "source": "s"}]
+        ci.update_security_freshness(fresh, rows, "2026-12-01")
+        ci.update_security_freshness(
+            fresh, [{"symbol": "AAA", "source": "s"}], "2026-12-02")
+        secs = fresh["securities"]
+        self.assertEqual(secs["AAA"]["last_date"], "2026-12-02")
+        self.assertEqual(secs["BBB"]["last_date"], "2026-12-01")
+
+
+class TestHashVerification(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self._old = (ci.STG, ci.RAW, ci.CAND)
+        ci.STG = Path(self.tmp.name)
+        ci.RAW = ci.STG / "raw"
+        ci.CAND = ci.STG / "candidates"
+
+    def tearDown(self):
+        ci.STG, ci.RAW, ci.CAND = self._old
+        self.tmp.cleanup()
+
+    def test_modified_payload_detected(self):
+        p, d, _ = ci.store_raw("s", "2026-12-01", b'{"a":1}', {})
+        p.write_bytes(b'{"a":2}')  # tamper
+        mm = ci.verify_stored()
+        self.assertEqual(len(mm), 1)
+        self.assertEqual(mm[0]["expected"], d)
+
+    def test_orphan_tmp_does_not_corrupt(self):
+        p, d, _ = ci.store_raw("s", "2026-12-01", b'{"a":1}', {})
+        # simulate interrupted write leaving tmp behind
+        (p.parent / "2026-12-01.json.tmp999").write_bytes(b'{"a":')
+        self.assertEqual(p.read_bytes(), b'{"a":1}')
+        self.assertEqual(ci.verify_stored(), [])
