@@ -262,3 +262,62 @@ acceptance), all fixture-based.
   provisional contractId-level per Agent-7 t06).
 - Agent-8: authenticated release-gate approval for any admission.
 - Agent-7: tape O/C chronology (producer emits H/L/V/T only).
+
+---
+
+# P322 — final ingestion handoff (H63–H72)
+
+Baseline `40397bd6`. Aligned `aggregate_floorsheet_tape` with Agent-7's
+`t13_strict_timestamp` v2 contract (updated same-day): duplicate key is
+now the full tuple `(timestamp_us, contract_id, symbol, qty, rate, amt,
+buyer, seller, rounding_diff)` — any field difference under one
+contractId is a conflict; deviations ≤0.01 are `rounding_review`, never
+silently accepted.
+
+## H63–H72 resolution matrix
+
+| H | Resolution |
+|---|---|
+| H63 | Exact arithmetic required: `amount == qty*rate` unless an authenticated rounding policy exists; deviations ≤0.01 → `RESTRICTED_ROUNDING_REVIEW`, contribute nothing |
+| H64 | Dup comparison now includes buyer, seller, security id, time, qty, rate, amt — buyer-broker difference under same contractId = `CONFLICTING_DUPLICATE` |
+| H65 | `qty == 0` → `EXCLUDED_ZERO_QTY`, excluded from eligible aggregates |
+| H66 | Every input txn gets an explicit disposition; counts reconciled (`disposition_reconciled`) |
+| H67 | Manifest byte-length required and verified; missing/malformed → verification failure |
+| H68 | Conflicting manifest entries for same artifact rejected; path escapes rejected |
+| H69 | Incremental dry-run writes nothing (lock file included) — tested |
+| H70 | Empty certified calendar → `stale=true` (`last_open is None`) — never unrestricted freshness |
+| H71 | See T03: calendar-certification evidence package `evidence/p322_calendar_certification_2026-12-02.json` |
+| H72 | Integration executed against Agent-9 @ `bda0c10d` + Agent-8 release gate (see P321); P322 re-verified after txn-gate change |
+
+## Corrected transaction disposition ledger (Nov 27, corrected rules)
+
+Re-aggregated from preserved raw bytes (`verify` clean):
+
+- input 42,821 → **ACCEPTED 42,821**, IDENTICAL_DUPLICATE 0,
+  CONFLICTING_DUPLICATE 0, INVALID_* 0, RESTRICTED_* 0,
+  `disposition_reconciled=true`, 353 tape rows.
+- 706 candidate rows preserved **because evidence is genuinely clean**,
+  not artificially.
+
+New uncovered sessions under same gate (all clean):
+11-30: 42,776 accepted / 358 rows · 12-01: 44,840 / 350 ·
+12-02: 48,001 / 366.
+
+## Calendar certification handoff (T02)
+
+`evidence/p322_calendar_certification_2026-12-02.json` — per-date:
+official + floorsheet raw artifact hashes/bytes/retrieval timestamps,
+floorsheet transaction counts, session class, decision proposal,
+restrictions. Fourth uncovered date **2026-11-29** investigated:
+official `content[]` empty (INVALID_PAYLOAD), yonepse HTTP 404 →
+`MISSING_EVIDENCE`, proposal `PROPOSE_NON_TRADING_REVIEW` (Sunday;
+NOT certified — awaiting calendar owner).
+11-30/12-01/12-02: both sources returned full sessions →
+`PROPOSE_OPEN_REVIEW`. All restrictions (`NOT_IN_CALENDAR`,
+`MISSING_EVIDENCE`) preserved; no auto-certification.
+
+## Tests
+
+`test_continuous_ingest` — **45 tests** (15 + 14 P320 + 10 P321 +
+6 P322 acceptance), all fixture-based except one labelled incremental
+dry-run that performs fetches but asserts zero filesystem delta.

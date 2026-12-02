@@ -251,10 +251,25 @@ def verify_stored(source=None, day=None):
                 if not isinstance(rec, dict) or \
                         not rec.get("file") or not rec.get("sha256"):
                     raise ValueError("missing file/sha256")
+                if rec.get("bytes") is None or \
+                        not isinstance(rec.get("bytes"), int):
+                    raise ValueError("missing/invalid byte length")
+                # path escape: manifest file must live under raw store
+                rp = Path(rec["file"])
+                if rp.is_absolute() and RAW.exists() and \
+                        not str(rp).startswith(str(RAW)):
+                    raise ValueError("path escape")
             except Exception:  # noqa: BLE001
                 malformed += 1
                 problems.append({"manifest_line": ln,
                                  "error": "malformed_record"})
+                continue
+            prev = manifest.get(rec["file"])
+            if prev is not None and \
+                    (prev.get("sha256") != rec["sha256"] or
+                     prev.get("bytes") != rec.get("bytes")):
+                problems.append({"file": rec["file"],
+                                 "error": "conflicting_manifest_records"})
                 continue
             manifest[rec["file"]] = rec
     else:
@@ -587,16 +602,21 @@ def fetch_yonepse_floorsheet(day):
             "status": "OK", "bytes": len(body), "rows": 0,
             "note": "non-tape payload shape",
             "sha256": sha256_bytes(body)}
-    txn_keys = ("dup_contracts", "conflict_contracts", "conflict_txns",
-                "restricted_no_contract_id", "invalid_txns",
-                "nonintegral_qty", "arith_mismatch")
+    txn_keys = ("accepted_txns", "conflict_contracts",
+                "disposition_reconciled", "input_transactions",
+                "ACCEPTED", "IDENTICAL_DUPLICATE",
+                "CONFLICTING_DUPLICATE", "MALFORMED_ROW",
+                "INVALID_TXN_NONFINITE", "INVALID_TXN_FIELD",
+                "INVALID_TXN_ARITHMETIC", "EXCLUDED_ZERO_QTY",
+                "RESTRICTED_NO_CONTRACT_ID",
+                "RESTRICTED_ROUNDING_REVIEW")
     return {"records": recs, "raw_bytes": body,
             "tape_symbols": tst["symbols"],
             "tape_transactions": tst["transactions"],
-            **{k: tst[k] for k in txn_keys}}, {
+            **{k: tst[k] for k in txn_keys if k in tst}}, {
         "status": "OK", "bytes": len(body), "rows": len(recs),
         "tape_transactions": tst["transactions"],
-        **{k: tst[k] for k in txn_keys},
+        **{k: tst[k] for k in txn_keys if k in tst},
         "sha256": sha256_bytes(body)}
 
 
@@ -617,12 +637,16 @@ def aggregate_floorsheet_tape(payload, day):
     i_amt = idx.get("amount")
     i_cid = idx.get("contractId")
     i_time = idx.get("time")
-    sig_idx = (i_sid, i_qty, i_rate, i_amt, i_time)
+    i_buyer = idx.get("buyer")
+    i_seller = idx.get("seller")
+    sig_idx = (i_sid, i_buyer, i_seller, i_qty, i_rate, i_amt, i_time)
 
     def _sig(t):
         return tuple(t[i] if i is not None and i < len(t) else None
                      for i in sig_idx)
-    # pass 1: group by contractId — conflicting duplicates quarantined
+    # pass 1: group by contractId — conflicting duplicates quarantined.
+    # Identity fields incl. buyer/seller/timestamp participate
+    # (aligned with Agent-7 t13_strict_timestamp v2 dup_key).
     by_cid = {}
     for t in txns:
         if not isinstance(t, (list, tuple)) or i_sid is None:
@@ -632,56 +656,62 @@ def aggregate_floorsheet_tape(payload, day):
             continue
         by_cid.setdefault(cid, set()).add(_sig(t))
     conflict_cids = {c for c, sigs in by_cid.items() if len(sigs) > 1}
-    dup_contracts = 0
-    # pass 2: dedup identical cid rows, quarantine conflicts/invalid
+    # pass 2: every input transaction gets an explicit disposition
+    from collections import Counter  # noqa: PLC0415
+    disp = Counter()
     agg = {}
     seen_cid_rows = set()
-    restricted_txns = 0
-    invalid_txns = 0
-    conflict_txns = 0
-    arith_mismatch = 0
-    nonintegral_qty = 0
     for t in txns:
-        if not isinstance(t, (list, tuple)) or i_sid is None:
+        if not isinstance(t, (list, tuple)) or i_sid is None or \
+                len(t) <= max(x for x in (i_sid, i_qty, i_rate, i_amt)
+                              if x is not None):
+            disp["MALFORMED_ROW"] += 1
             continue
         cid = t[i_cid] if i_cid is not None and i_cid < len(t) else None
         if cid is None:
-            # no contract id -> cannot dedup; restricted evidence,
-            # excluded from eligible aggregates (Agent-7 t06 policy)
-            restricted_txns += 1
+            disp["RESTRICTED_NO_CONTRACT_ID"] += 1
             continue
         if cid in conflict_cids:
-            conflict_txns += 1
-            continue  # conflicting duplicate: neither observation counts
+            disp["CONFLICTING_DUPLICATE"] += 1
+            continue
         if cid in seen_cid_rows:
-            dup_contracts += 1
-            continue  # identical duplicate row
+            disp["IDENTICAL_DUPLICATE"] += 1
+            continue
         seen_cid_rows.add(cid)
         try:
             sid = str(t[i_sid])
-            qty = dec(t[i_qty]) if i_qty is not None else None
-            rate = dec(t[i_rate]) if i_rate is not None else None
-            amt = dec(t[i_amt]) if i_amt is not None else None
+            qty = dec(t[i_qty])
+            rate = dec(t[i_rate])
+            amt = dec(t[i_amt])
         except (IndexError, TypeError):
+            disp["MALFORMED_ROW"] += 1
             continue
-        # strict txn validation: invalid txns contribute NOTHING
-        qty_ok = qty is not None and qty.is_finite() and \
-            qty == qty.to_integral_value() and qty >= 0
-        rate_ok = rate is not None and rate.is_finite() and rate > 0
-        amt_ok = amt is not None and amt.is_finite() and amt >= 0
-        arith_ok = True
-        if qty is not None and rate is not None and \
-                amt is not None and all(
-                    v.is_finite() for v in (qty, rate, amt)):
-            # no authenticated rounding policy exists -> strict
-            arith_ok = abs(amt - qty * rate) <= Decimal("0.01")
-            if not arith_ok:
-                arith_mismatch += 1
-        if qty is not None and not qty_ok:
-            nonintegral_qty += 1
-        if not (qty_ok and rate_ok and amt_ok and arith_ok):
-            invalid_txns += 1
+        finite = all(v is not None and v.is_finite()
+                     for v in (qty, rate, amt))
+        if not finite:
+            disp["INVALID_TXN_NONFINITE"] += 1
             continue
+        # zero quantity cannot be an eligible trade
+        if qty == 0:
+            disp["EXCLUDED_ZERO_QTY"] += 1
+            continue
+        qty_ok = qty == qty.to_integral_value() and qty > 0
+        rate_ok = rate > 0
+        amt_ok = amt >= 0
+        if not (qty_ok and rate_ok and amt_ok):
+            disp["INVALID_TXN_FIELD"] += 1
+            continue
+        diff = abs(amt - qty * rate)
+        if diff > Decimal("0.01"):
+            disp["INVALID_TXN_ARITHMETIC"] += 1
+            continue
+        if diff > 0:
+            # deviation within tolerance but nonzero: requires an
+            # authenticated historical rounding policy — none exists,
+            # so the txn is RESTRICTED, not silently accepted
+            disp["RESTRICTED_ROUNDING_REVIEW"] += 1
+            continue
+        disp["ACCEPTED"] += 1
         a = agg.setdefault(sid, {"volume": Decimal(0),
                                  "turnover": Decimal(0),
                                  "txn_count": 0, "high": None,
@@ -691,6 +721,11 @@ def aggregate_floorsheet_tape(payload, day):
         a["txn_count"] += 1
         a["high"] = rate if a["high"] is None else max(a["high"], rate)
         a["low"] = rate if a["low"] is None else min(a["low"], rate)
+    # reconcile: every input row accounted for
+    accounted = sum(disp.values())
+    stats_disp = dict(disp)
+    stats_disp["disposition_reconciled"] = accounted == len(txns)
+    stats_disp["input_transactions"] = len(txns)
     sm = load_security_master()
     id2sym = {str(v["security_id"]): k for k, v in sm.items()
               if v.get("security_id")}
@@ -709,14 +744,11 @@ def aggregate_floorsheet_tape(payload, day):
             "turnover": canon(a["turnover"]),
             "txn_count": a["txn_count"],
             "tape_fields_only": True})
-    return recs, {"symbols": len(agg), "transactions": len(txns),
-                  "dup_contracts": dup_contracts,
+    return recs, {"symbols": len(agg),
+                  "transactions": len(txns),
+                  "accepted_txns": disp["ACCEPTED"],
                   "conflict_contracts": len(conflict_cids),
-                  "conflict_txns": conflict_txns,
-                  "restricted_no_contract_id": restricted_txns,
-                  "invalid_txns": invalid_txns,
-                  "nonintegral_qty": nonintegral_qty,
-                  "arith_mismatch": arith_mismatch}
+                  **stats_disp}
 
 
 def fetch_live_snapshot():
@@ -1249,7 +1281,7 @@ def _run_day_inner(day, cal, sources, sharesansar_limit, dry_run):
 
 
 def run_incremental(target=None, cal=None, max_days=10,
-                    sharesansar_limit=None):
+                    sharesansar_limit=None, dry_run=False):
     """Acquire every certified open session after each source's
     checkpoint up to `target` (default: NPT today)."""
     cal = cal if cal is not None else load_calendar()
@@ -1271,7 +1303,8 @@ def run_incremental(target=None, cal=None, max_days=10,
     reports = []
     for d in ordered[:max_days]:
         reports.append(run_day(d, cal=cal,
-                               sharesansar_limit=sharesansar_limit))
+                               sharesansar_limit=sharesansar_limit,
+                               dry_run=dry_run))
     return {"window": {"start_exclusive": start, "target": target,
                        "sessions": ordered[:max_days],
                        "retry_queue": st.get("retry_queue", [])},
@@ -1642,7 +1675,7 @@ def _calendar_staleness(cal):
                         " would-be session dates lack certified "
                         "status — ingestion is NOT fully current"
                         if last_open else "no certified open sessions"),
-            "stale": bool(uncovered)}
+            "stale": bool(uncovered) or last_open is None}
 
 
 def main(argv=None):
@@ -1674,7 +1707,8 @@ def main(argv=None):
         if args.incremental:
             res = run_incremental(target=args.date,
                                   sharesansar_limit=
-                                  args.sharesansar_limit)
+                                  args.sharesansar_limit,
+                                  dry_run=args.dry_run)
             failed = [r for rep in res["reports"]
                       for r in rep.get("required_failed", [])]
             print(json.dumps(res, indent=2, default=str)[:8000])
