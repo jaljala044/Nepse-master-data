@@ -40,9 +40,17 @@ def main():
     CAPDIR.mkdir(parents=True, exist_ok=True)
     client = NepseClient()
 
-    # company ids from P155 probe artifact (authoritative)
+    # company ids: P155 cohort by default; --all-master expands to every
+    # equity in security_master.csv (security_id is the endpoint key,
+    # verified identical to P155 company_id values).
     p155 = json.loads(P155.read_text())
     symbols = {s: v["company_id"] for s, v in p155["symbols"].items()}
+    if "--all-master" in sys.argv:
+        import csv as _csv
+        sm = ROOT / "security_master" / "security_master.csv"
+        for r in _csv.DictReader(open(sm, encoding="utf-8-sig")):
+            if r.get("instrument_type") == "equity" and r.get("security_id"):
+                symbols.setdefault(r["symbol"], int(r["security_id"]))
 
     ledger_path = CAPDIR / "fetch_ledger.jsonl"
     done = set()

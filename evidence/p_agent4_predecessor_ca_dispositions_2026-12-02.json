@@ -1,0 +1,232 @@
+{
+ "artifact": "p_agent4_predecessor_ca_dispositions",
+ "generated": "2026-12-02",
+ "agent": "agent4",
+ "task": "T05",
+ "admitted_records": 0,
+ "sources_checked": [
+  "corporate_actions_zeuton.csv (6418 rows)",
+  "p223_ca_normalized_events.csv",
+  "corporate_actions.csv (3 curated)",
+  "p158 PDF event extraction (92 mentions)",
+  "corporate_action_suspect_register",
+  "agent3 p169_predecessor_investigation"
+ ],
+ "summary": {
+  "total": 21,
+  "with_any_local_ca_evidence": 0,
+  "hold_no_evidence": 21
+ },
+ "per_symbol": [
+  {
+   "symbol": "HGI",
+   "unresolved_pairs": null,
+   "floorsheet_first_trade": "2015-01-05",
+   "floorsheet_last_trade": "2022-05-05",
+   "zeuton_rows": 0,
+   "merger_evidence": "NONE_FOUND",
+   "disposition": "HOLD_NO_CA_EVIDENCE_IN_ACQUIRED_SOURCES",
+   "note": "predecessor/delisted entity absent from current-universe CA registers; merger/conversion evidence requires CDSC/SEBON historical notices or issuer filings not yet acquired; floorsheet bounds give delisting window only"
+  },
+  {
+   "symbol": "KLBSL",
+   "unresolved_pairs": null,
+   "floorsheet_first_trade": "2021-01-04",
+   "floorsheet_last_trade": "2024-07-10",
+   "zeuton_rows": 0,
+   "merger_evidence": "NONE_FOUND",
+   "disposition": "HOLD_NO_CA_EVIDENCE_IN_ACQUIRED_SOURCES",
+   "note": "predecessor/delisted entity absent from current-universe CA registers; merger/conversion evidence requires CDSC/SEBON historical notices or issuer filings not yet acquired; floorsheet bounds give delisting window only"
+  },
+  {
+   "symbol": "KLBSLP",
+   "unresolved_pairs": null,
+   "floorsheet_first_trade": "2021-07-12",
+   "floorsheet_last_trade": "2024-06-30",
+   "zeuton_rows": 0,
+   "merger_evidence": "NONE_FOUND",
+   "disposition": "HOLD_NO_CA_EVIDENCE_IN_ACQUIRED_SOURCES",
+   "note": "predecessor/delisted entity absent from current-universe CA registers; merger/conversion evidence requires CDSC/SEBON historical notices or issuer filings not yet acquired; floorsheet bounds give delisting window only"
+  },
+  {
+   "symbol": "KMFL",
+   "unresolved_pairs": null,
+   "floorsheet_first_trade": "2015-12-08",
+   "floorsheet_last_trade": "2019-05-13",
+   "zeuton_rows": 0,
+   "merger_evidence": "NONE_FOUND",
+   "disposition": "HOLD_NO_CA_EVIDENCE_IN_ACQUIRED_SOURCES",
+   "note": "predecessor/delisted entity absent from current-universe CA registers; merger/conversion evidence requires CDSC/SEBON historical notices or issuer filings not yet acquired; floorsheet bounds give delisting window only"
+  },
+  {
+   "symbol": "LBL",
+   "unresolved_pairs": null,
+   "floorsheet_first_trade": "2015-01-01",
+   "floorsheet_last_trade": "2023-07-13",
+   "zeuton_rows": 0,
+   "merger_evidence": "NONE_FOUND",
+   "disposition": "HOLD_NO_CA_EVIDENCE_IN_ACQUIRED_SOURCES",
+   "note": "predecessor/delisted entity absent from current-universe CA registers; merger/conversion evidence requires CDSC/SEBON historical notices or issuer filings not yet acquired; floorsheet bounds give delisting window only"
+  },
+  {
+   "symbol": "NIB",
+   "unresolved_pairs": null,
+   "floorsheet_first_trade": "2015-01-01",
+   "floorsheet_last_trade": "2022-12-29",
+   "zeuton_rows": 0,
+   "merger_evidence": "NONE_FOUND",
+   "disposition": "HOLD_NO_CA_EVIDENCE_IN_ACQUIRED_SOURCES",
+   "note": "predecessor/delisted entity absent from current-universe CA registers; merger/conversion evidence requires CDSC/SEBON historical notices or issuer filings not yet acquired; floorsheet bounds give delisting window only"
+  },
+  {
+   "symbol": "NIBPO",
+   "unresolved_pairs": null,
+   "floorsheet_first_trade": "2015-01-04",
+   "floorsheet_last_trade": "2023-01-10",
+   "zeuton_rows": 0,
+   "merger_evidence": "NONE_FOUND",
+   "disposition": "HOLD_NO_CA_EVIDENCE_IN_ACQUIRED_SOURCES",
+   "note": "predecessor/delisted entity absent from current-universe CA registers; merger/conversion evidence requires CDSC/SEBON historical notices or issuer filings not yet acquired; floorsheet bounds give delisting window only"
+  },
+  {
+   "symbol": "NLBBL",
+   "unresolved_pairs": null,
+   "floorsheet_first_trade": "2015-01-01",
+   "floorsheet_last_trade": "2024-03-12",
+   "zeuton_rows": 0,
+   "merger_evidence": "NONE_FOUND",
+   "disposition": "HOLD_NO_CA_EVIDENCE_IN_ACQUIRED_SOURCES",
+   "note": "predecessor/delisted entity absent from current-universe CA registers; merger/conversion evidence requires CDSC/SEBON historical notices or issuer filings not yet acquired; floorsheet bounds give delisting window only"
+  },
+  {
+   "symbol": "NNLB",
+   "unresolved_pairs": null,
+   "floorsheet_first_trade": "2015-01-01",
+   "floorsheet_last_trade": "2020-02-03",
+   "zeuton_rows": 0,
+   "merger_evidence": "NONE_FOUND",
+   "disposition": "HOLD_NO_CA_EVIDENCE_IN_ACQUIRED_SOURCES",
+   "note": "predecessor/delisted entity absent from current-universe CA registers; merger/conversion evidence requires CDSC/SEBON historical notices or issuer filings not yet acquired; floorsheet bounds give delisting window only"
+  },
+  {
+   "symbol": "NSEWA",
+   "unresolved_pairs": null,
+   "floorsheet_first_trade": "2018-06-14",
+   "floorsheet_last_trade": "2020-12-15",
+   "zeuton_rows": 0,
+   "merger_evidence": "NONE_FOUND",
+   "disposition": "HOLD_NO_CA_EVIDENCE_IN_ACQUIRED_SOURCES",
+   "note": "predecessor/delisted entity absent from current-universe CA registers; merger/conversion evidence requires CDSC/SEBON historical notices or issuer filings not yet acquired; floorsheet bounds give delisting window only"
+  },
+  {
+   "symbol": "PIC",
+   "unresolved_pairs": null,
+   "floorsheet_first_trade": "2015-01-01",
+   "floorsheet_last_trade": "2023-02-28",
+   "zeuton_rows": 0,
+   "merger_evidence": "NONE_FOUND",
+   "disposition": "HOLD_NO_CA_EVIDENCE_IN_ACQUIRED_SOURCES",
+   "note": "predecessor/delisted entity absent from current-universe CA registers; merger/conversion evidence requires CDSC/SEBON historical notices or issuer filings not yet acquired; floorsheet bounds give delisting window only"
+  },
+  {
+   "symbol": "PLI",
+   "unresolved_pairs": null,
+   "floorsheet_first_trade": "2021-01-03",
+   "floorsheet_last_trade": "2023-07-13",
+   "zeuton_rows": 0,
+   "merger_evidence": "NONE_FOUND",
+   "disposition": "HOLD_NO_CA_EVIDENCE_IN_ACQUIRED_SOURCES",
+   "note": "predecessor/delisted entity absent from current-universe CA registers; merger/conversion evidence requires CDSC/SEBON historical notices or issuer filings not yet acquired; floorsheet bounds give delisting window only"
+  },
+  {
+   "symbol": "PLIC",
+   "unresolved_pairs": null,
+   "floorsheet_first_trade": "2015-01-01",
+   "floorsheet_last_trade": "2023-05-08",
+   "zeuton_rows": 0,
+   "merger_evidence": "NONE_FOUND",
+   "disposition": "HOLD_NO_CA_EVIDENCE_IN_ACQUIRED_SOURCES",
+   "note": "predecessor/delisted entity absent from current-universe CA registers; merger/conversion evidence requires CDSC/SEBON historical notices or issuer filings not yet acquired; floorsheet bounds give delisting window only"
+  },
+  {
+   "symbol": "RHPC",
+   "unresolved_pairs": null,
+   "floorsheet_first_trade": "2015-01-01",
+   "floorsheet_last_trade": "2021-11-03",
+   "zeuton_rows": 0,
+   "merger_evidence": "NONE_FOUND",
+   "disposition": "HOLD_NO_CA_EVIDENCE_IN_ACQUIRED_SOURCES",
+   "note": "predecessor/delisted entity absent from current-universe CA registers; merger/conversion evidence requires CDSC/SEBON historical notices or issuer filings not yet acquired; floorsheet bounds give delisting window only"
+  },
+  {
+   "symbol": "SDLBSL",
+   "unresolved_pairs": null,
+   "floorsheet_first_trade": "2020-08-06",
+   "floorsheet_last_trade": "2024-07-11",
+   "zeuton_rows": 0,
+   "merger_evidence": "NONE_FOUND",
+   "disposition": "HOLD_NO_CA_EVIDENCE_IN_ACQUIRED_SOURCES",
+   "note": "predecessor/delisted entity absent from current-universe CA registers; merger/conversion evidence requires CDSC/SEBON historical notices or issuer filings not yet acquired; floorsheet bounds give delisting window only"
+  },
+  {
+   "symbol": "SGI",
+   "unresolved_pairs": null,
+   "floorsheet_first_trade": "2020-11-04",
+   "floorsheet_last_trade": "2022-07-13",
+   "zeuton_rows": 0,
+   "merger_evidence": "NONE_FOUND",
+   "disposition": "HOLD_NO_CA_EVIDENCE_IN_ACQUIRED_SOURCES",
+   "note": "predecessor/delisted entity absent from current-universe CA registers; merger/conversion evidence requires CDSC/SEBON historical notices or issuer filings not yet acquired; floorsheet bounds give delisting window only"
+  },
+  {
+   "symbol": "SIC",
+   "unresolved_pairs": null,
+   "floorsheet_first_trade": "2015-01-01",
+   "floorsheet_last_trade": "2023-03-12",
+   "zeuton_rows": 0,
+   "merger_evidence": "NONE_FOUND",
+   "disposition": "HOLD_NO_CA_EVIDENCE_IN_ACQUIRED_SOURCES",
+   "note": "predecessor/delisted entity absent from current-universe CA registers; merger/conversion evidence requires CDSC/SEBON historical notices or issuer filings not yet acquired; floorsheet bounds give delisting window only"
+  },
+  {
+   "symbol": "SLICL",
+   "unresolved_pairs": null,
+   "floorsheet_first_trade": "2015-01-01",
+   "floorsheet_last_trade": "2022-06-26",
+   "zeuton_rows": 0,
+   "merger_evidence": "NONE_FOUND",
+   "disposition": "HOLD_NO_CA_EVIDENCE_IN_ACQUIRED_SOURCES",
+   "note": "predecessor/delisted entity absent from current-universe CA registers; merger/conversion evidence requires CDSC/SEBON historical notices or issuer filings not yet acquired; floorsheet bounds give delisting window only"
+  },
+  {
+   "symbol": "SNLB",
+   "unresolved_pairs": null,
+   "floorsheet_first_trade": "2020-11-02",
+   "floorsheet_last_trade": "2021-08-17",
+   "zeuton_rows": 0,
+   "merger_evidence": "NONE_FOUND",
+   "disposition": "HOLD_NO_CA_EVIDENCE_IN_ACQUIRED_SOURCES",
+   "note": "predecessor/delisted entity absent from current-universe CA registers; merger/conversion evidence requires CDSC/SEBON historical notices or issuer filings not yet acquired; floorsheet bounds give delisting window only"
+  },
+  {
+   "symbol": "UIC",
+   "unresolved_pairs": null,
+   "floorsheet_first_trade": "2015-01-04",
+   "floorsheet_last_trade": "2023-05-24",
+   "zeuton_rows": 0,
+   "merger_evidence": "NONE_FOUND",
+   "disposition": "HOLD_NO_CA_EVIDENCE_IN_ACQUIRED_SOURCES",
+   "note": "predecessor/delisted entity absent from current-universe CA registers; merger/conversion evidence requires CDSC/SEBON historical notices or issuer filings not yet acquired; floorsheet bounds give delisting window only"
+  },
+  {
+   "symbol": "WOMI",
+   "unresolved_pairs": null,
+   "floorsheet_first_trade": "2015-12-10",
+   "floorsheet_last_trade": "2021-08-31",
+   "zeuton_rows": 0,
+   "merger_evidence": "NONE_FOUND",
+   "disposition": "HOLD_NO_CA_EVIDENCE_IN_ACQUIRED_SOURCES",
+   "note": "predecessor/delisted entity absent from current-universe CA registers; merger/conversion evidence requires CDSC/SEBON historical notices or issuer filings not yet acquired; floorsheet bounds give delisting window only"
+  }
+ ]
+}
