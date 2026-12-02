@@ -195,10 +195,10 @@ class TestCaseFRiskAndWeights(unittest.TestCase):
             "CAPITAL_PRESERVATION")
         # incomplete coverage can never authorize aggressive
         self.assertEqual(
-            eng.exposure_rule("BULL", "LOW", 0.40),
+            eng.exposure_rule("BULL", "LOW", 0.40, 6, True),
             "CAPITAL_PRESERVATION")
         self.assertEqual(
-            eng.exposure_rule("BULL", "LOW", 0.80),
+            eng.exposure_rule("BULL", "LOW", 0.80, 6, True),
             "AGGRESSIVE_TRADING_RESEARCH_ONLY")
 
     def test_hhi_two_equal_sectors(self):

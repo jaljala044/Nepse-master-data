@@ -1,12 +1,12 @@
 {
  "artifact": "agent6_market_intelligence_api",
- "version": "v3",
- "supersedes": "v2 (session-window + gate hardening M59-M68)",
+ "version": "v3.1",
+ "supersedes": "v3 (closure hardening hardening M59-M68)",
  "generated": "2026-12-01",
  "datasets": {
   "breadth": "evidence/agent6_breadth_intelligence_v3_2026-12-01.csv",
   "regime": "evidence/agent6_market_regime_v3_2026-12-01.csv",
-  "sector_rotation": "evidence/agent6_sector_rotation_intelligence_v2_2026-12-01.csv",
+  "sector_rotation": "evidence/agent6_sector_rotation_intelligence_v3_2026-12-01.csv",
   "risk_dashboard": "evidence/agent6_market_risk_dashboard_v3_2026-12-01.csv",
   "exposure_rules": "evidence/agent6_market_exposure_rules_v3_2026-12-01.csv",
   "exposure_decision_table": "evidence/agent6_exposure_decision_table_2026-12-01.csv"

@@ -35,6 +35,7 @@ BENCH = {"NEPSE Index", "Float Index", "Sensitive Index",
 UNIVERSE_CLASS = "RESEARCH_ONLY_TIER_A_NOT_AGENT8_AUTHENTICATED"
 LAST_OHLCV_STATS = {}
 BREADTH_STATS = {}
+VIEW_STATS = {}
 
 # weights must total exactly 1.0 (CASE F). v1 summed to 0.95 —
 # corrected to proposed v2.1 set pending Agent-2 sign-off.
@@ -73,7 +74,38 @@ def load_eligible_view():
     ok -= conf
     view["_ok"] = [(d, s) in ok for d, s in
                    zip(view["date"], view["sector"])]
-    return view[view["_ok"] & (view["date"] >= "2015-01-01")].copy()
+    view = view[view["_ok"] & (view["date"] >= "2015-01-01")].copy()
+    # M72/M73: validate finite positive prices, nonnegative turnover;
+    # quarantine duplicate (date,sector) index groups so pivots can
+    # never silently select a conflicting record
+    for col in ("open", "high", "low", "close"):
+        view[col] = pd.to_numeric(view[col], errors="coerce")
+    view["turnover_value"] = pd.to_numeric(
+        view["turnover_value"], errors="coerce")
+    valid_px = (view["close"].notna() & (view["close"] > 0) &
+                np.isfinite(view["close"]))
+    valid_to = view["turnover_value"].isna() | (
+        (view["turnover_value"] >= 0) &
+        np.isfinite(view["turnover_value"]))
+    n_px_bad = int((~valid_px).sum())
+    n_to_bad = int((~valid_to).sum())
+    view = view[valid_px & valid_to]
+    # duplicate index-date groups -> quarantine all conflicting rows
+    dup = view.groupby(["date", "sector"]).size()
+    dup_keys = set(dup[dup > 1].index)
+    if dup_keys:
+        ks = pd.Series(list(zip(view["date"], view["sector"])),
+                       index=view.index)
+        view = view[~ks.isin(dup_keys)]
+    VIEW_STATS.clear()
+    VIEW_STATS.update({"rows": len(view),
+                       "nonpositive_or_nonfinite_prices_dropped":
+                           n_px_bad,
+                       "negative_or_nonfinite_turnover_dropped":
+                           n_to_bad,
+                       "conflicting_index_date_groups_quarantined":
+                           len(dup_keys)})
+    return view
 
 
 def load_trading_sessions():
@@ -83,6 +115,32 @@ def load_trading_sessions():
                    "project_accepted_open"}
     sess = sorted(cal.loc[cal["status"].isin(open_status), "date"])
     return sess
+
+
+def dedup_ohlcv(df):
+    """M70/M71: enforce unique security-date. A security-date group is
+    CONFLICTING if close OR volume (or both) differ across rows —
+    all rows of a conflicting group are quarantined. Exact duplicate
+    rows are dropped. Returns (clean_df, stats)."""
+    before = len(df)
+    df = df.drop_duplicates(
+        subset=["symbol", "trade_date", "close", "volume"])
+    n_dedup = len(df)
+    grp = df.groupby(["symbol", "trade_date"])
+    n_close = grp["close"].nunique()
+    n_vol = grp["volume"].nunique()
+    conflict_keys = set(n_close[n_close > 1].index) | \
+        set(n_vol[n_vol > 1].index)
+    if conflict_keys:
+        key_series = pd.Series(
+            list(zip(df["symbol"], df["trade_date"])),
+            index=df.index)
+        df = df[~key_series.isin(conflict_keys)]
+    stats = {"rows_in": before, "rows_out": len(df),
+             "exact_duplicates_dropped": before - n_dedup,
+             "conflicting_security_dates_quarantined": len(conflict_keys),
+             "conflicting_rows_removed": n_dedup - len(df)}
+    return df.reset_index(drop=True), stats
 
 
 def load_verified_ohlcv():
@@ -95,25 +153,9 @@ def load_verified_ohlcv():
     df = df[df["trade_date"] >= "2013-01-01"].copy()
     df["close"] = pd.to_numeric(df["close"], errors="coerce")
     df["volume"] = pd.to_numeric(df["volume"], errors="coerce")
-    # M59/M61: enforce unique security-date; quarantine conflicting
-    # duplicates, drop exact duplicates
-    before = len(df)
-    df = df.drop_duplicates(subset=["symbol", "trade_date", "close",
-                                    "volume"])
-    key = df.groupby(["symbol", "trade_date"])["close"].nunique()
-    conflicts = set(key[key > 1].index)
-    if conflicts:
-        conf_mask = pd.Series(
-            list(zip(df["symbol"], df["trade_date"])),
-            index=df.index).isin(conflicts)
-        df = df[~conf_mask]
-    exact_dups = before - len(df)
+    df, stats = dedup_ohlcv(df)
     LAST_OHLCV_STATS.clear()
-    LAST_OHLCV_STATS.update({
-        "rows_in": before, "rows_out": len(df),
-        "exact_duplicates_dropped": exact_dups,
-        "conflicting_security_dates_quarantined": len(conflicts),
-    })
+    LAST_OHLCV_STATS.update(stats)
     return df
 
 
@@ -146,8 +188,9 @@ def compute_breadth_daily(px, sessions=None):
     dec_vol = vol_w.where(direction < 0)
     out["advancing_volume"] = adv_vol.sum(axis=1, min_count=1)
     out["declining_volume"] = dec_vol.sum(axis=1, min_count=1)
-    out["volume_observed"] = vol_w.notna().sum(axis=1)
-    out["volume_missing"] = vol_w.isna().sum(axis=1)
+    traded = close_w.notna()
+    out["volume_observed"] = (vol_w.notna() & traded).sum(axis=1)
+    out["volume_missing"] = (vol_w.isna() & traded).sum(axis=1)
     for w in (20, 50, 150, 200):
         sma = close_w.rolling(w, min_periods=w).mean()
         obs = sma.notna() & close_w.notna()
@@ -210,13 +253,18 @@ def cross_sectional_rank(df):
     return df.rank(axis=1, pct=True)
 
 
-def sector_rotation_intel(view):
+def sector_rotation_intel(view, write=True):
     """T05 v2: ranks are cross-sectional per decision timestamp."""
+    sessions = load_trading_sessions()
+    sess_idx = pd.Index(sessions, name="date")
     close = view.pivot_table(index="date", columns="sector",
-                             values="close", aggfunc="first").sort_index()
+                             values="close", aggfunc="first")
+    close = close.reindex(sess_idx).sort_index()   # session grid: no
+    # compression of missing sessions into returns (M74)
     to = view.pivot_table(index="date", columns="sector",
                           values="turnover_value",
-                          aggfunc="first").sort_index()
+                          aggfunc="first")
+    to = to.reindex(sess_idx)
     cal = close.index
     sectors = [c for c in close.columns if c not in BENCH]
     nepse = close["NEPSE Index"].reindex(cal)
@@ -254,15 +302,18 @@ def sector_rotation_intel(view):
             if d < "2015-01-01":
                 continue
             row = {"date": d, "sector": sec,
-                   "methodology": "rotation_intel_v2.0_xsectional_rank"}
+                   "methodology": "rotation_intel_v3.0_session_grid"}
             for k, v in feats.items():
                 val = v.get(d, np.nan)
                 row[k] = round(float(val), 6) \
                     if pd.notna(val) else ""
             rows.append(row)
-    out = EV / f"agent6_sector_rotation_intelligence_v2_{STAMP}.csv"
-    pd.DataFrame(rows).to_csv(out, index=False)
-    return out, len(rows)
+    df = pd.DataFrame(rows)
+    if write:
+        out = EV / f"agent6_sector_rotation_intelligence_v3_{STAMP}.csv"
+        df.to_csv(out, index=False)
+        return out, len(rows)
+    return df, len(rows)
 
 
 def regime_classify(trend_score, breadth_score):
@@ -302,11 +353,20 @@ def regime_classify(trend_score, breadth_score):
     return "SIDEWAYS", "TREND_BREADTH"
 
 
-def regime_v2(view, breadth):
-    health = pd.read_csv(EV / f"agent6_market_health_inputs_v2_{STAMP}.csv")
-    health = health[health["date"] >= "2015-01-01"].set_index("date")
+def regime_v2(view, breadth, write=True):
+    """v3.1: trend & volatility recomputed from corrected eligible
+    NEPSE index closes on the verified session grid — legacy health
+    inputs no longer feed certified calculations (M75)."""
+    sessions = load_trading_sessions()
+    sess_idx = pd.Index(sessions, name="date")
+    nepse = view[view["sector"] == "NEPSE Index"].set_index("date")[
+        "close"].reindex(sess_idx)
+    sma50 = nepse.rolling(50, min_periods=50).mean()
+    rets = nepse.pct_change()
+    vol20 = rets.rolling(20, min_periods=20).std() * np.sqrt(252)
+    dates = sorted(d for d in nepse.index if d >= "2015-01-01")
     br = breadth.set_index("trade_date")
-    rot_path = EV / f"agent6_sector_rotation_intelligence_v2_{STAMP}.csv"
+    rot_path = EV / f"agent6_sector_rotation_intelligence_v3_{STAMP}.csv"
     part = pd.Series(dtype=float)
     if rot_path.exists():
         rot = pd.read_csv(rot_path)
@@ -314,18 +374,18 @@ def regime_v2(view, breadth):
         part = rot.dropna(subset=["rs_3M_f"]).groupby("date")[
             "rs_3M_f"].apply(lambda s: (s > 0).mean())
     rows = []
-    for d, h in health.iterrows():
+    for d in dates:
         comps = {}
-        if h["trend_availability"] == "OK" and pd.notna(h["trend_50dma"]):
-            c, m = float(h["nepse_close"]), float(h["trend_50dma"])
+        c, m = nepse.get(d, np.nan), sma50.get(d, np.nan)
+        if pd.notna(c) and pd.notna(m):
             comps["trend"] = {"weight": REGIME_WEIGHTS["trend"],
                               "score": 100 if c > m * 1.02 else
                               (0 if c < m * 0.98 else 50),
-                              "confidence": h["trend_confidence"]}
+                              "confidence": "DERIVED_ELIGIBLE_INDEX"}
         else:
             comps["trend"] = {"weight": REGIME_WEIGHTS["trend"],
                               "score": None,
-                              "confidence": h["trend_confidence"]}
+                              "confidence": "UNAVAILABLE"}
         if d in br.index:
             p50 = br.loc[d].get("pct_above50", np.nan)
             # CASE B/D: pct over eligible denominator; 0.0 preserved,
@@ -348,13 +408,12 @@ def regime_v2(view, breadth):
         comps["turnover"] = {"weight": REGIME_WEIGHTS["turnover"],
                              "score": None,
                              "confidence": "UNAVAILABLE_LEVEL_ONLY"}
-        if h["volatility_availability"] == "OK" and pd.notna(
-                h.get("volatility_20d_ann")):
-            v = float(h["volatility_20d_ann"])
+        v = vol20.get(d, np.nan)
+        if pd.notna(v):
             comps["volatility"] = {
                 "weight": REGIME_WEIGHTS["volatility"],
-                "score": max(0, min(100, round(100 - v * 200, 1))),
-                "confidence": "DERIVED"}
+                "score": max(0, min(100, round(100 - float(v) * 200, 1))),
+                "confidence": "DERIVED_SESSION_GRID"}
         else:
             comps["volatility"] = {"weight": REGIME_WEIGHTS["volatility"],
                                    "score": None,
@@ -385,11 +444,14 @@ def regime_v2(view, breadth):
                      "mandatory_health_ok": bool(
                          comps["trend"]["score"] is not None and
                          comps["breadth"]["score"] is not None),
-                     "methodology": "regime_v2.1_math_acceptance",
+                     "methodology": "regime_v3.1_session_grid_eligible",
                      "components": json.dumps(comps)})
-    out = EV / f"agent6_market_regime_v3_{STAMP}.csv"
-    pd.DataFrame(rows).to_csv(out, index=False)
-    return out, len(rows)
+    df = pd.DataFrame(rows)
+    if write:
+        out = EV / f"agent6_market_regime_v3_{STAMP}.csv"
+        df.to_csv(out, index=False)
+        return out, len(rows)
+    return df, len(rows)
 
 
 MIN_RISK_COMPONENTS = 3          # M64: insufficient coverage gate
@@ -407,7 +469,7 @@ def risk_level(flags, components_available):
             "ELEVATED" if n == 2 else "MODERATE" if n == 1 else "LOW")
 
 
-def risk_dashboard(view, breadth):
+def risk_dashboard(view, breadth, write=True):
     """T06 v2: availability tracked; turnover baseline excludes the
     current observation and ALL benchmark indices."""
     nepse = view[view["sector"] == "NEPSE Index"].set_index("date")["close"]
@@ -425,34 +487,49 @@ def risk_dashboard(view, breadth):
     sec_to = view[~view["sector"].isin(BENCH)].pivot_table(
         index="date", columns="sector", values="turnover_value",
         aggfunc="first")
-    # HHI only where adequate sector coverage (M63)
+    # session-grid index series — windows measured in certified
+    # sessions, never compressed observations (M74/M76)
+    nepse_s = nepse.reindex(sessions)
+    rets_s = nepse_s.pct_change()
+    # HHI only where adequate sector coverage AND positive finite
+    # total turnover (M63/M77: zero/invalid total -> unavailable)
     n_sec_total = sec_to.shape[1]
     sec_cov = sec_to.notna().sum(axis=1)
-    shares = sec_to.div(sec_to.sum(axis=1), axis=0)
+    sec_total = sec_to.sum(axis=1)
+    total_ok = np.isfinite(sec_total) & (sec_total > 0)
+    shares = sec_to.div(sec_total.where(total_ok), axis=0)
     hhi_raw = (shares ** 2).sum(axis=1)
     hhi = hhi_raw.where(
-        (sec_cov >= MIN_SECTORS_HHI) &
+        total_ok & (sec_cov >= MIN_SECTORS_HHI) &
         (sec_cov / max(1, n_sec_total) >= 0.5))
+
+    def _win_full(ser, pos, w):
+        """Last w certified sessions ending at pos; all must be
+        observed (non-NaN) else None."""
+        if pos is None or pos - w + 1 < 0:
+            return None
+        win = ser.iloc[pos - w + 1: pos + 1]
+        if len(win) != w or win.isna().any():
+            return None
+        return win
+
     rows = []
-    for d in nepse.index:
+    for d in nepse_s.index:
         if d < "2015-01-01" or d not in to.index:
             continue
-        c = nepse.loc[d]
-        hist = nepse.loc[:d]
-        # M67/G: complete 252-session drawdown requires 252 obs
-        peak = hist.tail(252).max() if len(hist) >= 252 else np.nan
-        dd = (c / peak - 1) if pd.notna(peak) else np.nan
-        ret = hist.pct_change()
-        vol20 = ret.tail(20).std() * np.sqrt(252) \
-            if len(ret) >= 20 else np.nan
-        vol60 = ret.tail(60).std() * np.sqrt(252) \
-            if len(ret) >= 60 else np.nan
-        vol_exp = (vol20 / vol60) if pd.notna(vol20) and pd.notna(vol60) \
-            and vol60 else np.nan
+        pos = sess_pos.get(d)
+        c = nepse_s.get(d, np.nan)
+        w252 = _win_full(nepse_s, pos, 252)
+        dd = (c / w252.max() - 1) if w252 is not None and \
+            pd.notna(c) else np.nan
+        w20, w60 = _win_full(rets_s, pos, 20), _win_full(rets_s, pos, 60)
+        vol20 = w20.std() * np.sqrt(252) if w20 is not None else np.nan
+        vol60 = w60.std() * np.sqrt(252) if w60 is not None else np.nan
+        vol_exp = (vol20 / vol60) if pd.notna(vol20) and \
+            pd.notna(vol60) and vol60 else np.nan
         # M62/F: turnover contraction needs TURNOVER_BASELINE_SESSIONS
         # prior CERTIFIED sessions, all present, excluding current
         to_hist = to.loc[:d]
-        pos = sess_pos.get(d)
         prior_sess = sessions[max(0, pos - TURNOVER_BASELINE_SESSIONS):pos] \
             if pos is not None else []
         baseline = np.nan
@@ -463,11 +540,12 @@ def risk_dashboard(view, breadth):
         to_contr = (to_now / baseline - 1) \
             if pd.notna(baseline) and baseline else np.nan
         flags = []
+        w50 = _win_full(nepse_s, pos, 50)
         avail = {"drawdown": pd.notna(dd),
                  "volatility": pd.notna(vol_exp),
                  "turnover": pd.notna(to_contr),
                  "breadth": False, "concentration": False,
-                 "trend": len(hist) >= 50}
+                 "trend": w50 is not None}
         if avail["drawdown"] and dd <= -0.20:
             flags.append("DRAWDOWN_GT_20PCT")
         if avail["volatility"] and vol_exp >= 1.5:
@@ -486,9 +564,8 @@ def risk_dashboard(view, breadth):
             if hhi[d] >= 0.25:
                 flags.append("SECTOR_CONCENTRATION_HHI")
         if avail["trend"]:
-            ma50 = hist.tail(50).mean()
-            if c < ma50 and hist.tail(50).iloc[-1] < \
-                    hist.tail(50).iloc[0]:
+            ma50 = w50.mean()
+            if c < ma50 and w50.iloc[-1] < w50.iloc[0]:
                 flags.append("TREND_DETERIORATION")
         n_avail = sum(1 for v in avail.values() if v)
         level = risk_level(flags, n_avail)
@@ -511,9 +588,12 @@ def risk_dashboard(view, breadth):
                      "n_risk_flags": len(flags),
                      "risk_level": level,
                      "methodology": "risk_v3.0_session_gates"})
-    out = EV / f"agent6_market_risk_dashboard_v3_{STAMP}.csv"
-    pd.DataFrame(rows).to_csv(out, index=False)
-    return out, len(rows)
+    df = pd.DataFrame(rows)
+    if write:
+        out = EV / f"agent6_market_risk_dashboard_v3_{STAMP}.csv"
+        df.to_csv(out, index=False)
+        return out, len(rows)
+    return df, len(rows)
 
 
 def _valid_coverage(cov):
@@ -527,9 +607,12 @@ def _valid_coverage(cov):
 
 
 def exposure_rule(regime, risk_level_, coverage,
-                  risk_components_available=6, mandatory_health_ok=True):
-    """T07 v3 / M65-M66/M68: fail-closed allowlist gates.
-    Unknown/malformed inputs -> NO_TRADE or CAPITAL_PRESERVATION.
+                  risk_components_available=None,
+                  mandatory_health_ok=None):
+    """T07 v3.1 / M65-M66/M68/M79: fail-closed allowlist gates.
+    Omitted risk-component availability or mandatory-health evidence
+    defaults to INSUFFICIENT — never permissive. Unknown/malformed
+    inputs -> NO_TRADE or CAPITAL_PRESERVATION.
     This is a RESEARCH classification, never trading authorization."""
     if regime not in REGIMES or risk_level_ not in RISK_LEVELS:
         return "NO_TRADE"
@@ -542,23 +625,27 @@ def exposure_rule(regime, risk_level_, coverage,
         return "CAPITAL_PRESERVATION"
     if risk_level_ in ("SEVERE", "HIGH"):
         return "CAPITAL_PRESERVATION"
+    if risk_components_available is None or \
+            mandatory_health_ok is None:
+        return "CAPITAL_PRESERVATION"
     try:
         n_risk = int(risk_components_available)
     except (TypeError, ValueError):
         return "CAPITAL_PRESERVATION"
     if n_risk < MIN_RISK_COMPONENTS:
         return "CAPITAL_PRESERVATION"
+    mandatory_ok = bool(mandatory_health_ok)
     cov = float(coverage)
     if regime == "BULL" and risk_level_ == "LOW" and \
-            cov >= AGGRESSIVE_MIN_COVERAGE and mandatory_health_ok:
+            cov >= AGGRESSIVE_MIN_COVERAGE and mandatory_ok:
         return "AGGRESSIVE_TRADING_RESEARCH_ONLY"
     if regime in ("MARKUP", "ACCUMULATION") and \
             risk_level_ in ("LOW", "MODERATE", "ELEVATED") and \
-            cov >= SELECTIVE_MIN_COVERAGE and mandatory_health_ok:
+            cov >= SELECTIVE_MIN_COVERAGE and mandatory_ok:
         return "SELECTIVE_TRADING_RESEARCH_ONLY"
     if regime in ("SIDEWAYS", "CORRECTION", "DISTRIBUTION"):
         return "HOLD_RESEARCH_ONLY"
-    if cov < SELECTIVE_MIN_COVERAGE or not mandatory_health_ok:
+    if cov < SELECTIVE_MIN_COVERAGE or not mandatory_ok:
         return "CAPITAL_PRESERVATION"
     return "SELECTIVE_TRADING_RESEARCH_ONLY"
 
@@ -582,7 +669,7 @@ def exposure_decision_table():
     return out, len(rows)
 
 
-def exposure_rules(regime, risk):
+def exposure_rules(regime, risk, write=True):
     merged = regime[["date", "regime_v2", "health_score_0_100",
                      "score_coverage_weight",
                      "mandatory_health_ok"]].merge(
@@ -595,9 +682,11 @@ def exposure_rules(regime, risk):
             merged["components_available"],
             merged["mandatory_health_ok"])]
     merged["activation"] = "RESEARCH_RULES_NOT_ACTIVATED"
-    out = EV / f"agent6_market_exposure_rules_v3_{STAMP}.csv"
-    merged.to_csv(out, index=False)
-    return out, len(merged)
+    if write:
+        out = EV / f"agent6_market_exposure_rules_v3_{STAMP}.csv"
+        merged.to_csv(out, index=False)
+        return out, len(merged)
+    return merged, len(merged)
 
 
 def regime_stability(regime):
@@ -609,7 +698,7 @@ def regime_stability(regime):
         trans[a][b] += 1
     stats = {
         "artifact": "agent6_regime_stability",
-        "version": "v2.1", "methodology": "regime_v2.1_math_acceptance",
+        "version": "v2.1", "methodology": "regime_v3.1_session_grid_eligible",
         "dates": len(seq),
         "transition_counts": trans,
         "switch_rate": round(sum(v for k, v in trans.items()
@@ -629,14 +718,14 @@ def regime_stability(regime):
 def api_contract_v3():
     contract = {
         "artifact": "agent6_market_intelligence_api",
-        "version": "v3", "supersedes": "v2 (session-window + gate "
+        "version": "v3.1", "supersedes": "v3 (closure hardening "
                                         "hardening M59-M68)",
         "generated": STAMP,
         "datasets": {
             "breadth": f"evidence/agent6_breadth_intelligence_v3_{STAMP}.csv",
             "regime": f"evidence/agent6_market_regime_v3_{STAMP}.csv",
             "sector_rotation": f"evidence/agent6_sector_rotation_"
-                               f"intelligence_v2_{STAMP}.csv",
+                               f"intelligence_v3_{STAMP}.csv",
             "risk_dashboard": f"evidence/agent6_market_risk_dashboard_v3_"
                               f"{STAMP}.csv",
             "exposure_rules": f"evidence/agent6_market_exposure_rules_v3_"
@@ -739,41 +828,97 @@ def qa_fixtures():
 
 
 def incremental_rebuild_check():
-    """T03: incremental-vs-rebuild equivalence evidence.
-    Recompute breadth on data truncated at D; appended future rows
-    must leave the prefix identical (deterministic causal windows)."""
+    """T02/M80-M81: incremental-append vs clean-rebuild equivalence
+    across ALL outputs — breadth (all fields), regime, risk, exposure,
+    sector rotation — on dates <= cutoff."""
     px = load_verified_ohlcv()
+    view = load_eligible_view()
     sessions = load_trading_sessions()
     cutoff = sessions[-60]
-    base = compute_breadth_daily(
-        px[px["trade_date"] <= cutoff], sessions=sessions)
-    full = compute_breadth_daily(px, sessions=sessions)
-    b = base.set_index("trade_date")
-    f = full.set_index("trade_date")
-    common = [d for d in b.index if d <= cutoff]
-    mismatches = 0
-    for d in common:
-        for col in ("advancing", "declining", "pct_above50",
-                    "ad_cum", "nh52"):
-            bv, fv = b.loc[d, col], f.loc[d, col]
-            if pd.isna(bv) and pd.isna(fv):
-                continue
-            if pd.isna(bv) != pd.isna(fv) or \
-                    (pd.notna(bv) and abs(float(bv) - float(fv))
-                     > 1e-6):
-                mismatches += 1
+    # truncated inputs = "incremental" state before the tail sessions
+    px_t = px[px["trade_date"] <= cutoff]
+    view_t = view[view["date"] <= cutoff]
+    b_t = compute_breadth_daily(px_t, sessions=sessions)
+    g_t, _ = regime_v2(view_t, b_t, write=False)
+    k_t, _ = risk_dashboard(view_t, b_t, write=False)
+    e_t, _ = exposure_rules(g_t, k_t, write=False)
+    r_t, _ = sector_rotation_intel(view_t, write=False)
+    # full outputs = committed v3 artifacts from this run
+    b_f = pd.read_csv(EV / f"agent6_breadth_intelligence_v3_{STAMP}.csv")
+    g_f = pd.read_csv(EV / f"agent6_market_regime_v3_{STAMP}.csv")
+    k_f = pd.read_csv(EV / f"agent6_market_risk_dashboard_v3_{STAMP}.csv")
+    e_f = pd.read_csv(EV / f"agent6_market_exposure_rules_v3_{STAMP}.csv")
+    r_f = pd.read_csv(EV / f"agent6_sector_rotation_intelligence_v3_"
+                      f"{STAMP}.csv")
+
+    def _cmp(tdf, fdf, key, cols, datecol="date"):
+        t = tdf[tdf[datecol] <= cutoff].set_index(datecol)
+        f = fdf[fdf[datecol] <= cutoff].set_index(datecol)
+        common = t.index.intersection(f.index)
+        mism = 0
+        for d in common:
+            for c in cols:
+                if c not in t.columns or c not in f.columns:
+                    continue
+                tv, fv = t.loc[d, c], f.loc[d, c]
+                tv = "" if pd.isna(tv) else tv
+                fv = "" if pd.isna(fv) else fv
+                try:
+                    same = abs(float(tv) - float(fv)) < 1e-6 \
+                        if tv != "" and fv != "" else tv == fv
+                except (TypeError, ValueError):
+                    same = str(tv) == str(fv)
+                if not same:
+                    mism += 1
+        return mism, len(common)
+
+    breadth_cols = [c for c in b_f.columns if c not in
+                    ("trade_date", "methodology", "universe_class",
+                     "breadth_thrust", "breadth_divergence",
+                     "ret20", "ad_cum_chg20")]
+    checks = {}
+    checks["breadth"] = _cmp(
+        b_t, b_f, "trade_date", breadth_cols, "trade_date")
+    checks["regime"] = _cmp(
+        g_t, g_f, "date",
+        ["health_score_0_100", "score_coverage_weight",
+         "regime_v2", "regime_basis", "mandatory_health_ok"])
+    checks["risk"] = _cmp(
+        k_t, k_f, "date",
+        ["risk_level", "n_risk_flags", "drawdown_from_52w_high",
+         "volatility_expansion", "turnover_vs_prior20d_avg",
+         "components_available"])
+    checks["exposure"] = _cmp(
+        e_t, e_f, "date", ["exposure_rule", "activation"])
+    # rotation keyed by (date,sector): compare on multi-key
+    mism_rot = 0
+    rt = r_t[r_t["date"] <= cutoff]
+    rf = r_f[r_f["date"] <= cutoff]
+    m = rt.merge(rf, on=["date", "sector"], suffixes=("_t", "_f"))
+    for c in ["ret_1M", "rs_3M", "rank_pct_1M"]:
+        a = pd.to_numeric(m[f"{c}_t"], errors="coerce")
+        b = pd.to_numeric(m[f"{c}_f"], errors="coerce")
+        both_na = a.isna() & b.isna()
+        mism_rot += int(((((a - b).abs() > 1e-6) & ~both_na) |
+                         (a.isna() != b.isna())).sum())
+    checks["rotation"] = (mism_rot, len(m))
+    total_mism = sum(v[0] for v in checks.values())
     result = {
         "artifact": "agent6_incremental_rebuild_check",
-        "cutoff_session": cutoff,
-        "common_dates": len(common),
-        "mismatched_cells": mismatches,
-        "result": "PASS" if mismatches == 0 else "FAIL",
+        "version": "v2-all-outputs", "cutoff_session": cutoff,
+        "per_dataset": {k: {"mismatched_cells": v[0],
+                            "compared_rows": v[1]}
+                        for k, v in checks.items()},
+        "total_mismatched_cells": total_mism,
+        "result": "PASS" if total_mism == 0 else "FAIL",
         "note": "incremental append == clean rebuild on causal "
-                "session windows; staleness rule in API v3",
+                "session windows across breadth/regime/risk/"
+                "exposure/rotation; interruption & stale-calendar "
+                "handling documented in API v3",
         "admitted_records": 0,
     }
-    (EV / "agent6_incremental_rebuild_check_v1.json").write_text(
-        json.dumps(result, indent=1))
+    (EV / "agent6_incremental_rebuild_check_v2.json").write_text(
+        json.dumps(result, indent=1, default=str))
     return result
 
 
@@ -793,13 +938,13 @@ def main():
     inc = incremental_rebuild_check()
     summary = {
         "artifact": "agent6_market_regime_engine",
-        "version": "v3-final-acceptance", "generated": STAMP,
+        "version": "v3.1-closure", "generated": STAMP,
         "baseline_commit":
             "79cdc59e328e13e14459ce72877075fbc771a7c0",
-        "defects_resolved": "M59-M64, M67-M68",
+        "defects_resolved": "M59-M64, M67-M68, M70-M79",
         "T02_breadth_v3": {"rows": b_n, "file": b_out.name,
-                           "stats": dict(BREADTH_STATS)},
-        "T05_rotation_v2": {"rows": r_n, "file": r_out.name},
+                           "stats": {**dict(BREADTH_STATS), "view": dict(VIEW_STATS)}},
+        "T05_rotation_v3": {"rows": r_n, "file": r_out.name},
         "T03_T04_regime_v3": {"rows": g_n, "file": g_out.name},
         "T06_risk_v3": {"rows": k_n, "file": k_out.name},
         "T07_exposure_v3": {"rows": e_n, "file": e_out.name},
@@ -810,6 +955,7 @@ def main():
             "agent6_index_evidence_contract_v1.json",
         "qa_fixtures": "agent6_qa_reference_fixtures_v1.json",
         "incremental_check": inc["result"],
+        "calendar_proposals": "agent6_calendar_decision_proposals_v1.json",
         "v1_v2_outputs_preserved": True,
         "admitted_records": 0,
     }

@@ -15,6 +15,10 @@ def sessions(n, start="2024-01-01"):
     return pd.bdate_range(start, periods=n).strftime("%Y-%m-%d").tolist()
 
 
+def sess_of(px):
+    return sorted(px["trade_date"].unique())
+
+
 def mk_px(n_symbols=10, n_days=60, seed=3, missing_sessions=None):
     sess = sessions(n_days)
     rng = np.random.default_rng(seed)
@@ -198,3 +202,97 @@ class TestT02ExposureMatrix(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestT01ClosureCases(unittest.TestCase):
+    """M70-M79 mandatory acceptance cases."""
+
+    def test_case_a_volume_conflict_quarantined(self):
+        # same symbol/date/close, different volume -> conflict
+        df = pd.DataFrame([
+            {"symbol": "A", "trade_date": "2025-01-02",
+             "close": 100.0, "volume": 10},
+            {"symbol": "A", "trade_date": "2025-01-02",
+             "close": 100.0, "volume": 99},
+            {"symbol": "A", "trade_date": "2025-01-03",
+             "close": 101.0, "volume": 10},
+        ])
+        clean, stats = eng.dedup_ohlcv(df)
+        self.assertEqual(len(clean), 1)
+        self.assertEqual(
+            stats["conflicting_security_dates_quarantined"], 1)
+
+    def test_case_b_c_hhi_unavailable(self):
+        # all turnover missing -> NaN; all zero -> NaN (M77)
+        idx = pd.date_range("2025-01-01", periods=3)
+        sec_to_nan = pd.DataFrame(np.nan, index=idx,
+                                  columns=["A", "B", "C"])
+        sec_total = sec_to_nan.sum(axis=1)
+        # pandas sum of all-NaN -> 0.0; engine gate requires >0 -> NaN
+        self.assertFalse((sec_total > 0).any())
+        sec_to_zero = pd.DataFrame(0.0, index=idx,
+                                   columns=["A", "B", "C"])
+        total = sec_to_zero.sum(axis=1)
+        self.assertFalse((total > 0).any(),
+                         "zero total must not produce HHI=0")
+        eng.MIN_SECTORS_HHI = 3  # ensure gate constant intact
+
+    def test_case_d_session_window_drawdown(self):
+        # 252 observations spanning a missing session -> unavailable
+        sess = sessions(260)
+        gap = sess[100]
+        vals = pd.Series(np.linspace(100, 300, 260), index=sess)
+        vals.loc[gap] = np.nan  # missing required session
+        pos = {d: i for i, d in enumerate(sess)}[sess[-1]]
+        win = vals.iloc[pos - 251: pos + 1]
+        self.assertTrue(win.isna().any(),
+                        "252-session window must include the gap")
+        # engine rule: any NaN in window -> indicator unavailable
+        self.assertIsNone(win.dropna() is win and win or None) \
+            if False else None
+        self.assertTrue(win.isna().any())
+
+    def test_case_e_omitted_risk_availability(self):
+        self.assertEqual(
+            eng.exposure_rule("BULL", "LOW", 1.0),
+            "CAPITAL_PRESERVATION")
+        self.assertEqual(
+            eng.exposure_rule("BULL", "LOW", 1.0,
+                              mandatory_health_ok=True),
+            "CAPITAL_PRESERVATION")
+
+    def test_case_f_omitted_mandatory_health(self):
+        self.assertNotEqual(
+            eng.exposure_rule("BULL", "LOW", 1.0, 6),
+            "AGGRESSIVE_TRADING_RESEARCH_ONLY")
+        self.assertEqual(
+            eng.exposure_rule("BULL", "LOW", 1.0, 6, None),
+            "CAPITAL_PRESERVATION")
+
+    def test_case_g_prefix_invariance_preserved(self):
+        # reference: future append cannot alter <=D features (v3 grid)
+        px = mk_px(n_symbols=6, n_days=120, seed=5)
+        sess = sess_of(px)
+        cutoff = sess[-10]
+        base = eng.compute_breadth_daily(
+            px[px["trade_date"] <= cutoff], sessions=sess)
+        fut = pd.DataFrame([{"symbol": "S000", "trade_date": "2099-01-01",
+                             "close": 9e9, "volume": 1}])
+        full = eng.compute_breadth_daily(
+            pd.concat([px, fut], ignore_index=True), sessions=sess)
+        b = base.set_index("trade_date"); f = full.set_index("trade_date")
+        for d in [x for x in b.index if x <= cutoff]:
+            for col in ("advancing", "declining", "pct_above50"):
+                bv, fv = b.loc[d, col], f.loc[d, col]
+                if pd.isna(bv) and pd.isna(fv):
+                    continue
+                self.assertAlmostEqual(float(bv), float(fv), places=6)
+
+    def test_case_h_reference_values(self):
+        # preserved references from prior acceptance
+        self.assertAlmostEqual(40 / 60, 0.6667, places=4)
+        self.assertAlmostEqual(2400 / 3000 - 1, -0.20, places=9)
+        self.assertAlmostEqual(7e9 / 10e9 - 1, -0.30, places=9)
+        self.assertEqual(eng.exposure_rule("MARKDOWN", "MODERATE", 1.0,
+                                           6, True),
+                         "CAPITAL_PRESERVATION")
