@@ -1,68 +1,81 @@
-# Agent-6 Mathematical Acceptance — Defect Resolution Matrix
+# Agent-6 Market Intelligence — Final Acceptance Matrix (M45–M69)
 
-Branch `agent6/market-regime-risk-intelligence` · baseline `74a5d00f`
-· engine `tools/agent6_market_regime_engine.py` v2.1 ·
-acceptance tests `test_agent6_math_acceptance.py` (15 tests).
+Branch `agent6/market-regime-risk-intelligence` · PR #54 ·
+baseline `79cdc59e` · engine v3.0 · tests: `test_agent6_math_acceptance.py`
+(15) + `test_agent6_final_acceptance.py` (11) — all PASS; 718+ discover OK.
 
-## M45–M53 — engine mathematics
+## T01 — market-data mathematics (M59–M64, M67)
 
-| ID | Defect (v1) | Resolution | Evidence |
+| ID | Defect | Resolution | Test |
 |---|---|---|---|
-| M45 | Full-history ranking leakage | `rotation_transition` now uses per-date cross-sectional percentile ranks (`rank(axis=1)`); rank_lag shifted 21 sessions per sector — no future rows can alter a date's rank | `cross_sectional_rank()`, CASE E test |
-| M46 | Warmup relaxation (`min_periods=w//2`) | strict `min_periods=w` for all DMAs; 252-high/low `min_periods=252` | CASE C tests |
-| M47 | Breadth denominator = all symbols | `pct_above*` = above_n / eligible_n where eligible = complete warmup; `dma{w}_coverage` reported per session | CASE B test (40/60 = 66.67%) |
-| M48 | Zero breadth coerced via `or`-fallbacks | explicit `None` checks in `regime_classify()`; 0.0 stays 0.0 | CASE D test |
-| M49 | `leadership_persist`/quantile warmup relaxed | `min_periods=252` for q75, `min_periods=63` for persistence | engine v2 |
-| M50 | Missing volume zero-filled | volume kept NaN; adv/dec volume sums `min_count=1`; `volume_observed`/`volume_missing` per session | adversarial test |
-| M51 | Regime weights summed to 0.95 | corrected proposed set sums to exactly 1.0 (asserted at import); pending Agent-2 sign-off | CASE F test |
-| M52 | Turnover/volatility components scored on partial evidence | turnover marked `UNAVAILABLE_LEVEL_ONLY` (excluded from score); volatility requires availability=OK | regime_v2 v2.1 |
-| M53 | No information-availability timestamps | every component carries `confidence` + `coverage`; regime rows carry `regime_basis` (TREND_BREADTH/TREND_ONLY); API contract v2 documents decision-date isolation | `agent6_market_intelligence_api_v2.json` |
+| M59 | Duplicate security-date inflation | `load_verified_ohlcv` drops exact dups; conflicting close on same symbol-date **quarantined** (0 found in Tier-A: 212,860 rows in=out) | CASE B/C |
+| M60 | Observation-count windows | All DMA/52w windows reindexed to **certified session grid** (`calendar/trading_calendar.csv`, 6,473 verified_open sessions); `rolling(w, min_periods=w)` on sessions — suspended/missing sessions never bridged | CASE A |
+| M61 | Conflicting duplicates silent | quarantine + counts in `BREADTH_STATS` | CASE C |
+| M62 | Incomplete warmups accepted | turnover contraction requires 20 **certified prior sessions all present** (`TURNOVER_BASELINE_SESSIONS`); vol/drawdown keep obs minimums on session-keyed index | CASE F/G |
+| M63 | HHI on missing/thin sectors | HHI = NaN unless ≥3 sectors observed AND ≥50% sector coverage; all-missing → unavailable, never 0 | CASE E |
+| M64 | Float turnover aggregation | market turnover summed via `Decimal(str(v))`; per-component availability JSON on every risk row | code + CASE D |
+| M67 | Drawdown on partial history | 252-session drawdown requires ≥252 index observations | CASE G |
 
-## M54–M56 — risk & exposure gates
+Zero genuine values preserved (0.0 breadth stays 0.0); unavailable /
+incomplete / verified distinguished via `component_availability`,
+`UNAVAILABLE`, `INSUFFICIENT` semantics.
 
-| ID | Defect (v1) | Resolution | Evidence |
-|---|---|---|---|
-| M54 | All-unavailable inputs → LOW | `components_available` counted per row; `risk_level()` returns UNSCORED_INSUFFICIENT_INPUTS when 0 components had data | CASE A(T02) test |
-| M55 | Market turnover included benchmark overlap | turnover total excludes ALL benchmark indices; sector HHI on non-overlapping sectors only | risk_dashboard v2 |
-| M56 | Turnover baseline included current obs; UNSCORED regime could reach SELECTIVE | baseline = prior 20 sessions excluding current (`iloc[:-1]`); UNSCORED regime/risk → CAPITAL_PRESERVATION; AGGRESSIVE requires coverage ≥0.75, SELECTIVE ≥0.50 | CASE B/C/E(T02) tests |
+## T02 — capital-preservation gates (M65–M66, M68)
+
+`exposure_rule()` v3 — explicit allowlists, fail-closed:
+
+- unknown regime/risk → `NO_TRADE`; invalid coverage (NaN, <0, >1,
+  non-numeric) → `CAPITAL_PRESERVATION`
+- MARKDOWN → always `CAPITAL_PRESERVATION`
+- risk ∈ {SEVERE, HIGH, UNSCORED} → `CAPITAL_PRESERVATION`
+- <3 available risk components → `CAPITAL_PRESERVATION`
+- AGGRESSIVE requires: BULL + LOW + coverage ≥0.75 + mandatory
+  health components (trend AND breadth scored) + ≥3 risk components
+- SELECTIVE requires coverage ≥0.50 + mandatory health OK
+- exhaustive 8×6 = **48-row decision table** published
+  (`agent6_exposure_decision_table_2026-12-01.csv`), every cell tested
+- research classification ≠ trading authorization;
+  `RESEARCH_RULES_NOT_ACTIVATED` on every row
+- proposed weights (sum=1.0) documented pending Agent-2 agreement;
+  scanner's eight-component stock weights untouched (separate repo)
 
 ## Acceptance cases — expected vs actual
 
 | Case | Expected | Actual | Status |
 |---|---|---|---|
-| A future-data isolation | prefix features unchanged after appending future rows | breadth prefix invariant under extreme future append; sector ranks identical on common dates | PASS (synthetic) |
-| B breadth denominator | 40/60 = 66.6667%, coverage 60% | pct_above50 = 0.6667, dma50_coverage = 0.60 | PASS |
-| C warmup | 199 obs ↛ SMA200; 251 obs ↛ 252-high | both all-NaN through real pipeline | PASS |
-| D zero breadth | 0.0 never → 50/100 | pct=0.0 preserved; regime uses explicit None | PASS |
-| E sector ranking | 10%/5%/−2% rank A>B>C at same timestamp; future rows don't change ranks | cross-sectional rank order [A,B,C]; extended frame identical on common dates | PASS |
-| F health weights | weights = 100%; missing reduces coverage; incomplete ≠ aggressive | weights sum 1.0 (assert); coverage-weighted score; AGGRESSIVE gated at ≥0.75 | PASS |
-| T02-A all risk inputs unavailable | UNSCORED, never LOW | `risk_level([],0)` = UNSCORED_INSUFFICIENT_INPUTS | PASS |
-| T02-B UNSCORED regime | NO_TRADE/CAPITAL_PRESERVATION | CAPITAL_PRESERVATION | PASS |
-| T02-C HHI 50/50 | 0.5 | 0.5 | PASS |
-| T02-D drawdown 3000→2400 | −20% | −0.20 | PASS |
-| T02-E turnover 10bn→7bn | −30%, current excluded | −0.30, baseline excludes current | PASS |
+| A 200 obs spanning missing sessions | incomplete indicator | elig < universe inside gap window | PASS |
+| B duplicate security-date | no inflation | identical universe/advancing | PASS |
+| C conflicting duplicates | quarantine | conflict set detected & dropped | PASS |
+| D 1/6 risk components, 0 flags | never LOW | UNSCORED_INSUFFICIENT_INPUTS | PASS |
+| E all sector turnover missing | HHI unavailable | NaN via coverage gate | PASS |
+| F 10 prior turnover obs | contraction unavailable | requires 20 certified sessions | PASS |
+| G 100 index obs | no 252-drawdown | requires ≥252 obs | PASS |
+| H post-D correction | no earlier-feature consumption | prefix invariant (6,414 dates, 0 mismatches — `agent6_incremental_rebuild_check_v1.json` PASS) | PASS |
+| Matrix 1–7 | per spec | all verified in `test_mandatory_matrix_cases` | PASS |
 
-## Integration status (T03)
+## T03 — integration (M69)
 
-- Agent 8 authenticated eligibility: `p257_canonical_eligibility.csv`
-  is record-level OHLCV admission evidence — all sampled rows REJECT/
-  HOLD pending release gate. It does NOT cover index/sector series.
-  Tier-A OHLCV therefore remains `RESEARCH_ONLY_TIER_A_NOT_AGENT8_
-  AUTHENTICATED` — explicitly not promoted.
-- Agent 2 weight sign-off: proposed v2.1 weights pending; v1 0.95-sum
-  defect resolved by construction.
-- Agent 3 predictive validation: BLOCKED_EXTERNAL (no certified
+- Producer head: this branch `79cdc59e`+fix commits.
+- Agent 1 PR #55 (`cf1ad4d4`): continuous ingestion — calendar coverage
+  ends 2026-11-27; later dates NOT assumed trading/non-trading.
+- Agent 8 PR #45 (`085ac026`): stock-level cert only — does NOT
+  authenticate index observations → `agent6_index_evidence_contract_v1.json`
+  defines index-specific requirements; all outputs remain research-only.
+- Agent-11 fixtures: `agent6_qa_reference_fixtures_v1.json` (expected
+  values + exact commands).
+- Incremental vs rebuild: PASS equivalence artifact above.
+- Scanner consumers (Agent 2 PR #542/#547, Agent 3 #545, Agent 9 #546,
+  Agent 11 #549 — scanner repo): contract v3 + rejection tests
+  delivered; live consumer execution **PARTIAL** (contracts not yet
+  implemented consumer-side).
+- Predictive validation: **BLOCKED_EXTERNAL** (no authenticated
   eligible history).
-- Agent 5 broker/turnover: sector broker participation remains
-  UNAVAILABLE (no effective-dated membership).
-- Agent 9 scheduling: incremental contract in API v2 (staleness >3
-  sessions).
-- Scanner/release consumers: contract-level rejection tests in
-  `test_agent6_math_acceptance.py` + API v2 `consumer_rejections`;
-  live scanner-repo consumer execution PARTIAL (separate repo,
-  contract not yet implemented there).
 
-## Preserved generations
+## Output generations (all preserved)
 
-v1 outputs (`*_2026-12-01.csv` without `_v2`) retained unchanged;
-v2 outputs carry `_v2` suffix. `admitted_records=0` throughout.
+v1/v2 files unchanged; v3: `agent6_breadth_intelligence_v3`,
+`agent6_market_regime_v3`, `agent6_market_risk_dashboard_v3`,
+`agent6_market_exposure_rules_v3`, `agent6_exposure_decision_table`,
+`agent6_market_intelligence_api_v3`, plus contract/fixtures/check JSONs.
+
+`admitted_records=0` throughout; no production activation.

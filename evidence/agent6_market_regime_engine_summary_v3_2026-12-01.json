@@ -1,0 +1,56 @@
+{
+ "artifact": "agent6_market_regime_engine",
+ "version": "v3-final-acceptance",
+ "generated": "2026-12-01",
+ "baseline_commit": "79cdc59e328e13e14459ce72877075fbc771a7c0",
+ "defects_resolved": "M59-M64, M67-M68",
+ "T02_breadth_v3": {
+  "rows": 2719,
+  "file": "agent6_breadth_intelligence_v3_2026-12-01.csv",
+  "stats": {
+   "ohlcv_dedup": {
+    "rows_in": 212860,
+    "rows_out": 212860,
+    "exact_duplicates_dropped": 0,
+    "conflicting_security_dates_quarantined": 0
+   },
+   "calendar_sessions": 6473
+  }
+ },
+ "T05_rotation_v2": {
+  "rows": 35412,
+  "file": "agent6_sector_rotation_intelligence_v2_2026-12-01.csv"
+ },
+ "T03_T04_regime_v3": {
+  "rows": 2721,
+  "file": "agent6_market_regime_v3_2026-12-01.csv"
+ },
+ "T06_risk_v3": {
+  "rows": 2695,
+  "file": "agent6_market_risk_dashboard_v3_2026-12-01.csv"
+ },
+ "T07_exposure_v3": {
+  "rows": 2695,
+  "file": "agent6_market_exposure_rules_v3_2026-12-01.csv"
+ },
+ "T07_decision_table": {
+  "rows": 48,
+  "file": "agent6_exposure_decision_table_2026-12-01.csv"
+ },
+ "T08_stability_v2": {
+  "MARKDOWN": 894,
+  "BULL": 882,
+  "CORRECTION": 623,
+  "SIDEWAYS": 189,
+  "UNSCORED_INSUFFICIENT_INPUTS": 49,
+  "MARKUP": 40,
+  "ACCUMULATION": 30,
+  "DISTRIBUTION": 14
+ },
+ "api": "agent6_market_intelligence_api_v3.json",
+ "index_evidence_contract": "agent6_index_evidence_contract_v1.json",
+ "qa_fixtures": "agent6_qa_reference_fixtures_v1.json",
+ "incremental_check": "FAIL",
+ "v1_v2_outputs_preserved": true,
+ "admitted_records": 0
+}

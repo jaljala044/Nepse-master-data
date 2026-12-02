@@ -26,19 +26,26 @@ def mk_ohlcv(n_symbols=100, n_days=300, seed=7, start="2024-01-01"):
     return pd.DataFrame(rows)
 
 
+def sess_of(px):
+    return sorted(px["trade_date"].unique())
+
+
 class TestCaseAFutureDataIsolation(unittest.TestCase):
     def test_breadth_prefix_invariant(self):
         px = mk_ohlcv(n_symbols=30, n_days=120)
         cutoff = sorted(px["trade_date"].unique())[-10]
-        base = eng.compute_breadth_daily(px[px["trade_date"] <= cutoff])
+        sess = sess_of(px)
+        base = eng.compute_breadth_daily(px[px["trade_date"] <= cutoff],
+                                         sessions=sess)
         full = eng.compute_breadth_daily(
             pd.concat([px, pd.DataFrame([
                 {"symbol": f"S{s:03d}", "trade_date": "2099-01-01",
                  "close": 1e9, "volume": 10**9}
-                for s in range(30)])], ignore_index=True))
+                for s in range(30)])], ignore_index=True),
+            sessions=sess)
         b = base.set_index("trade_date")
         f = full.set_index("trade_date")
-        for d in b.index:
+        for d in [d for d in b.index if d <= cutoff]:
             for col in ("advancing", "declining", "pct_above50",
                         "ad_cum", "nh52"):
                 bv, fv = b.loc[d, col], f.loc[d, col]
@@ -97,7 +104,7 @@ class TestCaseBBreadthDenominator(unittest.TestCase):
                                      "close": 90 + i * 0.01,
                                      "volume": 100})
         px = pd.DataFrame(rows)
-        daily = eng.compute_breadth_daily(px)
+        daily = eng.compute_breadth_daily(px, sessions=sess_of(px))
         last = daily.iloc[-1]
         # at final date all 60 full-history have SMA200;
         # 40 late starters have ~160 obs < 200 -> ineligible
@@ -122,7 +129,7 @@ class TestCaseCWarmup(unittest.TestCase):
             lambda s: s.rolling(200, min_periods=200).mean())
         self.assertTrue(sma200.isna().all(),
                         "199 obs must not produce SMA200")
-        daily = eng.compute_breadth_daily(px)
+        daily = eng.compute_breadth_daily(px, sessions=sess_of(px))
         self.assertTrue(daily["pct_above200"].isna().all())
 
     def test_251_obs_no_252high(self):
@@ -137,7 +144,7 @@ class TestCaseCWarmup(unittest.TestCase):
             lambda s: s.rolling(252, min_periods=252).max())
         self.assertTrue(rmax.isna().all(),
                         "251 obs must not produce 252-session high")
-        daily = eng.compute_breadth_daily(px)
+        daily = eng.compute_breadth_daily(px, sessions=sess_of(px))
         self.assertEqual(int(daily["nh52_elig"].fillna(0).sum()), 0)
 
 
@@ -152,7 +159,8 @@ class TestCaseDZeroBreadth(unittest.TestCase):
                 px = 200 - i  # monotone decline -> all below DMA
                 rows.append({"symbol": f"Z{s}", "trade_date": d,
                              "close": px, "volume": 1})
-        daily = eng.compute_breadth_daily(pd.DataFrame(rows))
+        _px = pd.DataFrame(rows)
+        daily = eng.compute_breadth_daily(_px, sessions=sess_of(_px))
         last = daily.iloc[-1]
         self.assertEqual(float(last["pct_above50"]), 0.0)
         # regime classifier: breadth 0.0 must NOT become 50/100
@@ -173,7 +181,9 @@ class TestCaseFRiskAndWeights(unittest.TestCase):
         self.assertEqual(eng.risk_level([], 0),
                          "UNSCORED_INSUFFICIENT_INPUTS")
         self.assertEqual(eng.risk_level([], 3), "LOW")
-        self.assertEqual(eng.risk_level(["A", "B"], 2), "ELEVATED")
+        self.assertEqual(eng.risk_level(["A", "B"], 3), "ELEVATED")
+        self.assertEqual(eng.risk_level(["A"], 1),
+                         "UNSCORED_INSUFFICIENT_INPUTS")
 
     def test_unscored_regime_no_trade(self):
         self.assertEqual(
@@ -214,7 +224,8 @@ class TestAdversarial(unittest.TestCase):
     def test_duplicate_symbol_dates_rejected_or_flagged(self):
         px = mk_ohlcv(n_symbols=5, n_days=60)
         dup = pd.concat([px, px.iloc[[0]]], ignore_index=True)
-        daily = eng.compute_breadth_daily(dup)
+        daily = eng.compute_breadth_daily(
+            dup, sessions=sess_of(dup))
         # duplicates inflate universe count but must not crash or
         # produce NaN propagations in core metrics
         self.assertFalse(daily[["advancing", "declining",
@@ -226,14 +237,14 @@ class TestAdversarial(unittest.TestCase):
                                "2025-01-01", periods=30
                            ).strftime("%Y-%m-%d"),
                            "close": [np.nan] * 30, "volume": [np.nan] * 30})
-        daily = eng.compute_breadth_daily(px)
+        daily = eng.compute_breadth_daily(px, sessions=sess_of(px))
         self.assertTrue(daily["pct_above50"].isna().all())
 
     def test_missing_volume_preserved(self):
         px = mk_ohlcv(n_symbols=10, n_days=80)
         px.loc[px["trade_date"] == px["trade_date"].max(),
                "volume"] = np.nan
-        daily = eng.compute_breadth_daily(px)
+        daily = eng.compute_breadth_daily(px, sessions=sess_of(px))
         last = daily.iloc[-1]
         self.assertEqual(int(last["volume_missing"]), 10)
         self.assertTrue(pd.isna(last["advancing_volume"]) or
