@@ -1,0 +1,33 @@
+{
+ "artifact": "p318_sypnl_decision",
+ "generated": "2026-12-02",
+ "gap_key": "2026-01-14:SYPNL",
+ "symbol": "SYPNL",
+ "security_id": "9303",
+ "values": {
+  "p315_candidate_close": "1383",
+  "quarantine_official_close": "1385.0",
+  "srijan_close": "1383",
+  "recon_contract_order_last_rate": "1385.00",
+  "hf_time_order_close": "1385",
+  "hf_time_order_open": "1410.1",
+  "hf_timed_rows": 5293
+ },
+ "analysis": "published daily-bar lineage (srijan/chukul \u2014 one upstream) reports close=1383; NEPSE official price_volume_history quarantine row and the floorsheet transaction tape (time-ordered last trade 14:59:59.711 @1385.00, contract-order last_rate 1385.00) both report 1385. Two independent witnesses (official + tape) support 1385; the published 1383 is single-lineage and dissenting.",
+ "decision": "PROPOSE_CLOSE_1385_HOLD_P315_1383",
+ "correction_request": {
+  "field": "close",
+  "proposed_value": "1385",
+  "evidence": [
+   "nepse_official_price_volume_history (quarantined row, sha-bound)",
+   "hf floorsheet time-order last trade"
+  ],
+  "supersedes": "p315 candidate close=1383 (single-lineage published consensus)"
+ },
+ "other_fields": "open/high/low/volume/turnover consensus unchanged (all sources agree)",
+ "restrictions": [
+  "independent approval required",
+  "official row itself is quarantined pending gate \u2014 this is a review request, not admission"
+ ],
+ "admitted_records": 0
+}
