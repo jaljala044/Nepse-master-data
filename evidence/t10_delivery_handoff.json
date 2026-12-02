@@ -1,0 +1,19 @@
+{
+ "task": "T10_delivery",
+ "generated": "2026-12-01",
+ "incremental_reconstruction": "no new sessions beyond 2026-11-04 recon coverage; latest expected 2026-08-26 already covered",
+ "intraday_readiness": "UNAVAILABLE \u2014 zero timestamped/execution-ordered sources",
+ "agent_contracts": {
+  "agent1_corrections": "oc fields remain HOLD_UNRESOLVED_ORDER; high/low/volume/turnover conditional on 6 gates",
+  "agent2_scanner": "intraday features UNAVAILABLE; daily-only features conditional per t04_field_eligibility.json",
+  "agent5_acquisition": "no timestamped floorsheet sources exist; acquisition should prioritize exchange sequence/timestamp metadata",
+  "agent8_validation": "172 close candidates in t02 ledger all HOLD_PENDING_INDEPENDENT_REVIEW"
+ },
+ "commits": {
+  "pr36_head": "64df8c6f5dc46e1542509661175e93cbd574ea3e"
+ },
+ "admitted_records": 0,
+ "production_activation": false,
+ "training_eligibility": false,
+ "backtest_eligibility": false
+}
