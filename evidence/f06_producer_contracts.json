@@ -1,0 +1,30 @@
+{
+ "task": "F06_producer_handoff",
+ "generated": "2026-12-01",
+ "chronology_contract": {
+  "verified_class": "NONE \u2014 no local source provides exchange execution chronology",
+  "classes": {
+   "VERIFIED_CHRONOLOGY": "reserved, currently 0 pairs",
+   "REVERSE_FILE_ORDER": "chukul file order reversed vs exchange",
+   "FILE_ORDER_ONLY": "unverified direction",
+   "MIXED_ORDER": "non-monotonic seq"
+  },
+  "rule": "open/close emitted ONLY for VERIFIED_CHRONOLOGY; all others oc_status=HOLD_UNRESOLVED_ORDER"
+ },
+ "field_eligibility": {
+  "high_low_volume_turnover_txn_count": "ELIGIBLE (order-independent) for all emitted rows",
+  "open_close": "INELIGIBLE everywhere until verified chronology exists"
+ },
+ "for_agents": {
+  "agent1": "correction processing: consume p311_chronology_ohlcv only; oc fields empty by design",
+  "agent2": "contract validation: chronology classes in p306_chronology_classification.csv sha-pinned",
+  "agent5": "validation: oc_status field is authoritative; never infer open/close",
+  "agent8": "acceptance: oc_eligible=0 is CORRECT not a bug"
+ },
+ "reproducible_commands": [
+  "rm evidence/p311_chronology_ohlcv/_checkpoint.json && python3 tools/p311_integrated_ohlcv.py",
+  "python3 tools/p306_chronology_verify.py",
+  "python3 -m unittest tests.test_p317_production_adversarial tests.test_f01_f03"
+ ],
+ "admitted_records": 0
+}

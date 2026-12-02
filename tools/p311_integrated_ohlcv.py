@@ -62,7 +62,7 @@ def load_txs(date, source):
                 for r in csv.DictReader(f):
                     out.append({"symbol":r.get("symbol"),"rate":r.get("rate"),"qty":r.get("quantity")})
         elif source=="yonepse":
-            found=False
+            found=False; last_err=None
             for base in [SD/"yonepse_floorsheet_tail",SD/"yonepse_floorsheet_gaps"]:
                 if not base.exists(): continue
                 for p in base.rglob(f"*{date}*"):
@@ -73,9 +73,13 @@ def load_txs(date, source):
                             out.append({"symbol":t.get("symbol"),"rate":t.get("rate") or t.get("price"),
                                         "qty":t.get("qty") or t.get("quantity")})
                         found=True; break
-                    except Exception: pass
+                    except json.JSONDecodeError as e:
+                        last_err=f"malformed_json:{p.name}:{e}"
+                    except Exception as e:
+                        last_err=f"parse_error:{p.name}:{type(e).__name__}"
                 if found: break
-            if not found: return None,"missing"
+            if not found:
+                return None,("malformed:"+last_err) if last_err else "missing"
         else:
             return None,f"unsupported:{source}"
         return out,"ok"

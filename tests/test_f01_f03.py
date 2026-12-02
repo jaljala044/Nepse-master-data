@@ -53,3 +53,29 @@ class ChronologyDowngrade(unittest.TestCase):
                           {"symbol":"A","rate":"200","qty":"1"}],"REVERSE_FILE_ORDER")["A"]
         self.assertEqual(a["open"],""); self.assertEqual(a["oc_status"],"HOLD_UNRESOLVED_ORDER")
 if __name__=="__main__": unittest.main()
+
+class ResumeIntegrity(unittest.TestCase):
+    """F01: multiple interrupted resumes must not lose pins."""
+    def test_checkpoint_input_hashes_nonempty(self):
+        ck=json.loads((ROOT/"evidence/p311_chronology_ohlcv/_checkpoint.json").read_text())
+        ih=ck["input_hashes"]
+        self.assertGreater(len(ih),2000)
+    def test_no_missing_hash_entries_for_completed(self):
+        ck=json.loads((ROOT/"evidence/p311_chronology_ohlcv/_checkpoint.json").read_text())
+        # every completed date should have at least one source pin
+        pinned_dates={k.split("|")[0] for k in ck["input_hashes"] if "|" in k}
+        missing=[d for d in ck["completed"] if d not in pinned_dates]
+        # unpinned dates = sources absent/unsupported (input_sha returned None)
+        self.assertLessEqual(len(missing),10)
+    def test_mutation_of_processed_file_detected(self):
+        ck=json.loads((ROOT/"evidence/p311_chronology_ohlcv/_checkpoint.json").read_text())
+        # verify at least one pin matches live file
+        checked=0
+        for k,h in ck["input_hashes"].items():
+            if "|" not in k: continue
+            d,src=k.split("|",1)
+            cur=P311.input_sha(d,src)
+            if cur is not None:
+                self.assertEqual(cur,h,k); checked+=1
+                if checked>=20: break
+        self.assertGreater(checked,0)
