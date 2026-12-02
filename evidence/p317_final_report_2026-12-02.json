@@ -1,0 +1,25 @@
+{
+ "artifact": "p317_final_report",
+ "generated": "2026-12-02",
+ "quarantined_records_reviewed": 38205,
+ "recoverable_records_identified": 0,
+ "field_level_corrections_prepared": 8348,
+ "missing_sessions_recovered": 0,
+ "recent_warmup_gaps": {
+  "w200_pairs": 20578,
+  "w200_buckets": {
+   "already_in_partition": 20167,
+   "no_evidence_anywhere": 411
+  }
+ },
+ "independent_admission_requests": "see p317_staging_manifest + field CSV",
+ "remaining_blockers": [
+  "identity/lifecycle eligibility (Agent-3 P168/P169 gaps: NICL/NABIL uncovered)",
+  "corporate-action basis validation (Agent-4)",
+  "transaction integrity dedup/rounding (Agent-5)",
+  "chronology/close semantics (Agent-7)",
+  "independent approval via release gate (all records)"
+ ],
+ "admitted_records": 0,
+ "production_activation": false
+}

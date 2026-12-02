@@ -1,0 +1,93 @@
+{
+ "artifact": "p317_missing_sessions_probe",
+ "generated": "2026-12-02",
+ "sessions": [
+  "2018-11-11",
+  "2018-11-12",
+  "2018-11-13",
+  "2018-12-05",
+  "2021-03-07"
+ ],
+ "admitted_records": 0,
+ "staged_source_coverage": {
+  "2018-11-11": {
+   "srijan": "present",
+   "chukul_ohlcv": 0,
+   "floorsheet_recon": "present"
+  },
+  "2018-11-12": {
+   "srijan": "present",
+   "chukul_ohlcv": 0,
+   "floorsheet_recon": "present"
+  },
+  "2018-11-13": {
+   "srijan": "present",
+   "chukul_ohlcv": 0,
+   "floorsheet_recon": "present"
+  },
+  "2018-12-05": {
+   "srijan": "present",
+   "chukul_ohlcv": 0,
+   "floorsheet_recon": "present"
+  },
+  "2021-03-07": {
+   "srijan": "present",
+   "chukul_ohlcv": 0,
+   "floorsheet_recon": "present"
+  }
+ },
+ "live_probes": [
+  {
+   "endpoint": "https://chukul.com/api/data/floorsheet/bydate/",
+   "date": "2018-11-11",
+   "http_result": "ok",
+   "bytes": 2,
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "payload": "[]",
+   "interpretation": "empty [] -> endpoint alive, no tape coverage for date (coverage ~2023-03+ only)"
+  },
+  {
+   "endpoint": "https://chukul.com/api/data/floorsheet/bydate/",
+   "date": "2018-11-12",
+   "http_result": "ok",
+   "bytes": 2,
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "payload": "[]",
+   "interpretation": "empty [] -> endpoint alive, no tape coverage for date (coverage ~2023-03+ only)"
+  },
+  {
+   "endpoint": "https://chukul.com/api/data/floorsheet/bydate/",
+   "date": "2018-11-13",
+   "http_result": "ok",
+   "bytes": 2,
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "payload": "[]",
+   "interpretation": "empty [] -> endpoint alive, no tape coverage for date (coverage ~2023-03+ only)"
+  },
+  {
+   "endpoint": "https://chukul.com/api/data/floorsheet/bydate/",
+   "date": "2018-12-05",
+   "http_result": "ok",
+   "bytes": 2,
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "payload": "[]",
+   "interpretation": "empty [] -> endpoint alive, no tape coverage for date (coverage ~2023-03+ only)"
+  },
+  {
+   "endpoint": "https://chukul.com/api/data/floorsheet/bydate/",
+   "date": "2021-03-07",
+   "http_result": "ok",
+   "bytes": 2,
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "payload": "[]",
+   "interpretation": "empty [] -> endpoint alive, no tape coverage for date (coverage ~2023-03+ only)"
+  }
+ ],
+ "endpoint_exhaustion": {
+  "chukul_historydata_per_symbol": "starts 2019-07 (NABIL sample); 2018 dates unreachable",
+  "chukul_bydate_floorsheet": "live probe 2026-12-02 -> [] for all 5 dates; documented coverage ~2023-03+",
+  "nepse_official_history": "rolling ~12-month retention (agent8 diagnostics 2026-12-01)",
+  "sharesansar_history": "staged coverage 2024-2026 only",
+  "conclusion": "no new permitted source reaches these dates; srijan single-lineage O/C remains the blocker"
+ }
+}
