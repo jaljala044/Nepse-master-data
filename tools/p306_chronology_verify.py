@@ -40,8 +40,10 @@ def classify_chukul(date):
     ids=[_seq_numeric(t["id"]) for t in tx]
     if len(set(ids))<n: return tx,"DUP_SEQ"
     mono=all(ids[i]<ids[i+1] for i in range(n-1))
-    # strict monotonic + full numeric coverage + uniqueness; id semantics=acquisition order
-    return tx,("VERIFIED_CHRONOLOGY" if mono else "MIXED_ORDER")
+    # F02 evidence: chukul file order is REVERSED vs exchange chronology
+    # (2774/2932 symbols swap open/close vs official daily bars, 15-date sample).
+    # id monotonicity proves acquisition order only -> NOT execution chronology.
+    return tx,("REVERSE_FILE_ORDER" if mono else "MIXED_ORDER")
 
 def classify_hf(date):
     p=SD/"hf_floorsheet"/f"{date}.csv.gz"

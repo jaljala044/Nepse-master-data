@@ -79,8 +79,14 @@ def load_txs(date, source):
         else:
             return None,f"unsupported:{source}"
         return out,"ok"
+    except FileNotFoundError:
+        return None,"missing"
+    except json.JSONDecodeError as e:
+        return None,f"malformed_json:{e}"
+    except csv.Error as e:
+        return None,f"malformed_csv:{e}"
     except Exception as e:
-        return None,f"malformed:{type(e).__name__}"
+        return None,f"parse_error:{type(e).__name__}:{e}"
 
 def aggregate(txs, chrono):
     agg=defaultdict(lambda:{"rates":[],"qty":Decimal(0),"turn":Decimal(0),"n":0,"bad":0})
@@ -137,7 +143,8 @@ def main():
     # rebuild cumulative stats from existing outputs for idempotent reruns
     for d in done:
         for k,v in _stats_from_output(OUT/f"{d}.csv").items(): stats[k]+=v
-    input_hashes={"p306_classification_sha256":CLS_SHA}
+    input_hashes=dict(ckpt_data.get("input_hashes",{}))
+    input_hashes["p306_classification_sha256"]=CLS_SHA
     for d in dates:
         if d in done: continue
         rows=list(csv.DictReader(open(RECON/f"{d}.csv")))

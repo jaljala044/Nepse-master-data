@@ -32,7 +32,7 @@ class SeqSemantics(unittest.TestCase):
     def test_chukul_class_in_valid_set(self):
         tx,cls=P306.classify_chukul("2024-08-05")
         self.assertIn(cls.split(":")[0],
-            ("VERIFIED_CHRONOLOGY","MIXED_ORDER","PARTIAL_SEQ","DUP_SEQ","EMPTY","missing","malformed"))
+            ("REVERSE_FILE_ORDER","MIXED_ORDER","PARTIAL_SEQ","DUP_SEQ","EMPTY","missing","malformed"))
 
 class LoaderSafety(unittest.TestCase):
     def test_missing_source_none(self):
@@ -83,7 +83,7 @@ class CheckpointIntegrity(unittest.TestCase):
         self.assertEqual(ck["cls_sha256"],actual)
     def test_idempotent_summary(self):
         s=json.load(open(ROOT/"evidence/p311_integrated_ohlcv_summary.json"))
-        self.assertEqual(s["stats"]["oc_eligible"],127947)
+        self.assertEqual(s["stats"].get("oc_eligible",0),0)  # F02: no verified chronology -> 0 eligible
         self.assertEqual(s["admitted_records"],0)
 
 class AcceptanceGates(unittest.TestCase):
