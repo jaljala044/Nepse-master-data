@@ -15,8 +15,12 @@ provenance inherited from floorsheet-derived broker summaries).
 """
 import csv
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from history_boundary import record_in_window, EXCLUDED_LABEL
 
 ROOT = Path(__file__).resolve().parent.parent
 OHLCV_GLOB = "verified/ohlcv/daily/ohlcv_verified_*.csv"
@@ -43,7 +47,7 @@ def breadth():
             for r in csv.DictReader(f):
                 c = _f(r.get("close"))
                 d = r.get("trade_date") or ""
-                if c is None or not d:
+                if c is None or not d or record_in_window(d):
                     continue
                 by_sym[r["symbol"]].append((d, c))
     per_date = defaultdict(lambda: [0, 0, 0])  # adv, dec, unch

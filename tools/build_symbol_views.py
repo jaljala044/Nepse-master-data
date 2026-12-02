@@ -9,8 +9,12 @@ partitions themselves.
 """
 import csv
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from history_boundary import record_in_window, EXCLUDED_LABEL
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC_GLOB = "verified/ohlcv/daily/ohlcv_verified_*.csv"
@@ -21,6 +25,7 @@ REPORT = ROOT / "reports/symbol_views_summary.json"
 def main():
     rows = defaultdict(list)
     header = None
+    excluded = 0
     for p in sorted(ROOT.glob(SRC_GLOB)):
         with open(p, newline="", encoding="utf-8") as f:
             rd = csv.reader(f)
@@ -28,6 +33,9 @@ def main():
             if header is None:
                 header = h
             for r in rd:
+                if record_in_window(r[2]):  # trade_date col 2
+                    excluded += 1
+                    continue
                 rows[r[1]].append(r)  # symbol is col 1
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     counts = {}
@@ -43,6 +51,8 @@ def main():
         "generated_at": "2026-11-29",
         "symbols": len(counts),
         "total_rows": sum(counts.values()),
+        "excluded_pre_2015": excluded,
+        "excluded_label": EXCLUDED_LABEL,
         "output_dir": str(OUT_DIR),
         "note": ("stock-wise view of verified OHLCV; date-wise = "
                  "reports/coverage_by_date.csv; yearly = "
