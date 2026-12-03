@@ -75,7 +75,6 @@ def main():
         src = e["source"]
         src_counts[src] += 1
         status_counts[(src, e.get("status"))] += 1
-        d = e.get("date") or (e.get("symbol") and "") or ""
         if e.get("date"):
             date_min = min(date_min or e["date"], e["date"])
             date_max = max(date_max or e["date"], e["date"])

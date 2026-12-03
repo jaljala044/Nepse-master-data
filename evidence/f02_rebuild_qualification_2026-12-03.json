@@ -1,0 +1,37 @@
+{
+ "artifact": "f02_rebuild_qualification",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "population_reconciliation": {
+  "p334_observation_inventory": 15424,
+  "unique_candidate_record_keys": 15498,
+  "delta": 74,
+  "delta_identity": "74 rows on 2026-11-27, source=yonepse_floorsheet, symbol='SID:<security_id>' pseudo-keys \u2014 floorsheet rows with UNRESOLVED symbol identity (security_id known, symbol absent). Excluded from the 15,424 observation inventory because identity is unverified; correctly not REVIEW_READY.",
+  "cohort_missing_from_candidates": 0,
+  "key_scheme": "(trading_date, symbol, source) unique per candidate row; (date,symbol) dedup gives 15,498 unique pairs"
+ },
+ "additional_74_verified": {
+  "count": 74,
+  "all_on": "2026-11-27",
+  "all_source": "yonepse_floorsheet",
+  "trading_status": "TRADED",
+  "obs_class": "COMPLETED_SESSION",
+  "fields": "open/close null (floorsheet lacks them), high/low/volume/turnover/txn_count populated, security_id populated",
+  "disposition": "RESTRICTED \u2014 unresolved identity; cannot enter certified population"
+ },
+ "field_equality_vs_byte_identity": {
+  "a02_comparison": "11-field semantic equality per record (symbol,security_id,OHLCV,volume,turnover,txn_count,trading_status,obs_class,flags) \u2014 15,498 comparisons 0 diffs",
+  "byte_identity": "candidate JSON bytes may differ in serialization (key order/whitespace); semantic equality is the qualification, byte-identity NOT claimed"
+ },
+ "field_population_audit": {
+  "totalTransaction": "present on official-source rows; null on floorsheet-derived rows (source lacks field) \u2014 documented, not missing",
+  "open/close null": "353 rows \u2014 floorsheet rows lacking those fields",
+  "required_fields": "symbol/security_id/trading_date/evidence.sha256 populated on all 15,777 rows; dup (date,symbol,source) keys=0"
+ },
+ "duplicate_key_check": "0 duplicate (trading_date,symbol,source) keys across all 44 candidates",
+ "financial": {
+  "budget_usd": 0,
+  "paid_services": "NONE"
+ },
+ "status": "READY_FOR_INDEPENDENT_REVIEW"
+}

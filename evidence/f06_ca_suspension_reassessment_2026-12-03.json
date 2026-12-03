@@ -1,0 +1,63 @@
+{
+ "artifact": "f06_ca_suspension_incremental_reassessment",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "consumed": {
+  "agent4_branch": "agent4/local-ocr-evidence-recovery",
+  "head": "e1c55a9a",
+  "artifacts": [
+   "p_agent4_ca_verification_pass_2026-12-03.json",
+   "p_agent4_ca_group_reassessment_2026-12-03.json",
+   "p_agent4_suspension_resumption_ledger_2026-12-03.json",
+   "p_agent4_p350_conflict_overlap_2026-12-03.json"
+  ]
+ },
+ "ca_verification_pass": {
+  "entries_verified": 983,
+  "tiers": {
+   "SOURCE_VERIFIED_CANDIDATE": 972,
+   "CORROBORATED_CANDIDATE": 11
+  },
+  "unique_facts": 186,
+  "semantics": "text re-verified, NOT fact-certified; no structured ex/effective dates extracted in pass output"
+ },
+ "reassessment_of_667_ca_restricted": {
+  "restricted_symbols": 70,
+  "symbols_with_a4_verified_overlap": 22,
+  "overlap_list": [
+   "ACLBSL",
+   "CBBL",
+   "CZBIL",
+   "DDBL",
+   "EBL",
+   "GBIME",
+   "GILB",
+   "HLBSL",
+   "ICFC",
+   "KBL",
+   "LSL",
+   "MBL",
+   "MDB",
+   "MLBBL",
+   "MNBBL",
+   "NABIL",
+   "SADBL",
+   "SANIMA",
+   "SBI",
+   "SCB",
+   "SHL",
+   "SWBBL"
+  ],
+  "result": "NO UPGRADE \u2014 verified candidates are keyword/text-level mentions without attested effective dates inside record windows; SOURCE_VERIFIED_CANDIDATE != CA clearance; all 667 remain restricted (619 NONZERO_DISTRIBUTION + 48 UNCERTAIN)"
+ },
+ "reassessment_of_8014_factual_candidates": {
+  "ca_dimension": "unchanged \u2014 no new attested CA facts alter windows",
+  "suspension_dimension": "agent4 suspension ledger covers 8 cohort symbols (BBC,BNL,BNT,BPCL,CBBL,GBIME,HBL,SWMF) \u2014 ALL UNVERIFIED_LEDGER_CANDIDATE, unknown_interval=true, qualified_events empty or unverified; CANNOT clear SUSPENSION_STATUS_UNVERIFIED",
+  "result": "0 promotions; full certification still blocked on suspension_status(11,743), lifecycle_history, point_in_time, owner_authorization, production_admission per P354 crosswalk"
+ },
+ "p350_overlap_confirmed": "agent4 p350_conflict_overlap independently reproduces 1,107 conflicts / 104 symbols / 22 held-notice symbols \u2014 consistent with P355",
+ "financial": {
+  "budget_usd": 0
+ },
+ "status": "READY_FOR_INDEPENDENT_REVIEW"
+}

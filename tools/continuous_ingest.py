@@ -670,8 +670,8 @@ def sharesansar_last_date(staged_path):
     """Last trading date already staged for a symbol (incremental)."""
     try:
         d = json.loads(Path(staged_path).read_text())
-        rows = d if isinstance(d, list) else d.get("data") or \
-            d.get("history") or []
+        rows = d if isinstance(d, list) else \
+            d.get("data") or d.get("history") or d.get("rows") or []
         dates = []
         for r in rows:
             if isinstance(r, dict):
@@ -679,6 +679,8 @@ def sharesansar_last_date(staged_path):
                     if r.get(k):
                         dates.append(str(r[k])[:10])
                         break
+            elif isinstance(r, (list, tuple)) and r:
+                dates.append(str(r[0])[:10])
         return max(dates) if dates else None
     except Exception:  # noqa: BLE001 - treat unreadable as not covered
         return None
@@ -699,15 +701,24 @@ def fetch_sharesansar_day(day, symbols=None, limit=None,
         sm = load_security_master()
         symbols = sorted(sm)
     stats = {"fetched": 0, "skipped_covered": 0, "failed": 0,
-             "revised": 0, "symbols": {}}
+             "revised": 0, "covered_day": 0, "symbols": {}}
+    raw_dir = RAW / "sharesansar_history"
     for sym in symbols[:limit] if limit else symbols:
+        covered = False
+        latest = latest_revision_file(raw_dir, sym) \
+            if raw_dir.is_dir() else None
+        if latest is not None:
+            last = sharesansar_last_date(latest)
+            covered = bool(last and last >= day)
         staged = SS_DIR / f"{sym}.json"
-        if staged.exists() and staged.stat().st_size > 0:
+        if not covered and staged.exists() and staged.stat().st_size > 0:
             last = sharesansar_last_date(staged)
-            if last and last >= day:
-                stats["skipped_covered"] += 1
-                stats["symbols"][sym] = "COVERED"
-                continue
+            covered = bool(last and last >= day)
+        if covered:
+            stats["skipped_covered"] += 1
+            stats["covered_day"] += 1
+            stats["symbols"][sym] = "COVERED"
+            continue
         body, meta = fetch_sharesansar_symbol(sym)
         if body is None:
             stats["failed"] += 1
@@ -1437,7 +1448,8 @@ def _run_day_inner(day, cal, sources, sharesansar_limit, dry_run):
                                           limit=sharesansar_limit,
                                           dry_run=dry_run)
             sentry.update(stats)
-            src_ok = stats["fetched"] > 0
+            src_ok = (stats["fetched"] > 0 or
+                      stats.get("covered_day", 0) > 0)
             src_err = None if src_ok else "all symbols failed"
             if not dry_run:
                 update_freshness(fresh, src, day, src_ok, src_err)
