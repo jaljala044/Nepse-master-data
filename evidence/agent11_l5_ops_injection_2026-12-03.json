@@ -44,5 +44,22 @@
  },
  "tests": "python3 -m unittest test_agent11_l5_ops  -> 10/10 OK (81s)",
  "admitted_records": 0,
- "paid_services": "NONE"
+ "paid_services": "NONE",
+ "test_to_evidence_group": {
+  "test_corrupted_payload_file_rejected": "OPS_payload_corruption",
+  "test_manifest_digest_forgery_rejected": "OPS_manifest_digest_forgery",
+  "test_truncated_payload_rejected": "OPS_truncated_certification",
+  "test_real_bundle_payload_hash_binds_all_files": "OPS_real_bundle_contract(PARTIAL)",
+  "test_missing_sidecar_fails_closed": "OPS_missing_turnover_sidecar",
+  "test_sha_mismatch_rejected": "OPS_sidecar_sha_mismatch",
+  "test_real_sidecar_lookup_and_missing_date": "OPS_missing_turnover_never_zero",
+  "test_require_raises_on_missing": "OPS_missing_turnover_never_zero",
+  "test_release_gate_apply_without_approval_denied": "OPS_release_gate_no_approval",
+  "test_admission_baseline_is_zero": "OPS_admission_baseline_zero"
+ },
+ "evidence_groups": {
+  "PASS": 8,
+  "PARTIAL": 1,
+  "total_tests": 10
+ }
 }
