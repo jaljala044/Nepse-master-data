@@ -1,0 +1,49 @@
+{
+ "artifact": "agent11_a8_regen_bundle_audit_2026-12-04",
+ "auditor": "Agent 11 independent QA",
+ "producer": {
+  "repo": "jaljala044/Nepse-master-data",
+  "branch": "agent8/l4-canonical-release-integration",
+  "head": "c3e68300",
+  "worktree": "md-agent8-release"
+ },
+ "bundle": {
+  "manifest": "evidence/staging_bundle_rel-2026-12-02n_2026-12-03w.json",
+  "generation": "rel-2026-12-03w",
+  "claimed": "bundle_contract ok=true 24 files 633338 rows"
+ },
+ "independent_result": {
+  "command": "python3 tools/bundle_contract.py --manifest <03w manifest> --payload-dir <merged rel-2026-12-03w + bundle_payload certification>",
+  "ok": false,
+  "errors": [
+   "sha256_mismatch:scanner_manifest.json",
+   "release_manifest_sha256_mismatch"
+  ],
+  "files_checked": 24,
+  "rows": 633338,
+  "session_date": "FIXED \u2014 no session_date_absent errors; all 12 OHLCV carry the alias",
+  "detail": {
+   "scanner_manifest": "bundle binds a9ffe45b (OLD rel-2026-12-02n file); actual rel-2026-12-03w file sha 806c848e \u2014 differs only in release field; generation rebuilt after bundle manifest created OR wrong file bound",
+   "release_manifest": "bundle binds db7229d0; actual generation manifest.json sha b6c65b1b \u2014 generation manifest regenerated post-bundle"
+  }
+ },
+ "defects": [
+  {
+   "id": "QA-A8-04",
+   "severity": "MEDIUM",
+   "title": "Regenerated bundle digest bindings stale",
+   "detail": "Committed bundle manifest's scanner_manifest.json file-entry sha and release_manifest_sha256 do not match the actual rel-2026-12-03w payload. Contract correctly fails closed. Producer must re-emit bundle manifest AFTER final generation state or treat generation as immutable post-bundle.",
+   "owner": "Agent 8"
+  },
+  {
+   "id": "QA-A8-05",
+   "severity": "MEDIUM",
+   "title": "Legacy plaintext approval fix UNCOMMITTED",
+   "detail": "Committed head c3e68300 verify_admission_chain accepts ANY admission artifact whose approval_sha256 equals a LEGACY_PRE_ATTESTATION_APPROVAL_SHA256 entry as legacy_plaintext \u2014 authorization-bypass window. The S01 scoping fix (LEGACY_PRE_ATTESTATION_ADMISSION_SHA256 pinning exactly one frozen artifact) exists only in the uncommitted working tree of md-agent8-release. Reproducibility gap: bundle was built with uncommitted code.",
+   "owner": "Agent 8"
+  }
+ ],
+ "notes": "canonical OHLCV payload itself verifies (all hashes, geometry, session_date); defect is binding freshness, not data corruption",
+ "admitted_records": 0,
+ "budget_usd": 0
+}
