@@ -1,0 +1,80 @@
+{
+ "artifact": "p343_december_continuity",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "npt": "2026-12-03T17:35+05:45",
+ "sessions": {
+  "2026-11-29": {
+   "session_class": "MISSING_EVIDENCE",
+   "calendar_status": "NOT_IN_CALENDAR",
+   "candidate_rows": null,
+   "official_revisions": {},
+   "sources": {
+    "nepse_official_today_price": "INVALID_PAYLOAD (empty content[] for open session)",
+    "sharesansar_history": "OK (per-symbol histories; no 11-29 bars certified)",
+    "yonepse_floorsheet": "PROVIDER_OUTAGE (HTTP 404)"
+   },
+   "note": "exchange-published official payload absent/empty and floorsheet 404; calendar row intentionally NOT added - session status remains uncertified, never assumed holiday or open"
+  },
+  "2026-11-30": {
+   "session_class": "CONFIRMED_TRADING",
+   "calendar_status": "verified_open",
+   "candidate_rows": 716,
+   "official_sha256": "60e0b6d988e82c47f3276058d3dde2ff56b6c786c5011d1f3bf87fe5e45df65c",
+   "official_rows": 358,
+   "floorsheet_sha256": "2e13876c0e7d4e482b3b6ec5127ef2856254bab981a74301b3241d9d92240977",
+   "floorsheet_rows": 358
+  },
+  "2026-12-01": {
+   "session_class": "CONFIRMED_TRADING",
+   "calendar_status": "verified_open",
+   "candidate_rows": 700,
+   "official_sha256": "1990c632f21db101b746b6ceed411dd24e250be48fc5d4e6715034e66245f6f3",
+   "official_rows": 350,
+   "floorsheet_sha256": "2dd31dbf1deb6aa05f0f7a6373f2f80f1eae5563ad3ef706956dea17c0551333",
+   "floorsheet_rows": 350
+  },
+  "2026-12-02": {
+   "session_class": "CONFIRMED_TRADING",
+   "calendar_status": "verified_open",
+   "candidate_rows": 732,
+   "official_sha256": "5868bd3ae62c9d742b81e07e6a29730e90ad57f451f2c6913629e10172cb288c",
+   "official_rows": 366,
+   "floorsheet_sha256": "2081f4c1ee8b596c0aa3d0fde60004f8654deca987e9c4b4a7b2b86d9a5e4ee0",
+   "floorsheet_rows": 366
+  },
+  "2026-12-03": {
+   "session_class": "CONFIRMED_TRADING",
+   "calendar_status": "verified_open",
+   "candidate_rows": 704,
+   "official_revisions": {
+    "2026-12-03.json": 48,
+    "2026-12-03.r1.json": 345,
+    "2026-12-03.r2.json": 352,
+    "2026-12-03.r3.json": 352
+   },
+   "latest_official_sha256": "b963af3f1b3aaf47d8c0fb883029689dd29ca92e0947e98a1175b3485288a4c8",
+   "floorsheet_sha256": "737e1d8898eef35b5d5a593ef572bde9c76f061cb964b92961a6dc74b84eca0a",
+   "floorsheet_rows": 352,
+   "note": ".r3 byte-identical to .r2 (post-close republish of same payload); all revisions preserved raw+manifested"
+  }
+ },
+ "live_snapshot": {
+  "file": "20261203T104100Z.json",
+  "sha256": "3cd53caa736228c8fb0e5f7556748696a53287b6088be25110e647b7718e8ccd",
+  "data_class": "END_OF_DAY_OR_CLOSED_SNAPSHOT",
+  "real_time_claimed": false,
+  "market_status": "CLOSE asOf 2026-12-03T15:00"
+ },
+ "calendar_certification": "calendar/trading_calendar.csv appended 4 verified_open rows (11-30,12-01,12-02,12-03) citing official NEPSE today-price payload sha256; 11-29 left uncertified",
+ "defects_fixed": [
+  "rebuild_day/reconcile_day selected alphabetically-first (oldest) revision instead of latest .rN - now latest_day_payload picks highest revision; 12-03 rebuild corrected 48->352 rows",
+  "store_raw/fetch_sharesansar_day wrote duplicate-content .rN revisions on every run (compared only vs base) - now dedupes against latest preserved revision"
+ ],
+ "checkpoint": "official+floorsheet last_completed_date advanced to 2026-12-03; sharesansar per-symbol coverage continues; retry_queue retains only 2026-11-29 pairs",
+ "intraday_vs_final": "12-03 revisions .json(48)->.r1(345)->.r2(352)->.r3(352) preserved separately; post-close floorsheet acquired 11:57Z; live snapshot END_OF_DAY_OR_CLOSED_SNAPSHOT retained",
+ "financial": {
+  "expenditure_usd": 0,
+  "paid_services": "NONE"
+ }
+}

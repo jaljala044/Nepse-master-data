@@ -1,0 +1,65 @@
+{
+ "artifact": "p347_integrated_pipeline",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "producer": {
+  "repo": "jaljala044/Nepse-master-data",
+  "branch": "agent1/p343-p347-data-closure",
+  "tool": "tools/continuous_ingest.py run --incremental --date 2026-12-03",
+  "result": "rc=0; sessions 11-29 MISSING_EVIDENCE(uncertified), 11-30/12-01/12-02/12-03 CONFIRMED_TRADING verified_open; checkpoint advanced to 2026-12-03"
+ },
+ "consumers": {
+  "agent8": {
+   "worktree": "md-agent8-release",
+   "head": "59c0902b (PR #68 agent8/final-owner-security-acceptance, A88-A94)",
+   "bundle": "staging_bundle_rel-2026-12-02n_2026-12-02s",
+   "dataset_sha256": "576f43870a393033320d197666110aace3ca33c7c5bd87b5983c50560aaed91e",
+   "admitted_records": 0
+  },
+  "agent9": {
+   "worktree": "/private/tmp/agent9-wt",
+   "head": "0a4f0f29 (PR #557 agent9/final-pwa-release-readiness)",
+   "orchestrator": "scripts/staging_refresh_orchestrator.sh",
+   "import_db": "scripts/staging_release_refresh.py (typed DuckDB import)"
+  }
+ },
+ "pipeline_execution": {
+  "manifest_validation": "PASS (digest-bound; wrong digest rejected FATAL before any write)",
+  "payload_verification": "PASS (all payload_sha256 entries hash-verified; missing canonical/ohlcv_2015.csv correctly REJECTED in negative test)",
+  "typed_import": "PASS - import committed, 4 tables, transactional",
+  "verify_db": "PASS - VERIFY-OK schema+digests",
+  "readbacks": "PASS - generation views + freshness",
+  "freshness": "2026-11-27 stale=True calendar=UNKNOWN (honest: certified calendar lags observed sessions; producer-side calendar now extended separately)",
+  "checkpoint_commit": "PASS - committed only after verify+readback",
+  "idempotent_rerun": "PASS - 'committed bundle verified intact - skipping (idempotent)'",
+  "interrupted_run_recovery": "PASS - stale in_progress marker verified against committed generation, no double-apply",
+  "rollback_revocation": "PASS - synthetic rehearsal: revocation blocks activation; orchestrator retains last committed checkpoint on failure (last_failure.json audit only)"
+ },
+ "release_rehearsal": {
+  "script": "scripts/release_rehearsal.py @ agent9 0a4f0f29",
+  "producer_root": "md-agent8-release",
+  "result": "17/24 steps OK; acquisition->HMAC authorization->admission->generation->certification->bundle->typed import->verify-db->API readback->PWA shell all executed",
+  "failures": [
+   "readback SQL used column 'date' vs actual 'trade_date' (rehearsal script query defect)",
+   "gen2 import/verify/rollback blocked by DuckDB same-process lock held by gen1 connection (script sequencing limitation; no data corruption - lock is correct behavior)",
+   "tampered-DB verify step hit same lock constraint"
+  ],
+  "evidence": "deploy/staging/evidence/agent9_release_rehearsal_synthetic.json"
+ },
+ "adversarial_coverage": {
+  "missing_source": "11-29 floorsheet PROVIDER_OUTAGE retained in retry_queue; MISSING_EVIDENCE never equated to non-trading",
+  "partial_session": "PARTIAL_SESSION class preserved; INCOMPLETE_SESSION flag on non-final candidates",
+  "late_revision": ".r1/.r2/.r3 preserved; latest revision drives candidates (defect fixed this round)",
+  "duplicate_transactions": "contractId dedup + quarantine verified (H-cases, 71 tests)",
+  "conflicting_values": "conflict quarantine, zero aggregate contribution (H-J external quarantine)",
+  "invalid_ca_evidence": "UNKNOWN_CA_COVERAGE not no-CA (H-B)",
+  "unknown_calendar": "NOT_IN_CALENDAR -> MISSING_EVIDENCE, never assumed closed",
+  "interrupted_import": "in_progress marker + committed-generation verification on restart",
+  "failed_readback": "checkpoint unchanged on validation failure; last_failure.json audit",
+  "stale_data": "freshness stale=True calendar=UNKNOWN reported honestly",
+  "rollback_restart": "rehearsal gen-switch attempted; lock-safe sequencing documented; committed checkpoint intact"
+ },
+ "app_sections": "/health ok research_only; /v1/market-health honest insufficient_evidence/PRESERVE_CAPITAL; PWA manifest+sw+index 200 (rendering covered by browser-acceptance CI)",
+ "production_restrictions": "no production admission; admitted_records=0; activation requires authenticated release gate; self_activation FORBIDDEN",
+ "financial": {"expenditure_usd": 0, "paid_services": "NONE"}
+}
