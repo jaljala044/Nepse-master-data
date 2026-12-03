@@ -321,3 +321,113 @@ NOT certified — awaiting calendar owner).
 `test_continuous_ingest` — **45 tests** (15 + 14 P320 + 10 P321 +
 6 P322 acceptance), all fixture-based except one labelled incremental
 dry-run that performs fetches but asserts zero filesystem delta.
+
+---
+
+# P323–P327 — data continuity, calendar evidence, recovery, access, integration (2026-12-03)
+
+Branch `agent1/p323-p327-data-continuity` (from `6e3ec5ea`). Frozen
+P322 core preserved except two independently-reproduced defect fixes.
+
+## Reproduced-defect repairs (per freeze rule)
+
+- **D-P322-01 (Agent-11, HIGH)**: `_raw_path`/`store_raw` accepted
+  `a/../../escape` → writes outside `raw/`. Fixed: `_safe_component`
+  rejects `/`, `\`, `..`, dot-prefix, NUL; resolved-path containment
+  check under `RAW`. Regression test added.
+- **P326 portability (Agent-11 BLOCKED_EXTERNAL + local repro)**:
+  manifest stored absolute paths → copied staging failed `verify`.
+  Fixed: manifest `file` now STG-relative (`raw/...`); `verify_stored`
+  resolves relative entries anchored at STG with escape rejection;
+  backward-compatible with absolute entries. Existing manifest migrated;
+  shared copy at
+  `…/Nepse-master-data/data/staging/continuous_ingest` verifies clean
+  via `NEPSE_STAGING_ROOT` from a foreign worktree (63 MB, 294 artifacts).
+
+## P323 — post-2026-12-02 continuity
+
+Today = 2026-12-03 10:52 NPT (session in progress). No completed
+sessions exist after 2026-12-02. Probed 2026-12-03: official
+`content[]` = 48 in-progress rows (sha `6a3d6850…`), floorsheet 404
+(not yet published) → `MISSING_EVIDENCE`, in retry queue — NOT
+classified as missing history. Index probe: `getNepseIndex` live
+(snapshot delay unknown, `real_time_claimed=false` semantics).
+
+## P324 — calendar evidence completion
+
+`evidence/p322_calendar_certification_2026-12-02.json` extended →
+P324: 2026-11-27 bound (VERIFIED_OPEN, 353/353); 11-29 reassessed
+(empty official + 404 tape → PROPOSE_NON_TRADING_REVIEW, never
+closure); 11-30/12-01/12-02 → PROPOSE_OPEN_REVIEW. **Discrepancy
+resolution**: official vs floorsheet symbol sets now proven IDENTICAL
+for all four dates using full 574-instrument `getSecurityIDKeyMap`
+SID→symbol mapping (earlier apparent diffs were bond/fund keyspace +
+unmapped SIDs, not missing coverage). Counts equal per date.
+
+## P325 — historical missing-data recovery
+
+`evidence/p325_deduplicated_recovery_ledger_2026-12-03.json`:
+
+- Agent-7 inventory (b177fafb): 76 missing sessions = 32
+  NO_LOCAL_SOURCE + 44 SOURCE_AVAILABLE_NOT_RECONSTRUCTED.
+- **Recovered all 44** via official today-price API → raw bytes +
+  manifest + candidates (336–366 rows each, all OK).
+- 7 partial sessions (2015-06-01, 2016-02-21/04-05/08-08/08-09/08-10/
+  11-30): BLOCKED_NO_TAPE_ANY_ARCHIVE — verified header-only in
+  rajeevpaudel, absent in kaggle/nepse_historical/maze/samir/chukul;
+  official API rejects pre-2026 (HTTP 500); unresolved preserved.
+- Agent-6's 291 field candidates + Agent-10's 1,489-request ledger v2
+  deduplicated into the ledger; no re-derivation, no estimation.
+- Official API window documented: 2026-only; earlier → HTTP 500.
+- w200 eligibility: Agent-8 reports 411 no-evidence pairs; recovery
+  reduces but does not eliminate; per-symbol assessment is Agent-7/8.
+
+## P326 — shared evidence accessibility
+
+- 290→294 raw artifacts + manifests + candidates + reports now at the
+  shared staging root (main checkout `data/staging/continuous_ingest`,
+  63 MB) — accessible to all agent worktrees via
+  `NEPSE_STAGING_ROOT`.
+- `verify` passes from foreign STG root with new code (test + live run).
+- Agent-10's official-candidate regeneration inputs (candidates/*.json,
+  raw payloads, manifest) included in the shared copy.
+- Old frozen head `a9b92220` cannot verify STG-relative manifests —
+  consumers must use this branch's head or later.
+
+## P327 — actual application integration
+
+Executed against **latest** Agent-9 PR #546 head `6c85524f` (not the
+obsolete `bda0c10d` pin) + Agent-8 release producer @ `3167343c`:
+
+- Agent-8 bundle `rel-2026-12-02n_2026-12-02s` (23 files, 549,805 rows)
+  through `staging_refresh_orchestrator.sh --import-db` (DuckDB):
+  validated → imported 20 tables → VERIFY-OK → SQL readback →
+  freshness `stale=true, production_recommendation=BLOCKED` →
+  checkpoint committed. rc=0.
+- Idempotent re-run: verified-intact skip, rc=0.
+- Interruption recovery: stale `in_progress.json` → committed
+  generation verified before restart.
+- **Failed-import rollback**: bundle `…_12-02r` + failing readback →
+  import rolled back; `staging_release_state` active=`s`,
+  `last_failure.json`=`failed_generation r`, checkpoint unchanged.
+- **Rejection cases**: Agent-1 acquisition bundle (no certification
+  bindings) → `REJECT: certification-summary binding missing`;
+  P321 tamper cases still REJECT rc=2.
+- Application endpoint readback: BLOCKED_EXTERNAL (no deployed app;
+  orchestrator `--app-url` path unexercised). SQL readback executed.
+- Evidence: `evidence/p327_application_integration_2026-12-03.json`.
+
+## Tests
+
+`test_continuous_ingest` — **47 tests** (45 + 2 P326 portability/
+path-escape regression).
+
+## Status
+
+P323 PARTIAL (no completed post-12-02 sessions exist; 12-03 in-progress
+evidence captured) · P324 READY_FOR_REVIEW (package delivered) ·
+P325 PARTIAL (44/76 sessions recovered; 7 tape gaps + pre-2026
+official blocked at source) · P326 INTEGRATION_PASS (shared staging
+verified from foreign root) · P327 INTEGRATION_PASS (consumer+DB+
+rollback executed; app endpoint BLOCKED_EXTERNAL).
+`admitted_records=0` throughout; no merge, no production activation.
