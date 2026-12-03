@@ -104,11 +104,22 @@
    "owner": "Agent-1/6"
   }
  ],
- "ci": "pending \u2014 draft PR on exact head",
+ "ci": "hosted CI SUCCESS on 48f7c831 (run verified); final head = PR #81 head",
  "financial": {
   "development_usd": 0,
   "operating_usd": 0,
   "paid_services": "NONE",
   "production_ai": "DISABLED"
+ },
+ "pr": {
+  "repo": "jaljala044/Nepse-master-data",
+  "number": 81,
+  "draft": true
+ },
+ "scanner_pr": {
+  "repo": "jaljala044/nepse-elite-ai-scanner-pro",
+  "number": 565,
+  "head": "32b455bcd4b8308b5c81d03b5888afccc37fd41a",
+  "draft": true
  }
 }
