@@ -63,7 +63,11 @@ def p221():
             try:
                 if kind == "json":
                     rows = json.loads(p.read_text())
-                    if isinstance(rows, list):
+                    if isinstance(rows, dict):
+                        tx = rows.get("transactions")
+                        e["rows"] += len(tx) if isinstance(tx, list) else 0
+                        e["empty"] += 0 if tx else 1
+                    elif isinstance(rows, list):
                         e["rows"] += len(rows)
                         e["empty"] += 0 if rows else 1
                     else:
