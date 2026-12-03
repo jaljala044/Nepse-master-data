@@ -291,6 +291,19 @@ class SigningFixture(unittest.TestCase):
                 request_sha256="33" * 32, force=True))
         self.assertNotIn(self.key_hex, buf.getvalue())
 
+    # A95 — keygen without --scope must not crash ----------------------
+    def test_a95_keygen_scope_optional(self):
+        import io, contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = _run(["keygen", "--out-dir",
+                       str(self.tmp / "k2"), "--signer", "noscope"])
+        self.assertEqual(rc, 0)
+        doc = json.loads((self.tmp / "k2" / "keyring.json").read_text())
+        self.assertEqual(len(doc["keys"]), 1)
+        self.assertEqual(sorted(doc["keys"][0]["scopes"]),
+                         sorted(opsign.SIGNABLE_KINDS))
+
     # decision mapping sanity ------------------------------------------
     def test_decision_values(self):
         self.assertEqual(_run(self._sign_gate_argv(

@@ -286,7 +286,8 @@ def cmd_keygen(args) -> int:
         raise SystemExit(
             "ERROR: --signer must be 1-64 chars of [A-Za-z0-9_.-] "
             "starting with alphanumeric (no path characters)")
-    scopes = [s.strip() for s in args.scope.split(",") if s.strip()]
+    scopes = [s.strip() for s in (args.scope or "").split(",")
+              if s.strip()]
     bad = [s for s in scopes if s not in SIGNABLE_KINDS]
     if bad:
         raise SystemExit(

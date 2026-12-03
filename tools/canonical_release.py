@@ -3138,169 +3138,255 @@ def scan_all_scope(gen_dir: Path, man: dict) -> int:
 # ---------------------------------------------------------------------
 # rehearsal (T12) — fully synthetic, isolated
 # ---------------------------------------------------------------------
-def cmd_rehearsal(root: Path):
+def cmd_rehearsal(root: Path, emit_dir=None):
     """End-to-end synthetic release: approval -> build -> verify ->
     contract -> activate -> rollback, in a temp dir. Real release
-    data is never touched."""
+    data is never touched. When ``emit_dir`` is given the synthetic
+    tree persists there and — after the standard steps — the REAL
+    certification + bundle pipeline runs so the result is a
+    consumer-compatible certified synthetic generation (T01/A94).
+    """
     results = {"steps": [], "ok": True}
+    if emit_dir is not None:
+        emit_dir = Path(emit_dir)
+        emit_dir.mkdir(parents=True, exist_ok=True)
+        work = emit_dir / "work"
+        work.mkdir(exist_ok=True)
+        _rehearsal_body(work, results, emit_dir)
+        return results
     with tempfile.TemporaryDirectory() as td:
-        troot = Path(td)
-        # synthetic evidence tree
-        (troot / "evidence").mkdir()
-        (troot / "calendar").mkdir()
-        (troot / "security_master").mkdir()
-        (troot / "releases").mkdir()
-        # synthetic calendar: verified open sessions
-        with open(troot / "calendar/trading_calendar.csv", "w",
-                  newline="") as f:
-            w = csv.writer(f)
-            w.writerow(["date", "status"])
-            for d in ["2014-12-31", "2015-01-01", "2015-01-02"]:
-                w.writerow([d, "verified_closed" if d == "2014-12-31"
-                            else "verified_open"])
-        with open(troot / "security_master/security_master.csv", "w",
-                  newline="") as f:
-            w = csv.writer(f)
-            w.writerow(["security_id", "symbol", "isin", "instrument_type",
-                        "permitted_to_trade", "active_status",
-                        "lifecycle_valid_from", "lifecycle_valid_to",
-                        "first_executed_trade_date"])
-            w.writerow(["1", "TEST", "NPTEST", "equity", "Y", "A",
-                        "2015-01-01", "", "2015-01-01"])
-        # synthetic tier assignments + candidates
-        asg = troot / "evidence/admission_tier_assignments_syn.csv"
-        with open(asg, "w", newline="") as f:
-            w = csv.writer(f)
-            w.writerow(["candidate_set", "symbol", "trade_date",
-                        "security_id", "price_basis", "tier", "reasons"])
-            for d, tier in [("2010-12-31", "A_VERIFIED_PENDING_RELEASE"),
-                            ("2014-12-31", "A_VERIFIED_PENDING_RELEASE"),
-                            ("2015-01-01", "A_VERIFIED_PENDING_RELEASE"),
-                            ("2015-01-02", "A_VERIFIED_PENDING_RELEASE"),
-                            ("2015-01-02", "D_QUARANTINED")]:
-                w.writerow(["syn", "TEST", d, "1", "raw", tier, "x"])
-        cand = troot / "evidence/admission_candidates_syn.csv"
-        with open(cand, "w", newline="") as f:
-            w = csv.writer(f)
-            w.writerow(["candidate_set", "security_id", "symbol",
-                        "trade_date", "price_basis", "open", "high",
-                        "low", "close", "volume", "source_id",
-                        "source_record", "provenance_ref"])
-            for d in ["2010-12-31", "2014-12-31", "2015-01-01",
-                      "2015-01-02"]:
-                w.writerow(["syn", "1", "TEST", d, "raw", "100", "101",
-                            "99", "100.5", "1000", "syn_src", "1",
-                            "deadbeef"])
-            # duplicate 2015-01-02 raw row (second candidate set key
-            # collision test uses different price_basis)
-            w.writerow(["syn", "1", "TEST", "2015-01-02", "adj", "100",
-                        "101", "99", "100.5", "1000", "syn_src", "2",
-                        "deadbeef"])
-        tiers = {"report": {"reviewed": 5,
-                            "tiers": {"A": 4, "D": 1}, "admitted": 0}}
-        (troot / "evidence/exception_admission_tiers_syn.json").write_text(
-            json.dumps(tiers))
-        # minimal dependency registry — build fails closed without one
-        (troot / "evidence/release_dependency_registry_syn.json"
-         ).write_text(json.dumps({
-             "kind": "release_dependency_registry",
-             "dependencies": {"syn_placeholder": {
-                 "acceptance_status": "informational",
-                 "head_sha": "0" * 40, "required": False}}}))
-        # request + approval
-        req = {"schema_version": 1, "kind": "release_gate_request",
-               "tier_report": "exception_admission_tiers_syn.json",
-               "tier_report_sha256": sha256_file(
-                   troot / "evidence/exception_admission_tiers_syn.json"),
-               "tier_assignments": [
-                   {"name": "admission_tier_assignments_syn.csv",
-                    "sha256": sha256_file(asg)}]}
-        (troot / "evidence/release_gate_request_syn.json").write_text(
-            json.dumps(req))
-        # A70: the approval must be a p166.v1 HMAC attestation envelope
-        # signed by an external operator keyring — a plaintext APPROVED
-        # document is not an approval. Synthetic rehearsal key only.
-        import p154_capture_attestation as p154
-        syn_key = bytes.fromhex("11" * 32)
-        syn_kid = p154.key_id(syn_key)
-        syn_keyring = troot / "keyring_syn.json"
-        syn_keyring.write_text(json.dumps({"keys": [
-            {"key_id": syn_kid, "key_hex": syn_key.hex()}]}))
-        old_kr = os.environ.get("NEPSE_OPERATOR_KEYRING")
-        os.environ["NEPSE_OPERATOR_KEYRING"] = str(syn_keyring)
-        payload = {
-            "decision": "APPROVED",
-            "request_sha256": req["tier_report_sha256"],
-            "methodology_version": GATE_METHODOLOGY_VERSION,
-            "reviewer": "SYNTHETIC_REVIEWER",
-            "decided_at": "2026-12-01T00:00:00+00:00",
-            "rationale": "synthetic rehearsal",
-        }
-        appr = {"kind": "release_gate_approval",
-                "attestation": {
-                    "attestation_version": "p166.v1",
-                    "signer_key_id": syn_kid,
-                    "payload": payload,
-                    "signature": p154.sign(payload, syn_key)}}
-        (troot / "evidence/release_gate_approval.json").write_text(
-            json.dumps(appr))
-        adm = {"schema_version": 1, "kind": "release_admission",
-               "request": "release_gate_request_syn.json",
-               "tier_report": "exception_admission_tiers_syn.json",
-               "tier_report_sha256": req["tier_report_sha256"],
-               "approval_sha256": sha256_file(
-                   troot / "evidence/release_gate_approval.json"),
-               "admitted": 4}
-        adm_path = troot / "evidence/release_admission_syn.json"
-        adm_path.write_text(json.dumps(adm))
+        _rehearsal_body(Path(td), results, None)
+    return results
 
-        out = troot / "releases"
-        b = cmd_build(troot, adm_path, out, "syn01")
-        results["steps"].append(("build", b["ok"], b.get("counts")))
-        if not b["ok"]:
-            results["ok"] = False
-            return results
-        gdir = Path(b["dir"])
-        v = verify_release(gdir)
-        results["steps"].append(("verify", not v[0], v[0]))
-        c, rep = cmd_contract(troot, gdir)
-        results["steps"].append(("contract", rep.get("ok"),
-                                 rep.get("failed_checks")))
-        # canonical must contain only 2015+ rows (2014-12-31 excluded,
-        # adj-basis row not admitted)
-        canon_text = "".join(
-            p.read_text() for p in (gdir / "canonical").glob("*.csv"))
-        ok_scope = "2014-12-31" not in canon_text and "2010-12-31" \
-            not in canon_text
-        results["steps"].append(("scope_enforced", ok_scope, None))
-        # pre-2011 archive preserved separately
-        arch = list((gdir / PRE_2011_ARCHIVE).glob("*.csv"))
-        arch_ok = bool(arch) and "2010-12-31" in arch[0].read_text() \
-            and "2014-12-31" not in arch[0].read_text()
-        results["steps"].append(("pre2011_archive", arch_ok, None))
-        a1 = cmd_activate(troot, out, "rel-syn01")
-        results["steps"].append(("activate", a1["ok"], a1.get("errors")))
-        # second generation then rollback
-        b2 = cmd_build(troot, adm_path, out, "syn02")
-        a2 = cmd_activate(troot, out, "rel-syn02")
-        rb = cmd_rollback(troot, out)
-        results["steps"].append(("rollback", rb["ok"],
-                                 (rb.get("active"), rb.get("errors"))))
-        # tamper: corrupt a canonical file then verify must fail
-        victim = next((gdir / "canonical").glob("*.csv"))
-        victim.write_text(victim.read_text() + "tampered\n")
-        v2 = verify_release(gdir)
-        results["steps"].append(("tamper_detected", bool(v2[0]),
-                                 v2[0][:2]))
-        # unauthorized: remove approval -> activate must fail
-        (troot / "evidence/release_gate_approval.json").unlink()
-        g3 = cmd_build(troot, adm_path, out, "syn03")
-        results["steps"].append(("build_blocked_no_approval",
-                                 not g3["ok"], g3.get("errors")))
-        if old_kr is None:
-            os.environ.pop("NEPSE_OPERATOR_KEYRING", None)
-        else:
-            os.environ["NEPSE_OPERATOR_KEYRING"] = old_kr
+
+def _rehearsal_body(troot: Path, results: dict, emit_dir):
+    # synthetic evidence tree
+    (troot / "evidence").mkdir()
+    (troot / "calendar").mkdir()
+    (troot / "security_master").mkdir()
+    (troot / "releases").mkdir()
+    # synthetic calendar: verified open sessions
+    with open(troot / "calendar/trading_calendar.csv", "w",
+              newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["date", "status"])
+        for d in ["2014-12-31", "2015-01-01", "2015-01-02"]:
+            w.writerow([d, "verified_closed" if d == "2014-12-31"
+                        else "verified_open"])
+    with open(troot / "security_master/security_master.csv", "w",
+              newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["security_id", "symbol", "isin", "instrument_type",
+                    "permitted_to_trade", "active_status",
+                    "lifecycle_valid_from", "lifecycle_valid_to",
+                    "first_executed_trade_date"])
+        w.writerow(["1", "TEST", "NPTEST", "equity", "Y", "A",
+                    "2015-01-01", "", "2015-01-01"])
+    # T01/A94: staged synthetic source payload — its sha256 is the
+    # candidates' provenance_ref, so certification re-derives values
+    # from real bytes through the actual pipeline (no manual marks).
+    srcdir = troot / "src_payloads"
+    srcdir.mkdir(exist_ok=True)
+    syn_payload = {"symbol": "TEST",
+                   "cols": ["d", "o", "h", "l", "c", "vol", "to"],
+                   "rows": [[d, "100", "101", "99", "100.5",
+                             "1000", "50000"]
+                            for d in ["2010-12-31", "2014-12-31",
+                                      "2015-01-01", "2015-01-02"]]}
+    (srcdir / "syn_payload.json").write_text(json.dumps(syn_payload))
+    prov_ref = (f"{sha256_file(srcdir / 'syn_payload.json')}:"
+                "syn_payload.json")
+    # synthetic tier assignments + candidates
+    asg = troot / "evidence/admission_tier_assignments_syn.csv"
+    with open(asg, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["candidate_set", "symbol", "trade_date",
+                    "security_id", "price_basis", "tier", "reasons"])
+        for d, tier in [("2010-12-31", "A_VERIFIED_PENDING_RELEASE"),
+                        ("2014-12-31", "A_VERIFIED_PENDING_RELEASE"),
+                        ("2015-01-01", "A_VERIFIED_PENDING_RELEASE"),
+                        ("2015-01-02", "A_VERIFIED_PENDING_RELEASE"),
+                        ("2015-01-02", "D_QUARANTINED")]:
+            w.writerow(["syn", "TEST", d, "1", "raw", tier, "x"])
+    cand = troot / "evidence/admission_candidates_syn.csv"
+    with open(cand, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["candidate_set", "security_id", "symbol",
+                    "trade_date", "price_basis", "open", "high",
+                    "low", "close", "volume", "source_id",
+                    "source_record", "provenance_ref", "available_at"])
+        for d in ["2010-12-31", "2014-12-31", "2015-01-01",
+                  "2015-01-02"]:
+            w.writerow(["syn", "1", "TEST", d, "raw", "100", "101",
+                        "99", "100.5", "1000", "syn_src", "1",
+                        prov_ref, f"{d}T00:00:00+00:00"])
+        # duplicate 2015-01-02 raw row (second candidate set key
+        # collision test uses different price_basis)
+        w.writerow(["syn", "1", "TEST", "2015-01-02", "adj", "100",
+                    "101", "99", "100.5", "1000", "syn_src", "2",
+                    prov_ref, "2015-01-02T00:00:00+00:00"])
+    tiers = {"report": {"reviewed": 5,
+                        "tiers": {"A": 4, "D": 1}, "admitted": 0}}
+    (troot / "evidence/exception_admission_tiers_syn.json").write_text(
+        json.dumps(tiers))
+    # minimal dependency registry — build fails closed without one
+    (troot / "evidence/release_dependency_registry_syn.json"
+     ).write_text(json.dumps({
+         "kind": "release_dependency_registry",
+         "dependencies": {"syn_placeholder": {
+             "acceptance_status": "informational",
+             "head_sha": "0" * 40, "required": False}}}))
+    # request + approval
+    req = {"schema_version": 1, "kind": "release_gate_request",
+           "tier_report": "exception_admission_tiers_syn.json",
+           "tier_report_sha256": sha256_file(
+               troot / "evidence/exception_admission_tiers_syn.json"),
+           "tier_assignments": [
+               {"name": "admission_tier_assignments_syn.csv",
+                "sha256": sha256_file(asg)}]}
+    (troot / "evidence/release_gate_request_syn.json").write_text(
+        json.dumps(req))
+    # A70: the approval must be a p166.v1 HMAC attestation envelope
+    # signed by an external operator keyring — a plaintext APPROVED
+    # document is not an approval. Synthetic rehearsal key only.
+    import p154_capture_attestation as p154
+    syn_key = bytes.fromhex("11" * 32)
+    syn_kid = p154.key_id(syn_key)
+    syn_keyring = troot / "keyring_syn.json"
+    syn_keyring.write_text(json.dumps({"keys": [
+        {"key_id": syn_kid, "key_hex": syn_key.hex()}]}))
+    old_kr = os.environ.get("NEPSE_OPERATOR_KEYRING")
+    os.environ["NEPSE_OPERATOR_KEYRING"] = str(syn_keyring)
+    payload = {
+        "decision": "APPROVED",
+        "request_sha256": req["tier_report_sha256"],
+        "methodology_version": GATE_METHODOLOGY_VERSION,
+        "reviewer": "SYNTHETIC_REVIEWER",
+        "decided_at": "2026-12-01T00:00:00+00:00",
+        "rationale": "synthetic rehearsal",
+    }
+    appr = {"kind": "release_gate_approval",
+            "attestation": {
+                "attestation_version": "p166.v1",
+                "signer_key_id": syn_kid,
+                "payload": payload,
+                "signature": p154.sign(payload, syn_key)}}
+    (troot / "evidence/release_gate_approval.json").write_text(
+        json.dumps(appr))
+    adm = {"schema_version": 1, "kind": "release_admission",
+           "request": "release_gate_request_syn.json",
+           "tier_report": "exception_admission_tiers_syn.json",
+           "tier_report_sha256": req["tier_report_sha256"],
+           "approval_sha256": sha256_file(
+               troot / "evidence/release_gate_approval.json"),
+           "admitted": 4,
+           "keys": [["1", d, "raw"] for d in
+                    ["2010-12-31", "2014-12-31", "2015-01-01",
+                     "2015-01-02"]]}
+    adm_path = troot / "evidence/release_admission_2026-11-29.json"
+    adm_path.write_text(json.dumps(adm))
+
+    out = troot / "releases"
+    b = cmd_build(troot, adm_path, out, "2026-01-05a")
+    results["steps"].append(("build", b["ok"], b.get("counts")))
+    if not b["ok"]:
+        results["ok"] = False
+        return results
+    gdir = Path(b["dir"])
+    v = verify_release(gdir)
+    results["steps"].append(("verify", not v[0], v[0]))
+    c, rep = cmd_contract(troot, gdir)
+    results["steps"].append(("contract", rep.get("ok"),
+                             rep.get("failed_checks")))
+    # canonical must contain only 2015+ rows (2014-12-31 excluded,
+    # adj-basis row not admitted)
+    canon_text = "".join(
+        p.read_text() for p in (gdir / "canonical").glob("*.csv"))
+    ok_scope = "2014-12-31" not in canon_text and "2010-12-31" \
+        not in canon_text
+    results["steps"].append(("scope_enforced", ok_scope, None))
+    # pre-2011 archive preserved separately
+    arch = list((gdir / PRE_2011_ARCHIVE).glob("*.csv"))
+    arch_ok = bool(arch) and "2010-12-31" in arch[0].read_text() \
+        and "2014-12-31" not in arch[0].read_text()
+    results["steps"].append(("pre2011_archive", arch_ok, None))
+    a1 = cmd_activate(troot, out, "rel-2026-01-05a")
+    results["steps"].append(("activate", a1["ok"], a1.get("errors")))
+    # second generation then rollback
+    b2 = cmd_build(troot, adm_path, out, "2026-01-05b")
+    a2 = cmd_activate(troot, out, "rel-2026-01-05b")
+    rb = cmd_rollback(troot, out)
+    results["steps"].append(("rollback", rb["ok"],
+                             (rb.get("active"), rb.get("errors"))))
+    # T01/A94: run the REAL certification + bundle pipeline on the
+    # synthetic generation and export a consumer-compatible bundle.
+    # Synthetic keys/evidence only; real admitted_records stays 0.
+    if emit_dir is not None:
+        old_csd = os.environ.get("NEPSE_CERT_SOURCE_DIRS")
+        old_kr2 = os.environ.get("NEPSE_OPERATOR_KEYRING")
+        os.environ["NEPSE_CERT_SOURCE_DIRS"] = str(srcdir)
+        os.environ["NEPSE_OPERATOR_KEYRING"] = str(syn_keyring)
+        try:
+            cert = cmd_certify(troot, gdir, "2026-01-05c")
+            results["steps"].append(
+                ("certify", cert.get("ok"),
+                 {"eligible": cert.get("eligible_records"),
+                  "records": cert.get("records"),
+                  "dims": cert.get("dimension_counts")}))
+            bun = (cmd_bundle(troot, gdir, "2026-01-05c")
+                   if cert.get("ok") else {"ok": False,
+                                           "errors": ["certify_failed"]})
+            results["steps"].append(("bundle", bun.get("ok"),
+                                     bun.get("bundle")))
+            if bun.get("ok"):
+                import shutil
+                psrc = troot / "evidence" / (
+                    f"bundle_payload_staging_bundle_{gdir.name}_2026-01-05c")
+                pdst = emit_dir / "bundle_payload"
+                if pdst.exists():
+                    shutil.rmtree(pdst)
+                shutil.copytree(psrc, pdst)
+                bman = troot / "evidence" / bun["bundle"]
+                shutil.copy2(bman, emit_dir / bman.name)
+                # snapshot the pristine generation BEFORE the tamper
+                # step below mutates gdir — the consumer payload is
+                # generation files + certification overlay.
+                gsnap = emit_dir / "generation"
+                if gsnap.exists():
+                    shutil.rmtree(gsnap)
+                shutil.copytree(gdir, gsnap)
+                results["steps"].append(("bundle_export",
+                                         pdst.is_dir(),
+                                         {"manifest": bman.name,
+                                          "payload_dir": pdst.name,
+                                          "dataset_sha256":
+                                              json.loads(bman
+                                                         .read_text())
+                                              .get("dataset_sha256")}))
+        finally:
+            if old_csd is None:
+                os.environ.pop("NEPSE_CERT_SOURCE_DIRS", None)
+            else:
+                os.environ["NEPSE_CERT_SOURCE_DIRS"] = old_csd
+            if old_kr2 is None:
+                os.environ.pop("NEPSE_OPERATOR_KEYRING", None)
+            else:
+                os.environ["NEPSE_OPERATOR_KEYRING"] = old_kr2
+    # tamper: corrupt a canonical file then verify must fail
+    victim = next((gdir / "canonical").glob("*.csv"))
+    victim.write_text(victim.read_text() + "tampered\n")
+    v2 = verify_release(gdir)
+    results["steps"].append(("tamper_detected", bool(v2[0]),
+                             v2[0][:2]))
+    # unauthorized: remove approval -> activate must fail
+    (troot / "evidence/release_gate_approval.json").unlink()
+    g3 = cmd_build(troot, adm_path, out, "2026-01-05d")
+    results["steps"].append(("build_blocked_no_approval",
+                             not g3["ok"], g3.get("errors")))
+    if old_kr is None:
+        os.environ.pop("NEPSE_OPERATOR_KEYRING", None)
+    else:
+        os.environ["NEPSE_OPERATOR_KEYRING"] = old_kr
     return results
 
 
@@ -3352,7 +3438,10 @@ def main():
     st = sub.add_parser("status")
     st.add_argument("--out", default="releases")
 
-    sub.add_parser("rehearsal")
+    rh = sub.add_parser("rehearsal")
+    rh.add_argument("--emit", default=None,
+                    help="persistent dir: keep synthetic tree and "
+                         "export a certified consumer bundle")
 
     args = ap.parse_args()
     root = Path(args.root).resolve()
@@ -3385,7 +3474,7 @@ def main():
     elif args.cmd == "status":
         r = cmd_status(Path(args.out))
     elif args.cmd == "rehearsal":
-        r = cmd_rehearsal(root)
+        r = cmd_rehearsal(root, getattr(args, "emit", None))
         r["ok"] = all(s[1] for s in r["steps"] if s[0] != "scope_enforced"
                       or s[1]) and r["ok"]
     print(json.dumps(r, indent=1, sort_keys=True, default=str))
