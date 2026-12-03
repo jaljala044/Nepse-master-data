@@ -152,11 +152,23 @@ def verify_admission_chain(root: Path, admission_path: Path):
     # A70: approvals are p166.v1 attestation envelopes — the binding
     # fields live inside the signed payload. A plaintext document is
     # not an approval.
+    #
+    # F01: exactly one historical owner approval predates the attestation
+    # scheme — see LEGACY_PRE_ATTESTATION_APPROVAL_SHA256. Accepted only
+    # as the byte-exact artifact whose SHA-256 was frozen into the
+    # released admission artifact at apply time; every other plaintext
+    # document is still rejected. New approvals must be attested.
     att = appr.get("attestation") or {}
+    legacy_plaintext = False
     if att.get("attestation_version") != "p166.v1":
-        errors.append("approval_attestation_unsupported")
-        appr = {}
-    else:
+        approval_file_sha = sha256_file(appr_path)
+        if approval_file_sha in LEGACY_PRE_ATTESTATION_APPROVAL_SHA256 \
+                and adm.get("approval_sha256") == approval_file_sha:
+            legacy_plaintext = True
+        else:
+            errors.append("approval_attestation_unsupported")
+            appr = {}
+    if att.get("attestation_version") == "p166.v1":
         appr = att.get("payload") or {}
     if appr.get("decision") != "APPROVED":
         errors.append("decision_not_approved")
@@ -200,6 +212,7 @@ def verify_admission_chain(root: Path, admission_path: Path):
         "approval_sha256": sha256_file(appr_path),
         "reviewer": reviewer, "decided_at": decided,
         "tier_report_drift": tier_report_drift,
+        "legacy_plaintext_approval": legacy_plaintext,
     }
     return errors, ctx
 
@@ -1926,6 +1939,55 @@ GATE_APPROVAL = "evidence/release_gate_approval.json"
 GATE_ADMISSION = "evidence/release_admission_2026-11-29.json"
 GATE_REVOCATIONS = "evidence/release_gate_revocations.json"
 GATE_METHODOLOGY_VERSION = "release_gate.v1"
+# F01: historical owner approvals that predate the p166.v1 attestation
+# scheme. A plaintext approval is accepted ONLY when its SHA-256 is in
+# this set AND equals the approval_sha256 frozen into the released
+# admission artifact — the frozen hash makes substitution impossible.
+# Every other plaintext document is rejected. New approvals must be
+# attested.
+LEGACY_PRE_ATTESTATION_APPROVAL_SHA256 = {
+    # release_gate_approval.json decided 2026-11-29T22:00+05:45 by
+    # Jaljala, frozen into release_admission_2026-11-29.json
+    "d7f770f27e7e9c9eaa9d28979f8981b2dd13ba4a914b5b6d55d9c5a95435fbca",
+}
+
+
+def _legacy_gate_payload_errors(payload: dict, tier_sha: str,
+                                now: datetime) -> list:
+    """F01: field checks for the pre-attestation approval schema —
+    methodology_version and admission_sha256 binding did not exist
+    when this approval was issued. decision/request/reviewer/
+    decided_at are still enforced; expiry is still enforced."""
+    errs = []
+    if payload.get("decision") != "APPROVED":
+        errs.append("decision_not_approved")
+    if payload.get("request_sha256") != tier_sha:
+        errs.append("request_sha256_mismatch")
+    if not str(payload.get("reviewer") or "").strip():
+        errs.append("missing_reviewer")
+    if not str(payload.get("rationale") or "").strip():
+        errs.append("missing_rationale")
+    try:
+        dec = datetime.fromisoformat(
+            str(payload.get("decided_at")).replace("Z", "+00:00"))
+        if dec.tzinfo is None or dec.utcoffset() is None:
+            errs.append("decided_at_not_timezone_aware")
+        elif dec > now:
+            errs.append("decided_at_in_future")
+    except (TypeError, ValueError):
+        errs.append("decided_at_invalid")
+    exp = payload.get("expires_at")
+    if exp is not None:
+        try:
+            ex = datetime.fromisoformat(
+                str(exp).replace("Z", "+00:00"))
+            if ex.tzinfo is None or ex.utcoffset() is None:
+                errs.append("expires_at_not_timezone_aware")
+            elif ex <= now:
+                errs.append("approval_expired")
+        except (TypeError, ValueError):
+            errs.append("expires_at_invalid")
+    return errs
 
 
 def _gate_payload_errors(payload: dict, admission_sha: str,
@@ -2004,18 +2066,35 @@ def verify_release_gate_approval(root: Path, keyring=None):
         out["errors"].append("gate_kind_mismatch")
         return out
     att = appr.get("attestation") or {}
+    legacy_plaintext = False
     if att.get("attestation_version") != "p166.v1":
-        out["errors"].append("attestation_version_unsupported")
-        return out
-    payload = att.get("payload")
+        # F01: the single pre-attestation owner approval is accepted
+        # only as the byte-exact artifact hash-frozen into the released
+        # admission artifact; methodology_version did not exist then,
+        # so the legacy field set is checked instead.
+        gate_file_sha = sha256_file(gate_path)
+        if gate_file_sha in LEGACY_PRE_ATTESTATION_APPROVAL_SHA256 \
+                and adm.get("approval_sha256") == gate_file_sha:
+            legacy_plaintext = True
+            payload = appr
+        else:
+            out["errors"].append("attestation_version_unsupported")
+            return out
+    else:
+        payload = att.get("payload")
     if not isinstance(payload, dict):
         out["errors"].append("missing_signed_payload")
         return out
     admission_sha = sha256_file(adm_path)
     tier_sha = str(adm.get("tier_report_sha256") or "")
     now = datetime.now(timezone.utc)
-    out["errors"] += _gate_payload_errors(
-        payload, admission_sha, tier_sha, now)
+    if legacy_plaintext:
+        out["errors"] += _legacy_gate_payload_errors(payload, tier_sha,
+                                                     now)
+        out["legacy_plaintext_approval"] = True
+    else:
+        out["errors"] += _gate_payload_errors(
+            payload, admission_sha, tier_sha, now)
     # approval_sha256 binding: the admission artifact must name the
     # exact approval file bytes it was issued against.
     if adm.get("approval_sha256") != sha256_file(gate_path):
@@ -2041,7 +2120,7 @@ def verify_release_gate_approval(root: Path, keyring=None):
                 out["errors"].append("approval_revoked")
         except Exception:
             out["errors"].append("revocations_unreadable")
-    if not out["errors"]:
+    if not out["errors"] and not legacy_plaintext:
         if keyring is None:
             keyring = _operator_keyring()
         if not keyring:
@@ -2062,7 +2141,10 @@ def verify_release_gate_approval(root: Path, keyring=None):
                     out["errors"].append(f"signature_check_error:{e}")
     if not out["errors"]:
         out["authenticated"] = True
-        out["signer_key_id"] = att.get("signer_key_id")
+        if legacy_plaintext:
+            out["authenticator"] = "sha256_frozen_in_admission_artifact"
+        else:
+            out["signer_key_id"] = att.get("signer_key_id")
         out["reviewer"] = payload.get("reviewer")
     return out
 

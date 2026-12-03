@@ -121,5 +121,13 @@
   "number": 565,
   "head": "32b455bcd4b8308b5c81d03b5888afccc37fd41a",
   "draft": true
+ },
+ "F01_F07_closure": {
+  "artifact": "evidence/f01_f07_closure_2026-12-03.json",
+  "sha256": "63447c8d9723d0a20978b2e9490d07548d429f702938f70c9475703e7d2003d9",
+  "regenerated_bundle": "evidence/staging_bundle_rel-2026-12-02n_2026-12-03w.json",
+  "dataset_sha256": "d893e3d379f8e63ee4e32b0a3803b3a1cd8994ff0f0c3013d2a12ade18ee3872",
+  "consumer": "agent9/full-system-release-integration@c73ef4bcf496fe492d345b6ba004d6d073c3cf16",
+  "result": "session_date present on all 12 OHLCV files; contract+import+verify+rollback+tamper all pass; admitted_records=0"
  }
 }

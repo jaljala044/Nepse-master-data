@@ -294,6 +294,31 @@ def validate_bundle(manifest_path, payload_dir) -> dict:
                         f"summary_generation_mismatch:{rel}")
                 if not summ.get("dimension_counts"):
                     errors.append(f"summary_no_dimensions:{rel}")
+    # F02: payload security — every file physically present in the
+    # payload dir must be declared in the manifest. Undeclared files
+    # (smuggled datasets, substituted certification evidence, stray
+    # payloads) are rejected even when all declared files verify.
+    declared = set(paths)
+    if pdir.is_dir():
+        for fp in sorted(pdir.rglob("*")):
+            if not fp.is_file():
+                continue
+            rel = fp.relative_to(pdir).as_posix()
+            # manifest.json is the generation manifest — bound
+            # separately via release_manifest_sha256, verified below.
+            if rel == "manifest.json":
+                continue
+            if rel not in declared:
+                errors.append(f"undeclared_payload:{rel}")
+    # the generation manifest must be present and byte-identical to
+    # the digest the bundle manifest binds.
+    gmanifest = pdir / "manifest.json"
+    if not gmanifest.is_file():
+        errors.append("release_manifest_absent")
+    elif m.get("release_manifest_sha256") and \
+            hashlib.sha256(gmanifest.read_bytes()).hexdigest() != \
+            m["release_manifest_sha256"]:
+        errors.append("release_manifest_sha256_mismatch")
     # mandatory artifacts — manifest.json is digest-bound via
     # release_manifest_sha256 (generation payload root), not a
     # payload_sha256 file entry.

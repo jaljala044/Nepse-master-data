@@ -119,7 +119,7 @@ def make_bundle(td, mutate=None):
            "payload_roots": {"generation": "releases/generations/"
                                            "rel-x",
                              "certification": "evidence/x"},
-           "release_manifest_sha256": "0" * 64,
+           "release_manifest_sha256": sha(pdir / "manifest.json"),
            "record_eligibility": {
                "certification_ledger":
                    "certification/canonical_record_certification_t.csv",
@@ -182,6 +182,43 @@ class TestBundleContract(unittest.TestCase):
             r = bc.validate_bundle(m, p)
             self.assertFalse(r["ok"])
             self.assertTrue(any("sha256_mismatch" in e
+                                for e in r["errors"]))
+
+    def test_undeclared_payload_rejected(self):
+        # F02: a file physically present but absent from the manifest
+        # is rejected — smuggled datasets cannot ride along.
+        with tempfile.TemporaryDirectory() as td:
+            m, p = make_bundle(td)
+            (p / "datasets/smuggled/smuggled.csv").parent.mkdir(
+                parents=True)
+            (p / "datasets/smuggled/smuggled.csv").write_text(
+                "a,b\n1,2\n")
+            r = bc.validate_bundle(m, p)
+            self.assertFalse(r["ok"])
+            self.assertTrue(any("undeclared_payload" in e
+                                for e in r["errors"]))
+
+    def test_substituted_generation_manifest_rejected(self):
+        # F02: payload manifest.json must equal the digest bound by
+        # release_manifest_sha256 — a substituted generation manifest
+        # is rejected even when every declared file verifies.
+        with tempfile.TemporaryDirectory() as td:
+            m, p = make_bundle(td)
+            (p / "manifest.json").write_text('{"kind":"forged"}')
+            r = bc.validate_bundle(m, p)
+            self.assertFalse(r["ok"])
+            self.assertTrue(any("release_manifest_sha256_mismatch"
+                                in e or "sha256_mismatch" in e
+                                for e in r["errors"]))
+
+    def test_absent_generation_manifest_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            m, p = make_bundle(td)
+            (p / "manifest.json").unlink()
+            r = bc.validate_bundle(m, p)
+            self.assertFalse(r["ok"])
+            self.assertTrue(any("release_manifest_absent" in e
+                                or "missing_payload" in e
                                 for e in r["errors"]))
 
     def test_session_date_conflict_rejected(self):
