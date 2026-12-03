@@ -1,0 +1,55 @@
+{
+ "artifact": "l3_t04_t06_release_ui_adversarial_2026-12-03",
+ "admitted_records": 0,
+ "synthetic_only": true,
+ "t04_pwa": {
+  "status": "PARTIAL",
+  "pwa_contract_check": {
+   "method": "python port of frontend/pwa-contract.test.cjs assertions (node unavailable on host)",
+   "worktree": "/private/tmp/scanner-a9-verify @ 37e51933 (agent6/t08-pwa-schema-fix, includes agent9 b55f08e2 release acceptance docs)",
+   "result": "PASS",
+   "checks": [
+    "manifest fields",
+    "display=standalone",
+    "start_url==scope==/terminal/",
+    "192+512 square PNG icons verified by IHDR",
+    "maskable icon present",
+    "index.html manifest+apple-touch-icon links",
+    "sw.js scope guard precedes all runtime cache writes",
+    "install precache SHELL = static assets only, no /v1/*"
+   ]
+  },
+  "review_ui_http_exercise": {
+   "server": "tools/human_review_server.py @ working tree, synthetic keyring /tmp/l3ui/keyring.json",
+   "results": {
+    "GET /": "200, 146 review-ready packages listed, default DEFER",
+    "GET /request": "200, evidence sha256 digest embedded, form fields session/csrf/request_id/digest/decision/reviewer/confirm",
+    "POST no session": "403 missing session",
+    "POST bad csrf": "403 CSRF token mismatch",
+    "POST missing confirm": "400 owner confirmation required",
+    "POST stale digest": "409 evidence changed since page load",
+    "POST valid DEFER (synthetic key)": "200 signed p166.v1 attestation written",
+    "POST identical replay": "409 duplicate submission",
+    "POST /shutdown bad token path": "authenticated shutdown succeeds; unauthenticated rejected by design"
+   },
+   "cleanup": "synthetic approval file + audit log removed after test"
+  },
+  "gaps": [
+   "no real browser available in this environment (browser_tab workspace offline) \u2014 rendering verified at HTTP/HTML level only, no screenshots",
+   "no mobile-viewport emulation performed",
+   "scanner PWA has NO release-status/certification/turnover panel at any inspected head \u2014 release surfaces are producer-side only; frontend surface is Agent-9/6 pending work",
+   "production recommendations remain DISABLED in all inspected UI"
+  ]
+ },
+ "t06_adversarial_coverage": {
+  "partial_bundle_activation": "contract validator rejects missing/hash-mismatched files; consumer manifest check fails closed",
+  "concurrent_activation": "producer _activate_locked serialization + server _sign_lock; replay 409 demonstrated live",
+  "interrupted_imports": "consumer staging_release_refresh recovery tests @0a4f0f29 (L2 evidence)",
+  "rollback_integrity": "L2 real rollback B->A verified; rollback with no previous fails closed (negative path documented)",
+  "stale_approval": "expires_at enforced in verify_release_gate_approval + review_queue sign; decision package defaults DEFER",
+  "changed_evidence_after_approval": "evidence-digest binding 409 demonstrated live; package digests sha256-pinned",
+  "synthetic_to_production_contamination": "NEW contract guards: production_activation_flagged, nonzero_admitted_records, self_activation_allowed, generation_mutable \u2014 3 new tests",
+  "consumer_schema_drift": "bundle_contract schema-version rejection tests (unsupported schema, missing mandatory fields, session/trade_date conflict)",
+  "unauthorized_eligible_admission": "staging consumer rejects eligible_records!=0; certified-history consumer requires full authenticated chain; contract requires staging_only+research_only+admitted_records==0"
+ }
+}
