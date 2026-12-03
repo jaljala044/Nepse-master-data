@@ -43,8 +43,14 @@ CSV + 5-field pass): naive six-field exact multiset equality is 0/208
 dual-source dates — but spot-check shows five-field (amount-excluded)
 multisets are IDENTICAL (hf amount = exact qty×rate, chukul rounds);
 this is the ROUNDING_EXCEPTION class Agent 7's T25 handles for T22.
-RECOVERABLE therefore stays the honest class pending T25-style
-rounding-pair adjudication per date.
+Five-field (amount-excluded) multiset verification
+(`p334_tuple_equivalence_5field`): **195/208 dual-source dates are
+EXACT_EQUIVALENT** — hf and chukul carry identical trade-content
+populations; the six-field diffs were amount-rounding representation
+only. 5 dates DIFFERS + 8 PARSE_ERROR remain restricted. Dates without
+a second source (213) stay RECOVERABLE pending independent
+corroboration; VERIFIED_COMPLETE still requires exchange-certified
+totals.
 
 ## P335 — Historical aggregate reconstruction — COMPLETE (research tier)
 
