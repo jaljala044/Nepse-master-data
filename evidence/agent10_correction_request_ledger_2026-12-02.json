@@ -1,0 +1,24 @@
+{
+ "artifact": "agent10_correction_request_ledger_2026-12-02",
+ "requests": 1489,
+ "by_population": {
+  "open_field_repair_archive": 571,
+  "revalidated221_sharehub": 35,
+  "ledger_anomaly_repair": 14,
+  "sypnl_close_suspect": 1,
+  "fail72_verified_fields": 350,
+  "ato_repair_candidates_chukul": 518
+ },
+ "by_confidence": {
+  "HIGH_OFFICIAL_PRIMARY": 571,
+  "MEDIUM_SINGLE_INDEPENDENT": 35,
+  "VERIFIED_FIELD_LEVEL": 362,
+  "MEDIUM_FLOORSHEET_PROXY": 2,
+  "HIGH_TWO_SOURCE_AGREE": 1,
+  "LOW_SAME_LINEAGE": 518
+ },
+ "dedupe": "key=(symbol,trade_date,affected_field); duplicates merged, confidence upgraded to strongest, sources tracked",
+ "exclusions": "2,386 genuine-conflict + 3,125 genuine-anomaly keys emit zero requests: in-window adjudications sided with archive; floorsheet rows are proxy artifacts not verified replacements; pre-window rows lack replacement evidence. 168 AHPC pre-2015 residuals out of scope, preserved.",
+ "gates": "all admission_status=PROPOSED_REPAIR_PENDING_RELEASE_GATE; no correction applied; release-gate signature required; SYPNL single shared request preserved for Agent 1",
+ "admitted_records": 0
+}

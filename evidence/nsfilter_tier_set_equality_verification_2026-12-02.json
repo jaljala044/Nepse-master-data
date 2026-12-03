@@ -1,0 +1,26 @@
+{
+ "artifact": "nsfilter_tier_set_equality_verification_2026-12-02",
+ "method": "Re-ran tools/run_exception_admission.py on evidence_nsfilter feeds + official fragment into data/staging/agent10_nsverify; compared per-record (candidate_set,symbol,trade_date,price_basis)->(tier,reasons) against canonical evidence/ assignments",
+ "reproduced_shadow": {
+  "reviewed": 446528,
+  "A": 213051,
+  "B": 35400,
+  "C": 123393,
+  "D": 74684,
+  "admitted": 0
+ },
+ "shared_keys": 446528,
+ "tier_reason_diffs_on_shared": 0,
+ "canon_only_keys": 79820,
+ "filt_only_keys": 0,
+ "tier_set_equality": {
+  "A_VERIFIED_PENDING_RELEASE": 213051,
+  "B_CROSS_SOURCE_VALIDATED_RESEARCH": 35400,
+  "C_PARTIALLY_VERIFIED_DEVELOPMENT": 123393,
+  "D_QUARANTINED": 74684
+ },
+ "removed_reconciliation": "79,820 removed records = 78,923 Tier D + 897 Tier C; zero Tier A/B removals; matches nsfilter_shadow_admission_comparison_2026-11-29.json",
+ "value_equality": "Candidate-level join earlier: 0 added, 0 OHLCV value changes across 435,275 shared candidate keys",
+ "calendar": "evidence/admission_evidence_sessions_2026-11-29.csv @855013e7; upstream head e86b94de session calendar byte-identical (6,969 rows)",
+ "admitted_records": 0
+}
