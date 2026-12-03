@@ -130,6 +130,9 @@ def main():
     only_class = None
     if "--class" in sys.argv:
         only_class = sys.argv[sys.argv.index("--class") + 1]
+    shard = None
+    if "--shard" in sys.argv:
+        shard = sys.argv[sys.argv.index("--shard") + 1]  # "i/n"
     reg = json.loads(REG.read_text())
     docs = reg["documents"]
     docs.sort(key=lambda d: (CLASS_ORDER.index(d["document_class"])
@@ -137,6 +140,9 @@ def main():
                              d.get("symbol") or "", d.get("capture_id") or ""))
     if only_class:
         docs = [d for d in docs if d["document_class"] == only_class]
+    if shard:
+        i, n_shards = (int(x) for x in shard.split("/"))
+        docs = [d for j, d in enumerate(docs) if j % n_shards == i]
     idx = load_index()
     idx["documents"] = idx.get("documents", {})
     done_ids = {k for k, v in idx["documents"].items()
