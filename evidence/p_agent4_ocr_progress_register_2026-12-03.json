@@ -7,18 +7,18 @@
   "unique_payload_sha256": 720,
   "duplicate_payload_groups": 18
  },
- "index_documents": 323,
- "pending_documents": 415,
+ "index_documents": 456,
+ "pending_documents": 282,
  "status_counts": {
-  "done": 320,
+  "done": 453,
   "duplicate_of": 3
  },
  "done_by_class": {
-  "quarterly_statement": 310,
-  "annual_report": 10
+  "quarterly_statement": 439,
+  "annual_report": 14
  },
- "unique_payloads_completed": 315,
- "suspect_documents": 14,
+ "unique_payloads_completed": 445,
+ "suspect_documents": 37,
  "page_count_mismatch_documents": 0,
  "inaccessible_documents": 0,
  "failed_documents": 0,
@@ -39,6 +39,10 @@
  "reconcile_note": "738 register docs dedup to 720 unique payloads; duplicate_of entries preserve all capture_ids via duplicate_capture_ids.",
  "agent_packages": {
   "agent_1": [
+   "p_agent4_p355_resolution_evidence_2026-12-03.json",
+   "p_agent4_ca_evidence_ledger_2026-12-03.json",
+   "p_agent4_suspension_resumption_ledger_2026-12-03.json",
+   "p_agent4_ca_verification_pass_2026-12-03.json",
    "p_agent4_ocr_ca_candidates_2026-12-03.json",
    "p_agent4_merger_structured_evidence_2026-12-03.json"
   ],
@@ -46,20 +50,28 @@
    "captures/p_agent4_agent2_ocr_handoff_2026-12-03/"
   ],
   "agent_3": [
+   "p_agent4_ca_evidence_ledger_2026-12-03.json",
+   "p_agent4_suspension_resumption_ledger_2026-12-03.json",
    "p_agent4_ocr_ca_candidates_2026-12-03.json",
    "p_agent4_merger_structured_evidence_2026-12-03.json"
   ],
   "agent_8": [
+   "p_agent4_ca_verification_pass_2026-12-03.json",
+   "p_agent4_ca_evidence_ledger_2026-12-03.json",
    "p_agent4_ocr_ca_candidates_2026-12-03.json",
    "p_agent4_coverage_zeuton_join_2026-12-02.json"
   ],
   "agent_10": [
-   "p_agent4_ocr_738_index_2026-12-03.json (suspect_pages)"
+   "p_agent4_ocr_738_index_2026-12-03.json (suspect_pages)",
+   "p_agent4_bs_ad_audit_2026-12-03.json"
   ],
   "agent_11": [
    "test_p_agent4_ocr_integrity.py",
    "p_agent4_ocr_738_index_2026-12-03.json",
-   "p_agent4_merger_structured_evidence_2026-12-03.json"
+   "p_agent4_merger_structured_evidence_2026-12-03.json",
+   "p_agent4_ca_verification_pass_2026-12-03.json",
+   "p_agent4_bs_ad_audit_2026-12-03.json",
+   "p_agent4_p355_resolution_evidence_2026-12-03.json"
   ]
  },
  "admitted_records": 0
