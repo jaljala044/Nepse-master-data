@@ -122,7 +122,7 @@ class RealLedgerCounts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.ledger = ROOT / "evidence" / \
-            "agent10_correction_request_ledger_v3_2026-12-02.csv"
+            "agent10_correction_request_ledger_v4_2026-12-03.csv"
         cls.rows = list(csv.DictReader(cls.ledger.open()))
         cls.candles = cons.original_candles()
         cls.disp, cls.stats, _ = cons.evaluate(cls.rows, cls.candles)

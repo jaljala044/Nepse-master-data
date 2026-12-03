@@ -33,9 +33,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 EVID = ROOT / "evidence"
-STAMP = "2026-12-02"
-LEDGER = EVID / f"agent10_correction_request_ledger_v3_{STAMP}.csv"
-OUT = EVID / f"agent10_downstream_execution_v3_{STAMP}.json"
+STAMP = "2026-12-03"
+LEDGER = EVID / "agent10_correction_request_ledger_v4_2026-12-03.csv"
+OUT = EVID / f"agent10_downstream_execution_v4_{STAMP}.json"
 LEDGER_RAW = EVID / "ohlcv_exception_recovery_ledger_2026-11-28.csv"
 
 VERIFIED = {"VERIFIED_OPEN", "VERIFIED_EXCEPTIONAL_OPEN"}
@@ -211,7 +211,7 @@ def main():
     report = {
         "artifact": f"agent10_downstream_execution_v3_{STAMP}",
         "ledger": str(LEDGER.relative_to(ROOT)),
-        "consumer_sha": "tools/agent10_downstream_consumer_v3.py",
+        "consumer_sha": "tools/agent10_downstream_consumer_v3.py@v4-ledger",
         "requests": len(rows),
         "dispositions": dict(stats),
         "non_staged_sample": details[:100],
