@@ -1,0 +1,106 @@
+{
+ "artifact": "agent6_calendar_decision_proposals",
+ "version": "v3",
+ "generated": "2026-12-03",
+ "supersedes": "v2 (2026-12-02)",
+ "status": "PROPOSALS_ONLY_AWAITING_CALENDAR_OWNER",
+ "admitted_records": 0,
+ "producer_evidence": {
+  "agent1_pr": "#58 (P323-P327)",
+  "agent1_head": "21bcfb3dd022858d7e12d6f50baed68d9bb20e24",
+  "prior_head": "6e3ec5ea (P322 freeze, a9b92220)",
+  "calendar_cert_artifact": "evidence/p322_calendar_certification_2026-12-02.json",
+  "recovery_ledger": "evidence/p325_deduplicated_recovery_ledger_2026-12-03.json",
+  "app_integration": "evidence/p327_application_integration_2026-12-03.json"
+ },
+ "byte_verification": "consumer-verified SHA-256 of raw payloads in continuous_ingest staging match Agent-1 cert JSON for all three open-candidate dates",
+ "calendar_impact": "NONE \u2014 trading_calendar.csv identical to engine baseline (6965 rows); 44 recovered sessions (2026-08-27..10-30) are floorsheet candidates inside already-certified sessions, chronology reconstruction is Agent-7 scope; no engine rebuild required",
+ "sessions": {
+  "2026-11-30": {
+   "proposal": "PROPOSE_OPEN_REVIEW",
+   "evidence": {
+    "nepse_official_today_price": {
+     "file": "nepse_official_today_price/2026-11-30.json",
+     "sha256": "60e0b6d988e82c47f3276058d3dde2ff56b6c786c5011d1f3bf87fe5e45df65c",
+     "bytes": 185185
+    },
+    "yonepse_floorsheet": {
+     "file": "yonepse_floorsheet/2026-11-30.json",
+     "sha256": "2e13876c0e7d4e482b3b6ec5127ef2856254bab981a74301b3241d9d92240977",
+     "bytes": 2478240
+    }
+   },
+   "dual_source_row_match": true
+  },
+  "2026-12-01": {
+   "proposal": "PROPOSE_OPEN_REVIEW",
+   "evidence": {
+    "nepse_official_today_price": {
+     "file": "nepse_official_today_price/2026-12-01.json",
+     "sha256": "1990c632f21db101b746b6ceed411dd24e250be48fc5d4e6715034e66245f6f3",
+     "bytes": 181021
+    },
+    "yonepse_floorsheet": {
+     "file": "yonepse_floorsheet/2026-12-01.json",
+     "sha256": "2dd31dbf1deb6aa05f0f7a6373f2f80f1eae5563ad3ef706956dea17c0551333",
+     "bytes": 2598617
+    }
+   },
+   "dual_source_row_match": true
+  },
+  "2026-12-02": {
+   "proposal": "PROPOSE_OPEN_REVIEW",
+   "evidence": {
+    "nepse_official_today_price": {
+     "file": "nepse_official_today_price/2026-12-02.json",
+     "sha256": "5868bd3ae62c9d742b81e07e6a29730e90ad57f451f2c6913629e10172cb288c",
+     "bytes": 189331
+    },
+    "yonepse_floorsheet": {
+     "file": "yonepse_floorsheet/2026-12-02.json",
+     "sha256": "2081f4c1ee8b596c0aa3d0fde60004f8654deca987e9c4b4a7b2b86d9a5e4ee0",
+     "bytes": 2788354
+    }
+   },
+   "dual_source_row_match": true
+  },
+  "2026-11-29": {
+   "proposal": "PROPOSE_NON_TRADING_REVIEW",
+   "evidence": {
+    "nepse_official_today_price": {
+     "file": "nepse_official_today_price/2026-11-29.json",
+     "present": false
+    },
+    "yonepse_floorsheet": {
+     "file": "yonepse_floorsheet/2026-11-29.json",
+     "present": false
+    }
+   },
+   "note": "Sunday; both sources empty/404 per Agent-1 P322; files absent in consumer staging; NOT closure inference \u2014 calendar owner adjudicates."
+  },
+  "2026-11-27": {
+   "proposal": "ALREADY_CERTIFIED_OPEN",
+   "note": "calendar verified_open; no action"
+  },
+  "2026-12-03": {
+   "proposal": "MISSING_EVIDENCE_NOT_YET_DUE",
+   "evidence": {
+    "nepse_official_today_price": {
+     "file": "nepse_official_today_price/2026-12-03.json",
+     "sha256": "6a3d6850bd18bdcadd87fca1fedc6fc22b2e8369ca7c4fb7323e1d5dd7532a07",
+     "rows": 48
+    },
+    "yonepse_floorsheet": {
+     "status": "PROVIDER_OUTAGE_HTTP404",
+     "rows": 0
+    }
+   },
+   "note": "partial-day official payload (48 rows) + floorsheet 404 -> MISSING_EVIDENCE; not a certified session; no closure inferred."
+  }
+ },
+ "restrictions": [
+  "No date auto-certified",
+  "Missing/empty/404 responses never treated as closure",
+  "Historical availability restrictions preserved"
+ ]
+}
