@@ -3,7 +3,11 @@
 Producer: `jaljala044/Nepse-master-data` PR #55, head `a9b92220`
 (CI run 46919843312 — success, per assignment).
 QA worktree: detached HEAD at `a9b92220`; implementation untouched.
-QA suite: `test_agent11_p322_adversarial.py` (11 tests).
+QA suite: `test_agent11_p322_adversarial.py` (19 tests, hardened per
+continuation TASK 01: strict exception types, resolved-path containment,
+symlink/traversal/sibling-prefix escapes, zero-unauthorized-write
+checks, per-transaction disposition evidence via single-row fixtures,
+nonempty mocked dry-run).
 Agent-1 regression suite reproduced: `tools/test_continuous_ingest.py`
 — **45 tests, OK** (111s; some live-source probes returned HTTP 401
 but suite still green).
@@ -12,15 +16,15 @@ but suite still green).
 
 | Case | Expected | Actual @ a9b92220 | Status |
 |---|---|---|---|
-| A. Sibling-prefix manifest path escape | rejection | `store_raw("../escape",…)` and `"a/../../b"` write **outside** `raw/` root; no validation of `source`/`day` path components | **FAILED — defect D-P322-01** |
-| B. Traversal/symlink outside raw root | rejection | same root cause; resolved path confirmed outside `RAW` (`STG/escape/2026-12-02.json`) | **FAILED — D-P322-01** |
+| A. Sibling-prefix/`..`/absolute/symlink manifest path escape | rejection | `store_raw("../escape",…)` and `"a/../../b"` write **outside** `raw/` root; no validation of `source`/`day` path components | **FAILED — defect D-P322-01** |
+| B. Traversal/symlink outside raw root | rejection | `a/../../b`, `/tmp/abs`, and symlinked source dir all write outside `RAW` (resolved paths confirmed) | **FAILED — D-P322-01** |
 | C. Empty/malformed contract id | restricted/rejected | `RESTRICTED_NO_CONTRACT_ID` disposition; zero contribution | PASS |
-| D. Invalid transaction timestamp | chronology blocked | malformed `time` values do not crash; disposition ledger stays reconciled (chronology certification is upstream Agent-7 scope) | PASS (scoped) |
-| E. Missing buyer/seller identity | broker eligibility blocked | identity fields participate in dup signature; distinct contractIds with empty buyer/seller remain distinct transactions (no silent merge) | PASS |
+| D. Invalid transaction timestamp | chronology blocked | malformed `time` does not corrupt disposition ledger; **PARTIAL** — tape layer has no chronology gate (Agent-7 `t13_strict_timestamp` owns it) | PARTIAL |
+| E. Missing buyer/seller identity | broker eligibility blocked | **PARTIAL** — tape aggregation ACCEPTS txns with empty buyer/seller (observed, documented); broker eligibility is downstream Agent-5 scope, not gated here | PARTIAL |
 | F. Invalid transaction amount | no eligible contribution | non-numeric → `INVALID_TXN_FIELD`; negative → same; qty×rate mismatch >0.01 → `INVALID_TXN_ARITHMETIC`; nonzero sub-tolerance deviation → `RESTRICTED_ROUNDING_REVIEW` (not silently accepted) | PASS |
 | G. Conflicting duplicate transaction | entire group quarantined | both conflicting rows → `CONFLICTING_DUPLICATE` (2), `conflict_contracts`=1, excluded from aggregates | PASS |
 | H. Per-transaction traceable disposition | every txn dispositioned | `disposition_reconciled` = sum(dispositions) == input_transactions verified on mixed fixture (identical dup, conflict pair, no-cid, malformed) | PASS |
-| I. Incremental dry-run | zero filesystem mutation | `run_day(..., sources=[], dry_run=True)` produced no files, no lock | PASS (weak fixture — empty source list; live-source dry-run not exercised) |
+| I. Incremental dry-run | zero filesystem mutation | `run_day(dry_run=True)` with NONEMPTY mocked `fetch_nepse_today_price` + `fetch_yonepse_floorsheet` responses: zero filesystem delta, rows produced (non-vacuous) | PASS |
 | J. Missing certified calendar | stale/unknown coverage | `session_status` for absent date ≠ `CONFIRMED_NON_TRADING` | PASS |
 
 ## Defect report — D-P322-01 (to Agent 1)
@@ -62,6 +66,6 @@ NOT_STARTED this session — ingestion→canonical→application consumers span 
 
 - Agent-1 suite reproduction: **SYNTHETIC_TEST_PASS** (45/45)
 - Adversarial cases C–J: **SYNTHETIC_TEST_PASS**
-- Cases A/B: **FAILED — D-P322-01 open, reported**
+- Cases A/B (+absolute+symlink variants): **FAILED — D-P322-01 open, reported** (5 failing tests)
 - Evidence-artifact arithmetic: **INTEGRATION_PASS (internal)**; byte-level **BLOCKED_EXTERNAL**
 - TASK 03: **NOT_STARTED / BLOCKED_EXTERNAL**
