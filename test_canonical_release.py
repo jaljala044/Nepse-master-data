@@ -13,10 +13,33 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "tools"))
 import canonical_release as cr  # noqa: E402
+import p154_capture_attestation as p154  # noqa: E402
+
+GATE_KEY = bytes.fromhex("5a" * 32)
+GATE_KID = p154.key_id(GATE_KEY)
 
 
 def sha(p):
     return cr.sha256_file(Path(p))
+
+
+def sign_gate_approval(troot, tier_sha, **over):
+    """Write a properly-signed p166.v1 release_gate_approval envelope."""
+    payload = {"decision": "APPROVED", "request_sha256": tier_sha,
+               "methodology_version": "release_gate.v1",
+               "reviewer": "SYN",
+               "decided_at": "2026-12-01T00:00:00+00:00",
+               "rationale": "synthetic"}
+    payload.update(over)
+    doc = {"kind": "release_gate_approval",
+           "attestation": {
+               "attestation_version": "p166.v1",
+               "signer_key_id": GATE_KID,
+               "payload": payload,
+               "signature": p154.sign(payload, GATE_KEY)}}
+    p = troot / "evidence/release_gate_approval.json"
+    p.write_text(json.dumps(doc))
+    return p
 
 
 def make_fixture(td, mutate=None):
@@ -81,18 +104,12 @@ def make_fixture(td, mutate=None):
            "tier_assignments": [{"name": asg.name, "sha256": sha(asg)}]}
     (troot / "evidence/release_gate_request_syn.json").write_text(
         json.dumps(req))
-    appr = {"kind": "release_gate_approval", "decision": "APPROVED",
-            "request_sha256": sha(tp), "reviewer": "SYN",
-            "decided_at": "2026-12-01T00:00:00+00:00",
-            "rationale": "synthetic"}
-    (troot / "evidence/release_gate_approval.json").write_text(
-        json.dumps(appr))
+    appr_path = sign_gate_approval(troot, sha(tp))
     adm = {"schema_version": 1, "kind": "release_admission",
            "request": "release_gate_request_syn.json",
            "tier_report": "exception_admission_tiers_syn.json",
            "tier_report_sha256": sha(tp),
-           "approval_sha256": sha(troot / "evidence"
-                                  / "release_gate_approval.json"),
+           "approval_sha256": sha(appr_path),
            "admitted": 3}
     adm_path = troot / "evidence/release_admission_syn.json"
     adm_path.write_text(json.dumps(adm))
@@ -121,19 +138,15 @@ class TestFailClosedBuild(unittest.TestCase):
 
     def test_decision_not_approved_blocks(self):
         def m(root):
-            p = root / "evidence/release_gate_approval.json"
-            d = json.loads(p.read_text())
-            d["decision"] = "REJECTED"
-            p.write_text(json.dumps(d))
+            tp = root / "evidence/exception_admission_tiers_syn.json"
+            sign_gate_approval(root, sha(tp), decision="REJECTED")
         r = self._build(m)
         self.assertFalse(r["ok"])
 
     def test_conflicting_approval_request_hash_blocks(self):
         def m(root):
-            p = root / "evidence/release_gate_approval.json"
-            d = json.loads(p.read_text())
-            d["request_sha256"] = "0" * 64
-            p.write_text(json.dumps(d))
+            tp = root / "evidence/exception_admission_tiers_syn.json"
+            sign_gate_approval(root, sha(tp), request_sha256="0" * 64)
         r = self._build(m)
         self.assertFalse(r["ok"])
 
@@ -148,10 +161,9 @@ class TestFailClosedBuild(unittest.TestCase):
 
     def test_expired_or_naive_decided_at_blocks(self):
         def m(root):
-            p = root / "evidence/release_gate_approval.json"
-            d = json.loads(p.read_text())
-            d["decided_at"] = "2026-12-01T00:00:00"  # no timezone
-            p.write_text(json.dumps(d))
+            tp = root / "evidence/exception_admission_tiers_syn.json"
+            sign_gate_approval(root, sha(tp),
+                               decided_at="2026-12-01T00:00:00")
         r = self._build(m)
         self.assertFalse(r["ok"])
 

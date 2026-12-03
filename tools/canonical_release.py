@@ -149,6 +149,15 @@ def verify_admission_chain(root: Path, admission_path: Path):
         return errors + [f"approval_unreadable:{e}"], None
     if appr.get("kind") != "release_gate_approval":
         errors.append("approval_kind_mismatch")
+    # A70: approvals are p166.v1 attestation envelopes — the binding
+    # fields live inside the signed payload. A plaintext document is
+    # not an approval.
+    att = appr.get("attestation") or {}
+    if att.get("attestation_version") != "p166.v1":
+        errors.append("approval_attestation_unsupported")
+        appr = {}
+    else:
+        appr = att.get("payload") or {}
     if appr.get("decision") != "APPROVED":
         errors.append("decision_not_approved")
     if appr.get("request_sha256") != adm.get("tier_report_sha256"):
@@ -2448,6 +2457,20 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                             sha256_file(p), p)
                     except OSError:
                         pass
+    # NEPSE official price-volume-history captures: one response-body
+    # per business date covering every security (multi-symbol payload,
+    # handled by _extract_index's content[] branch). Recovers the
+    # 2025-11-30..2026-11-27 window whose provenance bytes were
+    # previously outside the scanned source dirs.
+    pvh = (root.parent / "nepse-elite-ai-scanner-pro" / "data"
+           / "evidence" / "raw" / "nepse" / "price-volume-history")
+    if pvh.is_dir():
+        for p in pvh.rglob("*"):
+            if p.is_file():
+                try:
+                    source_files.setdefault(sha256_file(p), p)
+                except OSError:
+                    pass
     # extra source dirs (operator/test supplied, os.pathsep-separated);
     # scanned non-recursively one level deep for *.json payloads.
     for extra in os.environ.get("NEPSE_CERT_SOURCE_DIRS", ""
@@ -2515,6 +2538,10 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
             return _src_cache[path]
         if isinstance(doc, dict) and doc.get("symbol"):
             sym = str(doc["symbol"]).upper()
+        # index keys are (SYMBOL, trade_date) so multi-symbol payloads
+        # (NEPSE price-volume-history response bodies) and single-symbol
+        # payloads share one lookup shape; a hash-verified file for a
+        # DIFFERENT security can never satisfy a record.
         if isinstance(doc, dict) and "rows" in doc and "cols" in doc:
             # sharesansar_history: {symbol, cols, rows}
             cols = doc.get("cols") or []
@@ -2524,7 +2551,7 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                     continue
                 try:
                     day = str(r[pos["d"]])[:10]
-                    _conflict_add(idx, day, {
+                    _conflict_add(idx, (sym, day), {
                         "o": r[pos["o"]], "h": r[pos["h"]],
                         "l": r[pos["l"]], "c": r[pos["c"]],
                         "vol": r[pos["vol"]],
@@ -2539,7 +2566,7 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                     ts = float(doc["t"][i])
                     day = datetime.fromtimestamp(
                         ts, tz=NPT).date().isoformat()
-                    _conflict_add(idx, day, {
+                    _conflict_add(idx, (sym, day), {
                         "o": doc["o"][i], "h": doc["h"][i],
                         "l": doc["l"][i], "c": doc["c"][i],
                         "vol": doc["vol"][i],
@@ -2547,7 +2574,29 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                         if doc.get("amt") else None})
                 except (KeyError, IndexError, TypeError, ValueError):
                     continue
-        conflicts = {d for d, v in idx.items() if v == "CONFLICT"}
+        elif isinstance(doc, dict) and isinstance(
+                doc.get("content"), list):
+            # nepse price-volume-history: paged {content:[{symbol,
+            # businessDate, openPrice, ...}]} — one file per date,
+            # every security in content[].
+            for it in doc["content"]:
+                if not isinstance(it, dict):
+                    continue
+                try:
+                    s = str(it.get("symbol") or "").upper()
+                    day = str(it.get("businessDate") or "")[:10]
+                    if not s or not day:
+                        continue
+                    _conflict_add(idx, (s, day), {
+                        "o": it.get("openPrice"),
+                        "h": it.get("highPrice"),
+                        "l": it.get("lowPrice"),
+                        "c": it.get("closePrice"),
+                        "vol": it.get("totalTradedQuantity"),
+                        "to": it.get("totalTradedValue")})
+                except (KeyError, IndexError, TypeError, ValueError):
+                    continue
+        conflicts = {k for k, v in idx.items() if v == "CONFLICT"}
         _src_cache[path] = (sym, idx, conflicts)
         return _src_cache[path]
 
@@ -2630,14 +2679,14 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                     if sbytes == "VERIFIED" and meta.get("source_id"):
                         s_sym, sidx, sconf = _extract_index(
                             source_files[prov_sha])
-                        if s_sym == sym.upper() and td in sconf:
+                        skey = (sym.upper(), td)
+                        if skey in sconf:
                             # A63: conflicting duplicate source rows
                             # quarantine the date — never resolve by
                             # last-row selection.
                             src = "CONFLICT_QUARANTINE"
                         else:
-                            srow = (sidx.get(td)
-                                    if s_sym == sym.upper() else None)
+                            srow = sidx.get(skey)
                             if srow == "CONFLICT":
                                 src = "CONFLICT_QUARANTINE"
                                 srow = None
@@ -3119,6 +3168,13 @@ def cmd_rehearsal(root: Path):
                             "tiers": {"A": 4, "D": 1}, "admitted": 0}}
         (troot / "evidence/exception_admission_tiers_syn.json").write_text(
             json.dumps(tiers))
+        # minimal dependency registry — build fails closed without one
+        (troot / "evidence/release_dependency_registry_syn.json"
+         ).write_text(json.dumps({
+             "kind": "release_dependency_registry",
+             "dependencies": {"syn_placeholder": {
+                 "acceptance_status": "informational",
+                 "head_sha": "0" * 40, "required": False}}}))
         # request + approval
         req = {"schema_version": 1, "kind": "release_gate_request",
                "tier_report": "exception_admission_tiers_syn.json",
@@ -3129,11 +3185,31 @@ def cmd_rehearsal(root: Path):
                     "sha256": sha256_file(asg)}]}
         (troot / "evidence/release_gate_request_syn.json").write_text(
             json.dumps(req))
-        appr = {"kind": "release_gate_approval", "decision": "APPROVED",
-                "request_sha256": req["tier_report_sha256"],
-                "reviewer": "SYNTHETIC_REVIEWER",
-                "decided_at": "2026-12-01T00:00:00+00:00",
-                "rationale": "synthetic rehearsal"}
+        # A70: the approval must be a p166.v1 HMAC attestation envelope
+        # signed by an external operator keyring — a plaintext APPROVED
+        # document is not an approval. Synthetic rehearsal key only.
+        import p154_capture_attestation as p154
+        syn_key = bytes.fromhex("11" * 32)
+        syn_kid = p154.key_id(syn_key)
+        syn_keyring = troot / "keyring_syn.json"
+        syn_keyring.write_text(json.dumps({"keys": [
+            {"key_id": syn_kid, "key_hex": syn_key.hex()}]}))
+        old_kr = os.environ.get("NEPSE_OPERATOR_KEYRING")
+        os.environ["NEPSE_OPERATOR_KEYRING"] = str(syn_keyring)
+        payload = {
+            "decision": "APPROVED",
+            "request_sha256": req["tier_report_sha256"],
+            "methodology_version": GATE_METHODOLOGY_VERSION,
+            "reviewer": "SYNTHETIC_REVIEWER",
+            "decided_at": "2026-12-01T00:00:00+00:00",
+            "rationale": "synthetic rehearsal",
+        }
+        appr = {"kind": "release_gate_approval",
+                "attestation": {
+                    "attestation_version": "p166.v1",
+                    "signer_key_id": syn_kid,
+                    "payload": payload,
+                    "signature": p154.sign(payload, syn_key)}}
         (troot / "evidence/release_gate_approval.json").write_text(
             json.dumps(appr))
         adm = {"schema_version": 1, "kind": "release_admission",
@@ -3189,6 +3265,10 @@ def cmd_rehearsal(root: Path):
         g3 = cmd_build(troot, adm_path, out, "syn03")
         results["steps"].append(("build_blocked_no_approval",
                                  not g3["ok"], g3.get("errors")))
+        if old_kr is None:
+            os.environ.pop("NEPSE_OPERATOR_KEYRING", None)
+        else:
+            os.environ["NEPSE_OPERATOR_KEYRING"] = old_kr
     return results
 
 

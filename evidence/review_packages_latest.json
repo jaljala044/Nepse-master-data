@@ -1,9 +1,39 @@
 {
  "admitted_records": 0,
+ "batch_offset": 0,
  "categories": {
-  "MISSING_SOURCE_BYTES": {
-   "count": 118,
+  "REVIEW_READY": {
+   "count": 146,
    "request_ids": [
+    "p165-8c205a6a2e4d5ce7",
+    "p165-4f65e9482dc57b32",
+    "p165-9c9248e91397f57c",
+    "p165-6a176e7c77f4f3fb",
+    "p165-2bb92203ca4b7945",
+    "p165-b1a44a12124a2522",
+    "p165-13fae99122dce52f",
+    "p165-1610f77e7b524aab",
+    "p165-70e7aaf603fc7d63",
+    "p165-67cd90f6677e08a9",
+    "p165-4233ef57a548e25d",
+    "p165-037f64c2749ef7f0",
+    "p165-d25c7f17f106bb29",
+    "p165-cc6e8dbf86eb6fc5",
+    "p165-300853b65342564a",
+    "p165-4f65e2cd9cfcf7f7",
+    "p165-0da1778ae1e2dc7a",
+    "p165-c0ba3b0dfd658860",
+    "p165-ef7573d77e9ced2f",
+    "p165-54989f153d560410",
+    "p165-0f3d9bf6f0186524",
+    "p165-8cd1cfe4189a83b6",
+    "p165-3eba2c50feb1a28a",
+    "p165-e4e3087557f09c5d",
+    "p165-71719514761035cb",
+    "p165-64a442ebabcf2fc3",
+    "p165-f45a958efde0d4db",
+    "p165-c0adde555193bc02",
+    "p165-b7b0f671e830f014",
     "p168-eb7803a3306c1759",
     "p168-c64354602a171afb",
     "p168-a2c039c35e5c3faa",
@@ -87,7 +117,6 @@
     "p168-9415059136fa99de",
     "p168-bfa618cf7580c8a9",
     "p168-462fbd2502f8738c",
-    "p168-7e65116348d03232",
     "p168-dc4be771c608f74b",
     "p168-93d2b1250bc81c01",
     "p168-4eeff0b506383e12",
@@ -124,44 +153,16 @@
     "p168-eb1b1fb503376da7"
    ]
   },
-  "REVIEW_READY": {
-   "count": 29,
-   "request_ids": [
-    "p165-8c205a6a2e4d5ce7",
-    "p165-4f65e9482dc57b32",
-    "p165-9c9248e91397f57c",
-    "p165-6a176e7c77f4f3fb",
-    "p165-2bb92203ca4b7945",
-    "p165-b1a44a12124a2522",
-    "p165-13fae99122dce52f",
-    "p165-1610f77e7b524aab",
-    "p165-70e7aaf603fc7d63",
-    "p165-67cd90f6677e08a9",
-    "p165-4233ef57a548e25d",
-    "p165-037f64c2749ef7f0",
-    "p165-d25c7f17f106bb29",
-    "p165-cc6e8dbf86eb6fc5",
-    "p165-300853b65342564a",
-    "p165-4f65e2cd9cfcf7f7",
-    "p165-0da1778ae1e2dc7a",
-    "p165-c0ba3b0dfd658860",
-    "p165-ef7573d77e9ced2f",
-    "p165-54989f153d560410",
-    "p165-0f3d9bf6f0186524",
-    "p165-8cd1cfe4189a83b6",
-    "p165-3eba2c50feb1a28a",
-    "p165-e4e3087557f09c5d",
-    "p165-71719514761035cb",
-    "p165-64a442ebabcf2fc3",
-    "p165-f45a958efde0d4db",
-    "p165-c0adde555193bc02",
-    "p165-b7b0f671e830f014"
-   ]
-  },
   "UNRESOLVED_CHRONOLOGY": {
    "count": 1,
    "request_ids": [
     "p165-977a2e617a984c74"
+   ]
+  },
+  "UNRESOLVED_IDENTITY": {
+   "count": 1,
+   "request_ids": [
+    "p168-7e65116348d03232"
    ]
   }
  },
@@ -171,7 +172,7 @@
   "request": "__duplicate_policy__"
  },
  "evidence_index": "review_evidence_index.json",
- "generated_at_utc": "2026-12-03T05:01:28.742893+00:00",
+ "generated_at_utc": "2026-12-03T07:52:27.551097+00:00",
  "kind": "human_review_packages",
  "note": "REVIEW_READY means evidence bytes resolve and hash-verify; it is NOT approval. Every decision still requires an individual human signature. Recommendations are advisory DEFER defaults.",
  "queue": "release_review_queue_2026-12-02o.json",
@@ -597,5 +598,5 @@
    ]
   }
  ],
- "review_ready_count": 29
+ "review_ready_count": 146
 }

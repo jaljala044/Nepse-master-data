@@ -259,11 +259,15 @@ def cmd_packages(args) -> int:
     review-ready packages. REVIEW_READY requires every declared
     evidence hash to resolve to accessible bytes that reproduce the
     hash — a sha256 field alone is not evidence."""
-    idx = evidence_index_map()
+    idx = build_evidence_index(
+        reindex=bool(getattr(args, "reindex", False))
+    ).get("sha256_to_paths", {})
     master_syms = _master_symbols()
+    offset = getattr(args, "offset", 0) or 0
     results = {}
     packages = []
     n_policy = 0
+    review_ready_iter = []
     for req, rel in iter_identity_requests():
         rid = req.get("request_id")
         info = _request_flags(req, idx, master_syms)
@@ -271,7 +275,10 @@ def cmd_packages(args) -> int:
                         "flags": info["flags"],
                         "source_file": rel,
                         "evidence": info["evidence"]["entries"]}
-        if info["category"] == "REVIEW_READY" and len(packages) < 10:
+        if info["category"] == "REVIEW_READY":
+            review_ready_iter.append((req, rel, info))
+    for req, rel, info in review_ready_iter[offset:offset + 10]:
+            rid = req.get("request_id")
             rk = info["record_key"]
             orig = _original_value(ROOT, req)
             orig_val = None
@@ -321,6 +328,7 @@ def cmd_packages(args) -> int:
         "kind": "human_review_packages",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "queue": queue_path(getattr(args, "queue", None)).name,
+        "batch_offset": offset,
         "evidence_index": EVIDENCE_INDEX.name,
         "categories": {k: {"count": len(v), "request_ids": v}
                        for k, v in sorted(cats.items())},
@@ -333,7 +341,8 @@ def cmd_packages(args) -> int:
                  "Recommendations are advisory DEFER defaults."),
         "admitted_records": 0,
     }
-    op = ROOT / "evidence" / "review_packages_latest.json"
+    suffix = "" if offset == 0 else f"_batch{offset // 10 + 1}"
+    op = ROOT / "evidence" / f"review_packages{suffix}_latest.json"
     op.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
     print(json.dumps({k: len(v) for k, v in cats.items()}))
     print(f"review_ready={out['review_ready_count']} "
@@ -495,21 +504,21 @@ def cmd_sign(args) -> int:
         raise SystemExit(
             "ERROR: request has no evidence — approval blocked "
             "(missing evidence prevents approval)")
-    # T02: APPROVE requires every declared evidence hash to resolve
-    # to accessible bytes that reproduce the hash. REJECT/DEFER are
-    # legitimate decisions on incomplete evidence and are exempt.
+    # T02/A70-D: APPROVE requires the request to be fully
+    # REVIEW_READY — every declared evidence hash must resolve to
+    # accessible bytes reproducing the hash AND no unresolved
+    # identity, chronology, corporate-action or conflicting-evidence
+    # flag may remain. REJECT/DEFER are legitimate decisions on
+    # incomplete evidence and are exempt.
     if decision == "APPROVE":
         idx = evidence_index_map()
-        st = request_evidence_status(req, idx)
-        missing = [e["index"] for e in st["entries"]
-                   if e["status"] != "VERIFIED_BYTES"]
-        if missing:
+        info = _request_flags(req, idx, _master_symbols())
+        if info["category"] != "REVIEW_READY":
             raise SystemExit(
-                f"ERROR: APPROVE blocked — evidence entries "
-                f"{missing} have no accessible bytes reproducing "
-                f"the declared sha256. Use DEFER or REJECT instead; "
-                f"see 'packages' output category "
-                f"MISSING_SOURCE_BYTES.")
+                f"ERROR: APPROVE blocked — request category is "
+                f"{info['category']} (flags: {info['flags']}). "
+                f"Resolve the underlying evidence gap first or "
+                f"choose REJECT/DEFER.")
     p166 = _p166()
     exp = p166.expected_approval(req, ROOT)
     # source hashes: declared-only sha256 entries from the request
@@ -680,6 +689,9 @@ def main() -> int:
     sub.add_parser("categorize")
     p = sub.add_parser("packages")
     p.add_argument("--queue", default=None)
+    p.add_argument("--offset", type=int, default=0,
+                   help="skip this many REVIEW_READY requests "
+                        "(emit the next batch of ten)")
     p.add_argument("--reindex", action="store_true",
                    help="rebuild the evidence-byte sha256 index")
     p = sub.add_parser("keyring-init")
