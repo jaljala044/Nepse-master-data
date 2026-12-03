@@ -1,0 +1,27 @@
+{
+ "artifact": "p_agent4_agm_dispute_recovery",
+ "generated": "2026-12-02",
+ "agent": 4,
+ "task": "T03",
+ "results": {
+  "MLBBL": {
+   "fy": "2080-2081",
+   "proposals": [
+    {
+     "cash": 0.75,
+     "bonus": 14.25
+    },
+    {
+     "cash": 0.714,
+     "bonus": 14.286
+    }
+   ],
+   "p158_docs": "3 AGM docs + dividend letters located; ALL custom-font mojibake (984-1781 garbage chars) \u2014 text layer unusable",
+   "status": "BLOCKED_EXTERNAL \u2014 needs OCR/human review of p158-e67f17b161759af7 (AGM notice), p158-c0bd0ec0f58a1460 (cover letter), p158-52e5f09eda130114 (dividend declare)"
+  },
+  "MEGA/RSDC/SIFC/SMH/PICL/BHPL": {
+   "status": "BLOCKED_EXTERNAL \u2014 zero P158 archive documents for these symbols (not in 281-equity cohort capture or no filings); issuer AGM minutes required"
+  }
+ },
+ "admitted_records": 0
+}
