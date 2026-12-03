@@ -125,3 +125,45 @@ f462b930…  evidence/agent6_l4_combined_metrics_2026-12-03.csv
 - Licensing restrictions: DOCUMENTED (public APIs only; ShareSansar/NEPSE official endpoints used within observed access patterns; no credential bypass)
 - Financial blockers: NONE
 - Production AI recommendations: **DISABLED**
+
+---
+
+## F-round addendum (final integration, head `1007911b`+)
+
+### F01 — Data consistency: RECONCILED
+- **204 vs 203 breadth**: on 2026-12-03 the verified OHLCV universe has 204 symbols; 203 are adv/dec/unch-classified. The single unclassified symbol is **UNLB** — present on 12-03 (close 1181.0) but absent on 12-02 (no-trade/suspension), so no prior-session close exists for day-change classification. Correct fail-closed behavior; not a defect.
+- **12-03 index view**: refreshed — 17 sector rows, source `sharesansar_index_history_api+l4_tail`, OHLC+turnover populated.
+- **Gap separation** (`evidence/agent6_gap_separation_2026-12-03.json`): 625 verified-open sessions since 2024-03-04 → 513 with OHLCV, 509 with certified turnover. **Turnover-only gaps = exactly 4** (2026-11-30/12-01/12-02/12-03 — official turnover exists in today-price payloads, pending Agent-8 next-generation sidecar per Agent-1 p358). **Missing-OHLCV = exactly 112** = the same 112 turnover-UNAVAILABLE sessions. 0 turnover-without-OHLCV.
+- **112-session recovery**: exhausted — Agent-1 p358 `recoverable_from_new_evidence: 0`; Agent-8 `canonical_record_turnover_2026-12-03w.csv` regenerated identical (83,534 rows, 2024-03-04→2026-11-27, 0 post-11-27 rows); official API rejects pre-2026-01 dates.
+- **11-29**: remains uncertified MISSING_EVIDENCE (Agent-1 p322/p353 confirm dual-source empty/404; no closure inferred).
+
+### F02 — Sector intelligence: DELIVERED + CAVEATED
+- Membership artifact: `agent6_sector_membership_pit_2026-12-03.csv` — 1,155 rows / 434 symbols; `known_at` = processing date 2026-12-03 (floorsheet corpus has no per-file retrieval timestamps; availability bounded by corpus window — documented in artifact JSON). Interval boundaries: effective_from = first observed session, effective_to = last observed session in contiguous segment (gap-split >10 sessions); inclusive bounds, lower-bound coverage.
+- **Agent-5 truncation coordination**: p326 audit (@ `2c2e6441`, PR #83) shows hf_floorsheet is the truncated side on **4 in-window dates** (2025-07-29/30: −500 rows each; 2026-01-25: −9,455; 2026-01-26: −18,319 vs chukul) + 261 PARTIAL_OVERLAP dates. Caveat artifact `agent6_sector_membership_truncation_caveat_2026-12-03.json` (sha256-bound to p326 diffs/audit): truncation removes observations only — labels stay valid, but coverage is lower-bound; consumers must treat gaps as UNAVAILABLE, never non-membership. Membership NOT extended beyond 2026-08-26 corpus end.
+
+### F03 — Latest authenticated integration: VERIFIED
+- **Agent-1 PR #78** @ `f03b49e0`: p358 turnover coverage reconciliation consumed — denominators kept separate (canonical 211,311 / source-missing 127,777 / sidecar 83,534 / corroborated 8,947); `recoverable_from_new_evidence: 0` confirms my 112-session gap is source-exhausted. Calendar on their head identical to mine (P343 rows bound).
+- **Agent-8 PR #81** @ `c3e68300`: `nepse-turnover-reader/1` contract consumed — certified mode requires expected-sha256 + eligible-ledger; tamper tests reject (ledger/sidecar sha mismatch, missing expected hash). New `canonical_record_turnover_2026-12-03w.csv` verified = same 83,534-row coverage (no new dates). `l4_t11_turnover_qualification` records my adoption as independent consumer.
+- **Agent-10 PR #77** @ `0778d113`: L5 turnover reconciliation independently re-verified sidecar sha256 `ff578749…` + 8,947 EXACT_AGREE, 0 dupes/negatives/conflicts — consistent with my T06.
+- **Agent-3 PR #564** @ `06fc76f2` + **Agent-9 PR #566** @ `13d301f1`: `backend/app/market_regime_feed.py` contract verified against my `agent6_market_regime_v3` artifact — all 8 regime_v2 labels map (UNSCORED_INSUFFICIENT_INPUTS → "unknown" fail-closed); freshness CURRENT/STALE/UNKNOWN vs latest verified date; malformed/conflicting rows rejected.
+- **Agent-5 PR #80** @ `d4bbd561`: corporate-action ledger schema only — no overlap with market-intelligence surface; noted.
+- **Agent-9 PR #566**: final consolidation contains agent6-market.js consumer + market_regime_feed + Agent-11 sector-rotation QA tests.
+
+### F04 — Regime validation reproduction: VERIFIED
+- Independent recomputation (separate code path, not the artifact script): **341 transitions, 134 false-reverts within 5 sessions, rate 0.393, persistence 0.8744** — exact match to `agent6_regime_stability_analysis_2026-12-03.json`.
+- Full-script rerun produced byte-identical JSON. Detection delay: 54 events, median 5 / mean 21.5 / p90 69 sessions. Sensitivity: 8 iterations × 10% tail drop → 18 label flips (rate 0.0187).
+- Methodology audit: regime labels are engine outputs (PIT by construction — each row uses only data ≤ its date); transition/persistence/false-revert are descriptive label-stability metrics; detection delay is a documented proxy (sessions until next label change after a ±5% 20-session NEPSE return event) — **not** predictive accuracy; sensitivity perturbation is diagnostic only. Frozen engine file `tools/agent6_market_regime_engine.py` verified byte-identical to `96265d39`. No weight/threshold changes.
+
+### F05 — Application integration: VERIFIED via Agent-9 CI
+- Agent-9 final consolidation `agent9/l3-final-application-qualification` @ `13d301f1` (PR #566): **14/14 check runs success** including `browser-acceptance`, `load-test`, `backend-unit-tests`, `evidence-audit`, `image-build-and-smoke`. Local Playwright remains broken (dyld) — per assignment, Agent-9's working browser CI is the acceptance evidence for 1440×900 / 768×1024 / 390×844.
+- Branch contains `frontend/agent6-market.js` consumer panel + `backend/app/agent6_market_intelligence.py` fail-closed store + `market_regime_feed.py`.
+
+### F06 — Independent acceptance submission
+- M37–M98 requirement rows, artifact hashes, exact commits and reproducible tests delivered to Agent-11 via PR #562 comment (see PR thread). Implementation frozen after this integration; continuing only daily-evidence acquisition, confirmed defects, missing-data recovery.
+
+### F-round artifact hashes
+```
+agent6_gap_separation_2026-12-03.json           (see git object / shasum)
+agent6_sector_membership_truncation_caveat_2026-12-03.json
+agent6_regime_stability_analysis_2026-12-03.json  sha256 5607532d… (unchanged, reproduced)
+```
