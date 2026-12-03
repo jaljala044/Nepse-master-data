@@ -1,0 +1,25 @@
+{
+  "artifact": "agent11_a8_defect_retest_2026-12-04",
+  "auditor": "agent11",
+  "producer_head": "280ba7c6",
+  "producer_branch": "agent8/l4-canonical-release-integration",
+  "admitted_records": 0,
+  "results": {
+    "QA-A8-04": {
+      "status": "FIX_VERIFIED",
+      "prior": "MEDIUM — regenerated bundle manifest digest mismatch (scanner_manifest.json + release_manifest_sha256 stale)",
+      "retest": "bundle_contract.py --manifest evidence/staging_bundle_rel-2026-12-03w_2026-12-03x.json --payload-dir <merged generation rel-2026-12-03w + committed certification 03x>",
+      "actual": "ok=true, errors=[], files=24, rows=633338, sha256_mismatch=0",
+      "note": "release_manifest_sha256 binding now b6c65b1b... matches committed manifest.json; payload rebuilt with session_date writer; certification stamp 2026-12-03x committed at 280ba7c6"
+    },
+    "QA-A8-05": {
+      "status": "FIX_VERIFIED",
+      "prior": "MEDIUM — legacy plaintext approval accepted ANY admission artifact matching legacy approval sha",
+      "retest": "code inspection at 280ba7c6 (LEGACY_PRE_ATTESTATION_ADMISSION_SHA256 scoping ~lines 171/1964/2093 of canonical_release.py) + adversarial tamper: copied evidence/release_admission_2026-11-29.json, mutated one field -> sha256 06fb8e19... != pinned 852b1896... -> verify_admission_chain returns errors incl approval_attestation_unsupported",
+      "actual": "untampered artifact sha256 852b18966db09c56... == pinned set; tampered artifact rejected",
+      "note": "S01-S05 commit also adds generation integrity + consumer undeclared-payload guards"
+    }
+  },
+  "environment": "macOS, python3, read-only audit of committed artifacts; merged payload view via symlinks in /tmp (no producer worktree mutation)",
+  "residual": "QA-A8-04/05 closed at 280ba7c6; continuous E2E against this bundle still pending (Q05)"
+}
