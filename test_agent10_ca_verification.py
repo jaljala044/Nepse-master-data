@@ -42,7 +42,14 @@ class Helpers(unittest.TestCase):
         dates = self.m.extract_dates(text)
         self.assertEqual(len(dates), 1)
         self.assertEqual(dates[0]["bs"], "2081/05/21")
-        self.assertIsNotNone(dates[0]["ad"])
+        # nepali_date_converter is an optional local dep; CI lacks it,
+        # so only assert AD when the converter is importable
+        try:
+            import nepali_date_converter  # noqa: F401
+        except ImportError:
+            self.assertIsNone(dates[0]["ad"])
+        else:
+            self.assertIsNotNone(dates[0]["ad"])
 
     def test_invalid_bs_date_rejected(self):
         dates = self.m.extract_dates("मिति २०७९/09/00absolute")
