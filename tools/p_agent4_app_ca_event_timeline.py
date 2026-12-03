@@ -100,7 +100,13 @@ def main():
         "symbol_events": symbols,
         "semantics": "DECLARED_UNATTESTED application filings. Book-close "
                      "dates are filing-declared, not exchange-certified. "
-                     "Ambiguous body dates expose both candidates.",
+                     "Ambiguous body dates expose both candidates. "
+                     "Ratio units UNVERIFIED: cashDividend appears to be "
+                     "percent (GMFIL 0.37 matches OCR '0.37% dividend') "
+                     "while bonusShare appears to be shares-per-share "
+                     "(GMFIL 7.0 matches OCR '700% bonus' = 7:1); "
+                     "must be confirmed against notice PDFs before any "
+                     "adjustment factor is computed.",
         "admitted_records": 0,
     }
     OUT.write_text(json.dumps(out, ensure_ascii=False))
