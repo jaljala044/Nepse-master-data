@@ -1,7 +1,7 @@
 # Final Acceptance Package — Agent 8 / PR #45
 
 Consolidated package for ChatGPT Work covering audit findings
-A32–A47, the final authenticated-release hardening round, human-review
+A32–A69, the final authenticated-release hardening round, human-review
 workflow, latest producer integrations, and real consumer acceptance.
 Branch `agent8/canonical-release`; exact head SHA is reported in the
 delivery message and visible on PR #45.
@@ -20,6 +20,21 @@ delivery message and visible on PR #45.
 | A45 consumer acceptance | real DuckDB import, row/hash verification, generation switching, rollback, failure recovery, scanner+backtest rejection | `evidence/consumer_acceptance_2026-12-02p.json` |
 | A46 human review | `tools/review_queue.py` individual APPROVE/REJECT/DEFER signing via P154/P166 + keyring | this doc §3 |
 | A47 latest deps | PR #48 `24547cd5`, PR #42 `6d466cd2`, PR #50 `323b7ddb`, scanner-pro PR #545 `3cd7bcb9` vendored/pinned | `release_dependency_registry_2026-12-02.json` (27 deps) |
+| A48–A58 outstanding | selected values re-extracted from hash-verified source bytes; Decimal-exact OHLCV/volume; missing/NaN/Inf rejected; INCOMPLETE_EVIDENCE/MISSING_SOURCE_ROW/VALUE_MISMATCH never silent-verify | `canonical_record_certification_2026-12-02r.csv` (211,311) |
+| generation+digest binding | bundle rejects certification summary with missing/foreign generation_id or canonical digest drift; ledger+summary inside `dataset_sha256`; payload copies live outside the immutable generation with pre/post hash snapshot | `cmd_bundle` guards; tests |
+| latest deps | 43-entry registry: Agent-1 `6e3ec5ea`, Agent-4 `52e02cb6`, Agent-6 `96265d39`, Agent-7 `ac828391`, Agent-9 `73dbba6e`, Agent-3 `b9c93a73`, Agent-2 #542/#547, Agent-11 `9885fcdd`; Agent-5 dedup + Agent-10 anomaly preserved as restrictions | `release_dependency_registry_2026-12-02.json` |
+| consumer handoff | real DuckDB import/switch/rollback against Agent-9 consumer v3 `73dbba6e` | `consumer_acceptance_2026-12-03.json` |
+| PIT timestamps | NPT day boundary, `available_at` ≤ trade-date end; separate pub/acq/verify stamps | certification dims |
+| **A59** release-approval authentication | gate approval must be HMAC `p166.v1` attestation verified against external `NEPSE_OPERATOR_KEYRING`; expiry + revocation enforced; forged plaintext APPROVED doc rejected (`attestation_version_unsupported`) | `verify_release_gate`; `TestReleaseGateAuthentication` |
+| **A60** individual record binding | approval payload binds request_sha256 + tier report + methodology + expiry + revocation; per-record membership required — approval for record A never authenticates record B | same |
+| **A61** conflicting duplicates | duplicate source rows with conflicting values → CONFLICT_QUARANTINE; never last-row selection | `_extract_index` 3-tuple; tests |
+| **A62** turnover evidence | `turnover_evidence`: SOURCE_TURNOVER_MISSING vs PRESENT_NOT_CARRIED vs UNVERIFIED — missing ≠ verified | certification ledger |
+| **A63** price basis authentication | RAW_UNADJUSTED only when canonical + ALL candidate bases agree AND source row verified; adjusted-relabeled data fails | `price_basis` dim |
+| **A64** generation/digest mandatory | bundle rejects summary lacking generation_id or canonical-file digest | `cmd_bundle` guards |
+| **A65** immutable generations | certification payload written to `evidence/bundle_payload_<id>/` (outside generation); generation dir hash-snapshot verified unmutated | `cmd_bundle` |
+| **A66** evidence bytes required | declared sha256 without accessible bytes → evidence UNVERIFIED, not authenticated | `source_bytes` + review `packages` index |
+| **A67** revoked/expired approval | revocation files + `expires_at` enforced in gate auth | `verify_release_gate` |
+| **A69** review-ready packages | `review_queue.py packages`: REVIEW_READY requires resolvable evidence bytes + verified hash + exact identity/value check; 29 READY → ≤10 packages; APPROVE signing refuses unresolved evidence; REJECT/DEFER allowed on incomplete evidence; audit log per sign | `review_packages_latest.json` |
 
 ## 2. Actual counts (certification stamp `2026-12-02r`, hardened A48–A67)
 
@@ -143,28 +158,28 @@ Outdated deps identified: PR #48 `bb9b97c9`→`24547cd5`, PR #42
 `a82bac41`→`6d466cd2`, PR #50 `d2536fd7`→`323b7ddb`. Registry: 27
 entries, all artifact hashes verified, `verify_dependencies` clean.
 
-## 5. Consumer acceptance evidence (A45/T04)
+## 5. Consumer acceptance evidence (A56/T04)
 
-`evidence/consumer_acceptance_2026-12-02p.json` — executed against
-pinned consumers (Agent 9 `e6f41480`, Agent 3 `3cd7bcb9`, scanner
-gate `e6f41480`):
+**Latest:** `evidence/consumer_acceptance_2026-12-03.json` — executed
+against Agent-9 consumer **v3** `73dbba6e` (scanner-pro PR #546),
+bundles `staging_bundle_rel-2026-12-02n_2026-12-02r` (gen A) and
+`..._s` (gen B), both embedding certification stamp `r`:
 
-- Real payload verification: 22 files, all sha256/bytes/rows OK.
-- Transactional DuckDB import: 20 CSV datasets →
-  `gen_rel_2026_12_02n_2026_12_02p`, **549,804 rows**; per-table
-  count == manifest rows (0 mismatches).
-- Generation switching: parallel generation `..._q` applied;
-  rollback preserved `..._p` as `.last-applied-previous`.
-- Interrupted/failed import: doctored row count → mid-transaction
-  REJECT + ROLLBACK → **0 partial tables** in fail DB.
-- Tampered payload: 1-byte flip → `REJECT sha256 mismatch`.
-- Unsigned/nonzero admission: consumer rejects `admitted_records!=0`
-  and unsigned gate evidence.
-- Scanner: `assess()` on real canonical rows → 40 unverified-dimension
-  errors; BUY disabled.
-- Backtest: `validate_and_admit_ohlcv_csv` →
-  `admission_allowed=false`; `evaluate_historical_segment` →
-  `status=blocked`.
+- Gen-A import: 20 tables / 549,804 rows; application readback
+  verified (logical values + types, e.g. NIMB close `191.8`).
+- Gen-B import + transactional active-generation switch.
+- **Transactional rollback to gen A** — obsolete views dropped and
+  re-pointed; readback proves gen-A values restored (not a marker
+  relocation).
+- `--verify-db`: `ohlcv_2026` digest mismatch detected on tamper.
+- Interrupted import (`kill -9` mid-import): 0 staging tables left;
+  clean re-import succeeds.
+- `admitted_records != 0` rejected; payload sha256 tamper rejected.
+
+**Prior round:** `evidence/consumer_acceptance_2026-12-02p.json`
+against consumer v2 `bda0c10d` + Agent-3 `3cd7bcb9` backtest gates
+(`admission_allowed=false`, `status=blocked`) and scanner
+`assess()` unverified-dimension errors — superseded but preserved.
 
 ## 5b. Latest producer integrations (2026-12-03 refresh)
 
@@ -236,30 +251,33 @@ event appends to `_audit_log.jsonl`.
 
 ## 6. Remaining external blockers
 
+- **0 authenticated release approvals** — the existing
+  `release_gate_approval.json` is a plaintext document (no HMAC
+  attestation envelope) and is correctly rejected; `NEPSE_OPERATOR_KEYRING`
+  is absent. `raw_price_authenticated`, `admission_authority` remain
+  UNVERIFIED for all 211,311 records; `eligible=0` unchanged.
 - 148 identity requests + duplicate policy + 8,348 field corrections
   + 291 disputed candidates + June-26 (267 candidates/18
   corrections/74 holds) + 411 w200 pairs + Agent-7's 207
   VERIFIED_TIMESTAMP pairs and 70,886 OC promotion candidates — all
   await human-signed approvals + `NEPSE_OPERATOR_KEYRING`.
-- Agent-1 must commit `p318_june26_record_decisions` detail artifacts
-  and certified/rejected field-request files (referenced, absent at
-  PR #46 head).
 - Agent-4 ex-date evidence for 21 pending-correction symbols (all 291
   price-basis verdicts remain HOLD).
 - Agent-5 dedup decision; broker producer still local-only.
 - Agent-9 consumer-side adapter merge (consumer tested read-only
-  from pinned SHA; not weakened).
+  from pinned SHA `73dbba6e`; not weakened).
 
 ## 7. Reproduction
 
 ```
-python3 tools/canonical_release.py certify releases/generations/rel-2026-12-02n --stamp 2026-12-02p
-python3 tools/canonical_release.py bundle releases/generations/rel-2026-12-02n --stamp 2026-12-02p
-python3 tools/review_queue.py list && python3 tools/review_queue.py verify
-# consumer (scanner-pro @ e6f41480):
+python3 tools/canonical_release.py certify releases/generations/rel-2026-12-02n --stamp 2026-12-02r
+python3 tools/canonical_release.py bundle releases/generations/rel-2026-12-02n --stamp 2026-12-02s
+python3 tools/review_queue.py list && python3 tools/review_queue.py packages
+python3 tools/review_queue.py verify
+# consumer (scanner-pro @ 73dbba6e, PR #546):
 python3 scripts/staging_release_refresh.py --manifest <bundle> \
-  --payload-dir releases/generations/rel-2026-12-02n --import-db <db>
-python3 -m unittest discover   # full suite
+  --payload-dir evidence/bundle_payload_<bundle_id> --import-db <db>
+python3 -m unittest discover   # 746 tests
 ```
 
 No self-approval, no merge, no activation, no production trading.
