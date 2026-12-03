@@ -1,0 +1,37 @@
+{
+ "artifact": "p323_exact_windows_manifest",
+ "generated_at": "2026-12-03T07:18:50+00:00",
+ "methodology_version": "p323-v1",
+ "inputs": {
+  "p322_daily_aggregates_sha256": "55c54481b0239166e75a3d6ec2435f2e8e384c8efca10f915b00a51f7c45c7c6",
+  "p322_symbol_daily_sha256": {
+   "p322_broker_symbol_daily_2015_2026-12-01.csv.gz": "9ea12853382061af8ea9c2cc55ba00ce2fe4cd386eca2554097014765261f15f",
+   "p322_broker_symbol_daily_2016_2026-12-01.csv.gz": "4ac6352b1f67a293361d49d6e2c7201a18df3c42255ef7afb94e8d2e6ae8f653",
+   "p322_broker_symbol_daily_2017_2026-12-01.csv.gz": "07420348a543724ac0cdca96e7c3493036f21da4828ebeae615b2f5253e00a8b",
+   "p322_broker_symbol_daily_2018_2026-12-01.csv.gz": "76534a09325183d318ddf85abf90ea38e6554f623b10a43878f2a47e93a5ba1c",
+   "p322_broker_symbol_daily_2019_2026-12-01.csv.gz": "2e96a36eed021a4c38b41f7cd287e23b21f56dc4006fd10737252011c93bf3e7",
+   "p322_broker_symbol_daily_2020_2026-12-01.csv.gz": "881bd097fcbefb292ca14d33ee00dc27fb836fcb6e825c20693505ab9216098a",
+   "p322_broker_symbol_daily_2021_2026-12-01.csv.gz": "e9ac87be3cf8a4543fbea7949fbf3e242d1a53e319128dce101de3dda7284016",
+   "p322_broker_symbol_daily_2022_2026-12-01.csv.gz": "5df7ed101b0aea7a8eeda96882f5f66f2ba10c904a7acb3937fdb109e2fe6cbf",
+   "p322_broker_symbol_daily_2023_2026-12-01.csv.gz": "3e55cb56823465a8cd18b88e55480c77543f59ebc2da15ea55dbed546f9969e7",
+   "p322_broker_symbol_daily_2024_2026-12-01.csv.gz": "3aff7662c1730059bac269437e57ed118c979b606948a49edb5f965abd40571d",
+   "p322_broker_symbol_daily_2025_2026-12-01.csv.gz": "8296b4bf88addbdafc801986d8c7d219708fdf99c396ad191f933e97043ba5a1",
+   "p322_broker_symbol_daily_2026_2026-12-01.csv.gz": "465c81709b11ae7aca77c15b769b2f35c6786dafa46c49ac918eb725070c5af1"
+  },
+  "calendar_sha256": "c30aee027fe454d96761b38e2d30f9bb230f3fca2c38ddd15f93d02cdd7fc8e7"
+ },
+ "outputs": {
+  "p323_broker_window_exact_2026-12-03.csv": "8614a54bb9cacfdf4cf37046db29299c5d4811610182721a1b740eacb6effbd1",
+  "p323_broker_symbol_window_exact_2026-12-03.csv.gz": "127ef865a27b179396040a3a8c03b9b30b64d49aa99eea276f1ef7a454cc68cf",
+  "p323_window_correctness_2026-12-03.json": "34d4ea505d0f3a30ec3980464148f5a0fb0b1d233032ee9e0dba16e63a72d070"
+ },
+ "coverage": {
+  "anchor_date": "2026-11-27",
+  "sessions_with_data": 2671,
+  "calendar_sessions_in_span": 2717,
+  "brokers": 93,
+  "broker_symbol_pairs": 47156
+ },
+ "admitted_records": 0,
+ "production_activation": false
+}
