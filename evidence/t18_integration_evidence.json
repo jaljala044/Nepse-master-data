@@ -4,16 +4,20 @@
  "producer": {
   "repo": "jaljala044/Nepse-master-data",
   "branch": "t04_t08-incremental-acquisition",
-  "ledger_sha256": "0a8c3937122f70306e70d9638f9ce0b7a0b3184f7f0a635c1f4d6d61f7e500f7",
-  "t17_manifest": "730a9eb8671aec690c72f2d855a0dedddb771648e74f89e5d127996362a07263"
+  "ledger_sha256": "59ff0dce7a86f758a4bbe3b69d68b3fc369174800a6affe5a5261e0532cbe6c2",
+  "t17_manifest": "b0325fea18201ae3f1fd4e60972b65ed2fe70c592159bfae4bd6e57e8e0632be"
  },
  "rejection_verification": {
-  "total_checks": 231,
-  "rejected": 231,
+  "total_checks": 633,
+  "rejected": 633,
   "leaks": [],
-  "pair_integrity_dates": 0,
+  "pair_integrity_dates": 3,
   "detail": {
-   "pairs": {},
+   "pairs": {
+    "2025-12-01|hf": "NO_T13_ROW",
+    "2025-12-02|hf": "NO_T13_ROW",
+    "2025-12-03|hf": "NO_T13_ROW"
+   },
    "oc_mismatch": {},
    "no_reference": {},
    "pair_candidates": {},
@@ -22,20 +26,16 @@
     "rejected": 200
    },
    "restricted_no_reference": {
-    "tested": 31,
-    "rejected": 31
+    "tested": 30,
+    "rejected": 30
    },
-   "restricted_dup_conflict": {
-    "tested": 0,
-    "rejected": 0
+   "restricted_identity_unresolved": {
+    "tested": 200,
+    "rejected": 200
    },
    "restricted_partial_coverage": {
-    "tested": 0,
-    "rejected": 0
-   },
-   "restricted_rounding_review": {
-    "tested": 0,
-    "rejected": 0
+    "tested": 200,
+    "rejected": 200
    }
   }
  },

@@ -146,8 +146,20 @@ def iter_file(path, src, id_map, d):
                            row.get("Seller"), row.get("Quantity"),
                            row.get("Rate"), row.get("Amount"))
         elif src == "hf":
+            # T22-CONFLICT quarantine: rows whose normalized contract id
+            # matches a chukul transaction with different content are
+            # excluded from broker accumulation/distribution.
+            try:
+                sys.path.insert(0, str(Path(__file__).resolve().parent))
+                import t13_strict_timestamp as _T13
+                _cq = _T13.conflict_cids(d)
+            except Exception:
+                _cq = set()
             with gzip.open(path, "rt", encoding="utf-8-sig", newline="") as f:
                 for row in csv.DictReader(f):
+                    cid = str(row.get("contract_no") or "").strip("'\"").strip()
+                    if cid and cid in _cq:
+                        continue
                     yield (row.get("stock_symbol", "").strip(), row.get("buyer"),
                            row.get("seller"), row.get("quantity"),
                            row.get("rate"), row.get("amount"))

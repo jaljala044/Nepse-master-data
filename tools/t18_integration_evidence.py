@@ -17,6 +17,7 @@ Executes REAL downstream consumers against producer outputs:
 """
 import csv, gzip, json, hashlib, sys, importlib.util, subprocess, random
 from pathlib import Path
+from collections import defaultdict
 
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT/"tools"))
@@ -55,7 +56,7 @@ def rejection_verification():
         if not ok:n_rej+=1
     # sample candidates per restricted class
     random.seed(7)
-    samples={"RESTRICTED_OC_MISMATCH":[],"RESTRICTED_NO_REFERENCE":[],"RESTRICTED_DUP_CONFLICT":[],"RESTRICTED_PARTIAL_COVERAGE":[],"RESTRICTED_ROUNDING_REVIEW":[]}
+    samples=defaultdict(list)
     with gzip.open(LEDGER,"rt") as f:
         for r in csv.DictReader(f):
             if r["symbol"]!="__PAIR__" and r["decision"].startswith("RESTRICTED_"):
