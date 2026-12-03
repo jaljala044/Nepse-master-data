@@ -1,0 +1,48 @@
+{
+ "artifact": "agent11_l5_ops_injection_2026-12-03",
+ "auditor": "Agent 11 (independent QA)",
+ "producer_sha": "ed9ef0c5 (agent8/l3-final-release-hardening, PR #76)",
+ "consumer_sha": "ed9ef0c5",
+ "scope": "master-data operational failure injection, real committed artifacts",
+ "results": {
+  "OPS_payload_corruption": {
+   "status": "PASS",
+   "detail": "scanner_manifest.json byte-flip -> sha256_mismatch:scanner_manifest.json"
+  },
+  "OPS_manifest_digest_forgery": {
+   "status": "PASS",
+   "detail": "altered files[0].sha256 -> sha256_mismatch"
+  },
+  "OPS_truncated_certification": {
+   "status": "PASS",
+   "detail": "4KB-truncated certification CSV -> contract errors, ok=false"
+  },
+  "OPS_missing_turnover_sidecar": {
+   "status": "PASS",
+   "detail": "VerifiedTurnover(nonexistent) raises ValueError sidecar_missing"
+  },
+  "OPS_sidecar_sha_mismatch": {
+   "status": "PASS",
+   "detail": "expected_sha256=0*64 -> ValueError sidecar_sha256_mismatch"
+  },
+  "OPS_missing_turnover_never_zero": {
+   "status": "PASS",
+   "detail": "get() returns None for absent key; require() raises KeyError; real sidecar 83,534 rows, NIMB 2024-03-05=9329310.7 verified"
+  },
+  "OPS_release_gate_no_approval": {
+   "status": "PASS",
+   "detail": "apply without signed approval -> nonzero exit / admitted_records=0"
+  },
+  "OPS_admission_baseline_zero": {
+   "status": "PASS",
+   "detail": "master_admission.evaluate source contains admitted:0 fail-closed"
+  },
+  "OPS_real_bundle_contract": {
+   "status": "PARTIAL",
+   "detail": "all 23 files hash-verified (549,804 rows, 0 sha256_mismatch, 0 missing_payload) BUT ok=false: session_date_absent on all 12 canonical/ohlcv_*.csv. Committed generations predate session_date writer (added 6ce240a7). Contract fail-closed correctly; no compliant real bundle exists yet -> producer regeneration required before T01 real-bundle pass."
+  }
+ },
+ "tests": "python3 -m unittest test_agent11_l5_ops  -> 10/10 OK (81s)",
+ "admitted_records": 0,
+ "paid_services": "NONE"
+}
