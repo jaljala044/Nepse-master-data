@@ -1,0 +1,24 @@
+{
+ "artifact": "agent11_l5_remaining_tests_2026-12-04",
+ "auditor": "Agent 11 independent QA",
+ "executed": {
+  "agent2_v79_v87": "scanner-a2-wt @0cfdb711: test_p158_extraction + quarantine_end_to_end + downstream_quarantine_guard = 31/31 OK",
+  "agent6_m_series": "/tmp/a6-qa-wt @f1daba64 (PR#82 head): 9 test files = 92/92 OK (final_acceptance, math_acceptance, regime_engine, market_certification, final_integration, index_acquisition, sector_readiness, sharesansar_acquisition, unresolved_field_recovery)",
+  "agent10_ca_evidence": "@3fad0e9c freeze handoff inspected; excluded-21 keys artifact verified"
+ },
+ "new_finding": {
+  "id": "QA-A3-04",
+  "severity": "LOW",
+  "owner": "Agent 3",
+  "detail": "A3 replay_eligible (1,418) INCLUDES all 21 keys Agent10 rejected as REJECT_INVALID_GEOMETRY (original candles invalid e.g. high_below_open_or_close). replay_with_corrections self-protects via post-application _bar_geometry_ok revert, so no corrupt output \u2014 but population semantics differ from A10 staged cohort (1,397). Recommend A3 annotate the 21 or align eligibility dims; set difference now exactly enumerated via agent10_l5_excluded_21_keys artifact."
+ },
+ "not_executed": [
+  "scanner-side OPS injections",
+  "fresh perf benchmark",
+  "Agent9 browser acceptance",
+  "continuous E2E",
+  "full 156-row reconciliation pass"
+ ],
+ "admitted_records": 0,
+ "budget_usd": 0
+}
