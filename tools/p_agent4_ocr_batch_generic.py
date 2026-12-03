@@ -32,6 +32,7 @@ BASE = ROOT.parent
 REG = ROOT / "evidence" / "p_agent4_no_text_layer_review_register_2026-12-02.json"
 OUTDIR = ROOT / "evidence" / "captures" / "p_agent4_ocr_738_2026-12-03"
 INDEX = ROOT / "evidence" / "p_agent4_ocr_738_index_2026-12-03.json"
+DATE_TAG = "2026-12-03"
 BIN = "/tmp/ocrroot2/bin"
 ENV = dict(os.environ,
            DYLD_LIBRARY_PATH="/tmp/ocrroot2/lib",
@@ -144,6 +145,7 @@ def engine_versions():
 
 
 def main():
+    global REG, OUTDIR, INDEX
     limit = None
     if "--limit" in sys.argv:
         limit = int(sys.argv[sys.argv.index("--limit") + 1])
@@ -153,6 +155,12 @@ def main():
     shard = None
     if "--shard" in sys.argv:
         shard = sys.argv[sys.argv.index("--shard") + 1]  # "i/n"
+    if "--register" in sys.argv:
+        REG = Path(sys.argv[sys.argv.index("--register") + 1])
+    if "--tag" in sys.argv:
+        tag = sys.argv[sys.argv.index("--tag") + 1]
+        OUTDIR = ROOT / "evidence" / "captures" / f"p_agent4_ocr_{tag}_{DATE_TAG}"
+        INDEX = ROOT / "evidence" / f"p_agent4_ocr_{tag}_index_{DATE_TAG}.json"
     reg = json.loads(REG.read_text())
     docs = reg["documents"]
     docs.sort(key=lambda d: (CLASS_ORDER.index(d["document_class"])
