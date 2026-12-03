@@ -1,0 +1,38 @@
+{
+ "artifact": "agent11_p05_correction_recon_2026-12-03",
+ "auditor": "Agent 11 independent QA",
+ "method": "independent execution of Agent3 correction_impact.load_correction_ledger @06fc76f2 (file extracted read-only to /tmp) on Agent10 ledger v5 CSV; committed-artifact cross-check",
+ "producers": {
+  "agent10": {
+   "branch": "agent10/l5-production-consumer-qualification",
+   "head": "0fd0d7b07ca5a52135bb1101cd05616ae451e700"
+  },
+  "agent3": {
+   "branch": "agent3/l5-historical-portfolio-validation",
+   "head": "06fc76f2"
+  }
+ },
+ "verified_counts": {
+  "ledger_v5_rows": 1489,
+  "ledger_csv_lines": 1490,
+  "all_rows_status": "PROPOSED_REPAIR_PENDING_RELEASE_GATE",
+  "dimension_check": "1,483 session_verified+6 pre_2015_reference; all VERIFIED_OPEN/none_known CA/VERIFIED_BYTES; value_binding 1,430 PRIMARY+58 REBIND+1 UNVERIFIED",
+  "a3_accepted_proposals": 1423,
+  "a3_replay_eligible": 1418,
+  "a3_inventory_only": 5,
+  "a3_rejected": 66,
+  "a10_staged_corrections": 1397,
+  "a10_simulation_records": 1418,
+  "rejected_breakdown": "66 value_not_numeric (60 turnover-field + 6 AHPC empty original_value per F01 doc)",
+  "inventory_only_detail": "5 SKBBL 2014-09-18 cells; blockers chronology/lifecycle pre_2015_reference + value_binding REBIND_SINGLE_SOURCE"
+ },
+ "set_relationships": {
+  "1,489_ledger": "= 1,423 accepted + 66 rejected (exact)",
+  "1,418_replay_eligible": "== Agent10 staged impact corrections 1,418 (exact match, independently executed)",
+  "1,397_owner_review": "subset of accepted proposals; staged cohort excludes 21 REJECT_INVALID_GEOMETRY + non-staged cells",
+  "restriction_enforcement": "replay eligibility enforces chronology/lifecycle/calendar/CA/price_basis/value_binding dimensions; failures become inventory_only with named blockers \u2014 verified live"
+ },
+ "conclusion": "All four inventories reconcile exactly; restriction enforcement verified by independent execution; nothing admitted (admitted_records=0 everywhere)",
+ "admitted_records": 0,
+ "budget_usd": 0
+}
