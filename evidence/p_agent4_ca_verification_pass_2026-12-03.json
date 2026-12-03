@@ -4,11 +4,12 @@
  "agent": 4,
  "task": "Priority-2 incremental CA verification",
  "method": "keyword re-grep on committed OCR text + BS->AD re-validation + cross-payload corroboration",
- "entries_verified": 928,
+ "entries_verified": 983,
  "tier_counts": {
-  "SOURCE_VERIFIED_CANDIDATE": 928
+  "SOURCE_VERIFIED_CANDIDATE": 972,
+  "CORROBORATED_CANDIDATE": 11
  },
- "unique_facts_indexed": 25,
+ "unique_facts_indexed": 186,
  "results": [
   {
    "capture_id": "p158-04102bd16d3f8d6f",
@@ -1798,7 +1799,7 @@
    "line": 42,
    "document_sha256": "50ceebd4c61dd7f716b45b5e0bb356aece242e20f30821e00afa0701a4e812fe",
    "original_text": "पर्ने पारिश्रमिक, उपदान, बोनस, बीमा, बिदाको रकम र अन्य हरहिसाबहरु नपाएकाले उपलब्ध गराउन निवेदन दिएकोमा सम्बन्धित श्रम तथा रोजगारदाता कार्यालय, विरगन्ज पर्साले यस कम्पनीसंग उल्लेखित विषयमा",
-   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "tier": "CORROBORATED_CANDIDATE",
    "checks": {
     "page_text_present": true,
     "keyword_reverified": {
@@ -3916,7 +3917,7 @@
    "line": 42,
    "document_sha256": "cab7283e2b017dc86a2d94b855c9ae35903469f375f9826ab807c8bf86e00b00",
    "original_text": "पर्ने पारिश्रमिक, उपदान, बोनस, बीमा, बिदाको रकम र अन्य हरहिसाबहरु नपाएकाले उपलब्ध गराउन निवेदन दिएकोमा सम्बन्धित श्रम तथा रोजगारदाता कार्यालय, विरगन्ज पर्साले यस कम्पनीसंग उल्लेखित विषयमा",
-   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "tier": "CORROBORATED_CANDIDATE",
    "checks": {
     "page_text_present": true,
     "keyword_reverified": {
@@ -4092,7 +4093,7 @@
    "line": 77,
    "document_sha256": "3588159722ff45735e5a88a47632935900a52ef3053097f8b6bb057de057f2d9",
    "original_text": "Se Smaseite| Ssousase| Lumens कितावमा नाम दर्ता रहेका सेयरधनीहरुले पाउने गरी कम्पनीको चुक्ता पुँजीको ७.५ प्रतिशत नगद लाभांश तथा मुनाफा रकमबाट",
-   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "tier": "CORROBORATED_CANDIDATE",
    "checks": {
     "page_text_present": true,
     "keyword_reverified": {
@@ -4466,7 +4467,7 @@
    "line": 69,
    "document_sha256": "04c6a7cca532f6974f03500645308efdeae8110f4b275f57099d4bfe9d94214c",
    "original_text": "Retained छ 330167238 3,157,801-72. 302687745 नगद लाभांश तथा मुनाफा रकमबाट gol पूँजीको ७५ प्रतिशत वोनश शेयर वितरण गर्ने प्रस्ताव",
-   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "tier": "CORROBORATED_CANDIDATE",
    "checks": {
     "page_text_present": true,
     "keyword_reverified": {
@@ -5683,7 +5684,7 @@
      "bonus_issue": true
     },
     "all_keywords_found": true,
-    "dates_revalidated": true,
+    "dates_revalidated": false,
     "doc_sha256_present": true,
     "security_present": true
    }
@@ -5705,7 +5706,7 @@
      "bonus_issue": true
     },
     "all_keywords_found": true,
-    "dates_revalidated": true,
+    "dates_revalidated": false,
     "doc_sha256_present": true,
     "security_present": true
    }
@@ -5727,7 +5728,7 @@
      "bonus_issue": true
     },
     "all_keywords_found": true,
-    "dates_revalidated": true,
+    "dates_revalidated": false,
     "doc_sha256_present": true,
     "security_present": true
    }
@@ -5749,7 +5750,7 @@
      "bonus_issue": true
     },
     "all_keywords_found": true,
-    "dates_revalidated": true,
+    "dates_revalidated": false,
     "doc_sha256_present": true,
     "security_present": true
    }
@@ -5771,7 +5772,7 @@
      "bonus_issue": true
     },
     "all_keywords_found": true,
-    "dates_revalidated": true,
+    "dates_revalidated": false,
     "doc_sha256_present": true,
     "security_present": true
    }
@@ -5793,7 +5794,7 @@
      "bonus_issue": true
     },
     "all_keywords_found": true,
-    "dates_revalidated": true,
+    "dates_revalidated": false,
     "doc_sha256_present": true,
     "security_present": true
    }
@@ -5815,7 +5816,7 @@
      "bonus_issue": true
     },
     "all_keywords_found": true,
-    "dates_revalidated": true,
+    "dates_revalidated": false,
     "doc_sha256_present": true,
     "security_present": true
    }
@@ -8337,7 +8338,7 @@
      "dividend": true
     },
     "all_keywords_found": true,
-    "dates_revalidated": true,
+    "dates_revalidated": false,
     "doc_sha256_present": true,
     "security_present": true
    }
@@ -9755,7 +9756,7 @@
    "line": 10,
    "document_sha256": "1d9b60d8394febc9137280b19aa5464539833febcfffe655bf4e2a1df06b3bf8",
    "original_text": "बिषय: नगद लाभांश तथा बोनस शेयर घोषणा गर्न संचालक समितिले समितिले सिफारिश जिल गरेको नमा",
-   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "tier": "CORROBORATED_CANDIDATE",
    "checks": {
     "page_text_present": true,
     "keyword_reverified": {
@@ -9779,7 +9780,7 @@
    "line": 15,
    "document_sha256": "1d9b60d8394febc9137280b19aa5464539833febcfffe655bf4e2a1df06b3bf8",
    "original_text": "बैंकका शेयरधनीलाई निम्न बमोजिम नगद लाभांश तथा बोनस शेयर जारी गर्नका तागि नेपाल",
-   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "tier": "CORROBORATED_CANDIDATE",
    "checks": {
     "page_text_present": true,
     "keyword_reverified": {
@@ -10303,7 +10304,7 @@
    "line": 11,
    "document_sha256": "cb493c81ee6f0331d050cc014eadba56223cb6ee2f3af426efff7fd753dd78e3",
    "original_text": "विषय: नगद लाभांश तथा बोनस शेयर घोषणा गर्न गर्न संचालक संचालक समितिले समितिले सिफारिश REE गरेको गरका",
-   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "tier": "CORROBORATED_CANDIDATE",
    "checks": {
     "page_text_present": true,
     "keyword_reverified": {
@@ -10327,7 +10328,7 @@
    "line": 16,
    "document_sha256": "cb493c81ee6f0331d050cc014eadba56223cb6ee2f3af426efff7fd753dd78e3",
    "original_text": "बैंकका शेयरधनीलाई निम्न बमोजिम नगद लाभांश तथा बोनस शेयर जारी गर्नका लागि नेपाल",
-   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "tier": "CORROBORATED_CANDIDATE",
    "checks": {
     "page_text_present": true,
     "keyword_reverified": {
@@ -11037,7 +11038,7 @@
    "line": 14,
    "document_sha256": "369bf23eda4829e5f95e770f3fdc0a85c91e08055dca0dbf2ad77f202d533645",
    "original_text": "बिषय : संशोधित बोनस शेयर तथा नगद लाभांश बारे ।",
-   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "tier": "CORROBORATED_CANDIDATE",
    "checks": {
     "page_text_present": true,
     "keyword_reverified": {
@@ -11061,7 +11062,7 @@
    "line": 19,
    "document_sha256": "369bf23eda4829e5f95e770f3fdc0a85c91e08055dca0dbf2ad77f202d533645",
    "original_text": "मात्र) को ७०० प्रतिशत बोनस शेयर तथा ०.३७ प्रतिशत नगद लाभांश (बोनस शेयर कर प्रयोजन) दिने",
-   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "tier": "CORROBORATED_CANDIDATE",
    "checks": {
     "page_text_present": true,
     "keyword_reverified": {
@@ -11197,7 +11198,7 @@
    "line": 7,
    "document_sha256": "87e15ab6b06be22dbcc822a2e5951d3d2c241aabdd7d592e35803235008d9115",
    "original_text": "बिषय : बोनस शेयर तथा नगद लाभांश प्रस्ताव बारे |",
-   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "tier": "CORROBORATED_CANDIDATE",
    "checks": {
     "page_text_present": true,
     "keyword_reverified": {
@@ -16973,7 +16974,7 @@
      "dividend": true
     },
     "all_keywords_found": true,
-    "dates_revalidated": true,
+    "dates_revalidated": false,
     "doc_sha256_present": true,
     "security_present": true
    }
@@ -20579,6 +20580,1224 @@
     "page_text_present": true,
     "keyword_reverified": {
      "bonus_issue": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-98eb8a6eda2410d3",
+   "security": "STC",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 16,
+   "document_sha256": "98eb8a6eda2410d3f51838ac960ae63c40d6119e5b1efe2c00214880d40e930c",
+   "original_text": "(प्रति शेयर पचास'पैसा) नगद लाभांश दिने प्रस्ताव गरेको हुँदा सम्बन्धित सबैलाई आवश्यक",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-cda5fedf32162e76",
+   "security": "STC",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 18,
+   "document_sha256": "cda5fedf32162e76543794d2a5ac8e02731d046a91c55191c8cd7c0c4d070c10",
+   "original_text": "नगद लाभांश समेत दिने पस्ताव गरेको हुंदा सम्वन्धित सबैलाई आवश्यक जानकारी गराईएको व्यहोरा",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-349e14e0cc4c2b92",
+   "security": "SHL",
+   "event_kinds": [
+    "book_closure"
+   ],
+   "page": 1,
+   "line": 23,
+   "document_sha256": "349e14e0cc4c2b92dd177098377222a739e4115cdf0e553c2807817b81f17b34",
+   "original_text": "२. शेयर दाखिला खारेज बन्द हुने मिति (Book Close Date) :",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "book_closure": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-349e14e0cc4c2b92",
+   "security": "SHL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 29,
+   "document_sha256": "349e14e0cc4c2b92dd177098377222a739e4115cdf0e553c2807817b81f17b34",
+   "original_text": "३ नगद लाभांश प्रदान गर्ने सिफारिस र सोको प्रतिशत:",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-349e14e0cc4c2b92",
+   "security": "SHL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 34,
+   "document_sha256": "349e14e0cc4c2b92dd177098377222a739e4115cdf0e553c2807817b81f17b34",
+   "original_text": "रु. १६,९४१४,०७८) नगद लाभांश वितरण गर्नका लागि सिफारिस गर्ने ।",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-24c5a23f2d49227d",
+   "security": "SWBBL",
+   "event_kinds": [
+    "bonus_issue",
+    "dividend"
+   ],
+   "page": 1,
+   "line": 21,
+   "document_sha256": "24c5a23f2d49227d33b64ef887cbab464e9564d0850ac7152fd672d9c307af19",
+   "original_text": "विषय : नगद लाभांश तथा बोनस शेयर प्रस्ताव गरीएको सम्बन्धमा ।",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "bonus_issue": true,
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-24c5a23f2d49227d",
+   "security": "SWBBL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 27,
+   "document_sha256": "24c5a23f2d49227d33b64ef887cbab464e9564d0850ac7152fd672d9c307af19",
+   "original_text": "३० लाख मा निम्न बमोजिम लाभांश शेयरधनीहरुलाई वितरण गर्ने प्रस्ताव गरेको व्यहोरा जानकारीको",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-24c5a23f2d49227d",
+   "security": "SWBBL",
+   "event_kinds": [
+    "bonus_issue",
+    "dividend"
+   ],
+   "page": 1,
+   "line": 29,
+   "document_sha256": "24c5a23f2d49227d33b64ef887cbab464e9564d0850ac7152fd672d9c307af19",
+   "original_text": "(अ) नगद लाभांश : ६% (अक्षरमा छ प्रतिशत्‌) रकम रु ५ करोड ६४५ लाख 5० हजार (बोनस शेयर",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "bonus_issue": true,
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-24c5a23f2d49227d",
+   "security": "SWBBL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 30,
+   "document_sha256": "24c5a23f2d49227d33b64ef887cbab464e9564d0850ac7152fd672d9c307af19",
+   "original_text": "तथा नगद लाभांशमा लाग्ने कर समेत)",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-24c5a23f2d49227d",
+   "security": "SWBBL",
+   "event_kinds": [
+    "bonus_issue"
+   ],
+   "page": 1,
+   "line": 31,
+   "document_sha256": "24c5a23f2d49227d33b64ef887cbab464e9564d0850ac7152fd672d9c307af19",
+   "original_text": "(आ) बोनस शेयर : १९ % (अक्षरमा उन्नाईस प्रतिशत्‌) १७ लाख ९१ हजार ७ सय कित्ता",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "bonus_issue": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-24c5a23f2d49227d",
+   "security": "SWBBL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 39,
+   "document_sha256": "24c5a23f2d49227d33b64ef887cbab464e9564d0850ac7152fd672d9c307af19",
+   "original_text": "उक्त लाभांश नेपाल राष्ट्र बैंकबाट स्वीकृत भई आगामी वार्षिक साधारण सभाबाट पारित भए पश्चात्‌",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-4698fead75a62165",
+   "security": "SHL",
+   "event_kinds": [
+    "book_closure"
+   ],
+   "page": 1,
+   "line": 23,
+   "document_sha256": "4698fead75a621651212b298de36a7afc560984edb47438b18807c6f1c1280d9",
+   "original_text": "२. शेयर दाखिला खारेज बन्द हुने मिति (Book Close Date) :",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "book_closure": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-4698fead75a62165",
+   "security": "SHL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 29,
+   "document_sha256": "4698fead75a621651212b298de36a7afc560984edb47438b18807c6f1c1280d9",
+   "original_text": "३. नगद लाभांश प्रदान गर्ने सिफारिस र सोको प्रतिशत:",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-4698fead75a62165",
+   "security": "SHL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 33,
+   "document_sha256": "4698fead75a621651212b298de36a7afc560984edb47438b18807c6f1c1280d9",
+   "original_text": "१९७९,२०,४२७.७९) नगद लाभांश वितरण गर्नका लागि सिफारिस गर्ने |",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-8ae1f47e2c104ab8",
+   "security": "SWBBL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 26,
+   "document_sha256": "8ae1f47e2c104ab81db877ced814fe1709f646a6c23fa4f967b51e257e1b1110",
+   "original_text": "वितरण योग्य नाफाबाट सो समयमा कायम चुक्ता पूँजी रु. १ अरब ७५ करोडको देहाय बमोजिम लाभांश",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-8ae1f47e2c104ab8",
+   "security": "SWBBL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 28,
+   "document_sha256": "8ae1f47e2c104ab81db877ced814fe1709f646a6c23fa4f967b51e257e1b1110",
+   "original_text": "बमोजिमको लाभांश आगामी वार्षिक साधारण सभाको लागि सेयरधनी दर्ता किताब बन्द गर्ने समयमा",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-8ae1f47e2c104ab8",
+   "security": "SWBBL",
+   "event_kinds": [
+    "bonus_issue"
+   ],
+   "page": 1,
+   "line": 41,
+   "document_sha256": "8ae1f47e2c104ab81db877ced814fe1709f646a6c23fa4f967b51e257e1b1110",
+   "original_text": "अ) बोनस सेयर प्रतिशत : ४.७५ प्रतिशत (अक्षरमा चार दशमलव सात पाँच प्रतिशतले aq © लाख",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "bonus_issue": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-8ae1f47e2c104ab8",
+   "security": "SWBBL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 44,
+   "document_sha256": "8ae1f47e2c104ab81db877ced814fe1709f646a6c23fa4f967b51e257e1b1110",
+   "original_text": "आ) नगद लाभांश प्रतिशत : 0.२५ प्रतिशत (अक्षरमा शून्य दशमलव दुई पाँच प्रतिशत) ले हुन आउने",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-8ae1f47e2c104ab8",
+   "security": "SWBBL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 45,
+   "document_sha256": "8ae1f47e2c104ab81db877ced814fe1709f646a6c23fa4f967b51e257e1b1110",
+   "original_text": "रु.४३ लाख ७५ हजार (लाभांशमा लाग्ने कर प्रयोजनका लागि ।)",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-4d612d137337dfe7",
+   "security": "SICL",
+   "event_kinds": [
+    "bonus_issue"
+   ],
+   "page": 1,
+   "line": 16,
+   "document_sha256": "4d612d137337dfe7fbdd96be02fb8d9de0268df89f5e3982015cbc3fd06ed92f",
+   "original_text": "बोनस शेयर तथा कर प्रयोजनका लागि 0.३१५८ प्रतिशतका दरले नगद लाभांस रु ९,२३१,१४७ गरी",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "bonus_issue": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-f4e058037e114516",
+   "security": "SWBBL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 13,
+   "document_sha256": "f4e058037e114516d4953a23234a96620cd5f9cd9824dd29fd449615cf0ce16c",
+   "original_text": "विषय : आ.व.२०७९/८०को प्रस्तावित लाभांश सम्वन्धमा |",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-f4e058037e114516",
+   "security": "SWBBL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 17,
+   "document_sha256": "f4e058037e114516d4953a23234a96620cd5f9cd9824dd29fd449615cf0ce16c",
+   "original_text": "हाल कायम चुक्ता पूँजी रु. १ अरब २९ करोड ०४ लाख ९५ हजार ५ सयमा निम्न वमोजिमको लाभांश",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-f4e058037e114516",
+   "security": "SWBBL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 20,
+   "document_sha256": "f4e058037e114516d4953a23234a96620cd5f9cd9824dd29fd449615cf0ce16c",
+   "original_text": "अ) नगद लाभांश प्रतिशत : ०.६५०५ प्रतिशत(अक्षरमा शुन्य दशमलव छ, पाँच शून्य पाँच प्रतिशत)ले",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-1b56d5224fcb1c1f",
+   "security": "TRH",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 9,
+   "document_sha256": "1b56d5224fcb1c1f26c4b31f7af7011f3f83426755371df6882ec5115bf81e30",
+   "original_text": "विषय: नगद लाभांश सम्बन्धमा |",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-1b56d5224fcb1c1f",
+   "security": "TRH",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 14,
+   "document_sha256": "1b56d5224fcb1c1f26c4b31f7af7011f3f83426755371df6882ec5115bf81e30",
+   "original_text": "हाल कायम चुक्ता पूँजी रु. १,८८5,६६,१४,०००- को 5.४२% (लाभांश कर सहित) ले हुने रकम रु.",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-1b56d5224fcb1c1f",
+   "security": "TRH",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 15,
+   "document_sha256": "1b56d5224fcb1c1f26c4b31f7af7011f3f83426755371df6882ec5115bf81e30",
+   "original_text": "१५,८5,७६,१२६।- नगद लाभांश वितरण गर्न आगामी वार्षिक साधारण सभामा प्रस्ताव पेश गर्ने निर्णय गरेको",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-f6f67776fa55c09b",
+   "security": "STC",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 15,
+   "document_sha256": "f6f67776fa55c09bf77fed2a3e5dd891ac0ab9666cef0b7ac8e0e20dd9286e00",
+   "original_text": "एकहत्तर हजार छ सय पन्चान्‌नब्वे) बराबरको १० प्रतिशत नगद लाभांश दिने प्रस्ताव गरेको",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-6c242d6cb3ffd940",
+   "security": "TRH",
+   "event_kinds": [
+    "bonus_issue",
+    "dividend"
+   ],
+   "page": 1,
+   "line": 12,
+   "document_sha256": "6c242d6cb3ffd940a7062585d4f24f5380caad988609b555a36cca65ab42a0e6",
+   "original_text": "विषय: नगद लाभांश तथा बोनस शेयर शेयर बितरण बितरण घोषणा घोषणा सम्बन्धमा सम्बन्धमा | ।",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "bonus_issue": true,
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-6c242d6cb3ffd940",
+   "security": "TRH",
+   "event_kinds": [
+    "bonus_issue"
+   ],
+   "page": 1,
+   "line": 17,
+   "document_sha256": "6c242d6cb3ffd940a7062585d4f24f5380caad988609b555a36cca65ab42a0e6",
+   "original_text": "आ.व. २०७९।०८० सम्मको नाफाबाट हाल कायम चुक्ता पूँजी रु.१ 55,६६५ ४,०००- को ४% बोनस शेयर",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "bonus_issue": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-3399e0a400551c41",
+   "security": "SWBBL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 23,
+   "document_sha256": "3399e0a400551c415b5fb8a4ea024d2ab8acdfde277a7003620318d63eaa9320",
+   "original_text": "विषय : आ.व.२०८०/८१ को प्रस्तावित लाभांश सम्वन्धमा ।",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-3399e0a400551c41",
+   "security": "SWBBL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 27,
+   "document_sha256": "3399e0a400551c415b5fb8a4ea024d2ab8acdfde277a7003620318d63eaa9320",
+   "original_text": "चुक्ता पूँजी रु. १ अरब ४५ करोडमा निम्न बमोजिमको लाभांश नेपाल राष्ट्र बैंकबाट स्वीकृत भई वार्षिक",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-3399e0a400551c41",
+   "security": "SWBBL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 36,
+   "document_sha256": "3399e0a400551c415b5fb8a4ea024d2ab8acdfde277a7003620318d63eaa9320",
+   "original_text": "अ) नगद लाभांश प्रतिशत : ०.७५ प्रतिशत(अक्षरमा सुन्य दशमलव सात पाँच प्रतिशत)ले हुन आउने",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-e97ce7796dca05b3",
+   "security": "SWBBL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 17,
+   "document_sha256": "e97ce7796dca05b3e98df3a91e06dc4262ae0a9e218df5bedddf337c55ea874f",
+   "original_text": "विषय : आ.व.२०७८/७९ को प्रस्तावित लाभांश सम्वन्धमा |",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-e97ce7796dca05b3",
+   "security": "SWBBL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 22,
+   "document_sha256": "e97ce7796dca05b3e98df3a91e06dc4262ae0a9e218df5bedddf337c55ea874f",
+   "original_text": "हाल कायम चुक्ता पूँजी रु. १ अरब १२ करोड २१ लाख ७० हजारमा निम्न बमोजिमको लाभांश नेपाल",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-e97ce7796dca05b3",
+   "security": "SWBBL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 28,
+   "document_sha256": "e97ce7796dca05b3e98df3a91e06dc4262ae0a9e218df5bedddf337c55ea874f",
+   "original_text": "१) नगद लाभांश प्रतिशत © ६.०४ प्रतिशत(अक्षरमा-छ दशमलव शुन्य पाँच प्रतिशत) ले हुन आउने रु.६",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-e97ce7796dca05b3",
+   "security": "SWBBL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 29,
+   "document_sha256": "e97ce7796dca05b3e98df3a91e06dc4262ae0a9e218df5bedddf337c55ea874f",
+   "original_text": "करोड.७९ लाख २० हजार © सय १६९ (बोनश शेयर तथा नगद लाभांशमा लाग्ने कर समेत) |",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-e97ce7796dca05b3",
+   "security": "SWBBL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 32,
+   "document_sha256": "e97ce7796dca05b3e98df3a91e06dc4262ae0a9e218df5bedddf337c55ea874f",
+   "original_text": "३) कूल लाभांश : २१.०५ %( अक्षरमा एक्काइस दशमलव शून्य पाँच प्रतिशत मात्र) ले हुन आउने रु.२३",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-1deb17c21b9fd728",
+   "security": "USLB",
+   "event_kinds": [
+    "bonus_issue",
+    "dividend"
+   ],
+   "page": 1,
+   "line": 18,
+   "document_sha256": "1deb17c21b9fd728d4f407e07e30b5099416bd74922d13767dd70b81bc1f84d6",
+   "original_text": "व्यहोरा तहाँको जानकारीको लागि अनुरोध S| साथै आ.व. 09%, /050 HT बोनस शेयर तथा नगद लाभांश",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "bonus_issue": true,
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-1deb17c21b9fd728",
+   "security": "USLB",
+   "event_kinds": [
+    "rights_issue"
+   ],
+   "page": 1,
+   "line": 23,
+   "document_sha256": "1deb17c21b9fd728d4f407e07e30b5099416bd74922d13767dd70b81bc1f84d6",
+   "original_text": "न अधिकारी)",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "rights_issue": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-f8fbbf642e9832c8",
+   "security": "SWBBL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 25,
+   "document_sha256": "f8fbbf642e9832c8e061854ed4286da2fd162bfc0a871402c5f146e024b24203",
+   "original_text": "बमोजिम लाभांश सेयरधनीहरुलाई वितरण गर्न स्वीकृतिका लागि नेपाल राष्ट्र बैंकमा पेस गर्ने” निर्णय",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-f8fbbf642e9832c8",
+   "security": "SWBBL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 29,
+   "document_sha256": "f8fbbf642e9832c8e061854ed4286da2fd162bfc0a871402c5f146e024b24203",
+   "original_text": "अ) नगद लाभांश प्रतिशत : ४.३६३५ प्रतिशतले हुन आउने रकम रु. ७२२,८७,५००।- (अक्षरेपि सात",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-f8fbbf642e9832c8",
+   "security": "SWBBL",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 30,
+   "document_sha256": "f8fbbf642e9832c8e061854ed4286da2fd162bfc0a871402c5f146e024b24203",
+   "original_text": "करोड बाइस लाख सतासी हजार पाच सय) (लाभांशमा कर सहित) |",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-f8fbbf642e9832c8",
+   "security": "SWBBL",
+   "event_kinds": [
+    "bonus_issue"
+   ],
+   "page": 1,
+   "line": 32,
+   "document_sha256": "f8fbbf642e9832c8e061854ed4286da2fd162bfc0a871402c5f146e024b24203",
+   "original_text": "आ) बोनस सेयर प्रतिशत : ५.६३६५ प्रतिशतले हुने ९,३३,७५० कित्ता बराबरको रकम रु.",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "bonus_issue": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-3d4df1b25f6c2333",
+   "security": "USLB",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 21,
+   "document_sha256": "3d4df1b25f6c233336ce6ba2630dc2c4ab4c20e9d1962f0a12672386bfbf0d1e",
+   "original_text": "लाभांश वितरण नगर्ने प्रस्ताव निर्णय भएको ब्यहोरा जानकारीको लागि सादर अनुरोध छ ।",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-3d4df1b25f6c2333",
+   "security": "USLB",
+   "event_kinds": [
+    "rights_issue"
+   ],
+   "page": 1,
+   "line": 22,
+   "document_sha256": "3d4df1b25f6c233336ce6ba2630dc2c4ab4c20e9d1962f0a12672386bfbf0d1e",
+   "original_text": "अधिकारी)",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "rights_issue": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-41b8cfbcedf08aba",
+   "security": "TRH",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 8,
+   "document_sha256": "41b8cfbcedf08abafe79697dc03bdd6a75ef054edefe2739bb86429e3d5d9fa7",
+   "original_text": "विषयः नगत प्रश्ताव लाभांश बारे |",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-41b8cfbcedf08aba",
+   "security": "TRH",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 13,
+   "document_sha256": "41b8cfbcedf08abafe79697dc03bdd6a75ef054edefe2739bb86429e3d5d9fa7",
+   "original_text": "नगत लाभांश (कर बाहेक) वितरण गर्न मिति २०८२|०९।२३ मा हुन गइरहेको वार्षिक साधारण",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-cf7ad7db079c4d49",
+   "security": "USLB",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 12,
+   "document_sha256": "cf7ad7db079c4d4921269fafb8e37043680f3ecd634878348a57c68ee84610bf",
+   "original_text": "विषय : लाभांश प्रस्ताव गरिएको सम्बन्धमा ।",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-cf7ad7db079c4d49",
+   "security": "USLB",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 20,
+   "document_sha256": "cf7ad7db079c4d4921269fafb8e37043680f3ecd634878348a57c68ee84610bf",
+   "original_text": "चौहत्तर हजार तिन सय छ रुपैया शुन्य चार पैसा मात्र |) लाभांश वोनश शेयर प्रस्ताव गरिएकोले उक्त",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-cf7ad7db079c4d49",
+   "security": "USLB",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 21,
+   "document_sha256": "cf7ad7db079c4d4921269fafb8e37043680f3ecd634878348a57c68ee84610bf",
+   "original_text": "लाभांश नेपाल राष्ट्र बैंकको स्विकृति र वित्तीय संस्थाको आगामी बार्षिक साधारण सभाबाट पारित भए",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-c23d3ce7ae8808c4",
+   "security": "TRH",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 7,
+   "document_sha256": "c23d3ce7ae8808c43625015cfb0f6fdbbc98a9bf3ac2ddfd53640e3dd396f857",
+   "original_text": "विषय: नगत लाभांश प्रश्ताव बारे ।",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-c23d3ce7ae8808c4",
+   "security": "TRH",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 12,
+   "document_sha256": "c23d3ce7ae8808c43625015cfb0f6fdbbc98a9bf3ac2ddfd53640e3dd396f857",
+   "original_text": "नगद लाभांश (कर बाहेक) वितरण गर्न मिति २०८१।०९।२५ मा हुन गईरहेको वार्षिक साधारण",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-35a216e1d9d5f283",
+   "security": "USLB",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 20,
+   "document_sha256": "35a216e1d9d5f283c8d2d0260d2c8822f27e42b134c64e2cacc3324474d22c6d",
+   "original_text": "लाभांश वितरण नगर्ने निर्णय गरेको ब्यहोरा समेत जानकारीका लागि अनुरोध छ ।",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-cb420fa053bc48b7",
+   "security": "USLB",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 1,
+   "line": 20,
+   "document_sha256": "cb420fa053bc48b78d31bbfd0c5d5fb27f7cac672cbc2cc28456a1b7adf20fbe",
+   "original_text": "शेयरधनीहरुलाई कुनै पनि लाभांश वितरण नगर्ने प्रस्ताव निर्णय भएको ब्यहोरा जानकारीको लागि सादर",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
+    },
+    "all_keywords_found": true,
+    "dates_revalidated": true,
+    "doc_sha256_present": true,
+    "security_present": true
+   }
+  },
+  {
+   "capture_id": "ca-cb420fa053bc48b7",
+   "security": "USLB",
+   "event_kinds": [
+    "dividend"
+   ],
+   "page": 2,
+   "line": 16,
+   "document_sha256": "cb420fa053bc48b78d31bbfd0c5d5fb27f7cac672cbc2cc28456a1b7adf20fbe",
+   "original_text": "शेयरधनीहरुलाई कनै पनि लाभांश वितरण नगर्ने निर्णय पारित भयो ।",
+   "tier": "SOURCE_VERIFIED_CANDIDATE",
+   "checks": {
+    "page_text_present": true,
+    "keyword_reverified": {
+     "dividend": true
     },
     "all_keywords_found": true,
     "dates_revalidated": true,

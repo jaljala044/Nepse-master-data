@@ -34,7 +34,7 @@ OUT = ROOT / "evidence" / "p_agent4_merger_structured_evidence_2026-12-03.json"
 
 DEV_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 
-BS_DATE = re.compile(r"(२०\d{2})\s*[।\.]\s*(\d{1,2})\s*[।\.]\s*(\d{1,2})")
+BS_DATE = re.compile(r"(२०\d{2})[।\.,/\s]+(\d{1,2})[।\.,/\s]+(\d{1,2})")
 AD_DATE = re.compile(r"\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b")
 
 DATE_CONTEXT = [

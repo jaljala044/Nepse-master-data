@@ -40,7 +40,7 @@ CA_OCRIDX = (ROOT / "evidence"
              / "p_agent4_ocr_ca_notices_index_2026-12-03.json")
 
 DEV = str.maketrans("०१२३४५६७८९", "0123456789")
-BS_DATE = re.compile(r"(२०\d{2})\s*[।\.]\s*(\d{1,2})\s*[।\.]\s*(\d{1,2})")
+BS_DATE = re.compile(r"(२०\d{2})[।\.,/\s]+(\d{1,2})[।\.,/\s]+(\d{1,2})")
 AD_DATE = re.compile(r"\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b")
 
 CTX = [
@@ -156,22 +156,50 @@ def main():
                                           "raw_text": t[:250]})
                 rec["date_candidates"] = cands[:200]
                 rec["n_date_candidates"] = len(cands)
+                # FY-linkage: which fiscal years does this notice itself
+                # mention? (BS 20xx and AD 20xx year tokens in text)
+                bs_years = {int(m.group(0).translate(DEV))
+                            for m in re.finditer(r"२०\d{2}", usable)}
+                ad_years = {int(y) for y in
+                            re.findall(r"\b20\d{2}\b", usable)}
+                rec["mentioned_bs_years"] = sorted(bs_years)
+                rec["mentioned_ad_years"] = sorted(ad_years)
         notice_results[sha] = rec
         text_cache[sha] = rec
 
-    # per-group reassessment
+    # per-group reassessment — FY-gated: a notice only supplies evidence
+    # for a (symbol, FY) group when the notice text itself references
+    # that fiscal year (BS year token or AD equivalent, BS-57)
+    fy_re = re.compile(r"(20\d{2})\s*/\s*(\d{2,4})")
     new_groups = {}
     class_counts = Counter()
     for key, g in groups.items():
         g2 = dict(g)
         found = []
         needs_ocr = False
+        fy_unlinked = 0
+        m = fy_re.search(g.get("bs_fy") or "")
+        if m:
+            bs_a = int(m.group(1))
+            bs_b = int(m.group(2))
+            if bs_b < 100:
+                bs_b += 2000
+            fy_bs = {bs_a, bs_b}
+            fy_ad = {y - 57 for y in fy_bs}
+        else:
+            fy_bs, fy_ad = set(), set()
         for n in g.get("held_ca_notices_for_symbol", []):
             r = notice_results.get(n["sha256"])
             if not r:
                 continue
             if r["status"] == "needs_ocr":
                 needs_ocr = True
+            linked = (not fy_bs
+                      or bool(set(r.get("mentioned_bs_years", [])) & fy_bs)
+                      or bool(set(r.get("mentioned_ad_years", [])) & fy_ad))
+            if not linked:
+                fy_unlinked += 1
+                continue
             for c in r.get("date_candidates", []):
                 if c["kind"] in ("book_closure", "ex_date",
                                  "effective_date", "trading_suspension",
@@ -180,6 +208,7 @@ def main():
                                   "capture_id": n.get("capture_id"),
                                   "published_at": n.get("published_at"),
                                   **c})
+        g2["fy_unlinked_notices"] = fy_unlinked
         if found:
             g2["reassessment"] = "EFFECTIVE_DATE_CANDIDATE_FOUND_REVIEW"
             g2["date_evidence"] = found[:50]

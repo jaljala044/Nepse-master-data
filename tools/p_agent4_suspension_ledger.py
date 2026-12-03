@@ -32,8 +32,19 @@ OUT = ROOT / "evidence" / "p_agent4_suspension_resumption_ledger_2026-12-03.json
 SUS_KINDS = {"trading_suspension", "trading_resumption",
              "integrated_operation"}
 
+# trading context required — financial statements also suspend loan
+# interest recognition, directors, and projects; those are NOT trading
+# suspensions
+TRADING_CTX = re.compile(
+    r"शेयर|कारोबार|धितोपत्र|trading|market|नेप्से|nepse|sena", re.I)
+
+
+def trading_context(text: str) -> bool:
+    return bool(TRADING_CTX.search(text))
+
 DEV = str.maketrans("०१२३४५६७८९", "0123456789")
-BS_DATE = re.compile(r"(२०\d{2})\s*[।\.]\s*(\d{1,2})\s*[।\.]\s*(\d{1,2})")
+BS_DATE = re.compile(
+    r"(२०\d{2})[।\.,/\s]+(\d{1,2})[।\.,/\s]+(\d{1,2})")
 
 
 def norm_date(raw: str):
@@ -91,6 +102,7 @@ def ca_notice_events():
                     "document_sha256": v.get("payload_sha256"),
                     "page": pno, "line": i + 1,
                     "raw_text": t[:250],
+                    "trading_context": trading_context(t),
                     "verification_status": "UNVERIFIED_OCR_REVIEW",
                 })
     return events
@@ -102,9 +114,12 @@ def main():
         for c in json.loads(CA_CAND.read_text())["candidates"]:
             for k in c["kinds"]:
                 if k in SUS_KINDS:
+                    line_dates = [norm_date(m.group(0))
+                                  for m in BS_DATE.finditer(c["raw_text"])]
+                    line_dates = [d for d in line_dates if d]
                     entries.append({
                         "security": c.get("symbol"), "kind": k,
-                        "dates_on_line": [],
+                        "dates_on_line": line_dates,
                         "announcement_date": None,
                         "suspension_start": None,
                         "resumption_date": None,
@@ -115,6 +130,7 @@ def main():
                         "page": c["page"], "line": c["line"],
                         "raw_text": c["raw_text"],
                         "page_mean_conf": c.get("page_mean_conf"),
+                        "trading_context": trading_context(c["raw_text"]),
                         "verification_status": "UNVERIFIED_OCR_REVIEW",
                         "source": "738_ocr_candidates"})
     if MERGER.exists():
@@ -139,6 +155,7 @@ def main():
                         "page": dt["page"], "line": dt["line"],
                         "raw_text": dt["raw_text"],
                         "bs_date": dt.get("bs"), "ad_date": dt.get("ad"),
+                        "trading_context": trading_context(dt["raw_text"]),
                         "verification_status": "UNVERIFIED_OCR_REVIEW",
                         "source": "merger_structured"})
     entries += ca_notice_events()
@@ -149,6 +166,10 @@ def main():
         by_sec.setdefault(e.get("security") or "UNKNOWN", []).append(e)
     ledger = {s: {"events": evs,
                   "n_events": len(evs),
+                  "n_trading_context": sum(
+                      1 for e in evs if e.get("trading_context")),
+                  "qualified_events": [e for e in evs
+                                       if e.get("trading_context")],
                   "n_dated": sum(1 for e in evs
                                  if any([e.get("suspension_start"),
                                          e.get("resumption_date"),

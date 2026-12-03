@@ -25,6 +25,7 @@
      "line": 13,
      "raw_text": "WET ATA गरेको कारण निजहरु हाल सञ्चालक्रको पदबाट निलम्बनमा रहेको हुँदा वाँकी रहेका सञ्चालकहरुले कम्पनीको",
      "page_mean_conf": 85.326,
+     "trading_context": false,
      "verification_status": "UNVERIFIED_OCR_REVIEW",
      "source": "738_ocr_candidates"
     },
@@ -43,11 +44,14 @@
      "line": 17,
      "raw_text": "TET दायर गरेको कारण निजहरु हाल सञ्चालकको पदबाट निलम्बनमा रहेको हुँदा बाँकी रहेका सञ्चालकहरुले कम्पनीको",
      "page_mean_conf": 87.083,
+     "trading_context": false,
      "verification_status": "UNVERIFIED_OCR_REVIEW",
      "source": "738_ocr_candidates"
     }
    ],
    "n_events": 2,
+   "n_trading_context": 0,
+   "qualified_events": [],
    "n_dated": 0,
    "status": "UNVERIFIED_LEDGER_CANDIDATE"
   },
@@ -68,11 +72,14 @@
      "line": 127,
      "raw_text": "fen गर्न लागेको हो । विहीबार Ae, कम्पनीको शोमर रोक्का. कार्यालयन्ने संस्थामा ard Note:",
      "page_mean_conf": 59.9,
+     "trading_context": false,
      "verification_status": "UNVERIFIED_OCR_REVIEW",
      "source": "738_ocr_candidates"
     }
    ],
    "n_events": 1,
+   "n_trading_context": 0,
+   "qualified_events": [],
    "n_dated": 0,
    "status": "UNVERIFIED_LEDGER_CANDIDATE"
   },
@@ -93,6 +100,7 @@
      "line": 242,
      "raw_text": "ad रोक्का का धितीपत्र बजारमा संस्थाको बोयर कारोबार सामान्व प्रकारबाट नै मै रहेको छ । यस is कन्पतीको शेधरको ie hikes caused by inflationary pressures.",
      "page_mean_conf": 61.784,
+     "trading_context": true,
      "verification_status": "UNVERIFIED_OCR_REVIEW",
      "source": "738_ocr_candidates"
     },
@@ -111,6 +119,7 @@
      "line": 243,
      "raw_text": "शेयर कारोबार रोक्का fever निम्न बनुसार सोको छ। By का गा ति sl anges",
      "page_mean_conf": 61.784,
+     "trading_context": true,
      "verification_status": "UNVERIFIED_OCR_REVIEW",
      "source": "738_ocr_candidates"
     },
@@ -129,11 +138,53 @@
      "line": 253,
      "raw_text": "Sr dr कारीबार रोक्का गरेको छ । कम्पनीले माघ १० गते जानकारी सया RRS A सम्वन्धमा SH रुपमा fe निन्छु। गोला decison boy te fromsors.",
      "page_mean_conf": 61.784,
+     "trading_context": false,
      "verification_status": "UNVERIFIED_OCR_REVIEW",
      "source": "738_ocr_candidates"
     }
    ],
    "n_events": 3,
+   "n_trading_context": 2,
+   "qualified_events": [
+    {
+     "security": "BNT",
+     "kind": "trading_suspension",
+     "dates_on_line": [],
+     "announcement_date": null,
+     "suspension_start": null,
+     "resumption_date": null,
+     "integrated_operation_date": null,
+     "unknown_interval": true,
+     "capture_id": "p158-6f882fe4465ee624",
+     "document_sha256": "b488171a90384431474f0bcbaddee881cc17f38e2dd3a948c6c7b599e38f41f3",
+     "page": 1,
+     "line": 242,
+     "raw_text": "ad रोक्का का धितीपत्र बजारमा संस्थाको बोयर कारोबार सामान्व प्रकारबाट नै मै रहेको छ । यस is कन्पतीको शेधरको ie hikes caused by inflationary pressures.",
+     "page_mean_conf": 61.784,
+     "trading_context": true,
+     "verification_status": "UNVERIFIED_OCR_REVIEW",
+     "source": "738_ocr_candidates"
+    },
+    {
+     "security": "BNT",
+     "kind": "trading_suspension",
+     "dates_on_line": [],
+     "announcement_date": null,
+     "suspension_start": null,
+     "resumption_date": null,
+     "integrated_operation_date": null,
+     "unknown_interval": true,
+     "capture_id": "p158-6f882fe4465ee624",
+     "document_sha256": "b488171a90384431474f0bcbaddee881cc17f38e2dd3a948c6c7b599e38f41f3",
+     "page": 1,
+     "line": 243,
+     "raw_text": "शेयर कारोबार रोक्का fever निम्न बनुसार सोको छ। By का गा ति sl anges",
+     "page_mean_conf": 61.784,
+     "trading_context": true,
+     "verification_status": "UNVERIFIED_OCR_REVIEW",
+     "source": "738_ocr_candidates"
+    }
+   ],
    "n_dated": 0,
    "status": "UNVERIFIED_LEDGER_CANDIDATE"
   },
@@ -154,6 +205,7 @@
      "line": 140,
      "raw_text": "suspended since last 2 years due to termination of the EPC Contract and IDA/IFC loan. Process for converting dollar based",
      "page_mean_conf": 90.994,
+     "trading_context": false,
      "verification_status": "UNVERIFIED_OCR_REVIEW",
      "source": "738_ocr_candidates"
     },
@@ -172,6 +224,7 @@
      "line": 34,
      "raw_text": "of 37.6 MW Kabeli -A project developed by Kabeli Energy Limited (KEL) suspended since last 2 years is being resumed under the revival process through different modality.",
      "page_mean_conf": 92.14,
+     "trading_context": false,
      "verification_status": "UNVERIFIED_OCR_REVIEW",
      "source": "738_ocr_candidates"
     },
@@ -190,6 +243,7 @@
      "line": 34,
      "raw_text": "of 37.6 MW Kabeli -A project developed by Kabeli Energy Limited (KEL) suspended since last 2 years is being resumed under the revival process through different modality.",
      "page_mean_conf": 92.14,
+     "trading_context": false,
      "verification_status": "UNVERIFIED_OCR_REVIEW",
      "source": "738_ocr_candidates"
     },
@@ -208,6 +262,7 @@
      "line": 49,
      "raw_text": "developed by Kabell Energy Limited (KEL) suspended since last 2 years is being resumed under the revival process through different modality. Kabeli will be locally financed and",
      "page_mean_conf": 90.793,
+     "trading_context": false,
      "verification_status": "UNVERIFIED_OCR_REVIEW",
      "source": "738_ocr_candidates"
     },
@@ -226,6 +281,7 @@
      "line": 49,
      "raw_text": "developed by Kabell Energy Limited (KEL) suspended since last 2 years is being resumed under the revival process through different modality. Kabeli will be locally financed and",
      "page_mean_conf": 90.793,
+     "trading_context": false,
      "verification_status": "UNVERIFIED_OCR_REVIEW",
      "source": "738_ocr_candidates"
     },
@@ -244,11 +300,14 @@
      "line": 39,
      "raw_text": "Limited (KEL) has been resumed under the revival process through different modality. Kabeli project is being locally financed and PPA has already been amended on RoR basis.",
      "page_mean_conf": 91.327,
+     "trading_context": false,
      "verification_status": "UNVERIFIED_OCR_REVIEW",
      "source": "738_ocr_candidates"
     }
    ],
    "n_events": 6,
+   "n_trading_context": 0,
+   "qualified_events": [],
    "n_dated": 0,
    "status": "UNVERIFIED_LEDGER_CANDIDATE"
   },
@@ -269,6 +328,7 @@
      "line": 40,
      "raw_text": "be suspended Guideline issued by NRB on Income Recognition defines following criterias for determining",
      "page_mean_conf": 89.253,
+     "trading_context": false,
      "verification_status": "UNVERIFIED_OCR_REVIEW",
      "source": "738_ocr_candidates"
     },
@@ -287,6 +347,7 @@
      "line": 41,
      "raw_text": "loans on which interest no longer be recognized to the profit or foss account but shall be suspended:",
      "page_mean_conf": 89.253,
+     "trading_context": false,
      "verification_status": "UNVERIFIED_OCR_REVIEW",
      "source": "738_ocr_candidates"
     },
@@ -305,6 +366,7 @@
      "line": 60,
      "raw_text": "Bank and Financial Institutions shall accrue the interest on loan although it has been decided to suspend",
      "page_mean_conf": 89.253,
+     "trading_context": false,
      "verification_status": "UNVERIFIED_OCR_REVIEW",
      "source": "738_ocr_candidates"
     },
@@ -323,6 +385,7 @@
      "line": 52,
      "raw_text": "लाभांश तथा बोनश वितरण रोक्का राख्ने व्यवस्था मिलाउनु हुन ।",
      "page_mean_conf": 86.987,
+     "trading_context": false,
      "verification_status": "UNVERIFIED_OCR_REVIEW",
      "source": "738_ocr_candidates"
     },
@@ -341,11 +404,14 @@
      "line": 24,
      "raw_text": "प्रस्तावित लाभांश वितरणमा रोक्का राख्ने व्यवस्था fe |",
      "page_mean_conf": 81.906,
+     "trading_context": false,
      "verification_status": "UNVERIFIED_OCR_REVIEW",
      "source": "738_ocr_candidates"
     }
    ],
    "n_events": 5,
+   "n_trading_context": 0,
+   "qualified_events": [],
    "n_dated": 0,
    "status": "UNVERIFIED_LEDGER_CANDIDATE"
   },
@@ -354,7 +420,9 @@
     {
      "security": "GBIME",
      "kind": "trading_suspension",
-     "dates_on_line": [],
+     "dates_on_line": [
+      "2079-03-02"
+     ],
      "announcement_date": null,
      "suspension_start": null,
      "resumption_date": null,
@@ -366,12 +434,37 @@
      "line": 7,
      "raw_text": "मिति २०७९,/०३,/०२ मा बैंक अफ काठमाण्डौ लि. संग मर्जर सहमति पश्चात शेयर कारोवार रोक्का रहेको छ ।",
      "page_mean_conf": 90.529,
+     "trading_context": true,
      "verification_status": "UNVERIFIED_OCR_REVIEW",
      "source": "738_ocr_candidates"
     }
    ],
    "n_events": 1,
-   "n_dated": 0,
+   "n_trading_context": 1,
+   "qualified_events": [
+    {
+     "security": "GBIME",
+     "kind": "trading_suspension",
+     "dates_on_line": [
+      "2079-03-02"
+     ],
+     "announcement_date": null,
+     "suspension_start": null,
+     "resumption_date": null,
+     "integrated_operation_date": null,
+     "unknown_interval": true,
+     "capture_id": "p158-4a85ce364d41ccb3",
+     "document_sha256": "9ac66ed1bdd1c5b4ee42de4854107ab0d35f433654ab55745031d72101a99f09",
+     "page": 7,
+     "line": 7,
+     "raw_text": "मिति २०७९,/०३,/०२ मा बैंक अफ काठमाण्डौ लि. संग मर्जर सहमति पश्चात शेयर कारोवार रोक्का रहेको छ ।",
+     "page_mean_conf": 90.529,
+     "trading_context": true,
+     "verification_status": "UNVERIFIED_OCR_REVIEW",
+     "source": "738_ocr_candidates"
+    }
+   ],
+   "n_dated": 1,
    "status": "UNVERIFIED_LEDGER_CANDIDATE"
   },
   "HBL": {
@@ -391,6 +484,7 @@
      "line": 133,
      "raw_text": "375 156 2240 005 छे 5 257 907 6. Accured Interest for the quarter on non performing loans (Stage 3 loans) has been suspended in line with guidelines issued by NRB.",
      "page_mean_conf": 85.534,
+     "trading_context": false,
      "verification_status": "UNVERIFIED_OCR_REVIEW",
      "source": "738_ocr_candidates"
     },
@@ -409,6 +503,7 @@
      "line": 146,
      "raw_text": "6 Aceured Interest fo (he utero nom performing loans (Stage 3 loans) hes heen suspended in line with guidelines issued by",
      "page_mean_conf": 52.868,
+     "trading_context": false,
      "verification_status": "UNVERIFIED_OCR_REVIEW",
      "source": "738_ocr_candidates"
     },
@@ -427,6 +522,7 @@
      "line": 123,
      "raw_text": "Retained Earnings (5,371,508,311) (4,776,176,441) (7,546,487,427) (6,993,002,427) 6. Accured Interest for the quarter on non performing loans (Stage 3 loans) has been suspended in line with guidelines issued by NRB.",
      "page_mean_conf": 84.871,
+     "trading_context": false,
      "verification_status": "UNVERIFIED_OCR_REVIEW",
      "source": "738_ocr_candidates"
     },
@@ -445,11 +541,14 @@
      "line": 124,
      "raw_text": "Reserves 122.850.877.480 22.423.289473 122.835.904.059 22.407.091.450| 6. Accured Interest for the quarter on non performing loans has been suspended using the best possible estimate.",
      "page_mean_conf": 85.072,
+     "trading_context": false,
      "verification_status": "UNVERIFIED_OCR_REVIEW",
      "source": "738_ocr_candidates"
     }
    ],
    "n_events": 4,
+   "n_trading_context": 0,
+   "qualified_events": [],
    "n_dated": 0,
    "status": "UNVERIFIED_LEDGER_CANDIDATE"
   },
@@ -473,11 +572,14 @@
      "raw_text": "मिति : २०७८।१२।०६",
      "bs_date": "2078-12-06",
      "ad_date": "2022-03-20",
+     "trading_context": false,
      "verification_status": "UNVERIFIED_OCR_REVIEW",
      "source": "merger_structured"
     }
    ],
    "n_events": 1,
+   "n_trading_context": 0,
+   "qualified_events": [],
    "n_dated": 1,
    "status": "UNVERIFIED_LEDGER_CANDIDATE"
   }

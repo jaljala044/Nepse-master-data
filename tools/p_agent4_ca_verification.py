@@ -39,7 +39,7 @@ REG738 = ROOT / "evidence" / "p_agent4_no_text_layer_review_register_2026-12-02.
 OUT = ROOT / "evidence" / "p_agent4_ca_verification_pass_2026-12-03.json"
 
 DEV = str.maketrans("०१२३४५६७८९", "0123456789")
-BS_DATE = re.compile(r"(२०\d{2})\s*[।\.]\s*(\d{1,2})\s*[।\.]\s*(\d{1,2})")
+BS_DATE = re.compile(r"(२०\d{2})[।\.,/\s]+(\d{1,2})[।\.,/\s]+(\d{1,2})")
 KIND_KEYWORDS = {
     "bonus_issue": r"बोनस|bonus",
     "rights_issue": r"अधिकार|rights",
