@@ -33,9 +33,10 @@ CA_PATTERNS = [
         r"अधिमान्य"
         r"", re.I)),
     ("stock_split", re.compile(
-        r"अंश[ -]?विभाजन|स्टक स्प्लिट|stock ?split|face value", re.I)),
+        r"अंश[ -]?विभाजन|स्टक स्प्लिट|stock ?split|"
+        r"face value.{0,40}(घट|बढ|split|reduc)", re.I)),
     ("merger_acquisition", re.compile(
-        r"गाभ्ने|गाभिने|मर्जर|merger|अधिग्रहण|acquisition", re.I)),
+        r"गाभ्ने|गाभिने|मर्जर|merger|कम्पनी.{0,20}अधिग्रहण", re.I)),
     ("book_closure", re.compile(
         r"कारीवार बन्द|शेयरधनी लगत|book.?clos", re.I)),
     ("ex_date", re.compile(
@@ -46,7 +47,7 @@ CA_PATTERNS = [
     ("trading_resumption", re.compile(
         r"पुनः.{0,15}(कारोबार|व्यापार|प्रारम्भ)|resum", re.I)),
     ("identity_change", re.compile(
-        r"नाम.{0,10}परिवर्तन|नयाँ नाम|name change|पूर्व नाम", re.I)),
+        r"\bनाम\b.{0,10}परिवर्तन|नयाँ नाम|name change|पूर्व नाम", re.I)),
     ("dividend", re.compile(
         r"लाभांश|benefit anniversary|dividend|लाभांश", re.I)),
 ]
@@ -79,6 +80,10 @@ def main():
                 if len(t) < 6:
                     continue
                 kinds = [k for k, rx in CA_PATTERNS if rx.search(t)]
+                # branch-network merges are not corporate mergers
+                if "merger_acquisition" in kinds and "शाखा" in t \
+                        and not re.search(r"लिमिटेड|Limited|कम्पनी", t):
+                    kinds.remove("merger_acquisition")
                 if not kinds:
                     continue
                 nums = re.findall(r"\d[\d,।.]*", t.translate(DEV))

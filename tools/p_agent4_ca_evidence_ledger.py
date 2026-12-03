@@ -117,9 +117,10 @@ def main():
         cidx = json.loads(CAIDX.read_text())
         reg = {d["capture_id"]: d for d in
                json.loads(CAREGR.read_text())["documents"]}
-        SUS = re.compile(r"बोनस|bonus|अधिकार|rights|अंश|split|गाभ्ने|गाभिने|"
-                         r"merger|लाभांश|dividend|कारीवार बन्द|book.?clos|"
-                         r"एक्ज|ex[- ]?date|कार्यान्वयन|हस्तान्तरण", re.I)
+        SUS = re.compile(r"बोनस|bonus|अधिकार|rights|अंश[ -]?विभाजन|split|"
+                         r"गाभ्ने|गाभिने|merger|लाभांश|dividend|कारीवार बन्द|"
+                         r"book.?clos|एक्ज|ex[- ]?date|कार्यान्वयन|हस्तान्तरण",
+                         re.I)
         for cid, v in cidx["documents"].items():
             if v.get("status") != "done":
                 continue
@@ -136,7 +137,7 @@ def main():
                     kinds = []
                     for k, rx in (("bonus_issue", r"बोनस|bonus"),
                                   ("rights_issue", r"अधिकार|rights"),
-                                  ("stock_split", r"अंश|split"),
+                                  ("stock_split", r"अंश[ -]?विभाजन|stock ?split"),
                                   ("merger_acquisition", r"गाभ्ने|गाभिने|merger"),
                                   ("dividend", r"लाभांश|dividend"),
                                   ("book_closure", r"कारीवार बन्द|book.?clos"),
