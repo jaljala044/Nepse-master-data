@@ -1,5 +1,31 @@
 # Agent 10 — acceptance package (N01–N26, round 3 final)
 
+## L5 production-consumer qualification addendum (2026-12-03)
+
+Branch `agent10/l5-production-consumer-qualification`. Full matrix:
+`AGENT10_L5_AGENT11_SUBMISSION_2026-12-03.md`.
+
+- **N31:** `agent10_l5_delivery_audit` — 459 artifacts hashed, 0 dup
+  groups, 0 secret findings; PR #67 description updated.
+- **N32/N36:** `agent10_l5_production_consumers` — Agent 8 @6ce240a7
+  full pipeline (build→verify→contract→certify→bundle→acceptance→
+  gaps→decision→activate×2→rollback→tamper) on synthetic root with
+  real ledger-v5 values: all checks pass; `session_date==trade_date`
+  verified; real repo build fails closed.
+- **N33:** `agent10_l5_turnover_reconciliation` — sidecar+corroboration
+  hashes match Agent 8 manifest; 0 staged turnover conflicts; missing
+  stays unavailable.
+- **N34:** `agent10_l5_correction_impact` — 1,167 candles / 247 symbols:
+  708 geometry fixed, 0 broken, 55 with indicator deltas (research sim).
+- **N35:** `test_agent10_approval_security_l5` — 10/10 adversarial
+  approval cases vs @6ce240a7.
+- **N36 (real consumer):** `agent10_l5_agent3_consumer` — Agent 3
+  `canonical_history_consumer` @5a419d8e: ADMITTED_FOR_RESEARCH,
+  1 eligible bar emitted, 1 quarantined, PIT cutoff enforced, tamper
+  rejected, no production promotion.
+- **N38:** `agent10_l5_owner_review_package` — 1,397 records, unsigned,
+  DEFER default, sha256 `c305fab1…`.
+
 ## Round 4 + targeted-acceptance addendum (2026-12-03)
 
 Branch `agent10/final-authenticated-correction-integration`, draft PR #67.
