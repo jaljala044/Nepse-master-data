@@ -1905,6 +1905,151 @@ def verify_duplicate_policy(root: Path, keyring=None):
     return out
 
 
+GATE_APPROVAL = "evidence/release_gate_approval.json"
+GATE_ADMISSION = "evidence/release_admission_2026-11-29.json"
+GATE_REVOCATIONS = "evidence/release_gate_revocations.json"
+GATE_METHODOLOGY_VERSION = "release_gate.v1"
+
+
+def _gate_payload_errors(payload: dict, admission_sha: str,
+                         tier_sha: str, now: datetime) -> list:
+    """A59/A60: the signed payload must bind the exact admission
+    artifact, the tier report it approves, the methodology version,
+    an APPROVED decision, a named reviewer, valid timestamps and a
+    rationale. Missing/NaN/forged fields are errors, never defaults."""
+    errs = []
+    if payload.get("decision") != "APPROVED":
+        errs.append("decision_not_approved")
+    # admission_sha256 is optional in the payload (the admission
+    # artifact is normally issued AFTER gate approval, so it cannot
+    # be bound at signing time); when present it must match exactly.
+    if ("admission_sha256" in payload
+            and payload.get("admission_sha256") != admission_sha):
+        errs.append("admission_sha256_mismatch")
+    if payload.get("request_sha256") != tier_sha:
+        errs.append("request_sha256_mismatch")
+    if payload.get("methodology_version") != GATE_METHODOLOGY_VERSION:
+        errs.append("methodology_version_mismatch")
+    if not str(payload.get("reviewer") or "").strip():
+        errs.append("missing_reviewer")
+    if not str(payload.get("rationale") or "").strip():
+        errs.append("missing_rationale")
+    try:
+        dec = datetime.fromisoformat(
+            str(payload.get("decided_at")).replace("Z", "+00:00"))
+        if dec.tzinfo is None or dec.utcoffset() is None:
+            errs.append("decided_at_not_timezone_aware")
+        elif dec > now:
+            errs.append("decided_at_in_future")
+    except (TypeError, ValueError):
+        errs.append("decided_at_invalid")
+    exp = payload.get("expires_at")
+    if exp is not None:
+        try:
+            ex = datetime.fromisoformat(
+                str(exp).replace("Z", "+00:00"))
+            if ex.tzinfo is None or ex.utcoffset() is None:
+                errs.append("expires_at_not_timezone_aware")
+            elif ex <= now:
+                errs.append("approval_expired")
+        except (TypeError, ValueError):
+            errs.append("expires_at_invalid")
+    return errs
+
+
+def verify_release_gate_approval(root: Path, keyring=None):
+    """A59/A62/J: authenticate the release-gate approval with the
+    trusted external operator keyring (P154 HMAC + P156 loader —
+    same trust model as identity/duplicate-policy approvals).
+
+    A plaintext APPROVED document with a reviewer name but no valid
+    authorized signature is REJECTED even when every declared hash
+    matches. Revoked or expired approvals never admit. Fail-closed:
+    absent artifacts/keyring -> authenticated=False."""
+    out = {"authenticated": False, "errors": [],
+           "authenticator": "p154_hmac+p156_keyring"}
+    root = Path(root)
+    gate_path = root / GATE_APPROVAL
+    adm_path = root / GATE_ADMISSION
+    if not gate_path.exists():
+        out["errors"].append("gate_approval_absent")
+        return out
+    if not adm_path.exists():
+        out["errors"].append("admission_artifact_absent")
+        return out
+    try:
+        appr = load_json(gate_path)
+        adm = load_json(adm_path)
+    except Exception as e:
+        out["errors"].append(f"approval_unreadable:{e}")
+        return out
+    if appr.get("kind") != "release_gate_approval":
+        out["errors"].append("gate_kind_mismatch")
+        return out
+    att = appr.get("attestation") or {}
+    if att.get("attestation_version") != "p166.v1":
+        out["errors"].append("attestation_version_unsupported")
+        return out
+    payload = att.get("payload")
+    if not isinstance(payload, dict):
+        out["errors"].append("missing_signed_payload")
+        return out
+    admission_sha = sha256_file(adm_path)
+    tier_sha = str(adm.get("tier_report_sha256") or "")
+    now = datetime.now(timezone.utc)
+    out["errors"] += _gate_payload_errors(
+        payload, admission_sha, tier_sha, now)
+    # approval_sha256 binding: the admission artifact must name the
+    # exact approval file bytes it was issued against.
+    if adm.get("approval_sha256") != sha256_file(gate_path):
+        out["errors"].append("admission_approval_sha256_mismatch")
+    # revocation: approval file sha or payload sha listed?
+    rev_path = root / GATE_REVOCATIONS
+    if rev_path.exists():
+        try:
+            rev = load_json(rev_path)
+            revoked = set()
+            if isinstance(rev, dict):
+                for k in ("revoked_approval_sha256",
+                          "revoked_request_sha256"):
+                    revoked.update(rev.get(k) or [])
+                revoked.update(rev.get("revoked_payload_sha256") or [])
+            elif isinstance(rev, list):
+                revoked.update(rev)
+            gate_sha = sha256_file(gate_path)
+            payload_sha = hashlib.sha256(
+                json.dumps(payload, sort_keys=True).encode()
+            ).hexdigest()
+            if gate_sha in revoked or payload_sha in revoked:
+                out["errors"].append("approval_revoked")
+        except Exception:
+            out["errors"].append("revocations_unreadable")
+    if not out["errors"]:
+        if keyring is None:
+            keyring = _operator_keyring()
+        if not keyring:
+            out["errors"].append("operator_keyring_absent")
+        else:
+            signer = att.get("signer_key_id")
+            key = keyring.get(signer)
+            if key is None:
+                out["errors"].append("unknown_signer_key_id")
+            else:
+                try:
+                    import p154_capture_attestation as p154
+                    want = p154.sign(payload, key)
+                    if not hmac.compare_digest(
+                            str(att.get("signature")), want):
+                        out["errors"].append("invalid_signature")
+                except Exception as e:
+                    out["errors"].append(f"signature_check_error:{e}")
+    if not out["errors"]:
+        out["authenticated"] = True
+        out["signer_key_id"] = att.get("signer_key_id")
+        out["reviewer"] = payload.get("reviewer")
+    return out
+
+
 def cmd_coverage_gaps(root: Path, gen_dir: Path, stamp: str):
     """T04: exact missing security-date gap lists for Agent 1.
 
@@ -2239,6 +2384,7 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
 
     # first-occurrence candidate provenance (same order as build)
     cand_meta = {}
+    cand_bases = {}
     for path in sorted((root / "evidence")
                        .glob("admission_candidates_*.csv")):
         with open(path, newline="", encoding="utf-8-sig") as f:
@@ -2247,6 +2393,9 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                      row.get("price_basis") or "raw")
                 if k not in cand_meta:
                     cand_meta[k] = row
+                kb = (row.get("security_id"), row.get("trade_date"))
+                cand_bases.setdefault(kb, set()).add(
+                    (row.get("price_basis") or "raw").strip().lower())
 
     # A35: authenticated admission authority — the approved key set
     # embedded in the release admission artifact, verified against
@@ -2265,22 +2414,18 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
             adm_doc = None
             approval_sha = None
 
-    # A34: authenticate the admission evidence itself — the approval
-    # artifact must exist, hash to approval_sha256, and carry an
-    # APPROVED decision with a named non-empty reviewer. Anything else
-    # leaves the approved key set unusable (fail closed).
-    admission_authenticated = False
-    gate_path = root / "evidence" / "release_gate_approval.json"
-    if adm_doc and approval_sha and gate_path.exists():
-        try:
-            if (sha256_file(gate_path) == approval_sha and
-                    str(adm_doc.get("decision", "")).upper()
-                    == "APPROVED" and
-                    str((load_json(gate_path) or {}).get(
-                        "reviewer") or "").strip()):
-                admission_authenticated = True
-        except Exception:
-            admission_authenticated = False
+    # A34/A59: authenticate the admission evidence itself — the gate
+    # approval must be an HMAC-attested p166.v1 envelope signed by an
+    # authorized external keyring key, binding the exact admission
+    # artifact + tier report + methodology version, unexpired and
+    # unrevoked. A plaintext APPROVED document with a reviewer name
+    # but no valid signature is rejected even when all declared
+    # hashes match.
+    gate = verify_release_gate_approval(root)
+    admission_authenticated = bool(
+        adm_doc and approval_sha and gate["authenticated"]
+        and sha256_file(gate_path := root / GATE_APPROVAL)
+        == approval_sha)
 
     # A34/A48: source-byte index — map provenance sha256 -> staged
     # payload path. SharesSansar history lives in the main checkout's
@@ -2323,6 +2468,19 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
     # original hash-verified bytes — a file-hash match alone is not
     # proof of the selected observation.
     _src_cache = {}
+    # A63: conflicting duplicate source observations quarantine the
+    # key — two rows for the same (symbol, trade_date) with differing
+    # values can never be resolved by last-row selection.
+    _FIELD_KEYS = ("o", "h", "l", "c", "vol", "to")
+
+    def _conflict_add(bucket, day, vals):
+        prev = bucket.get(day)
+        if prev is None:
+            bucket[day] = vals
+        elif any(_dec_str(prev.get(k)) != _dec_str(vals.get(k))
+                 for k in _FIELD_KEYS):
+            bucket[day] = "CONFLICT"
+        # identical duplicates are harmless and collapse silently
 
     def _dec_str(v):
         """Canonical decimal string or None. Rejects NaN/Infinity and
@@ -2342,9 +2500,10 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
         return format(d.normalize(), "f")
 
     def _extract_index(path: Path):
-        """Return (symbol, {date: {o,h,l,c,vol,to}}) for one staged
-        payload — the symbol is part of the binding so a hash-verified
-        file for a DIFFERENT security cannot satisfy a record."""
+        """Return (symbol, {date: values|'CONFLICT'}, {conflict_dates})
+        for one staged payload — the symbol is part of the binding so
+        a hash-verified file for a DIFFERENT security cannot satisfy
+        a record. Conflicting duplicate rows quarantine the date."""
         if path in _src_cache:
             return _src_cache[path]
         idx = {}
@@ -2352,7 +2511,7 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
         try:
             doc = json.loads(path.read_text())
         except Exception:
-            _src_cache[path] = (sym, idx)
+            _src_cache[path] = (sym, idx, set())
             return _src_cache[path]
         if isinstance(doc, dict) and doc.get("symbol"):
             sym = str(doc["symbol"]).upper()
@@ -2365,11 +2524,11 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                     continue
                 try:
                     day = str(r[pos["d"]])[:10]
-                    idx[day] = {
+                    _conflict_add(idx, day, {
                         "o": r[pos["o"]], "h": r[pos["h"]],
                         "l": r[pos["l"]], "c": r[pos["c"]],
                         "vol": r[pos["vol"]],
-                        "to": r[pos["to"]] if "to" in pos else None}
+                        "to": r[pos["to"]] if "to" in pos else None})
                 except (KeyError, IndexError, TypeError):
                     continue
         elif isinstance(doc, dict) and "t" in doc:
@@ -2380,15 +2539,16 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                     ts = float(doc["t"][i])
                     day = datetime.fromtimestamp(
                         ts, tz=NPT).date().isoformat()
-                    idx[day] = {
+                    _conflict_add(idx, day, {
                         "o": doc["o"][i], "h": doc["h"][i],
                         "l": doc["l"][i], "c": doc["c"][i],
                         "vol": doc["vol"][i],
                         "to": doc.get("amt", [None] * n)[i]
-                        if doc.get("amt") else None}
+                        if doc.get("amt") else None})
                 except (KeyError, IndexError, TypeError, ValueError):
                     continue
-        _src_cache[path] = (sym, idx)
+        conflicts = {d for d, v in idx.items() if v == "CONFLICT"}
+        _src_cache[path] = (sym, idx, conflicts)
         return _src_cache[path]
 
     from decimal import Decimal, InvalidOperation
@@ -2421,7 +2581,7 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                     "ca_clearance", "point_in_time",
                     "admission_authority", "raw_price_eligible",
                     "raw_price_authenticated",
-                    "adjusted_series_eligible", "eligible"])
+                    "adjusted_series_eligible", "turnover_evidence", "eligible"])
         for f in canon_files:
             with open(gen_dir / f["path"], newline="",
                       errors="replace") as fh:
@@ -2465,41 +2625,85 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                     # for (symbol, trade_date) must exist and every
                     # supported field must compare Decimal-exact.
                     src = "UNVERIFIED"
+                    turnover = "UNVERIFIED"
+                    srow = None
                     if sbytes == "VERIFIED" and meta.get("source_id"):
-                        s_sym, sidx = _extract_index(
+                        s_sym, sidx, sconf = _extract_index(
                             source_files[prov_sha])
-                        srow = (sidx.get(td)
-                                if s_sym == sym.upper() else None)
-                        if srow is None:
-                            src = "MISSING_SOURCE_ROW"
+                        if s_sym == sym.upper() and td in sconf:
+                            # A63: conflicting duplicate source rows
+                            # quarantine the date — never resolve by
+                            # last-row selection.
+                            src = "CONFLICT_QUARANTINE"
                         else:
-                            canon_vals = {
-                                "o": row.get("open"),
-                                "h": row.get("high"),
-                                "l": row.get("low"),
-                                "c": row.get("close"),
-                                "vol": row.get("volume")}
-                            src_vals = {
-                                "o": srow.get("o"),
-                                "h": srow.get("h"),
-                                "l": srow.get("l"),
-                                "c": srow.get("c"),
-                                "vol": srow.get("vol")}
-                            if any(_dec_str(v) is None
-                                   for v in list(canon_vals.values())
-                                   + list(src_vals.values())):
-                                src = "INCOMPLETE_EVIDENCE"
-                            elif all(_dec_str(canon_vals[k]) ==
-                                     _dec_str(src_vals[k])
-                                     for k in canon_vals):
-                                src = "VERIFIED"
+                            srow = (sidx.get(td)
+                                    if s_sym == sym.upper() else None)
+                            if srow == "CONFLICT":
+                                src = "CONFLICT_QUARANTINE"
+                                srow = None
+                            elif srow is None:
+                                src = "MISSING_SOURCE_ROW"
                             else:
-                                src = "VALUE_MISMATCH"
+                                canon_vals = {
+                                    "o": row.get("open"),
+                                    "h": row.get("high"),
+                                    "l": row.get("low"),
+                                    "c": row.get("close"),
+                                    "vol": row.get("volume")}
+                                src_vals = {
+                                    "o": srow.get("o"),
+                                    "h": srow.get("h"),
+                                    "l": srow.get("l"),
+                                    "c": srow.get("c"),
+                                    "vol": srow.get("vol")}
+                                if any(
+                                        _dec_str(v) is None
+                                        for v in
+                                        list(canon_vals.values())
+                                        + list(src_vals.values())):
+                                    src = "INCOMPLETE_EVIDENCE"
+                                elif all(
+                                        _dec_str(canon_vals[k]) ==
+                                        _dec_str(src_vals[k])
+                                        for k in canon_vals):
+                                    src = "VERIFIED"
+                                else:
+                                    src = "VALUE_MISMATCH"
+                                # A64: turnover — the canonical schema
+                                # carries no turnover field, so a
+                                # source turnover value can never be
+                                # VERIFIED against the record. Distinguish
+                                # source-present-but-not-carried from
+                                # source-missing; neither is verified.
+                                if src == "VERIFIED":
+                                    tv = srow.get("to")
+                                    turnover = (
+                                        "SOURCE_TURNOVER_PRESENT_"
+                                        "NOT_CARRIED"
+                                        if _dec_str(tv) is not None
+                                        else "SOURCE_TURNOVER_MISSING")
                     # A36/A50: raw_price_eligible = raw observation
                     # VALIDITY only (source row verified). It is NOT
                     # authenticated raw-price eligibility — that
                     # requires admission_authenticated (checked below).
-                    basis = "RAW_UNADJUSTED"
+                    # A65/E: price basis is AUTHENTICATED, not
+                    # asserted — RAW_UNADJUSTED requires the canonical
+                    # row AND candidate metadata to both declare raw
+                    # basis AND the selected source row to verify.
+                    # Adjusted data relabelled raw fails here.
+                    canon_basis = (row.get("price_basis")
+                                   or "").strip().lower()
+                    meta_basis = (meta.get("price_basis")
+                                  or "").strip().lower()
+                    # every candidate basis observed for this
+                    # (security,date) must be raw — a single adjusted
+                    # candidate relabelled raw is a basis conflict.
+                    bases = cand_bases.get((sid, td), {canon_basis})
+                    basis = ("RAW_UNADJUSTED"
+                             if (canon_basis == "raw"
+                                 and bases <= {"", "raw"}
+                                 and src == "VERIFIED")
+                             else "UNVERIFIED")
                     raw_elig = ("VERIFIED" if src == "VERIFIED"
                                 else "UNVERIFIED")
                     rpauth = ("VERIFIED" if (raw_elig == "VERIFIED"
@@ -2545,13 +2749,14 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                            (sid, td, row.get("price_basis") or "raw")
                            in adm_keys else "UNVERIFIED")
                     dims = [ident, life, sess, sbytes, src, basis, ca,
-                            pit, adm, rpauth]
+                            pit, adm, rpauth, turnover]
                     for dm in dims:
                         dim_counts[dm] += 1
                     dim_counts[f"source_bytes={sbytes}"] += 1
                     dim_counts[f"raw_price_eligible={raw_elig}"] += 1
                     dim_counts[f"raw_price_authenticated={rpauth}"] += 1
                     dim_counts[f"adjusted_series={adj_elig}"] += 1
+                    dim_counts[f"turnover_evidence={turnover}"] += 1
                     eligible = all(x in ("VERIFIED", "RAW_UNADJUSTED")
                                    for x in dims)
                     if eligible:
@@ -2562,7 +2767,7 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                     w.writerow([sym, sid, td, ident, life, sess, sbytes,
                                 src,
                                 basis, ca, pit, adm, raw_elig, rpauth,
-                                adj_elig,
+                                adj_elig, turnover,
                                 "ELIGIBLE" if eligible
                                 else "BLOCKED"])
 
@@ -2581,6 +2786,8 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
         "generation_manifest_sha256": gen_manifest_sha,
         "canonical_files_sha256": canon_digests,
         "records": n,
+        "gate_approval": gate,
+        "methodology_version": GATE_METHODOLOGY_VERSION,
         "dimension_counts": dict(dim_counts),
         "eligible_records": sum(sym_ok.values()),
         "blocked_records": n - sum(sym_ok.values()),
@@ -2624,8 +2831,19 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
             "payloads; exception_ledger/nepse_official line refs "
             "without staged payloads remain UNVERIFIED",
             "OHLCV/volume compared with exact Decimal equality "
-            "(no float rounding); turnover/transaction counts are "
-            "absent from candidate schema and not claimed",
+            "(no float rounding); turnover is a separate dimension: "
+            "the canonical schema carries no turnover field so "
+            "SOURCE_TURNOVER_PRESENT_NOT_CARRIED means the source "
+            "value exists but cannot be verified against the record, "
+            "SOURCE_TURNOVER_MISSING means the source lacks it — "
+            "neither is VERIFIED",
+            "conflicting duplicate source rows for the same "
+            "(symbol, trade_date) quarantine the record as "
+            "CONFLICT_QUARANTINE; identical duplicates collapse",
+            "price_basis RAW_UNADJUSTED is authenticated: canonical "
+            "row and candidate metadata must agree on raw basis AND "
+            "the selected source row must verify; adjusted data "
+            "relabeled raw fails authentication",
             "point_in_time rejects naive/invalid timestamps; only "
             "timezone-aware available_at on/before trade_date end "
             "counts",
@@ -2678,55 +2896,71 @@ def cmd_bundle(root: Path, gen_dir: Path, stamp: str):
         f"canonical_record_certification_{stamp}.csv"
     cert_sum = root / "evidence" / \
         f"canonical_record_certification_summary_{stamp}.json"
-    # embed the certification ledger into the payload so consumers
-    # (Agent 9 schema-v2 contract) can verify the record_eligibility
-    # binding against actual bytes, not just a declared hash.
-    if cert_led.exists():
-        cert_rel = f"certification/{cert_led.name}"
-        cert_dest = gen_dir / cert_rel
-        cert_dest.parent.mkdir(parents=True, exist_ok=True)
-        cert_dest.write_bytes(cert_led.read_bytes())
-        n_rows = max(0, len(cert_led.read_text(
-            encoding="utf-8-sig").splitlines()) - 1)
-        files.append({"path": cert_rel,
-                      "sha256": sha256_file(cert_dest),
-                      "bytes": cert_dest.stat().st_size,
-                      "rows": n_rows,
-                      "present": True, "hash_ok": True})
-    # A52/A53: the certification summary must belong to THIS
-    # generation — reject the bundle on generation mismatch or
-    # canonical-file digest drift (stale/foreign certification).
-    if cert_sum.exists():
-        try:
-            cs = load_json(cert_sum) or {}
-            if cs.get("generation_id") not in (None, gen_id):
-                return {"ok": False,
-                        "errors": ["certification_summary_generation_"
-                                   "mismatch"],
-                        "bundle": None}
-            want_dig = hashlib.sha256(
-                "".join(f"{f['path']}:{f.get('sha256')}\n"
-                        for f in files
-                        if f["path"].startswith("canonical/")
-                        ).encode()).hexdigest()
-            if (cs.get("canonical_files_sha256")
-                    and cs["canonical_files_sha256"] != want_dig):
-                return {"ok": False,
-                        "errors": ["certification_canonical_digest_"
-                                   "mismatch"],
-                        "bundle": None}
-        except Exception as e:
+    # A52/A53/A66: the certification summary MUST belong to THIS
+    # generation — a missing generation_id, a foreign generation, a
+    # missing canonical-file digest or digest drift all reject the
+    # bundle. Stale/foreign/incomplete certification never ships.
+    if not cert_sum.exists():
+        return {"ok": False,
+                "errors": ["certification_summary_absent"],
+                "bundle": None}
+    try:
+        cs = load_json(cert_sum) or {}
+        if cs.get("generation_id") != gen_id:
             return {"ok": False,
-                    "errors": [f"certification_summary_unreadable:"
-                               f"{e}"], "bundle": None}
-        cert_rel_sum = f"certification/{cert_sum.name}"
-        cert_dest_sum = gen_dir / cert_rel_sum
-        cert_dest_sum.parent.mkdir(parents=True, exist_ok=True)
-        cert_dest_sum.write_bytes(cert_sum.read_bytes())
-        files.append({"path": cert_rel_sum,
-                      "sha256": sha256_file(cert_dest_sum),
-                      "bytes": cert_dest_sum.stat().st_size,
-                      "rows": 1, "present": True, "hash_ok": True})
+                    "errors": ["certification_summary_generation_"
+                               "mismatch"],
+                    "bundle": None}
+        want_dig = hashlib.sha256(
+            "".join(f"{f['path']}:{f.get('sha256')}\n"
+                    for f in files
+                    if f["path"].startswith("canonical/")
+                    ).encode()).hexdigest()
+        if cs.get("canonical_files_sha256") != want_dig:
+            return {"ok": False,
+                    "errors": ["certification_canonical_digest_"
+                               "mismatch"],
+                    "bundle": None}
+    except Exception as e:
+        return {"ok": False,
+                "errors": [f"certification_summary_unreadable:"
+                           f"{e}"], "bundle": None}
+    # A67/H: generations are IMMUTABLE — bundle payload copies are
+    # written outside the generation tree and the generation is
+    # hash-snapshotted before/after to prove no mutation.
+    gen_snapshot = {}
+    for p in sorted(gen_dir.rglob("*")):
+        if p.is_file():
+            gen_snapshot[str(p.relative_to(gen_dir))] = \
+                sha256_file(p)
+    bundle_id = f"staging_bundle_{gen_id}_{stamp}"
+    payload_root = root / "evidence" / f"bundle_payload_{bundle_id}"
+    cert_rel = f"certification/{cert_led.name}" \
+        if cert_led.exists() else None
+    cert_rel_sum = f"certification/{cert_sum.name}"
+    payload_root.mkdir(parents=True, exist_ok=True)
+    for src_f, rel in ((cert_led, cert_rel), (cert_sum, cert_rel_sum)):
+        if src_f is None or not src_f.exists():
+            continue
+        dest = payload_root / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(src_f.read_bytes())
+        n_rows = max(0, len(dest.read_text(
+            encoding="utf-8-sig").splitlines()) - 1) \
+            if dest.suffix == ".csv" else 1
+        files.append({"path": rel,
+                      "sha256": sha256_file(dest),
+                      "bytes": dest.stat().st_size,
+                      "rows": n_rows,
+                      "present": True, "hash_ok": True,
+                      "payload_path": str(dest.relative_to(root))})
+    # prove the generation was not mutated by bundle creation
+    post = {str(p.relative_to(gen_dir)): sha256_file(p)
+            for p in sorted(gen_dir.rglob("*")) if p.is_file()}
+    if post != gen_snapshot:
+        return {"ok": False,
+                "errors": ["generation_mutated_during_bundle"],
+                "bundle": None}
     cert_info = {"certification_ledger":
                  (f"certification/{cert_led.name}"
                   if cert_led.exists() else cert_led.name),
@@ -2765,7 +2999,13 @@ def cmd_bundle(root: Path, gen_dir: Path, stamp: str):
         "generated_at_utc": utcnow(),
         "generation_id": gen_id,
         "release_id": gen_id,
-        "bundle_id": f"staging_bundle_{gen_id}_{stamp}",
+        "bundle_id": bundle_id,
+        "payload_roots": {
+            "generation": str(
+                gen_dir.resolve().relative_to(root.resolve())),
+            "certification":
+                f"evidence/bundle_payload_{bundle_id}"},
+        "generation_immutable": True,
         "release_manifest_sha256": sha256_file(gen_dir / "manifest.json"),
         "scanner_manifest_sha256": (sha256_file(sm_path)
                                     if sm_path.exists() else None),

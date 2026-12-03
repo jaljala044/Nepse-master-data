@@ -1,5 +1,14 @@
 {
  "dependencies": {
+  "agent10_anomaly_filter": {
+   "acceptance_status": "informational",
+   "artifact_path": "evidence/agent3_pr545_gate_files_manifest.json",
+   "artifact_sha256": "eb236249964c80f9d3b833b545a52fe8de9285f20c9376e547c42b97fba523cc",
+   "head_sha": "5ad5c2f75cbed4d16b9c92031e546b3f61be8567",
+   "note": "agent10/anomaly-session-filter-acceptance latest head observed; no release-blocking artifact",
+   "pull_request": null,
+   "required": false
+  },
   "pr35_purge_2011_2014": {
    "acceptance_status": "delivered",
    "artifact_path": "tools/pre2015_window_gate.py",
@@ -74,10 +83,10 @@
   },
   "pr42_regime_engine_v2": {
    "acceptance_status": "delivered",
-   "artifact_path": "evidence/agent6_market_regime_engine_summary_v2_2026-12-01.json",
-   "artifact_sha256": "8cf4efd56940d760b5b8a24090ab4c95ecbc1059c7c05b382930abf7ef59bd2d",
-   "head_sha": "79cdc59e328e13e14459ce72877075fbc771a7c0",
-   "note": "research-only market-risk evidence; index-level only, no stock-level promotion",
+   "artifact_path": "evidence/agent6_market_regime_engine_summary_v3_2026-12-01.json",
+   "artifact_sha256": "aacd40a2dbbfd3b970195050663fda98c1c2e50078f24ec7e6b1edf81961fe93",
+   "head_sha": "96265d39e1b5f0f2638eab070183739697d2b453",
+   "note": "v3 intelligence suite + calendar_decision_proposals; index-level only, no stock-level promotion",
    "pull_request": 54,
    "required": false
   },
@@ -133,6 +142,15 @@
    "pull_request": 47,
    "required": false
   },
+  "pr48_c16_c58_matrix": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p_agent4_c16_c58_matrix_2026-12-02.json",
+   "artifact_sha256": "15ed5a51a2a4e0b255d6a325619f2ae7302b547d99e8a26b334801b50463f684",
+   "head_sha": "52e02cb6f680455f2512b960ed0b0c29536b148f",
+   "note": "",
+   "pull_request": 48,
+   "required": false
+  },
   "pr48_ca_backward_adjustment": {
    "acceptance_status": "delivered",
    "artifact_path": "tools/p_agent4_backward_adjustment.py",
@@ -142,12 +160,21 @@
    "pull_request": 48,
    "required": false
   },
+  "pr48_clearance_v4": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p_agent4_field_correction_clearance_v4_2026-12-02.json",
+   "artifact_sha256": "9cfe37b804757fab9824c0223ec4aa53f7a20f075f0f0d9a64f86307b6e99584",
+   "head_sha": "52e02cb6f680455f2512b960ed0b0c29536b148f",
+   "note": "latest dispositions; input hashes enforced; supersedes v1/v2/v3",
+   "pull_request": 48,
+   "required": false
+  },
   "pr48_field_clearance_v2": {
    "acceptance_status": "delivered",
-   "artifact_path": "evidence/p_agent4_field_correction_clearance_v2_2026-12-02.json",
-   "artifact_sha256": "eaa55a1fa664195fc5201b5917a5a15d3855be7c847e5d06d09319bae0b32ffd",
-   "head_sha": "361e23a0f163f8c42905c202de2673a93e47412f",
-   "note": "revised 8,141-field dispositions; input hashes enforced; supersedes v1",
+   "artifact_path": "evidence/p_agent4_field_correction_clearance_v4_2026-12-02.json",
+   "artifact_sha256": "9cfe37b804757fab9824c0223ec4aa53f7a20f075f0f0d9a64f86307b6e99584",
+   "head_sha": "52e02cb6f680455f2512b960ed0b0c29536b148f",
+   "note": "SUPERSEDED by v4 @52e02cb6: 8,141 = 6,589 NO_CA_COVERAGE + 1,540 CA_EVENT_WINDOW_UNVERIFIED + 12 RAW_COMPARABLE; v2's 21 RAW_COMPARABLE not auto-cleared; 222 restrictions preserved; 0 authenticated CA events",
    "pull_request": 48,
    "required": false
   },
@@ -155,8 +182,17 @@
    "acceptance_status": "delivered",
    "artifact_path": "evidence/p_agent4_june26_inputs/p318_june26_record_decisions_a1_673045ad.json",
    "artifact_sha256": "7cc259d333ce1bd0f1ee0d0de154d457f2972b1114e0f27f001325688b8a65aa",
-   "head_sha": "361e23a0f163f8c42905c202de2673a93e47412f",
+   "head_sha": "52e02cb6f680455f2512b960ed0b0c29536b148f",
    "note": "Agent-1 P318 June-26 record decisions vendored via Agent-4; sha256 verified = 7cc259d3...65aa",
+   "pull_request": 48,
+   "required": false
+  },
+  "pr48_p158_archive": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p_agent4_p158_archive_handoff_2026-12-02.json",
+   "artifact_sha256": "a5028b01b264be9b302df55aafb2f63ebd78fa99d1075e8294f38da382983350",
+   "head_sha": "52e02cb6f680455f2512b960ed0b0c29536b148f",
+   "note": "P158 financial-document archive handoff + pilot + index",
    "pull_request": 48,
    "required": false
   },
@@ -199,9 +235,9 @@
   "pr50_agent7_chronology_reconstruction": {
    "acceptance_status": "delivered",
    "artifact_path": "evidence/t13_security_eligibility_ledger.csv.gz",
-   "artifact_sha256": "4faebe9c9a5a9e7899cb13109b6dce19b5316bd83a34745d7be197c85d324c40",
-   "head_sha": "2aad42866c5258258de834bdbcf7f8677ffdbca7",
-   "note": "head refreshed 2026-12-02r: strict per-security ledger 60,647 rows; 70,886 candidates = 58,779 VERIFIED_OC + 1,813 OC_MISMATCH + 24 NO_REFERENCE + 10,270 pair-restricted; June-26 join 0 contradictions; promotion pending review",
+   "artifact_sha256": "75f6fb78521fdd5185591655680ea6e782ef2250f630d05170636387ad90cb36",
+   "head_sha": "ac8283913e8411487f7606f1cc3431bbdb199a99",
+   "note": "head refreshed: strict per-security ledger + T17 candles (176 files, manifest-pinned, outside this repo); 70,886 dispositions reconciled: 58,779 VERIFIED_OC + 1,813 OC_MISMATCH + 24 NO_REFERENCE + 10,270 pair-restricted; 31 pair-integrity dates explained (pair-level vs security-level rows); final_acceptance_r52_r61 READY_FOR_INDEPENDENT_REVIEW",
    "pull_request": 50,
    "required": false
   },
@@ -220,6 +256,24 @@
    "artifact_sha256": "7f45fe084ef34962bdf6bd0d12ae7872a67075fabcd26b94b65d6db6e61ce4e4",
    "head_sha": "323b7ddebcd5d5e9ee29bfc4a4b16624f6923629",
    "note": "per-date chronology classification v2 (208 rows); VERIFIED_TIMESTAMP pairs await independent review",
+   "pull_request": 50,
+   "required": false
+  },
+  "pr50_final_acceptance_r52_r61": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/final_acceptance_r52_r61.json",
+   "artifact_sha256": "fadd5c8612cfb3847f81356c88c0e19bb4c691fdb75df2e9dc7792a1ae9a80ae",
+   "head_sha": "ac8283913e8411487f7606f1cc3431bbdb199a99",
+   "note": "resolution matrix R52-R61 + SMC A-F; 255/255 rejection checks; consumers INTEGRATION_PASS/PARTIAL",
+   "pull_request": 50,
+   "required": false
+  },
+  "pr50_t17_manifest": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/t17_intraday_manifest.json",
+   "artifact_sha256": "fc521fccf8f4e5dbcc898ee00732d5e275b23d194772ba033745fd20a4e30205",
+   "head_sha": "ac8283913e8411487f7606f1cc3431bbdb199a99",
+   "note": "T17 candle manifest pin; candle bytes live in Agent-7 repo (64MB), not vendored",
    "pull_request": 50,
    "required": false
   },
@@ -252,10 +306,19 @@
   },
   "pr55_agent1_continuous_ingest": {
    "acceptance_status": "delivered",
-   "artifact_path": "tools/continuous_ingest.py",
-   "artifact_sha256": "3fd7fcbdf41ccf1ff99ba6ca1f696e5789513ef7f44b50c5e9d84c95fa049f20",
-   "head_sha": "40397bd6f61fd2b6eb43bf210f85607452323dd6",
-   "note": "P319-P321 continuous market-data ingestion producer; versioned acquisition output; research-staging adapter required",
+   "artifact_path": "evidence/p322_reproducibility_handoff_2026-12-02.json",
+   "artifact_sha256": "3bb9ad943dd248fd482690a11de6a17ecea3c10b75dc31edd28cc01e25aa847e",
+   "head_sha": "6e3ec5ea96b02b2adf6819bc025ea23af5e89267",
+   "note": "head refreshed: P322 handoff + calendar certification; Nov29-Dec2 NOT_IN_CALENDAR/MISSING_EVIDENCE restrictions preserved pending calendar-owner certification",
+   "pull_request": 55,
+   "required": false
+  },
+  "pr55_p322_calendar": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p322_calendar_certification_2026-12-02.json",
+   "artifact_sha256": "e7a0d3f9a7a4e45d152bd7a72c3b99b2e27e5bef060e596b8f03acb88fa9ae33",
+   "head_sha": "6e3ec5ea96b02b2adf6819bc025ea23af5e89267",
+   "note": "per-date calendar evidence; observed activity != certified session; AWAITING_CALENDAR_OWNER_CERTIFICATION",
    "pull_request": 55,
    "required": false
   },
@@ -272,9 +335,18 @@
    "acceptance_status": "informational",
    "artifact_path": "evidence/agent3_pr545_gate_files_manifest.json",
    "artifact_sha256": "eb236249964c80f9d3b833b545a52fe8de9285f20c9376e547c42b97fba523cc",
-   "head_sha": "05d0058cb5f105dcece92248a7fd9fddb3b5eff1",
+   "head_sha": "336fcff47f3a0abed3f53fa0269b39cf11f5e983",
    "note": "Agent-2 V31-V43 acceptance progress; valuation producer auth",
    "pull_request": 542,
+   "required": false
+  },
+  "scanner_pro_pr545_agent3": {
+   "acceptance_status": "delivered_unmerged",
+   "artifact_path": "evidence/agent3_pr545_gate_files_manifest.json",
+   "artifact_sha256": "eb236249964c80f9d3b833b545a52fe8de9285f20c9376e547c42b97fba523cc",
+   "head_sha": "b9c93a73bdfedf47cc2743327fe01d1f0be1aecd",
+   "note": "backtest v3 reconciled order-level ledger @b9c93a73",
+   "pull_request": 545,
    "required": false
   },
   "scanner_pro_pr545_backtest_engine": {
@@ -290,8 +362,8 @@
    "acceptance_status": "delivered_unmerged",
    "artifact_path": "evidence/agent3_pr545_gate_files_manifest.json",
    "artifact_sha256": "eb236249964c80f9d3b833b545a52fe8de9285f20c9376e547c42b97fba523cc",
-   "head_sha": "bda0c10d4049e732f5727036d5b9024f5520356d",
-   "note": "staging_release_refresh v2: generation pointer + views + digests + --verify-db + transactional rollback; executed INTEGRATION_PASS on rel-2026-12-02n bundle",
+   "head_sha": "73dbba6eea1ef41ebf81394e62dbb984a73cc31a",
+   "note": "v3 @73dbba6e: producer-digest recompute, typed schema, view/state integrity, digest-bound idempotency, readback gate, atomic checkpoints; executed INTEGRATION_PASS on rel-2026-12-02n bundle r/s",
    "pull_request": 546,
    "required": false
   },
@@ -299,7 +371,7 @@
    "acceptance_status": "informational",
    "artifact_path": "evidence/agent3_pr545_gate_files_manifest.json",
    "artifact_sha256": "eb236249964c80f9d3b833b545a52fe8de9285f20c9376e547c42b97fba523cc",
-   "head_sha": "8e1b5fd0ed923ae760d884a25bbabe2db34e11fe",
+   "head_sha": "b6b6e5d7519792008d227d5edf4e7eab5f2c7f7a",
    "note": "Agent-2 timing/identity/tamper authentication V44-V51,V53",
    "pull_request": 547,
    "required": false
@@ -308,13 +380,13 @@
    "acceptance_status": "informational",
    "artifact_path": "evidence/agent3_pr545_gate_files_manifest.json",
    "artifact_sha256": "eb236249964c80f9d3b833b545a52fe8de9285f20c9376e547c42b97fba523cc",
-   "head_sha": "55cdcc9adcfca239208430c264c0aac92c35c02b",
+   "head_sha": "9885fcdd0638c9741d55040372708d754d8f04fb",
    "note": "Agent-11 QA acceptance tracking; exact-head CI recorded",
    "pull_request": 549,
    "required": false
   }
  },
- "generated_at_utc": "2026-12-02T00:00:00+00:00",
+ "generated_at_utc": "2026-12-03T00:00:00+00:00",
  "kind": "release_dependency_registry",
  "note": "Exact-SHA dependency bindings for canonical release engine. status: delivered=open PR artifact verified by hash; accepted=independently merged/reviewed (none yet); blocked=required but unavailable. Delivered != accepted. artifact_path present in tree => bytes hash-verified at build; absent => remote-pinned SHA only (delivered, not accepted).",
  "registry_note": "updated 2026-12-02o: pr46->673045ad (P318), pr48->bb9b97c9, pr50->d2536fd7; pr53 added. All delivered, none independently accepted.",

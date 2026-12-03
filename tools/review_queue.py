@@ -105,6 +105,242 @@ def iter_identity_requests():
             yield r, rel
 
 
+# ------------------------------------------------------------------
+# T02: real evidence-byte resolution
+# ------------------------------------------------------------------
+WS = ROOT.parent  # workspace root containing all agent checkouts
+EVIDENCE_INDEX = ROOT / "evidence" / "review_evidence_index.json"
+INDEX_ROOTS = [
+    ROOT / "evidence",
+    WS / "Nepse-master-data" / "evidence" / "captures",
+    WS / "nepse-elite-ai-scanner-pro" / "data" / "evidence" / "raw",
+]
+INDEX_MAX_BYTES = 64 * 1024 * 1024
+
+
+def _iter_index_files():
+    for base in INDEX_ROOTS:
+        if not base.is_dir():
+            continue
+        for p in base.rglob("*"):
+            if not p.is_file() or p == EVIDENCE_INDEX:
+                continue
+            try:
+                if p.stat().st_size > INDEX_MAX_BYTES:
+                    continue
+            except OSError:
+                continue
+            yield p
+
+
+def build_evidence_index(reindex: bool = False) -> dict:
+    """sha256 -> [workspace-relative paths] over every accessible
+    evidence byte store. Cached; --reindex forces a rebuild. Missing
+    stores simply contribute nothing (fail-safe: unresolved evidence
+    is reported missing, never assumed)."""
+    if EVIDENCE_INDEX.exists() and not reindex:
+        try:
+            return json.loads(EVIDENCE_INDEX.read_text())
+        except Exception:
+            pass
+    idx = {}
+    for p in _iter_index_files():
+        try:
+            rel = str(p.relative_to(WS))
+        except ValueError:
+            rel = str(p)
+        try:
+            h = _sha256_file(p)
+        except OSError:
+            continue
+        idx.setdefault(h, []).append(rel)
+    doc = {"kind": "review_evidence_index",
+           "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+           "roots": [str(r.relative_to(WS)) if r.is_relative_to(WS)
+                     else str(r) for r in INDEX_ROOTS],
+           "sha256_to_paths": idx}
+    EVIDENCE_INDEX.write_text(json.dumps(doc, indent=0,
+                                         sort_keys=True) + "\n")
+    return doc
+
+
+def evidence_index_map() -> dict:
+    return build_evidence_index().get("sha256_to_paths", {})
+
+
+def request_evidence_status(request: dict, idx: dict) -> dict:
+    """Resolve every declared evidence hash to actual bytes.
+    Returns per-entry status; a declared sha256 with no accessible
+    bytes is MISSING — never treated as verified."""
+    entries = []
+    all_ok = True
+    for i, e in enumerate(request.get("evidence") or []):
+        sha = e.get("sha256") or e.get("document_sha256")
+        paths = idx.get(sha, []) if sha else []
+        # independently reproduce: re-hash the resolved file(s)
+        verified = []
+        for rel in paths:
+            fp = WS / rel
+            try:
+                if _sha256_file(fp) == sha:
+                    verified.append(rel)
+            except OSError:
+                pass
+        ok = bool(sha) and bool(verified)
+        all_ok = all_ok and ok
+        entries.append({
+            "index": i, "declared_sha256": sha,
+            "source": e.get("source") or e.get("document_type"),
+            "status": "VERIFIED_BYTES" if ok else "MISSING_BYTES",
+            "resolved_paths": verified,
+            "excerpt": e.get("excerpt"),
+            "page": e.get("page"),
+            "document_date": e.get("document_date"),
+        })
+    return {"entries": entries, "all_verified": all_ok}
+
+
+def _master_symbols() -> set:
+    import csv as _csv
+    out = set()
+    for cand in (ROOT / "evidence").glob("security_master*.csv"):
+        with open(cand, newline="", encoding="utf-8-sig") as fh:
+            for r in _csv.DictReader(fh):
+                if r.get("symbol"):
+                    out.add(r["symbol"])
+    return out
+
+
+def _request_flags(request: dict, idx: dict, master_syms: set) -> dict:
+    """Full per-request verification -> category + flags."""
+    rk = request.get("record_key") or {}
+    ev = request_evidence_status(request, idx)
+    flags = []
+    blob = json.dumps(request.get("proposed_value") or {},
+                      sort_keys=True).lower() + " " + str(
+        request.get("event_semantics") or "").lower()
+    ca_terms = ("split", "dividend", "bonus share", "right issue",
+                "right_share", "corporate action")
+    # chronology is UNRESOLVED only when the request itself signals a
+    # contested ordering/entity succession — a plain listing-date or
+    # ISIN-binding proposal is not a chronology conflict.
+    chrono_signals = (("merger", "successor", "predecessor",
+                       "chronolog")
+                      if (request.get("counterparty")
+                          or request.get("restrictions"))
+                      else ("merger", "successor", "predecessor"))
+    unresolved_ca = any(t in blob for t in ca_terms)
+    unresolved_chrono = any(t in blob for t in chrono_signals)
+    integrity = request.get("_integrity_errors") or []
+    if integrity:
+        flags.append("CONFLICTING_EVIDENCE")
+    if not ev["all_verified"]:
+        flags.append("MISSING_SOURCE_BYTES")
+    sid = rk.get("security_id")
+    sym = rk.get("symbol")
+    if not sid or (sym and master_syms and sym not in master_syms):
+        flags.append("UNRESOLVED_IDENTITY")
+    if unresolved_ca:
+        flags.append("UNRESOLVED_CORPORATE_ACTION")
+    if unresolved_chrono:
+        flags.append("UNRESOLVED_CHRONOLOGY")
+    # precedence: conflicts > missing bytes > identity > CA > chrono
+    order = ["CONFLICTING_EVIDENCE", "MISSING_SOURCE_BYTES",
+             "UNRESOLVED_IDENTITY", "UNRESOLVED_CORPORATE_ACTION",
+             "UNRESOLVED_CHRONOLOGY"]
+    cat = next((c for c in order if c in flags), "REVIEW_READY")
+    return {"category": cat, "flags": flags, "evidence": ev,
+            "record_key": rk}
+
+
+def cmd_packages(args) -> int:
+    """T02: categorize all 149 outstanding requests with REAL
+    evidence-byte verification and emit at most ten genuinely
+    review-ready packages. REVIEW_READY requires every declared
+    evidence hash to resolve to accessible bytes that reproduce the
+    hash — a sha256 field alone is not evidence."""
+    idx = evidence_index_map()
+    master_syms = _master_symbols()
+    results = {}
+    packages = []
+    n_policy = 0
+    for req, rel in iter_identity_requests():
+        rid = req.get("request_id")
+        info = _request_flags(req, idx, master_syms)
+        results[rid] = {"category": info["category"],
+                        "flags": info["flags"],
+                        "source_file": rel,
+                        "evidence": info["evidence"]["entries"]}
+        if info["category"] == "REVIEW_READY" and len(packages) < 10:
+            rk = info["record_key"]
+            orig = _original_value(ROOT, req)
+            orig_val = None
+            if orig:
+                fld = rk.get("field") or ""
+                orig_val = orig.get(fld) or orig
+            packages.append({
+                "request_id": rid,
+                "symbol": rk.get("symbol"),
+                "security_id": rk.get("security_id"),
+                "field": rk.get("field"),
+                "event_semantics": req.get("event_semantics"),
+                "original_value": orig_val,
+                "proposed_value": req.get("proposed_value"),
+                "source_evidence": info["evidence"]["entries"],
+                "verified_artifact_hashes": [
+                    e["declared_sha256"] for e in
+                    info["evidence"]["entries"]],
+                "restrictions": req.get("restrictions") or [],
+                "recommended_decision": "DEFER",
+                "recommendation_rationale": (
+                    "evidence bytes verified but proposed value "
+                    "requires human confirmation against the source "
+                    "document content; DEFER is the safe default "
+                    "until a reviewer inspects the resolved bytes"),
+                "expected_downstream_impact": (
+                    "APPROVE would admit this identity/lifecycle "
+                    "correction into the authenticated key set; "
+                    "REJECT/DEFER leaves the record blocked"),
+                "reviewer_must_verify": [
+                    "resolved source bytes actually state the "
+                    "proposed value",
+                    "security_id/symbol binding is correct",
+                    "effective-date boundaries vs lifecycle window",
+                    "no conflicting observation in evidence",
+                    "restrictions acceptable for research use"],
+            })
+    # duplicate-policy request -> its own category
+    policy = {"category": "DUPLICATE_POLICY_REVIEW",
+              "request": "__duplicate_policy__",
+              "note": "sign via review_queue.py sign "
+                      "--request-id __duplicate_policy__"}
+    cats = {}
+    for rid, info in results.items():
+        cats.setdefault(info["category"], []).append(rid)
+    out = {
+        "kind": "human_review_packages",
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "queue": queue_path(getattr(args, "queue", None)).name,
+        "evidence_index": EVIDENCE_INDEX.name,
+        "categories": {k: {"count": len(v), "request_ids": v}
+                       for k, v in sorted(cats.items())},
+        "duplicate_policy": policy,
+        "review_packages": packages,
+        "review_ready_count": len(cats.get("REVIEW_READY", [])),
+        "note": ("REVIEW_READY means evidence bytes resolve and "
+                 "hash-verify; it is NOT approval. Every decision "
+                 "still requires an individual human signature. "
+                 "Recommendations are advisory DEFER defaults."),
+        "admitted_records": 0,
+    }
+    op = ROOT / "evidence" / "review_packages_latest.json"
+    op.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+    print(json.dumps({k: len(v) for k, v in cats.items()}))
+    print(f"review_ready={out['review_ready_count']} "
+          f"packages={len(packages)} -> {op}")
+    return 0
+
+
 def find_request(request_id: str):
     for r, rel in iter_identity_requests():
         if r.get("request_id") == request_id:
@@ -254,10 +490,26 @@ def cmd_sign(args) -> int:
     if req is None:
         raise SystemExit(
             f"ERROR: identity request {args.request_id} not found")
-    if not (req.get("evidence") or []):
+    ev = req.get("evidence") or []
+    if not ev:
         raise SystemExit(
             "ERROR: request has no evidence — approval blocked "
             "(missing evidence prevents approval)")
+    # T02: APPROVE requires every declared evidence hash to resolve
+    # to accessible bytes that reproduce the hash. REJECT/DEFER are
+    # legitimate decisions on incomplete evidence and are exempt.
+    if decision == "APPROVE":
+        idx = evidence_index_map()
+        st = request_evidence_status(req, idx)
+        missing = [e["index"] for e in st["entries"]
+                   if e["status"] != "VERIFIED_BYTES"]
+        if missing:
+            raise SystemExit(
+                f"ERROR: APPROVE blocked — evidence entries "
+                f"{missing} have no accessible bytes reproducing "
+                f"the declared sha256. Use DEFER or REJECT instead; "
+                f"see 'packages' output category "
+                f"MISSING_SOURCE_BYTES.")
     p166 = _p166()
     exp = p166.expected_approval(req, ROOT)
     # source hashes: declared-only sha256 entries from the request
@@ -278,6 +530,7 @@ def cmd_sign(args) -> int:
         "effective_dates": {},
         "restrictions": req.get("restrictions") or [],
         "source_hashes": source_hashes,
+        "evidence_sha256": req.get("evidence_sha256"),
         "reviewer": reviewer,
         "decided_at": _now(),
         "rationale": args.rationale.strip(),
@@ -288,9 +541,24 @@ def cmd_sign(args) -> int:
     out = (ROOT / "evidence" / "identity_record_approvals"
            / f"{args.request_id}.json")
     out.parent.mkdir(parents=True, exist_ok=True)
-    if out.exists() and not args.force:
+    existed = out.exists()
+    if existed and not args.force:
         raise SystemExit(f"ERROR: {out} exists — use --force to replace")
     out.write_text(json.dumps(env, indent=1, sort_keys=True) + "\n")
+    # audit trail: every signing event is appended, never overwritten
+    audit = (ROOT / "evidence" / "identity_record_approvals"
+             / "_audit_log.jsonl")
+    with open(audit, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps({
+            "ts": _now(), "request_id": args.request_id,
+            "decision": decision, "reviewer": reviewer,
+            "signer_key_id": next(iter(keyring)),
+            "payload_sha256": hashlib.sha256(
+                json.dumps(payload, sort_keys=True).encode()
+            ).hexdigest(),
+            "approval_file": out.name,
+            "replaced_prior": bool(existed and args.force),
+        }, sort_keys=True) + "\n")
     print(f"signed {decision} for {args.request_id} -> {out}")
     print("NOTE: only decision=APPROVED can verify as an approval; "
           "REJECT/DEFER are authenticated non-approvals.")
@@ -410,6 +678,10 @@ def main() -> int:
     p.add_argument("--force", action="store_true")
     sub.add_parser("verify")
     sub.add_parser("categorize")
+    p = sub.add_parser("packages")
+    p.add_argument("--queue", default=None)
+    p.add_argument("--reindex", action="store_true",
+                   help="rebuild the evidence-byte sha256 index")
     p = sub.add_parser("keyring-init")
     p.add_argument("--out", required=True)
     p.add_argument("--force", action="store_true")
@@ -417,7 +689,8 @@ def main() -> int:
     return {"list": cmd_list, "show": cmd_show, "sign": cmd_sign,
             "verify": cmd_verify,
             "keyring-init": cmd_keyring_init,
-            "categorize": cmd_categorize}[args.cmd](args)
+            "categorize": cmd_categorize,
+            "packages": cmd_packages}[args.cmd](args)
 
 
 def cmd_categorize(args) -> int:

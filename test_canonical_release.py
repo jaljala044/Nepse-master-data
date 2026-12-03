@@ -885,7 +885,10 @@ class TestCertificationHardening(unittest.TestCase):
                 (root / "evidence"
                  / f"staging_bundle_{gdir.name}_t01.json").read_text())
             led_rel = man["record_eligibility"]["certification_ledger"]
-            led = gdir / led_rel
+            # A67: payload bytes live OUTSIDE the immutable generation
+            payload_root = root / man["payload_roots"]["certification"]
+            led = payload_root / led_rel
+            self.assertFalse((gdir / led_rel).exists())
             bound = man["record_eligibility"][
                 "certification_ledger_sha256"]
             self.assertEqual(sha(led), bound)
@@ -920,3 +923,367 @@ class TestCertificationHardening(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestReleaseGateAuthentication(unittest.TestCase):
+    """A59-A67: release-gate approval must be HMAC-authenticated via
+    the external operator keyring — plaintext APPROVED documents are
+    rejected even when every declared hash matches."""
+
+    TIER_SHA = "ab" * 32
+
+    def _write_gate(self, root, key=b"k" * 32, overrides=None,
+                    sign=True):
+        import p154_capture_attestation as p154
+        payload = {
+            "request_sha256": self.TIER_SHA, "decision": "APPROVED",
+            "reviewer": "operator_one",
+            "decided_at": "2026-11-29T22:00:00+05:45",
+            "methodology_version": cr.GATE_METHODOLOGY_VERSION,
+            "rationale": "tier A evidence reviewed"}
+        payload.update(overrides or {})
+        kid = p154.key_id(key)
+        sig = (p154.sign(payload, key) if sign
+               else "hmac-sha256:" + "0" * 64)
+        (root / "evidence/release_gate_approval.json").write_text(
+            json.dumps({"kind": "release_gate_approval",
+                        "attestation": {
+                            "attestation_version": "p166.v1",
+                            "signer_key_id": kid, "payload": payload,
+                            "signature": sig}}))
+        return {kid: key}
+
+    def _write_admission(self, root):
+        gate = root / "evidence/release_gate_approval.json"
+        (root / "evidence/release_admission_2026-11-29.json"
+         ).write_text(json.dumps({
+             "kind": "release_admission",
+             "tier_report_sha256": self.TIER_SHA,
+             "approval_sha256": sha(gate),
+             "decision": "APPROVED", "keys": []}))
+
+    def test_forged_plaintext_approval_rejected(self):
+        """Mandatory A: APPROVED + reviewer + matching declared hashes
+        but no authorized signature -> not authenticated."""
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "evidence").mkdir(parents=True)
+            # plaintext approval with all metadata fields present
+            (root / "evidence/release_gate_approval.json").write_text(
+                json.dumps({
+                    "kind": "release_gate_approval",
+                    "decision": "APPROVED",
+                    "request_sha256": self.TIER_SHA,
+                    "reviewer": "Jaljala",
+                    "decided_at": "2026-11-29T22:00:00+05:45",
+                    "rationale": "looks legit"}))
+            self._write_admission(root)
+            res = cr.verify_release_gate_approval(root, keyring={})
+            self.assertFalse(res["authenticated"])
+            self.assertTrue(res["errors"])
+
+    def test_valid_signature_but_tampered_payload_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "evidence").mkdir(parents=True)
+            kr = self._write_gate(root)
+            self._write_admission(root)
+            res = cr.verify_release_gate_approval(root, keyring=kr)
+            self.assertTrue(res["authenticated"], res["errors"])
+            # tamper: change reviewer inside signed payload, keep sig
+            appr = json.loads(
+                (root / "evidence/release_gate_approval.json"
+                 ).read_text())
+            appr["attestation"]["payload"]["reviewer"] = "mallory"
+            (root / "evidence/release_gate_approval.json"
+             ).write_text(json.dumps(appr))
+            res = cr.verify_release_gate_approval(root, keyring=kr)
+            self.assertFalse(res["authenticated"])
+            # the approval-file hash binding catches the tamper even
+            # before signature evaluation
+            self.assertTrue(res["errors"])
+
+    def test_expired_and_revoked_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "evidence").mkdir(parents=True)
+            kr = self._write_gate(
+                root, overrides={
+                    "expires_at": "2020-01-01T00:00:00+00:00"})
+            self._write_admission(root)
+            res = cr.verify_release_gate_approval(root, keyring=kr)
+            self.assertFalse(res["authenticated"])
+            self.assertIn("approval_expired", res["errors"])
+            # fresh valid approval, then revoke by file sha
+            kr = self._write_gate(root)
+            self._write_admission(root)
+            gate = root / "evidence/release_gate_approval.json"
+            (root / "evidence/release_gate_revocations.json"
+             ).write_text(json.dumps(
+                 {"revoked_approval_sha256": [sha(gate)]}))
+            res = cr.verify_release_gate_approval(root, keyring=kr)
+            self.assertFalse(res["authenticated"])
+            self.assertIn("approval_revoked", res["errors"])
+
+    def test_admission_sha_mismatch_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "evidence").mkdir(parents=True)
+            kr = self._write_gate(root)
+            # admission names a DIFFERENT approval file hash
+            (root / "evidence/release_admission_2026-11-29.json"
+             ).write_text(json.dumps({
+                 "kind": "release_admission",
+                 "tier_report_sha256": self.TIER_SHA,
+                 "approval_sha256": "0" * 64,
+                 "decision": "APPROVED", "keys": []}))
+            res = cr.verify_release_gate_approval(root, keyring=kr)
+            self.assertFalse(res["authenticated"])
+            self.assertIn("admission_approval_sha256_mismatch",
+                          res["errors"])
+
+
+class TestCertificationRound2Hardening(unittest.TestCase):
+    """A59-A67 record-level cases: conflict quarantine, turnover
+    distinction, price-basis authentication, strict bundle guards,
+    generation immutability, missing-bytes evidence."""
+
+    COLS = TestCertificationHardening.COLS
+
+    def _fixture(self, td, extra_src_rows=None, price_basis="raw",
+                 avail="2026-12-01T00:00:00+00:00", src_rows=None):
+        root, adm = make_fixture(td)
+        sdir = Path(td) / "src"
+        sdir.mkdir(exist_ok=True)
+        rows = src_rows if src_rows is not None else [
+            ["2015-01-01", 100, 101, 99, 100.5, 100.5, 100.4, 1000,
+             100500, 0.5],
+            ["2015-01-02", 100.5, 102, 100, 101.5, 101.5, 101, 800,
+             81200, 1.0]]
+        rows = list(rows) + list(extra_src_rows or [])
+        (sdir / "TEST.json").write_text(json.dumps(
+            {"symbol": "TEST", "cols": self.COLS, "rows": rows}))
+        prov_sha = sha(sdir / "TEST.json")
+        cand = root / "evidence/admission_candidates_syn.csv"
+        lines = cand.read_text().splitlines()
+        out = [lines[0] + ",captured_at,available_at"]
+        for ln in lines[1:]:
+            f = ln.split(",")
+            if f[4] == "raw":
+                f[4] = price_basis
+                f[12] = f"{prov_sha}:TEST.json"
+                f += ["2026-11-29T00:00:00+00:00", avail]
+            else:
+                f += ["", ""]
+            out.append(",".join(f))
+        cand.write_text("\n".join(out) + "\n")
+        import os
+        os.environ["NEPSE_CERT_SOURCE_DIRS"] = str(sdir)
+        self.addCleanup(os.environ.pop, "NEPSE_CERT_SOURCE_DIRS",
+                        None)
+        r = cr.cmd_build(root, adm, root / "releases", "t02")
+        self.assertTrue(r["ok"], r.get("errors"))
+        return root, Path(r["dir"])
+
+    def _rows(self, root, gdir):
+        r = cr.cmd_certify(root, gdir, "t02")
+        self.assertTrue(r.get("ok"), r.get("errors"))
+        return {x["trade_date"]: x for x in csv.DictReader(open(
+            root / "evidence"
+            / "canonical_record_certification_t02.csv"))}
+
+    def test_conflicting_duplicate_source_rows_quarantine(self):
+        """Mandatory C: two source rows, same security+date,
+        conflicting values -> CONFLICT_QUARANTINE, never last-row."""
+        # canonical fixture emits identical OHLCV for both dates;
+        # source rows matching those values let the non-conflicted
+        # date verify while the conflicting duplicate quarantines.
+        canon_vals = [100, 101, 99, 100.5, 100.5, 100.4, 1000,
+                      100500, 0.5]
+        src_rows = [["2015-01-01"] + canon_vals,
+                    ["2015-01-02"] + canon_vals]
+        conflict = ["2015-01-01", 999, 1001, 998, 1000.5, 1000.5,
+                    1000.4, 1000, 1005000, 0.5]
+        with tempfile.TemporaryDirectory() as td:
+            root, gdir = self._fixture(td, extra_src_rows=[conflict],
+                                       src_rows=src_rows)
+            got = self._rows(root, gdir)
+            self.assertEqual(got["2015-01-01"]["source_provenance"],
+                             "CONFLICT_QUARANTINE")
+            self.assertEqual(got["2015-01-01"]["eligible"], "BLOCKED")
+            # the non-conflicted date still verifies
+            self.assertEqual(got["2015-01-02"]["source_provenance"],
+                             "VERIFIED")
+
+    def test_identical_duplicate_source_rows_do_not_conflict(self):
+        dup = ["2015-01-01", 100, 101, 99, 100.5, 100.5, 100.4, 1000,
+               100500, 0.5]
+        with tempfile.TemporaryDirectory() as td:
+            root, gdir = self._fixture(td, extra_src_rows=[dup])
+            got = self._rows(root, gdir)
+            self.assertEqual(got["2015-01-01"]["source_provenance"],
+                             "VERIFIED")
+
+    def test_turnover_distinguished_missing_vs_present(self):
+        """Mandatory D: OHLCV agrees; turnover is a separate
+        dimension — present-in-source-but-not-carried vs missing."""
+        with tempfile.TemporaryDirectory() as td:
+            root, gdir = self._fixture(td)
+            got = self._rows(root, gdir)
+            self.assertEqual(got["2015-01-01"]["source_provenance"],
+                             "VERIFIED")
+            self.assertEqual(
+                got["2015-01-01"]["turnover_evidence"],
+                "SOURCE_TURNOVER_PRESENT_NOT_CARRIED")
+        # source without 'to' values -> MISSING
+        with tempfile.TemporaryDirectory() as td:
+            root, adm = make_fixture(td)
+            sdir = Path(td) / "src"
+            sdir.mkdir()
+            rows = [["2015-01-01", 100, 101, 99, 100.5, 100.5, 100.4,
+                     1000, "", 0.5]]
+            cols = [c for c in self.COLS]
+            (sdir / "TEST.json").write_text(json.dumps(
+                {"symbol": "TEST", "cols": cols, "rows": rows}))
+            prov_sha = sha(sdir / "TEST.json")
+            cand = root / "evidence/admission_candidates_syn.csv"
+            lines = cand.read_text().splitlines()
+            out = [lines[0] + ",captured_at,available_at"]
+            for ln in lines[1:]:
+                f = ln.split(",")
+                if f[4] == "raw":
+                    f[12] = f"{prov_sha}:TEST.json"
+                    f += ["2026-11-29T00:00:00+00:00",
+                          "2026-12-01T00:00:00+00:00"]
+                else:
+                    f += ["", ""]
+                out.append(",".join(f))
+            cand.write_text("\n".join(out) + "\n")
+            import os
+            os.environ["NEPSE_CERT_SOURCE_DIRS"] = str(sdir)
+            self.addCleanup(os.environ.pop,
+                            "NEPSE_CERT_SOURCE_DIRS", None)
+            r = cr.cmd_build(root, adm, root / "releases", "t02")
+            self.assertTrue(r["ok"], r.get("errors"))
+            got = self._rows(root, Path(r["dir"]))
+            self.assertEqual(got["2015-01-01"]["turnover_evidence"],
+                             "SOURCE_TURNOVER_MISSING")
+
+    def test_adjusted_basis_not_raw_unadjusted(self):
+        """Mandatory E: an adjusted-basis candidate observation for the
+        same (security,date) relabelled into the raw canonical row is
+        a basis conflict — never RAW_UNADJUSTED."""
+        with tempfile.TemporaryDirectory() as td:
+            root, adm = make_fixture(td)
+            sdir = Path(td) / "src"
+            sdir.mkdir()
+            (sdir / "TEST.json").write_text(json.dumps(
+                {"symbol": "TEST", "cols": self.COLS, "rows": [
+                    ["2015-01-01", 100, 101, 99, 100.5, 100.5, 100.4,
+                     1000, 100500, 0.5]]}))
+            prov_sha = sha(sdir / "TEST.json")
+            cand = root / "evidence/admission_candidates_syn.csv"
+            lines = cand.read_text().splitlines()
+            out = [lines[0] + ",captured_at,available_at"]
+            for ln in lines[1:]:
+                f = ln.split(",")
+                if f[3] == "1" and f[2] == "2015-01-01" \
+                        and f[4] == "raw":
+                    f[12] = f"{prov_sha}:TEST.json"
+                    f += ["2026-11-29T00:00:00+00:00",
+                          "2026-12-01T00:00:00+00:00"]
+                else:
+                    f += ["", ""]
+                out.append(",".join(f))
+            # adjusted-basis candidate for the SAME security+date —
+            # no tier assignment, so build ignores it, but the
+            # certification basis audit must see the conflict
+            out.append(
+                "syn,1,TEST,2015-01-01,adj_ca,100,101,99,100.5,1000,"
+                "syn,1,aa,,")
+            cand.write_text("\n".join(out) + "\n")
+            import os
+            os.environ["NEPSE_CERT_SOURCE_DIRS"] = str(sdir)
+            self.addCleanup(os.environ.pop,
+                            "NEPSE_CERT_SOURCE_DIRS", None)
+            r = cr.cmd_build(root, adm, root / "releases", "t02")
+            self.assertTrue(r["ok"], r.get("errors"))
+            got = self._rows(root, Path(r["dir"]))
+            self.assertEqual(got["2015-01-01"]["price_basis"],
+                             "UNVERIFIED")
+            self.assertEqual(got["2015-01-01"]["eligible"],
+                             "BLOCKED")
+
+    def test_missing_generation_id_rejected(self):
+        """Mandatory F: certification summary without generation_id
+        -> bundle rejected."""
+        with tempfile.TemporaryDirectory() as td:
+            root, gdir = self._fixture(td)
+            cr.cmd_certify(root, gdir, "t02")
+            sp = root / "evidence" \
+                / "canonical_record_certification_summary_t02.json"
+            s = json.loads(sp.read_text())
+            s.pop("generation_id")
+            sp.write_text(json.dumps(s))
+            b = cr.cmd_bundle(root, gdir, "t02")
+            self.assertFalse(b["ok"])
+            self.assertIn("generation_mismatch", b["errors"][0])
+
+    def test_missing_canonical_digest_rejected(self):
+        """Mandatory G: summary without canonical_files_sha256 ->
+        bundle rejected."""
+        with tempfile.TemporaryDirectory() as td:
+            root, gdir = self._fixture(td)
+            cr.cmd_certify(root, gdir, "t02")
+            sp = root / "evidence" \
+                / "canonical_record_certification_summary_t02.json"
+            s = json.loads(sp.read_text())
+            s.pop("canonical_files_sha256")
+            sp.write_text(json.dumps(s))
+            b = cr.cmd_bundle(root, gdir, "t02")
+            self.assertFalse(b["ok"])
+            self.assertIn("digest_mismatch", b["errors"][0])
+
+    def test_generation_not_mutated_by_bundle(self):
+        """Mandatory H: bundle creation must not modify the
+        immutable generation tree."""
+        with tempfile.TemporaryDirectory() as td:
+            root, gdir = self._fixture(td)
+            cr.cmd_certify(root, gdir, "t02")
+            before = {str(p.relative_to(gdir)): sha(p)
+                      for p in gdir.rglob("*") if p.is_file()}
+            b = cr.cmd_bundle(root, gdir, "t02")
+            self.assertTrue(b["ok"], b)
+            after = {str(p.relative_to(gdir)): sha(p)
+                     for p in gdir.rglob("*") if p.is_file()}
+            self.assertEqual(before, after)
+
+    def test_declared_sha_without_bytes_not_authenticated(self):
+        """Mandatory I: provenance sha256 of bytes that do not exist
+        -> evidence unavailable, never authenticated."""
+        with tempfile.TemporaryDirectory() as td:
+            root, adm = make_fixture(td)
+            cand = root / "evidence/admission_candidates_syn.csv"
+            lines = cand.read_text().splitlines()
+            out = [lines[0] + ",captured_at,available_at"]
+            ghost = "f" * 64
+            for ln in lines[1:]:
+                f = ln.split(",")
+                if f[4] == "raw":
+                    f[12] = f"{ghost}:GHOST.json"
+                    f += ["2026-11-29T00:00:00+00:00",
+                          "2026-12-01T00:00:00+00:00"]
+                else:
+                    f += ["", ""]
+                out.append(",".join(f))
+            cand.write_text("\n".join(out) + "\n")
+            r = cr.cmd_build(root, adm, root / "releases", "t02")
+            self.assertTrue(r["ok"], r.get("errors"))
+            cr.cmd_certify(root, Path(r["dir"]), "t02")
+            got_rows = list(csv.DictReader(open(
+                root / "evidence"
+                / "canonical_record_certification_t02.csv")))
+            for row in got_rows:
+                self.assertEqual(row["source_bytes"], "UNVERIFIED")
+                self.assertNotEqual(row["source_provenance"],
+                                    "VERIFIED")

@@ -21,7 +21,34 @@ delivery message and visible on PR #45.
 | A46 human review | `tools/review_queue.py` individual APPROVE/REJECT/DEFER signing via P154/P166 + keyring | this doc §3 |
 | A47 latest deps | PR #48 `24547cd5`, PR #42 `6d466cd2`, PR #50 `323b7ddb`, scanner-pro PR #545 `3cd7bcb9` vendored/pinned | `release_dependency_registry_2026-12-02.json` (27 deps) |
 
-## 2. Actual counts (certification stamp `2026-12-02q`, hardened A48–A54/A58)
+## 2. Actual counts (certification stamp `2026-12-02r`, hardened A48–A67)
+
+- Canonical records certified: **211,311** (unchanged candidate set)
+- Eligible records: **0**
+- `source_provenance`: **173,997 VERIFIED** / 37,314 UNVERIFIED;
+  **0 CONFLICT_QUARANTINE** in real data (conflicting duplicate
+  source rows quarantine by construction — proven by test)
+- `source_bytes`: 173,997 VERIFIED / 37,314 UNVERIFIED
+- `raw_price_eligible`: 173,997 VERIFIED / 37,314 UNVERIFIED
+- `raw_price_authenticated`: **0 VERIFIED**
+- `price_basis` (authenticated): 173,997 RAW_UNADJUSTED /
+  37,314 UNVERIFIED — requires canonical+candidate basis agreement
+  AND verified source row; adjusted data relabelled raw fails
+- `turnover_evidence` (new dim): 127,777 SOURCE_TURNOVER_MISSING /
+  46,220 SOURCE_TURNOVER_PRESENT_NOT_CARRIED / 37,314 UNVERIFIED —
+  canonical schema carries no turnover field; renamed from
+  `turnover` after consumer v3 typed it DECIMAL (real integration
+  defect found and fixed)
+- `point_in_time`: 0 VERIFIED; `admission_authority`: 0 VERIFIED —
+  release-gate approval is now HMAC-attested p166.v1 + external
+  keyring; the existing plaintext gate document is correctly
+  rejected (`attestation_version_unsupported`)
+- Bundle embeds certification ledger+summary in `dataset_sha256`;
+  payload copies live OUTSIDE the immutable generation
+  (`evidence/bundle_payload_<bundle_id>/`); generation hash-snapshot
+  verified unmutated; missing generation_id/digest now rejects
+
+### Prior round counts (stamp `2026-12-02q`, superseded)
 
 - Canonical records certified: **211,311** (unchanged candidate set)
 - Eligible records: **0**
@@ -139,7 +166,33 @@ gate `e6f41480`):
   `admission_allowed=false`; `evaluate_historical_segment` →
   `status=blocked`.
 
-## 5b. Latest producer integrations (2026-12-02r refresh)
+## 5b. Latest producer integrations (2026-12-03 refresh)
+
+- Agent-1 PR #55 `6e3ec5ea`: P322 reproducibility handoff + calendar
+  certification — Nov 29/30, Dec 1/2 remain NOT_IN_CALENDAR /
+  MISSING_EVIDENCE / AWAITING_CALENDAR_OWNER_CERTIFICATION.
+- Agent-4 PR #48 `52e02cb6`: clearance **v4** supersedes v2 —
+  8,141 = 6,589 NO_CA_COVERAGE_FOR_PERIOD + 1,540
+  CA_EVENT_WINDOW_UNVERIFIED + **12** RAW_COMPARABLE (v2's 21 not
+  auto-cleared; independently accepted security-period coverage
+  still required); C16–C58 matrix; P158 archive handoff/pilot/index.
+- Agent-6 PR #54 `96265d39`: market intelligence **v3** suite +
+  calendar decision proposals — index-level only.
+- Agent-7 PR #50 `ac828391`: final_acceptance_r52_r61
+  READY_FOR_INDEPENDENT_REVIEW; 70,886 dispositions reconciled
+  (58,779 VERIFIED_OC + 1,813 OC_MISMATCH + 24 NO_REFERENCE +
+  10,270 pair-restricted); the 31 pair-integrity dates are
+  pair-level rows vs security-level ledger rows — explained, not
+  missing; T17 candles (176 files) manifest-pinned in Agent-7 repo.
+- Scanner-pro: Agent-9 PR #546 `73dbba6e` consumer **v3**;
+  Agent-3 PR #545 `b9c93a73`; Agent-2 PRs #542 `336fcff4` /
+  #547 `b6b6e5d7`; Agent-11 PR #549 `9885fcdd`.
+- Agent-5 `p321/floorsheet-broker-intelligence` `1c8b76d1`
+  unchanged — dedup restrictions preserved. Agent-10 anomaly
+  branch `5ad5c2f7` observed (informational).
+- Dependency registry: **43 entries**, hashes verified.
+
+## 5c. Prior round integrations (2026-12-02r)
 
 - Agent-4 PR #48 `361e23a0`: v2 field-correction dispositions
   8,141 = 7,749 NO_CA_COVERAGE_FOR_PERIOD + 371
@@ -166,6 +219,20 @@ gate `e6f41480`):
   intelligence` @ `1c8b76d1` (unchanged; broker-dedup restrictions
   preserved).
 - Dependency registry: **35 entries**, all artifact hashes verified.
+
+## 5d. Human-review readiness (2026-12-03)
+
+`tools/review_queue.py packages` — real evidence-byte index over
+all accessible stores (repo evidence, P158 captures, scanner raw
+evidence): **29 REVIEW_READY / 118 MISSING_SOURCE_BYTES /
+1 UNRESOLVED_CHRONOLOGY / 1 DUPLICATE_POLICY_REVIEW**; 10
+individually-supported packages emitted to
+`evidence/review_packages_latest.json`, each with resolved source
+paths, verified artifact hashes, advisory DEFER recommendation and
+per-request reviewer checklist. APPROVE signing now refuses when
+any declared evidence hash lacks accessible reproducing bytes;
+REJECT/DEFER remain available on incomplete evidence; every sign
+event appends to `_audit_log.jsonl`.
 
 ## 6. Remaining external blockers
 
