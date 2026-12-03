@@ -40,6 +40,7 @@ CA_CSV = Path("/Users/mac/Desktop/Nepse Elite V3.01/"
               "rel-2026-12-02n/datasets/corporate_actions/"
               "corporate_actions.csv")
 P333 = ROOT / "evidence/p333_price_discrepancy_adjudication_2026-12-03.json"
+SM_CSV = ROOT / "security_master" / "security_master.csv"
 
 
 def D(x):
@@ -146,17 +147,32 @@ def load_p333_overrides():
 
 
 def load_ca():
+    """Returns (symbol->dates, coverage_available). H-B: a missing CA
+    evidence file means UNKNOWN_CA_COVERAGE, never 'no corporate
+    action'."""
     import csv
     ca = {}
     if not CA_CSV.exists():
-        return ca
+        return ca, False
     with open(CA_CSV, newline="") as f:
         for r in csv.DictReader(f):
             ca.setdefault(r["symbol"], set()).add(r["event_date"])
-    return ca
+    return ca, True
 
 
-def classify(rec, day, tape, overrides, ca):
+def load_sm_symbols():
+    import csv
+    out = set()
+    if SM_CSV.exists():
+        with open(SM_CSV, newline="") as f:
+            for r in csv.DictReader(f):
+                if r.get("symbol"):
+                    out.add(r["symbol"])
+    return out
+
+
+def classify(rec, day, tape, overrides, ca, ca_available=True,
+             sm_symbols=None):
     reasons = []
     sym = rec.get("symbol")
     need = ["open", "high", "low", "close", "volume", "turnover",
@@ -188,21 +204,39 @@ def classify(rec, day, tape, overrides, ca):
     if day in ca.get(sym, set()):
         inv.add("RESTRICTED_CORPORATE_ACTION")
         reasons.append("ca_event_on_date")
+    # H-A: traded volume with no independent tape coverage is an
+    # explicit corroboration restriction, never silent verification
+    if D(rec["volume"]) and D(rec["volume"]) > 0 and sym not in tape:
+        reasons.append("independent_corroboration=ABSENT")
+    # H-B: missing CA evidence file -> unknown coverage, not 'none'
+    if not ca_available:
+        reasons.append("ca_coverage=UNKNOWN_CA_COVERAGE")
+    # P340: odd-lot explanations are only verified for equity lot
+    # semantics; non-equity/unlisted symbols -> unresolved quarantine
+    if "RESTRICTED_PRICE_BASIS" in inv and sm_symbols is not None \
+            and sym not in sm_symbols:
+        inv.discard("RESTRICTED_PRICE_BASIS")
+        inv.add("CONFLICT_QUARANTINE")
+        reasons.append("oddlot_semantics_unverified_non_equity")
     for cls in ("CONFLICT_QUARANTINE", "RESTRICTED_PRICE_BASIS",
                 "RESTRICTED_CORPORATE_ACTION", "RESTRICTED_LIFECYCLE"):
         if cls in inv:
             return cls, sorted(set(reasons))
-    return "REVIEW_READY", ["lifecycle_verification=DEFERRED_AGENT3_8"]
+    return "REVIEW_READY", sorted(set(
+        reasons + ["lifecycle_verification=DEFERRED_AGENT3_8"]))
 
 
 def main():
     dates = recovered_dates()
     overrides = load_p333_overrides()
-    ca = load_ca()
+    ca, ca_available = load_ca()
+    sm_symbols = load_sm_symbols()
     inv = {"artifact": "p334_recovered_record_eligibility",
            "generated": "2026-12-03", "admitted_records": 0,
            "scope": "official observations, recovered sessions",
-           "dates": dates, "records": []}
+           "dates": dates, "ca_coverage": ("AVAILABLE" if ca_available
+                                          else "UNKNOWN_CA_COVERAGE"),
+           "records": []}
     counts = {}
     total = 0
     for day in dates:
@@ -215,7 +249,8 @@ def main():
             if rec.get("source") != "nepse_official_today_price":
                 continue
             total += 1
-            cls, reasons = classify(rec, day, tape, overrides, ca)
+            cls, reasons = classify(rec, day, tape, overrides, ca,
+                                    ca_available, sm_symbols)
             counts[cls] = counts.get(cls, 0) + 1
             inv["records"].append({
                 "date": day, "symbol": rec.get("symbol"),

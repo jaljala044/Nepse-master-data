@@ -1,0 +1,85 @@
+{
+ "artifact": "p342_independent_acceptance_freeze",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "producer": {
+  "repo": "jaljala044/Nepse-master-data",
+  "branch": "agent1/p338-p342-final-acceptance",
+  "baseline_frozen": "d5328ac9eaf1ce460f8bf43846c184123917edc1",
+  "head_at_artifact": "(recorded post-commit)"
+ },
+ "acceptance_scope": "H01-H100 across P319-P342",
+ "verification_evidence": {
+  "unit_tests": {
+   "suite": "test_continuous_ingest",
+   "count": 71,
+   "command": "python3 -m unittest test_continuous_ingest"
+  },
+  "raw_evidence_integrity": "verify_stored bidirectional sha256+bytes; manifest pin digest; 334/334 records verified from 4 consumer worktrees (p330)",
+  "historical_reconstruction": "44 sessions x official OHLCV hash-bound; rebuild_day zero-network reproduction",
+  "session_finality": "CONFIRMED/PARTIAL/MISSING classes; NOT_IN_CALENDAR never non-trading; INCOMPLETE_SESSION marking",
+  "revision_preservation": ".r{n} REVISION_OBSERVED incl. live 12-03 intraday",
+  "incremental_ingestion": "checkpoint contiguous advance; retry queue; idempotent skips",
+  "duplicate_quarantine": "contractId full-field dup key; conflicting->quarantine; identical->counted once",
+  "portable_manifests": "STG-relative paths; foreign-root verification",
+  "consumer_integration": "Agent-9 @8f77d6fe orchestrator rc=0 import->verify->readback->freshness->commit; rollback on failed readback",
+  "database_rollback": "failed_generation recorded; committed checkpoint unchanged",
+  "application_freshness": "/health ok; /v1/market-health insufficient_evidence/PRESERVE_CAPITAL; orchestrator freshness stale=True calendar=UNKNOWN",
+  "production_restrictions": "admitted_records=0; Agent-1 bundles rejected without certification binding; no merge/activation"
+ },
+ "h93_h100_resolution": {
+  "A": "tape-absent -> independent_corroboration=ABSENT reason (p334)",
+  "B": "missing CA file -> UNKNOWN_CA_COVERAGE (p334)",
+  "C": "NEGATIVE_TURNOVER -> QUARANTINED",
+  "D": "INVALID_TXN_COUNT (fractional/negative) -> QUARANTINED",
+  "E": "MISSING_BUSINESS_DATE -> QUARANTINED incomplete evidence",
+  "F": "NOT_IN_CALENDAR -> MISSING_EVIDENCE + INCOMPLETE_SESSION",
+  "G": "NEPSE_STAGING_ROOT portable roots (P326)",
+  "H": "contract conflict quarantine + identical dedup before aggregation",
+  "I": "hash mismatch -> rebuild blocked, no candidates",
+  "J": "EXTERNAL_QUARANTINE disposition; quarantined_sids contribute zero"
+ },
+ "p339_recomputed_inventories": {
+  "REVIEW_READY": 11743,
+  "RESTRICTED_PRICE_BASIS": 3528,
+  "CONFLICT_QUARANTINE": 78,
+  "INCOMPLETE_EVIDENCE": 75,
+  "fully_admission_ready_now": 0,
+  "note": "producer readiness != admission readiness; all dependency gates open"
+ },
+ "p340_discrepancy_state": {
+  "oddlot_equity_verified": 2152,
+  "oddlot_empirical_unverified": 33,
+  "residual_unresolved_obs": 119,
+  "residual_symbol_dates": 78,
+  "sef2": "odd-lot price basis, inferred chronology",
+  "gcil": "official excludes one ambiguous tape txn, preserved",
+  "close_conflicts": "4 official-confirmed + 1 odd-lot basis"
+ },
+ "p341_handoff": {
+  "agent10": "66 missing values, zero overlap, permanent restriction",
+  "agent8": "8,947 turnover records EXACT_AGREE -> corroboration CSV",
+  "agent6": "4 uncovered dates + index dependency referenced",
+  "agent5": "33 source-difference dates packaged"
+ },
+ "freeze_policy": {
+  "status": "READY_FOR_INDEPENDENT_REVIEW \u2014 awaiting Agent-11/ChatGPT-Work acceptance",
+  "after_acceptance": "freeze ingestion implementation; continue legitimate market-data acquisition and confirmed defect repairs only",
+  "no_new_engines": true
+ },
+ "external_statuses": {
+  "agent3_lifecycle": "OPEN (equities HOLD_LIFECYCLE_UNVERIFIED)",
+  "agent4_ca": "OPEN (3-record coverage)",
+  "agent5_dedup": "OPEN (contractId provisional)",
+  "agent7_conflict": "APPLIED (quarantine preserved + external hook)",
+  "agent8_canonical": "OPEN (no release-gate approval)",
+  "agent9_consumer": "INTEGRATION_PASS @8f77d6fe",
+  "calendar_owner": "OPEN (4 uncovered dates)"
+ },
+ "financial": {
+  "additional_development_expenditure_usd": 0,
+  "additional_monthly_operating_expenditure_usd": 0,
+  "paid_services_activated": "NONE",
+  "production_ai_recommendations": "DISABLED"
+ }
+}
