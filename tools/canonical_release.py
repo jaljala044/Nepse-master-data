@@ -2621,6 +2621,7 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
     n = 0
     sym_ok = Counter()
     raw_ok = 0
+    turnover_rows = []
     with open(csv_path, "w", newline="") as out:
         w = csv.writer(out)
         w.writerow(["symbol", "security_id", "trade_date",
@@ -2726,11 +2727,20 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                                 # source-missing; neither is verified.
                                 if src == "VERIFIED":
                                     tv = srow.get("to")
+                                    tvs = _dec_str(tv)
                                     turnover = (
                                         "SOURCE_TURNOVER_PRESENT_"
                                         "NOT_CARRIED"
-                                        if _dec_str(tv) is not None
+                                        if tvs is not None
                                         else "SOURCE_TURNOVER_MISSING")
+                                    if tvs is not None:
+                                        # backward-compatible
+                                        # sidecar: authenticated
+                                        # turnover preserved
+                                        # outside the canonical
+                                        # schema (A77/T03)
+                                        turnover_rows.append(
+                                            [sym, sid, td, tvs])
                     # A36/A50: raw_price_eligible = raw observation
                     # VALIDITY only (source row verified). It is NOT
                     # authenticated raw-price eligibility — that
@@ -2820,6 +2830,19 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                                 "ELIGIBLE" if eligible
                                 else "BLOCKED"])
 
+    # T03: authenticated-turnover sidecar — Decimal-exact values
+    # re-derived from hash-verified source bytes for every record
+    # whose OHLCV verified. Canonical schema is unchanged; consumers
+    # may join optionally. SOURCE_TURNOVER_MISSING records (127,777)
+    # have no source turnover and are NOT fabricated here.
+    to_path = csv_path.with_name(
+        csv_path.name.replace("certification", "turnover"))
+    with open(to_path, "w", newline="") as tf:
+        tw = csv.writer(tf)
+        tw.writerow(["symbol", "security_id", "trade_date",
+                     "turnover"])
+        tw.writerows(turnover_rows)
+
     # A37: bind certification outputs to the exact generation —
     # manifest digest + digest of the sorted canonical file set.
     gen_manifest_sha = sha256_file(gen_dir / "manifest.json") \
@@ -2843,6 +2866,15 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
         "raw_price_eligible_records": raw_ok,
         "symbols_with_eligible_records": len(sym_ok),
         "ledger": csv_path.name,
+        "turnover_sidecar": {
+            "file": to_path.name,
+            "records": len(turnover_rows),
+            "basis": "turnover values re-derived Decimal-exact from "
+                     "hash-verified staged source bytes for records "
+                     "with source_provenance=VERIFIED; optional "
+                     "join for consumers — NOT a canonical-schema "
+                     "field; SOURCE_TURNOVER_MISSING records are "
+                     "absent by design"},
         "pit_rule": "point_in_time VERIFIED only when the record's "
                     "available_at is on/before its trade_date; "
                     "acquisition (captured_at) and verification "

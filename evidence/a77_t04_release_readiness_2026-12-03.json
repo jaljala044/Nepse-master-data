@@ -1,0 +1,108 @@
+{
+ "admitted_records": 0,
+ "consumer": {
+  "branch": "agent9/final-pwa-release-readiness",
+  "head_sha": "ab25936b05babc73cfbdb4df515ec7f7fa8696bb",
+  "note": "blob identical to prior acceptance head 8f77d6fe \u2014 the release-refresh consumer path is unchanged; the new branch adds PWA manifest/service-worker, staging freshness and orchestrator hardening only",
+  "release_script": "scripts/staging_release_refresh.py",
+  "release_script_blob": "dd103427261e2154026dc25ab6d73c779fb8f815",
+  "repo": "jaljala044/nepse-elite-ai-scanner-pro"
+ },
+ "generated_at_utc": "2026-12-03T09:30:00+00:00",
+ "kind": "authenticated_release_readiness_a77_a87",
+ "producer": {
+  "baseline": "ce766ce1fd586bdd9749700d2c421ab04d1eb699",
+  "branch": "agent8/first-authenticated-release-readiness",
+  "repo": "jaljala044/Nepse-master-data"
+ },
+ "restrictions": [
+  "0 authenticated real approvals \u2014 NEPSE_OPERATOR_KEYRING absent by design until owner runs the checklist",
+  "ca_clearance/point_in_time/admission_authority/adjusted_series/raw_price_authenticated UNVERIFIED for all 211,311 records",
+  "127,777 records SOURCE_TURNOVER_MISSING \u2014 explicitly unavailable",
+  "production AI recommendations disabled"
+ ],
+ "t01_owner_signing": {
+  "changes": [
+   "keygen: signer identity restricted to [A-Za-z0-9_.-] (no path traversal); out-dir must be outside repo; key+keyring mode 0600; keyring updates serialized via flock + atomic tmp/fsync/rename",
+   "sign-gate/sign-record/sign-policy: mandatory --expires-at (ISO-8601, timezone-aware, must be future), mandatory non-empty --reviewer/--rationale, --decision APPROVE|REJECT|DEFER",
+   "APPROVE writes canonical approval artifact; REJECT/DEFER write signed timestamped records under evidence/operator_decisions/ and never displace approvals",
+   "sign-record validates 64-hex sha256 args before any filesystem mutation",
+   "missing/empty keyring scopes fail closed",
+   "--keyring defaults to NEPSE_OPERATOR_KEYRING env",
+   "new 'audit' command prints the signing log; key bytes never printed"
+  ],
+  "docs": [
+   "docs/OPERATOR_SIGNING.md",
+   "docs/FIRST_RELEASE_PROCEDURE.md",
+   "docs/OWNER_RELEASE_CHECKLIST.md"
+  ],
+  "status": "SYNTHETIC_TEST_PASS",
+  "tests": "test_operator_sign_a77.py \u2014 11 tests covering cases A-J: signer traversal, malformed sha before write, missing scope, expiry enforcement, in-repo key material, wrong key, revoked signer, missing reviewer/rationale, atomic keyring+permissions, runbook e2e, decision mapping"
+ },
+ "t02_review_queue": {
+  "interface": "tools/human_review_server.py \u2014 localhost-only stdlib UI; lists all packages with verified evidence hashes; signs via review_queue.py sign with owner key file; smoke-tested end-to-end with synthetic key (DEFER signed then removed)",
+  "packages": "evidence/review_packages_latest.json + review_packages_batch2..15_latest.json \u2014 15 batches x <=10, all 146 REVIEW_READY covered, advisory DEFER defaults",
+  "review_ready": 146,
+  "status": "INTEGRATION_PASS",
+  "unresolved": {
+   "DUPLICATE_POLICY_REVIEW": [
+    "__duplicate_policy__"
+   ],
+   "UNRESOLVED_CHRONOLOGY": [
+    "p165-977a2e617a984c74"
+   ],
+   "UNRESOLVED_IDENTITY": [
+    "p168-7e65116348d03232"
+   ]
+  }
+ },
+ "t03_certification_dimensions": {
+  "certify_stamp_v": {
+   "eligible_records": 0,
+   "ledger": "evidence/canonical_record_certification_v.csv",
+   "raw_price_eligible": "VERIFIED x211,311",
+   "records": 211311,
+   "source_bytes": "VERIFIED x211,311",
+   "still_unverified": [
+    "ca_clearance",
+    "point_in_time",
+    "admission_authority",
+    "adjusted_series",
+    "raw_price_authenticated"
+   ],
+   "summary": "evidence/canonical_record_certification_summary_v.json",
+   "turnover_sidecar": {
+    "file": "evidence/canonical_record_turnover_v.csv",
+    "note": "Decimal-exact from hash-verified source bytes; exactly matches SOURCE_TURNOVER_PRESENT_NOT_CARRIED count; 127,777 SOURCE_TURNOVER_MISSING absent by design",
+    "records": 83534
+   }
+  },
+  "remaining_unverified": "ca_clearance, point_in_time, admission_authority, adjusted_series, raw_price_authenticated remain UNVERIFIED pending owner-signed approvals and agent evidence (Agent-4 CA windows, Agent-1 official observations, Agent-7 contract identities)",
+  "status": "PARTIAL",
+  "turnover_sidecar": "canonical_release certify now emits canonical_turnover_<stamp>.csv \u2014 Decimal-exact turnover re-derived from hash-verified source bytes for every source_provenance=VERIFIED record (backward-compatible: canonical schema unchanged, optional consumer join). SOURCE_TURNOVER_MISSING records (127,777) absent by design \u2014 no fabrication"
+ },
+ "t04_authenticated_release_integration": {
+  "consumer": "staging_release_refresh.py blob dd103427 identical at ab25936b; consumer unit suite tests/test_staging_release_refresh.py 41/41 OK at ab25936b",
+  "note": "no real nonzero admissions; all synthetic fixtures; real admitted_records remains 0",
+  "producer_rehearsal": "canonical_release.py rehearsal: build(4 admitted synthetic)/verify/contract/scope/pre2011-archive/activate/rollback/tamper-detect/build-blocked-no-approval \u2014 all ok with p166.v1 attested synthetic approval",
+  "status": "INTEGRATION_PASS",
+  "step_mapping": {
+   "10_consumer_verification": "staging_release_refresh.py --dry-run/--verify-db",
+   "11_typed_import": "DuckDB typed import executed in consumer_acceptance_t05_2026-12-03.json (20 tables)",
+   "12_backend_readback": "same artifact \u2014 logical values verified",
+   "13_application_restriction": "scanner_eligibility rejects unverified dims; admission_allowed=false",
+   "14_rollback": "consumer --rollback + canonical rollback both verified",
+   "15_restart_recovery": "kill -9 mid-import -> 0 partial tables -> clean re-import",
+   "16_revocation": "signer removal from keyring -> unknown_signer; approval/payload revocation files enforced (A70 case C/J)",
+   "1_evidence_request": "release_gate.py request binds tier sha256",
+   "2_independent_review": "review_queue.py packages + human_review_server (146 packages)",
+   "3_scoped_authorization": "keyring scopes enforced fail-closed (test_c_missing_scope)",
+   "4_signed_approval": "operator_sign sign-gate/sign-record/sign-policy p166.v1 HMAC + mandatory expiry",
+   "5_record_admission": "release_gate.py apply/apply-records require attested approval; rehearsal admitted=4 synthetic",
+   "6_certification": "canonical_release.py certify re-derives source values Decimal-exact",
+   "7_immutable_generation": "verify_release + generation manifest; bundle creation hash-snapshots generation",
+   "8_release_manifest": "cmd_bundle emits staging_bundle manifest + certification payload",
+   "9_expected_digest": "dataset_sha256 + expected-digest binding required by consumer --import-db"
+  }
+ }
+}

@@ -83,7 +83,7 @@ python3 tools/operator_sign.py sign-gate \
     --key-id   <k_...> \
     --reviewer "<your-name>" \
     --rationale "<what was reviewed>" \
-    [--expires-at 2026-12-31T00:00:00+00:00]
+    --expires-at 2026-12-31T00:00:00+00:00
 
 # 3. RECORD APPROVALS — one per tier-A record (apply-records path)
 #    compute record_sha256/evidence_sha256/request_sha256 with
@@ -91,8 +91,16 @@ python3 tools/operator_sign.py sign-gate \
 python3 tools/operator_sign.py sign-record \
     --key-file ... --keyring ... --key-id ... \
     --reviewer "<your-name>" --rationale "<why>" \
+    --expires-at 2026-12-31T00:00:00+00:00 \
     --record-sha256 <rsha> --evidence-sha256 <esha> \
     --request-sha256 <tier_sha>
+
+# duplicate-counting policy (scope duplicate_admission_policy):
+python3 tools/operator_sign.py sign-policy \
+    --key-file ... --keyring ... --key-id ... \
+    --reviewer "<your-name>" --rationale "<why>" \
+    --expires-at 2026-12-31T00:00:00+00:00 \
+    [--policy-id <id>]
 
 # 4. APPLY — verifies signatures + bindings, emits the admission
 #    artifact which records approval_sha256 (closing the cycle)
@@ -108,7 +116,45 @@ python3 tools/canonical_release.py certify <generation> --stamp <s>
 Identity/lifecycle requests use the same key via
 `tools/review_queue.py sign` (P166 `identity_record_approval`
 envelope); the duplicate-counting policy via
-`--request-id __duplicate_policy__`.
+`tools/operator_sign.py sign-policy` (or
+`review_queue.py sign --request-id __duplicate_policy__`).
+
+## 4a. Decisions other than APPROVE
+
+Every `sign-*` command accepts `--decision APPROVE|REJECT|DEFER`
+(default `APPROVE`) and **requires** `--expires-at` (ISO-8601 with
+timezone, must be in the future), `--reviewer` and `--rationale`.
+
+- `APPROVE` writes the canonical approval artifact
+  (`release_gate_approval.json`, `record_approvals/<sha>.json`,
+  `duplicate_admission_policy_approval.json`).
+- `REJECT`/`DEFER` write a signed, timestamped record under
+  `evidence/operator_decisions/` — they never create or overwrite an
+  approval. To withdraw a previously signed approval, revoke it per
+  §5 or re-sign `APPROVE` with `--force` after re-review.
+
+Review the local signing log at any time:
+
+```bash
+python3 tools/operator_sign.py audit --root .
+```
+
+### 4b. Local human-review interface (optional)
+
+For reviewing the packaged requests without editing JSON by hand:
+
+```bash
+export NEPSE_OPERATOR_KEYRING=~/nepse-operator-keys/keyring.json
+python3 tools/human_review_server.py     --key-file ~/nepse-operator-keys/<signer>.key
+# open http://127.0.0.1:8777/
+```
+
+Localhost-only, stdlib-only. Lists all `review_packages_batch*`
+packages with verified evidence hashes; each request page shows
+original vs proposed values, source evidence, restrictions and a
+signing form (APPROVE/REJECT/DEFER, default DEFER). Decisions go
+through `review_queue.py sign` with your key file — the server never
+sees key material.
 
 ## 5. Revocation
 
