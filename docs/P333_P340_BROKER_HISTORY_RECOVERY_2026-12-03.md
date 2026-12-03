@@ -140,3 +140,36 @@ VERIFIED_COMPLETE) · investigation of 5,930 DIFF + 1,189 UNAVAILABLE
 sidecar records · authoritative NEPSE rounding/dedup/odd-lot policy ·
 effective-dated broker directory & sector master · exchange-certified
 calendar · independent human review/merge of PRs #41/#61/#72/#80/#79.
+
+---
+
+## P341–P345 addendum (2026-12-04)
+
+- **P341**: `tools/p341_txn_equivalence.py` applies T25 rounding-pair
+  adjudication. Partial results: the 5 five-field DIFFERS dates resolve
+  as chukul-superset (2025-07-29/30: +500 chukul-only rows;
+  2026-01-25: +9,455; 2026-01-26: +18,319; 2026-04-29: 1↔1) — hf is
+  incomplete on those dates, chukul is the better population.
+  Full 488-date dual-source adjudication in progress.
+- **8 chukul PARSE_ERROR dates are corrupt source files** — bydate
+  JSON byte-truncated mid-record (9–24MB); hf intact → recoverable
+  via hf pending adjudication.
+- **P342**: `p342_residual_investigation` — residual 2,780 DIFFs sit
+  on 48 dates (47 PARTIAL + unclassified 2026-07-29, which is outside
+  the affected inventory and needs its own source audit); 957
+  UNAVAILABLE all on PARTIAL dates where kaggle is nearly empty and
+  hf==chukul counts are identical — strong recovery-upgrade
+  candidates pending p341 adjudication; 145 TOLERANCE_ONLY on 85
+  dates retained restricted.
+- **P343**: `p343_ohlcv_coordination` — 3,121 floorsheet-present/
+  OHLCV-missing symbol-date gaps over 1,677 dates; 463 gap dates are
+  in the affected inventory (189 RECOVERABLE broker populations
+  already rebuilt). OHLCV open/close reconstruction remains Agents
+  1/6/7 scope — broker data does not substitute.
+- **P344**: `p344_final_footprint` — 421 vs 420 reconciled (extra date
+  = 2024-12-19 equal-count-id-diff); seven windows carry
+  expected/available/missing semantics; qualified populations =
+  p335 recovered + p324 T22 corrections.
+- **P345**: acceptance package — all artifacts hash-bound; large
+  symbol-daily regenerable via checkpoint output_sha256; commits and
+  CI recorded in PR #83.
