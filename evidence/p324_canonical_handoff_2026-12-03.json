@@ -1,0 +1,24 @@
+{
+ "artifact": "p324_canonical_handoff",
+ "generated_utc": "2026-12-03T09:05:07+00:00",
+ "methodology_version": "p324-v1",
+ "scanner_repo_head": "bda0c10d4049e732f5727036d5b9024f5520356d",
+ "import_function": "app.broker_ingestion.reconcile_broker_batch",
+ "batch_rows_attempted": 5000,
+ "coverage_status": "complete",
+ "coverage_ratio": "1",
+ "accepted": 0,
+ "quarantined": 5001,
+ "quarantine_reason_counts": {
+  "source_rights_unverified": 1,
+  "unverified_broker_identity": 5000,
+  "source_rights_not_approved": 5000,
+  "source_payload_hash_mismatch": 5000,
+  "missing_verified_session_finality": 5000
+ },
+ "memory_eligible": false,
+ "readback": "report object returned; admitted_records=0",
+ "note": "fail-closed verified: unverified broker identities and unapproved source rights quarantine every row; no data admitted to scanner memory",
+ "admitted_records": 0,
+ "production_activation": false
+}

@@ -1,0 +1,67 @@
+{
+ "artifact": "p324_scanner_integration_evidence",
+ "generated_by": "agent5 p324",
+ "consumer": "nepse-elite-ai-scanner-pro@bda0c10d4049e732f5727036d5b9024f5520356d backend/app/footprint_features.py::broker_footprint_features",
+ "input_fixture": "evidence/p324_scanner_party_fixture_5session_2026-12-03.csv.gz",
+ "input_rows": 787790,
+ "top_status": "insufficient_evidence",
+ "top_score": null,
+ "as_of_trade_date": "2026-01-12",
+ "observed_session_count": 5,
+ "securities": 369,
+ "market_window_status": {
+  "1D": {
+   "status": "insufficient_identity_coverage_or_history",
+   "score": null,
+   "verified_amount_coverage_pct": 0.0,
+   "window_complete": true
+  },
+  "1W": {
+   "status": "insufficient_identity_coverage_or_history",
+   "score": null,
+   "verified_amount_coverage_pct": 0.0,
+   "window_complete": true
+  },
+  "1M": {
+   "status": "insufficient_identity_coverage_or_history",
+   "score": null,
+   "verified_amount_coverage_pct": 0.0,
+   "window_complete": false
+  },
+  "3M": {
+   "status": "insufficient_identity_coverage_or_history",
+   "score": null,
+   "verified_amount_coverage_pct": 0.0,
+   "window_complete": false
+  },
+  "6M": {
+   "status": "insufficient_identity_coverage_or_history",
+   "score": null,
+   "verified_amount_coverage_pct": 0.0,
+   "window_complete": false
+  },
+  "1Y": {
+   "status": "insufficient_identity_coverage_or_history",
+   "score": null,
+   "verified_amount_coverage_pct": 0.0,
+   "window_complete": false
+  },
+  "2Y": {
+   "status": "insufficient_identity_coverage_or_history",
+   "score": null,
+   "verified_amount_coverage_pct": 0.0,
+   "window_complete": false
+  }
+ },
+ "persistent_broker_flow_count": 0,
+ "broker_participation_summary": {
+  "verified_broker_rows": 0,
+  "unmapped_or_unverified_rows": 787790,
+  "unverified_row_share": 1.0,
+  "verified_buy_amount": "0",
+  "verified_sell_amount": "0",
+  "verified_net_amount": "0",
+  "verified_amount_total": "0",
+  "status": "insufficient_evidence"
+ }
+}
