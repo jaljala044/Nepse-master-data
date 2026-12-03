@@ -1,0 +1,34 @@
+{
+ "artifact": "agent11_a32_a76_acceptance_v2",
+ "producer_commit": "ce766ce1",
+ "prior": "fd58c7da (see agent11_a8_acceptance_2026-12-03.json)",
+ "admitted_records": 0,
+ "agent8_suite": "83 tests PASS @ce766ce1 (1 skipped)",
+ "independent_checks": {
+  "plaintext_release_gate_approval_rejected": {
+   "actual": [
+    "approval_attestation_unsupported",
+    "decision_not_approved",
+    "approval_request_mismatch",
+    "decided_at_invalid",
+    "missing_reviewer"
+   ],
+   "status": "PASS"
+  },
+  "review_ready_evidence_bytes_v2": {
+   "expected": "every REVIEW_READY request's declared sha256 resolves to bytes reproducing the hash",
+   "actual": "146/146 verified; 411 evidence files independently re-hashed, 0 failures; categories 146 READY + 1 UNRESOLVED_CHRONOLOGY + 1 UNRESOLVED_IDENTITY = 148",
+   "status": "PASS",
+   "note": "byte recovery (T02-T05 @69d21b4f) confirmed real: 117 requests moved MISSING_SOURCE_BYTES->REVIEW_READY legitimately"
+  },
+  "review_packages": {
+   "actual": "10 packages, DEFER defaults, admitted_records=0",
+   "status": "PASS"
+  }
+ },
+ "status": "SYNTHETIC_TEST_PASS + INTEGRATION_PASS",
+ "blockers": [
+  "0 authenticated release approvals (no keyring)",
+  "real admission awaits human signing"
+ ]
+}
