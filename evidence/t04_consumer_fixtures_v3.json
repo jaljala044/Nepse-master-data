@@ -7,8 +7,8 @@
  ],
  "fixtures": [
   {
-   "producer_sha": "761c04690a3fd271a7828dcbbea9899dddc32c67",
-   "consumer_sha": "761c04690a3fd271a7828dcbbea9899dddc32c67",
+   "producer_sha": "ac8283913e8411487f7606f1cc3431bbdb199a99",
+   "consumer_sha": "ac8283913e8411487f7606f1cc3431bbdb199a99",
    "consumer": "t14_consumer_fixtures_v3",
    "date": "2026-08-26",
    "symbol": "NABIL",
@@ -88,13 +88,15 @@
     ],
     "note": "interval OHLC does not prove intra-interval transaction sequence; no order-book depth inferred"
    },
-   "ledger_sha256": "75f6fb78521fdd5185591655680ea6e782ef2250f630d05170636387ad90cb36",
+   "ledger_sha256": "0a8c3937122f70306e70d9638f9ce0b7a0b3184f7f0a635c1f4d6d61f7e500f7",
+   "producer_module_sha256": "e648413808476ccfed4237a69d2e4464f22709e849747b03588fe9f61ab6a0db",
+   "consumer_module_sha256": "a192d81be080c2ed2b36284a579053ddfa0ada284f1bbd88522c4538f292cb95",
    "candle_file_sha256": "7c94b89cf490d62ac21bdfc337d1479257640497b3a2a2d19a1d2f9070c4a8d7",
    "verdict": "PASS_WITH_RESTRICTIONS"
   },
   {
-   "producer_sha": "761c04690a3fd271a7828dcbbea9899dddc32c67",
-   "consumer_sha": "761c04690a3fd271a7828dcbbea9899dddc32c67",
+   "producer_sha": "ac8283913e8411487f7606f1cc3431bbdb199a99",
+   "consumer_sha": "ac8283913e8411487f7606f1cc3431bbdb199a99",
    "consumer": "t14_consumer_fixtures_v3",
    "date": "2026-06-26",
    "symbol": "NABIL",
@@ -178,13 +180,15 @@
     ],
     "note": "interval OHLC does not prove intra-interval transaction sequence; no order-book depth inferred"
    },
-   "ledger_sha256": "75f6fb78521fdd5185591655680ea6e782ef2250f630d05170636387ad90cb36",
+   "ledger_sha256": "0a8c3937122f70306e70d9638f9ce0b7a0b3184f7f0a635c1f4d6d61f7e500f7",
+   "producer_module_sha256": "e648413808476ccfed4237a69d2e4464f22709e849747b03588fe9f61ab6a0db",
+   "consumer_module_sha256": "a192d81be080c2ed2b36284a579053ddfa0ada284f1bbd88522c4538f292cb95",
    "candle_file_sha256": "73452fd090fb0498f757c0685598dbb878c71bbaf65ffc04ec7b375192bce09f",
    "verdict": "PASS_WITH_RESTRICTIONS"
   },
   {
-   "producer_sha": "761c04690a3fd271a7828dcbbea9899dddc32c67",
-   "consumer_sha": "761c04690a3fd271a7828dcbbea9899dddc32c67",
+   "producer_sha": "ac8283913e8411487f7606f1cc3431bbdb199a99",
+   "consumer_sha": "ac8283913e8411487f7606f1cc3431bbdb199a99",
    "consumer": "t14_consumer_fixtures_v3",
    "date": "2026-08-26",
    "symbol": "ADBL",
@@ -278,13 +282,15 @@
     ],
     "note": "interval OHLC does not prove intra-interval transaction sequence; no order-book depth inferred"
    },
-   "ledger_sha256": "75f6fb78521fdd5185591655680ea6e782ef2250f630d05170636387ad90cb36",
+   "ledger_sha256": "0a8c3937122f70306e70d9638f9ce0b7a0b3184f7f0a635c1f4d6d61f7e500f7",
+   "producer_module_sha256": "e648413808476ccfed4237a69d2e4464f22709e849747b03588fe9f61ab6a0db",
+   "consumer_module_sha256": "a192d81be080c2ed2b36284a579053ddfa0ada284f1bbd88522c4538f292cb95",
    "candle_file_sha256": "7c94b89cf490d62ac21bdfc337d1479257640497b3a2a2d19a1d2f9070c4a8d7",
    "verdict": "PASS_WITH_RESTRICTIONS"
   },
   {
-   "producer_sha": "761c04690a3fd271a7828dcbbea9899dddc32c67",
-   "consumer_sha": "761c04690a3fd271a7828dcbbea9899dddc32c67",
+   "producer_sha": "ac8283913e8411487f7606f1cc3431bbdb199a99",
+   "consumer_sha": "ac8283913e8411487f7606f1cc3431bbdb199a99",
    "consumer": "t14_consumer_fixtures_v3",
    "date": "2026-06-26",
    "symbol": "ADBL",
@@ -390,12 +396,20 @@
     ],
     "note": "interval OHLC does not prove intra-interval transaction sequence; no order-book depth inferred"
    },
-   "ledger_sha256": "75f6fb78521fdd5185591655680ea6e782ef2250f630d05170636387ad90cb36",
+   "ledger_sha256": "0a8c3937122f70306e70d9638f9ce0b7a0b3184f7f0a635c1f4d6d61f7e500f7",
+   "producer_module_sha256": "e648413808476ccfed4237a69d2e4464f22709e849747b03588fe9f61ab6a0db",
+   "consumer_module_sha256": "a192d81be080c2ed2b36284a579053ddfa0ada284f1bbd88522c4538f292cb95",
    "candle_file_sha256": "73452fd090fb0498f757c0685598dbb878c71bbaf65ffc04ec7b375192bce09f",
    "verdict": "PASS_WITH_RESTRICTIONS"
   }
  ],
  "negative": [
+  {
+   "case": "t13_restricted_symbol",
+   "verdict": "REJECTED_T13_RESTRICTED_OC_MISMATCH",
+   "symbol": "CYCL",
+   "date": "2025-11-27"
+  },
   {
    "case": "missing_decision_ts",
    "verdict": "REJECTED_DECISION_TIMESTAMP_MISSING"
@@ -411,10 +425,6 @@
   {
    "case": "future_decision_ts",
    "verdict": "REJECTED_DECISION_TIMESTAMP_IN_FUTURE"
-  },
-  {
-   "case": "t13_demoted_but_t06_verified",
-   "verdict": "REJECTED_NO_T13_ROW"
   },
   {
    "case": "unverified_date",

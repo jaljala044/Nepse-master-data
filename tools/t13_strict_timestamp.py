@@ -69,6 +69,11 @@ def validate_tx(rec, ts_field="time", cid_field="contract_no", sym_field="stock_
     if us<SESSION_START_US or us>SESSION_END_US:
         return False,"outside_session_phase",False,None
     cid=_field(rec,cid_field)
+    # CSV-quoting artifact repair: some hf files carry contract ids wrapped in
+    # a stray apostrophe (e.g. '2025120101000001). Stripping the quote recovers
+    # the true id — corroborated byte-for-byte against chukul `transaction`
+    # ids on overlapping rows. Never invents ids; only removes quoting.
+    cid=cid.strip("'\"").strip()
     if not cid.isdigit(): return False,"missing_or_invalid_contract_id",False,None
     sym=rec.get(sym_field)
     if not sym: return False,"missing_symbol",False,None

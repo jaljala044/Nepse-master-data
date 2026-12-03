@@ -92,14 +92,16 @@ def t13_eligible(led,conf,date,symbol,source="hf"):
 
 # ---------------- T17 candles ----------------
 def load_t17_manifest():
-    return json.loads(T17_MANIFEST.read_text()) if T17_MANIFEST.exists() else {"files":{}}
+    if not T17_MANIFEST.exists(): return None
+    return json.loads(T17_MANIFEST.read_text())
 
 def load_candles(date,symbol,source="hf",interval="15m",expected_sha=None):
-    """Load T17-regenerated candles; VERIFY file sha256 against manifest when
-    expected_sha given (or manifest entry). Returns (rows, error)."""
-    man=load_t17_manifest().get("files",{})
+    """Load T17-regenerated candles; VERIFY file sha256 against manifest.
+    Missing manifest -> MANIFEST_MISSING (case R62-A)."""
+    man=load_t17_manifest()
+    if man is None: return None,"MANIFEST_MISSING"
     key=f"{date}__{source}"
-    entry=man.get(key)
+    entry=man.get("files",{}).get(key)
     p=T17/f"{key}.csv.gz"
     if not p.exists(): return None,"MISSING_CANDLE_FILE"
     actual=sha(p)
@@ -162,25 +164,27 @@ def bos_choch(candles):
         if h is None or l is None:continue
         if all(h>d(candles[j]["high"]) for j in (i-2,i-1,i+1,i+2)):swings.append((i+2,h,"H"))
         if all(l<d(candles[j]["low"]) for j in (i-2,i-1,i+1,i+2)):swings.append((i+2,l,"L"))
+    # R62-C: most recent CONFIRMED swing of each type is the reference level —
+    # a newer lower swing high supersedes an older higher one.
     trend=None;broken_hi=None;broken_lo=None
-    confirmed_hi=None;confirmed_lo=None
+    last_hi=None;last_lo=None;last_hi_i=-1;last_lo_i=-1
     for i in range(n):
         c=d(candles[i]["close"])
         if c is None:continue
         for ci,p,k in swings:
             if ci<=i:  # only swings confirmed at or before this candle
-                if k=="H" and (confirmed_hi is None or p>confirmed_hi):confirmed_hi=p
-                if k=="L" and (confirmed_lo is None or p<confirmed_lo):confirmed_lo=p
-        bull=c>confirmed_hi if confirmed_hi is not None else False
-        bear=c<confirmed_lo if confirmed_lo is not None else False
-        if bull and confirmed_hi!=broken_hi:
+                if k=="H": last_hi,last_hi_i=p,ci
+                if k=="L": last_lo,last_lo_i=p,ci
+        bull=last_hi is not None and c>last_hi
+        bear=last_lo is not None and c<last_lo
+        if bull and last_hi!=broken_hi:
             kind="BOS_BULL" if trend=="BULL" else "CHoCH_BULL"
             events.append((kind,int(candles[i]["bucket_min"])))
-            broken_hi=confirmed_hi;trend="BULL"
-        elif bear and confirmed_lo!=broken_lo:
+            broken_hi=last_hi;trend="BULL"
+        elif bear and last_lo!=broken_lo:
             kind="BOS_BEAR" if trend=="BEAR" else "CHoCH_BEAR"
             events.append((kind,int(candles[i]["bucket_min"])))
-            broken_lo=confirmed_lo;trend="BEAR"
+            broken_lo=last_lo;trend="BEAR"
     return events,restrictions
 
 def fvg(candles,width_min):
@@ -228,7 +232,9 @@ def compute_features(candles,interval,tie_stats=None):
     # sequencing-dependent signals restricted where ambiguity present
     sweeps=liquidity_sweeps(candles)
     if amb:
-        sweeps=[s for s in sweeps if int(s[1]) not in seq_restricted] or sweeps
+        # R62-D: sweeps inside ambiguous intervals are REMOVED — an empty
+        # result is correct, never fall back to unrestricted signals.
+        sweeps=[s for s in sweeps if int(s[1]) not in seq_restricted]
     return {"bos_choch":events,"fvg":fvg(candles,w),"sweeps":sweeps,
             "volume_confirmation":volume_confirmation(candles),
             "ambiguous_intervals":amb,
@@ -268,6 +274,10 @@ def run_fixture(date="2026-08-26",symbol="NABIL",decision_ts=None,source="hf",
     if dt is None:
         res["verdict"]=f"REJECTED_{dec_or_err.upper()}";return res
     res["decision_ts_utc"]=dt.isoformat()
+    # R62-B: decision must not precede the candle's trading date (NPT)
+    npt_date=dt.astimezone(NPT).date().isoformat()
+    if npt_date<date:
+        res["verdict"]="REJECTED_DECISION_BEFORE_SESSION";return res
     ok,why=t13_eligible(led,conf,date,symbol,source)
     if not ok:
         res["verdict"]=f"REJECTED_{why}";return res
@@ -287,6 +297,8 @@ def run_fixture(date="2026-08-26",symbol="NABIL",decision_ts=None,source="hf",
     feat=compute_features(pre,interval,ties)
     res.update({"intervals":len(pre),"features":feat,
                 "ledger_sha256":sha(LEDGER),
+                "producer_module_sha256":sha(ROOT/"tools/t17_t13_candles.py"),
+                "consumer_module_sha256":sha(ROOT/"tools/t14_consumer_fixtures.py"),
                 "candle_file_sha256":sha(T17/f"{date}__{source}.csv.gz")})
     if feat["ambiguous_intervals"]:
         res["verdict"]="PASS_WITH_RESTRICTIONS"
@@ -320,11 +332,20 @@ def compute_tie_stats(date,symbol,source="hf"):
 
 def negative_fixtures():
     out=[]
+    led,conf=load_ledger()
+    # restricted-by-T13 symbol (dynamic) -> must reject even with valid decision ts
+    target=None
+    for (dt,sym,src),r in led.items():
+        if r["decision"].startswith("RESTRICTED_") and sym!="__PAIR__":
+            target=(dt,sym,src);break
+    if target:
+        dt,sym,src=target
+        r=run_fixture(date=dt,symbol=sym,source=src,decision_ts=dt+"T18:00:00+05:45")
+        out.append({"case":"t13_restricted_symbol","verdict":r["verdict"],"symbol":sym,"date":dt})
     cases=[("missing_decision_ts",dict(decision_ts=None)),
            ("malformed_decision_ts",dict(decision_ts="not-a-date")),
            ("naive_decision_ts",dict(decision_ts="2026-08-26T15:30:00")),
            ("future_decision_ts",dict(decision_ts="2999-01-01T00:00:00+05:45")),
-           ("t13_demoted_but_t06_verified",dict(date="2025-12-01",decision_ts="2025-12-01T18:00:00+05:45")),
            ("unverified_date",dict(date="2024-01-02",decision_ts="2024-01-02T18:00:00+05:45")),
            ("missing_symbol",dict(symbol="ZZZZNOPE",decision_ts="2026-08-26T18:00:00+05:45"))]
     for name,kw in cases:
