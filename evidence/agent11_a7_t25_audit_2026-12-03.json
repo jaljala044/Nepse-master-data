@@ -1,0 +1,52 @@
+{
+ "artifact": "agent11_a7_t25_audit_2026-12-03",
+ "auditor": "Agent 11 independent QA",
+ "producer": {
+  "repo": "jaljala044/Nepse-master-data",
+  "branch": "agent7/l5-historical-intraday-qualification",
+  "head": "0f583a65",
+  "note": "t25 tool rewrite + regenerated JSON are UNCOMMITTED producer worktree changes; audited by independent execution, not by trusting output"
+ },
+ "method": "independently executed tools/t25_hf_chukul_txn_equivalence.py (user-rewritten six-field Decimal multiset) + separate faithful re-implementation of the per-date loop",
+ "results": {
+  "dates_audited": 32,
+  "dates_with_missing": "30 (missing>0) + 2 zero-missing reconciled (2025-12-10, 2026-01-08)",
+  "hf_rows_total": 2405047,
+  "chukul_rows_total": 2405047,
+  "population_equality": "EXACT row-count equality both directions on all 32 dates",
+  "exact_sixfield_cid_coverage": 223193,
+  "amount_field_exception_cids": 51,
+  "rounding_exception_dates": [
+   "2025-12-01",
+   "2025-12-02",
+   "2025-12-03"
+  ],
+  "rounding_pairs_total": 16268,
+  "pair_breakdown": {
+   "2025-12-01": 5298,
+   "2025-12-02": 4956,
+   "2025-12-03": 6014
+  },
+  "missing_cids_total": 223244,
+  "uncovered_cids": 0,
+  "arithmetic": "223193+51=223244 exact; all Decimal, no float",
+  "input_hash": "p324 missing-tx artifact sha256 cb08dca4... verified vs PINNED_SHA",
+  "all_ok": true,
+  "regenerated_json_sha256": "387e259d33429b60e52d681b2a200bce28f28cea354d22a435ee3db234cbf401",
+  "committed_json_sha256": "0dba330bc9f887c0677d41ac192f218783a83655d740990852959b172b4f9b21"
+ },
+ "p04_findings": {
+  "t25_executable_vs_committed": "RESOLVED \u2014 old committed JSON used 30-date tuple-multiset; rewritten tool audits 32 dates with stronger six-field Decimal multiset + executable rounding classification; conclusions consistent (223,244 cids verified present both ways)",
+  "223193_exact_6field": "VERIFIED \u2014 cids_covered_exact sum",
+  "51_amount_exceptions": "VERIFIED \u2014 cids_covered_rounding 49+1+1 on the 3 pair-integrity dates",
+  "3_rounding_dates": "VERIFIED",
+  "multiplicity": "VERIFIED \u2014 list-consumption multiset diff preserves duplicates",
+  "decimal_arithmetic": "VERIFIED \u2014 Decimal throughout, norm_int integral check",
+  "historical_identity": "no new identity claims introduced by T25; unchanged",
+  "p313": "2 failures remain owner-blocked (eac72479/c65f2b59); no producer-side remediation observed at 0f583a65"
+ },
+ "anomaly": "first execution crashed TypeError all_ok&=ok (file mid-edit); immediate rerun clean 29 EXACT + 3 ROUNDING + ALL_OK \u2014 transient, not a logic defect",
+ "pending": "producer must commit rewritten tool + regenerated evidence JSON",
+ "admitted_records": 0,
+ "budget_usd": 0
+}
