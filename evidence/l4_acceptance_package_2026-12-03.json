@@ -1,0 +1,114 @@
+{
+ "artifact": "l4_acceptance_package_2026-12-03",
+ "for": "Agent 11 \u2014 A32-A95 + Level 4 acceptance",
+ "admitted_records": 0,
+ "tested_implementation_commit": "8ca2f9020289bcecde2262c9316c38883ea48a8a",
+ "note": "subsequent commits on this branch are evidence-metadata only",
+ "producer": {
+  "repo": "jaljala044/Nepse-master-data",
+  "branch": "agent8/l4-canonical-release-integration",
+  "base": "ed9ef0c5983f4e41793c38fd4da330a6e99997e4 (PR #76 frozen baseline)",
+  "head": "8ca2f9020289bcecde2262c9316c38883ea48a8a"
+ },
+ "consumer_shas": {
+  "staging_release_refresh.py": "agent9 worktree /private/tmp/agent9-wt @ f014989c0d9e25da25a7d2818298f058cba02780",
+  "canonical_history_consumer.py": "scanner-a3-wt @ 23c1b9bf (agent3 Level 4)",
+  "release_status_api": "scanner-pro agent8/l4-release-status-panel @ 98b96bfb66f3f03e986530db6c22cb47a7f826ff (PR #565, base agent11/l5 f86dada1)"
+ },
+ "artifact_digests_sha256": {
+  "p341_corroboration_csv": "161b91f94679669edf6548cd55d3c1b6bfa3978615156d1ac8af3238371fccce",
+  "p341_handoff": "1d5acfb71f0a6d242a81eb158a90aa22c0d4538e79836a1055b0b688b41ebf97",
+  "crosswalk": "6c206af66f1184a790cc49c2adc4f546c58543236936d59708d123a0d0ed2f59",
+  "owner_decision_package": "775c6791aa61ed485c7caa12a408c33a0aae2873f74e6be434b8bc5a83ee6a46",
+  "ledger_v5_csv": "28c301c80393862fb496aa28ae25accef31b1538c39f067588a162b1e7a6cc4a",
+  "bundle_corr_a_manifest": "9b6e22af0da8d58591e6d8df7a2bbb5c92c7e2e2d9ad4c4f1e211e0609102b27",
+  "bundle_corr_d_manifest": "6ad1212894e6af56de57f227763aca3dbe41e290834fa5fcfabf9b51294d458c"
+ },
+ "requirement_matrix": {
+  "T08_reconciliation": {
+   "status": "SYNTHETIC_TEST_PASS",
+   "evidence": "tools/p349_p350_crosswalk.py + t08 crosswalk; 11,743 bijective; 7,574/3,062/1,107/11,743/5,091 reconciled; Agent-1 P354 authoritative superset; P355 +440 -> 8,014 factual (P359)"
+  },
+  "T09_p341_import": {
+   "status": "INTEGRATION_PASS",
+   "evidence": "l4_t09; versioned packaging contract; consumer-1 typed import 8,947 rows; consumer-2 ADMITTED_FOR_RESEARCH 16/16 verified; idempotent/tamper/digest rejections executed"
+  },
+  "T10_ledger_v5": {
+   "status": "SYNTHETIC_TEST_PASS",
+   "evidence": "l4_t10; 1,489 rows validated; 30/30 artifact hash spot-checks; dispositions 1,397/21/65/6 confirmed vs agent10 audit; all pending gate"
+  },
+  "T11_turnover_reader": {
+   "status": "SYNTHETIC_TEST_PASS",
+   "evidence": "l4_t11; certified mode requires authenticated hashes; ledger tamper rejected; agent6 @3cc0fe53 adopted; API surface gap documented"
+  },
+  "T12_owner_interface": {
+   "status": "QUALIFIED",
+   "evidence": "l4_t12_t14; all required controls verified live L3/L4; 146+3 cases preserved; Agent-10 cohort disjoint"
+  },
+  "T13_pwa_panel": {
+   "status": "IMPLEMENTED_NOT_TESTED_BROWSER",
+   "evidence": "scanner PR #565 @98b96bfb \u2014 API+panel+3 tests pass; real API values verified; browser execution requires Agent-9/11 environment"
+  },
+  "T14_resilience": {
+   "status": "INTEGRATION_PASS",
+   "evidence": "l4_t12_t14; concurrent/crash locks, generation switch, real rollback, tamper, invalid readback, missing digest all executed"
+  },
+  "T15_continuous": {
+   "status": "PARTIAL",
+   "evidence": "l4_t15; all stages executed or recorded with exact SHAs; backtesting/PWA-browser consumption pending downstream"
+  },
+  "T16_this_package": {
+   "status": "READY_FOR_INDEPENDENT_REVIEW"
+  }
+ },
+ "test_commands": [
+  "python3 -m unittest test_l3_release_hardening test_canonical_release test_operator_sign_a77 test_human_review_server  # 111 tests OK",
+  "python3 tools/p349_p350_crosswalk.py --p349 evidence/agent1_p348_p352/p349_...json --p350 evidence/agent1_p348_p352/p350_...json --out /tmp/x.json",
+  "python3 tools/package_turnover_corroboration.py --csv evidence/agent1_p341/...csv --handoff evidence/agent1_p341/...json --manifest <bundle> --payload-dir <dir> --out-manifest <m> --out-payload-dir <d> --tag p341 --bundle-id staging_bundle_rel-2026-01-05a_2026-01-05e",
+  "python3 tools/validate_agent10_ledger_v5.py --csv evidence/agent10_v5/...csv --audit evidence/agent10_v5/...json --staging-root <agent10 staging> --spot-check 30",
+  "python3 tools/verified_turnover.py --sidecar <csv> --certified --expected-sha256 <hex> --eligible-ledger <csv> --expected-ledger-sha256 <hex> --symbol S --security-id I --trade-date D",
+  "cd /tmp/scanner-a8-l4/backend && python3 -m unittest tests.test_release_status  # 3 tests OK"
+ ],
+ "p341_disposition": "INTEGRATION_PASS \u2014 actual research data imported through both supported consumers via versioned packaging",
+ "owner_decision_inventory": {
+  "review_ready": 146,
+  "unresolved_requests": 2,
+  "duplicate_policy": 1,
+  "total_cases": 3,
+  "all_default": "DEFER",
+  "authenticated_approvals": 0
+ },
+ "blockers": [
+  {
+   "blocker": "owner signature (NEPSE_OPERATOR_KEYRING)",
+   "owner": "human owner"
+  },
+  {
+   "blocker": "146 human decisions pending",
+   "owner": "human owner"
+  },
+  {
+   "blocker": "CA/suspension ledgers exist but ALL UNVERIFIED_OCR_REVIEW \u2014 clearance impossible until Agent-4 verification completes",
+   "owner": "Agent-4"
+  },
+  {
+   "blocker": "PWA browser execution + mobile render",
+   "owner": "Agent-9/11"
+  },
+  {
+   "blocker": "turnover sidecar API/indicator/backtest adoption",
+   "owner": "Agent-3/5/6/9/10"
+  },
+  {
+   "blocker": "11-29 session MISSING_EVIDENCE (P357)",
+   "owner": "Agent-1/6"
+  }
+ ],
+ "ci": "pending \u2014 draft PR on exact head",
+ "financial": {
+  "development_usd": 0,
+  "operating_usd": 0,
+  "paid_services": "NONE",
+  "production_ai": "DISABLED"
+ }
+}
