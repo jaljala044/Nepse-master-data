@@ -22,9 +22,13 @@ REPO_DIR = ROOT.name  # e.g. md-ocr
 
 def main():
     idx = json.loads(IDX.read_text())
+    # ledger may contain retry lines; last record per filePath wins
+    latest = {}
+    for r in idx["records"]:
+        latest[r.get("filePath")] = r
     docs = []
     skipped = []
-    for r in idx["records"]:
+    for r in latest.values():
         sha = r.get("sha256")
         if not sha:
             skipped.append({"filePath": r.get("filePath"),
