@@ -1,0 +1,49 @@
+{
+ "artifact": "agent11_a32_a76_acceptance",
+ "producer_commit": "fd58c7da",
+ "admitted_records": 0,
+ "agent8_suite": "83 tests PASS (test_admission_security_a70 + test_canonical_release + test_release_gate)",
+ "independent_checks": {
+  "plaintext_release_gate_approval_rejected": {
+   "command": "canonical_release.verify_admission_chain(root, evidence/release_admission_2026-11-29.json)",
+   "expected": "reject unsigned approval",
+   "actual": [
+    "approval_attestation_unsupported",
+    "decision_not_approved",
+    "approval_request_mismatch",
+    "decided_at_invalid",
+    "missing_reviewer"
+   ],
+   "status": "PASS"
+  },
+  "review_ready_evidence_bytes": {
+   "expected": "29 REVIEW_READY each resolve+reproduce declared sha256",
+   "actual": "29/29 verified independently via review_evidence_index sha256_to_paths + rehash",
+   "status": "PASS"
+  },
+  "review_packages": {
+   "expected": "<=10 packages, DEFER defaults, admitted_records=0",
+   "actual": "10 packages; recommended_decision=DEFER; admitted_records=0",
+   "status": "PASS"
+  },
+  "request_accounting": {
+   "expected": "categories sum to unique request count",
+   "actual": "118 MISSING_SOURCE_BYTES + 29 REVIEW_READY + 1 UNRESOLVED_CHRONOLOGY = 148 unique (p170); +1 DUPLICATE_POLICY_REVIEW = 149 queue",
+   "status": "PASS"
+  }
+ },
+ "covered_by_agent8_suite": [
+  "A70 plaintext rejected at every entry point",
+  "A71 non-circular end-to-end signed workflow",
+  "A72 revocation+expiry+signer",
+  "A73 review-queue approval gate",
+  "A74 evidence drift blocks apply",
+  "A75 approval reuse/scope/expiry",
+  "A76 generation preservation+bundle certification"
+ ],
+ "status": "SYNTHETIC_TEST_PASS + INTEGRATION_PASS (evidence-byte level)",
+ "blockers": [
+  "0 authenticated release approvals (no keyring) \u2014 eligible=0 by design",
+  "real canonical admission awaits human signing"
+ ]
+}
