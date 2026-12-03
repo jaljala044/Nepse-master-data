@@ -26,7 +26,7 @@ CLS=EV/"t05_chronology_classification_v2.csv"
 CAND=EV/"t05_oc_promotion_candidates.csv.gz"
 OUT=EV/"t13_security_eligibility_ledger.csv.gz"
 CKPT=EV/"t13_ledger_checkpoint.json"
-METHODOLOGY_VERSION="t13-strict-timestamp-2.0.0"
+METHODOLOGY_VERSION="t13-strict-timestamp-2.1.0"
 SRC_SHA={"hf":lambda d: sha(ROOT/"data/staging/hf_floorsheet"/f"{d}.csv.gz"),
          "yonepse_tail":lambda d: sha(ROOT/"data/staging/yonepse_floorsheet_tail"/f"{d}.json"),
          "mazinod13":lambda d: sha(ROOT/"data/staging/mazinod13_floorsheet"/f"{d}.csv")}
