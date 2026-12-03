@@ -1,4 +1,88 @@
-# Agent 10 — acceptance package (N01–N10)
+# Agent 10 — acceptance package (N01–N18, final)
+
+## Round 2 addendum (correction-evidence completion)
+
+Branch: `agent10/anomaly-session-filter-acceptance` — commits through
+`ac2167bd` + this round. Baseline PR #56.
+
+### TASK 01 — correction-evidence completion
+
+Ledger rebuilt as **v2** (`tools/agent10_correction_ledger_v2.py` →
+`evidence/agent10_correction_request_ledger_v2_2026-12-02.csv`):
+
+- 1,592 raw source proposals → **1,489 ledger requests** (numeric-aware
+  dedupe; the 59 apparent conflicts in the string-naive pass were
+  float-format artifacts `338` vs `338.0` — **0 genuine conflicts**).
+- Missing-evidence recovery from authorized archives:
+  - `security_id`: **0 missing** (recovered from candidate feeds)
+  - `original_source_hash`: **0 missing** (feed artifact SHA-256 +
+    provenance row refs)
+  - `replacement_source_hash`: **0 missing** — resolved against copied
+    source bytes: `evidence/sharehub_price_history/` (6 files),
+    `evidence/merolagani_unadjusted/` (12), `evidence/official_daily_
+    security_prices/` (5 response bodies), `data/staging/chukul_
+    historydata/`, `data/staging/kaggle_floorsheet/`
+  - `original_value`: 66 still missing — 59 `turnover` + 6 `volume`
+    fields whose original bytes exist in no authorized archive →
+    honestly classified INCOMPLETE, not fabricated.
+- Completeness: **1,418 REVIEW_READY / 65 INCOMPLETE_EVIDENCE /
+  6 REFERENCE_ONLY_PRE2015** (was 1,488 missing security IDs etc. in v1).
+
+### TASK 02 — N11–N17 mandatory cases (consumer v2)
+
+`tools/agent10_downstream_consumer_v2.py` + `test_agent10_correction_gates.py`
+(13 tests, all pass). Real-ledger dispositions on 1,489 requests:
+
+| Disposition | Count |
+|---|---|
+| STAGED_PENDING_APPROVAL | 1,401 |
+| REJECT_INVALID_GEOMETRY | 17 |
+| INCOMPLETE_EVIDENCE | 65 |
+| REFERENCE_ONLY (pre-2015) | 6 |
+
+Cases verified: A/F conflict quarantine · B no confidence upgrade ·
+C unverified-session HOLD · D complete-candle geometry (original candle
+overlaid with proposals; high<low or high<close rejected) · E
+NaN/Inf/nonpositive rejection · G missing source bytes/value →
+incomplete · H pre-2015 reference-only.
+
+### TASK 03 — N18 actual canonical consumer execution
+
+`evidence/agent10_canonical_consumer_execution_2026-12-02.json`:
+
+- Ran Agent 8's actual `canonical_release.py` (from
+  `origin/agent8/canonical-release`): `rehearsal` and `build` both
+  **fail closed** — `admission_kind_mismatch` + approval unreadable.
+- Cryptographic binding verified, not existence-checked: forged
+  approval (`request_sha256` mismatch) → `approval_request_mismatch`;
+  correctly-bound synthetic pair in `/tmp/fake-root` → chain verifies
+  and `admitted_keys` derives 37,699 Tier-A keys from hash-bound
+  assignment artifacts (synthetic scratch only, zero repo writes).
+- **Dependency drift resolved by content**: PR #469 pin `855013e7` is an
+  ancestor of head `e86b94de`; **0 admission_evidence files changed** —
+  feeds byte-identical, pin remains content-valid. Head adds only
+  calendar-review docs + `session_calendar_evidence.py`. Approval
+  artifacts on head are a PENDING template (`approved:false`) and an
+  unmatched PENDING_VALIDATION submission — **no valid authorization
+  exists upstream either**.
+- PR #476: 24 files, zero overlap with #469, research-only.
+
+### N11–N18 matrix
+
+| ID | Requirement | Status |
+|----|-------------|--------|
+| N11 | Reassess all 1,489 requests; recover missing security IDs/hashes/values | INTEGRATION_PASS — v2 ledger, 0 missing IDs/hashes |
+| N12 | Review-ready vs incomplete separation | INTEGRATION_PASS — 1,418 / 65 / 6 |
+| N13 | Cases A–H mandatory behaviors | SYNTHETIC_TEST_PASS — 13/13 tests |
+| N14 | Recompute counts, preserve conflicts | INTEGRATION_PASS — 1,489 recomputed from 1,592 proposals |
+| N15 | Actual canonical admission + correction consumers | INTEGRATION_PASS — real canonical_release.py executed; forged/bound approval tests |
+| N16 | Record-specific rejection (incomplete/forged/conflicts) | INTEGRATION_PASS — approval_request_mismatch + per-request dispositions |
+| N17 | Zero admissions without valid authorization | INTEGRATION_PASS — admitted_records=0 everywhere |
+| N18 | Dependency drift via content comparison; no auto-merge | INTEGRATION_PASS — 0 feed files changed pin→head; neither PR merged |
+
+---
+
+# Agent 10 — acceptance package (N01–N10, round 1)
 
 Branch: `agent10/anomaly-session-filter-acceptance`
 Baseline: `3581034ce6d4497ba99a6b1d79b3510cb49904e1`
