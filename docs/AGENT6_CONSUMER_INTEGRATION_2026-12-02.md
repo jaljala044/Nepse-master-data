@@ -95,3 +95,42 @@ calendar only.
 - Calendar owner certification of proposed sessions: pending.
 - Predictive validation: BLOCKED_EXTERNAL (Agent-3 certified data).
 - Effective-dated sector membership: no authoritative source.
+
+---
+
+# Certification round addendum (2026-12-03, head d73d5807)
+
+- **T01 index recovery**: eligibility package v2 — 43,620 records →
+  0 ELIGIBLE_CANDIDATE / 43,031 INCOMPLETE / 11 QUARANTINED_CONFLICT /
+  578 QUARANTINED_GEOMETRY / 0 nonpositive. Geometry violations
+  subclassified: ~862 precision-level (≤0.1% of close, retained flagged
+  in INCOMPLETE — never rounded into validity) vs 578 material
+  quarantined; ShareSansar zero high/low reclassified missing→INCOMPLETE.
+  5 conflicting (date,sector) groups preserved both-sources.
+  Publication timestamps, effective-dated membership and index
+  methodology remain unavailable → no self-eligibility.
+- **T02 calendar**: Agent-1 PR #58 @ `21bcfb3d` consumed; consumer-
+  verified SHA-256 of raw payloads matches cert JSON for
+  2026-11-30/12-01/12-02 (358/350/366 dual-source rows). 2026-11-29
+  payloads verified absent locally. 2026-12-03 partial-day (48 official
+  rows + floorsheet 404) → MISSING_EVIDENCE. trading_calendar.csv
+  identical → proposals v3 only, NO rebuild (nothing valid added).
+  44 recovered sessions are floorsheet candidates inside certified
+  sessions (Agent-7 chronology scope).
+- **T03 M89–M96**: consumer hardened — mandatory manifest + per-dataset
+  sha256 pins, invalid-date rejection, NaN/malformed mandatory numeric
+  rejection, cross-dataset decision-date consistency, freshness vs
+  certified sessions (CURRENT/HISTORICAL/STALE/UNKNOWN), exposure↔risk
+  contradiction withheld, PIT provenance block. 24 consumer tests pass
+  incl. 10 new A–J cases.
+- **T04 validation v2**: non-overlapping stride=h sampling, partition
+  purge/embargo, dispersion/MFE/MAE/max-DD, unconditional-benchmark
+  excess, 0–100bps cost sensitivity, dev/holdout. RESEARCH_ONLY;
+  predictive validation BLOCKED_EXTERNAL.
+- **T05 PWA**: `frontend/agent6-market.js` + v31 card — health/regime/
+  risk/exposure/A-D breadth tiles, sector RS heatmap, dataset status,
+  freshness badges, withheld warnings, historical date picker;
+  responsive 1440/768/390; e2e spec asserts live status update.
+  Consumer branch rebased onto Agent-9 `8f77d6fe` → head `98841376`.
+- Financial declaration: $0 dev / $0 monthly / no paid services /
+  production AI recommendations DISABLED.
