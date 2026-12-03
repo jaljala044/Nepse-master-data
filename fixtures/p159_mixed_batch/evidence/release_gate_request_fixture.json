@@ -1,0 +1,18 @@
+{
+  "admissible_tier": "A_VERIFIED_PENDING_RELEASE",
+  "generated_at_utc": "2026-12-01T10:03:47.634007+00:00",
+  "instructions": "To approve: create evidence/release_gate_approval.json with request_sha256 equal to tier_report_sha256, decision=APPROVED, reviewer, decided_at (ISO-8601 with timezone), and rationale. Then run: python3 tools/release_gate.py apply --root .",
+  "kind": "release_gate_request",
+  "schema_version": 1,
+  "scope": {
+    "admitted_before_gate": 0,
+    "records_reviewed": 3,
+    "tier_counts": {
+      "A_VERIFIED_PENDING_RELEASE": 2,
+      "D_QUARANTINED": 1
+    }
+  },
+  "tier_assignments": [],
+  "tier_report": "exception_admission_tiers_fixture.json",
+  "tier_report_sha256": "f8adf06c28d73f6466cb8cd375e55c00d85fe92098b5a16c4851db156d38f8bc"
+}

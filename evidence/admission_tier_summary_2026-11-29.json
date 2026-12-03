@@ -23,11 +23,11 @@
   "official_superseded_archive_rows": 61494,
   "unjoined_repeats_inventory": false,
   "tiers_report": "evidence/exception_admission_tiers_2026-11-29.json",
-  "tiers_report_sha256": "40991066b9739dfae938cdc2befb0843936da09088cb15e79a01143da94174cd",
+  "tiers_report_sha256": "aa87450a1f19baa4165c90847ccae2f949e20d1ec959d65ae9c1a7143019513c",
   "assignments": [
     {
       "path": "evidence/admission_tier_assignments_chukul_history_2026-11-29.csv",
-      "sha256": "c8ea8cf1a3040459bf0de2ab937fa581404ed6ffafdb5833effcae2a432c590a"
+      "sha256": "9b2846dc165a2f99984a47ef1e6f35d0ffed10fcdd9479fa6d1cb8c79066f4b2"
     },
     {
       "path": "evidence/admission_tier_assignments_exception_ledger_2026-11-29.csv",
@@ -35,19 +35,19 @@
     },
     {
       "path": "evidence/admission_tier_assignments_nepse_official_2026-11-29.csv",
-      "sha256": "93337b716cf1b1a6643e05ef8cf9c02e34558cfd99b6c0f4938409871cfb8b85"
+      "sha256": "09ec7fcf8006f8e290815cffd47d7cb73b42552acb54a536c6571e0b4fa14458"
     },
     {
       "path": "evidence/admission_tier_assignments_sharesansar_history_2026-11-29.csv",
-      "sha256": "f9182e2a0c3be1f398b1f8a54bff034815913a7678341a0db76d0acaa043828b"
+      "sha256": "441f8a99a0d4db74d3285d54c7053fafdcf13dfe4e7e3c9b4a1693b4ca3f6329"
     }
   ],
   "reviewed": 526348,
   "admitted": 0,
   "tiers": {
-    "C_PARTIALLY_VERIFIED_DEVELOPMENT": 124290,
+    "A_VERIFIED_PENDING_RELEASE": 226974,
     "D_QUARANTINED": 153607,
-    "A_VERIFIED_PENDING_RELEASE": 213051,
-    "B_CROSS_SOURCE_VALIDATED_RESEARCH": 35400
+    "C_PARTIALLY_VERIFIED_DEVELOPMENT": 117381,
+    "B_CROSS_SOURCE_VALIDATED_RESEARCH": 28386
   }
 }

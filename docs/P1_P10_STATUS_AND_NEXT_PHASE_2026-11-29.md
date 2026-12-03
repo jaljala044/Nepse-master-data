@@ -416,3 +416,19 @@ and over qty>=10 (odd-lot-adjusted):
   h/l-swapped geometry seen in the mismatch cluster).
 - Evidence: `evidence/exception_triple_source_divergence_2026-11-29.{csv,json}`.
   Review-only; admitted=0.
+
+## Milestone — human release gate APPLIED (2026-11-29 late)
+
+- Reviewer Jaljala's APPROVED decision (preserved in scanner repo
+  `evidence/tier_a_admission_approval.json` @ `ddefe73b`) was placed at
+  `evidence/release_gate_approval.json` after hash-chain verification
+  (`request_sha256` = sha256 of tier report = `40991066…`).
+- `release_gate.py apply` → `evidence/release_admission_2026-11-29.json`:
+  **213,051 Tier-A records admitted**; B/C/D remain non-admitted.
+- Post-gate partition + resample refreshed: verified daily now 213,051
+  rows (includes the 29 calendar-promoted keys); weekly 53,851 /
+  monthly 13,272; zero invalid OHLC skipped.
+- Caveat: any admission rerun changes the tier-report sha → approval
+  must be re-issued. `master_admission.evaluate()` still reports
+  `admitted=0` by design (pre-gate contract); the admission record is
+  the release artifact.

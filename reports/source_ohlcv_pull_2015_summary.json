@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-11-29",
+  "start_date": "2015-01-01",
+  "sources": {
+    "chukul": {
+      "rows": 401455,
+      "symbols": 281,
+      "min_date": "2015-01-01",
+      "max_date": "2026-11-27",
+      "year_partitions": {
+        "2015": 11115,
+        "2016": 13358,
+        "2017": 18582,
+        "2018": 22208,
+        "2019": 26733,
+        "2020": 23407,
+        "2021": 34246,
+        "2022": 39115,
+        "2023": 46466,
+        "2024": 55110,
+        "2025": 55262,
+        "2026": 55853
+      },
+      "output_dir": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/chukul_ohlcv_2015_2026"
+    },
+    "sharesansar": {
+      "rows": 235007,
+      "symbols": 281,
+      "min_date": "2024-03-04",
+      "max_date": "2026-11-27",
+      "year_partitions": {
+        "2024": 72145,
+        "2025": 89633,
+        "2026": 73229
+      },
+      "output_dir": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/sharesansar_ohlcv_2015_2026"
+    }
+  },
+  "note": "staged-payload extraction only; chukul=NPT-converted unadjusted OHLCV+amount, sharesansar=raw OHLC+ltp/vwap/turnover with unconfirmed price basis; all rows UNVERIFIED_SOURCE_ONLY"
+}

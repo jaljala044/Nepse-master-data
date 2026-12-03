@@ -45,3 +45,30 @@ Diffed canonical vs filtered source extracts key-by-key:
 
 The filter is provably lossless for session data; adoption on the next
 canonical regeneration is safe.
+
+## Post-gate impact — corrected by shadow admission run
+
+The parallel stream ran `run_exception_admission.py` over the filtered
+feeds (`data/staging/nsfilter_run/`):
+
+| tier | canonical | nsfilter | delta |
+|---|---:|---:|---:|
+| reviewed | 526,348 | 446,528 | −79,820 |
+| A | 213,051 | 213,051 | 0 |
+| B | 35,400 | 35,400 | 0 |
+| C | 124,290 | 123,393 | −897 |
+| D | 153,607 | 74,684 | −78,923 |
+
+**Correction to an earlier pair-level estimate:** I initially projected
+~24.7k verified rows would lose `repeats_quarantine_match` because
+their repeat-pair neighbors are phantom non-session rows. The shadow
+run disproves this — those keys remain D because the flag comes from
+the pinned repeats *inventory artifact* (external, unchanged by the
+feed filter), not from recomputed pairs. Verified against shadow tier
+assignments: repeats-only keys stay `D_QUARANTINED`.
+
+Actual nsfilter effect: removes 78,923 phantom D rows + 897 phantom C
+rows from the review pool — strictly cleaner pool, zero eligible-tier
+change, but **no promotion of existing verified rows**. Clearing the
+24,722 inventory-flagged verified rows requires repeat-inventory
+re-adjudication, a separate task.
