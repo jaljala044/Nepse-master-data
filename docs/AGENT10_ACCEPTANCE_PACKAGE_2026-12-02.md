@@ -1,4 +1,90 @@
-# Agent 10 — acceptance package (N01–N18, final)
+# Agent 10 — acceptance package (N01–N26, round 3 final)
+
+## Round 3 addendum
+
+Branch head: `2dc8bd34` (+ docs commit). Base merged through
+`04bed771` — the base now carries `release_admission_2026-11-29.json`
+(213,051 keys) + plaintext `release_gate_approval.json`.
+
+### TASK 01 — hosted CI repair
+
+`test_no_admission` rewritten (not deleted): asserts correction requests
+never carry admitted status and that the plaintext approval has no
+`attestation` block. Local suite: **600/600 PASS**. Hosted CI verified
+on exact head (see PR #56 checks).
+
+### Approval-state matrix (Agent 8 v3 verifier @ `298479f1`)
+
+`tools/agent10_gate_approval_matrix.py` →
+`evidence/agent10_gate_approval_matrix_2026-12-02.json`. Executed the
+actual `verify_release_gate_approval` + `verify_admission_chain`:
+
+| Case | Gate verifier | Legacy chain |
+|---|---|---|
+| approval absent | REJECT `gate_approval_absent` | unreadable |
+| PENDING template | REJECT `attestation_version_unsupported` | `decision_not_approved` |
+| plaintext APPROVED | REJECT `attestation_version_unsupported` | admits 0 (empty keys) |
+| forged signature | REJECT `invalid_signature` | — |
+| revoked | REJECT `approval_revoked` | — |
+| expired | REJECT `approval_expired` | — |
+| valid synthetic HMAC | **AUTHENTICATED** | clean, 0 keys |
+| **real repo state** | **REJECT `attestation_version_unsupported`** | **admits 213,051** |
+
+Key finding (N24/N25): hash agreement is NOT cryptographic
+authentication — the base-branch approval passes the legacy
+sha-binding chain but fails the v3 attestation verifier (no p166.v1
+payload, no operator keyring). No production admission is claimed by
+this work.
+
+### TASK 02 — evidence authentication (N20–N23, N26)
+
+Ledger v3 (`tools/agent10_ledger_v3_enrich.py`): originals rebound to
+RAW artifacts — exception-ledger CSV, sharesansar/chukul staging JSON
+(provenance SHA-256 verified byte-for-byte), official response bodies
+in scanner raw archive. `original_source_kind`: 1,488 RAW_ARTIFACT /
+1 unresolved. `replacement_verified`: **1,489/1,489 VERIFIED_BYTES**.
+Decimal equivalence; 0 raw-vs-recorded value mismatches. REVIEW_READY
+recomputed = 1,418 (identical membership to v2, now raw-bound).
+
+Consumer v3 (`tools/agent10_downstream_consumer_v3.py`): per-
+(original-source × replacement-lineage) candle reconstruction —
+proposed fields never mixed across sources. Dispositions: **1,397
+staged / 21 invalid-geometry / 65 incomplete / 6 pre-2015**.
+
+### TASK 03 — residual dispositions
+
+`docs/AGENT10_ROUND3_DISPOSITIONS_2026-12-02.md`: 66 missing
+original_value = 60 turnover + 6 volume absent from the exception
+ledger schema (permanent restriction); 65 vs 66 delta = SKBBL
+2014-09-18 turnover (pre-2015 → REFERENCE_ONLY). 21 geometry rejects
+preserved individually.
+
+### TASK 04 — official-inclusive session-filter regeneration
+
+`evidence_nsfilter2/` (199 MB, committed): `build_security_master.py
+--require-open-session --include-chukul` + official candidates
+session-filtered (0 drops — exchange publishes trading days only).
+429,457 candidates; drops 79,430 SS + 390 chukul = 79,820; **0 added,
+0 value diffs** on all shared keys; evidence feeds byte-identical;
+official feed sha identical to canonical. Comparison artifact:
+`evidence/agent10_nsfilter2_regeneration_2026-12-02.json`.
+
+### N19–N26 matrix
+
+| ID | Status |
+|----|--------|
+| N19 | CI failure root-caused (base gained approval artifacts) → INTEGRATION_PASS |
+| N20 | Raw-vs-derived distinction + re-extraction → INTEGRATION_PASS |
+| N21 | Decimal equivalence + per-lineage candles → SYNTHETIC_TEST_PASS |
+| N22 | Hash verification against bytes → INTEGRATION_PASS (1,489/1,489) |
+| N23 | Conflicts preserved individually → INTEGRATION_PASS |
+| N24 | Actual signed-verifier execution → INTEGRATION_PASS (matrix above) |
+| N25 | No admission without authenticated approval → INTEGRATION_PASS |
+| N26 | REVIEW_READY recomputed honestly → INTEGRATION_PASS (1,418) |
+
+---
+
+# Agent 10 — acceptance package (N01–N18, round 2)
 
 ## Round 2 addendum (correction-evidence completion)
 
