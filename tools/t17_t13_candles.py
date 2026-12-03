@@ -136,8 +136,11 @@ def main():
         out=OUT/f"{date}__{source}.csv.gz"
         with gzip.open(out,"wt",newline="") as fo:
             w=csv.DictWriter(fo,fieldnames=list(rows[0].keys()));w.writeheader();w.writerows(rows)
-        files[f"{date}__{source}"]={"sha256":sha(out),"symbols":len(stats),
-            "rows":len(rows),"source":source,"pair":key}
+        src_path={"hf":ROOT/"data/staging/hf_floorsheet"/f"{date}.csv.gz",
+                  "yonepse_tail":ROOT/"data/staging/yonepse_floorsheet_tail"/f"{date}.json",
+                  "mazinod13":ROOT/"data/staging/mazinod13_floorsheet"/f"{date}.csv"}[source]
+        files[f"{date}__{source}"]={"sha256":sha(out),"source_sha256":sha(src_path),
+            "symbols":len(stats),"rows":len(rows),"source":source,"pair":key}
         done.add(key)
         CKPT.write_text(json.dumps({"done":sorted(done),"files":files,"methodology":METHODOLOGY}))
         print(f"{key}: {len(stats)} symbols {len(rows)} rows",flush=True)

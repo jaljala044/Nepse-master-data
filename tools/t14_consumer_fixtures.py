@@ -102,11 +102,18 @@ def load_candles(date,symbol,source="hf",interval="15m",expected_sha=None):
     if man is None: return None,"MANIFEST_MISSING"
     key=f"{date}__{source}"
     entry=man.get("files",{}).get(key)
+    if entry is None: return None,"MANIFEST_ENTRY_MISSING"   # R69-A
     p=T17/f"{key}.csv.gz"
     if not p.exists(): return None,"MISSING_CANDLE_FILE"
     actual=sha(p)
-    want=expected_sha or (entry or {}).get("sha256")
-    if want and actual!=want: return None,"CANDLE_HASH_MISMATCH"
+    want=expected_sha or entry.get("sha256")
+    if not want: return None,"MANIFEST_HASH_MISSING"          # R69-A
+    if actual!=want: return None,"CANDLE_HASH_MISMATCH"
+    # R70-B: also verify the ORIGINAL SOURCE bytes hash when the manifest pins it
+    src_sha=entry.get("source_sha256")
+    if src_sha:
+        sp=SRC.get(source,Path("/nonexistent"))/ (f"{date}.csv.gz" if source=="hf" else f"{date}.json" if source=="yonepse_tail" else f"{date}.csv")
+        if sha(sp)!=src_sha: return None,"SOURCE_HASH_MISMATCH"
     rows=[]
     with gzip.open(p,"rt") as f:
         for r in csv.DictReader(f):
@@ -147,8 +154,21 @@ def contiguous_triples(candles,width_min):
         if b[1]-b[0]==width_min and b[2]-b[1]==width_min:
             yield i
 
-def filter_before_decision(candles,decision_minutes):
-    return [c for c in candles if candle_end_min(c)<=decision_minutes+1e-9]
+def filter_before_decision(candles,decision_dt_npt):
+    """R74-I: date-aware PIT. A candle is available iff its interval END
+    instant (candle date + bucket end, NPT) is <= the decision instant.
+    A decision on a LATER trading date keeps prior candles available — the
+    intraday clock of the decision day must not truncate history."""
+    out=[]
+    for c in candles:
+        w=interval_width_min(c["interval"])
+        end_min=int(c["bucket_min"])+w
+        hh,mm=divmod(end_min,60)
+        end_dt=datetime.fromisoformat(c["date"]).replace(hour=hh%24,minute=mm%60,
+            second=0,tzinfo=NPT) if w<10**8 else \
+            datetime.fromisoformat(c["date"]).replace(hour=15,minute=15,tzinfo=NPT)
+        if end_dt<=decision_dt_npt:out.append(c)
+    return out
 
 # ---------------- features (corrected math) ----------------
 def bos_choch(candles):
@@ -158,33 +178,34 @@ def bos_choch(candles):
     n=len(candles)
     if n<7:return [],[]
     events=[];restrictions=[]
-    swings=[]  # (confirm_idx, price, 'H'/'L')
+    swings=[]  # (sid, confirm_idx, price, 'H'/'L') — sid = structure identity
+    sid=0
     for i in range(2,n-2):
         h,l=d(candles[i]["high"]),d(candles[i]["low"])
         if h is None or l is None:continue
-        if all(h>d(candles[j]["high"]) for j in (i-2,i-1,i+1,i+2)):swings.append((i+2,h,"H"))
-        if all(l<d(candles[j]["low"]) for j in (i-2,i-1,i+1,i+2)):swings.append((i+2,l,"L"))
-    # R62-C: most recent CONFIRMED swing of each type is the reference level —
-    # a newer lower swing high supersedes an older higher one.
-    trend=None;broken_hi=None;broken_lo=None
-    last_hi=None;last_lo=None;last_hi_i=-1;last_lo_i=-1
+        if all(h>d(candles[j]["high"]) for j in (i-2,i-1,i+1,i+2)):swings.append((sid,i+2,h,"H"));sid+=1
+        if all(l<d(candles[j]["low"]) for j in (i-2,i-1,i+1,i+2)):swings.append((sid,i+2,l,"L"));sid+=1
+    # R74-H: structure IDENTITY determines eligibility — a newer swing at the
+    # same price is a different structure and may be broken again.
+    trend=None;broken_hi_id=None;broken_lo_id=None
+    last_hi=None;last_hi_id=None;last_lo=None;last_lo_id=None
     for i in range(n):
         c=d(candles[i]["close"])
         if c is None:continue
-        for ci,p,k in swings:
+        for s_id,ci,p,k in swings:
             if ci<=i:  # only swings confirmed at or before this candle
-                if k=="H": last_hi,last_hi_i=p,ci
-                if k=="L": last_lo,last_lo_i=p,ci
+                if k=="H": last_hi,last_hi_id=p,s_id
+                if k=="L": last_lo,last_lo_id=p,s_id
         bull=last_hi is not None and c>last_hi
         bear=last_lo is not None and c<last_lo
-        if bull and last_hi!=broken_hi:
+        if bull and last_hi_id!=broken_hi_id:
             kind="BOS_BULL" if trend=="BULL" else "CHoCH_BULL"
             events.append((kind,int(candles[i]["bucket_min"])))
-            broken_hi=last_hi;trend="BULL"
-        elif bear and last_lo!=broken_lo:
+            broken_hi_id=last_hi_id;trend="BULL"
+        elif bear and last_lo_id!=broken_lo_id:
             kind="BOS_BEAR" if trend=="BEAR" else "CHoCH_BEAR"
             events.append((kind,int(candles[i]["bucket_min"])))
-            broken_lo=last_lo;trend="BEAR"
+            broken_lo_id=last_lo_id;trend="BEAR"
     return events,restrictions
 
 def fvg(candles,width_min):
@@ -288,7 +309,7 @@ def run_fixture(date="2026-08-26",symbol="NABIL",decision_ts=None,source="hf",
     ok2,clean,reason=validate_candles(candles)
     if not ok2:
         res["verdict"]=f"REJECTED_{reason}";return res
-    pre=filter_before_decision(clean,dec_or_err)
+    pre=filter_before_decision(clean,dt.astimezone(NPT))
     if len(pre)<3:
         res["verdict"]="REJECTED_INSUFFICIENT_COMPLETED_INTERVALS";return res
     ties=None
