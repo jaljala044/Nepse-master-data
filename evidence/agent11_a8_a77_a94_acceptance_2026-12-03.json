@@ -1,0 +1,30 @@
+{
+ "artifact": "agent11_a77_a94_acceptance",
+ "producer_commit": "7291ce41",
+ "admitted_records": 0,
+ "agent8_suite": "94 tests PASS (incl. new test_operator_sign_a77: signer traversal, malformed sha, missing scope, expiry, in-repo key rejection, wrong key, revoked signer, reviewer/rationale, keyring atomicity+perms, runbook, decision values)",
+ "independent_checks": {
+  "human_review_server_localhost_bind": "PASS \u2014 non-localhost host refused at startup",
+  "html_escaping": "PASS \u2014 all user/data fields escaped via _h()",
+  "command_injection": "PASS \u2014 subprocess list-form argv, no shell",
+  "decision_files_one_shot": "PASS(partial) \u2014 existing decision blocks resubmit without --force",
+  "CSRF_ON_SIGNING_ENDPOINT": "DEFECT D-A8-01"
+ },
+ "defects": [
+  {
+   "id": "D-A8-01",
+   "severity": "HIGH",
+   "owner": "Agent 8",
+   "file": "tools/human_review_server.py::do_POST",
+   "finding": "POST /decide has NO Origin/Referer check and NO CSRF token. Any web page the owner visits while the review UI runs can auto-submit a cross-origin form POST (simple request, no preflight) that invokes `review_queue.py sign` with the owner's --key-file, forging signed APPROVE/REJECT/DEFER decisions with attacker-chosen reviewer/rationale/expiry.",
+   "reproduction": "1) operator_sign.py keygen (synthetic); 2) human_review_server.py --key-file <key> with NEPSE_OPERATOR_KEYRING set; 3) curl -X POST /decide -d 'request_id=<rid>&decision=APPROVE&reviewer=x&rationale=y&expires_at=2030-01-01T00:00:00+00:00' with NO Origin header -> signed APPROVE written to evidence/identity_record_approvals/ (verified live; artifact used synthetic test key and was removed)",
+   "expected": "reject cross-origin posts (Origin/Referer allowlist to 127.0.0.1:<port>) or require a per-session CSRF token; GET forms should embed it",
+   "actual": "signed decision created for unauthenticated request",
+   "status": "OPEN \u2014 reported to Agent 8"
+  }
+ ],
+ "status": "SYNTHETIC_TEST_PASS for A77-A87 suite; A77-A94 interface acceptance PARTIAL \u2014 one HIGH defect open",
+ "blockers": [
+  "D-A8-01 must be repaired before owner-facing review UI is safe to run"
+ ]
+}
