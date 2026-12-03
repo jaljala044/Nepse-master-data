@@ -2,8 +2,9 @@
 """AGENT 10 L5 — Agent 3 certified-history consumer acceptance (N36).
 
 Executes the REAL downstream consumer — Agent 3's
-canonical_history_consumer.py @5a419d8e (scanner repo, vendored
-byte-identical under tests/vendor_agent3_5a419d8e/) — against a bundle
+canonical_history_consumer.py @c2695417 (scanner PR #564 head,
+vendored byte-identical under tests/vendor_agent3_c2695417/) —
+against a bundle
 produced by Agent 8's canonical_release @6ce240a7 `rehearsal --emit`
 (synthetic verified fixtures; the eligible bundle carries
 eligible_records=1).
@@ -26,6 +27,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -33,13 +35,19 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VENDOR8 = ROOT / "tests" / "vendor_agent8_6ce240a7" / "tools"
+VENDOR8 = Path(os.environ.get(
+    "AGENT10_VENDOR8",
+    ROOT / "tests" / "vendor_agent8_6ce240a7" / "tools"))
 CANON = VENDOR8 / "canonical_release.py"
-CHC = ROOT / "tests" / "vendor_agent3_5a419d8e" / \
-    "canonical_history_consumer.py"
+CHC = Path(os.environ.get(
+    "AGENT10_CHC",
+    ROOT / "tests" / "vendor_agent3_c2695417" /
+    "canonical_history_consumer.py"))
 EVID = ROOT / "evidence"
 STAMP = "2026-12-03"
-OUT = EVID / f"agent10_l5_agent3_consumer_{STAMP}.json"
+OUT = EVID / os.environ.get(
+    "AGENT10_L5_OUT",
+    f"agent10_l5_agent3_consumer_{STAMP}.json")
 
 
 def _load_chc():
@@ -92,15 +100,56 @@ def main():
     shutil.copytree(cert_src, cons / "evidence" / cert_dirname)
     shutil.copytree(snaps[0],
                     cons / "releases" / "generations" / gen_id)
+    # authenticated approval + external keyring for the consumer's own
+    # p166.v1 verification (L5 consumer verifies signatures itself)
+    # The rehearsal deletes release_gate_approval.json after its
+    # no-approval negative test, so reconstruct the SAME synthetic
+    # p166.v1 approval (same keyring key, same request binding) with an
+    # early decided_at so point-in-time cutoffs remain meaningful.
+    reh_ev = emit / "work" / "evidence"
+    keyring = emit / "work" / "keyring_syn.json"
+    ring = json.loads(keyring.read_text())
+    key_hex = ring["keys"][0]["key_hex"]
+    kid = ring["keys"][0]["key_id"]
+    req = json.loads((reh_ev / "release_gate_request_syn.json")
+                     .read_text())
+    spec = importlib.util.spec_from_file_location(
+        "p154_l5c", VENDOR8 / "p154_capture_attestation.py")
+    p154 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(p154)
+    payload = {
+        "decision": "APPROVED",
+        "request_sha256": req["tier_report_sha256"],
+        "methodology_version": "release_gate.v1",
+        "reviewer": "SYNTHETIC_REVIEWER",
+        "decided_at": "2014-12-30T00:00:00+00:00",
+        "rationale": "synthetic rehearsal (reconstructed for consumer)",
+    }
+    appr_doc = {"kind": "release_gate_approval",
+                "attestation": {
+                    "attestation_version": "p166.v1",
+                    "signer_key_id": kid,
+                    "payload": payload,
+                    "signature": p154.sign(
+                        payload, bytes.fromhex(key_hex))}}
+    appr_path = cons / "evidence" / "release_gate_approval.json"
+    appr_path.write_text(json.dumps(appr_doc))
+    cutoff = "2015-01-02T00:00:00+00:00"
 
     chc = _load_chc()
     verdict = chc.inspect_release_bundle(
-        cons / "evidence" / bman.name, repo_root=cons)
+        cons / "evidence" / bman.name, repo_root=cons,
+        approval_path=appr_path,
+        keyring_path=keyring, decision_cutoff=cutoff)
     bars = chc.load_certified_ohlcv_bars(
-        cons / "evidence" / bman.name, repo_root=cons)
+        cons / "evidence" / bman.name, repo_root=cons,
+        approval_path=appr_path,
+        keyring_path=keyring, decision_cutoff=cutoff)
     # PIT cutoff before available_at
     pit = chc.load_certified_ohlcv_bars(
         cons / "evidence" / bman.name, repo_root=cons,
+        approval_path=appr_path,
+        keyring_path=keyring,
         decision_cutoff="2014-12-31T00:00:00+00:00")
     # tamper one payload byte -> must reject
     victim = cons / "releases" / "generations" / gen_id / \
@@ -108,15 +157,17 @@ def main():
     orig = victim.read_bytes()
     victim.write_bytes(orig + b"x")
     tampered = chc.inspect_release_bundle(
-        cons / "evidence" / bman.name, repo_root=cons)
+        cons / "evidence" / bman.name, repo_root=cons,
+        approval_path=appr_path,
+        keyring_path=keyring, decision_cutoff=cutoff)
     victim.write_bytes(orig)
 
     report = {
         "artifact": f"agent10_l5_agent3_consumer_{STAMP}",
-        "producer": "Agent8 canonical_release @6ce240a7 (PR #74, "
-                    "vendored byte-identical)",
-        "consumer": "Agent3 canonical_history_consumer @5a419d8e "
-                    "(scanner repo, vendored byte-identical)",
+        "producer": f"Agent8 canonical_release {VENDOR8.parent.name} "
+                    "(vendored byte-identical)",
+        "consumer": f"Agent3 canonical_history_consumer "
+                    f"{CHC.parent.name} (vendored byte-identical)",
         "bundle": bman.name,
         "bundle_sha256": __import__("hashlib").sha256(
             bman.read_bytes()).hexdigest(),

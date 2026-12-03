@@ -47,12 +47,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import agent10_synthetic_v5_integration as S  # noqa: E402  (select_corrections)
 
 EVID = ROOT / "evidence"
-VENDOR = ROOT / "tests" / "vendor_agent8_6ce240a7" / "tools"
+VENDOR = Path(os.environ.get(
+    "AGENT10_VENDOR8",
+    ROOT / "tests" / "vendor_agent8_6ce240a7" / "tools"))
 GATE = VENDOR / "release_gate.py"
 SIGN = VENDOR / "operator_sign.py"
 CANON = VENDOR / "canonical_release.py"
 STAMP = "2026-12-03"
-OUT = EVID / f"agent10_l5_production_consumers_{STAMP}.json"
+OUT = EVID / os.environ.get(
+    "AGENT10_L5_OUT",
+    f"agent10_l5_production_consumers_{STAMP}.json")
 
 OHLCV = ("open", "high", "low", "close", "volume")
 # certify/bundle read the frozen admission filename
@@ -317,9 +321,9 @@ def main():
 
     report = {
         "artifact": "agent10_l5_production_consumers_2026-12-03",
-        "consumer": ("Agent8 canonical_release @6ce240a7 "
-                     "(PR #74, vendored byte-identical) + release_gate "
-                     "p166.v1 + operator_sign @6ce240a7"),
+        "consumer": (f"Agent8 canonical_release {VENDOR.parent.name} "
+                     "(vendored byte-identical) + release_gate "
+                     "p166.v1 + operator_sign"),
         "producer": "agent10 ledger v5 @23eaa1d3",
         "synthetic_root": str(work),
         "corrections_integrated": len(admitted),
