@@ -38,10 +38,13 @@ affected dates:
 Criteria: RECOVERABLE = a strictly-larger non-kaggle source exists
 with no bidirectional conflict; PARTIAL = bidirectional overlap
 differences; VERIFIED_COMPLETE = kaggle is max and others subsets.
-Tuple-level equivalence upgrade (Agent 7 T25 methodology) applied to
-T22 dates in PR #79; per-date tuple verification for the remaining
-RECOVERABLE dates is the documented next step — row-count/id-set
-superset is necessary but not sufficient for VERIFIED_COMPLETE.
+Tuple-level verification executed (`p334_tuple_equivalence`
+CSV + 5-field pass): naive six-field exact multiset equality is 0/208
+dual-source dates — but spot-check shows five-field (amount-excluded)
+multisets are IDENTICAL (hf amount = exact qty×rate, chukul rounds);
+this is the ROUNDING_EXCEPTION class Agent 7's T25 handles for T22.
+RECOVERABLE therefore stays the honest class pending T25-style
+rounding-pair adjudication per date.
 
 ## P335 — Historical aggregate reconstruction — COMPLETE (research tier)
 
@@ -69,10 +72,16 @@ output SHA-256, done_dates).
 
 | Category | Records |
 |---|---:|
-| EXACT_AGREE | 76,052 |
-| TOLERANCE_ONLY | 363 |
-| DIFF | 5,930 |
-| UNAVAILABLE | 1,189 |
+| EXACT_AGREE | **79,652** (after P335 recovered populations) |
+| TOLERANCE_ONLY | 145 |
+| DIFF | 2,780 |
+| UNAVAILABLE | 957 |
+
+(baseline before recovery incorporation: 76,052 / 363 / 5,930 /
+1,189 — recovery resolved ~56% of DIFFs.) Remaining DIFFs concentrate
+in 48 dates: 47 are PARTIAL-class bidirectional conflicts (correctly
+restricted) + 1 unclassified. All 957 UNAVAILABLE dates are affected
+dates with no usable broker population — null, not zero.
 
 P328's float-tolerance "match" count (76,415) decomposes into 76,052
 exact + 363 tolerance-only — tolerance is reported separately, never

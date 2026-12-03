@@ -1,14 +1,14 @@
 {
  "artifact": "p336_sidecar_exact_reconciliation",
- "generated_utc": "2026-12-03T19:23:57+00:00",
+ "generated_utc": "2026-12-03T19:55:24+00:00",
  "methodology_version": "p333-p340-v1",
  "sidecar_sha256_verified": true,
  "sidecar_duplicate_keys_rejected": 0,
  "categories": {
-  "EXACT_AGREE": 76052,
-  "DIFF": 5930,
-  "UNAVAILABLE": 1189,
-  "TOLERANCE_ONLY": 363
+  "EXACT_AGREE": 79652,
+  "UNAVAILABLE": 957,
+  "DIFF": 2780,
+  "TOLERANCE_ONLY": 145
  },
  "note": "all Decimal; EXACT_AGREE bit-equal; TOLERANCE_ONLY within max(1.00, 0.1%) band and reported separately \u2014 never promoted to exact; missing broker population -> UNAVAILABLE (null), not zero",
  "admitted_records": 0,

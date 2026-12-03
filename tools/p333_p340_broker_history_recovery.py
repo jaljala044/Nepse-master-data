@@ -367,12 +367,24 @@ def cmd_p336(args):
             k = (r["trade_date"], r["symbol"])
             sell[k] += Decimal(r["verified_sell_turnover"] or "0")
             buy[k] += Decimal(r["verified_buy_turnover"] or "0")
+    # p335 recovered aggregates REPLACE p322 rows on rebuilt dates
+    rec_dates = set()
+    if REB_CKPT.is_file():
+        rec_dates = set(json.loads(REB_CKPT.read_text())
+                        .get("done_dates", []))
+    rsym = EV / f"p335_recovered_broker_symbol_daily_{STAMP}.csv.gz"
+    if rsym.is_file():
+        with gzip.open(rsym, "rt", newline="") as f:
+            for r in csv.DictReader(f):
+                k = (r["trade_date"], r["symbol"])
+                sell[k] += Decimal(r["verified_sell_turnover"] or "0")
+                buy[k] += Decimal(r["verified_buy_turnover"] or "0")
     sidecar_dates = {d for d, _ in vt}
     for yfp in sorted(EV.glob("p322_broker_symbol_daily_*_*.csv.gz")):
         with gzip.open(yfp, "rt", newline="") as f:
             for r in csv.DictReader(f):
                 fd = r["trade_date"]
-                if fd in t22 or fd not in sidecar_dates:
+                if fd in t22 or fd in rec_dates or fd not in sidecar_dates:
                     continue
                 k = (fd, r["symbol"])
                 sell[k] += Decimal(r["verified_sell_turnover"] or "0")
