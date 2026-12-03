@@ -798,3 +798,139 @@ class TestH85H91ReconciliationSecurity(unittest.TestCase):
         self.assertFalse(any("candidates" in f["path"]
                              for f in man["files"]))
         self.assertEqual(out["admitted_records"], 0)
+
+
+class TestH93H100FinalAcceptance(unittest.TestCase):
+    """P338 adversarial cases A-J (G/H covered by TestH85H91 F/D)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.old = (ci.STG, ci.RAW, ci.CAND)
+        ci.STG = Path(self.tmp.name) / "staging"
+        ci.RAW = ci.STG / "raw"; ci.CAND = ci.STG / "candidates"
+
+    def tearDown(self):
+        ci.STG, ci.RAW, ci.CAND = self.old
+        self.tmp.cleanup()
+
+    # A. official OHLCV but no independent tape -> explicit
+    #    corroboration restriction, never silent verification
+    def test_a_missing_tape_corroboration_restricted(self):
+        import p334_recovered_eligibility as p334
+        rec = {"symbol": "AAA", "open": "1", "high": "2", "low": "1",
+               "close": "2", "volume": 100, "turnover": "200",
+               "txn_count": 2, "security_id": "1"}
+        cls, reasons = p334.classify(rec, "2026-12-01", {}, {}, {},
+                                     True)
+        self.assertEqual(cls, "REVIEW_READY")
+        self.assertIn("independent_corroboration=ABSENT", reasons)
+        # zero-volume record: no trades expected -> no restriction
+        rec0 = dict(rec, volume=0)
+        _, r0 = p334.classify(rec0, "2026-12-01", {}, {}, {}, True)
+        self.assertNotIn("independent_corroboration=ABSENT", r0)
+
+    # B. missing CA evidence file -> UNKNOWN_CA_COVERAGE
+    def test_b_missing_ca_file_unknown_coverage(self):
+        import p334_recovered_eligibility as p334
+        old = p334.CA_CSV
+        p334.CA_CSV = Path(self.tmp.name) / "nonexistent.csv"
+        try:
+            ca, avail = p334.load_ca()
+            self.assertFalse(avail)
+            rec = {"symbol": "AAA", "open": "1", "high": "2", "low": "1",
+                   "close": "2", "volume": 0, "turnover": "0",
+                   "txn_count": 0, "security_id": "1"}
+            cls, reasons = p334.classify(rec, "2026-12-01", {"AAA": {}},
+                                         {}, ca, avail)
+            self.assertIn("ca_coverage=UNKNOWN_CA_COVERAGE", reasons)
+        finally:
+            p334.CA_CSV = old
+
+    # C. negative turnover rejected
+    def test_c_negative_turnover_quarantined(self):
+        r = row("AAA", t=-100)
+        rows, fl = ci.normalize_records(
+            "nepse_official_today_price", [r], "2026-12-01")
+        self.assertIn("NEGATIVE_TURNOVER", rows[0]["flags"])
+        self.assertEqual(rows[0]["trading_status"], "QUARANTINED")
+        self.assertEqual(fl["NEGATIVE_TURNOVER"], 1)
+
+    # D. fractional txn_count rejected
+    def test_d_fractional_txn_count_quarantined(self):
+        r = row("AAA")
+        r["totalTransaction"] = 5.5
+        rows, fl = ci.normalize_records(
+            "nepse_official_today_price", [r], "2026-12-01")
+        self.assertIn("INVALID_TXN_COUNT", rows[0]["flags"])
+        self.assertEqual(rows[0]["trading_status"], "QUARANTINED")
+        self.assertEqual(fl["INVALID_TXN_COUNT"], 1)
+        # negative count also rejected; integral count accepted
+        r2 = row("BBB"); r2["totalTransaction"] = -1
+        rows2, _ = ci.normalize_records(
+            "nepse_official_today_price", [r2], "2026-12-01")
+        self.assertEqual(rows2[0]["trading_status"], "QUARANTINED")
+
+    # E. missing business date -> incomplete evidence
+    def test_e_missing_business_date_incomplete(self):
+        # sharesansar rows require per-row dates
+        r = {"symbol": "AAA", "open": 1, "high": 2, "low": 1,
+             "close": 2, "volume": 10, "turnover": 20}
+        rows, fl = ci.normalize_records(
+            "sharesansar_history", [r], "2026-12-01")
+        self.assertIn("MISSING_BUSINESS_DATE", rows[0]["flags"])
+        self.assertEqual(rows[0]["trading_status"], "QUARANTINED")
+        # official rows: businessDate present and matching -> clean
+        r2 = row("BBB"); r2["businessDate"] = "2026-12-01"
+        rows2, _ = ci.normalize_records(
+            "nepse_official_today_price", [r2], "2026-12-01")
+        self.assertNotIn("MISSING_BUSINESS_DATE", rows2[0]["flags"])
+        self.assertEqual(rows2[0]["trading_status"], "TRADED")
+
+    # F. date absent from authenticated calendar -> session
+    #    eligibility restricted (covered by P335 test_j; assert here)
+    def test_f_not_in_calendar_restricts_session(self):
+        self.assertEqual(ci.session_status(CAL, "1999-01-01"),
+                         "NOT_IN_CALENDAR")
+        self.assertEqual(
+            ci.classify_session("1999-01-01", "NOT_IN_CALENDAR", {}),
+            "MISSING_EVIDENCE")
+
+    # I. source hash mismatch blocks classification/rebuild
+    def test_i_hash_mismatch_blocks_rebuild(self):
+        body = json.dumps({"content": [row("AAA")]}).encode()
+        ci.store_raw("nepse_official_today_price", "2026-12-01",
+                     body, {})
+        p = ci.RAW / "nepse_official_today_price" / "2026-12-01.json"
+        p.write_bytes(b'{"content":[]}')
+        rep = ci.rebuild_day("2026-12-01", cal=CAL)
+        self.assertEqual(rep.get("error"), "hash_mismatch")
+        self.assertFalse((ci.CAND / "2026-12-01.json").exists())
+
+    # J. externally quarantined security contributes nothing to
+    #    verified tape aggregates
+    def test_j_external_quarantine_zero_contribution(self):
+        cols = ["stockId", "qty", "rate", "amount", "contractId",
+                "time", "buyer", "seller"]
+        txns = [["100", 10, 100, 1000, "C1", "t", "b", "s"],
+                ["200", 10, 50, 500, "C2", "t", "b", "s"]]
+        payload = {"columns": cols, "transactions": txns}
+        recs, stats = ci.aggregate_floorsheet_tape(
+            payload, "2026-12-01", quarantined_sids={"100"})
+        self.assertEqual(len(recs), 1)
+        self.assertEqual(recs[0]["security_id"], "200")
+        self.assertEqual(stats["EXTERNAL_QUARANTINE"], 1)
+        self.assertEqual(stats["ACCEPTED"], 1)
+        self.assertTrue(stats["disposition_reconciled"])
+        # loader honours configured file
+        qf = Path(self.tmp.name) / "q.json"
+        qf.write_text(json.dumps(
+            {"2026-12-01": ["300"], "2026-12-02": ["400"]}))
+        old = ci.EXTERNAL_QUARANTINE_FILE
+        ci.EXTERNAL_QUARANTINE_FILE = str(qf)
+        try:
+            self.assertEqual(ci.load_external_quarantine("2026-12-01"),
+                             {"300"})
+            self.assertEqual(ci.load_external_quarantine("2026-12-03"),
+                             set())
+        finally:
+            ci.EXTERNAL_QUARANTINE_FILE = old
