@@ -1,0 +1,35 @@
+rehearsal workdir: /tmp/p353-rehearsal
+[OK] signed authorization (p166.v1 HMAC, synthetic key) — key_id=k_425ed4e4a36b30… approval_sha256=ccbdff3c7e97dcd8…
+[OK] record admission artifact (frozen keys) — admitted_keys=13 dataset_admitted_records=0
+[OK] build generation rel-2026-12-03a
+[OK] verify generation rel-2026-12-03a
+[OK] certify rel-2026-12-03a — eligible_records=1 records=12
+[OK] bundle rel-2026-12-03a
+[OK] bundle contract spot-check — dataset_sha256=92a2f889dd754c3b… files=24 csv_tables=21 eligible_records=1
+[OK] full contract + eligible record + turnover sidecar — csv_tables=21 eligible_records=1 sidecar=['certification/canonical_record_turnover_2026-12-03a.csv'] states={'broker_aggregates': 'BLOCKED', 'corporate_actions': 'RESEARCH_ONLY', 'floorsheet': 'RESEARCH_ONLY', 'market_indices': 'RESEARCH_ONLY', 'sector_history': 'RESEARCH_ONLY', 'sector_indices': 'RESEARCH_ONLY', 'security_identities': 'REFERENCE_BOUND'}
+[OK] activate generation rel-2026-12-03a
+[OK] consumer typed import gen1 (20 tables, eligible=1) — ['IMPORTED+ACTIVATED staging_bundle_rel-2026-12-03a_2026-12-03a: 21 tables, previous=None (transactional, views live, obsolete_views_dropped=0)']
+[OK] eligible bundle rejected without opt-in flag — REJECT: eligible_records nonzero — record admission not authorized (pass --allow-eligible-records with bound gate eviden
+[OK] consumer verify-db gen1 — VERIFY-OK generation staging_bundle_rel-2026-12-03a_2026-12-03a: 21 tables match stored schema+digests
+[OK] database readback via generation views — expected_views=21 missing=[] total_rows=80 eligible_rows=[('REH', datetime.date(2015, 1, 5), 'ELIGIBLE')]
+[OK] API readback (app boots, /health 200) — /health 200
+[OK] app ingest via /v1/ingest/csv — rows_accepted=12 expected=12
+[OK] GET /v1/data/REH returns ingested bars — status=200 rows=12 expected=12
+[OK] POST /v1/scan executes (honest scope result) — status=out_of_scope bucket=out_of_scope
+[OK] backtesting_engine.run_strategy_horizons executes — horizons=4 admitted_records=0 cost_basis=zero_cost_research_only
+[OK] PWA shell assets served — manifest=200 sw=200 index=200
+[OK] build generation rel-2026-12-03b
+[OK] verify generation rel-2026-12-03b
+[OK] certify rel-2026-12-03b — eligible_records=1 records=12
+[OK] bundle rel-2026-12-03b
+[OK] activate generation rel-2026-12-03b
+[OK] consumer typed import gen2 (switch) — ['IMPORTED+ACTIVATED staging_bundle_rel-2026-12-03b_2026-12-03b: 21 tables, previous=staging_bundle_rel-2026-12-03a_2026-12-03a (transactional, views live, obsolete_views_dropped=2)']
+[OK] verify-db gen2 active
+[OK] consumer rollback to gen1 — ROLLED BACK active generation staging_bundle_rel-2026-12-03b_2026-12-03b -> staging_bundle_rel-2026-12-03a_2026-12-03a (
+[OK] verify-db after rollback (gen1 active)
+[OK] gen2 eligibility parity — gen1=1 gen2=1
+[OK] revocation blocks new activation — ['approval_revoked:revocation_record:synthetic revocation test']
+[OK] tampered DB rejected by verify-db — REJECT: post-import tampering detected: [('ohlcv_2015', 'digest mismatch')]
+
+evidence -> /tmp/p353_rehearsal_evidence.json
+RESULT: ALL PASS (31/31)

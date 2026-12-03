@@ -1,0 +1,23 @@
+{
+ "artifact": "f01_independent_evidence_access",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "portable_package": {
+  "path": "/Users/mac/Desktop/Nepse Elite V3.01/evidence_packages/a01_staging_captures_2026-12-03.tar.gz",
+  "sha256": "3355ceb24f2619cb3bb563f0661c1313b1bf7ea22ba05e88513d88c1b4ad63d3",
+  "bytes": 17628231,
+  "contents": "full continuous_ingest staging root: raw/ (632 original captures), manifest.jsonl, candidates/, reports, checkpoint/state/freshness",
+  "access": "read-only file access for Agent-11; no credentials contained (public market data only)",
+  "relocation_verification": {
+   "extract_to": "/tmp/a01_relocated/continuous_ingest",
+   "result": "632/632 sha256 MATCH, 0 mismatch, 0 missing"
+  }
+ },
+ "date_normalization_fix": "removed dead/malformed date expression in tools/a01_original_evidence_package.py",
+ "index_csv": "evidence/a01_original_staging_index_2026-12-03.csv (632 rows: source,date,symbol,status,retrieved_at,manifest_sha256,recomputed_sha256,verify,relative_path,durable_path,source_url_template)",
+ "financial": {
+  "budget_usd": 0,
+  "paid_services": "NONE"
+ },
+ "status": "READY_FOR_INDEPENDENT_REVIEW"
+}

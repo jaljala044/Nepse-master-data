@@ -1,0 +1,56 @@
+{
+ "artifact": "f04_agent5_truncation_consumption",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "consumed": [
+  {
+   "pr": 80,
+   "branch": "agent5/p325-p332-broker-final-qualification",
+   "head": "5915e85d",
+   "key": "p326_truncation_audit: 672 subset_truncated_dates of 698 count-mismatch (837 overlap)"
+  },
+  {
+   "pr": 83,
+   "branch": "agent5/p333-p340-broker-history-recovery",
+   "head": "2c2e6441",
+   "key": "p333/p334/p336/p337 successor \u2014 authoritative"
+  }
+ ],
+ "successor_authoritative": {
+  "affected_dates": 715,
+  "date_range": "2023-01-01..2026-04-29",
+  "classifications": {
+   "RECOVERABLE": 421,
+   "PARTIAL": 278,
+   "VERIFIED_COMPLETE": 16
+  },
+  "reasons": {
+   "SUBSET_TRUNCATED": 225,
+   "PARTIAL_OVERLAP|SUBSET_TRUNCATED": 252,
+   "ID_SET_EQUAL_DESPITE_COUNT_DIFF|SUBSET_TRUNCATED": 195,
+   "EQUAL_COUNT_ID_DIFF": 17,
+   "PARTIAL_OVERLAP": 15,
+   "ID_SET_EQUAL_DESPITE_COUNT_DIFF|PARTIAL_OVERLAP": 11
+  },
+  "recovery_population_txn_rows": 3185739,
+  "rebuilt_broker_daily_rows": 31225,
+  "sidecar_reconciliation": {
+   "EXACT_AGREE": 76052,
+   "DIFF": 5930,
+   "TOLERANCE_ONLY": 363,
+   "UNAVAILABLE": 1189
+  }
+ },
+ "cohort_overlap": {
+  "certification_cohort_dates": "2026-08-27..2026-11-27 (44 sessions)",
+  "overlap_with_715_affected_dates": 0,
+  "conclusion": "Agent-5 floorsheet truncation (kaggle/hf/chukul floorsheet sources, max date 2026-04-29) is DISJOINT from the certification cohort which is sourced from official NEPSE API + yonepse post-2026-08. No daily OHLCV, turnover, txn_count or factual-eligibility impact on the 11,743-record cohort."
+ },
+ "affected_dimensions": "broker-history windows 1D-2Y only; 278 PARTIAL dates remain restricted; missing sessions propagate as sessions_missing \u2014 never zero-filled (p337 policy verified)",
+ "certification_guard": "cohort sessions require official-source post-close completeness gate (P348) \u2014 floorsheet populations cannot silently satisfy it because cohort evidence.sha256 binds official payloads only",
+ "agent7_coordination": "identity layer unaffected: truncation is row-count level on floorsheet exports; Agent-7's 500 unresolved identities are symbol-mapping, separate dimension. No new identity conflicts introduced.",
+ "financial": {
+  "budget_usd": 0
+ },
+ "status": "READY_FOR_INDEPENDENT_REVIEW"
+}

@@ -1,0 +1,49 @@
+{
+ "artifact": "f05_latest_daily_evidence",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "acquisition_run": {
+  "command": "NEPSE_STAGING_ROOT=<staging> python3 tools/continuous_ingest.py run --incremental",
+  "head": "(this commit)"
+ },
+ "session_status": {
+  "2026-11-29": {
+   "status": "MISSING_EVIDENCE",
+   "calendar": "NOT_IN_CALENDAR",
+   "evidence": "official INVALID_PAYLOAD (empty content[]), yonepse 0 rows, sharesansar no coverage \u2014 retried 3x today; remains in retry_queue; no holiday assumption"
+  },
+  "2026-11-30": {
+   "official": "OK 358 rows",
+   "yonepse": "OK 358",
+   "sharesansar": "OK (covered)"
+  },
+  "2026-12-01": {
+   "official": "OK 350",
+   "yonepse": "OK 350",
+   "sharesansar": "OK (covered)"
+  },
+  "2026-12-02": {
+   "official": "OK 366",
+   "yonepse": "OK 366",
+   "sharesansar": "OK (covered)"
+  },
+  "2026-12-03": {
+   "official": "OK 352",
+   "yonepse": "OK 352",
+   "sharesansar": "OK (covered)"
+  }
+ },
+ "checkpoint": "2026-12-03 contiguous; candidates 2026-11-30..12-03 present",
+ "defects_fixed": [
+  "sharesansar_last_date() did not parse the actual staged format {\"rows\":[[date,...]]} \u2014 only data/history keys and dict rows \u2014 so coverage was NEVER detected and every run refetched all 281 symbols",
+  "coverage check read SS_DIR (stale sharesansar_history_live, max 2026-11-27) instead of the RAW staged revisions this function writes \u2014 self-writes invisible to coverage",
+  "run_day src_ok = fetched>0 marked a fully-covered day FAILED ('all symbols failed') \u2014 false PROVIDER_OUTAGE on every idempotent rerun"
+ ],
+ "fix": "coverage now checks latest RAW revision (then SS_DIR fallback); covered_day counted; src_ok = fetched>0 or covered_day>0; sharesansar_last_date parses rows/list format",
+ "tests": "TestSharesansarCoverage 3 new tests; suite 82 tests OK (1 live-only skipped)",
+ "live_verification": "post-fix run: sharesansar OK on 11-30/12-01/12-02/12-03, retry_queue retains only 2026-11-29 sources",
+ "financial": {
+  "budget_usd": 0
+ },
+ "status": "READY_FOR_INDEPENDENT_REVIEW"
+}

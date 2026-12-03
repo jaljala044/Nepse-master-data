@@ -1,0 +1,30 @@
+{
+ "artifact": "f03_h_register_traceability",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "search_scope": [
+  "git log -S across all branches",
+  "docs/*.md",
+  "evidence/*.json",
+  "PR bodies #66 and predecessors",
+  "test_continuous_ingest.py class names"
+ ],
+ "recovered_segments": {
+  "H34-H48": "docs/CONTINUOUS_MARKET_DATA_INGESTION_2026-12-02.md P319-P320 matrix \u2014 15 findings with fix+test refs",
+  "H49-H62": "same doc \u2014 manifest integrity, revisions, txn policy, Agent-5/7 coordination",
+  "H63-H72": "same doc P322 final handoff matrix",
+  "H80-H83": "TestH80H83SecurityAcceptance (P331) \u2014 3 reproduced defects fixed",
+  "H85-H91": "TestH85H91ReconciliationSecurity + a06_a07 matrix entries",
+  "H93-H100": "TestH93H100FinalAcceptance (PR #66, edca9e11) + p342_acceptance_freeze h93_h100_resolution cases A-J",
+  "H01-H33": "NOT FOUND in repo \u2014 defined only in pre-P319 task prompts outside committed artifacts",
+  "H73-H79": "NOT FOUND \u2014 gap between P322 (H72) and P331 (H80); likely P323-P330 prompt-defined",
+  "H84": "NOT FOUND \u2014 single-ID gap",
+  "H92": "UNRESOLVED \u2014 no definition anywhere in repo, branches, PRs, or docs; remains UNRESOLVED_ID pending Agent-11 canonical register"
+ },
+ "never_invented": true,
+ "action": "Submitted gap list to Agent-11 via PR #78 comment/final handoff; canonical register recovery requires task-prompt chain which is not committed",
+ "financial": {
+  "budget_usd": 0
+ },
+ "status": "PARTIAL"
+}

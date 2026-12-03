@@ -1,0 +1,235 @@
+{
+ "artifact": "p353_p352_acceptance_evidence_repair",
+ "generated_at_utc": "2026-12-03T14:10:29.293994+00:00",
+ "baseline_commit": "95f25dee6ace89c27c72efdf56b0e5ebc57a32d6",
+ "review_issues_addressed": {
+  "rehearsal_result_null": "p352 artifact read nonexistent 'result' key; repaired artifact carries explicit all_ok + 31 per-step PASS/FAIL derived from independently reproduced run",
+  "producer_head_stale": "rebound to exact tested commits below",
+  "ephemeral_paths": "all evidence copied into committed evidence/p353/ (durable, repo-relative)",
+  "truncated_digests": "all sha256 recorded as full 64-char hex"
+ },
+ "tested_commits": {
+  "producer_repo": "jaljala044/Nepse-master-data (agent8 release worktree)",
+  "producer_path": "md-agent8-release",
+  "producer_branch": "agent9/cert-level2-eligibility",
+  "producer_head": "6ce240a745bc2fcf704b10d941763c82afdcc0cc",
+  "consumer_repo": "jaljala044/nepse-elite-ai-scanner-pro",
+  "consumer_branch": "agent9/full-system-release-integration",
+  "consumer_head": "82af14592d4e519161cae83fb4f88e66be85b561",
+  "rehearsal_script_sha256": "39a722e1a533d3309e83bbdea54d98c1f00e140121b92daab17d2acec596061e",
+  "note": "tested source commits are external-repo HEADs at run time; this manifest and its evidence commit are a subsequent evidence-only commit on agent1/p353-p360-final-data-certification and intentionally do not self-reference"
+ },
+ "reproduction": {
+  "command": "python3 scripts/release_rehearsal.py --producer-root <md-agent8-release> --workdir /tmp/p353-rehearsal --out /tmp/p353_rehearsal_evidence.json",
+  "cwd_repo": "nepse-elite-ai-scanner-pro @ 82af1459",
+  "result": "ALL PASS (31/31)",
+  "all_ok": true,
+  "steps": [
+   {
+    "step": "signed authorization (p166.v1 HMAC, synthetic key)",
+    "result": "PASS",
+    "detail": "key_id=k_425ed4e4a36b30\u2026 approval_sha256=ccbdff3c7e97dcd8\u2026"
+   },
+   {
+    "step": "record admission artifact (frozen keys)",
+    "result": "PASS",
+    "detail": "admitted_keys=13 dataset_admitted_records=0"
+   },
+   {
+    "step": "build generation rel-2026-12-03a",
+    "result": "PASS",
+    "detail": []
+   },
+   {
+    "step": "verify generation rel-2026-12-03a",
+    "result": "PASS",
+    "detail": []
+   },
+   {
+    "step": "certify rel-2026-12-03a",
+    "result": "PASS",
+    "detail": "eligible_records=1 records=12"
+   },
+   {
+    "step": "bundle rel-2026-12-03a",
+    "result": "PASS",
+    "detail": null
+   },
+   {
+    "step": "bundle contract spot-check",
+    "result": "PASS",
+    "detail": "dataset_sha256=92a2f889dd754c3b\u2026 files=24 csv_tables=21 eligible_records=1"
+   },
+   {
+    "step": "full contract + eligible record + turnover sidecar",
+    "result": "PASS",
+    "detail": "csv_tables=21 eligible_records=1 sidecar=['certification/canonical_record_turnover_2026-12-03a.csv'] states={'broker_aggregates': 'BLOCKED', 'corporate_actions': 'RESEARCH_ONLY', 'floorsheet': 'RESEARCH_ONLY', 'market_indices': 'RESEARCH_ONLY', 'sector_history': 'RESEARCH_ONLY', 'sector_indices': 'RESEARCH_ONLY', 'security_identities': 'REFERENCE_BOUND'}"
+   },
+   {
+    "step": "activate generation rel-2026-12-03a",
+    "result": "PASS",
+    "detail": []
+   },
+   {
+    "step": "consumer typed import gen1 (20 tables, eligible=1)",
+    "result": "PASS",
+    "detail": [
+     "IMPORTED+ACTIVATED staging_bundle_rel-2026-12-03a_2026-12-03a: 21 tables, previous=None (transactional, views live, obsolete_views_dropped=0)"
+    ]
+   },
+   {
+    "step": "eligible bundle rejected without opt-in flag",
+    "result": "PASS",
+    "detail": "REJECT: eligible_records nonzero \u2014 record admission not authorized (pass --allow-eligible-records with bound gate eviden"
+   },
+   {
+    "step": "consumer verify-db gen1",
+    "result": "PASS",
+    "detail": "VERIFY-OK generation staging_bundle_rel-2026-12-03a_2026-12-03a: 21 tables match stored schema+digests"
+   },
+   {
+    "step": "database readback via generation views",
+    "result": "PASS",
+    "detail": "expected_views=21 missing=[] total_rows=80 eligible_rows=[('REH', datetime.date(2015, 1, 5), 'ELIGIBLE')]"
+   },
+   {
+    "step": "API readback (app boots, /health 200)",
+    "result": "PASS",
+    "detail": "/health 200"
+   },
+   {
+    "step": "app ingest via /v1/ingest/csv",
+    "result": "PASS",
+    "detail": "rows_accepted=12 expected=12"
+   },
+   {
+    "step": "GET /v1/data/REH returns ingested bars",
+    "result": "PASS",
+    "detail": "status=200 rows=12 expected=12"
+   },
+   {
+    "step": "POST /v1/scan executes (honest scope result)",
+    "result": "PASS",
+    "detail": "status=out_of_scope bucket=out_of_scope"
+   },
+   {
+    "step": "backtesting_engine.run_strategy_horizons executes",
+    "result": "PASS",
+    "detail": "horizons=4 admitted_records=0 cost_basis=zero_cost_research_only"
+   },
+   {
+    "step": "PWA shell assets served",
+    "result": "PASS",
+    "detail": "manifest=200 sw=200 index=200"
+   },
+   {
+    "step": "build generation rel-2026-12-03b",
+    "result": "PASS",
+    "detail": []
+   },
+   {
+    "step": "verify generation rel-2026-12-03b",
+    "result": "PASS",
+    "detail": []
+   },
+   {
+    "step": "certify rel-2026-12-03b",
+    "result": "PASS",
+    "detail": "eligible_records=1 records=12"
+   },
+   {
+    "step": "bundle rel-2026-12-03b",
+    "result": "PASS",
+    "detail": null
+   },
+   {
+    "step": "activate generation rel-2026-12-03b",
+    "result": "PASS",
+    "detail": []
+   },
+   {
+    "step": "consumer typed import gen2 (switch)",
+    "result": "PASS",
+    "detail": [
+     "IMPORTED+ACTIVATED staging_bundle_rel-2026-12-03b_2026-12-03b: 21 tables, previous=staging_bundle_rel-2026-12-03a_2026-12-03a (transactional, views live, obsolete_views_dropped=2)"
+    ]
+   },
+   {
+    "step": "verify-db gen2 active",
+    "result": "PASS",
+    "detail": ""
+   },
+   {
+    "step": "consumer rollback to gen1",
+    "result": "PASS",
+    "detail": "ROLLED BACK active generation staging_bundle_rel-2026-12-03b_2026-12-03b -> staging_bundle_rel-2026-12-03a_2026-12-03a ("
+   },
+   {
+    "step": "verify-db after rollback (gen1 active)",
+    "result": "PASS",
+    "detail": ""
+   },
+   {
+    "step": "gen2 eligibility parity",
+    "result": "PASS",
+    "detail": "gen1=1 gen2=1"
+   },
+   {
+    "step": "revocation blocks new activation",
+    "result": "PASS",
+    "detail": [
+     "approval_revoked:revocation_record:synthetic revocation test"
+    ]
+   },
+   {
+    "step": "tampered DB rejected by verify-db",
+    "result": "PASS",
+    "detail": "REJECT: post-import tampering detected: [('ohlcv_2015', 'digest mismatch')]\n"
+   }
+  ],
+  "pass_count": 31,
+  "fail_count": 0
+ },
+ "artifact_digests_sha256": {
+  "p353_checkpoint_committed.json": "36e94a89d4b66fba9bdaff7f30885670621fa48e9b2f75ee6d09143c060b4702",
+  "p353_freshness_stale.json": "fc9e0bf5e10271f44e2b30728e5adc60b12882491d6bedad61e1a246bcc25bad",
+  "p353_negative_missing_payload.log": "864eb193fd3da410576b2626bb4da4539613ccf3be9744bc1f7cf91259953b78",
+  "p353_negative_tampered_payload.log": "beb2655d88f00ca984b073f4994329927367cddd6f1439022dc36e9567d0c939",
+  "p353_negative_wrong_digest.log": "0793b3b77eb2d8fa29d72f1f13cbb03171ef9dabea3903414324abc859d2abc2",
+  "p353_release_rehearsal_l2_evidence.json": "53e724446f0705f3cee91c7724fe6ad0e31f70d4a898f4ab009cabe25dbe1479",
+  "p353_release_rehearsal_stdout.log": "ddc8509d38d781620fea30ae2ed280839aa98b9d1397beb971a4b7f9509d26a3"
+ },
+ "negative_rejection_tests": [
+  {
+   "case": "missing payload dir",
+   "command": "staging_refresh_orchestrator.sh --payload-dir /tmp/p353_no_such_payload",
+   "result": "REJECT payload missing -> FATAL, checkpoint unchanged",
+   "log": "evidence/p353/p353_negative_missing_payload.log"
+  },
+  {
+   "case": "wrong expected digest",
+   "command": "--expected-digest 000...0",
+   "result": "FATAL manifest dataset_sha256 != expected digest",
+   "log": "evidence/p353/p353_negative_wrong_digest.log"
+  },
+  {
+   "case": "altered payload byte (ohlcv_2015.csv +1 byte)",
+   "command": "--payload-dir /tmp/p353_payload_tampered",
+   "result": "REJECT size mismatch -> FATAL, checkpoint unchanged",
+   "log": "evidence/p353/p353_negative_tampered_payload.log"
+  },
+  {
+   "case": "stale data",
+   "result": "freshness.json honestly reports stale=true, data_as_of=2026-11-27, production_recommendation=BLOCKED",
+   "log": "evidence/p353/p353_freshness_stale.json"
+  },
+  {
+   "case": "idempotent rerun",
+   "result": "committed bundle verified intact \u2014 skipping (idempotent)",
+   "log": "p347-refresh2/orchestrator.log tail (external)"
+  }
+ ],
+ "admitted_records": 0,
+ "budget_usd": 0,
+ "status": "READY_FOR_INDEPENDENT_REVIEW"
+}

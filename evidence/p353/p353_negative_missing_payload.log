@@ -1,0 +1,7 @@
+REJECT: payload missing: canonical/ohlcv_2015.csv
+2026-12-03T14:04:33Z validation attempt 1 failed; backoff 5s
+REJECT: payload missing: canonical/ohlcv_2015.csv
+2026-12-03T14:04:38Z validation attempt 2 failed; backoff 10s
+REJECT: payload missing: canonical/ohlcv_2015.csv
+2026-12-03T14:04:48Z validation attempt 3 failed; backoff 15s
+2026-12-03T14:05:03Z FATAL: manifest validation failed — committed checkpoint unchanged

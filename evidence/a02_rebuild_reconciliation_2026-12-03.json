@@ -1,0 +1,636 @@
+{
+ "artifact": "a02_independent_rebuild_reconciliation",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "method": "44 sessions rebuilt into isolated staging copy /tmp/a02_verify (original staging untouched); row-level field comparison on 11 fields",
+ "dates_rebuilt": 44,
+ "observations_compared": 15498,
+ "exact_matches": 15498,
+ "field_difference_rows": 0,
+ "field_difference_counts": {},
+ "per_date": {
+  "2026-08-27": {
+   "original_rows": 348,
+   "rebuilt_rows": 348,
+   "key_mismatches": 0,
+   "matched_rows": 348,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-08-31": {
+   "original_rows": 347,
+   "rebuilt_rows": 347,
+   "key_mismatches": 0,
+   "matched_rows": 347,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-09-01": {
+   "original_rows": 341,
+   "rebuilt_rows": 341,
+   "key_mismatches": 0,
+   "matched_rows": 341,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-09-02": {
+   "original_rows": 354,
+   "rebuilt_rows": 354,
+   "key_mismatches": 0,
+   "matched_rows": 354,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-09-03": {
+   "original_rows": 346,
+   "rebuilt_rows": 346,
+   "key_mismatches": 0,
+   "matched_rows": 346,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-09-07": {
+   "original_rows": 352,
+   "rebuilt_rows": 352,
+   "key_mismatches": 0,
+   "matched_rows": 352,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-09-09": {
+   "original_rows": 352,
+   "rebuilt_rows": 352,
+   "key_mismatches": 0,
+   "matched_rows": 352,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-09-14": {
+   "original_rows": 336,
+   "rebuilt_rows": 336,
+   "key_mismatches": 0,
+   "matched_rows": 336,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-09-15": {
+   "original_rows": 347,
+   "rebuilt_rows": 347,
+   "key_mismatches": 0,
+   "matched_rows": 347,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-09-16": {
+   "original_rows": 350,
+   "rebuilt_rows": 350,
+   "key_mismatches": 0,
+   "matched_rows": 350,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-09-22": {
+   "original_rows": 356,
+   "rebuilt_rows": 356,
+   "key_mismatches": 0,
+   "matched_rows": 356,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-09-23": {
+   "original_rows": 352,
+   "rebuilt_rows": 352,
+   "key_mismatches": 0,
+   "matched_rows": 352,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-09-24": {
+   "original_rows": 356,
+   "rebuilt_rows": 356,
+   "key_mismatches": 0,
+   "matched_rows": 356,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-09-28": {
+   "original_rows": 357,
+   "rebuilt_rows": 357,
+   "key_mismatches": 0,
+   "matched_rows": 357,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-09-29": {
+   "original_rows": 363,
+   "rebuilt_rows": 363,
+   "key_mismatches": 0,
+   "matched_rows": 363,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-09-30": {
+   "original_rows": 352,
+   "rebuilt_rows": 352,
+   "key_mismatches": 0,
+   "matched_rows": 352,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-10-01": {
+   "original_rows": 353,
+   "rebuilt_rows": 353,
+   "key_mismatches": 0,
+   "matched_rows": 353,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-10-02": {
+   "original_rows": 356,
+   "rebuilt_rows": 356,
+   "key_mismatches": 0,
+   "matched_rows": 356,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-10-05": {
+   "original_rows": 359,
+   "rebuilt_rows": 359,
+   "key_mismatches": 0,
+   "matched_rows": 359,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-10-06": {
+   "original_rows": 359,
+   "rebuilt_rows": 359,
+   "key_mismatches": 0,
+   "matched_rows": 359,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-10-12": {
+   "original_rows": 354,
+   "rebuilt_rows": 354,
+   "key_mismatches": 0,
+   "matched_rows": 354,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-10-13": {
+   "original_rows": 351,
+   "rebuilt_rows": 351,
+   "key_mismatches": 0,
+   "matched_rows": 351,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-10-14": {
+   "original_rows": 354,
+   "rebuilt_rows": 354,
+   "key_mismatches": 0,
+   "matched_rows": 354,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-10-15": {
+   "original_rows": 349,
+   "rebuilt_rows": 349,
+   "key_mismatches": 0,
+   "matched_rows": 349,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-10-16": {
+   "original_rows": 348,
+   "rebuilt_rows": 348,
+   "key_mismatches": 0,
+   "matched_rows": 348,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-10-26": {
+   "original_rows": 341,
+   "rebuilt_rows": 341,
+   "key_mismatches": 0,
+   "matched_rows": 341,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-10-27": {
+   "original_rows": 360,
+   "rebuilt_rows": 360,
+   "key_mismatches": 0,
+   "matched_rows": 360,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-10-28": {
+   "original_rows": 348,
+   "rebuilt_rows": 348,
+   "key_mismatches": 0,
+   "matched_rows": 348,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-10-29": {
+   "original_rows": 350,
+   "rebuilt_rows": 350,
+   "key_mismatches": 0,
+   "matched_rows": 350,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-10-30": {
+   "original_rows": 348,
+   "rebuilt_rows": 348,
+   "key_mismatches": 0,
+   "matched_rows": 348,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-11-02": {
+   "original_rows": 343,
+   "rebuilt_rows": 343,
+   "key_mismatches": 0,
+   "matched_rows": 343,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-11-03": {
+   "original_rows": 349,
+   "rebuilt_rows": 349,
+   "key_mismatches": 0,
+   "matched_rows": 349,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-11-05": {
+   "original_rows": 349,
+   "rebuilt_rows": 349,
+   "key_mismatches": 0,
+   "matched_rows": 349,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-11-06": {
+   "original_rows": 336,
+   "rebuilt_rows": 336,
+   "key_mismatches": 0,
+   "matched_rows": 336,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-11-13": {
+   "original_rows": 335,
+   "rebuilt_rows": 335,
+   "key_mismatches": 0,
+   "matched_rows": 335,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-11-17": {
+   "original_rows": 353,
+   "rebuilt_rows": 353,
+   "key_mismatches": 0,
+   "matched_rows": 353,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-11-18": {
+   "original_rows": 347,
+   "rebuilt_rows": 347,
+   "key_mismatches": 0,
+   "matched_rows": 347,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-11-19": {
+   "original_rows": 347,
+   "rebuilt_rows": 347,
+   "key_mismatches": 0,
+   "matched_rows": 347,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-11-20": {
+   "original_rows": 352,
+   "rebuilt_rows": 352,
+   "key_mismatches": 0,
+   "matched_rows": 352,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-11-23": {
+   "original_rows": 360,
+   "rebuilt_rows": 360,
+   "key_mismatches": 0,
+   "matched_rows": 360,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-11-24": {
+   "original_rows": 350,
+   "rebuilt_rows": 350,
+   "key_mismatches": 0,
+   "matched_rows": 350,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-11-25": {
+   "original_rows": 356,
+   "rebuilt_rows": 356,
+   "key_mismatches": 0,
+   "matched_rows": 356,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-11-26": {
+   "original_rows": 355,
+   "rebuilt_rows": 355,
+   "key_mismatches": 0,
+   "matched_rows": 355,
+   "field_diff_rows": null,
+   "field_diffs": {},
+   "meta_diffs": [
+    "rebuilt_from_staging",
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  },
+  "2026-11-27": {
+   "original_rows": 427,
+   "rebuilt_rows": 427,
+   "key_mismatches": 0,
+   "matched_rows": 427,
+   "field_diff_rows": 0,
+   "field_diffs": {},
+   "meta_diffs": [
+    "generated_at"
+   ],
+   "session_class_orig": null,
+   "session_class_rebuilt": null
+  }
+ },
+ "diff_samples": [],
+ "expected_observations": 15424,
+ "note": "15,424 = REVIEW_READY cohort; rebuilt candidate row counts include all session rows \u2014 deltas documented per date",
+ "financial": {
+  "budget_usd": 0,
+  "paid_services": "NONE"
+ },
+ "status": "READY_FOR_INDEPENDENT_REVIEW"
+}

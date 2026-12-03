@@ -1,0 +1,44 @@
+{
+ "artifact": "a03_agent8_turnover_reconciliation",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "sidecar_version": {
+  "path": "evidence/canonical_record_turnover_v.csv",
+  "repo": "md-agent8-release",
+  "last_commit": "7291ce412f8ae59f88adfcff1c81dd1f2fb341df",
+  "git_blob": "1b598151c07b1a2117024d6fb0f9241086792702",
+  "sha256": "ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1",
+  "rows": 83534
+ },
+ "corroboration_reproduction": {
+  "input_csv": "p341_agent8_turnover_corroboration_2026-12-03.csv",
+  "input_sha256": "161b91f94679669edf6548cd55d3c1b6bfa3978615156d1ac8af3238371fccce",
+  "rows_checked": 8947,
+  "verdicts": {
+   "OK": 8947
+  },
+  "problems": [],
+  "method": "turnover re-derived from original raw nepse_official_today_price payload bytes (totalTradedValue), Decimal-exact vs both exports + evidence sha256 + sidecar join"
+ },
+ "p340_counts": {
+  "artifact_claimed": {
+   "explained": 2185,
+   "equity_verified": 2152,
+   "non_equity": 33,
+   "residual": 119
+  },
+  "independent_recount": {
+   "explained": 2185,
+   "equity_verified": 2152,
+   "non_equity": 33,
+   "residual": 119
+  },
+  "match": true
+ },
+ "measurement_basis": "totalTradedValue = official exchange turnover; security identity via symbol+securityId; same basis both exports",
+ "financial": {
+  "budget_usd": 0,
+  "paid_services": "NONE"
+ },
+ "status": "READY_FOR_INDEPENDENT_REVIEW"
+}

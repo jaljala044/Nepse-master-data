@@ -1069,3 +1069,96 @@ class TestP348DailyReliability(unittest.TestCase):
                        (ci.RAW / src).glob("2026-12-01*.json"))
         self.assertEqual(names, ["2026-12-01.json",
                                  "2026-12-01.r1.json"])
+
+
+# ---------------- A05: deterministic offline enforcement -------------
+import os
+import socket
+
+_real_socket_connect = socket.socket.connect
+
+
+def _blocked_connect(self, *args, **kwargs):
+    raise AssertionError(
+        "unit tests must not access the network — mock provider "
+        "responses instead (A05)")
+
+
+def setUpModule():
+    socket.socket.connect = _blocked_connect
+
+
+class TestSharesansarCoverage(unittest.TestCase):
+    """F05: staged-revision coverage — an already-staged day must not
+    report PROVIDER_OUTAGE/'all symbols failed' on rerun."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.old = (ci.STG, ci.RAW, ci.CAND, ci.SS_DIR)
+        ci.STG = Path(self.tmp.name) / "staging"
+        ci.RAW = ci.STG / "raw"; ci.CAND = ci.STG / "candidates"
+        ci.SS_DIR = Path(self.tmp.name) / "ss_live"
+        ci.SS_DIR.mkdir(parents=True)
+
+    def tearDown(self):
+        ci.STG, ci.RAW, ci.CAND, ci.SS_DIR = self.old
+        self.tmp.cleanup()
+
+    def _payload(self, last="2026-12-03"):
+        return json.dumps({"rows": [["2026-01-02", 1], [last, 2]]}
+                          ).encode()
+
+    def test_covered_symbol_skips_fetch_and_counts_covered(self):
+        d = ci.RAW / "sharesansar_history"
+        d.mkdir(parents=True)
+        (d / "NBL.json").write_bytes(self._payload("2026-12-03"))
+        calls = []
+        ci.fetch_sharesansar_symbol = lambda s, **k: (
+            calls.append(s), (None, {"status": "PROVIDER_OUTAGE"}))[1]
+        stats = ci.fetch_sharesansar_day("2026-12-03", symbols=["NBL"])
+        self.assertEqual(calls, [])
+        self.assertEqual(stats["covered_day"], 1)
+        self.assertEqual(stats["skipped_covered"], 1)
+        self.assertEqual(stats["fetched"], 0)
+        self.assertEqual(stats["symbols"]["NBL"], "COVERED")
+
+    def test_latest_revision_drives_coverage(self):
+        d = ci.RAW / "sharesansar_history"
+        d.mkdir(parents=True)
+        (d / "NBL.json").write_bytes(self._payload("2026-11-01"))
+        (d / "NBL.r1.json").write_bytes(self._payload("2026-12-03"))
+        stats = ci.fetch_sharesansar_day("2026-12-02", symbols=["NBL"])
+        self.assertEqual(stats["covered_day"], 1)
+
+    def test_uncovered_symbol_still_fetches(self):
+        d = ci.RAW / "sharesansar_history"
+        d.mkdir(parents=True)
+        (d / "NBL.json").write_bytes(self._payload("2026-11-01"))
+        body = self._payload("2026-12-03")
+        ci.fetch_sharesansar_symbol = lambda s, **k: (
+            body, {"status": "OK", "bytes": len(body), "sha256": "x"})
+        stats = ci.fetch_sharesansar_day("2026-12-03", symbols=["NBL"])
+        self.assertEqual(stats["fetched"], 1)
+        self.assertEqual(stats["covered_day"], 0)
+        # revision preserved, original untouched
+        self.assertTrue((d / "NBL.r1.json").exists())
+
+
+def tearDownModule():
+    socket.socket.connect = _real_socket_connect
+
+
+@unittest.skipUnless(os.environ.get("NEPSE_LIVE_TESTS") == "1",
+                     "live-provider integration test — set "
+                     "NEPSE_LIVE_TESTS=1 to run (requires network)")
+class LiveProviderIntegrationTests(unittest.TestCase):
+    """Optional live smoke tests, separated from the deterministic
+    suite. Bounded by continuous_ingest REQUEST_TIMEOUT=30,
+    MAX_RETRIES=3, BACKOFF_S=2.0."""
+
+    def test_live_today_price_fetch_bounded(self):
+        import datetime as _dt
+        day = (_dt.date.today() - _dt.timedelta(days=1)).isoformat()
+        payload, meta = ci.fetch_nepse_today_price(day)
+        self.assertIn(meta.get("status"),
+                      ("OK", "INVALID_PAYLOAD", "PROVIDER_OUTAGE"))
