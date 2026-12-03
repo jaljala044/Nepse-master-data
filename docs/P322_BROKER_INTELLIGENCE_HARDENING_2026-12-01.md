@@ -218,6 +218,34 @@ accumulation, end-to-end run on a synthetic archive
 | `p322_source_availability` | per-source file counts/ranges/overlaps |
 | `p322_broker_export_manifest` | input+output hashes, methodology, restrictions |
 
+## Final run statistics (p322-v3)
+
+| Metric | Value |
+|---|---|
+| txn rows seen | 98,586,660 |
+| research / verified eligible | 98,446,179 / 98,445,659 |
+| excluded rows | 140,481 |
+| dates with selected floorsheet | 2,676 (2015-01-01 → 2026-11-27) |
+| dates reconciled / mismatches | 2,671 / 0 |
+| independent gross parse failures | 0 |
+| broker codes | 93 (`UNVERIFIED_CODE_ONLY`) |
+| broker×symbol pairs | 47,156 |
+| duplicate groups | 8,045 (2,421 identical / 5,624 conflicting-quarantined) |
+| rounding-pending rows | 520 (research tier only) |
+| recon-v2 same-lineage | 1,775 MATCH / 851 DIFF / 45 NO_RECON |
+
+Four selected dates yield zero research rows, all explained:
+2020-05-12/13 are `verified_exceptional_open` (correctly
+session-ineligible); 2023-02-16 (kaggle) and 2024-12-19 (hf) carry
+degenerate all-identical transaction ids → entire files quarantined
+as `CONFLICTING_DUPLICATE`. The v2→v3 `.0`-code fix recovered
+~5.87M rows that v2 had silently excluded.
+
+`p322_broker_symbol_daily_YYYY_*.csv.gz` (12 per-year files,
+~340 MB total) and `p322_transaction_flagged_exceptions_*.csv`
+(35 MB) are regenerable from the pinned input hashes in the
+manifest and are kept out of git (P321 precedent).
+
 ## Remaining hard blockers
 
 - Broker identity: NEPSE/SEBON effective-dated member directory
