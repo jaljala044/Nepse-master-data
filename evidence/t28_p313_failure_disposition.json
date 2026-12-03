@@ -1,0 +1,34 @@
+{
+ "task": "t28_p313_failure_disposition",
+ "reproduced_at_head": "adbea8433c520f52560f4cbb0941e2942d008eee",
+ "command": "python3 -m unittest tests.test_p313_adversarial",
+ "result": "13 tests, 2 failures (identical at baseline a1526f4b and all subsequent heads)",
+ "failures": [
+  {
+   "test": "tests.test_p313_adversarial.Chronology.test_chukul_missing_seq_fails_coverage",
+   "assertion": "cls in (VERIFIED_CHRONOLOGY,MIXED_ORDER,PARTIAL_SEQ,DUP_SEQ,EMPTY)",
+   "actual": "REVERSE_FILE_ORDER",
+   "root_cause": "commit eac72479 intentionally added REVERSE_FILE_ORDER class for chukul files whose transaction sequence is monotonically reversed (chronology disproven); the test's allowed-set predates the new class. Test-only staleness, NOT a product defect: the classifier correctly refuses to call reversed order verified chronology.",
+   "affected_consumers": "none - T13/T14/T17 consume VERIFIED_OC ledger decisions, not this classifier class directly; chronology restriction already enforced",
+   "release_impact": "none for intraday reconstruction; cosmetic for P313 acceptance suite",
+   "remediation_proposal": "owner-approved one-line test update: add 'REVERSE_FILE_ORDER' to allowed set (it is a legitimate terminal classification meaning 'chronology disproven -> restricted'). Regression: assert REVERSE_FILE_ORDER dates produce no VERIFIED eligibility downstream.",
+   "owner": "eac72479 author / P313 test owner"
+  },
+  {
+   "test": "tests.test_p313_adversarial.Acceptance.test_stale_evidence_has_timestamp",
+   "assertion": "'generated' in p311_integrated_ohlcv_summary.json",
+   "actual": "key absent since commit c65f2b59",
+   "root_cause": "evidence artifact regenerated without 'generated' metadata field; freshness cannot be verified from the file itself",
+   "affected_consumers": "staleness checks only",
+   "release_impact": "minor - evidence-provenance metadata gap",
+   "remediation_proposal": "regenerate p311_integrated_ohlcv_summary.json with 'generated' timestamp (producer-side fix by P311 owner), or owner-approved test fallback to file mtime/hash manifest. Do NOT hand-edit the artifact.",
+   "owner": "P311 evidence producer"
+  }
+ ],
+ "status": "BLOCKED_EXTERNAL - awaiting owner corrective patches; assertions NOT weakened, tests NOT deleted",
+ "hashes": {
+  "test_file": "04cf82de2dbb86d8c3a4e1fe21b45659b8178c2134a5db1623e567e1e9cf3b46",
+  "p311_summary": "70c5c61732d62c18f726a44c4ac4b33fb8880e012e645518fe733a66c451a125"
+ },
+ "admitted_records": 0
+}

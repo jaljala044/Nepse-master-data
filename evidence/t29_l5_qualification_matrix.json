@@ -1,0 +1,61 @@
+{
+ "task": "t29_restricted_recovery_and_qualification",
+ "baseline": "adbea8433c520f52560f4cbb0941e2942d008eee",
+ "t08_restricted_recovery": {
+  "investigated": {
+   "RESTRICTED_OC_MISMATCH": 2148,
+   "RESTRICTED_PARTIAL_COVERAGE": 766,
+   "RESTRICTED_NO_REFERENCE": 30,
+   "RESTRICTED_NO_VALID_TRANSACTIONS": 8,
+   "RESTRICTED_PAIR_INTEGRITY": 3,
+   "SFCLP_unresolved": 1
+  },
+  "new_evidence": "Agent5 PR#72 p324 artifacts reviewed: missing-transaction recovery concerns kaggle-selected-source population only; hf/chukul populations proven equivalent (t25) -> no new evidence changes T13 restricted dispositions",
+  "agent1_pr64": "daily-bar continuity evidence only; no authorized intraday floorsheet evidence for restricted classes",
+  "promotions": "SFCL 131 obs promoted to VERIFIED_OC via listed_companies identity (t27); all other restricted classes remain - no gate satisfied by new evidence",
+  "non_equity_preserved": "369 Mutual Fund/NCD observations remain outside equity scope"
+ },
+ "t11_candle_qualification": {
+  "supported_intervals": "SESSION + 5m/15m/30m/60m (t17 BUCKETS=(5,15,30,60))",
+  "unsupported": "1m candles NOT emitted -> UNAVAILABLE (no sub-5m bucketing; assignment asks to validate supported intervals only)",
+  "checks": {
+   "open_close_boundaries": "first/last EXECUTED price per interval, Decimal-exact",
+   "execution_chronology": "timestamp-sorted txs; ambiguous ties counted not sequenced",
+   "session_boundaries": "per-date files; no cross-session bleed",
+   "duplicate_exclusion": "t22 conflict index + rounding_diff==0 gate + dedup by contract id",
+   "ohlc_geometry": "t24 independent recomputation 207/207 exact",
+   "volume_turnover": "sum qty / sum qty*rate Decimal-exact, verified t24",
+   "missing_intervals": "absent buckets simply absent - never zero-filled",
+   "partial_session": "candles reflect observed txs only; coverage gate at symbol level (>=0.99)",
+   "pit_cutoffs": "candle evidence=T13_VERIFIED only; no future data"
+  },
+  "audit_refs": [
+   "evidence/t24_independent_candle_ref.json (207/207, 0 mismatches)",
+   "evidence/t21_candle_audit.json",
+   "tools/t24_independent_candle_ref.py independent impl"
+  ]
+ },
+ "t12_smc_ict_consumer": {
+  "engine": "Agent2 smc_features @336fcff4 consumed via t18 integration evidence; Agent3 gate @cc69617d",
+  "features": "BOS/CHoCH, FVG, liquidity sweeps, swing H/L, market structure, premium/discount, T+2 timing - computed only on T13-eligible observations",
+  "restrictions": "38 interval rows BLOCKED_SEQUENCING_RESTRICTED; inferred zones never labelled order-book liquidity; insufficient evidence -> UNAVAILABLE",
+  "eval_ref": "evidence/t23_intraday_scanner_eval.json (10 real sessions)"
+ },
+ "t13_downstream": {
+  "agent3_backtest": "chronological execution consumes ledger VERIFIED_OC only (t14 consumer gate)",
+  "agent5_broker": "PR#72 corrected aggregates exclude 16,268 conflicts; t25 proves intraday population unaffected by kaggle truncation",
+  "agent8_canonical": "release eligibility unchanged; admitted_records=0",
+  "agent9_pwa": "rendering remains BLOCKED_EXTERNAL (no browser session); intraday data contract delivered via t17 manifest",
+  "agent10": "correction impact: 131 SFCL pairs regenerated; all other artifacts hash-stable"
+ },
+ "artifact_hashes": {
+  "t25": "0dba330bc9f887c0677d41ac192f218783a83655d740990852959b172b4f9b21",
+  "t26": "57511f377ad2c54eb7e609b527fbf5638af3f1b56d46e91aa41f3449bb709b15",
+  "t27": "aa0552b6562d986c35df082bc8c69c4e070b9c8d55bb3f938a9f6acec7aeb78d",
+  "t28": "5b5f1c2f714d52bc7a47318b3773655368aef267a87ce7466297d6361ec77eb2",
+  "ledger": "6ece364f694c41a29b176033f336f64f1cbc7b23e0c9b6180bac3eeb7678978b",
+  "t17_manifest": "ea69bfd0f83f79c9d53127a5ad21c065ce34c8869def1910b3060a5c3780ac85"
+ },
+ "admitted_records": 0,
+ "production_ai_recommendations": "DISABLED"
+}
