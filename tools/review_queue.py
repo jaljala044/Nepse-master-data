@@ -495,21 +495,21 @@ def cmd_sign(args) -> int:
         raise SystemExit(
             "ERROR: request has no evidence — approval blocked "
             "(missing evidence prevents approval)")
-    # T02: APPROVE requires every declared evidence hash to resolve
-    # to accessible bytes that reproduce the hash. REJECT/DEFER are
-    # legitimate decisions on incomplete evidence and are exempt.
+    # T02/A70-D: APPROVE requires the request to be fully
+    # REVIEW_READY — every declared evidence hash must resolve to
+    # accessible bytes reproducing the hash AND no unresolved
+    # identity, chronology, corporate-action or conflicting-evidence
+    # flag may remain. REJECT/DEFER are legitimate decisions on
+    # incomplete evidence and are exempt.
     if decision == "APPROVE":
         idx = evidence_index_map()
-        st = request_evidence_status(req, idx)
-        missing = [e["index"] for e in st["entries"]
-                   if e["status"] != "VERIFIED_BYTES"]
-        if missing:
+        info = _request_flags(req, idx, _master_symbols())
+        if info["category"] != "REVIEW_READY":
             raise SystemExit(
-                f"ERROR: APPROVE blocked — evidence entries "
-                f"{missing} have no accessible bytes reproducing "
-                f"the declared sha256. Use DEFER or REJECT instead; "
-                f"see 'packages' output category "
-                f"MISSING_SOURCE_BYTES.")
+                f"ERROR: APPROVE blocked — request category is "
+                f"{info['category']} (flags: {info['flags']}). "
+                f"Resolve the underlying evidence gap first or "
+                f"choose REJECT/DEFER.")
     p166 = _p166()
     exp = p166.expected_approval(req, ROOT)
     # source hashes: declared-only sha256 entries from the request

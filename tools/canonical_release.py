@@ -149,6 +149,15 @@ def verify_admission_chain(root: Path, admission_path: Path):
         return errors + [f"approval_unreadable:{e}"], None
     if appr.get("kind") != "release_gate_approval":
         errors.append("approval_kind_mismatch")
+    # A70: approvals are p166.v1 attestation envelopes — the binding
+    # fields live inside the signed payload. A plaintext document is
+    # not an approval.
+    att = appr.get("attestation") or {}
+    if att.get("attestation_version") != "p166.v1":
+        errors.append("approval_attestation_unsupported")
+        appr = {}
+    else:
+        appr = att.get("payload") or {}
     if appr.get("decision") != "APPROVED":
         errors.append("decision_not_approved")
     if appr.get("request_sha256") != adm.get("tier_report_sha256"):
