@@ -32,7 +32,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 EV = ROOT / "evidence"
 STAMP = "2026-12-01"
-OUT_STAMP = "2026-12-02"
+OUT_STAMP = "2026-12-03"
 
 KNOWN_SOURCES = {
     "hf_indices",
@@ -89,21 +89,39 @@ def sector_inceptions() -> dict:
     return inc
 
 
-def geometry_ok(o, h, l, c):
-    """True=pass, False=violated, None=not evaluable (fields missing)."""
+PRECISION_TOLERANCE_REL = 0.001  # violations <=0.1% of close = precision
+
+
+def geometry_eval(o, h, l, c):
+    """Return (status, magnitude) where status is
+    'pass' | 'precision' | 'material' | 'nonpositive' | 'not_evaluable'.
+
+    magnitude = worst OHLC-boundary violation in index points.
+    Zero/negative high-low with positive open-close are treated as
+    missing fields (not_evaluable), not violations.
+    """
     vals = [o, h, l, c]
     if any(v is None or (isinstance(v, float) and v != v) or v == ""
            for v in vals):
-        return None
+        return "not_evaluable", None
     try:
         o, h, l, c = (float(x) for x in vals)
     except (TypeError, ValueError):
-        return False
+        return "material", None
     if not all(x == x and abs(x) != float("inf") for x in (o, h, l, c)):
-        return False
+        return "material", None
     if min(o, c) <= 0:
-        return False
-    return h >= max(o, c) and l <= min(o, c)
+        return "nonpositive", None
+    if h <= 0 or l <= 0:
+        return "not_evaluable", None  # high/low absent upstream
+    if not (h >= l):
+        return "material", abs(h - l)
+    viol = max(l - o, l - c, o - h, c - h, 0.0)
+    if viol <= 0:
+        return "pass", 0.0
+    rel = viol / c if c else 1.0
+    return ("precision" if rel <= PRECISION_TOLERANCE_REL
+            else "material"), viol
 
 
 def main(staging_root: str) -> int:
@@ -173,17 +191,19 @@ def main(staging_root: str) -> int:
             conflict_keys.add(key)
 
     inventories = {"ELIGIBLE_CANDIDATE": [], "INCOMPLETE": [],
-                   "QUARANTINED": []}
+                   "QUARANTINED_CONFLICT": [], "QUARANTINED_GEOMETRY": [],
+                   "QUARANTINED_NONPOSITIVE": []}
+    geo_sub = defaultdict(int)
     check_totals = defaultdict(int)
     for rec in records:
-        geo = geometry_ok(rec["open"], rec["high"], rec["low"],
-                          rec["close"])
+        geo_status, geo_mag = geometry_eval(rec["open"], rec["high"],
+                                            rec["low"], rec["close"])
         checks = {
             "source_known": rec["source"] in KNOWN_SOURCES,
             "source_hash_bound": bool(rec["source_file_sha256"]),
             "trading_date_verified": rec["date"] in sessions,
-            "ohlc_geometry_ok": geo is True,
-            "ohlc_geometry_evaluable": geo is not None,
+            "ohlc_geometry_ok": geo_status == "pass",
+            "ohlc_geometry_evaluable": geo_status != "not_evaluable",
             "no_duplicate_conflict":
                 (rec["date"], rec["sector"]) not in conflict_keys,
             "availability_timestamp": bool(rec["availability_timestamp"]),
@@ -194,19 +214,31 @@ def main(staging_root: str) -> int:
             check_totals[k] += int(v)
         rec_out = dict(rec)
         rec_out["checks"] = checks
+        rec_out["geometry_status"] = geo_status
+        rec_out["geometry_violation_magnitude"] = geo_mag
         rec_out["failed_checks"] = [k for k, v in checks.items() if not v]
-        if not checks["no_duplicate_conflict"] or geo is False:
-            rec_out["inventory"] = "QUARANTINED"
+        if not checks["no_duplicate_conflict"]:
+            rec_out["inventory"] = "QUARANTINED_CONFLICT"
+        elif geo_status == "nonpositive":
+            rec_out["inventory"] = "QUARANTINED_NONPOSITIVE"
+        elif geo_status == "material":
+            rec_out["inventory"] = "QUARANTINED_GEOMETRY"
+            geo_sub["material"] += 1
         elif all(checks.values()):
             rec_out["inventory"] = "ELIGIBLE_CANDIDATE"
         else:
             rec_out["inventory"] = "INCOMPLETE"
+            if geo_status == "precision":
+                geo_sub["precision_retained_in_incomplete"] += 1
         inventories[rec_out["inventory"]].append(rec_out)
 
     n = len(records)
     summary = {
         "artifact": "agent6_index_eligibility_package",
-        "version": "v1", "generated": OUT_STAMP,
+        "version": "v2", "generated": OUT_STAMP,
+        "supersedes": "v1 (2026-12-02): geometry violations subclassified "
+                      "into precision vs material; zero high/low treated "
+                      "as missing; inventories split by quarantine cause",
         "status": "PROPOSED_FOR_AGENT8_REVIEW",
         "admitted_records": 0, "self_approved": False,
         "scope": {
@@ -222,6 +254,7 @@ def main(staging_root: str) -> int:
             "sector_inceptions_known": len(inceptions),
         },
         "inventories": {k: len(v) for k, v in inventories.items()},
+        "geometry_subclass": dict(geo_sub),
         "check_totals": dict(check_totals),
         "global_gaps": [
             "effective_dated_sector_membership: no authoritative source",
@@ -239,7 +272,8 @@ def main(staging_root: str) -> int:
         out = EV / f"agent6_index_eligibility_{inv.lower()}_{OUT_STAMP}.csv"
         fields = ["date", "sector", "close", "source", "open", "high",
                   "low", "source_file_sha256", "availability_timestamp",
-                  "lineage", "inventory", "failed_checks"]
+                  "lineage", "inventory", "geometry_status",
+                  "geometry_violation_magnitude", "failed_checks"]
         with out.open("w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=fields)
             w.writeheader()
