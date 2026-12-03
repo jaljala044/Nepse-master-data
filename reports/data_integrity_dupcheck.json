@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-11-29T22:05",
+  "check": "duplicate (symbol,trade_date) keys",
+  "per_partition": {
+    "verified": {
+      "rows": 213022,
+      "src_unique_keys": 213022,
+      "same_source_duplicates": 0
+    },
+    "partially_verified": {
+      "rows": 159719,
+      "src_unique_keys": 159719,
+      "same_source_duplicates": 0
+    },
+    "unverified": {
+      "rows": 191077,
+      "src_unique_keys": 191077,
+      "same_source_duplicates": 0
+    },
+    "quarantine": {
+      "rows": 153607,
+      "src_unique_keys": 153607,
+      "same_source_duplicates": 0
+    }
+  },
+  "note": "cross-partition repeats are expected only where distinct source cohorts cover the same key; within-partition duplicates must be 0; unverified regenerated deduped (commit 85e3ba8): 191,077 unique (symbol,date) keys, menace-preferred"
+}

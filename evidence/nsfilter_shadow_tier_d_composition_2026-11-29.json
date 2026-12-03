@@ -1,0 +1,28 @@
+{
+ "kind": "nsfilter_shadow_tier_d_composition",
+ "stamp": "2026-11-29",
+ "tiers": {
+  "C_PARTIALLY_VERIFIED_DEVELOPMENT": 123393,
+  "D_QUARANTINED": 74684,
+  "A_VERIFIED_PENDING_RELEASE": 213051,
+  "B_CROSS_SOURCE_VALIDATED_RESEARCH": 35400
+ },
+ "d_per_set": {
+  "chukul_history": 19661,
+  "sharesansar_history": 27339,
+  "nepse_official": 26355,
+  "exception_ledger": 1329
+ },
+ "d_reason_counts": {
+  "independent_release_gate_not_implemented": 74684,
+  "quarantine_scope_independent_acceptance_required": 73344,
+  "lifecycle_missing_conflicting_or_ineligible": 44083,
+  "repeats_quarantine_match": 38519,
+  "invalid_ohlcv": 19533,
+  "outside_current_equity_snapshot": 17071,
+  "duplicate_or_conflicting_business_key": 2288,
+  "exceptions_quarantine_match": 2091,
+  "missing_or_invalid_evidence": 1340
+ },
+ "admitted_records": 0
+}

@@ -1,0 +1,29 @@
+{
+  "as_of": "2026-11-29T12:00:00+00:00",
+  "candidates": [
+    "data/staging/nsfilter_run/admission_candidates_chukul_history_2026-11-29.csv",
+    "data/staging/nsfilter_run/admission_candidates_exception_ledger_2026-11-29.csv",
+    "data/staging/nsfilter_run/admission_candidates_nepse_official_2026-11-29.csv",
+    "data/staging/nsfilter_run/admission_candidates_sharesansar_history_2026-11-29.csv"
+  ],
+  "evidence_manifest": "data/staging/nsfilter_run/admission_evidence_manifest_2026-11-29.json",
+  "cross_source_keys": 155786,
+  "official_superseded_archive_rows": 61494,
+  "unjoined_repeats_inventory": false,
+  "ato_field_classifications": {
+    "REVIEW_REQUIRED": 21,
+    "PREVIOUS_CLOSE_OR_NO_ATO_UNRESOLVED": 1288,
+    "NONOPEN_OR_RANGE_CONFLICT": 20
+  },
+  "report": {
+    "reviewed": 446528,
+    "admitted": 0,
+    "tiers": {
+      "C_PARTIALLY_VERIFIED_DEVELOPMENT": 123393,
+      "D_QUARANTINED": 74684,
+      "A_VERIFIED_PENDING_RELEASE": 213051,
+      "B_CROSS_SOURCE_VALIDATED_RESEARCH": 35400
+    },
+    "record_detail": "per-record tier+reasons live in admission_tier_assignments_<set>_<stamp>.csv; every record keeps status HOLD and price_basis is carried per row"
+  }
+}

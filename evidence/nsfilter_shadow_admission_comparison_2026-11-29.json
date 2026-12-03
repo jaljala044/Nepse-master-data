@@ -1,0 +1,30 @@
+{
+ "kind": "nsfilter_shadow_admission_comparison",
+ "stamp": "2026-11-29",
+ "method": "run_exception_admission.py --out-dir data/staging/nsfilter_run over evidence_nsfilter feeds + official candidates",
+ "unfiltered": {
+  "reviewed": 526348,
+  "A": 213051,
+  "B": 35400,
+  "C": 124290,
+  "D": 153607,
+  "admitted": 0
+ },
+ "filtered": {
+  "reviewed": 446528,
+  "A": 213051,
+  "B": 35400,
+  "C": 123393,
+  "D": 74684,
+  "admitted": 0
+ },
+ "delta": {
+  "reviewed": -79820,
+  "A": 0,
+  "B": 0,
+  "C": -897,
+  "D": -78923
+ },
+ "finding": "Removing 79,820 phantom non-session rows (79,430 ShareSansar + 390 chukul) leaves Tier A and Tier B completely unchanged and shrinks Tier D by 78,923. The filtered pool is strictly cleaner with zero impact on eligible tiers; the 897 Tier C rows removed were phantom bars misclassified as partial. Promotion of evidence_nsfilter to canonical evidence is safe but deferred to avoid racing the parallel stream's feed work.",
+ "admitted_records": 0
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "fail72_archive_adjudication",
+  "stamp": "2026-11-29",
+  "input": "two_source_consensus FAIL rows",
+  "n": 72,
+  "final_classes": {
+    "NO_VALID_ARCHIVE": 20,
+    "RESOLVED_CHUKUL_SHAREHUB_2SRC": 52
+  },
+  "notes": [
+    "chukul timestamps are 18:15 UTC = next-day 00:00 NPT; trading_date = naive_utc_date + 1 day (verified: chukul h/l/c equal zeuton/sharehub values on shifted dates)",
+    "zeuton replicates ledger OHLC including invalid geometry on all 72 keys (same ShareSansar lineage) \u2014 not independent",
+    "RESOLVED_CHUKUL_SHAREHUB_2SRC: chukul valid OHLC + sharehub LTP close agree, both differ from ledger \u2192 ledger field error, corrective values in chukul_npt_adj",
+    "remaining NO_VALID_ARCHIVE/CONTESTED need broker-summary or official historical backfill"
+  ],
+  "csv": "evidence/fail72_archive_adjudication_2026-11-29.csv",
+  "csv_sha256": "885912044ff75484b99f922ff51c46a9f069226cb773bdd0cafacd0be3b1c4a6",
+  "admitted_records": 0,
+  "csv_sha256_note": "corrected: previously recorded sha256 of empty buffer (tool hashed before write)"
+}

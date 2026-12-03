@@ -1,0 +1,18 @@
+{
+  "kind": "repeat_pair_adjudication",
+  "stamp": "2026-11-29",
+  "pairs_csv": "data/artifacts/repeat_14985599288/repeated_adjacent_ohlcv_candidates.csv",
+  "pairs_sha256": "9fd35b2a154940a25451212a81da02ed213ecfa2107a8a6135486e16adf22db1",
+  "pairs_rows": 196784,
+  "candidates": "evidence/admission_candidates_2026-11-29.csv",
+  "sessions_feed": "evidence/admission_evidence_sessions_2026-11-29.csv",
+  "verdicts": {
+    "SUSPECT_CURRENT_NON_SESSION": 31269,
+    "CALENDAR_COVERAGE_GAP_REVIEW": 147452,
+    "BOTH_NON_SESSION_REVIEW": 17661,
+    "UNRESOLVED_REVIEW": 370,
+    "SUSPECT_PREVIOUS_NON_SESSION": 32
+  },
+  "admitted_records": 0,
+  "note": "Review-only adjudication. Quarantine feeds are unchanged; verdicts prioritize upstream row-level review and never admit records."
+}

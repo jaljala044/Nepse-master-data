@@ -1,0 +1,94 @@
+{
+  "generated_at": "2026-11-29",
+  "source_dir": "data/staging/kaggle_floorsheet/NEPSE_data",
+  "files_scanned": 2678,
+  "transactions_scanned": 91589060,
+  "bulk_candidates": 10123,
+  "amount_threshold_npr": 10000000.0,
+  "unique_dates_with_bulk": 1822,
+  "unique_symbols": 434,
+  "top_symbols": [
+    [
+      "NABBC",
+      378
+    ],
+    [
+      "NRN",
+      352
+    ],
+    [
+      "NRIC",
+      292
+    ],
+    [
+      "NBL",
+      250
+    ],
+    [
+      "NTC",
+      204
+    ],
+    [
+      "HPPL",
+      153
+    ],
+    [
+      "NGPL",
+      153
+    ],
+    [
+      "SHPC",
+      152
+    ],
+    [
+      "PRVUPO",
+      148
+    ],
+    [
+      "NRICP",
+      139
+    ],
+    [
+      "EBL",
+      131
+    ],
+    [
+      "CHDC",
+      118
+    ],
+    [
+      "KBL",
+      115
+    ],
+    [
+      "NLG",
+      115
+    ],
+    [
+      "GBIMEP",
+      109
+    ],
+    [
+      "NLICL",
+      101
+    ],
+    [
+      "NIBPO",
+      100
+    ],
+    [
+      "NABIL",
+      98
+    ],
+    [
+      "NLIC",
+      96
+    ],
+    [
+      "GVL",
+      96
+    ]
+  ],
+  "output": "verified/floorsheet/bulk_transactions.csv",
+  "note": "amount-threshold candidates, not exchange-declared bulk deals; kaggle floorsheet provenance"
+}

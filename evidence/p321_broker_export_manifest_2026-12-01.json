@@ -1,0 +1,1848 @@
+{
+ "artifact": "p321_broker_export_manifest",
+ "generated_at": "2026-12-01T20:18:54+00:00",
+ "command": "tools/p321_floorsheet_broker_intelligence.py run",
+ "python_version": "3.15.2",
+ "scope": {
+  "years": [
+   "2015",
+   "2016"
+  ],
+  "lineage": "kaggle_floorsheet",
+  "archive_root": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data"
+ },
+ "inputs": {
+  "floorsheet_files": 439,
+  "floorsheet_rows": 1551969,
+  "file_hashes_sha256": [
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_01_01_floorsheet.csv",
+    "sha256": "9c3f7eef8d51ddf46c50ad6aca12caff280bfc7184174842342f3e198cd78981"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_01_04_floorsheet.csv",
+    "sha256": "dc6246492bba3de812c38171ed9fb4a632e5ca1a0440801e57c50b6d90e1322a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_01_05_floorsheet.csv",
+    "sha256": "6292b8f9e6bbf429bdc4547710eb068870e0c20b24e7f50820cca8bb06f2a00d"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_01_06_floorsheet.csv",
+    "sha256": "b2d0313e1167815e8efda341d78f3e7c178249e5932656b50e89ab1681cd2f53"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_01_07_floorsheet.csv",
+    "sha256": "705e7cc5eb60a29dd15729a74ea2f2a4bd3a09c63656c56c2663d1f9ca8d6424"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_01_08_floorsheet.csv",
+    "sha256": "7751523c9e840ae7ab0a59c440769ac2fa7fdd97635032ec0eb99f8e8e45e433"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_01_11_floorsheet.csv",
+    "sha256": "f0bea2185706100eecf1485d306594d8f28b4a55b05dcbb91cf20c2a34b172ff"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_01_12_floorsheet.csv",
+    "sha256": "dff187096e94c365993ead3867282917e84fd8d2a33b371f60c7a2742988d318"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_01_13_floorsheet.csv",
+    "sha256": "1ded3aead7957e7c51eb03affc8a13001c8911911d72f9482076a6fc1e775bef"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_01_14_floorsheet.csv",
+    "sha256": "6cba5b3f9db3b461f333bc173efa83840fb35c7d8c865be22ba5f0b7914ab55b"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_01_18_floorsheet.csv",
+    "sha256": "f7155e8a599de2059c7dfa9f5344b35bdca0bf019ef42382890877a536f130cf"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_01_19_floorsheet.csv",
+    "sha256": "f830176e8dc93e40572650fc7da54a2faead46f3eacb0df769761a17dc6be66e"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_01_20_floorsheet.csv",
+    "sha256": "a02c19b59299ea61c4d6ae7ea1909558f53f8db811beaca76b5de4d1d217e3bd"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_01_22_floorsheet.csv",
+    "sha256": "188265e53d71b8dc8af8b36e59b07604a6fe364317f19d8ab9aa4550dc0f20b1"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_01_25_floorsheet.csv",
+    "sha256": "20ad814a53fe53a9e65a069caa32ea2238327aeec81a160ebeeee029e5461744"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_01_26_floorsheet.csv",
+    "sha256": "15ea30a361ef89244b88e3e5e7a0d81900d036f4ac27be3dc85fd1e78a99dfb9"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_01_27_floorsheet.csv",
+    "sha256": "36e962c5799444b5be22f6c8fc47c1df2980748242192cec92d7fb0ef88f2f89"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_01_28_floorsheet.csv",
+    "sha256": "a74a588931e6235d42cead95d8492465b5387a9c4e527a123fdc4147cc1a2a1b"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_01_29_floorsheet.csv",
+    "sha256": "264892eb5e1b5d4f19a8a91068225d5606473f6572b9c4c1ddd29b1d89bc7882"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_02_01_floorsheet.csv",
+    "sha256": "c94c5b657cb72763143dc89961217fa46e53a0bb8ff043224b1927f63ec0bb6f"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_02_02_floorsheet.csv",
+    "sha256": "45c3b89d5b11df2cb5f7fb00ce2dc392a9996fa5558bd6d659e05b3786dd76bc"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_02_03_floorsheet.csv",
+    "sha256": "a47f1622ea5d225f9ff3e3bf1d9dd3893d65442c92fc20e7b32ada556df965dc"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_02_04_floorsheet.csv",
+    "sha256": "99e85bfb17a2a7d3c0f230c59a6962efe57e4929c9be5e2eddaed59f89ce5b03"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_02_05_floorsheet.csv",
+    "sha256": "6e45e2cfc581e72aee545f36533499d04a5ae571a2828b4da40a89473eb73151"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_02_08_floorsheet.csv",
+    "sha256": "2cc720d54d388a0b9e2852f3892b3acc7997b0e096cfafa6cc5f23a9d3ca5375"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_02_09_floorsheet.csv",
+    "sha256": "7ddb4e16698791249d742cf6eeff673d93ebf4e3ae09e7c90dd18cc9bf7b2559"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_02_10_floorsheet.csv",
+    "sha256": "8cbadabd1d8808a81fd10087ed2ddffc58f888253722aac34534929c48b53744"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_02_11_floorsheet.csv",
+    "sha256": "736fedb2eb297bf50816bc17e2deecd870b69c00024728ae816fe56df05965b6"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_02_12_floorsheet.csv",
+    "sha256": "081a03fa0099220825489f2aa26586878ab79d5eac22437f56d823ea6b822394"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_02_15_floorsheet.csv",
+    "sha256": "f08ce2cfea0cbc8bff263c77b6acbf738d5dc994c041dd0a3e4b2355335ed2fd"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_02_16_floorsheet.csv",
+    "sha256": "1c385339fe11c4c940567c48aabd9815071febadc6dec906dab0aa6e4141e7c5"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_02_18_floorsheet.csv",
+    "sha256": "f35df71c77ad181708daaa51df51a7e295308dcc409b54c6f27714d466b5111d"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_02_22_floorsheet.csv",
+    "sha256": "a9d09513ac7db977a61e668b607ddedd9e21395f39419156fca6e351e0b84d81"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_02_23_floorsheet.csv",
+    "sha256": "1b1c2366d2fc44834e416bb623764ce14d362ef1cbcea7042bcb6de4e5ee4629"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_02_24_floorsheet.csv",
+    "sha256": "49779749bc10f41ecc3152c16d2388bb5d35cebce6fe097b7f3d206e6588c0aa"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_02_25_floorsheet.csv",
+    "sha256": "e23a8e07ce7a8b404cd228f7e30ce8abcc7a666928f7c8e11c5ef21bf001319e"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_02_26_floorsheet.csv",
+    "sha256": "f43a1860719c50e67dc8c5a963cea80531edee86fe566b299ec9ba1cbcab0131"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_03_01_floorsheet.csv",
+    "sha256": "5985d6c74eaad3e0983ddc70cbd67c1d9044b043851421ad81be2c049c32f294"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_03_02_floorsheet.csv",
+    "sha256": "2fe2b5ef26085c715be0e8d9dc210305ba225aac4e7f228fd33c191306e6828e"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_03_03_floorsheet.csv",
+    "sha256": "2f300d7884c5d11d56ba9c4a92b8ea320b4e03d6274cf9fa5e4a4cd195ac6676"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_03_04_floorsheet.csv",
+    "sha256": "6e124215a04aeee85ab3db15a669e5e7bbc2250b4e304f42de55467f2f815514"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_03_09_floorsheet.csv",
+    "sha256": "a9629b49cc95a7a0ce09c3ebaebceab601dc24c0462a0f2e206f1c500934671f"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_03_10_floorsheet.csv",
+    "sha256": "e1070b33d0af59d8665ee26a6fb5df09af377fa0eb5a06398d70f9967a89f7f8"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_03_11_floorsheet.csv",
+    "sha256": "7c5942b591f781fccd16e82a9636cc2b2b289eb9ce80bb737771f30c356243dc"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_03_12_floorsheet.csv",
+    "sha256": "082db28978a9e9ed6a253f029bdbcd4980dada84105e198111116dc7d108d6ef"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_03_15_floorsheet.csv",
+    "sha256": "f6e26aae372ce5303f80485f89abaf7d8784387a1f2e0233201110ad8916ebd4"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_03_16_floorsheet.csv",
+    "sha256": "9c52e9f3839705fd78a87cccb2ba9963469097ffac4d4323098ca3b286140503"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_03_17_floorsheet.csv",
+    "sha256": "edfd23eb46923f106d113540e0edfb0140b6f9a0c0ce45b816e9366ae12e3b18"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_03_18_floorsheet.csv",
+    "sha256": "6c6fd7ad2196acc67e549715b8997a03f76717210c1ef6379365cfab13605839"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_03_19_floorsheet.csv",
+    "sha256": "fb28901a007ac2b789bf01a173daef2e9e15c25d8f252491fd332fb7b7d98bd4"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_03_22_floorsheet.csv",
+    "sha256": "6a37b77950a27ca94584236c7d4a68a7cbbb35e930f401bed3fd7123237ac39a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_03_23_floorsheet.csv",
+    "sha256": "7c171352612e608060f436715cd9eb75a7ea738394fd581dc3e83eca3734ac88"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_03_24_floorsheet.csv",
+    "sha256": "a8c7a361d7e0db301f95a299f5373a0b715fb75e7f3dda0ace17fa2afe358a87"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_03_25_floorsheet.csv",
+    "sha256": "f17f5f678555d6068493e8d6262878ef72311555d9219a0daedea370406db95e"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_03_26_floorsheet.csv",
+    "sha256": "d6e8a1c139d08fa6f62bb99425d1246ceeca31b665e444c21bff935cd654f92f"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_03_29_floorsheet.csv",
+    "sha256": "f967615afdedb8c54a8e79f1ca0ac16356305a6526bb5f444ce11a6863e5e418"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_03_30_floorsheet.csv",
+    "sha256": "53e4832f793c732b19a05083b3027c66287556f8bdc884495011f70daa0e8f82"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_03_31_floorsheet.csv",
+    "sha256": "c68035bf1f88934f6ab07c94ccbc4175b63a7a9946f60c83780f7789b1a4345f"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_04_01_floorsheet.csv",
+    "sha256": "aae473cc1bf5c536b115a87746ad4c7cdf433e8bf66b00bfdb00848b68b75b38"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_04_02_floorsheet.csv",
+    "sha256": "b474684e2d5e66fb6f7bf1b53c6ab1dcab1aca5520703d581b2a28f47a5dd680"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_04_05_floorsheet.csv",
+    "sha256": "2081b7674a0f68af6c1a02e5acd45c87330315deb5ab32eed67d5b432398bc7d"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_04_06_floorsheet.csv",
+    "sha256": "17a48a1c602cae0c2ecf50cdc9572170000c217de2470a2ef51aef88c91add03"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_04_07_floorsheet.csv",
+    "sha256": "c48fd4ba68fa24e2691548f52f03fec7139daad03df331e54fa7ded5fb8f92e5"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_04_08_floorsheet.csv",
+    "sha256": "9d7ba4f327f4df0ee2e6d9ef176d751270425a0b2c60152aa932010eaafe048b"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_04_09_floorsheet.csv",
+    "sha256": "cf0c941d18e76112c3f8b70e65ee1eedd7ec967c4d2bbb973d68e6f59cffa8de"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_04_12_floorsheet.csv",
+    "sha256": "bb67b6ded6c3de8a75b6e4acea1b34ca71b18942ba89e5850ff4ae2de0bb56e4"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_04_13_floorsheet.csv",
+    "sha256": "3a49d06edb9faebc587bda53b288174a61e6e5a8abc0253ae6754189809b59cf"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_04_15_floorsheet.csv",
+    "sha256": "054b9098dcfdeedf65fb78c9d6e4843c18469ce278eb92e39571471f7e5f7b6a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_04_16_floorsheet.csv",
+    "sha256": "1d383dd00de133a0a9fbf064357c9aeb3d5144cc3fad6e142d36b75bcc05ef1d"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_04_19_floorsheet.csv",
+    "sha256": "7773fdd5afe695a3e0f6072d4e7163efbc422412781041a531122ec40cff7185"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_04_20_floorsheet.csv",
+    "sha256": "a28d2074920d9926453d1789304f58757587e0d3bc272f27f243828f9ab3ad20"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_04_21_floorsheet.csv",
+    "sha256": "84118c2348208072127598da002db3a7fc6e98937c25cb6b2911d0aed6ce117a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_04_22_floorsheet.csv",
+    "sha256": "32d47056ede66e95a204722d22df1e8c0e890a94616dba82e4028d625b69af69"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_04_23_floorsheet.csv",
+    "sha256": "2b4a3e282669e5eeab9397c7aed5eeaeea42a6e5fc85a22e1535dc91cb23371b"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_05_24_floorsheet.csv",
+    "sha256": "ec5d4d73b21c99eb70922d681f90a713c21763617dbad3d7c4b721c9ab825d63"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_05_25_floorsheet.csv",
+    "sha256": "7eda951286121ac2a5d2fbb9bb269982a783ff800d7160d5b89e820a0996d6df"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_05_26_floorsheet.csv",
+    "sha256": "92308737a8c5bbcc68f75dae3f3748c69ea238a7eafd09c7f9fe6b0f8e5da244"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_05_27_floorsheet.csv",
+    "sha256": "eabd8378d9303e8b6d565d71748487cd9e1183e8304bb50affead3f5ed88f89d"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_05_28_floorsheet.csv",
+    "sha256": "44fdd81833bddedcbeff269d4c561c3de569b1aedf0ba3b95f29b16ecc6f0065"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_05_31_floorsheet.csv",
+    "sha256": "889892b42614b1455b21b71b0e17d5fce6f85387aefee88ff7cd9ef1eb6c5254"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_06_02_floorsheet.csv",
+    "sha256": "2df900bf6a072f6fd30ebfdb6cb7a52b5345804289e1e831bfd763905f390ce2"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_06_03_floorsheet.csv",
+    "sha256": "604e1b4aaa2272987fee99d603db08a1375c8793b5b1ca872b85a87063383c13"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_06_04_floorsheet.csv",
+    "sha256": "5acf91d709bae3c4b3807dc3d6b3d3063b82591b1c0c9d60ab89e757211bf951"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_06_07_floorsheet.csv",
+    "sha256": "c310d27bc166c6a89764d667901633ff72fa12c07f6bc316f2e69973ee4c1cc5"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_06_08_floorsheet.csv",
+    "sha256": "fc7813af5e4fc55580268dcf878c53509bfdd38311a575cd6c55354e705fd985"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_06_09_floorsheet.csv",
+    "sha256": "52b837410f80087568555aeaab603a0a35f092dcc05bf2b1bde5e4eeda774855"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_06_10_floorsheet.csv",
+    "sha256": "7d5a7d5ba7e9cc811d51c878f9a40994f8c8c4688b5d5af019b1dd62f4700afc"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_06_11_floorsheet.csv",
+    "sha256": "6fe3ab4891345c1beffc108278ccba31c359be07052aa0b5b016a28d6fa6f916"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_06_14_floorsheet.csv",
+    "sha256": "211e06820daf78bd5b29dc412cb363767ecf645322032ee07c8e6a7584064cd3"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_06_15_floorsheet.csv",
+    "sha256": "b8b93a9ed447c8bee92ca31a41282b1fb2db2b76e5bab227d84cdd4693c02020"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_06_16_floorsheet.csv",
+    "sha256": "f00175bacabe6f905f1f0d974ce73441573345c124f9bba64a0be563cb7ba9b8"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_06_17_floorsheet.csv",
+    "sha256": "8b5ae8834f78b75833e690104ec34a77b32364175846b5f48ceeaa48287baf35"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_06_18_floorsheet.csv",
+    "sha256": "0179bcd451198264c52c6821293711c369a231435472ba95b26bfa95c1b5bf9e"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_06_21_floorsheet.csv",
+    "sha256": "147c43fac3a29ebaddded7cfa574f106546c5285fb3de0dfb61b9178321345db"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_06_22_floorsheet.csv",
+    "sha256": "4367c6b68b9a98145d9ba09e5862587e17ef6df0f413fea2924ac37839bcd854"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_06_23_floorsheet.csv",
+    "sha256": "1e951831217591fbb6ef2ccb6fa544f6eea50fea643618c9256ae7e43fd3f9f1"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_06_24_floorsheet.csv",
+    "sha256": "c497a81d467c98c8820d6fde2fbb6e47a66d28c3a1fbc1df2fd603e785fd7e90"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_06_25_floorsheet.csv",
+    "sha256": "28c28f5ad828457c5fc2915ef5cd78aac22415cccfd557c06f6f5a4edf5ad8c3"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_06_28_floorsheet.csv",
+    "sha256": "17e7ca4e457b9964426cdfd83fd7b71a96a5b9a51e3ec00f096cebe9b1ab8b08"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_06_29_floorsheet.csv",
+    "sha256": "84c911efd4180e2c6703a5dca4a2a94b2fae334595f6d23eb23a9325c5099f0e"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_06_30_floorsheet.csv",
+    "sha256": "3b69221030811fb08584a7bb9c5e886dcefc5afcaae6f908eacb28404ae55309"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_07_01_floorsheet.csv",
+    "sha256": "0b274c8ddb748c95c06b882113e7e164220cf97f5ccf71296a89c6a26d9a350f"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_07_02_floorsheet.csv",
+    "sha256": "b9facb473d68de8f97a59524cce5024bd5f843288a6066f8e533d0ea8453a7ed"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_07_05_floorsheet.csv",
+    "sha256": "4a5861c20e52838499a6d4888705a10280d70e22cc7b10620f1d7ba1c6193b8c"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_07_06_floorsheet.csv",
+    "sha256": "5023e29bffd44e00f5e7e9b94ecfc54e31e14a49257d75142627dfcb69b46b62"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_07_07_floorsheet.csv",
+    "sha256": "05fb6c42e3c581997ee041870a1d2533b6fd6e21d1eef2d920a0f8d26446323f"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_07_08_floorsheet.csv",
+    "sha256": "8f483346a63614ce7e04b6d163da33d97b1a869fd7876df13131f8210efe9a4d"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_07_09_floorsheet.csv",
+    "sha256": "f568b08f967991314d94f651d1ed18b53adcd1da3fef215cf7e3f1f65ff2414d"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_07_12_floorsheet.csv",
+    "sha256": "02dd971be4bb736dc8a7ed2251f42e555d484e388bbac1c69cf979c00973c669"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_07_13_floorsheet.csv",
+    "sha256": "2dda29738fa5772847f49fc00b66cc790b0a8cf9d575a35e09dccdfd002dc93a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_07_14_floorsheet.csv",
+    "sha256": "45af2fe33f82447f6c29a589de0051660676ef1343263fb2d0597aaef8461b63"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_07_15_floorsheet.csv",
+    "sha256": "72657bea0d58cb45e6d2f87624f7f81f4675e471f54e37396cefbdbbb085c304"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_07_16_floorsheet.csv",
+    "sha256": "e59f65bc79a0523d7e2325e9fe2e4078562db760d1f53786966b669bb630c077"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_07_22_floorsheet.csv",
+    "sha256": "6bf8c83bbd0af1962a53483474f2b12b41564a2a8c497fae495ac998f393eafa"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_07_23_floorsheet.csv",
+    "sha256": "4a235942c1a5d293e1f9bdee4d03394fce3c4e2778167d11bed9fc38ba9d5e0a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_07_26_floorsheet.csv",
+    "sha256": "601dd3e6c67465c8e967bd587c2fea89da9d6e28ebb24cc4762ea5a033f0aa7c"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_07_27_floorsheet.csv",
+    "sha256": "6d579fcdd24f35cf2dc3405a075fedbadae1349c49d5b340024d7f689f67c04d"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_07_28_floorsheet.csv",
+    "sha256": "78e0a11a57c8c488b5826e86f78c386b5e023110f41e05508f406049a1a0c27d"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_07_29_floorsheet.csv",
+    "sha256": "329d86e0d3fe5c703065d7ad38a8e851532d78a52a2f5b876f4da646a30f1df8"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_07_30_floorsheet.csv",
+    "sha256": "2bead79e3ea73cc120ddc5c3d488acd3802357983949382b11444167064240da"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_08_02_floorsheet.csv",
+    "sha256": "f24ea87f016b092c0e72b6ef4412732d4c70a4f62c871cb26e28dfdda50f65df"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_08_03_floorsheet.csv",
+    "sha256": "3d3e11dbbe840037580b82480a2a524c95c2f7ca682800c32b581de27525f90a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_08_04_floorsheet.csv",
+    "sha256": "b6d2bc177a5b9a6d74b01b0f9b3b65255ffe74c937d784a722b2a582aa8545f7"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_08_05_floorsheet.csv",
+    "sha256": "c7f033e34151325b6ce1fe0f7d4100e9c4a52a49ef98057914049ed65568f2b3"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_08_06_floorsheet.csv",
+    "sha256": "2fe68ac0ff7804fad76904f977dcff5612d24fc4abb4d446a34ef15e59211933"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_08_09_floorsheet.csv",
+    "sha256": "7c44ae434ef3704bbed50ac8fdf8a3dd5bb5b28df1d440aa823500c2fe741c5d"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_08_10_floorsheet.csv",
+    "sha256": "799fdf51960bf83b29f8d3bbed8d84f7b97cc91063d17bcf790abfde6d8c8cc0"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_08_11_floorsheet.csv",
+    "sha256": "dd3f9d53617e49c7ae831af560be5e40bda19d72544517a6688074f4ec43bf6b"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_08_12_floorsheet.csv",
+    "sha256": "b9f5d8af103c758ffd2d10aff06a87e6e0848135873f312c9767646f17c4552e"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_08_13_floorsheet.csv",
+    "sha256": "e39e174d47cbb29884d0eeefc94985116ae797d97e69b1aeeef638dcb231077b"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_08_16_floorsheet.csv",
+    "sha256": "2362043b061f6626630863f2f2fe78b6b77fe2d9f53941c0d2322880066be60f"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_08_17_floorsheet.csv",
+    "sha256": "a1f1bd740ccda35fe7c5db2d1662424ad6514b209e05e85d6f7375522122b518"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_08_18_floorsheet.csv",
+    "sha256": "b1f80e669456af30b520a486d75f33e36a08f05663c24f4d82d5d340089a29db"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_08_19_floorsheet.csv",
+    "sha256": "5a270c77941d266e8403abf4da2faa8c4b6b992c94eb9de195ad3385d621d47f"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_08_20_floorsheet.csv",
+    "sha256": "6b4d543ad1bc86ce9c21686599df5242f3b24925107b9be35b346862a171aa57"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_08_23_floorsheet.csv",
+    "sha256": "5fbc4bedeee80370d5ee00a5bab4eee2314d90ff795420fc42923638b41c5c9b"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_08_24_floorsheet.csv",
+    "sha256": "607d382cd435488ad118239bec1bde57b1c32076919b9adaf956b4ee3e98e245"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_08_25_floorsheet.csv",
+    "sha256": "3e9fa60036d4f6be07b0fca54e5cd49a2638798e00426e226737cf2422ca06c9"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_08_26_floorsheet.csv",
+    "sha256": "b213ceb96d9855a07f80cf4e7c3c5c259bb05c1f960d50209bc4adbac6296ae4"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_08_27_floorsheet.csv",
+    "sha256": "524e3e11d240c745cfa738d09f8e8b31bc6f4cf6f68d8dc1bd48d6c4fc6d6f5e"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_08_31_floorsheet.csv",
+    "sha256": "0fbc83fc316d78588b3304c81cf9e14b3e3c0a39270d3648e4e1884b98d1dd3e"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_09_01_floorsheet.csv",
+    "sha256": "f210bbd35f505ec1a698d99d73eae14f686461d2a0cadc7d28c0a282d8d34292"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_09_02_floorsheet.csv",
+    "sha256": "17ca1deaf96c7ea158f008e4025f73e1e1eeb7a05f7e3ee400ea310e229cbf4d"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_09_03_floorsheet.csv",
+    "sha256": "e545a1b33dc5fa03ea932c425d24c40cde85febda47f3bd31151beba058c1e4c"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_09_06_floorsheet.csv",
+    "sha256": "1377a7da56b390ff4950e3b348327932757ee24529e67ff8f0fce504edc93a82"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_09_07_floorsheet.csv",
+    "sha256": "4adaf19f2d1284ee6daf21e25460d078727c5342210adda78031628abcc8b1eb"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_09_08_floorsheet.csv",
+    "sha256": "3b58fa044c33ca08917cc26153e6423313d35dd7d1873d1e9312b40363d7fbef"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_09_09_floorsheet.csv",
+    "sha256": "8fe80f863eda00fc51666a8b82b8c44d622b67e32ec247e07315344659595c4b"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_09_10_floorsheet.csv",
+    "sha256": "03d01966d9928cb10081a00be2bbc7dedb44cc163b6a89a22d77dd1db78466be"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_09_13_floorsheet.csv",
+    "sha256": "f50c4e160ee0f0f4be78f4ee7d848a14d04d2f780f6ca812594d81753d4209c1"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_09_14_floorsheet.csv",
+    "sha256": "8dbc5cf86d07e9709d79fc56f03f54ed373c660ae03697bd9db543a11b61f42e"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_09_15_floorsheet.csv",
+    "sha256": "c7a6d9288ab6152db02593fa7dbb1c8be7003899d5bb34f868b29093aac3ff09"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_09_16_floorsheet.csv",
+    "sha256": "e56876c6339e9722c371c374f10deb00df45eac4bc445104bf15eba79ca62b71"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_09_17_floorsheet.csv",
+    "sha256": "c43d495f7166e8ca69f2f82d2d0f543f85d9ca745b9e0d7b2784228585035448"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_09_22_floorsheet.csv",
+    "sha256": "324f10c6d0b53fe24a55c1ca2a941234b5572b7c1c5b9ee8a8d09b76a4a166c4"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_09_23_floorsheet.csv",
+    "sha256": "34eb5177e960c2e9fc3905bfddc97133311338354150be3b9bcd76dbde0be6de"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_09_24_floorsheet.csv",
+    "sha256": "15152742e437cda844097c9e0d8111e36561e8a8a081e0507570eb5308aeb1a9"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_09_28_floorsheet.csv",
+    "sha256": "9c3c2d38a554a1c130a8c8dde0d0daaf2da8d72921aad37fb3ae2f59896dba84"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_09_29_floorsheet.csv",
+    "sha256": "4dfd677fc7285113eb82a5d16ba9f9d252dae951769b7e06c3d6cc3b8f2ae530"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_09_30_floorsheet.csv",
+    "sha256": "729768e926671893961fd2949aca6c01c6bd593cc961f381229972c4547c3bdf"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_10_01_floorsheet.csv",
+    "sha256": "1872dab3d5528180a05550c2ed265f3e1e3d827726d69dc7ee531511498c3c14"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_10_04_floorsheet.csv",
+    "sha256": "c7e39f2603ffbf356d37277ef6ce274d4a993290b8199fcc16ceb8a198aa6de1"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_10_05_floorsheet.csv",
+    "sha256": "1de24625a467076b84fdb9d8d02a5af230b80aa9f69fc7ef5dcbb812d43d5e2b"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_10_06_floorsheet.csv",
+    "sha256": "b2fd384ffbc5a9c6e0f1644d6668b774094ebacc7a31580680222d64901fd5c7"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_10_07_floorsheet.csv",
+    "sha256": "0cb417997ebfe2493e721195291e0faa56e078a8583bdb09bef74ae39bbf5ebf"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_10_08_floorsheet.csv",
+    "sha256": "5a06c6fb9de15459402e49ef8d0496fa61924c14a0e7b3e1067b0c955025ade8"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_10_11_floorsheet.csv",
+    "sha256": "b58ea45d3cb8ac6668950408eb27ecac7e91e65374fc1252dee2835bdd506c95"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_10_14_floorsheet.csv",
+    "sha256": "676bbe1da268c20e0b9dbcd238d1bcf1302c97655866dca1fc4efe729eb951df"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_10_15_floorsheet.csv",
+    "sha256": "8e1b4714984537ef6596db3d1c1edfa720da80f3944d75e68f786cd92264f3d2"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_10_18_floorsheet.csv",
+    "sha256": "77e6b9f23ead5b37c2dba28b45c42a99d8f2b087de35b60c50b22df1146505e8"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_10_19_floorsheet.csv",
+    "sha256": "8fd0369e602d1d37610d6d877c6c7704fda716037423992ac5bf7bd45e8cbe31"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_10_25_floorsheet.csv",
+    "sha256": "08a5a4a2ea55bbbd421fb51b0aa7da5cd4dcb42c6eb886011776c219947d1244"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_10_27_floorsheet.csv",
+    "sha256": "1372e8f2a8316c4b6d348d800f74257187f82a16def6a323399094ae04895444"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_10_28_floorsheet.csv",
+    "sha256": "0c3b3a255611fc9b4dd4b48d9e1fe2e81b889e7c0f273f06abfadc00a1f36a81"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_10_29_floorsheet.csv",
+    "sha256": "dbdcc27bfa1b020bc55573cb3dd14222771ccdc7e90d026e79f8e28d3a069d02"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_11_01_floorsheet.csv",
+    "sha256": "217a3acd3cbff5035eb3977192eeac767ef449c60404fb4726ddacd4a9bd260c"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_11_02_floorsheet.csv",
+    "sha256": "12054e9b2c75fe7d7e426916e39e9550049d297eb2c96a2ebeb9acb222b88e22"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_11_03_floorsheet.csv",
+    "sha256": "8226654ccbfe82522748fdfe5afeb9adea2951cb64549b86d852e08ab6a1c8d5"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_11_04_floorsheet.csv",
+    "sha256": "c0b7019cf56b5bcb88f881a28d7a26202a20b6a031abb17c41f2cd1f984d6b81"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_11_05_floorsheet.csv",
+    "sha256": "f755fb0bce2289cf5bf7f82fa16a4a2b2dc6fb979838157692cc2750e2ed521e"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_11_08_floorsheet.csv",
+    "sha256": "f9d9d20b62b9a0ceb1d59a3953045344d8892989cbe21663ef585ac02fc20a28"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_11_09_floorsheet.csv",
+    "sha256": "81020c2bc20af8895c41e15b0af35164b060b05548c83eedfc1fbaffdb524c68"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_11_10_floorsheet.csv",
+    "sha256": "139757dfa17213d088caa271548ddafc6aae2a0e5051ef4f97d6a372d0ac3e19"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_11_15_floorsheet.csv",
+    "sha256": "b0b6ece2b9aba8b96170d0f4ee9d75f24e2aacd7e379ecec41968367b644bd82"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_11_16_floorsheet.csv",
+    "sha256": "2522898d2325e9efd4038f9884732c8244625d15f72de67837436e096b9d8c8d"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_11_18_floorsheet.csv",
+    "sha256": "767a982a332f34e371c23f64cccfca710d06fdf2934530f96ef8e7d98e585d97"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_11_19_floorsheet.csv",
+    "sha256": "b8adf589a2bc337249f3818ad20d47d614ff9220a6697dd33d4c208ab2f3be6c"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_11_22_floorsheet.csv",
+    "sha256": "c4d3a3edc11e3a4f1f6df6bcc9c58a162a5b45a5f1e1cb0daea1f1b7fad57e0b"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_11_23_floorsheet.csv",
+    "sha256": "247c850a3e369922f5dd827d5468ec809039d38487a5f47d003d75317286ccee"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_11_24_floorsheet.csv",
+    "sha256": "78b030145a9c52e935ed616bba935857bca96fa4c63abaa2427b6b273cda0a30"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_11_25_floorsheet.csv",
+    "sha256": "9a92b0f3eee954abbbc6f6e4d8b2bca6afb61d17fada5074b0779717b052c326"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_11_26_floorsheet.csv",
+    "sha256": "79b05fdc2af1975050b17dacfed59e15341e775e249edd94c560d56198027cce"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_11_29_floorsheet.csv",
+    "sha256": "b79e47b9a23ee2cf8aed5ce400b653f68e5e78c365a8ca70bdc76e031ca49282"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_11_30_floorsheet.csv",
+    "sha256": "a4a792eaeafb4e9088437dd4c1b0441e8a5cda45bf51d2db6c5c4c1b8221b41a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_12_01_floorsheet.csv",
+    "sha256": "4f10a0cb5eb31703f939844b6f1cd3bef563d607327753990442c3bd384aacd8"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_12_02_floorsheet.csv",
+    "sha256": "8a446087965a9c6ef1aa6c108e5350d7fbbdffc5f038198ced9305c34946ea22"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_12_03_floorsheet.csv",
+    "sha256": "da5ae209e07aba4d7bc6fef3c918dce36ce00357f56c205602be38c5ab5a4095"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_12_06_floorsheet.csv",
+    "sha256": "a6a4f207f4ab282155d9b69cf5f88319a3753022b2f33d83d49440ca6ac0d168"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_12_07_floorsheet.csv",
+    "sha256": "72b9f8d7d5d3c292b897762f2698906e71c1c737d0c611f6a583ee838a998ecc"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_12_08_floorsheet.csv",
+    "sha256": "f4bf19d33f822ca2b3da10630c268d6a5e1535ac40945caf2fbcfeb5afa08c17"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_12_09_floorsheet.csv",
+    "sha256": "0bf6a40effbd7844753d5acb1db9c7c1c57558b5be9ec611b5ecd15dac8a8909"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_12_10_floorsheet.csv",
+    "sha256": "c980fcbcd7e344f25690eb98e11fe919a0adffd8637a35766da20177cb6ae6d6"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_12_13_floorsheet.csv",
+    "sha256": "5bf28cbc01e37fadc398bcb9caa9f0b71c4d53ba41ac985b7c773d3a8c8632fb"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_12_14_floorsheet.csv",
+    "sha256": "c287053fd0467c3929e83ce35f7b6a89e052e25b0d8c75aba00716ff8591f261"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_12_15_floorsheet.csv",
+    "sha256": "f182bc0a0f456b8f8bd6ee95e1aff1b301f074896b00e4bef8af4e695107d72a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_12_16_floorsheet.csv",
+    "sha256": "eca4cc42bc59486539f22e0921d62d0b518df306526aa187c704254141e66952"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_12_17_floorsheet.csv",
+    "sha256": "af65491a5172c309f9f390d65a475864291e3a39102ed57921dd72aa2079d103"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_12_20_floorsheet.csv",
+    "sha256": "3c2140a658481d37d876e255ccc04615e933b3c6d5b1cc8bd18c962d92b7e488"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_12_21_floorsheet.csv",
+    "sha256": "701ac7dcd2c6cb06c97dd158cf3eff5047fa5a2f372d84372f1a6c8477a33bd6"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_12_22_floorsheet.csv",
+    "sha256": "e05c7234779465101971cc9307d6968b6114ce73b70fc1ca95807d750b560bfe"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_12_23_floorsheet.csv",
+    "sha256": "a72e9b6a972a9f445894a5abd07778094964fe2a2afad731b1cde2cadc5d29c3"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_12_24_floorsheet.csv",
+    "sha256": "4de62b0dbd89802b6393df8cfa9b1cea1acd8840a7591c66eb4d0790b08ed49b"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_12_27_floorsheet.csv",
+    "sha256": "77b4e9972a752e7abf6b515d4f6cbc50473bebc6d8537ed10abad725e784172a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_12_28_floorsheet.csv",
+    "sha256": "9a5894315a2117bdc1fc66b18a53d06719fcf2868800deee3612539406671cde"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_12_29_floorsheet.csv",
+    "sha256": "ded3494e7b42b7797bde94d70b85c2c3723eebdf0840fc8acb89de32941daf15"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_12_31_floorsheet.csv",
+    "sha256": "a1ca3bfdfb5c1575da4a0c164fce202ed830a066e6ca93853a634c2a2ffa0a17"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_01_03_floorsheet.csv",
+    "sha256": "73914904dc617109c523c1c6646691f02ad1cd83c4fa9e5163391503f964cef8"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_01_04_floorsheet.csv",
+    "sha256": "5cf0234d8bb0cbf1186d240f75603b0cb8780f9c5517ba931af21e596a61448c"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_01_05_floorsheet.csv",
+    "sha256": "61cd441276e6c1a19a5f430100dd54d311bc8da61bb2c7e7fa183b26f897b795"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_01_06_floorsheet.csv",
+    "sha256": "c3ef5ef81929ba4a539c186a62c91b206da08e31fbeee4373f094b831c194592"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_01_07_floorsheet.csv",
+    "sha256": "5aabe529f256728574080679c1082c7aae18e8e2f7348f110b7d47083250630e"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_01_10_floorsheet.csv",
+    "sha256": "4b87d3f07539fe648f0f9abe8292b07269795a6cad1131a3e3f204874a051c91"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_01_11_floorsheet.csv",
+    "sha256": "b37bc6fafe761a2b30e1f8b11891af2fe780be9fb5864d37a96207adc1a9955c"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_01_12_floorsheet.csv",
+    "sha256": "90f55aa77075b259e23c5af467b276b77e34635bece8f275bb43aff69e83586d"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_01_13_floorsheet.csv",
+    "sha256": "a82a1aa381ae7f758be481f3d9af35f825e9427c8ab9a58bc42c0a6efec8be69"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_01_14_floorsheet.csv",
+    "sha256": "d4ea91da4b4064bdcd8a08b6579e653a2c7d8ba843bc7c55838617d2e42c6393"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_01_17_floorsheet.csv",
+    "sha256": "8b508fa43c33c879f60390e3185caffb5a430ee2e884afb944d2c1cb6af8fbda"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_01_18_floorsheet.csv",
+    "sha256": "b58a0f52f162007aaeccb1cd0931df0ae9cd227450ed4e38e384d110cd4b3b96"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_01_19_floorsheet.csv",
+    "sha256": "5a7e3934670b291bd104a4c2344e04f0eb93bc97c783a74f35c04083ff2ead79"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_01_20_floorsheet.csv",
+    "sha256": "9a15070936d82ca0991d0a5b79ab886fe4e531aee2d0cc9a6112fba769e40863"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_01_21_floorsheet.csv",
+    "sha256": "299242cc8df4513d4a0177a7be437c25bcf5ce619a5fefd7b68ef34e8a0eb155"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_01_24_floorsheet.csv",
+    "sha256": "4f39ff948db8911123a4283589f12f374d37fa2cf4f923c0207159e3d20466cb"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_01_25_floorsheet.csv",
+    "sha256": "2070e912bbb018f4eb0bda33f20aa33f4459d4f5a1ea9948df60aeb816a005f5"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_01_26_floorsheet.csv",
+    "sha256": "ca06c99a38e9754777f5879ff067cbe816b691e60640c7780c2b40abd7149f29"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_01_27_floorsheet.csv",
+    "sha256": "c504e0a44a9441980fb68d25953b2209846bf10f55b7315e5c11c32bbf159228"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_01_28_floorsheet.csv",
+    "sha256": "8a5adb46f19c004f4361ac92c34d5b9cd8c301b587ecf8c9afae3f55e7397f9b"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_01_31_floorsheet.csv",
+    "sha256": "d7142f58b8d3fd23dd98abbdf5fd60808df6baa4337e2ece282727bcb6feca5c"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_02_01_floorsheet.csv",
+    "sha256": "a82d07cde1e7bf22d0aafba28ef7e0ab3f47ab347495ad458f6e079c765b59b1"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_02_02_floorsheet.csv",
+    "sha256": "cc6ffbc4b3884de7940c5ab591a3ec6ea586b6a3665e30198995a4ee5c5934fa"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_02_03_floorsheet.csv",
+    "sha256": "c38a954827195fdc44c1dde164f40f44f93a954f99c56204ce4d40f247ed09bf"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_02_04_floorsheet.csv",
+    "sha256": "d1a89f6fd0c1780649d623d1f9b25131dd80eb5231641fe1d66a2167c5b70401"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_02_07_floorsheet.csv",
+    "sha256": "f6bdc4e08fec77454df6310f44ae5fec92825309cb61cc3bbe861237ad8d3718"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_02_08_floorsheet.csv",
+    "sha256": "acafb0e017a9cc964dff3ad703ae117d692d677cc4aca3cf890326b07846d0e5"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_02_11_floorsheet.csv",
+    "sha256": "a79721e93e7fef0e251ab58de575eec8137742160306d8199e0e011483523cc9"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_02_14_floorsheet.csv",
+    "sha256": "277e246ca142790b7e392303e6bdfb3db001f2e7b7591a1b80e6ebfb7f3f4ef7"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_02_15_floorsheet.csv",
+    "sha256": "9af053020a8a3d72bdff67341857acc1b2cfb1dd0cba61ce5ff1db9a1174cfe9"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_02_16_floorsheet.csv",
+    "sha256": "1f91fed4ce32e048fc8b7993fac7431376d37c04e09ac19aafe4e3edfe6382b4"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_02_17_floorsheet.csv",
+    "sha256": "ef4acda50afe67b128b27af6c93c5884f082a6cc3e354374c8b646bafed58f00"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_02_18_floorsheet.csv",
+    "sha256": "b58dc18c676964b691d40211482f4f38e48c77e86b48ae0cc9befdeb0b900ef9"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_02_22_floorsheet.csv",
+    "sha256": "1c719d5ccbc05fbadbc5733472976b72915c777caf5bfffa16cd113f53a3fbe7"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_02_24_floorsheet.csv",
+    "sha256": "49ddbdece8be6fbb020c9bda0c586bd3f26d8533e289501f3a992fcc97ecdc4b"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_02_25_floorsheet.csv",
+    "sha256": "754abce2d2a8782b004493b4e0c3d1387ee9740bddc5ba6dc07ea95413d05ff9"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_02_28_floorsheet.csv",
+    "sha256": "92c8743ea577f3166a7c5210297f16479ea9fafceeb553f678a31071760d7f5a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_02_29_floorsheet.csv",
+    "sha256": "28d7a723963a850ef2d7e2073b52b56a6dd7fb10bba2aebf186a846b71e85d67"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_03_01_floorsheet.csv",
+    "sha256": "d446f857055f7d1a9ae94f05a1f1deb9b5992a5438d205836771260f27f35a40"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_03_02_floorsheet.csv",
+    "sha256": "b5360863ff8eae7b33ad9bfe65bac86afe798b6c8cfd481bad14ee67e750ba4c"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_03_03_floorsheet.csv",
+    "sha256": "116cb292c106867ebac39920cc21ae2b203ea89d51002a3c3e5b9c688305246c"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_03_06_floorsheet.csv",
+    "sha256": "8f7396966af7208805d5d389b4d00d2bfdb0bdf751b6a6c627fb33c0c31a0b6b"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_03_10_floorsheet.csv",
+    "sha256": "74bbaf54578ddbc0f4fb333757ca6e2ccba48518ad2483126fa0cf84a5775231"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_03_13_floorsheet.csv",
+    "sha256": "7b91771d983899d81adb6dcb8e75d7a64178c5c4bf888cfe41aacf6330c65932"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_03_14_floorsheet.csv",
+    "sha256": "f684f79bb194df41fbcd9ce6bfc4824a65cd279d76d4af4bf7d5252fbed2e8e0"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_03_15_floorsheet.csv",
+    "sha256": "25e20c983365b210692761115968d5b4f6a429ecd985cbefb565cf7d4900a7d6"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_03_17_floorsheet.csv",
+    "sha256": "c20d1703fdf8f267cf5637916cadb91960e0c0475274104aaf4f345f2cc4a35d"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_03_20_floorsheet.csv",
+    "sha256": "214556af9cb6f1adb40c70a04a25548a3c7520f21d29e423e3fd2ddd43cc48ff"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_03_23_floorsheet.csv",
+    "sha256": "cc07b3cf14b62173773bf3ad7149e322c206b59657f1b83e5075af1d24aa9e5c"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_03_24_floorsheet.csv",
+    "sha256": "10508e2a91033fc40032fba32c14fa35e11c795f7942bfc23fd19c83ca5ded7a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_03_27_floorsheet.csv",
+    "sha256": "6be037485d7192f0cdb6713685837fb82c55f2354717ce108373751c68f23195"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_03_28_floorsheet.csv",
+    "sha256": "742c42ed0e8273bdc511824c97c4fd7821b66dac2d961b18b47d1d2b77633b10"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_03_29_floorsheet.csv",
+    "sha256": "9b8561259ea7de5b23c22824cdff8fa137329c409b5ddf16f62fd0c9b0dd2b92"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_03_30_floorsheet.csv",
+    "sha256": "c2e496f2f0ccbbaf5180d8ef8d4cc9d473fea2e2afd3f206835deb2a82edee7e"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_03_31_floorsheet.csv",
+    "sha256": "4873b0f275b1e47c0f47472a9e3546f7a21ebfc919192756d48a801c06005dad"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_04_03_floorsheet.csv",
+    "sha256": "e0aadfd317eb3ada408708bf969c64797a27c5d23784d489a3ca841a2321284e"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_04_04_floorsheet.csv",
+    "sha256": "6a46fd627a459b9011995716287e835aac312b4845f7e6e431ac254fd5abf9f1"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_04_06_floorsheet.csv",
+    "sha256": "a0f150798499759209f1a58aa5aa66547fe9e04b80d5cfe8513359e8aa77e64a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_04_10_floorsheet.csv",
+    "sha256": "acf850a1262286f81bd760a9d997afab9be4fdf368fa90c6e658de50fde81e03"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_04_11_floorsheet.csv",
+    "sha256": "56c758034339c36a1be39c02bb7a4b5840583454e7b8ea938ae30242d881454d"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_04_12_floorsheet.csv",
+    "sha256": "effdb3e69b3b7ff71d8ed0fe18c6718446866b1c282249fbe3cc4599b33c427a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_04_14_floorsheet.csv",
+    "sha256": "83dba0e7a3ab03e6a6b2f22490fff3abbfed73874a39fbf2619312965b23b2e8"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_04_17_floorsheet.csv",
+    "sha256": "8ad335e8f170bcedfd50b882c1fd291b0ddcfa7824b88d874ddd92e557ba7969"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_04_18_floorsheet.csv",
+    "sha256": "b712484d43b1d5e907c5cca1a14f923f12914bc62e50c8a61a25eceba74efaa6"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_04_19_floorsheet.csv",
+    "sha256": "b30eb3dfc7c28f3d906015dd2191d060941f49a7a2375ef1c5e02c4bbd9e9c81"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_04_20_floorsheet.csv",
+    "sha256": "0e36fcb94c6e2459273294783396fe1af8646546ede776b140201c245ccd1129"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_04_21_floorsheet.csv",
+    "sha256": "4609a64615e7c383292f348c30ae91a2ac521f4dc0fdccf71bec3d5ecb6dfd68"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_04_24_floorsheet.csv",
+    "sha256": "4c2dfdc66e9632ace0f4e12fd7b930e4b5d1879249979f383e80ed1351aa223f"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_04_25_floorsheet.csv",
+    "sha256": "888b2550cba5d690292e3d5834a5be65b2683951812214baf7eeb4c823113e37"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_04_26_floorsheet.csv",
+    "sha256": "b78cef0dfb9eca1c8bbe5b68d51b3a82575c4c5c6bb4ce4b85dc087a0423492e"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_04_27_floorsheet.csv",
+    "sha256": "c881db9026db1ba0dbe9bdcb2af2dcac87392bbaa5c19a855b35d2fc0c92e666"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_04_28_floorsheet.csv",
+    "sha256": "32f7868017a9c1facbebe408634d485ac741eba296c4241dea538b7f2ea3c438"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_05_02_floorsheet.csv",
+    "sha256": "0d70ea323333b2da9c6fde58ceeaed8e50217a78cea2eb332c95356f62dd9d9e"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_05_03_floorsheet.csv",
+    "sha256": "ea5d4b5e533bb61dc023701cb1d7c8b0f649b3afe87f5c9986e352b2f547ad56"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_05_04_floorsheet.csv",
+    "sha256": "a95867410f792e6615899bc80768659aedd7cd3cc1525292181d14c2fc4f4b23"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_05_05_floorsheet.csv",
+    "sha256": "5504f821aa39dea9561d0638be9a4b32efbfeaf352e0e9eb5409c2e27303afd0"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_05_08_floorsheet.csv",
+    "sha256": "b05b7c1458ade2164be5e0658eb104616383c9125bf67365b63c099a4612f945"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_05_09_floorsheet.csv",
+    "sha256": "a3c9676ab5bd1edfb54ca133e1b39ee0867cdb414feb5d643d26ca1031687218"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_05_10_floorsheet.csv",
+    "sha256": "4048d90134c30e8d973ed7587e53b873734e968b812b7f6c8a1be7594afcfd42"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_05_11_floorsheet.csv",
+    "sha256": "047e6a2a9166246f7cbb86d5dbcf7f51319a20a62a3f1f4cd986bbac4448673c"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_05_12_floorsheet.csv",
+    "sha256": "04d7b7af0de1623eb597eb152e3e9806e51d2b57d51ef83692bb682ea2508158"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_05_15_floorsheet.csv",
+    "sha256": "d09fdb05247142a057989b3da30588024c6d0266fd87d72c5669744adb08c130"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_05_16_floorsheet.csv",
+    "sha256": "b05101fe26041a7d3a04c35fbd768afacfc86e295b3eaee19d07c797c2ea3d3a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_05_17_floorsheet.csv",
+    "sha256": "47607aaedc2be3303cac69149159ebe831456727ba13dac684f022325517cacf"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_05_18_floorsheet.csv",
+    "sha256": "990f6a1946092be03a8b9870c73859331abc7b33d323adb3b38a448ee99cc813"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_05_19_floorsheet.csv",
+    "sha256": "f5b74881802c9d99dc0820b9bdc29320cd204613787d3fddd5b0b900d201cc22"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_05_22_floorsheet.csv",
+    "sha256": "257fd0b4538afd81ac57d9be80279874f0edc13e86920cbcc8d336be06784ff4"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_05_23_floorsheet.csv",
+    "sha256": "59e720ca07a0d9e0eb2f58d66216759862084e7895347db31d3367ac73dc8bfe"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_05_24_floorsheet.csv",
+    "sha256": "265437f8b3527a200943b53c60ff9fe2ffda5c5183cbd57cbbda0eacbd282c10"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_05_25_floorsheet.csv",
+    "sha256": "86884299f44bd97d5a678efa15f6536069e0b73482683aa21d85d246c9b5af87"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_05_26_floorsheet.csv",
+    "sha256": "72e4e2f693ef18055f5e6cb3fe24a3af18c95703983c5896e37fc1837adc4ab2"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_05_29_floorsheet.csv",
+    "sha256": "b76d5fe63f3323167bef7f26a3427f3ecacc24713c3a0a7a3245dd8e02d54731"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_05_30_floorsheet.csv",
+    "sha256": "8d07da77cfc65f97e17a23e48fdb34f2db30489c6fed645b2bd40d19e37fa9d9"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_05_31_floorsheet.csv",
+    "sha256": "123db05f8e9f4aeb38135d2ca9cd4e3cac516ff1df6879435afb4de1a23b4f36"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_06_01_floorsheet.csv",
+    "sha256": "6c1da6f8bf69534e4237dc4a16e9dbbf63a870161018d759d376b9626e67acf9"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_06_02_floorsheet.csv",
+    "sha256": "73b0c54efd518c4cb075c6320c780d80659533fd74be6c036b414d6fc4abe939"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_06_05_floorsheet.csv",
+    "sha256": "fe915d5de422ce53d1be6bd7babc2e5a52916b59a20847a62dc01f220103767f"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_06_06_floorsheet.csv",
+    "sha256": "c486b32b8b8cf530c8f73f9ed17741f3a6b4bf369bbd3f040cdb6c82b5b94dd1"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_06_07_floorsheet.csv",
+    "sha256": "af9410bfd8c6b7a370804593834a53239bd2cd72c3e667efc33951e8e62fb2fc"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_06_08_floorsheet.csv",
+    "sha256": "77e74fdcf77af2e72cb5d27948862fb6049d575ee021be2efa2d3b9849ea5544"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_06_09_floorsheet.csv",
+    "sha256": "de6c01d105551765479beafc544f873a7c03607e84455fad369376ccd3825b8c"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_06_12_floorsheet.csv",
+    "sha256": "dc84b99ac22218a2fa759ce85cd580c02ce2f1b401c149f92cf6149c4233dba1"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_06_13_floorsheet.csv",
+    "sha256": "57edf70e0bec3cb83cc9187dfb1dfffc0e911dc83bce406459b943f3d626a830"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_06_14_floorsheet.csv",
+    "sha256": "c14a6f663f263a50b26e7bc710577336d6744a4184f9c4ab18ffa922bfb7a4c9"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_06_15_floorsheet.csv",
+    "sha256": "340eb4e4f659e0a467eb6370cf3a9fee3f62a07915d5ea3ac5bcfe489b7c5aa4"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_06_16_floorsheet.csv",
+    "sha256": "692c419e33cf901ad4008e5800fd2eca2a8f935c7120e5fb258c588a3e371432"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_06_19_floorsheet.csv",
+    "sha256": "e91bf4f2b7c760088e17cc7d568891ea62df1ca7d9b3479d61fd0eed3cde5793"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_06_20_floorsheet.csv",
+    "sha256": "4d95675716b1207c08f60a8cc2df96ae04104db3e18ae8c27904443a2c3f67e7"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_06_21_floorsheet.csv",
+    "sha256": "861cd4e1bb942589c4e9f00d23286c60a7567955b17b5b79b1506e695e8ec179"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_06_22_floorsheet.csv",
+    "sha256": "18725eed6a5d7c12c406d227f3eb4fdbeaf96c04064a74b1009da2355f5d8de5"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_06_23_floorsheet.csv",
+    "sha256": "e67021458d2813cbb4fec51ca5c420e941cea0726e8acc7893e9ca8f2ed76dba"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_06_26_floorsheet.csv",
+    "sha256": "e0810cc57a1c4d27607a5c4f296d98a3fdfdbc008995be981580ed17d503d027"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_06_27_floorsheet.csv",
+    "sha256": "f816861bdaba13d33e5625945e1d1a92aff5c6df27de66e6ee35c43e1488a5a9"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_06_28_floorsheet.csv",
+    "sha256": "b168b79a1443272c048c15994ebf115c885342410107b467e4d37b7227264e96"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_06_29_floorsheet.csv",
+    "sha256": "ad68ed624e3cf24a7f41fb13e83f75e2ee61c71cd8d971668f34d371bffc1ce5"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_06_30_floorsheet.csv",
+    "sha256": "2b713abeeaf25c8964ec54adedac060e6eb4e2bf40f3396354d614ae1ebcbc5a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_07_03_floorsheet.csv",
+    "sha256": "d0c2349de05d78c030e2eb6c0d28734c748e1121ee0621434f00ad2de1666b2c"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_07_04_floorsheet.csv",
+    "sha256": "acab8d916aa45547a28f4f1334074b2d1639aa189ba49500285e4df1774cc6d3"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_07_05_floorsheet.csv",
+    "sha256": "5448b417db8d94b9b2a842d35acb35e9b89c4200cf3dd43ecf62c040bc450bfa"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_07_06_floorsheet.csv",
+    "sha256": "6f2020d6815ee3f6f2607fe21898146a2600c86ef3d0116c7edaa2c7064bd887"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_07_10_floorsheet.csv",
+    "sha256": "5fd2c523ee22a5662e253ed436edb7fe627ccd7f74d473c48a5eb5b2b0a88df0"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_07_11_floorsheet.csv",
+    "sha256": "ed34cbd01e3808d073382699afdfd284e54c99f66f485fe2a0f11176f2ff7631"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_07_12_floorsheet.csv",
+    "sha256": "eb26566474c7759b3ef759b9fcf85f139dd9da85495fdba82bf8c491668ad6c3"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_07_13_floorsheet.csv",
+    "sha256": "78e51c0969d6dd8afcb8bb8dfeb07226f4da3734e3ea356daf7d25f2ccc721ec"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_07_14_floorsheet.csv",
+    "sha256": "158b4c5b1b46c74e3915e81b147a1d78b3e35c859805e5e43692763574068e7c"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_07_17_floorsheet.csv",
+    "sha256": "839c9f0c870693272ebf242ba279ed64d54750fa762613e9ed778e483b7a4d19"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_07_18_floorsheet.csv",
+    "sha256": "630a933db393ac00e88ee050b719806d1d1f9f1e0fb48dab951586b9e226e471"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_07_19_floorsheet.csv",
+    "sha256": "e22859332a5176cb7aa223f444d3d6f901e5e3222e8f1ee62b8c367a240e5bf9"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_07_20_floorsheet.csv",
+    "sha256": "35d389ed257fc66854b62b2b3949e55bcf69c933450f3945dcba3c827806785f"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_07_21_floorsheet.csv",
+    "sha256": "041aee01071919c277e42073fa30dedc779b00583c02aa21d6cb8bcb66c994d4"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_07_25_floorsheet.csv",
+    "sha256": "39882e87d545a9ef77c1956984ba4bf497155b8b9baf4e23718d2593680bb80b"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_07_26_floorsheet.csv",
+    "sha256": "41f6c98aa80ed7334ccb669200c081d8724122715d9635c4922567c922abf4f0"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_07_27_floorsheet.csv",
+    "sha256": "61d6c822d81ceac2a16dafed5a9058534821f84aa268497ec8ae30ef607a3df6"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_07_28_floorsheet.csv",
+    "sha256": "069b86eb8e9ff5b82b13ecff00da8d8c4ffc3a8444a9c4a2f71940a09b4cdf14"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_07_31_floorsheet.csv",
+    "sha256": "2998cc8795e442be71f449c8622022052539d50bb4499f4a0d46823e6931b30e"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_08_01_floorsheet.csv",
+    "sha256": "c132c4a1cfba2a1e25c0c6c05e947fb5a05d50b68c4ea751d3092f7a4736c6f9"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_08_02_floorsheet.csv",
+    "sha256": "e4a2bd343a92f16b88bbf6c1f451b3d9d8a64e0d326544bf6a8e6526f3d1112c"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_08_03_floorsheet.csv",
+    "sha256": "ce4b5dca453d01a9d67fdfae99db05ad92476b6ced59ff8e4e17e25015041407"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_08_04_floorsheet.csv",
+    "sha256": "a2838d33ee2d3ad4a2b02b0c86dba447a9e437cf547a6ecf8e7f77c5b7ab406b"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_08_07_floorsheet.csv",
+    "sha256": "6b6ddbd085b941afd93e886d16c5bd8ccce9554161a28dbb7dcdf0a7e8257f66"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_08_11_floorsheet.csv",
+    "sha256": "664c8772635bac4c46221b4630c00154b6e7410d551b439412a45ec7075f548e"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_08_14_floorsheet.csv",
+    "sha256": "25d957e8968f07106b67f3db0223c767ebfdbbfb5cc80d417bf9f57005c6ef8f"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_08_15_floorsheet.csv",
+    "sha256": "6f6e468dcadfac32ff50ff21239abed54b683b135ff6ce31074db797617c0d8f"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_08_16_floorsheet.csv",
+    "sha256": "126dcda0911353069588f8c64d850be39f170c42e4540d3888d1fbd675e47789"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_08_17_floorsheet.csv",
+    "sha256": "e486dcf6b6e80e7ac13c9f805cc460bd4649741b4d9203654652ef47bba4cef1"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_08_21_floorsheet.csv",
+    "sha256": "15221d77663b73337ada523caff7c57d37c7840232c9e6140c3edd9b10e2a882"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_08_22_floorsheet.csv",
+    "sha256": "1ff31627fb6956c85969c46f4ade1ee72b393705c47ba5a8c7cceafc8efeb35a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_08_23_floorsheet.csv",
+    "sha256": "9a04b7100bf1b634b38594a39cdd365c6f909c0d5f2ad09fecf1daa1dc84a21f"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_08_24_floorsheet.csv",
+    "sha256": "c0221d45f63c8001edc66ef1583897598975bbf0c851ca1b748bf9bc6807e67d"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_08_28_floorsheet.csv",
+    "sha256": "d1b01480b4c9aa0e865f999bb4bb13f952db77bc5368425c10ccf33b84d1cefb"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_08_29_floorsheet.csv",
+    "sha256": "38d2dacd2555dc104242f9aa587157d7f3432dd8f81701a3dd3980ece75e124c"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_08_30_floorsheet.csv",
+    "sha256": "6383c6a94369583b754bd2628e62d9ad6e2b71d9f5e65ab9a7361d438fd1d735"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_08_31_floorsheet.csv",
+    "sha256": "6fb31d56e85b79c7a6932063a769f423052187565027e2d04503c78f825acee4"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_09_01_floorsheet.csv",
+    "sha256": "a7dce5ea8da7d609d430a49eaa44abc0c07695b3eee5681e33c68c028a054828"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_09_04_floorsheet.csv",
+    "sha256": "5e884cf2c1a4cd0fe9fe28b23c53411707bd43ed3898cd101dfca66572f7efec"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_09_05_floorsheet.csv",
+    "sha256": "da5cf558d90d38495fb6a288c8588c25ceed841165a9c2c8524a9d83c1f0dd8e"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_09_06_floorsheet.csv",
+    "sha256": "5b6c65568290a3580c0bf34dc358e00a821bafd93370757ebbaaa27e5747a3c6"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_09_07_floorsheet.csv",
+    "sha256": "5f6fe100e6b64ca3cad5c37600467c140e25ee20a29f87c69be0016723dec71d"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_09_08_floorsheet.csv",
+    "sha256": "78e764a13a9be93997344c0017371169df4c87ec7ba887d7fa005ede276cd0b8"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_09_11_floorsheet.csv",
+    "sha256": "263087ccf48b5dd89ed7c9b2c5cccd7d1e483b6230bacbaf347f6b64a436affd"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_09_12_floorsheet.csv",
+    "sha256": "4a314816e32c2f4c7cc75693dadb2ac1e503c07dd6ab1dc7095f0b881e8c0d43"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_09_14_floorsheet.csv",
+    "sha256": "b76fa526bd4bca6ba496a88807111204c3fe2a24017edb0d8e16e0ff6476f476"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_09_18_floorsheet.csv",
+    "sha256": "531edad0ecad51521ef23cd13e86de21be24815bc8a5afdf9b492201c0aee41a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_09_20_floorsheet.csv",
+    "sha256": "458973b97e0869205dd79157ba5e0000821b5829ea1418bd80624acce7c86a32"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_09_21_floorsheet.csv",
+    "sha256": "0e150e79998ac933a0ca1ef76db9eb7dd4e0b57b195a530d7193a37f04ac22a8"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_09_22_floorsheet.csv",
+    "sha256": "3053def3afc8c6e1d4437a806efa0362e41a24000753f0cd4f09b1ebfe99e0c6"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_09_25_floorsheet.csv",
+    "sha256": "4fc44610f6ff92c6462768e4f933c1f6d46fc0908eefa409619843bef06204c2"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_09_26_floorsheet.csv",
+    "sha256": "33cb272bbba1308e839e25d3014b9230ed9534ac5f2486f15c165bfb5e28b849"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_09_27_floorsheet.csv",
+    "sha256": "ded8d9007ece610f60dfe15700413cb2fa38ceb8cad722401abc32fb4d6b31ec"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_09_28_floorsheet.csv",
+    "sha256": "79673a506802a82be79e1e2501b671b67d30a2fb86f21c839814dbf232e148a0"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_09_29_floorsheet.csv",
+    "sha256": "e5b82f540665887dbc380b6515c049f6c9817701fe9a62424795cd6e5902147c"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_10_02_floorsheet.csv",
+    "sha256": "f8b1b941c3a93a0f730af4654f63201d120ca7092e5e5b0886490fd5f12f8e52"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_10_03_floorsheet.csv",
+    "sha256": "96ba05588ec46bd6e47d7ac3955bc2839d63bf37882a3efd4c6d5d59ec8e0bec"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_10_04_floorsheet.csv",
+    "sha256": "097b5f2fdad6dc1659ed60adf9b79749d048d35b9b411b4af2835a4c9e8981bc"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_10_05_floorsheet.csv",
+    "sha256": "d02bba5066f15cf408b0d2aca4409d893a9211411787d979dde066a3f11956b9"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_10_06_floorsheet.csv",
+    "sha256": "0a43e2f26b46c317f667a827c0723d867753583fa9a5cf3a4af7780a70318802"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_10_16_floorsheet.csv",
+    "sha256": "c40a9c296ccf650356802db16a1926e1954ba57fe69350234268bf9436abba3a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_10_17_floorsheet.csv",
+    "sha256": "eb030c934525f5812881ecafa51577499818866b197dae52aef317238514404f"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_10_18_floorsheet.csv",
+    "sha256": "2ccfa709c617462474aeeafa64e1f03ffdc891d8105c35f20160ed72aa7bca00"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_10_19_floorsheet.csv",
+    "sha256": "e38d004768062adb1b1ee178cff556d200b0ccd1f3751b5b2a8498763b60160a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_10_20_floorsheet.csv",
+    "sha256": "8d446e5be365ceb41730df5c3661e6318c216f605285945122b3d270ad3cea8c"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_10_23_floorsheet.csv",
+    "sha256": "03dda3ff5ca50cc63917ad0e6029eace76a4708cf9aed48df19a9107432f755e"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_10_24_floorsheet.csv",
+    "sha256": "ff6de96cdc1f83ca6689e2986a8bed46808c1f6fbc070db92bdc3d0297ff9682"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_10_25_floorsheet.csv",
+    "sha256": "3b98aa817c450608b1586010bab65d25c55440af2d90611393c3714906e6d9f7"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_10_26_floorsheet.csv",
+    "sha256": "7f751d0f6d252aab2ad8da8545c0cc12393ab1e40f4abbc078787e44c4a93987"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_10_27_floorsheet.csv",
+    "sha256": "18dd41f8770457f935899a3869d49c0de222790bbcddf56f82b3986336346069"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_11_03_floorsheet.csv",
+    "sha256": "5123e6909ca186cac118b661fc2267a7aa3707a695cf586c0dd3fe47ec66f2fc"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_11_07_floorsheet.csv",
+    "sha256": "7bed673d5fdead658d8105baebbf2052fdb980a887c7445d1210a2b77650e012"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_11_08_floorsheet.csv",
+    "sha256": "14de50dd00873b713d5f31d003269ba7d91505bb7f47044cb2781852e3aafb12"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_11_09_floorsheet.csv",
+    "sha256": "2be9c2efe22786e9ad9d4021b981c3d32653b70b5d3dc59c78804372daffacf8"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_11_10_floorsheet.csv",
+    "sha256": "2bad9830574c563db6f0b52c73c663e692ea20e3f4fce2f5fde70bdd0f78c4da"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_11_13_floorsheet.csv",
+    "sha256": "8c3c57a3797fb167efdea388dbe47d3d7e5df230644cfc0eb8c2ef3d7c3fb195"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_11_14_floorsheet.csv",
+    "sha256": "82b12e623f74654c5e2e529d7f9b856a9261642ca32812747e4988964a0bcffe"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_11_15_floorsheet.csv",
+    "sha256": "eac0d0206cde93863ed00ac7bd5888c8e2867f01bec496a07ac43222681b911e"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_11_16_floorsheet.csv",
+    "sha256": "d79852b91a46c01c665d3694c508eda5d3b03a1308d121f6494a33e87c30fcd3"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_11_17_floorsheet.csv",
+    "sha256": "2eb0dea7b9d9d5b6c100e543af5e69efee2c8386cecc876820bf6fa0f07e5085"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_11_20_floorsheet.csv",
+    "sha256": "f423b89cf319491ce50dcf2d2c6c955d6c82478a0cda63d62d56816bd9e36042"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_11_21_floorsheet.csv",
+    "sha256": "57063f30e42540c2efc85d46219f4f9220d56316f8ef5121e0c999ff5a906a49"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_11_22_floorsheet.csv",
+    "sha256": "cd04f217a7fb894e5b6c137ca206c932f5b9dc0be0f06ce1ae9462b87567e7d6"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_11_23_floorsheet.csv",
+    "sha256": "9eb8bb13102663de9a3bc06851f97ecef2ce73c9ea012a313682d9aae140407c"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_11_24_floorsheet.csv",
+    "sha256": "2543a1a1984174018fe1cb2730ad474fbf84de0118eb41692a8a78ba7fb682b3"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_11_27_floorsheet.csv",
+    "sha256": "b22acc68a47eb99065f74f40af39fdf7db2e73e54e2f0b0f4added554671ab8c"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_11_28_floorsheet.csv",
+    "sha256": "2ed094eeabc28751bbae622a67df2874db460011c0b2576e49f878af27817909"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_11_29_floorsheet.csv",
+    "sha256": "9c99adfe69447ced88576ff35165988c86a553ba98781db95c5162dc2a34ea0f"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_12_01_floorsheet.csv",
+    "sha256": "140dc7637db176e5ad36b82e9b09699e10aff8a7ca01bd6f2538650cad50bf8e"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_12_04_floorsheet.csv",
+    "sha256": "f6514906d0b443244c8c0ea8542d1f8a554c3996fe6ce725ca945063187d54c0"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_12_05_floorsheet.csv",
+    "sha256": "2bad43de9daf13047fd3a1ec8e207929f666096105a8587c77a5c9ab3866d9cf"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_12_06_floorsheet.csv",
+    "sha256": "b9a69865996cce89921c399a81ac99cf11e1298cf5adc0465d3fce76a7dc94a3"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_12_07_floorsheet.csv",
+    "sha256": "077782fe9bf8398626cae5cc438852a90eb32191d351c9453708441fc94cc51a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_12_08_floorsheet.csv",
+    "sha256": "e7143713ea2858079b636f1c2d45942dc8b7ad8d53aeb05a8a6182851f4543be"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_12_11_floorsheet.csv",
+    "sha256": "9ffda4cae796fe7bfbd1cf006a005f10a12a1f39f218567e9280d714fbe2d61a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_12_12_floorsheet.csv",
+    "sha256": "1f1ab8ddc2cfa58a6bce797278fa3819745341094f8e7f2a12ed04c248a7e50a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_12_14_floorsheet.csv",
+    "sha256": "cc1070f17e5940032cecfe59ca9f73e3fb76536c3deccde7f09203c965a4af1a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_12_15_floorsheet.csv",
+    "sha256": "41797db56a8b4675a3c6e77aa8cc395a692d32249ec0f29c26826885a8b0fdca"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_12_18_floorsheet.csv",
+    "sha256": "21fe2572d9ff81cc72e23f868432c00712c3a75094ec76725c864e3669d2e035"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_12_19_floorsheet.csv",
+    "sha256": "7c646ada14cfafd5704c1927041892665a0f0ff20144bd14aaf041d490aabd20"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_12_20_floorsheet.csv",
+    "sha256": "f60756a39f34a22d17427d7833bdcccf3e5b980267db08345072354bdc7e7f47"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_12_21_floorsheet.csv",
+    "sha256": "b24d96270835f1a99f8f8ae2e5d739f69a9714fc6545cb4e7ae9a461faeaf2f9"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_12_22_floorsheet.csv",
+    "sha256": "b28023b3e1d1977fb9f0f626ce24abefcce17010f23d3d721a3dd5b380b94cf0"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_12_26_floorsheet.csv",
+    "sha256": "9960e395ffc2396976fcbf47ae07367577cc4bd2ee54b41987af9d5ea0b2f2ed"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_12_27_floorsheet.csv",
+    "sha256": "eedf02f8e1a675c399e15f2210d5818232125f63c4ac9d27928d598a84f6bc6a"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_12_28_floorsheet.csv",
+    "sha256": "5fc2874d69c7bdd23fbda05703fcb393efeaf21a03f0ec89abc77f2ba1f641ef"
+   },
+   {
+    "path": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_12_29_floorsheet.csv",
+    "sha256": "e679104cfeaee2d968197549e48ac87f507826d4d7a78fd92d0884e4cc044979"
+   }
+  ]
+ },
+ "coverage": {
+  "dates_with_floorsheet": 439,
+  "dates_missing_floorsheet": [
+   "2015-06-01",
+   "2016-02-21",
+   "2016-04-05",
+   "2016-08-08",
+   "2016-08-09",
+   "2016-08-10",
+   "2016-11-30"
+  ],
+  "fs_missing_dates": [
+   "2015-06-01",
+   "2016-02-21",
+   "2016-04-05",
+   "2016-08-08",
+   "2016-08-09",
+   "2016-08-10",
+   "2016-11-30"
+  ],
+  "session_no_bars_dates": [
+   "2015-02-18",
+   "2015-02-26",
+   "2015-05-25",
+   "2015-07-26",
+   "2015-12-06",
+   "2015-12-27"
+  ],
+  "first_date": "2015-01-01",
+  "last_date": "2016-12-29",
+  "trading_days_processed": 438
+ },
+ "validation": {
+  "txn_rows_total": 1551969,
+  "txn_rows_committed_flagged_only": 1857,
+  "eligible_rows": 1550489,
+  "ineligible_rows": 1480,
+  "ineligible_reasons": {
+   "SELLER_CODE_SYNTAX": 1480
+  },
+  "flag_counts": {
+   "AMOUNT_EXACT": 1551765,
+   "AMOUNT_ROUNDING_TOLERANCE_PENDING_POLICY": 204,
+   "DUPLICATE_CONTRACT_ROW": 173,
+   "SELLER_CODE_SYNTAX": 1480
+  },
+  "duplicate_contract_rows": 173,
+  "dates_buy_sell_reconciled": 438,
+  "dates_buy_sell_mismatch": 0,
+  "broker_codes_observed": 50,
+  "identity_status": "UNVERIFIED_CODE_ONLY \u2014 P199/P249 HOLD; needs NEPSE member directory"
+ },
+ "exports": {
+  "flagged_transaction_exceptions": "p321_transaction_flagged_exceptions_2026-12-01.csv",
+  "daily_aggregates": "p321_broker_daily_aggregates_2026-12-01.csv",
+  "window_analytics": "p321_broker_window_analytics_2026-12-01.csv",
+  "date_availability": "p321_date_availability_2026-12-01.csv",
+  "note": "full transaction tape is deterministic-regenerable from pinned input file hashes; only flagged rows committed to keep the repo reviewable"
+ },
+ "restrictions": [
+  "full txn tape regenerable via `run` from pinned inputs; committed CSV contains flagged exceptions only",
+  "broker codes are unverified numeric IDs, not identities",
+  "dedup policy pending (P270/P301 KEEP_QUARANTINED)",
+  "amount rounding tolerance pending authoritative rule",
+  "missing floorsheet dates restrict only those dates/windows",
+  "no canonical admission; research tier only",
+  "sector rotation NOT_SUPPORTED: no symbol->sector master"
+ ],
+ "admitted_records": 0,
+ "production_activation": false,
+ "backtest_eligibility": false,
+ "training_eligibility": false
+}

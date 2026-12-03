@@ -1,0 +1,4578 @@
+{
+  "schema_version": 2,
+  "generated_at_utc": "2026-11-29T13:35:21Z",
+  "baseline": {
+    "manifest": "evidence/pr469_baseline_manifest.json",
+    "upstream": {
+      "repository": "jaljala044/nepse-elite-ai-scanner-pro",
+      "pull_request": 469,
+      "head_ref": "p4114/2024-post-boundary-lifecycle-cohort",
+      "head_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+      "base_commit": "2024592d33ad01f44fb9b3e75b7f75534d2942bf",
+      "merge_state_at_capture": "open_development_branch_not_merged"
+    },
+    "note": "Re-run at head d72003a9 covering the 77 still-unverified symbols; supersedes the 81-symbol sweep at 13127481 (NMFBS/AHPC/MPFL/SAIL since promoted upstream)."
+  },
+  "scope": "Lifecycle rows still status=unverified in the pinned PR #469 baseline at d72003a9.",
+  "method": "First positive-volume date per archive; multi-archive exact agreement on a verified session is a review candidate only \u2014 primary debut/commencement notice still required for promotion.",
+  "sources": [
+    {
+      "name": "chukul_historydata",
+      "kind": "upstream_pinned_raw",
+      "commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+      "sha256_index": "evidence/pr469_baseline/chukul_historydata_2026-11-29_SHA256SUMS"
+    },
+    {
+      "name": "menaceXnadin_nepse_historical_market_data_csv",
+      "kind": "public_github_raw",
+      "url_template": "https://raw.githubusercontent.com/menaceXnadin/nepse-historical-market-data-csv/master/data/stock/unadjusted/{symbol}_unadjusted.csv"
+    },
+    {
+      "name": "aabishkar2_nepse_data",
+      "kind": "public_github_raw",
+      "url_template": "https://raw.githubusercontent.com/Aabishkar2/nepse-data/main/data/company-wise/{symbol}.csv",
+      "note": "BNL/NLO absent upstream (404)"
+    },
+    {
+      "name": "kaggle_zeuton_nepse_stock_market_data",
+      "kind": "public_dataset_download",
+      "zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+    },
+    {
+      "name": "sharehub_monthly_ltp",
+      "kind": "public_monthly_ltp_via_p113",
+      "repository": "Shubhamnpk/yonepse data/ltp/monthly"
+    }
+  ],
+  "calendar": {
+    "path": "../nepse-elite-ai-scanner-pro/data/reference/nepse_session_calendar.csv",
+    "rows": 6964
+  },
+  "summary": {
+    "unverified_symbols": 77,
+    "MULTI_ARCHIVE_EXACT_AGREEMENT_VERIFIED_SESSION": 13,
+    "PARTIAL_ARCHIVE_AGREEMENT_REVIEW": 64
+  },
+  "symbols": [
+    {
+      "symbol": "ACLBSL",
+      "security_id": "2790",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2020-07-29",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2020-07-29",
+        "menaceXnadin": "2020-07-29",
+        "aabishkar2": "2020-07-29",
+        "kaggle_zeuton": "2020-07-29",
+        "sharehub_monthly_ltp": "2020-07-29"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2020-07-29",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2020-07-29",
+          "rows": 1403,
+          "positive_volume_rows": 1403,
+          "response_sha256": "f87137a1732a47a41770f07ed5e9bc9deb5e3660b4421b3fd2f12cf5addb94f5",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/ACLBSL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2020-07-29",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2020-07-29",
+          "rows": 1401,
+          "positive_volume_rows": 1401,
+          "csv_sha256": "3c04ca8a5e306d2b58c169080ca642b41b258482d169c7734b9055846d881b81"
+        },
+        "aabishkar2": {
+          "first_date": "2020-07-29",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2020-07-29",
+          "rows": 1403,
+          "positive_volume_rows": 1403,
+          "csv_sha256": "879d4be3860c76ad575f3494c5d4bc520586a02e8b070c8cab1414ca05ad1687"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2020-07-29",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2020-07-29",
+          "rows": 1395,
+          "positive_volume_rows": 1395,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2020-07-29",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "MULTI_ARCHIVE_EXACT_AGREEMENT_VERIFIED_SESSION",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "ADBL",
+      "security_id": "397",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2010-09-02",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-01",
+        "menaceXnadin": "2012-01-01",
+        "aabishkar2": "2010-09-16",
+        "kaggle_zeuton": "2010-09-02",
+        "sharehub_monthly_ltp": "2010-09-16"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3397,
+          "positive_volume_rows": 3397,
+          "response_sha256": "122ad2178b408adfec66e010df942519a9659a4e29bcdff13b20983a7ee2be7a",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/ADBL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3395,
+          "positive_volume_rows": 3395,
+          "csv_sha256": "4dcfa2517119d38989da659f98f5fbc8e3b4cc912d0ebad722b7bdc194800afb"
+        },
+        "aabishkar2": {
+          "first_date": "2010-09-16",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2010-09-16",
+          "rows": 3699,
+          "positive_volume_rows": 3699,
+          "csv_sha256": "e61d220a0e527e2a612ff1309dba8447ae4c656b4433149c5a1125041ec81509"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2010-09-02",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2010-09-02",
+          "rows": 3684,
+          "positive_volume_rows": 3684,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2010-09-16",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "ALICL",
+      "security_id": "385",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2010-05-12",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-01",
+        "menaceXnadin": "2012-01-01",
+        "aabishkar2": "2010-06-13",
+        "kaggle_zeuton": "2010-05-12",
+        "sharehub_monthly_ltp": "2010-06-13"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3329,
+          "positive_volume_rows": 3329,
+          "response_sha256": "519cfc7ebe960b93323ac71b1f1fceea6903e2af37e333a619854aba367aa1c4",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/ALICL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3328,
+          "positive_volume_rows": 3328,
+          "csv_sha256": "6a4dbdc979c14993ea534f94cbfe3f7ed0cc8ee573a6743f6896c64b8edecd7f"
+        },
+        "aabishkar2": {
+          "first_date": "2010-06-13",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2010-06-13",
+          "rows": 3649,
+          "positive_volume_rows": 3649,
+          "csv_sha256": "777feca19afb590a927e78c7108fd8cc78f4ff54c174c552c3c15bdfc9007d32"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2010-05-12",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2010-05-12",
+          "rows": 3643,
+          "positive_volume_rows": 3643,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2010-06-13",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "BBC",
+      "security_id": "156",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "1995-07-20",
+      "best_date_session_status": "NOT_IN_CALENDAR",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-10",
+        "menaceXnadin": "2012-01-10",
+        "aabishkar2": "1995-07-20",
+        "kaggle_zeuton": "1995-07-20",
+        "sharehub_monthly_ltp": "2012-01-10"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-10",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-10",
+          "rows": 1863,
+          "positive_volume_rows": 1863,
+          "response_sha256": "c98d9d72d4a385d95df46439c6e1a6a161c071d7747fd88b65de86e4f2ecf9fe",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/BBC.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-10",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-10",
+          "rows": 1862,
+          "positive_volume_rows": 1862,
+          "csv_sha256": "41834fe647d33938e5c23a5e154e01e83890657da836be82309b21b7dda6ccb7"
+        },
+        "aabishkar2": {
+          "first_date": "1995-07-20",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "1995-07-20",
+          "rows": 2406,
+          "positive_volume_rows": 2406,
+          "csv_sha256": "89d6d4e4f2fc52072e55b64327105dcc9f750af5f70bd4d53b4cd8f979481146"
+        },
+        "kaggle_zeuton": {
+          "first_date": "1995-07-20",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "1995-07-20",
+          "rows": 2397,
+          "positive_volume_rows": 2397,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2012-01-10",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "BFC",
+      "security_id": "227",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-05-05",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2017-10-15",
+        "menaceXnadin": "2017-10-15",
+        "aabishkar2": "2011-06-26",
+        "kaggle_zeuton": "2011-05-05",
+        "sharehub_monthly_ltp": "2011-06-26"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2017-10-15",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2017-10-15",
+          "rows": 1884,
+          "positive_volume_rows": 1884,
+          "response_sha256": "0dcce26ba78be5eaacc0291aa2526793f942a213081b81305acef1609572c629",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/BFC.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2017-10-15",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2017-10-15",
+          "rows": 1883,
+          "positive_volume_rows": 1883,
+          "csv_sha256": "6e419d27594babf1317200d661c36b04cf292ec845c2c25abf081aa2545a7d50"
+        },
+        "aabishkar2": {
+          "first_date": "2011-06-26",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-06-26",
+          "rows": 1949,
+          "positive_volume_rows": 1949,
+          "csv_sha256": "45fff94055c4838ea3bf912f83b41acc5d9c0b596c0618c53167eb7ba24fae46"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-05-05",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-05-05",
+          "rows": 1949,
+          "positive_volume_rows": 1949,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2011-06-26",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "BNL",
+      "security_id": "195",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-04-19",
+      "best_date_session_status": "verified_open",
+      "archive_count": 4,
+      "first_positive_volume_dates": {
+        "chukul": "2012-04-12",
+        "menaceXnadin": "2012-04-12",
+        "kaggle_zeuton": "2011-04-19",
+        "sharehub_monthly_ltp": "2012-04-12"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-04-12",
+          "last_date": "2026-11-23",
+          "first_positive_volume_date": "2012-04-12",
+          "rows": 440,
+          "positive_volume_rows": 440,
+          "response_sha256": "dec0d091dfb4dbb326cfe0b9aea027492065af71f7b9fe5fe953b3ceab0151ef",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/BNL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-04-12",
+          "last_date": "2026-11-24",
+          "first_positive_volume_date": "2012-04-12",
+          "rows": 442,
+          "positive_volume_rows": 442,
+          "csv_sha256": "a2a5724c02d83000c352618cc509a24a38481b7693d2c8a16b608e54fddf4f20"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-04-19",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-04-19",
+          "rows": 465,
+          "positive_volume_rows": 465,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2012-04-12",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "BNT",
+      "security_id": "213",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-03-25",
+      "best_date_session_status": "project_accepted_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-09-11",
+        "menaceXnadin": "2012-09-11",
+        "aabishkar2": "2011-03-25",
+        "kaggle_zeuton": "2011-03-25",
+        "sharehub_monthly_ltp": "2012-09-11"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-09-11",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-09-11",
+          "rows": 2052,
+          "positive_volume_rows": 2052,
+          "response_sha256": "c1ac9ca214c12259d5f9a251bca13ce4f8c54e87a60feb64c2cd48158a685e29",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/BNT.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-09-11",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-09-11",
+          "rows": 2051,
+          "positive_volume_rows": 2051,
+          "csv_sha256": "c316699041ca05a5e3992e543c01c0fb22e2b97380782602d6f7424367ed84b5"
+        },
+        "aabishkar2": {
+          "first_date": "2011-03-25",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-03-25",
+          "rows": 2067,
+          "positive_volume_rows": 2067,
+          "csv_sha256": "6929bd2615f841fec755466cc3da21707b7042e2e274954dc983e187294eef22"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-03-25",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-03-25",
+          "rows": 2058,
+          "positive_volume_rows": 2058,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2012-09-11",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "BPCL",
+      "security_id": "153",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2005-01-20",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-01",
+        "menaceXnadin": "2012-01-01",
+        "aabishkar2": "2005-01-20",
+        "kaggle_zeuton": "2005-01-20",
+        "sharehub_monthly_ltp": "2007-01-18"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3217,
+          "positive_volume_rows": 3217,
+          "response_sha256": "d3dd19080a9e79807d35ed1bda901ddba392f10f2447bd53db6b0191a2557b0e",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/BPCL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3216,
+          "positive_volume_rows": 3216,
+          "csv_sha256": "de22d155c71b3482cc0ae8d90f37c263da1c25893fd8e828fcddbaf787885c36"
+        },
+        "aabishkar2": {
+          "first_date": "2005-01-20",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2005-01-20",
+          "rows": 3799,
+          "positive_volume_rows": 3798,
+          "csv_sha256": "d4f93b7345f33983cad707308f006b98229905ee5f67075db347f7e3e246f2ad"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2005-01-20",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2005-01-20",
+          "rows": 3782,
+          "positive_volume_rows": 3781,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2007-01-18",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "CBBL",
+      "security_id": "164",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2005-02-09",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-05",
+        "menaceXnadin": "2012-01-05",
+        "aabishkar2": "2005-02-09",
+        "kaggle_zeuton": "2005-02-09",
+        "sharehub_monthly_ltp": "2012-01-05"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-05",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-05",
+          "rows": 3138,
+          "positive_volume_rows": 3138,
+          "response_sha256": "97d739deba8833720d4ec9c52b9476b76c27f6fbc269d45eacca9e0cdac50e0b",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/CBBL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-05",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-05",
+          "rows": 3137,
+          "positive_volume_rows": 3137,
+          "csv_sha256": "e9114370398eddbdb03257720880998160495b2f1523eecbaf45f0e9012689c2"
+        },
+        "aabishkar2": {
+          "first_date": "2005-02-09",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2005-02-09",
+          "rows": 3283,
+          "positive_volume_rows": 3283,
+          "csv_sha256": "80ff4245b0881ec890ce80757ced39fe1e184f7f6fceba5064cb8c2f0f9ba81e"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2005-02-09",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2005-02-09",
+          "rows": 3274,
+          "positive_volume_rows": 3274,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2012-01-05",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "CHCL",
+      "security_id": "154",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2006-06-13",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-01",
+        "menaceXnadin": "2012-01-01",
+        "aabishkar2": "2006-06-13",
+        "kaggle_zeuton": "2006-06-13",
+        "sharehub_monthly_ltp": "2007-01-01"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3401,
+          "positive_volume_rows": 3401,
+          "response_sha256": "455ff4788874e221588f59ca7f6888beebb217f358179917b5526ad1f694dbe1",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/CHCL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3400,
+          "positive_volume_rows": 3400,
+          "csv_sha256": "031ff3dabc76fda2bdc68b964c96734174528ee72dcf575d37b7fc64e48c30cb"
+        },
+        "aabishkar2": {
+          "first_date": "2006-06-13",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2006-06-13",
+          "rows": 4499,
+          "positive_volume_rows": 4499,
+          "csv_sha256": "8acd2123569418e361c1eb6048658b06b839e42e1285ff0537033ef7017a9397"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2006-06-13",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2006-06-13",
+          "rows": 4470,
+          "positive_volume_rows": 4470,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2007-01-01",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "CIT",
+      "security_id": "210",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-04-06",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-01",
+        "menaceXnadin": "2012-01-01",
+        "aabishkar2": "2011-08-10",
+        "kaggle_zeuton": "2011-04-06",
+        "sharehub_monthly_ltp": "2011-08-10"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3073,
+          "positive_volume_rows": 3073,
+          "response_sha256": "9fafad648cf01fc8790b28e564bec500097baa819084a112a1b5b36b8f3f8b86",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/CIT.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3071,
+          "positive_volume_rows": 3071,
+          "csv_sha256": "fef137f43301c88808088bd9f6ab6903cdab40c4008fa75941e883383b78dbcd"
+        },
+        "aabishkar2": {
+          "first_date": "2011-08-10",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-08-10",
+          "rows": 3099,
+          "positive_volume_rows": 3099,
+          "csv_sha256": "aadec813d328d1008af0616c550a3f8ac4a028546f82fda421c963eef02c0b26"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-04-06",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-04-06",
+          "rows": 3111,
+          "positive_volume_rows": 3111,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2011-08-10",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "CORBL",
+      "security_id": "450",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-08-17",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-12",
+        "menaceXnadin": "2012-01-12",
+        "aabishkar2": "2012-03-11",
+        "kaggle_zeuton": "2011-08-17",
+        "sharehub_monthly_ltp": "2012-01-12"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-12",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-12",
+          "rows": 1972,
+          "positive_volume_rows": 1972,
+          "response_sha256": "2eb139ba1c8335dc1783b8fa2135e3371a03da47c6a15c09820fa7dab8f53a18",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/CORBL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-12",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-12",
+          "rows": 1971,
+          "positive_volume_rows": 1971,
+          "csv_sha256": "cf63c14fcf10b25cf5916db1814a5fdf610941a860e17221736a34c2cca871a8"
+        },
+        "aabishkar2": {
+          "first_date": "2012-03-11",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-03-11",
+          "rows": 1949,
+          "positive_volume_rows": 1949,
+          "csv_sha256": "6cd327f0d87534f89ffcb1d40cc40e4af77d81f02d0395ec1bfd923bc2f20c99"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-08-17",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-08-17",
+          "rows": 1984,
+          "positive_volume_rows": 1984,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2012-01-12",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "CZBIL",
+      "security_id": "348",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2007-12-27",
+      "best_date_session_status": "verified_open",
+      "archive_count": 4,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-01",
+        "menaceXnadin": "2012-01-01",
+        "kaggle_zeuton": "2007-12-27",
+        "sharehub_monthly_ltp": "2009-06-25"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3393,
+          "positive_volume_rows": 3393,
+          "response_sha256": "5d21414c34ef6513e72be4c27569caa2f4e7e6391aafd4fb693aae7c1e682898",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/CZBIL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3392,
+          "positive_volume_rows": 3392,
+          "csv_sha256": "3e1c34463d0dd7d3c180b3efa7003f4a938bdf13a3da304de0e2ba9355eba360"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2007-12-27",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2007-12-27",
+          "rows": 3938,
+          "positive_volume_rows": 3938,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2009-06-25",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "DDBL",
+      "security_id": "166",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2005-06-14",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-01",
+        "menaceXnadin": "2012-01-01",
+        "aabishkar2": "2005-06-14",
+        "kaggle_zeuton": "2005-06-14",
+        "sharehub_monthly_ltp": "2012-01-01"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3093,
+          "positive_volume_rows": 3093,
+          "response_sha256": "fb71ced287c9c3301abc5d411f65e6f931c1748f0c01ee1c0cf233170fe27101",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/DDBL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3091,
+          "positive_volume_rows": 3091,
+          "csv_sha256": "7374f0bb822788d27a4c661734352f80643c393b3cf438f0d789ebeca64a9c49"
+        },
+        "aabishkar2": {
+          "first_date": "2005-06-14",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2005-06-14",
+          "rows": 3265,
+          "positive_volume_rows": 3265,
+          "csv_sha256": "c6ffbc31bfe78ac1a2a75cacb044a843d4a0f97777b3ddff45441d4aec860058"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2005-06-14",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2005-06-14",
+          "rows": 3255,
+          "positive_volume_rows": 3255,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2012-01-01",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "EBL",
+      "security_id": "137",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-03-20",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-01",
+        "menaceXnadin": "2012-01-01",
+        "aabishkar2": "2011-05-26",
+        "kaggle_zeuton": "2011-03-20",
+        "sharehub_monthly_ltp": "2011-05-26"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3402,
+          "positive_volume_rows": 3402,
+          "response_sha256": "4d515566f6738e6b0e837361c7592c6fa932fc4e6bd86f1f3262904902c877cc",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/EBL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3401,
+          "positive_volume_rows": 3401,
+          "csv_sha256": "305c59ad0cd7b605b0c762fd8f892b0d98be96a76bc588f2a03be5a47e5dd707"
+        },
+        "aabishkar2": {
+          "first_date": "2011-05-26",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-05-26",
+          "rows": 3549,
+          "positive_volume_rows": 3549,
+          "csv_sha256": "4d864f60d7f17a7bc64537fc4795d617d9af3022dadfdb90cd23fc682944629b"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-03-20",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-03-20",
+          "rows": 3567,
+          "positive_volume_rows": 3567,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2011-05-26",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "EDBL",
+      "security_id": "274",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2007-12-04",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-01",
+        "menaceXnadin": "2012-01-01",
+        "aabishkar2": "2008-03-26",
+        "kaggle_zeuton": "2007-12-04",
+        "sharehub_monthly_ltp": "2008-03-26"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 2858,
+          "positive_volume_rows": 2858,
+          "response_sha256": "0f8b6f21c542b4034e1384c7a9f33f682f70d925e3b43f3862b7b375e9b28f89",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/EDBL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 2853,
+          "positive_volume_rows": 2853,
+          "csv_sha256": "8fdd6813a403a8198aab479cc0bf0ebc073ac58c16011cc4d73a7a37b65762ee"
+        },
+        "aabishkar2": {
+          "first_date": "2008-03-26",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2008-03-26",
+          "rows": 3149,
+          "positive_volume_rows": 3149,
+          "csv_sha256": "d59ee9d95b62e0ab771df0284b8dea3199fd51057802f6b384db579f9be64847"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2007-12-04",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2007-12-04",
+          "rows": 3158,
+          "positive_volume_rows": 3158,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2008-03-26",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "GBIME",
+      "security_id": "341",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2012-09-09",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-09-09",
+        "menaceXnadin": "2012-09-09",
+        "aabishkar2": "2012-09-26",
+        "kaggle_zeuton": "2012-09-09",
+        "sharehub_monthly_ltp": "2012-09-09"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-09-09",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-09-09",
+          "rows": 2802,
+          "positive_volume_rows": 2802,
+          "response_sha256": "0402607e0577dc998b09288b01528074ce7148bb63de220ef60816378903affc",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/GBIME.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-09-09",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-09-09",
+          "rows": 2801,
+          "positive_volume_rows": 2801,
+          "csv_sha256": "683acebd4a27936f19b699eb1ac2aee2bcf088bf1772d79ee0142fa3fb5b7634"
+        },
+        "aabishkar2": {
+          "first_date": "2012-09-26",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-09-26",
+          "rows": 2805,
+          "positive_volume_rows": 2805,
+          "csv_sha256": "030bf273caa68fe642117965a17fcc06334886129c7cf70bf6c0b1da048d0876"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2012-09-09",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2012-09-09",
+          "rows": 2799,
+          "positive_volume_rows": 2799,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2012-09-09",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "GBLBS",
+      "security_id": "583",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2015-11-25",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2018-04-29",
+        "menaceXnadin": "2018-04-29",
+        "aabishkar2": "2015-11-25",
+        "kaggle_zeuton": "2015-11-25",
+        "sharehub_monthly_ltp": "2018-04-29"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2018-04-29",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2018-04-29",
+          "rows": 1919,
+          "positive_volume_rows": 1919,
+          "response_sha256": "e9d35764f81014ae4dfb1de720d849cade27c6b21c60ee8e989d86f930dce7e2",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/GBLBS.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2018-04-29",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2018-04-29",
+          "rows": 1918,
+          "positive_volume_rows": 1918,
+          "csv_sha256": "9b9b82cef6a703b2af0485bc4ae8edf499720b450db52713064572a0f99a55a4"
+        },
+        "aabishkar2": {
+          "first_date": "2015-11-25",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2015-11-25",
+          "rows": 2476,
+          "positive_volume_rows": 2476,
+          "csv_sha256": "41ac42e36d6b2309134b1bbb9ca374cbf54cbbbcfbac6dc6bc792de808cec2dd"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2015-11-25",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2015-11-25",
+          "rows": 2468,
+          "positive_volume_rows": 2468,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2018-04-29",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "GFCL",
+      "security_id": "232",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-07-07",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-03-18",
+        "menaceXnadin": "2012-03-18",
+        "aabishkar2": "2013-07-29",
+        "kaggle_zeuton": "2011-07-07",
+        "sharehub_monthly_ltp": "2012-03-18"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-03-18",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-03-18",
+          "rows": 2562,
+          "positive_volume_rows": 2561,
+          "response_sha256": "6bf6a656a12c7abcbcd52400cbee1f53fdb34d4fdf37fcd244e9d26180d17d3e",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/GFCL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-03-18",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-03-18",
+          "rows": 2561,
+          "positive_volume_rows": 2560,
+          "csv_sha256": "fa1cbf8f2ecd9553c8f684fcf66c81fc4dab535afaf096cf358491756ac8040e"
+        },
+        "aabishkar2": {
+          "first_date": "2013-07-29",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2013-07-29",
+          "rows": 2549,
+          "positive_volume_rows": 2549,
+          "csv_sha256": "0433d0d12e70896b5db2879b7c900abcd8afc63ecc5dae9c23646559e1053535"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-07-07",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-07-07",
+          "rows": 2560,
+          "positive_volume_rows": 2560,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2012-03-18",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "GILB",
+      "security_id": "705",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2015-12-22",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2018-02-11",
+        "menaceXnadin": "2018-02-11",
+        "aabishkar2": "2015-12-22",
+        "kaggle_zeuton": "2015-12-22",
+        "sharehub_monthly_ltp": "2018-02-11"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2018-02-11",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2018-02-11",
+          "rows": 1979,
+          "positive_volume_rows": 1979,
+          "response_sha256": "3977793084a79ef097a0137b556ab1c096018f55162ad8a66663305b1b285401",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/GILB.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2018-02-11",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2018-02-11",
+          "rows": 1978,
+          "positive_volume_rows": 1978,
+          "csv_sha256": "e855dbb7255e8da90b3d5703897d417c981368cee61357781dd465305fa3b3b5"
+        },
+        "aabishkar2": {
+          "first_date": "2015-12-22",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2015-12-22",
+          "rows": 2317,
+          "positive_volume_rows": 2317,
+          "csv_sha256": "864d87578dfb9c43917fcd55e9e4e97ba46db2acaff380694d2686877d6f36b2"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2015-12-22",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2015-12-22",
+          "rows": 2309,
+          "positive_volume_rows": 2309,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2018-02-11",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "GMFIL",
+      "security_id": "263",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-07-10",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-04-30",
+        "menaceXnadin": "2013-08-27",
+        "aabishkar2": "2012-06-25",
+        "kaggle_zeuton": "2011-07-10",
+        "sharehub_monthly_ltp": "2013-08-27"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-04-30",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-04-30",
+          "rows": 2341,
+          "positive_volume_rows": 2341,
+          "response_sha256": "c72d86e5a80f1ee08a7fdc565bea156240d967ebc16e0eae47d3f30cf8daf57c",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/GMFIL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2013-08-27",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2013-08-27",
+          "rows": 2328,
+          "positive_volume_rows": 2328,
+          "csv_sha256": "1b0065571f0f8f4a8b699094480b5f47758dc847bf69f6413961094851179c9e"
+        },
+        "aabishkar2": {
+          "first_date": "2012-06-25",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-06-25",
+          "rows": 2349,
+          "positive_volume_rows": 2349,
+          "csv_sha256": "d074cbb1f8c3758fb8754c7b366b4074f447671ce18474e47c6263f0009eccad"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-07-10",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-07-10",
+          "rows": 2343,
+          "positive_volume_rows": 2343,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2013-08-27",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "HBL",
+      "security_id": "134",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-03-20",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-01",
+        "menaceXnadin": "2012-01-01",
+        "aabishkar2": "2011-04-18",
+        "kaggle_zeuton": "2011-03-20",
+        "sharehub_monthly_ltp": "2011-04-18"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3123,
+          "positive_volume_rows": 3123,
+          "response_sha256": "33bab107540d0c229eb1a82364c6bfbbc6ba9a0fc1c9e603c8d1a781fabcded1",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/HBL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3122,
+          "positive_volume_rows": 3122,
+          "csv_sha256": "62c7be38a4c8123900ddf231c5f27f00261c8186b93e5b0b69b5a9bcc928de20"
+        },
+        "aabishkar2": {
+          "first_date": "2011-04-18",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-04-18",
+          "rows": 3284,
+          "positive_volume_rows": 3284,
+          "csv_sha256": "468f1dfe236a6109f4b4b210671754b1dfc9ad57ccdf785cd877dd740a12e6d5"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-03-20",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-03-20",
+          "rows": 3281,
+          "positive_volume_rows": 3281,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2011-04-18",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "HDL",
+      "security_id": "235",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-10-24",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-02-07",
+        "menaceXnadin": "2012-02-07",
+        "aabishkar2": "2011-10-24",
+        "kaggle_zeuton": "2011-10-24",
+        "sharehub_monthly_ltp": "2012-02-07"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-02-07",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-02-07",
+          "rows": 2248,
+          "positive_volume_rows": 2248,
+          "response_sha256": "aab81454897b1e8c25bc8b30eab4aa00a9471bfd48ef6f768b2b6e0e3999c361",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/HDL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-02-07",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-02-07",
+          "rows": 2247,
+          "positive_volume_rows": 2247,
+          "csv_sha256": "d009828546344351d4d27943c50daca64ab960d3ff3bd74eb057c56130b923c1"
+        },
+        "aabishkar2": {
+          "first_date": "2011-10-24",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-10-24",
+          "rows": 2269,
+          "positive_volume_rows": 2269,
+          "csv_sha256": "43b1ac0fcec59b8bd920ba8241cb933510504b243e3848fd18f0c6958bd9723d"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-10-24",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-10-24",
+          "rows": 2261,
+          "positive_volume_rows": 2261,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2012-02-07",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "HEI",
+      "security_id": "179",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2022-01-02",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2022-08-10",
+        "menaceXnadin": "2022-01-02",
+        "aabishkar2": "2022-08-10",
+        "kaggle_zeuton": "2022-08-10",
+        "sharehub_monthly_ltp": "2022-01-02"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2022-08-10",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2022-08-10",
+          "rows": 979,
+          "positive_volume_rows": 979,
+          "response_sha256": "fe3b30f470e29723356e377b663d83d5ad44483bed5f4586a5fe77069b5bf871",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/HEI.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2022-01-02",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2022-01-02",
+          "rows": 979,
+          "positive_volume_rows": 979,
+          "csv_sha256": "341d9f5db8c694e26d206bbc945d26d3ef341d05c14581f39110900e93e08252"
+        },
+        "aabishkar2": {
+          "first_date": "2022-08-10",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2022-08-10",
+          "rows": 978,
+          "positive_volume_rows": 978,
+          "csv_sha256": "f4693349539731562e50216bbb9592878ed7b09506c5abfeb36cdff3342231dd"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2022-08-10",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2022-08-10",
+          "rows": 970,
+          "positive_volume_rows": 970,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2022-01-02",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "HLBSL",
+      "security_id": "693",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2015-11-26",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2017-05-31",
+        "menaceXnadin": "2017-05-31",
+        "aabishkar2": "2015-11-26",
+        "kaggle_zeuton": "2015-11-26",
+        "sharehub_monthly_ltp": "2017-05-31"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2017-05-31",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2017-05-31",
+          "rows": 2121,
+          "positive_volume_rows": 2120,
+          "response_sha256": "8cf800a48d37a5c7e84db3b463d295a7b18db44db6bc4f7b2783afc7e381c70a",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/HLBSL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2017-05-31",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2017-05-31",
+          "rows": 2121,
+          "positive_volume_rows": 2120,
+          "csv_sha256": "d6c5e058939bc3a0f273371fbdd7027f561ea304100c3e67e3603f9a64fe929d"
+        },
+        "aabishkar2": {
+          "first_date": "2015-11-26",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2015-11-26",
+          "rows": 2453,
+          "positive_volume_rows": 2453,
+          "csv_sha256": "102272e8b3176234bd3555e792cf38ff814334b8b20e6798efafa31cb687809a"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2015-11-26",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2015-11-26",
+          "rows": 2445,
+          "positive_volume_rows": 2445,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2017-05-31",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "HLI",
+      "security_id": "393",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2023-06-22",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2023-06-22",
+        "menaceXnadin": "2023-06-22",
+        "aabishkar2": "2023-06-22",
+        "kaggle_zeuton": "2023-06-22",
+        "sharehub_monthly_ltp": "2023-06-22"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2023-06-22",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-06-22",
+          "rows": 780,
+          "positive_volume_rows": 780,
+          "response_sha256": "a76cd2b64b47ffd09b3f844912c9ae86788aad01d0b17843c569bf2bab949f4b",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/HLI.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2023-06-22",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-06-22",
+          "rows": 779,
+          "positive_volume_rows": 779,
+          "csv_sha256": "841a4cc2c2bbb14a008e4a188ad5b3cccc9ed8938de2d5c7601357255ae4cebb"
+        },
+        "aabishkar2": {
+          "first_date": "2023-06-22",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-06-22",
+          "rows": 779,
+          "positive_volume_rows": 779,
+          "csv_sha256": "7528e2dd8daa92654a013e0b8ca4a124e5134e02e09c739eb217479022ea6bab"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2023-06-22",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2023-06-22",
+          "rows": 771,
+          "positive_volume_rows": 771,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2023-06-22",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "MULTI_ARCHIVE_EXACT_AGREEMENT_VERIFIED_SESSION",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "ICFC",
+      "security_id": "273",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-03-20",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-01",
+        "menaceXnadin": "2012-01-01",
+        "aabishkar2": "2011-05-16",
+        "kaggle_zeuton": "2011-03-20",
+        "sharehub_monthly_ltp": "2011-05-16"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3097,
+          "positive_volume_rows": 3096,
+          "response_sha256": "de9b4eded12ad8615dcf65df418d798176a8fa9fdd786270ac39d1e90d5001ee",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/ICFC.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3096,
+          "positive_volume_rows": 3095,
+          "csv_sha256": "11ffedea17f0a31a921334f633d2582d64d0aeee3e5c8e27dbc3e5ebda82ab12"
+        },
+        "aabishkar2": {
+          "first_date": "2011-05-16",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-05-16",
+          "rows": 3199,
+          "positive_volume_rows": 3199,
+          "csv_sha256": "ec53a84f92b0c76667123922724a78c243a44e96448976efddc0fe0fdcbbef96"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-03-20",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-03-20",
+          "rows": 3199,
+          "positive_volume_rows": 3199,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2011-05-16",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "IGI",
+      "security_id": "186",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2017-12-10",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2017-12-10",
+        "menaceXnadin": "2017-12-10",
+        "aabishkar2": "2023-06-04",
+        "kaggle_zeuton": "2023-06-04",
+        "sharehub_monthly_ltp": "2017-12-10"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2017-12-10",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2017-12-10",
+          "rows": 1995,
+          "positive_volume_rows": 1994,
+          "response_sha256": "94a2c7c43abc514041dfd09dbd1aa7f241f15be8d9c0555fc5208c37d7715ff2",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/IGI.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2017-12-10",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2017-12-10",
+          "rows": 1992,
+          "positive_volume_rows": 1991,
+          "csv_sha256": "587052422fc896866e2bf1941f85f1a55a2cc5c91b6166f8367e8d2e43628e43"
+        },
+        "aabishkar2": {
+          "first_date": "2023-06-04",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-06-04",
+          "rows": 793,
+          "positive_volume_rows": 793,
+          "csv_sha256": "b9cef69d0031c362f8e98b73340215d16cd5223e0f76d5ea7530fa46a7bfb528"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2023-06-04",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2023-06-04",
+          "rows": 785,
+          "positive_volume_rows": 785,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2017-12-10",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "JBBL",
+      "security_id": "418",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-03-20",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-01",
+        "menaceXnadin": "2012-01-01",
+        "aabishkar2": "2011-03-24",
+        "kaggle_zeuton": "2011-03-20",
+        "sharehub_monthly_ltp": "2011-03-24"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3164,
+          "positive_volume_rows": 3164,
+          "response_sha256": "20eaae29049ca3e36724379afe277bb52210f74fc62ca51caf3248393f15de47",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/JBBL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3163,
+          "positive_volume_rows": 3163,
+          "csv_sha256": "f75e0622009a93e7c5689eeb44cbdea69014ac416d374381feafc860d2535a61"
+        },
+        "aabishkar2": {
+          "first_date": "2011-03-24",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-03-24",
+          "rows": 3349,
+          "positive_volume_rows": 3349,
+          "csv_sha256": "b189711f6a7e443897a5402496f8ea4854d639bce869230fe4f8128ca4e85b9c"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-03-20",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-03-20",
+          "rows": 3331,
+          "positive_volume_rows": 3331,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2011-03-24",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "JFL",
+      "security_id": "250",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-04-05",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-02",
+        "menaceXnadin": "2012-01-02",
+        "aabishkar2": "2011-05-15",
+        "kaggle_zeuton": "2011-04-05",
+        "sharehub_monthly_ltp": "2011-05-15"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-02",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-02",
+          "rows": 2941,
+          "positive_volume_rows": 2941,
+          "response_sha256": "5f7c5e487a90a0a700b62d4b9d9755d6567a8b20695a3493cfa926905666cf9f",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/JFL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-02",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-02",
+          "rows": 2940,
+          "positive_volume_rows": 2940,
+          "csv_sha256": "9ad88138ea20a505ba453f07c373a0a644efa125ac25d263c803b0cc30b31f11"
+        },
+        "aabishkar2": {
+          "first_date": "2011-05-15",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-05-15",
+          "rows": 3049,
+          "positive_volume_rows": 3049,
+          "csv_sha256": "bb8e2c8a0a2e83ecbc081af18d7b048683d559a17260e840e21a0c39055a8cdf"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-04-05",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-04-05",
+          "rows": 3046,
+          "positive_volume_rows": 3046,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2011-05-15",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "KBL",
+      "security_id": "142",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-03-20",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-01",
+        "menaceXnadin": "2012-01-01",
+        "aabishkar2": "2011-03-20",
+        "kaggle_zeuton": "2011-03-20",
+        "sharehub_monthly_ltp": "2011-03-20"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3178,
+          "positive_volume_rows": 3178,
+          "response_sha256": "a64442046aa4774b733b5f071b238457ac89a8e9e9593fa1a7f65c4e3e03424c",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/KBL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3177,
+          "positive_volume_rows": 3177,
+          "csv_sha256": "6fab9b01a1ec6eef4e14be7862241e5b334d77f96a370ebf104af611df1e0523"
+        },
+        "aabishkar2": {
+          "first_date": "2011-03-20",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-03-20",
+          "rows": 3357,
+          "positive_volume_rows": 3357,
+          "csv_sha256": "952dad7a31b6a0f3a28070ffb39bb6a1087829ca68a8d988b77b4cb03093687a"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-03-20",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-03-20",
+          "rows": 3338,
+          "positive_volume_rows": 3338,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2011-03-20",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "LICN",
+      "security_id": "188",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-03-20",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-02",
+        "menaceXnadin": "2012-01-02",
+        "aabishkar2": "2011-08-03",
+        "kaggle_zeuton": "2011-03-20",
+        "sharehub_monthly_ltp": "2011-08-03"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-02",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-02",
+          "rows": 3249,
+          "positive_volume_rows": 3249,
+          "response_sha256": "ceac67098e53332b80da373ec5e475e54ae6fe858ef4cd4740822ebe7671df14",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/LICN.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-02",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-02",
+          "rows": 3248,
+          "positive_volume_rows": 3248,
+          "csv_sha256": "094466e13aca8951671ecab7b4befe9d7d7be4585596541d4604c98765345cee"
+        },
+        "aabishkar2": {
+          "first_date": "2011-08-03",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-08-03",
+          "rows": 3299,
+          "positive_volume_rows": 3299,
+          "csv_sha256": "f99c567b4ee7ce5aa373f34f2c5a04b22e59d9792857be757d7f48bbd6cfde59"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-03-20",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-03-20",
+          "rows": 3321,
+          "positive_volume_rows": 3321,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2011-08-03",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "LSL",
+      "security_id": "141",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2023-08-28",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2023-08-28",
+        "menaceXnadin": "2023-08-28",
+        "aabishkar2": "2023-08-28",
+        "kaggle_zeuton": "2023-08-28",
+        "sharehub_monthly_ltp": "2023-08-28"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2023-08-28",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-08-28",
+          "rows": 734,
+          "positive_volume_rows": 734,
+          "response_sha256": "8b69a15282b2995ad810b7718365fdba8386da16856d08a80e496899271bc30d",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/LSL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2023-08-28",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-08-28",
+          "rows": 733,
+          "positive_volume_rows": 733,
+          "csv_sha256": "6ff0eefe524fab7365b3172a35ed3510e9e018d7228d0aca69d62fd3cc153efd"
+        },
+        "aabishkar2": {
+          "first_date": "2023-08-28",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-08-28",
+          "rows": 733,
+          "positive_volume_rows": 733,
+          "csv_sha256": "52c2364810687301a9b9199179e71fc37bec87f260edf495b7996bc565d6741d"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2023-08-28",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2023-08-28",
+          "rows": 725,
+          "positive_volume_rows": 725,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2023-08-28",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "MULTI_ARCHIVE_EXACT_AGREEMENT_VERIFIED_SESSION",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "MBL",
+      "security_id": "140",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-03-20",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-09-20",
+        "menaceXnadin": "2012-09-20",
+        "aabishkar2": "2011-03-29",
+        "kaggle_zeuton": "2011-03-20",
+        "sharehub_monthly_ltp": "2011-03-29"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-09-20",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-09-20",
+          "rows": 3039,
+          "positive_volume_rows": 3039,
+          "response_sha256": "550c4d12d5d5e154cb61cb944da92f2ccd14d2bd6e6cd722e522a7455ee59c25",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/MBL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-09-20",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-09-20",
+          "rows": 3039,
+          "positive_volume_rows": 3039,
+          "csv_sha256": "6c2bba6b6eb92aac465dbddb1ccd18293354caeb30f329687f3a859f154c41cd"
+        },
+        "aabishkar2": {
+          "first_date": "2011-03-29",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-03-29",
+          "rows": 3199,
+          "positive_volume_rows": 3199,
+          "csv_sha256": "ebd057ae25415e096f81275212e8f9ebfc2d809b6f53d85c1611c155dd4bf6d0"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-03-20",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-03-20",
+          "rows": 3186,
+          "positive_volume_rows": 3186,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2011-03-29",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "MDB",
+      "security_id": "371",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-04-04",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-09",
+        "menaceXnadin": "2012-01-09",
+        "aabishkar2": "2011-07-28",
+        "kaggle_zeuton": "2011-04-04",
+        "sharehub_monthly_ltp": "2011-07-28"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-09",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-09",
+          "rows": 3166,
+          "positive_volume_rows": 3166,
+          "response_sha256": "948c53dd69280bee56adbc70603d6356ea7f6539715ca17789c7563ce12db3e1",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/MDB.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-09",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-09",
+          "rows": 3165,
+          "positive_volume_rows": 3165,
+          "csv_sha256": "4ac49d589a2809091512bf970ccdba9595ffec253dfa23a13fc8a432fa8f5577"
+        },
+        "aabishkar2": {
+          "first_date": "2011-07-28",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-07-28",
+          "rows": 3249,
+          "positive_volume_rows": 3249,
+          "csv_sha256": "ccd4f41ef538a2d2f81c61505a858a0dc7f985ef4998a85bfc28e7d68d9f25bd"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-04-04",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-04-04",
+          "rows": 3253,
+          "positive_volume_rows": 3253,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2011-07-28",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "MLBBL",
+      "security_id": "601",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2014-06-26",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2014-06-26",
+        "menaceXnadin": "2014-06-26",
+        "aabishkar2": "2014-06-26",
+        "kaggle_zeuton": "2014-06-26",
+        "sharehub_monthly_ltp": "2014-06-26"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2014-06-26",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2014-06-26",
+          "rows": 2414,
+          "positive_volume_rows": 2414,
+          "response_sha256": "3cd5041232fc64eb1d5bdb8aa644f471885525d7da6a86f2b271b0d954ccaf4c",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/MLBBL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2014-06-26",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2014-06-26",
+          "rows": 2411,
+          "positive_volume_rows": 2411,
+          "csv_sha256": "c21fb68af8ada181fba1a5578bf34116d649ee0b04feba49c0b7139d1664d36e"
+        },
+        "aabishkar2": {
+          "first_date": "2014-06-26",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2014-06-26",
+          "rows": 2431,
+          "positive_volume_rows": 2431,
+          "csv_sha256": "621930e954009587f97dadd3185c1e9f742ddf9c77d4f86b335808a8eac2d3f4"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2014-06-26",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2014-06-26",
+          "rows": 2423,
+          "positive_volume_rows": 2423,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2014-06-26",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "MULTI_ARCHIVE_EXACT_AGREEMENT_VERIFIED_SESSION",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "MNBBL",
+      "security_id": "474",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-11-03",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-01",
+        "menaceXnadin": "2012-01-01",
+        "aabishkar2": "2011-12-27",
+        "kaggle_zeuton": "2011-11-03",
+        "sharehub_monthly_ltp": "2011-12-27"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3328,
+          "positive_volume_rows": 3328,
+          "response_sha256": "fff56bdb53ea3de525a43a081166b918bdfd72f36577b89b4c139a54191f19e4",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/MNBBL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3327,
+          "positive_volume_rows": 3327,
+          "csv_sha256": "7eea1eadf413c144e95288b2b91cfc2690227375b5b4189720dd63e4ef453924"
+        },
+        "aabishkar2": {
+          "first_date": "2011-12-27",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-12-27",
+          "rows": 3348,
+          "positive_volume_rows": 3348,
+          "csv_sha256": "9087ce96234212dd1a23caf3a43aed480e4f60f1089a9d6b4fd3940b5f366e1d"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-11-03",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-11-03",
+          "rows": 3357,
+          "positive_volume_rows": 3357,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2011-12-27",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "NABBC",
+      "security_id": "172",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-04-07",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2020-12-03",
+        "menaceXnadin": "2020-12-03",
+        "aabishkar2": "2011-05-08",
+        "kaggle_zeuton": "2011-04-07",
+        "sharehub_monthly_ltp": "2011-05-08"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2020-12-03",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2020-12-03",
+          "rows": 1388,
+          "positive_volume_rows": 1388,
+          "response_sha256": "bbc8c2594a3e869c2bc8a4a491cab0f3f5c715b1b35f4b98c7e3a6f77430b50f",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NABBC.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2020-12-03",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2020-12-03",
+          "rows": 1387,
+          "positive_volume_rows": 1387,
+          "csv_sha256": "e911019b8b46c23d9c2fcf049ee3894e588ce344153ef60702da6ca8c0d34a0f"
+        },
+        "aabishkar2": {
+          "first_date": "2011-05-08",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-05-08",
+          "rows": 1394,
+          "positive_volume_rows": 1394,
+          "csv_sha256": "ff94883bd3663d5ee9aba1f4a1080aee5f01c93333595a87adaf89f8db1acbed"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-04-07",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-04-07",
+          "rows": 1385,
+          "positive_volume_rows": 1385,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2011-05-08",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "NABIL",
+      "security_id": "131",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-03-20",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2019-07-02",
+        "menaceXnadin": "2012-01-01",
+        "aabishkar2": "2011-05-15",
+        "kaggle_zeuton": "2011-03-20",
+        "sharehub_monthly_ltp": "2011-05-15"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2019-07-02",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2019-07-02",
+          "rows": 1677,
+          "positive_volume_rows": 1677,
+          "response_sha256": "7ab35c9a0e4d908cb1c9b7c87ae01f492ee9337beca317895399ed921d66ccbd",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NABIL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3394,
+          "positive_volume_rows": 3394,
+          "csv_sha256": "d2a4fb083c748454904af1a4ad06225f2e69756bc24c6f30b1c858008ba01301"
+        },
+        "aabishkar2": {
+          "first_date": "2011-05-15",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-05-15",
+          "rows": 3549,
+          "positive_volume_rows": 3549,
+          "csv_sha256": "9768984437e9f386b52716d9b8f9486f239a04bc999dbf61a72219055ac34767"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-03-20",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-03-20",
+          "rows": 3562,
+          "positive_volume_rows": 3562,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2011-05-15",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "NFS",
+      "security_id": "194",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-03-24",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-18",
+        "menaceXnadin": "2020-01-01",
+        "aabishkar2": "2012-07-01",
+        "kaggle_zeuton": "2011-03-24",
+        "sharehub_monthly_ltp": "2020-01-01"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-18",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-18",
+          "rows": 1614,
+          "positive_volume_rows": 1614,
+          "response_sha256": "95677bad0960fd39fa7b19f56f76ba0244eb92f51469ac763770f192ca393ab6",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NFS.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2020-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2020-01-01",
+          "rows": 1538,
+          "positive_volume_rows": 1538,
+          "csv_sha256": "499b72f05e4ac2ea3be92b3ffbd899ad065cae9ccb40ff9d3f0249c595936a85"
+        },
+        "aabishkar2": {
+          "first_date": "2012-07-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-07-01",
+          "rows": 1599,
+          "positive_volume_rows": 1599,
+          "csv_sha256": "acaae2d19d4ce1667cd5f5b4d579fb3ae0c95eb881bc669970fd7f6f5d323fa2"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-03-24",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-03-24",
+          "rows": 1628,
+          "positive_volume_rows": 1628,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2020-01-01",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "NHPC",
+      "security_id": "152",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-03-20",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-01",
+        "menaceXnadin": "2012-01-01",
+        "aabishkar2": "2011-06-14",
+        "kaggle_zeuton": "2011-03-20",
+        "sharehub_monthly_ltp": "2011-06-14"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3121,
+          "positive_volume_rows": 3121,
+          "response_sha256": "f90e1d3171fa7800f67e3dff36e070a380551c15e1439be0e2cc7576126ce1e3",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NHPC.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3120,
+          "positive_volume_rows": 3120,
+          "csv_sha256": "dd60b144a3b7423ea97c583aef16a47b84fc9b14bd465f1c3e07082ba5f057d0"
+        },
+        "aabishkar2": {
+          "first_date": "2011-06-14",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-06-14",
+          "rows": 3249,
+          "positive_volume_rows": 3249,
+          "csv_sha256": "086aa361625d024fadfa949c215d8a8ed0d6f8b6e09676248893aec2a5f2dd91"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-03-20",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-03-20",
+          "rows": 3275,
+          "positive_volume_rows": 3275,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2011-06-14",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "NICA",
+      "security_id": "139",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2013-07-14",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2013-07-14",
+        "menaceXnadin": "2013-07-14",
+        "aabishkar2": "2013-07-29",
+        "kaggle_zeuton": "2013-07-14",
+        "sharehub_monthly_ltp": "2013-07-14"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2013-07-14",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2013-07-14",
+          "rows": 3044,
+          "positive_volume_rows": 3044,
+          "response_sha256": "123d2ad329b3e23aaf82409e46c12da282a2c4e8ae99f6bc0e3b99b1d5d57755",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NICA.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2013-07-14",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2013-07-14",
+          "rows": 3043,
+          "positive_volume_rows": 3043,
+          "csv_sha256": "fd3884a847bdc028bd7c55b6c28a9fabe4a2bc70c74d20c320a508c498b5e806"
+        },
+        "aabishkar2": {
+          "first_date": "2013-07-29",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2013-07-29",
+          "rows": 3049,
+          "positive_volume_rows": 3049,
+          "csv_sha256": "962959974c9dd620b640799053102ffc010880309ddf741fac9de639142d75c3"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2013-07-14",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2013-07-14",
+          "rows": 3042,
+          "positive_volume_rows": 3042,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2013-07-14",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "NICL",
+      "security_id": "176",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-04-27",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2020-07-19",
+        "menaceXnadin": "2012-01-18",
+        "aabishkar2": "2011-04-27",
+        "kaggle_zeuton": "2011-04-27",
+        "sharehub_monthly_ltp": "2012-01-18"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2020-07-19",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2020-07-19",
+          "rows": 1484,
+          "positive_volume_rows": 1484,
+          "response_sha256": "35d874ecac09bae410b393d6ca49b67c812ef9d065da0a9a344ef694f9cffb1c",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NICL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-18",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-18",
+          "rows": 2886,
+          "positive_volume_rows": 2886,
+          "csv_sha256": "11d4fda76c23cdff62a878201c559538b2109ad1ea06b1ec5a517cb9310a011b"
+        },
+        "aabishkar2": {
+          "first_date": "2011-04-27",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-04-27",
+          "rows": 2905,
+          "positive_volume_rows": 2904,
+          "csv_sha256": "316d544f0d5686877ec6e50c41636243e1956487d2a786fddbb0023a3b3ca9e1"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-04-27",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-04-27",
+          "rows": 2897,
+          "positive_volume_rows": 2896,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2012-01-18",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "NIL",
+      "security_id": "183",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-03-25",
+      "best_date_session_status": "project_accepted_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-08-28",
+        "menaceXnadin": "2012-08-28",
+        "aabishkar2": "2011-03-25",
+        "kaggle_zeuton": "2011-03-25",
+        "sharehub_monthly_ltp": "2012-08-28"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-08-28",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-08-28",
+          "rows": 2840,
+          "positive_volume_rows": 2840,
+          "response_sha256": "8dc2affd47a73b44d5448b47034a5bc676a4543dbeb51a5415dd163e6fac2356",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NIL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-08-28",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-08-28",
+          "rows": 2837,
+          "positive_volume_rows": 2837,
+          "csv_sha256": "b2bf4ca6ffe85afa47eb750706af20d60a89e0e285bbffb40c36318a04f49a5d"
+        },
+        "aabishkar2": {
+          "first_date": "2011-03-25",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-03-25",
+          "rows": 2850,
+          "positive_volume_rows": 2850,
+          "csv_sha256": "4fb86095d7eb7b83e1533fbae0ee45f91eae455959c64ffebb185493db7a545c"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-03-25",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-03-25",
+          "rows": 2842,
+          "positive_volume_rows": 2842,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2012-08-28",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "NLIC",
+      "security_id": "187",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-03-25",
+      "best_date_session_status": "project_accepted_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-04",
+        "menaceXnadin": "2012-01-04",
+        "aabishkar2": "2011-03-29",
+        "kaggle_zeuton": "2011-03-25",
+        "sharehub_monthly_ltp": "2011-03-29"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-04",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-04",
+          "rows": 3303,
+          "positive_volume_rows": 3303,
+          "response_sha256": "5f3bffbb5489bee14b1adea94346f252b4397d99c57d23787617f108ae50e025",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NLIC.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-04",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-04",
+          "rows": 3301,
+          "positive_volume_rows": 3301,
+          "csv_sha256": "118f68e066bc1937ff5b45e59993f4b2d3ac3c7623a2bcb491c8d3521d0127c8"
+        },
+        "aabishkar2": {
+          "first_date": "2011-03-29",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-03-29",
+          "rows": 3399,
+          "positive_volume_rows": 3399,
+          "csv_sha256": "e0cce7195c50269704fd84384372437ad6f637531ee8da4254bf523551443b44"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-03-25",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-03-25",
+          "rows": 3381,
+          "positive_volume_rows": 3381,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2011-03-29",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "NLICL",
+      "security_id": "178",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-03-25",
+      "best_date_session_status": "project_accepted_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-12",
+        "menaceXnadin": "2012-01-12",
+        "aabishkar2": "2011-08-29",
+        "kaggle_zeuton": "2011-03-25",
+        "sharehub_monthly_ltp": "2011-08-29"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-12",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-12",
+          "rows": 3245,
+          "positive_volume_rows": 3245,
+          "response_sha256": "b4014b10c5ae4a598c1e6654cde1ba436d5a907f973408c87f32db0d040e23b3",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NLICL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-12",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-12",
+          "rows": 3244,
+          "positive_volume_rows": 3244,
+          "csv_sha256": "3ee0309674a25d8f7a6c76f0664a6ea59d5ab019526cddbcfcd5a88e4726327e"
+        },
+        "aabishkar2": {
+          "first_date": "2011-08-29",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-08-29",
+          "rows": 3298,
+          "positive_volume_rows": 3298,
+          "csv_sha256": "808bec2d06af7ef1af8c1a80b7a07c9257ed784ba2ba825726dfeb988886997f"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-03-25",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-03-25",
+          "rows": 3322,
+          "positive_volume_rows": 3322,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2011-08-29",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "NLO",
+      "security_id": "198",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-10-30",
+      "best_date_session_status": "verified_open",
+      "archive_count": 4,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-08",
+        "menaceXnadin": "2012-01-08",
+        "kaggle_zeuton": "2011-10-30",
+        "sharehub_monthly_ltp": "2012-01-08"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-08",
+          "last_date": "2026-09-30",
+          "first_positive_volume_date": "2012-01-08",
+          "rows": 75,
+          "positive_volume_rows": 75,
+          "response_sha256": "5e928ad4fa3a6f0bd2b9e4272e80cc2e051dbf1113e773d7819aa05181c7a6f1",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NLO.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-08",
+          "last_date": "2026-09-30",
+          "first_positive_volume_date": "2012-01-08",
+          "rows": 73,
+          "positive_volume_rows": 73,
+          "csv_sha256": "addc90ac946a2f37f4168c904bdb0ab346b356bbb3741fcbb2e8e4cb1d79e4ba"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-10-30",
+          "last_date": "2026-09-30",
+          "first_positive_volume_date": "2011-10-30",
+          "rows": 76,
+          "positive_volume_rows": 76,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2012-01-08",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "NMBMF",
+      "security_id": "704",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2015-12-23",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2016-05-17",
+        "menaceXnadin": "2016-05-17",
+        "aabishkar2": "2015-12-23",
+        "kaggle_zeuton": "2015-12-23",
+        "sharehub_monthly_ltp": "2016-05-17"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2016-05-17",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2016-05-17",
+          "rows": 2323,
+          "positive_volume_rows": 2323,
+          "response_sha256": "9ec6011bc96a90f12c15749eea8ed909380bf26bb9ba107e23b6b22ff34ae526",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NMBMF.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2016-05-17",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2016-05-17",
+          "rows": 2322,
+          "positive_volume_rows": 2322,
+          "csv_sha256": "5b8d31c4121aad155fce2af09490e7cb8f7dc7d1a19fb1a5167a2a58125e1ddf"
+        },
+        "aabishkar2": {
+          "first_date": "2015-12-23",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2015-12-23",
+          "rows": 2391,
+          "positive_volume_rows": 2391,
+          "csv_sha256": "f41097e04f42ac61a9812582ac6f765a528fe475b90450cb9722fc4415f40d2e"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2015-12-23",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2015-12-23",
+          "rows": 2383,
+          "positive_volume_rows": 2383,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2016-05-17",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "NTC",
+      "security_id": "307",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-03-20",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-01",
+        "menaceXnadin": "2012-01-01",
+        "aabishkar2": "2011-03-20",
+        "kaggle_zeuton": "2011-03-20",
+        "sharehub_monthly_ltp": "2012-01-01"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3386,
+          "positive_volume_rows": 3386,
+          "response_sha256": "748270b9c2475ed59034d9df7980d71194ab34be96680c9072ea61a552f92afe",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NTC.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3385,
+          "positive_volume_rows": 3385,
+          "csv_sha256": "47dbead08866d5cbbf411874e0e8c80678ad5cb2885657806a6e7c6ed099f3ad"
+        },
+        "aabishkar2": {
+          "first_date": "2011-03-20",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-03-20",
+          "rows": 3559,
+          "positive_volume_rows": 3559,
+          "csv_sha256": "73b2ef303494fe42524890cb6b8bb3a8a1d9d95cfc177c48d8532ca0a6b0a0cc"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-03-20",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-03-20",
+          "rows": 3550,
+          "positive_volume_rows": 3550,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2012-01-01",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "NUBL",
+      "security_id": "163",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-04-06",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-02-01",
+        "menaceXnadin": "2012-02-01",
+        "aabishkar2": "2011-04-06",
+        "kaggle_zeuton": "2011-04-06",
+        "sharehub_monthly_ltp": "2012-02-01"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-02-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-02-01",
+          "rows": 3013,
+          "positive_volume_rows": 3013,
+          "response_sha256": "457cdfbfce74f1da103e59d8951b47111e7022751b2e3ad1498e69e93b5d1cbf",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/NUBL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-02-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-02-01",
+          "rows": 3012,
+          "positive_volume_rows": 3012,
+          "csv_sha256": "36d2e0e3af59d28b45e6f6ea9e83b3a6832bd06afc6488fd37d3726566415790"
+        },
+        "aabishkar2": {
+          "first_date": "2011-04-06",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-04-06",
+          "rows": 3049,
+          "positive_volume_rows": 3049,
+          "csv_sha256": "21e94a82c8bc3d2d66edea2ff6f44f209a6381325e23d5e1e3b049cd58e5b665"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-04-06",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-04-06",
+          "rows": 3041,
+          "positive_volume_rows": 3041,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2012-02-01",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "OHL",
+      "security_id": "149",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-03-28",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-01",
+        "menaceXnadin": "2012-01-01",
+        "aabishkar2": "2011-10-17",
+        "kaggle_zeuton": "2011-03-28",
+        "sharehub_monthly_ltp": "2011-10-17"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3149,
+          "positive_volume_rows": 3149,
+          "response_sha256": "5094be5d6a6b6204704502ba1f396387f730e12d824905cfa3e2656df63366aa",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/OHL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3148,
+          "positive_volume_rows": 3148,
+          "csv_sha256": "70586deb19cca588e9120d4a2c64c18e7d2bee17322b031fe562f98197239fa9"
+        },
+        "aabishkar2": {
+          "first_date": "2011-10-17",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-10-17",
+          "rows": 3199,
+          "positive_volume_rows": 3199,
+          "csv_sha256": "2ea84b8740b128305e9114d80baa277092873eef131834e7198190bb0e0e177e"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-03-28",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-03-28",
+          "rows": 3208,
+          "positive_volume_rows": 3208,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2011-10-17",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "PCBL",
+      "security_id": "357",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-03-20",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-01",
+        "menaceXnadin": "2012-01-01",
+        "aabishkar2": "2011-05-26",
+        "kaggle_zeuton": "2011-03-20",
+        "sharehub_monthly_ltp": "2011-05-26"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3398,
+          "positive_volume_rows": 3398,
+          "response_sha256": "f85ad005132187a867d2e0eb0022b067e00580cf7dfb2886c33bb7db02e246a1",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/PCBL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3397,
+          "positive_volume_rows": 3397,
+          "csv_sha256": "5b5797b0018b6fd75f40c3246ed8e66fb84b986856dbb0b2a2c37d7153dcecc8"
+        },
+        "aabishkar2": {
+          "first_date": "2011-05-26",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-05-26",
+          "rows": 3549,
+          "positive_volume_rows": 3549,
+          "csv_sha256": "cc0422f8f5b615a476177e552a188ba5c29a8e38bb78e90eb4800dabf4345852"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-03-20",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-03-20",
+          "rows": 3571,
+          "positive_volume_rows": 3571,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2011-05-26",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "PFL",
+      "security_id": "236",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-05-25",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-31",
+        "menaceXnadin": "2012-01-31",
+        "aabishkar2": "2013-06-18",
+        "kaggle_zeuton": "2011-05-25",
+        "sharehub_monthly_ltp": "2012-01-31"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-31",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-31",
+          "rows": 2630,
+          "positive_volume_rows": 2630,
+          "response_sha256": "a9128c14c354783fc5d87e541149779414c628a7eafb9f99b7bf599845cfc5b0",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/PFL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-31",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-31",
+          "rows": 2629,
+          "positive_volume_rows": 2629,
+          "csv_sha256": "fb7e1f974123f100f06f977ffc61675779166da01a4a1e10afa54fd51b72fc2d"
+        },
+        "aabishkar2": {
+          "first_date": "2013-06-18",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2013-06-18",
+          "rows": 2604,
+          "positive_volume_rows": 2604,
+          "csv_sha256": "047b0b90c31f777f7bcc11890cbb590389375cc453472d76cb19bc3adc49da66"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-05-25",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-05-25",
+          "rows": 2630,
+          "positive_volume_rows": 2630,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2012-01-31",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "PMLI",
+      "security_id": "2915",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2023-12-19",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2023-12-19",
+        "menaceXnadin": "2023-12-19",
+        "aabishkar2": "2023-12-19",
+        "kaggle_zeuton": "2023-12-19",
+        "sharehub_monthly_ltp": "2023-12-19"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2023-12-19",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-12-19",
+          "rows": 670,
+          "positive_volume_rows": 670,
+          "response_sha256": "8efc4c7269bf60bdddb8582e8c221309504516f060be3a4367d8cc6383ff43b5",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/PMLI.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2023-12-19",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-12-19",
+          "rows": 669,
+          "positive_volume_rows": 669,
+          "csv_sha256": "b0f47be738ea6821529ed71e477bb984c56289021cb7086ee2c8eb162ca8da55"
+        },
+        "aabishkar2": {
+          "first_date": "2023-12-19",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-12-19",
+          "rows": 669,
+          "positive_volume_rows": 669,
+          "csv_sha256": "b35b80727eee3bbd3a912723e0b150a4eb092e99c717af7a8847c4e356704fe2"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2023-12-19",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2023-12-19",
+          "rows": 661,
+          "positive_volume_rows": 661,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2023-12-19",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "MULTI_ARCHIVE_EXACT_AGREEMENT_VERIFIED_SESSION",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "PRIN",
+      "security_id": "184",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2015-06-04",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2015-06-04",
+        "menaceXnadin": "2015-06-04",
+        "aabishkar2": "2015-06-04",
+        "kaggle_zeuton": "2015-06-04",
+        "sharehub_monthly_ltp": "2015-06-04"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2015-06-04",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2015-06-04",
+          "rows": 2472,
+          "positive_volume_rows": 2472,
+          "response_sha256": "7a402cab683d016a47ed13f3a295a8a740203c306df1015aaf17716c5bd10cf3",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/PRIN.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2015-06-04",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2015-06-04",
+          "rows": 2459,
+          "positive_volume_rows": 2459,
+          "csv_sha256": "0868fd6c3b6e70438e220866aaefe4ebd2a34963d1c64147ff2f414e0a92af86"
+        },
+        "aabishkar2": {
+          "first_date": "2015-06-04",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2015-06-04",
+          "rows": 2477,
+          "positive_volume_rows": 2477,
+          "csv_sha256": "91fe146a0bff794c1a7421b78dc3c2869c22ad633121da8dd399ac0f8cdbc19d"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2015-06-04",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2015-06-04",
+          "rows": 2469,
+          "positive_volume_rows": 2469,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2015-06-04",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "MULTI_ARCHIVE_EXACT_AGREEMENT_VERIFIED_SESSION",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "PROFL",
+      "security_id": "338",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-05-11",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-16",
+        "menaceXnadin": "2012-01-16",
+        "aabishkar2": "2011-05-12",
+        "kaggle_zeuton": "2011-05-11",
+        "sharehub_monthly_ltp": "2011-05-12"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-16",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-16",
+          "rows": 2238,
+          "positive_volume_rows": 2238,
+          "response_sha256": "5f8775187bd70bee52553b7177ff21b98ff26147dbafb04e4a7bdd93a3d8bdff",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/PROFL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-16",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-16",
+          "rows": 2237,
+          "positive_volume_rows": 2237,
+          "csv_sha256": "ba8450722eb9c1657e4990bebe74af06d53bef189f3185d2697aea2d1f66151c"
+        },
+        "aabishkar2": {
+          "first_date": "2011-05-12",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-05-12",
+          "rows": 2249,
+          "positive_volume_rows": 2249,
+          "csv_sha256": "92e543b20fba1a4d6a22f2a860fe1fc7e977b7d59d1dd68163112057aa71c035"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-05-11",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-05-11",
+          "rows": 2238,
+          "positive_volume_rows": 2238,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2011-05-12",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "RBCL",
+      "security_id": "177",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2015-06-22",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2015-06-23",
+        "menaceXnadin": "2015-06-23",
+        "aabishkar2": "2015-06-22",
+        "kaggle_zeuton": "2015-06-22",
+        "sharehub_monthly_ltp": "2015-06-23"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2015-06-23",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2015-06-23",
+          "rows": 2324,
+          "positive_volume_rows": 2324,
+          "response_sha256": "4a41dab1f7132d187b5855d2a8907838d031a36df93626ea52bc76cafb714549",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/RBCL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2015-06-23",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2015-06-23",
+          "rows": 2323,
+          "positive_volume_rows": 2323,
+          "csv_sha256": "671d4f135e897a3aa996b39487b409ea71d3adf2a1ab507818e0ba0c930d2daa"
+        },
+        "aabishkar2": {
+          "first_date": "2015-06-22",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2015-06-22",
+          "rows": 2330,
+          "positive_volume_rows": 2330,
+          "csv_sha256": "3bc97443e629b78c50e734f4ea92bc233a1add42a4483ec49640e8ccb70e46c2"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2015-06-22",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2015-06-22",
+          "rows": 2322,
+          "positive_volume_rows": 2322,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2015-06-23",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "RIDI",
+      "security_id": "610",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2022-08-15",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2022-08-15",
+        "menaceXnadin": "2022-08-15",
+        "aabishkar2": "2022-08-15",
+        "kaggle_zeuton": "2022-08-15",
+        "sharehub_monthly_ltp": "2022-08-15"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2022-08-15",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2022-08-15",
+          "rows": 968,
+          "positive_volume_rows": 968,
+          "response_sha256": "5eaf441fac9eaf509b9fc61fe5fc70269662b736bc8d0771cd4bf53330d3ac59",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/RIDI.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2022-08-15",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2022-08-15",
+          "rows": 967,
+          "positive_volume_rows": 967,
+          "csv_sha256": "35b29d0ea2c27d9a409c730a0c78d0cd2297f8e01234e46c927574d6a273f121"
+        },
+        "aabishkar2": {
+          "first_date": "2022-08-15",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2022-08-15",
+          "rows": 967,
+          "positive_volume_rows": 967,
+          "csv_sha256": "723c60109632bba3135d50b132634fc955ec3e304eaa95662bed8e35007ab970"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2022-08-15",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2022-08-15",
+          "rows": 959,
+          "positive_volume_rows": 959,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2022-08-15",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "MULTI_ARCHIVE_EXACT_AGREEMENT_VERIFIED_SESSION",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "RLFL",
+      "security_id": "587",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2014-08-28",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2014-09-01",
+        "menaceXnadin": "2014-09-01",
+        "aabishkar2": "2015-03-01",
+        "kaggle_zeuton": "2014-08-28",
+        "sharehub_monthly_ltp": "2014-09-01"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2014-09-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2014-09-01",
+          "rows": 2486,
+          "positive_volume_rows": 2486,
+          "response_sha256": "21ead1632d611b580c3955574a2184e487669614d6d042e8306a27e7a4341d5d",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/RLFL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2014-09-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2014-09-01",
+          "rows": 2483,
+          "positive_volume_rows": 2483,
+          "csv_sha256": "b09d7c65abe8a1eda6adc8072c593b6c478e3d91fb0caec945b06386b406987b"
+        },
+        "aabishkar2": {
+          "first_date": "2015-03-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2015-03-01",
+          "rows": 2449,
+          "positive_volume_rows": 2449,
+          "csv_sha256": "59b14d0d9705030849aa4a7e1dba13646138c038bde26a2693fc4063eb87119d"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2014-08-28",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2014-08-28",
+          "rows": 2481,
+          "positive_volume_rows": 2481,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2014-09-01",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "SADBL",
+      "security_id": "472",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-11-16",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-18",
+        "menaceXnadin": "2012-01-18",
+        "aabishkar2": "2012-07-17",
+        "kaggle_zeuton": "2011-11-16",
+        "sharehub_monthly_ltp": "2012-01-18"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-18",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-18",
+          "rows": 2796,
+          "positive_volume_rows": 2796,
+          "response_sha256": "473e40d53668d4e036f0b4a3374367c7788e55c1c97e21998643aff34460d146",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SADBL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-18",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-18",
+          "rows": 2794,
+          "positive_volume_rows": 2794,
+          "csv_sha256": "fdd5b8704453ae9dd2ff3b12b755545ad7b04a0e858365a64ea0edca9e6f2fe1"
+        },
+        "aabishkar2": {
+          "first_date": "2012-07-17",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-07-17",
+          "rows": 2799,
+          "positive_volume_rows": 2799,
+          "csv_sha256": "f29730520a2d6b0f4456cad504716c08898063d33e0285ea68de555c5f1d88fc"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-11-16",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-11-16",
+          "rows": 2796,
+          "positive_volume_rows": 2796,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2012-01-18",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "SALICO",
+      "security_id": "185",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2023-05-15",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2023-05-15",
+        "menaceXnadin": "2023-05-15",
+        "aabishkar2": "2023-05-15",
+        "kaggle_zeuton": "2023-05-15",
+        "sharehub_monthly_ltp": "2023-05-15"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2023-05-15",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-05-15",
+          "rows": 806,
+          "positive_volume_rows": 806,
+          "response_sha256": "e676cdeba7ff37b1cba830072d2348ff2121c5ec5793413b20937480db0b0a5e",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SALICO.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2023-05-15",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-05-15",
+          "rows": 805,
+          "positive_volume_rows": 805,
+          "csv_sha256": "254dd3fc7f9d5a6a91c5c051ad00babdcface22ac6c9f9458da3345588b94140"
+        },
+        "aabishkar2": {
+          "first_date": "2023-05-15",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-05-15",
+          "rows": 805,
+          "positive_volume_rows": 805,
+          "csv_sha256": "d946514b698df0b491549ac565193b93134d3e27ea59e6690b37ff171ac68256"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2023-05-15",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2023-05-15",
+          "rows": 797,
+          "positive_volume_rows": 797,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2023-05-15",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "MULTI_ARCHIVE_EXACT_AGREEMENT_VERIFIED_SESSION",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "SANIMA",
+      "security_id": "171",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2012-02-27",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-02-27",
+        "menaceXnadin": "2012-02-27",
+        "aabishkar2": "2012-04-12",
+        "kaggle_zeuton": "2012-02-27",
+        "sharehub_monthly_ltp": "2012-02-27"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-02-27",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-02-27",
+          "rows": 3358,
+          "positive_volume_rows": 3358,
+          "response_sha256": "42f835cfccc86f39887acf2ae0d97c447c1926c7153a29600bce9db47c549beb",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SANIMA.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-02-27",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-02-27",
+          "rows": 3357,
+          "positive_volume_rows": 3357,
+          "csv_sha256": "934ee6a741f479056447cbc8623bdfeef3a1a6295dc0828d327329bdf7af8dc9"
+        },
+        "aabishkar2": {
+          "first_date": "2012-04-12",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-04-12",
+          "rows": 3349,
+          "positive_volume_rows": 3349,
+          "csv_sha256": "1f5aed1ae1fda7bfbb14986536d64709005acc9b52062428bdb62d2074856db7"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2012-02-27",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2012-02-27",
+          "rows": 3354,
+          "positive_volume_rows": 3354,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2012-02-27",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "SBI",
+      "security_id": "135",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-03-20",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-01",
+        "menaceXnadin": "2012-01-01",
+        "aabishkar2": "2011-03-29",
+        "kaggle_zeuton": "2011-03-20",
+        "sharehub_monthly_ltp": "2011-03-29"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3385,
+          "positive_volume_rows": 3385,
+          "response_sha256": "675048f28c4abcdbc631b8c1dead78b8ed68406dbe25667332630aed6eb38062",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SBI.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3383,
+          "positive_volume_rows": 3383,
+          "csv_sha256": "1df91d2e02bb9bcaac2f5ec2d5df3525cf581912b8bc81fe90a957ca7defb1ac"
+        },
+        "aabishkar2": {
+          "first_date": "2011-03-29",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-03-29",
+          "rows": 3549,
+          "positive_volume_rows": 3549,
+          "csv_sha256": "30452ee8a124d0abdf5c403367f9ebbe94603c7f47db691d08c9f670631f90d3"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-03-20",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-03-20",
+          "rows": 3535,
+          "positive_volume_rows": 3535,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2011-03-29",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "SCB",
+      "security_id": "133",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-03-20",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-01",
+        "menaceXnadin": "2012-01-01",
+        "aabishkar2": "2011-06-02",
+        "kaggle_zeuton": "2011-03-20",
+        "sharehub_monthly_ltp": "2011-06-02"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3399,
+          "positive_volume_rows": 3399,
+          "response_sha256": "bae2a6a18610228628953f396198651f5501003bfb865094bef301f5194095ba",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SCB.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3159,
+          "positive_volume_rows": 3159,
+          "csv_sha256": "946257e2edc1e7cc64c21fecad50a5d0306f5498c55ce4421735ac35017cae2d"
+        },
+        "aabishkar2": {
+          "first_date": "2011-06-02",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-06-02",
+          "rows": 3549,
+          "positive_volume_rows": 3549,
+          "csv_sha256": "4ae24228aa1eaa798013f641c967e39d19771815a5e8ea41c3b9b0eaa4a71fa6"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-03-20",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-03-20",
+          "rows": 3574,
+          "positive_volume_rows": 3574,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2011-06-02",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "SGIC",
+      "security_id": "2908",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2023-01-23",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2023-01-23",
+        "menaceXnadin": "2023-01-23",
+        "aabishkar2": "2023-01-23",
+        "kaggle_zeuton": "2023-01-23",
+        "sharehub_monthly_ltp": "2023-01-23"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2023-01-23",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-01-23",
+          "rows": 879,
+          "positive_volume_rows": 879,
+          "response_sha256": "adb579b1383f6ba188b901b04c473a5488410d418583100f17da0da9ed05bf10",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SGIC.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2023-01-23",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-01-23",
+          "rows": 878,
+          "positive_volume_rows": 878,
+          "csv_sha256": "2e1ede2133ea9b132a4e104168849994d6171a27b34eb310918063b22d256bef"
+        },
+        "aabishkar2": {
+          "first_date": "2023-01-23",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-01-23",
+          "rows": 878,
+          "positive_volume_rows": 878,
+          "csv_sha256": "677939f2dc337da1ae4798b9a16960b0dd50b47ac29a0dc7131dc582e5a82692"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2023-01-23",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2023-01-23",
+          "rows": 870,
+          "positive_volume_rows": 870,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2023-01-23",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "MULTI_ARCHIVE_EXACT_AGREEMENT_VERIFIED_SESSION",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "SHL",
+      "security_id": "147",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-03-24",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-16",
+        "menaceXnadin": "2013-01-01",
+        "aabishkar2": "2011-03-27",
+        "kaggle_zeuton": "2011-03-24",
+        "sharehub_monthly_ltp": "2011-03-27"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-16",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-16",
+          "rows": 3091,
+          "positive_volume_rows": 3091,
+          "response_sha256": "07deae68884a8acce33332f459ddf8fde9471f489b95493280710ccb79a9c699",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SHL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2013-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2013-01-01",
+          "rows": 2999,
+          "positive_volume_rows": 2999,
+          "csv_sha256": "bd1bc88a54027b9f5107473bace98acc7038315278a853bd521339dc60e1d680"
+        },
+        "aabishkar2": {
+          "first_date": "2011-03-27",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-03-27",
+          "rows": 3149,
+          "positive_volume_rows": 3149,
+          "csv_sha256": "50a8668c3d0298b30f0664a8c662640eb03106e689fa680ca2a969c186bdb04d"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-03-24",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-03-24",
+          "rows": 3133,
+          "positive_volume_rows": 3133,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2011-03-27",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "SICL",
+      "security_id": "192",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-03-25",
+      "best_date_session_status": "project_accepted_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-02",
+        "menaceXnadin": "2012-01-02",
+        "aabishkar2": "2011-03-25",
+        "kaggle_zeuton": "2011-03-25",
+        "sharehub_monthly_ltp": "2012-01-02"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-02",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-02",
+          "rows": 3200,
+          "positive_volume_rows": 3200,
+          "response_sha256": "f21908f25f18108ed58cb76c68f2d9297787d3d91008b0f542a5e89eae0c3945",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SICL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-02",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-02",
+          "rows": 3198,
+          "positive_volume_rows": 3198,
+          "csv_sha256": "472fc3966b96b2088ecf1f559f046b85ab62f9b77f77fc71b6544abb7c851dfe"
+        },
+        "aabishkar2": {
+          "first_date": "2011-03-25",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-03-25",
+          "rows": 3247,
+          "positive_volume_rows": 3247,
+          "csv_sha256": "85946fd08a40c029bb82c1187afc4274e2eebad708bc90fcac09b282ed075cc4"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-03-25",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-03-25",
+          "rows": 3239,
+          "positive_volume_rows": 3239,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2012-01-02",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "SJLIC",
+      "security_id": "403",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2023-01-25",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2023-01-25",
+        "menaceXnadin": "2023-01-25",
+        "aabishkar2": "2023-01-25",
+        "kaggle_zeuton": "2023-01-25",
+        "sharehub_monthly_ltp": "2023-01-25"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2023-01-25",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-01-25",
+          "rows": 877,
+          "positive_volume_rows": 877,
+          "response_sha256": "a43f94df417bcd42e5b8d96a23c974a8adca5a3eb16c378afefa1e883524f6fc",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SJLIC.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2023-01-25",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-01-25",
+          "rows": 876,
+          "positive_volume_rows": 876,
+          "csv_sha256": "e3acccad6eb9a9fbf5c491d6ce24ad1d7841b431479b2a94a00aa4a7179229d1"
+        },
+        "aabishkar2": {
+          "first_date": "2023-01-25",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-01-25",
+          "rows": 876,
+          "positive_volume_rows": 876,
+          "csv_sha256": "c921434f9ed07bb3d404279a31ccaa9e5aea54ee68213997456f3c0bd2e96288"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2023-01-25",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2023-01-25",
+          "rows": 868,
+          "positive_volume_rows": 868,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2023-01-25",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "MULTI_ARCHIVE_EXACT_AGREEMENT_VERIFIED_SESSION",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "SPIL",
+      "security_id": "182",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2023-04-04",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2023-04-04",
+        "menaceXnadin": "2023-04-04",
+        "aabishkar2": "2023-04-04",
+        "kaggle_zeuton": "2023-04-04",
+        "sharehub_monthly_ltp": "2023-04-04"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2023-04-04",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-04-04",
+          "rows": 834,
+          "positive_volume_rows": 834,
+          "response_sha256": "7859d9ed77d32bbf088005ab51c05ddbb2ee712b52f24bd85c85e8e447277d7e",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SPIL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2023-04-04",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-04-04",
+          "rows": 833,
+          "positive_volume_rows": 833,
+          "csv_sha256": "691f2bf0cd78c3f85ae144c35b8a037f15893102a5f4983f1cd0dd658357bb5d"
+        },
+        "aabishkar2": {
+          "first_date": "2023-04-04",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-04-04",
+          "rows": 833,
+          "positive_volume_rows": 833,
+          "csv_sha256": "58eff7143068196772278cd82dcfb6f324309e1b9f452056979f481c5efbf548"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2023-04-04",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2023-04-04",
+          "rows": 825,
+          "positive_volume_rows": 825,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2023-04-04",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "MULTI_ARCHIVE_EXACT_AGREEMENT_VERIFIED_SESSION",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "SRLI",
+      "security_id": "5982",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2023-05-21",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2023-05-21",
+        "menaceXnadin": "2023-05-21",
+        "aabishkar2": "2023-05-21",
+        "kaggle_zeuton": "2023-05-21",
+        "sharehub_monthly_ltp": "2023-05-21"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2023-05-21",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-05-21",
+          "rows": 802,
+          "positive_volume_rows": 802,
+          "response_sha256": "fce5cb0089a94b25f6f2235b91fd99ba985fef1b3a12e581f3ae6cc1940604ad",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SRLI.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2023-05-21",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-05-21",
+          "rows": 801,
+          "positive_volume_rows": 801,
+          "csv_sha256": "dd7b17f619c8ddc0590f345ab6120df673ef52d26a1d2dc530310e58ff9c172a"
+        },
+        "aabishkar2": {
+          "first_date": "2023-05-21",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-05-21",
+          "rows": 801,
+          "positive_volume_rows": 801,
+          "csv_sha256": "e9b0ee0192f951a419137c87c4d8b055d5d463b11c74feb66b402d09e214e102"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2023-05-21",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2023-05-21",
+          "rows": 793,
+          "positive_volume_rows": 793,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2023-05-21",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "MULTI_ARCHIVE_EXACT_AGREEMENT_VERIFIED_SESSION",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "STC",
+      "security_id": "155",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2012-02-01",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-02-01",
+        "menaceXnadin": "2018-05-27",
+        "aabishkar2": "2012-02-01",
+        "kaggle_zeuton": "2012-02-01",
+        "sharehub_monthly_ltp": "2018-05-27"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-02-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-02-01",
+          "rows": 1649,
+          "positive_volume_rows": 1649,
+          "response_sha256": "6cf778bd3941a1040d0134fc8be6791ac09eb8949bfc78128c96840d9bec06cd",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/STC.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2018-05-27",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2018-05-27",
+          "rows": 1614,
+          "positive_volume_rows": 1614,
+          "csv_sha256": "6783492ff9996cb15b890884cd3471ae17d2ff1b9062a177050530120d4f1de4"
+        },
+        "aabishkar2": {
+          "first_date": "2012-02-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-02-01",
+          "rows": 1647,
+          "positive_volume_rows": 1647,
+          "csv_sha256": "9ae2837f5bf6c298285e73caf7333890ffcf2ca6d0826baf08f6881ee2b324cc"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2012-02-01",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2012-02-01",
+          "rows": 1639,
+          "positive_volume_rows": 1639,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2018-05-27",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "SWBBL",
+      "security_id": "268",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-03-24",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-01",
+        "menaceXnadin": "2012-01-01",
+        "aabishkar2": "2011-03-24",
+        "kaggle_zeuton": "2011-03-24",
+        "sharehub_monthly_ltp": "2012-01-01"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3151,
+          "positive_volume_rows": 3151,
+          "response_sha256": "9e5e0719066441db3d7e63d3b80b7b35b2b869608c27139dc3252d13d5c31eb6",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SWBBL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-01",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-01",
+          "rows": 3149,
+          "positive_volume_rows": 3149,
+          "csv_sha256": "509f6eabb889346446e805507b4cd6bb87b8e384e41708c2ae4be215974d10d7"
+        },
+        "aabishkar2": {
+          "first_date": "2011-03-24",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-03-24",
+          "rows": 3253,
+          "positive_volume_rows": 3253,
+          "csv_sha256": "9bf9f75dfa5d775c05acaa31c628174071dd33200b0660047389396300eb3dbc"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-03-24",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-03-24",
+          "rows": 3245,
+          "positive_volume_rows": 3245,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2012-01-01",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "SWMF",
+      "security_id": "706",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2022-01-02",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2022-05-12",
+        "menaceXnadin": "2022-01-02",
+        "aabishkar2": "2022-05-12",
+        "kaggle_zeuton": "2022-05-12",
+        "sharehub_monthly_ltp": "2022-01-02"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2022-05-12",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2022-05-12",
+          "rows": 1047,
+          "positive_volume_rows": 1047,
+          "response_sha256": "6c2545182148ed575b7faa06b0d57f2fed82f8013ac3d264f2dad662a8cfba71",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/SWMF.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2022-01-02",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2022-01-02",
+          "rows": 1046,
+          "positive_volume_rows": 1046,
+          "csv_sha256": "c41f35d060691a6e85f689461068b610ffe4fa04e7b6a8dcfacc3853dfceae6d"
+        },
+        "aabishkar2": {
+          "first_date": "2022-05-12",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2022-05-12",
+          "rows": 1046,
+          "positive_volume_rows": 1046,
+          "csv_sha256": "53214448fdcfb889c37e1df9f2cd714b0e387767ee67b2e3977b01520807658d"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2022-05-12",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2022-05-12",
+          "rows": 1038,
+          "positive_volume_rows": 1038,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2022-01-02",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "TRH",
+      "security_id": "148",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-03-28",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-08",
+        "menaceXnadin": "2012-01-08",
+        "aabishkar2": "2011-08-29",
+        "kaggle_zeuton": "2011-03-28",
+        "sharehub_monthly_ltp": "2011-08-29"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-08",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-08",
+          "rows": 2915,
+          "positive_volume_rows": 2915,
+          "response_sha256": "82b37fe9c643d08d50d0adf7f16d183bf77bb8d3a3f063df1a1ff5d7d0e540ca",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/TRH.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2012-01-08",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-08",
+          "rows": 2914,
+          "positive_volume_rows": 2914,
+          "csv_sha256": "94d660e09d03dc9e38df645fba2b334c4f9a867c430d1f4eb24d835208c8cd98"
+        },
+        "aabishkar2": {
+          "first_date": "2011-08-29",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-08-29",
+          "rows": 2946,
+          "positive_volume_rows": 2946,
+          "csv_sha256": "cb49892f9f7c0b07c8c87d6f10d0ca894c9d1ea50314da27e6c97c0f250b63a9"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-03-28",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-03-28",
+          "rows": 2952,
+          "positive_volume_rows": 2952,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2011-08-29",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "UAIL",
+      "security_id": "180",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2023-07-17",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2023-07-17",
+        "menaceXnadin": "2023-07-17",
+        "aabishkar2": "2023-07-17",
+        "kaggle_zeuton": "2023-07-17",
+        "sharehub_monthly_ltp": "2023-07-17"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2023-07-17",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-07-17",
+          "rows": 764,
+          "positive_volume_rows": 764,
+          "response_sha256": "fd0399a1399bdc54a30d9f76df3fd2e21b4b5c51955de43b14f4eea0d0d8b22f",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/UAIL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2023-07-17",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-07-17",
+          "rows": 763,
+          "positive_volume_rows": 763,
+          "csv_sha256": "3db1871b97b2eb615a6a7ca04b2af11865be4399f0b213c7edd179c39a8622cf"
+        },
+        "aabishkar2": {
+          "first_date": "2023-07-17",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2023-07-17",
+          "rows": 763,
+          "positive_volume_rows": 763,
+          "csv_sha256": "64d8df768fe192366142d686d1095eb88da741bb6fc9c160672bb6a908286906"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2023-07-17",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2023-07-17",
+          "rows": 755,
+          "positive_volume_rows": 755,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2023-07-17",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "MULTI_ARCHIVE_EXACT_AGREEMENT_VERIFIED_SESSION",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "UNL",
+      "security_id": "219",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2011-03-28",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2012-01-03",
+        "menaceXnadin": "2013-02-24",
+        "aabishkar2": "2011-03-28",
+        "kaggle_zeuton": "2011-03-28",
+        "sharehub_monthly_ltp": "2013-02-24"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2012-01-03",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2012-01-03",
+          "rows": 1984,
+          "positive_volume_rows": 1984,
+          "response_sha256": "88b18c7ae3c8dec9b01c36e7240e2f201156386576898c217f31a9573cfe9b8d",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/UNL.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2013-02-24",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2013-02-24",
+          "rows": 1910,
+          "positive_volume_rows": 1910,
+          "csv_sha256": "42e8f60e80a4a35d0fddb41f09eba0bd6930dd8fa89b08deb64e335abd935b59"
+        },
+        "aabishkar2": {
+          "first_date": "2011-03-28",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2011-03-28",
+          "rows": 2018,
+          "positive_volume_rows": 2018,
+          "csv_sha256": "edbfcdd2e3f5c4ccd53bec8ca156b4c2787e9a91ba118ab0840c3d66e3b3e9ce"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2011-03-28",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2011-03-28",
+          "rows": 2010,
+          "positive_volume_rows": 2010,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2013-02-24",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    },
+    {
+      "symbol": "USLB",
+      "security_id": "2774",
+      "listing_date": "",
+      "lifecycle_status": "unverified",
+      "best_first_positive_volume_date": "2020-08-30",
+      "best_date_session_status": "verified_open",
+      "archive_count": 5,
+      "first_positive_volume_dates": {
+        "chukul": "2020-08-31",
+        "menaceXnadin": "2020-08-31",
+        "aabishkar2": "2020-08-30",
+        "kaggle_zeuton": "2020-08-30",
+        "sharehub_monthly_ltp": "2020-08-31"
+      },
+      "archives": {
+        "chukul": {
+          "first_date": "2020-08-31",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2020-08-31",
+          "rows": 1443,
+          "positive_volume_rows": 1443,
+          "response_sha256": "14ef50b1090778645e9af12c0413b37b2c04b130f2e9d2dde149a5f7895498a4",
+          "source_commit": "d72003a97ffcf49f205c7452447f0062dc28f576",
+          "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/symbols/USLB.json"
+        },
+        "menaceXnadin": {
+          "first_date": "2020-08-31",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2020-08-31",
+          "rows": 1441,
+          "positive_volume_rows": 1441,
+          "csv_sha256": "0dc9b35297a66ee803d4362b833906453b1f8c3de492b23472a9bdb88d59233a"
+        },
+        "aabishkar2": {
+          "first_date": "2020-08-30",
+          "last_date": "2026-11-27",
+          "first_positive_volume_date": "2020-08-30",
+          "rows": 1443,
+          "positive_volume_rows": 1443,
+          "csv_sha256": "4d74b27292656bb724f3a7826173045d6f35deb27f0b0042f8a62ff1aa1629d6"
+        },
+        "kaggle_zeuton": {
+          "first_date": "2020-08-30",
+          "last_date": "2026-11-13",
+          "first_positive_volume_date": "2020-08-30",
+          "rows": 1435,
+          "positive_volume_rows": 1435,
+          "dataset": "zeuton/nepse-stock-market-data",
+          "dataset_zip_sha256": "1b0b85d4c0bf97883f94a3377168ac03d04ebdd51a7b04d3dab0e16b8b3c7787"
+        },
+        "sharehub_monthly_ltp": {
+          "first_positive_volume_date": "2020-08-31",
+          "note": "monthly LTP cache; sparse pre-2012 coverage"
+        }
+      },
+      "sweep_class": "PARTIAL_ARCHIVE_AGREEMENT_REVIEW",
+      "admission": "HOLD"
+    }
+  ],
+  "admission": {
+    "admitted_records": 0,
+    "status": "HOLD_NO_NEW_EVIDENCE_MEETS_FAIL_CLOSED_BAR"
+  }
+}

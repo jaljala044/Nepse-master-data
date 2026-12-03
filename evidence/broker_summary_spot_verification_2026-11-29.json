@@ -1,0 +1,8 @@
+{
+ "kind": "broker_summary_spot_verification",
+ "stamp": "2026-11-29",
+ "check": "NABIL 2026-01-05: broker_daily buy_quantity total 57,630 == floorsheet contract quantity sum 57,630 (HF floorsheet, exact); sell mirrors buy as expected; 64 broker keys / 1,114 trade legs",
+ "outputs": "verified/broker/ (gitignored): daily 2014-05\u21922026, weekly 6.1M rows, monthly 1.84M rows; sources prioritized mazinod13>yonepse>hf>kaggle>samir, one source per date",
+ "status": "UNVERIFIED_SOURCE_ONLY per tool contract; spot-verified exact",
+ "admitted_records": 0
+}
