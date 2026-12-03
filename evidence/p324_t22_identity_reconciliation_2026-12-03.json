@@ -1,0 +1,35 @@
+{
+ "artifact": "p324_t22_identity_reconciliation",
+ "generated_utc": "2026-12-03T08:24:51+00:00",
+ "methodology_version": "p324-v1",
+ "agent7_pr": 57,
+ "agent7_head": "a1526f4bf26e8e76d8025c381345ecff6878457a",
+ "t22_dir": "/tmp/t22_artifacts",
+ "dates": 32,
+ "totals": {
+  "recovered": 2405047,
+  "DIRECT": 2388779,
+  "CONFLICT": 16268,
+  "NORMALIZATION_ONLY": 0,
+  "UNKNOWN": 0,
+  "timestamped": 2313342,
+  "untimestamped": 91705,
+  "in_selected": 2181803,
+  "field_mismatch": 35,
+  "tuple_only": 0,
+  "missing": 223244,
+  "elig_verified": 2405047,
+  "elig_research": 0,
+  "elig_ineligible": 0
+ },
+ "missing_transactions": 223244,
+ "conflicting_cannot_contribute": "CONFLICT-corroborated and MISSING_FROM_SELECTED records are excluded from all verified broker aggregates; only DIRECT+ID_MATCH records are already represented via the selected source",
+ "admitted_records": 0,
+ "production_activation": false,
+ "output_sha256": {
+  "p324_t22_identity_reconciliation_2026-12-03.csv.gz": "df87a92d4356115d5460c530897ed079d41b501de12679fb1114fe3816cf4176",
+  "p324_t22_date_summary_2026-12-03.csv": "fd620d9ee50aca4d5659dc2d0565b6a8273040bcf438fd9e951c6bb551b3822f",
+  "p324_t22_missing_transactions_2026-12-03.csv.gz": "cb08dca4475ddae7e7510d8470c3f42e3704dc5f9728e78b24d967dd1eada913"
+ },
+ "large_artifacts_note": "bulky gz/csv outputs are regenerable from pinned inputs (PR#57@a1526f4b + source files); hashes recorded here"
+}
