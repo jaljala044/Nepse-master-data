@@ -3,6 +3,7 @@ import json
 import sys
 import tempfile
 import unittest
+import pathlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -527,3 +528,39 @@ class TestP322Dispositions(unittest.TestCase):
 
     def test_empty_calendar_stale(self):
         self.assertTrue(ci._calendar_staleness({})["stale"])
+
+
+class TestP326Portability(unittest.TestCase):
+    """Reproduced defects: D-P322-01 path escape + non-portable manifest."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.old = (ci.STG, ci.RAW, ci.CAND)
+        ci.STG = Path(self.tmp.name); ci.RAW = ci.STG / "raw"
+        ci.CAND = ci.STG / "candidates"
+
+    def tearDown(self):
+        ci.STG, ci.RAW, ci.CAND = self.old
+        self.tmp.cleanup()
+
+    def test_path_escape_rejected(self):
+        with self.assertRaises(ValueError):
+            ci.store_raw("a/../../escape", "2026-12-02", b"{}", {})
+        with self.assertRaises(ValueError):
+            ci.store_raw("..", "2026-12-02", b"{}", {})
+        self.assertFalse((Path(self.tmp.name) / "escape").exists())
+
+    def test_manifest_paths_are_relative_and_portable(self):
+        p, digest, _ = ci.store_raw("src_a", "2026-12-02", b"{}", {})
+        rec = json.loads((ci.STG / "manifest.jsonl").read_text().splitlines()[0])
+        self.assertFalse(pathlib.Path(rec["file"]).is_absolute())
+        # simulate relocation: copy staging tree elsewhere, verify there
+        dst = Path(self.tmp.name) / "copy"
+        import shutil
+        shutil.copytree(ci.STG, dst)
+        old_stg = ci.STG
+        ci.STG = dst; ci.RAW = dst / "raw"; ci.CAND = dst / "candidates"
+        try:
+            self.assertEqual(ci.verify_stored(), [])
+        finally:
+            ci.STG, ci.RAW, ci.CAND = old_stg, old_stg/"raw", old_stg/"candidates"
