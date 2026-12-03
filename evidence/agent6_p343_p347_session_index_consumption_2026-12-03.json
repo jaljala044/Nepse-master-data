@@ -1,0 +1,31 @@
+{
+ "artifact": "agent6_p343_p347_session_index_consumption",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "status": "INTEGRATION_PASS_NO_REBUILD_REQUIRED",
+ "agent1_head": "edca9e11bd2bc43bc78f39529e976046405b60d2 (agent1/p338-p342-final-acceptance, latest; no P343-P347 branch exists yet)",
+ "consumed_artifacts_sha256": {
+  "p328_recovered_session_reconciliation_2026-12-03.json": "b0598656c449d099f4c5553fef833773ae6490bb27b410ba3a62450742ea035a",
+  "p329_remaining_session_classification_2026-12-03.json": "9031dc24c220cda58db3b2213cf94f2c86bc59cd01140c90cee5eb23b74c39ec",
+  "p333_price_discrepancy_adjudication_2026-12-03.json": "5a3321793b487fcd277ded47003f75983048b6859f1fa0d787352a34dea0f49e",
+  "p334_recovered_eligibility_2026-12-03.json": "0647f2219157a1a590aa48813c3264b18eadc7341ec81341c4be90a6667ce34b",
+  "p337_continuity_readiness_2026-12-03.json": "af7dd409267048a2e0c9f544974e761b010ede4e686038810a233c1e987041fe",
+  "p340_discrepancy_packages_2026-12-03.json": "23e7b834d8319c17ca7038291c86c8e67b3a3e019978c8d1dd62e0fb5a87e67f",
+  "p341_cross_agent_handoff_2026-12-03.json": "1d5acfb71f0a6d242a81eb158a90aa22c0d4538e79836a1055b0b688b41ebf97",
+  "p342_acceptance_freeze_2026-12-03.json": "ca261f1f03df9a8cdaa4e2af69e8da38f3737b814d5ab0cf61b98b0eb6062e6d"
+ },
+ "findings": {
+  "recovered_44_sessions": "all 44 dates (2026-08-27..11-27) already verified_open in calendar and already populated in verified OHLCV (~203 syms/date) and sector index view \u2014 official recovery is corroboration, not new engine input",
+  "price_conflicts": "p333: 5 close conflicts adjudicated OFFICIAL_CONFIRMED_TAPE; spot-check vs verified OHLCV: BUNGAL/UMHL already carry official closes (542.9/559.9); CFCL 2026-11-18, GBILD84/85, SEF2 absent from verified set (non-equity or no-trade) \u2014 no stale values in engine inputs",
+  "new_sessions_post_1127": "p337 live incremental: 11-29 MISSING_EVIDENCE(empty official+floorsheet outage); 11-30/12-01/12-02 observed 716/700/732 rows all-OK but NOT_IN_CALENDAR -> remain proposals v3, calendar owner adjudicates; 12-03 intraday .r1 345 rows INCOMPLETE_SESSION",
+  "index_evidence": "NONE \u2014 agent1 handoff: index values remain Agent-6 dependency; no systematic index acquisition; engine index inputs unchanged",
+  "turnover": "sidecar consumed separately (agent6_turnover_integration_2026-12-03.json); frozen engine index turnover_value unchanged"
+ },
+ "rebuild_decision": "NO_REBUILD \u2014 no certified calendar change, no new index evidence, no input mutation; frozen engine 96265d39 outputs remain current through 2026-11-27",
+ "restrictions": [
+  "no date certification by agent6",
+  "no fabricated index values",
+  "frozen scoring weights unchanged",
+  "admitted_records=0"
+ ]
+}
