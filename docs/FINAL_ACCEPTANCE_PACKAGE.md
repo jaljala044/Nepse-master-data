@@ -1,10 +1,10 @@
 # Final Acceptance Package — Agent 8 / PR #45
 
 Consolidated package for ChatGPT Work covering audit findings
-A32–A69, the final authenticated-release hardening round, human-review
+A32–A76, the authenticated-release hardening rounds, human-review
 workflow, latest producer integrations, and real consumer acceptance.
-Branch `agent8/canonical-release`; exact head SHA is reported in the
-delivery message and visible on PR #45.
+Branch `agent8/admission-readiness` (PR #62, baseline
+`298479f1`); exact head SHA is reported in the delivery message.
 
 ## 1. Audit finding resolution map
 
@@ -34,9 +34,34 @@ delivery message and visible on PR #45.
 | **A65** immutable generations | certification payload written to `evidence/bundle_payload_<id>/` (outside generation); generation dir hash-snapshot verified unmutated | `cmd_bundle` |
 | **A66** evidence bytes required | declared sha256 without accessible bytes → evidence UNVERIFIED, not authenticated | `source_bytes` + review `packages` index |
 | **A67** revoked/expired approval | revocation files + `expires_at` enforced in gate auth | `verify_release_gate` |
-| **A69** review-ready packages | `review_queue.py packages`: REVIEW_READY requires resolvable evidence bytes + verified hash + exact identity/value check; 29 READY → ≤10 packages; APPROVE signing refuses unresolved evidence; REJECT/DEFER allowed on incomplete evidence; audit log per sign | `review_packages_latest.json` |
+| **A69** review-ready packages | `review_queue.py packages`: REVIEW_READY requires resolvable evidence bytes + verified hash + exact identity/value check; ≤10 packages per batch (`--offset`); APPROVE signing refuses unresolved evidence/identity/chronology/CA; REJECT/DEFER allowed; audit log per sign | `review_packages_latest.json`, `review_packages_batch2_latest.json` |
+| **A70–A76** admission-readiness round | every admission entry point (`release_gate apply`/`apply-records`, `p160` audit, `canonical_release` gate auth) requires p166.v1 HMAC attestation vs external `NEPSE_OPERATOR_KEYRING` + expiry + revocation; owner signing workflow `tools/operator_sign.py` ($0, OS facilities); all 149 requests re-triaged with real byte verification; 211,311/211,311 source_bytes VERIFIED (stamps t/u); per-domain readiness inventory; consumer re-verified @ Agent-9 `8f77d6fe` | `test_admission_security_a70.py` (20 tests); `docs/OPERATOR_SIGNING.md`; `docs/FIRST_RELEASE_PROCEDURE.md`; PR #62 |
 
-## 2. Actual counts (certification stamp `2026-12-02r`, hardened A48–A67)
+## 2. Actual counts (certification stamps `t`/`u`, admission-readiness round)
+
+- Canonical records certified: **211,311** (unchanged candidate set)
+- Eligible records: **0**
+- `source_bytes`: **211,311 VERIFIED / 0 UNVERIFIED** — NEPSE
+  price-volume-history captures recovered the 2025-11-30→2026-11-27
+  window; multi-symbol `content[]` payloads extracted with
+  `(symbol,date)`-keyed conflict quarantine
+- `source_provenance`: **211,311 VERIFIED** — Decimal-exact
+  re-derivation from hash-verified bytes for every record
+- `raw_price_eligible`: 211,311 VERIFIED; `raw_price_authenticated`: 0
+- `price_basis`: 211,311 RAW_UNADJUSTED (canonical+candidate basis
+  agreement AND verified source row)
+- `turnover_evidence`: 127,777 SOURCE_TURNOVER_MISSING /
+  83,534 SOURCE_TURNOVER_PRESENT_NOT_CARRIED / 0 UNVERIFIED
+- `ca_clearance`, `point_in_time`, `admission_authority`,
+  `adjusted_series`: UNVERIFIED for all records — honest blockers
+- Review queue: **146 REVIEW_READY / 1 UNRESOLVED_CHRONOLOGY /
+  1 UNRESOLVED_IDENTITY / 1 DUPLICATE_POLICY_REVIEW**; 20 packages
+  emitted (2 batches), all DEFER-default; 0 approvals generated
+- Bundles at stamps t/u correctly REJECTED by `live_chain` — the
+  generation's recorded approval is pre-A70 plaintext; owner-attested
+  re-approval required (fail-closed working as designed)
+
+### Prior round counts (certification stamp `2026-12-02r`, superseded)
 
 - Canonical records certified: **211,311** (unchanged candidate set)
 - Eligible records: **0**
@@ -160,21 +185,22 @@ entries, all artifact hashes verified, `verify_dependencies` clean.
 
 ## 5. Consumer acceptance evidence (A56/T04)
 
-**Latest:** `evidence/consumer_acceptance_2026-12-03.json` — executed
-against Agent-9 consumer **v3** `73dbba6e` (scanner-pro PR #546),
-bundles `staging_bundle_rel-2026-12-02n_2026-12-02r` (gen A) and
-`..._s` (gen B), both embedding certification stamp `r`:
+**Latest:** `evidence/consumer_acceptance_t05_2026-12-03.json` —
+re-executed against Agent-9 consumer **v3 latest head `8f77d6fe`**
+(scanner-pro PR #546; script unchanged since `73dbba6e` — head adds
+merged PR542/PR547/backtesting-v5/fundamentals context). All 12
+steps pass: dry-run evidence validation, synthetic attested
+rehearsal, record-level admission rehearsal, generation, dataset
+digest, bundle verification, typed import (bundle_r → bundle_s,
+20 tables / 549,805 rows, NIMB close `Decimal('191.8')`),
+application-level scanner rejection (32 unverified-dimension errors
+on real canonical rows), transactional rollback with view
+re-pointing, kill -9 interrupted-import recovery (0 partial tables),
+and unauthorized promotion rejection (`admitted_records=1`,
+payload-sha tamper, post-import `--verify-db` tamper).
 
-- Gen-A import: 20 tables / 549,804 rows; application readback
-  verified (logical values + types, e.g. NIMB close `191.8`).
-- Gen-B import + transactional active-generation switch.
-- **Transactional rollback to gen A** — obsolete views dropped and
-  re-pointed; readback proves gen-A values restored (not a marker
-  relocation).
-- `--verify-db`: `ohlcv_2026` digest mismatch detected on tamper.
-- Interrupted import (`kill -9` mid-import): 0 staging tables left;
-  clean re-import succeeds.
-- `admitted_records != 0` rejected; payload sha256 tamper rejected.
+**Prior:** `evidence/consumer_acceptance_2026-12-03.json` against
+consumer v3 `73dbba6e` — superseded but preserved.
 
 **Prior round:** `evidence/consumer_acceptance_2026-12-02p.json`
 against consumer v2 `bda0c10d` + Agent-3 `3cd7bcb9` backtest gates

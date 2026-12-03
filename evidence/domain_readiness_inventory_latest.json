@@ -1,0 +1,520 @@
+{
+ "admitted_records": 0,
+ "canonical_records": 211311,
+ "domains": {
+  "broker": {
+   "artifacts": [
+    {
+     "fields": {
+      "admitted_records": 0,
+      "broker_master_rows": 0,
+      "broker_output_partitions.daily.files": 13,
+      "broker_output_partitions.daily.rows": 17952575,
+      "bulk_transaction_candidates": 10123,
+      "generated": "2026-12-01",
+      "note": "broker code validity = syntax + broker_master membership where mapped; aggregation reconciliation vs floorsheet totals in verified/broker",
+      "task": "P165_P166_P167_P168"
+     },
+     "kind": "evidence",
+     "path": "evidence/p165_168_broker_validation_2026-12-01.json",
+     "sha256": "8771eb57b0a2baa0a57ba0bb4752b5947f26e2f39cc420a24f5b8bc7ab7ebe6b"
+    },
+    {
+     "fields": {
+      "admitted_records": 0,
+      "broker_master_rows": 0,
+      "bulk_candidate_codes_sampled": 167,
+      "codes_from_broker_daily": 130,
+      "external_requirement": "NEPSE member/broker directory with effective dates (nepse.com.np member list or CDSC broker register) \u2014 not present in any staged archive; required to map the 130 observed codes to identities",
+      "generated": "2026-12-01",
+      "status": "HOLD_IDENTITY_UNVERIFIED",
+      "task": "P199"
+     },
+     "kind": "evidence",
+     "path": "evidence/p199_broker_evidence_register_2026-12-01.json",
+     "sha256": "8a2680887299b7bf5a8f13332eff8153019f28ba0a96ea54447ecb18693f5981"
+    },
+    {
+     "fields": {
+      "admitted_records": 0,
+      "codes_observed": 130,
+      "generated": "2026-12-01",
+      "status": "HOLD_IDENTITY_UNVERIFIED",
+      "task": "P249",
+      "verified_identities": 0
+     },
+     "kind": "evidence",
+     "path": "evidence/p249_broker_readiness.json",
+     "sha256": "8fc3a47c627b9777f4a936b8945bd77b4e50bf5d87e3797bca8eb6e364dbacc4"
+    },
+    {
+     "fields": {
+      "admitted_records": 0,
+      "check": "NABIL 2026-01-05: broker_daily buy_quantity total 57,630 == floorsheet contract quantity sum 57,630 (HF floorsheet, exact); sell mirrors buy as expected; 64 broker keys / 1,114 trade legs",
+      "kind": "broker_summary_spot_verification",
+      "outputs": "verified/broker/ (gitignored): daily 2014-05\u21922026, weekly 6.1M rows, monthly 1.84M rows; sources prioritized mazinod13>yonepse>hf>kaggle>samir, one source per date",
+      "stamp": "2026-11-29",
+      "status": "UNVERIFIED_SOURCE_ONLY per tool contract; spot-verified exact"
+     },
+     "kind": "evidence",
+     "path": "evidence/broker_summary_spot_verification_2026-11-29.json",
+     "sha256": "a8b0ccaf7a5c25b78cf8a4b5c185923a60cfc46669d547396bfebd6cd391597f"
+    }
+   ],
+   "domain": "broker",
+   "external_artifacts": [
+    {
+     "path": "evidence/p199_broker_evidence_register_2026-12-01.json",
+     "status": "ABSENT"
+    }
+   ],
+   "note": "readiness is per-domain; counts are mechanical extracts from committed artifacts, not a merged verification score",
+   "status": "EVIDENCE_PRESENT"
+  },
+  "corporate_actions": {
+   "artifacts": [
+    {
+     "fields": {
+      "action_kind_counts.": 3,
+      "action_kind_counts.BONUS_ISSUE": 5784,
+      "action_kind_counts.OTHER": 34,
+      "action_kind_counts.RIGHT_ISSUE": 600,
+      "admitted_records": 0,
+      "corporate_action_files._len": 2,
+      "corporate_action_rows": 6421,
+      "generated": "2026-12-01",
+      "note": "discontinuity audit = corporate actions present; price-jump attribution requires per-symbol event join (see p131/p144 outputs)",
+      "task": "P160_P169_P170_P171",
+      "unique_symbols_with_actions": 189,
+      "zeuton_adj_close_differs_rows_2015_2026": 256231,
+      "zeuton_rows_with_adj_2015_2026": 493099
+     },
+     "kind": "evidence",
+     "path": "evidence/p160_171_corporate_actions_2026-12-01.json",
+     "sha256": "4d0779c540b538caf9708c8908899544b6a02231fd2a48510f726c0306bf2b72"
+    },
+    {
+     "fields": {
+      "admitted_records": 0,
+      "by_source.corporate_actions.csv": 3,
+      "by_source.corporate_actions_zeuton.csv": 1155,
+      "by_type.BONUS": 1,
+      "by_type.BONUS_ISSUE": 1006,
+      "by_type.OTHER": 8,
+      "by_type.RIGHTS": 2,
+      "by_type.RIGHT_ISSUE": 141,
+      "deduped": 1158,
+      "generated": "2026-12-01",
+      "note": "event_date left empty for zeuton BS-year rows \u2014 no AD ex-date inferred without evidence",
+      "raw_events": 6421,
+      "symbols": 189,
+      "task": "P223"
+     },
+     "kind": "evidence",
+     "path": "evidence/p223_ca_normalization_summary.json",
+     "sha256": "61e8e9b0be58f57b8f0b7c0778236ab361c2cd969bdbe572a612b1b57ea1b15e"
+    },
+    {
+     "fields": {
+      "admitted_records": 0,
+      "attribution_rows": 39208,
+      "attribution_verdicts.NO_MATCHING_EVENT_IN_AVAILABLE_DATA": 39012,
+      "attribution_verdicts.UNAVAILABLE_SOURCE_EVIDENCE": 196,
+      "date_field_coverage.announced_date": 3,
+      "date_field_coverage.bs_year_label": 1006,
+      "date_field_coverage.event_date": 3,
+      "events": 1158,
+      "generated": "2026-12-01",
+      "readiness": "NOT_READY \u2014 no ex-date+ratio evidence chain; all adjustments HOLD",
+      "task": "P248"
+     },
+     "kind": "evidence",
+     "path": "evidence/p248_ca_adjustment_readiness.json",
+     "sha256": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94"
+    },
+    {
+     "fields": {
+      "admitted_records": 0,
+      "authoritative_sources._len": 5,
+      "finding": "ex-dates remain unestablished in local evidence; official disclosure page provides book-close dates but ex-date still requires inference rule or explicit exchange notice; NO adjustment factors generated",
+      "generated": "2026-12-01",
+      "recommended_acquisition": "scrape nepalstock.com/corporatedisclosures with approved-date filter; cross-check SEBON filings; store raw PDFs",
+      "task": "P283"
+     },
+     "kind": "evidence",
+     "path": "evidence/p283_ca_evidence_research.json",
+     "sha256": "1f493ea08a6b2ad19ca8ca5479213f231f59a3d5c3d629d0ba952a4df7000899"
+    },
+    {
+     "fields": {
+      "admitted_records": 0,
+      "csv": "evidence/corporate_action_suspect_register_2026-11-29.csv",
+      "csv_sha256": "30a01c4fef739d9eccf362562b85028029a8fa5eb458d3d845e5e4839ffbedd4",
+      "kind": "corporate_action_suspect_register",
+      "note": "Canonical dataset is RAW/unadjusted. These 80 overnight-gap suspects must be treated as unverified corporate-action candidates, not confirmed splits/bonus/rights. Consumers computing returns across event_date must apply adjustment or exclude the pair.",
+      "rows": 80,
+      "source": "nepse-elite-ai-scanner-pro/data/reports/corporate_action_candidates_2026-11-29.csv",
+      "stamp": "2026-11-29"
+     },
+     "kind": "evidence",
+     "path": "evidence/corporate_action_suspect_register_2026-11-29.json",
+     "sha256": "ede16f50778caedc66fd3fd5e35549575c4e52b379561504293a47298f6ee24a"
+    }
+   ],
+   "domain": "corporate_actions",
+   "external_artifacts": [],
+   "note": "readiness is per-domain; counts are mechanical extracts from committed artifacts, not a merged verification score",
+   "status": "EVIDENCE_PRESENT"
+  },
+  "floorsheets": {
+   "artifacts": [
+    {
+     "fields": {
+      "floorsheet_dir": "data/staging/kaggle_floorsheet/NEPSE_data",
+      "floorsheet_symbol_sessions": 533465,
+      "generated_at": "2026-11-29",
+      "note": "floorsheet first/last selected by Transact. No.; H/L/C equivalent = min/max/last-by-transact rate. zeuton/chukul bars keyed on trade_date.",
+      "sources.chukul.close_only": 26267,
+      "sources.chukul.hlc_exact": 203583,
+      "sources.chukul.hlc_tol": 0,
+      "sources.chukul.keys": 533465,
+      "sources.chukul.mismatch": 9733,
+      "sources.chukul.no_bar": 293882,
+      "sources.chukul.vol_match": 196058,
+      "sources.zeuton.close_only": 50386,
+      "sources.zeuton.hlc_exact": 353654,
+      "sources.zeuton.hlc_tol": 0,
+      "sources.zeuton.keys": 533465,
+      "sources.zeuton.mismatch": 31816,
+      "sources.zeuton.no_bar": 97609,
+      "sources.zeuton.vol_match": 339288,
+      "tolerance": 0.011
+     },
+     "kind": "evidence",
+     "path": "evidence/kaggle_floorsheet_ohlcv_reconciliation_2026-11-29.json",
+     "sha256": "357a1f253c96da8034d86f18ff75e1a3de936cf1bc65e78e3750addf9337fc12"
+    },
+    {
+     "fields": {
+      "admitted_records": 0,
+      "closed_session_denominator": 491,
+      "conflicting_dates": 1,
+      "coverage_pct": 98.49,
+      "generated": "2026-12-01",
+      "note": "partial/malformed never counted as verified; denominators separated",
+      "open_session_denominator": 2719,
+      "states.CLOSED_DATE_FILE_PRESENT": 14,
+      "states.CLOSED_SESSION_NO_TRANSACTIONS": 477,
+      "states.CONFLICTING_SOURCE_STATUS": 1,
+      "states.OPEN_SESSION_FILE_EMPTY": 31,
+      "states.OPEN_SESSION_FILE_MALFORMED": 10,
+      "states.VERIFIED_OPEN_WITH_TRANSACTIONS": 2678,
+      "task": "P221",
+      "unknown_calendar_dates": 0
+     },
+     "kind": "evidence",
+     "path": "evidence/p221_floorsheet_coverage_summary.json",
+     "sha256": "998b74aac65aadc59c116862bf15178a79c76347f99c0a83c37af2a85847202b"
+    },
+    {
+     "fields": {
+      "admitted_records": 0,
+      "certified_sessions_in_window": 2290,
+      "csv": "historical_floorsheet_manifest_2026-11-29.csv",
+      "csv_sha256": "78833d29008b28b854cd311485c9c35e80dbcc10648e8fd3adc8216c9499ced3",
+      "date_range._len": 2,
+      "dates_with_multiple_captures": 0,
+      "distinct_dates": 2799,
+      "files_in_window": 2240,
+      "kind": "historical_floorsheet_manifest",
+      "note": "Inventory only; floorsheet rows are transaction-level evidence pending source registration and review.",
+      "session_files": 2799,
+      "source_zip": "NEPSE Historical Floorsheet.zip (Desktop Nepse-master-data, unstaged upstream)",
+      "stamp": "2026-11-29",
+      "window_sessions_with_floorsheet": 2238,
+      "window_start": "2016-11-29"
+     },
+     "kind": "evidence",
+     "path": "evidence/historical_floorsheet_manifest_2026-11-29.json",
+     "sha256": "9da8e407337b5e00e665ae7b800a32835f5da32abf8395d61839acace5341e5a"
+    },
+    {
+     "pattern": "p4*_floorsheet*.json",
+     "status": "ABSENT"
+    },
+    {
+     "fields": {
+      "admitted_records": 0,
+      "csv": "pre2024_kaggle_floorsheet_2026-11-29.csv",
+      "csv_sha256": "5c94c4e8a0d0afb2050d2a15b9eb38ef936780c6e17a43fe572e4c454c5fd7b1",
+      "dates_without_file._len": 369,
+      "files_scanned": 720,
+      "floorsheet_files_available": 720,
+      "input_keys": 1436,
+      "keys_no_floorsheet_trades": 221,
+      "keys_with_floorsheet_trades": 815,
+      "kind": "pre2024_kaggle_floorsheet_presence",
+      "note": "Kaggle floorsheet covers 2014-05-05 onward; keys before that date remain PRE_2024_NO_FLOORSHEET_SOURCE. No time column: open/close proxies use Transact. No. order.",
+      "stamp": "2026-11-29",
+      "unique_dates": 1089
+     },
+     "kind": "evidence",
+     "path": "evidence/pre2024_kaggle_floorsheet_2026-11-29.json",
+     "sha256": "35c66b0e5e3b571c42b9aa0aae85b92627e1bff4b96d0842195a0a56d7e2415d"
+    }
+   ],
+   "domain": "floorsheets",
+   "external_artifacts": [],
+   "note": "readiness is per-domain; counts are mechanical extracts from committed artifacts, not a merged verification score",
+   "status": "EVIDENCE_PRESENT"
+  },
+  "fundamentals": {
+   "artifacts": [
+    {
+     "pattern": "*fundamental*.json",
+     "status": "ABSENT"
+    },
+    {
+     "pattern": "*fundamentals*.json",
+     "status": "ABSENT"
+    }
+   ],
+   "domain": "fundamentals",
+   "external_artifacts": [
+    {
+     "bytes": 1781758,
+     "path": "scanner-a2-wt/backend/evidence/sharesansar_fundamentals_2026-12-02/extracted/fundamental_observations.jsonl",
+     "rows": 260,
+     "sha256": "412f34ea511e3ad3421864448718766a95d1d54e974f7c8ed80bb33970883a7d"
+    },
+    {
+     "bytes": 6041600,
+     "path": "scanner-a2-wt/backend/evidence/sharesansar_fundamentals_2026-12-02/fundamentals_store.duckdb",
+     "sha256": "c689b5298ce8491887254a25938f1b96a04a444639ceb4621a74db8280b4904a"
+    }
+   ],
+   "note": "readiness is per-domain; counts are mechanical extracts from committed artifacts, not a merged verification score",
+   "status": "EVIDENCE_PRESENT"
+  },
+  "indices": {
+   "artifacts": [
+    {
+     "data_rows": 41403,
+     "kind": "evidence",
+     "path": "evidence/agent6_index_certification_2026-12-01.csv",
+     "sha256": "58dce643d9d8edc45230f9cc8db238664d8b6f1057452513bc257e0c4c364d6f"
+    },
+    {
+     "fields": {
+      "T01_chunk_reconciliation.admitted_records": 0,
+      "T01_chunk_reconciliation.chunk_files_persisted": 82,
+      "T01_chunk_reconciliation.note": "82 unique monthly chunk payloads persisted on disk (34 tail + 48 gap-targeted new downloads; remaining gap-month calls in run 2 were cache hits on the 34 tail chunks plus months already fetched). Every payload binds url, retrieved_utc, byte size and SHA-256. Records: 17 new on first run (all 2026-11-30 tail), 0 incremental on second run because the research view already contained them.",
+      "T01_chunk_reconciliation.total_bytes": 196397,
+      "T02_index_certification.certification_csv": "agent6_index_certification_2026-12-01.csv",
+      "T02_index_certification.conflict_policy": "never silently select \u2014 view keeps prior source order, dissent recorded here",
+      "T02_index_certification.conflicts_csv": "agent6_index_conflicts_2026-12-01.csv",
+      "T02_index_certification.cross_source_conflicts_preserved": 3,
+      "T02_index_certification.geometry_ok": 40873,
+      "T02_index_certification.geometry_violation": 370,
+      "T02_index_certification.reject": 0,
+      "T02_index_certification.semantic_close_outside_range": 160,
+      "T02_index_certification.view_records": 41403,
+      "T03_file_manifest.aggregate_sha256": "6bfdf6d86d28d18b07216f5a19fec55f2b195a8315ff5dc40eb9983ebf47215e",
+      "T03_file_manifest.file": "agent6_producer_file_manifest_v1.json",
+      "T03_file_manifest.file_count": 2795,
+      "T03_file_manifest.missing_local._len": 0,
+      "T05_market_health_v2.file": "agent6_market_health_inputs_v2_2026-12-01.csv",
+      "T05_market_health_v2.rows": 2721,
+      "T06_rotation.class_counts.IMPROVING": 4027,
+      "T06_rotation.class_counts.LEADING": 5665,
+      "T06_rotation.rows": 29488,
+      "artifact": "agent6_market_certification",
+      "baseline_commit": "a82bac41444d8af9dfa17c9fdec5271198340ee1",
+      "generated": "2026-12-01"
+     },
+     "kind": "evidence",
+     "path": "evidence/agent6_market_certification_2026-12-01.json",
+     "sha256": "d1bbe71088909e0901374e45fafea8b5574f1e1872ce05673df32227d41030a5"
+    },
+    {
+     "data_rows": 3,
+     "kind": "evidence",
+     "path": "evidence/agent6_index_conflicts_2026-12-01.csv",
+     "sha256": "1a34771a6bdbf71a06ae6d91c6b8ed4df09285e2d229711457acdc1861873f9e"
+    },
+    {
+     "fields": {
+      "admitted_records": 0,
+      "calendar_conflict_dates._len": 0,
+      "calendar_date_range._len": 2,
+      "calendar_status_counts.project_accepted_open": 1,
+      "calendar_status_counts.verified_closed": 490,
+      "calendar_status_counts.verified_exceptional_closed": 1,
+      "calendar_status_counts.verified_exceptional_open": 2,
+      "calendar_status_counts.verified_open": 6470,
+      "generated": "2026-12-01",
+      "market_breadth_rows": 3152,
+      "note": "lifecycle/first-last-trade detail lives in p131/p144/p146 evidence; index validation vs sector_history series continuity",
+      "sector_data_daily_rows": 1558,
+      "sector_history_rows": 64066,
+      "task": "P172_P173_P175_P176_P177"
+     },
+     "kind": "evidence",
+     "path": "evidence/p172_177_calendar_index_sector_2026-12-01.json",
+     "sha256": "353a7c5baf93a9c99c54af827226b7855d5617524a5d62b973e3a17732354c2b"
+    }
+   ],
+   "domain": "indices",
+   "external_artifacts": [],
+   "note": "readiness is per-domain; counts are mechanical extracts from committed artifacts, not a merged verification score",
+   "status": "EVIDENCE_PRESENT"
+  },
+  "intraday": {
+   "artifacts": [
+    {
+     "fields": {
+      "files.2026-01-14__hf.pair": "2026-01-14|hf",
+      "files.2026-01-14__hf.rows": 16554,
+      "files.2026-01-14__hf.sha256": "592e8a0373858a0857a7c63175a414d6a3aaa21917011d931b478c5a9e587a0f",
+      "files.2026-01-14__hf.source": "hf",
+      "files.2026-01-14__hf.symbols": 312,
+      "files.2026-01-18__hf.pair": "2026-01-18|hf",
+      "files.2026-01-18__hf.rows": 18467,
+      "files.2026-01-18__hf.sha256": "3f20f1f6ef16d4d3d36e27d3a32fab86ccd73beb832e3533435edc879fad33f0",
+      "files.2026-01-18__hf.source": "hf",
+      "files.2026-01-18__hf.symbols": 326,
+      "files.2026-01-20__hf.pair": "2026-01-20|hf",
+      "files.2026-01-20__hf.rows": 19299,
+      "files.2026-01-20__hf.sha256": "d3ea6bb735948abf0f46ea54a0059010b04650fc92aaa4e1aa9cb2a28fb8de5b",
+      "files.2026-01-20__hf.source": "hf",
+      "files.2026-01-20__hf.symbols": 329,
+      "files.2026-01-21__hf.pair": "2026-01-21|hf",
+      "files.2026-01-21__hf.rows": 18091,
+      "files.2026-01-21__hf.sha256": "3d80ffbfea88db2ad8dfbecdd5a1ebfebb15c7922aa6faa5007c9ff9719a9dfa",
+      "files.2026-01-21__hf.source": "hf",
+      "files.2026-01-21__hf.symbols": 319,
+      "files.2026-01-22__hf.sha256": "2baf3b24c5ef64f542d1aea1b913632a8d63381b1f1b14184215460d23f11bb1",
+      "files.2026-01-22__hf.symbols": 322,
+      "generated": "2026-12-02",
+      "methodology": "t17-t13-candles-1.0.0",
+      "task": "t17_t13_candles"
+     },
+     "kind": "evidence",
+     "path": "evidence/t17_intraday_manifest.json",
+     "sha256": "fc521fccf8f4e5dbcc898ee00732d5e275b23d194772ba033745fd20a4e30205"
+    },
+    {
+     "pattern": "*candle*.json",
+     "status": "ABSENT"
+    },
+    {
+     "pattern": "agent7_*chronolog*.json",
+     "status": "ABSENT"
+    },
+    {
+     "pattern": "agent7_*intraday*.json",
+     "status": "ABSENT"
+    }
+   ],
+   "domain": "intraday",
+   "external_artifacts": [
+    {
+     "path": "evidence/t13_security_eligibility_ledger.csv.gz",
+     "status": "ABSENT"
+    }
+   ],
+   "note": "readiness is per-domain; counts are mechanical extracts from committed artifacts, not a merged verification score",
+   "status": "EVIDENCE_PRESENT"
+  },
+  "ohlcv": {
+   "admission_authority": {
+    "UNVERIFIED": 211311
+   },
+   "ca_clearance": {
+    "UNVERIFIED": 211311
+   },
+   "domain": "ohlcv",
+   "eligible": {
+    "BLOCKED": 211311
+   },
+   "ledger": "evidence/canonical_record_certification_t.csv",
+   "point_in_time": {
+    "UNVERIFIED": 211311
+   },
+   "price_basis": {
+    "RAW_UNADJUSTED": 211311
+   },
+   "raw_price_eligible": {
+    "VERIFIED": 211311
+   },
+   "records": 211311,
+   "restrictions": [
+    "eligible=0: no authenticated gate approval exists",
+    "ca_clearance UNVERIFIED for every record \u2014 Agent-4 per-record CA evidence not yet admitted",
+    "adjusted_series UNVERIFIED pending Agent-4 CA engine",
+    "point_in_time UNVERIFIED where available_at absent/postdates trade date"
+   ],
+   "source_bytes": {
+    "VERIFIED": 211311
+   },
+   "status": "CERTIFIED_LEDGER",
+   "turnover_evidence": {
+    "SOURCE_TURNOVER_MISSING": 127777,
+    "SOURCE_TURNOVER_PRESENT_NOT_CARRIED": 83534
+   },
+   "unverified_by_year": {},
+   "unverified_date_range": null,
+   "unverified_records": 0,
+   "unverified_source_ids": {},
+   "unverified_top_symbols": {}
+  },
+  "sectors": {
+   "artifacts": [
+    {
+     "data_rows": 43584,
+     "kind": "evidence",
+     "path": "evidence/agent6_sector_features_pointintime_2026-12-01.csv",
+     "sha256": "a17c83db429e6daaefc4e23e5d01f54c70a8fd088346822e654a4cd9d5dfc831"
+    },
+    {
+     "data_rows": 35347,
+     "kind": "evidence",
+     "path": "evidence/agent6_sector_rotation_intelligence_v3_2026-12-01.csv",
+     "sha256": "d94202791f7ca25c4ad24a0c58c44b8676197464edca4a97972d7ec097dc4010"
+    },
+    {
+     "fields": {
+      "admitted_records": 0,
+      "calendar_conflict_dates._len": 0,
+      "calendar_date_range._len": 2,
+      "calendar_status_counts.project_accepted_open": 1,
+      "calendar_status_counts.verified_closed": 490,
+      "calendar_status_counts.verified_exceptional_closed": 1,
+      "calendar_status_counts.verified_exceptional_open": 2,
+      "calendar_status_counts.verified_open": 6470,
+      "generated": "2026-12-01",
+      "market_breadth_rows": 3152,
+      "note": "lifecycle/first-last-trade detail lives in p131/p144/p146 evidence; index validation vs sector_history series continuity",
+      "sector_data_daily_rows": 1558,
+      "sector_history_rows": 64066,
+      "task": "P172_P173_P175_P176_P177"
+     },
+     "kind": "evidence",
+     "path": "evidence/p172_177_calendar_index_sector_2026-12-01.json",
+     "sha256": "353a7c5baf93a9c99c54af827226b7855d5617524a5d62b973e3a17732354c2b"
+    }
+   ],
+   "domain": "sectors",
+   "external_artifacts": [],
+   "note": "readiness is per-domain; counts are mechanical extracts from committed artifacts, not a merged verification score",
+   "status": "EVIDENCE_PRESENT"
+  }
+ },
+ "generated_at_utc": "2026-12-03T08:03:44.110788+00:00",
+ "kind": "domain_readiness_inventory",
+ "priorities": [
+  "OHLCV 2025-11-30..2026-11-27 window: source bytes located in scanner-pro price-volume-history captures; awaiting re-certification",
+  "corporate_actions: per-record CA clearance is UNVERIFIED for all 211,311 canonical records \u2014 Agent-4 engine output not yet admitted per-record",
+  "fundamentals/intraday/broker: no canonical admission path exists yet \u2014 artifacts are research-grade only"
+ ]
+}
