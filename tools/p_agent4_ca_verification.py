@@ -52,6 +52,31 @@ KIND_KEYWORDS = {
     "trading_resumption": r"पुनः|resum",
 }
 
+# false-positive guards: keyword hits inside unrelated enumerations
+# (e.g. "बोनस" inside an employee terminal-benefits list) are not
+# corporate-action evidence. A hit line containing the FP context AND
+# lacking any equity marker is discarded for that kind.
+FP_CTX = {
+    "bonus_issue": re.compile(
+        r"पारिश्रमिक|उपदान|बीमा|बिदा|terminal benefit", re.I),
+}
+EQUITY_MARK = re.compile(
+    r"शेयर|share|प्रतिशत|%|लाभांश|dividend|अधिकार|rights", re.I)
+
+
+def kind_hit(text, kind):
+    rx = KIND_KEYWORDS.get(kind)
+    if not rx:
+        return False
+    fp = FP_CTX.get(kind)
+    for line in text.splitlines():
+        if not re.search(rx, line, re.I):
+            continue
+        if fp and fp.search(line) and not EQUITY_MARK.search(line):
+            continue  # benefits-list mention, not a bonus issue
+        return True
+    return False
+
 
 def bs_to_ad(y, m, d):
     try:
@@ -80,8 +105,7 @@ def verify_entry(e, text_by_cid):
     kinds = e.get("event_kinds") or []
     hits = {}
     for k in kinds:
-        rx = KIND_KEYWORDS.get(k)
-        hits[k] = bool(rx and re.search(rx, text, re.I))
+        hits[k] = kind_hit(text, k)
     checks["keyword_reverified"] = hits
     checks["all_keywords_found"] = all(hits.values()) if hits else False
     # date re-validation
@@ -95,6 +119,11 @@ def verify_entry(e, text_by_cid):
     # payload sha spot check is upstream; record binding presence
     checks["doc_sha256_present"] = bool(e.get("document_sha256"))
     checks["security_present"] = bool(e.get("security"))
+    # did the originally extracted line itself carry the evidence, or did
+    # the kind match only elsewhere in the document?
+    orig = e.get("original_text") or ""
+    checks["extracted_line_reverified"] = all(
+        kind_hit(orig, k) for k in kinds) if kinds else False
     if not checks["all_keywords_found"]:
         return "EXTRACTION_MISMATCH", checks
     if not checks["security_present"]:
