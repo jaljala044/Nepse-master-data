@@ -6,8 +6,11 @@ Integration branch: `agent6/market-intelligence-integration`.
 ## T01 — Scanner consumer (INTEGRATION_PASS, research-only)
 
 Consumer repo: `jaljala044/nepse-elite-ai-scanner-pro`, branch
-`agent6/market-intelligence-consumer-integration` @ `d2be1a28`,
-based on Agent-9 integration head `73dbba6e` (PR #546).
+`agent6/market-intelligence-consumer-integration` @ `c4116ea5`,
+rebased onto Agent-9 integration head `84bbf89c` (PR #546); includes
+a one-line CI fix for a pre-existing load-test script defect on the
+base branch (status-code strings were summed as ints). Exact-head CI:
+17/17 checks success.
 
 - `backend/app/agent6_market_intelligence.py` — fail-closed artifact
   store: SHA-256 manifest binding, required-column/key checks,
@@ -80,7 +83,7 @@ calendar only.
 
 - Producer engine: `96265d39` (frozen) · artifacts manifest
   `evidence/agent6_artifact_manifest.json` @ `24e5d872`
-- Consumer: scanner-pro `d2be1a28` on `73dbba6e` (PR #546 head)
+- Consumer: scanner-pro `c4116ea5` on `84bbf89c` (PR #546 head)
 - Agent heads: A1 `6e3ec5ea` (PR#55) · A8 `3167343c` (PR#45) ·
   A3 `b9c93a73` (PR#545) · A9 `73dbba6e` (PR#546) · A11 `d81368ae`
   (QA) · A10 `5ad5c2f7`
