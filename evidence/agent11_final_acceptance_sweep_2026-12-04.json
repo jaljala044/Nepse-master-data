@@ -1,0 +1,70 @@
+{
+ "artifact": "agent11_final_acceptance_sweep_2026-12-04",
+ "auditor": "Agent 11 independent QA",
+ "latest_heads": {
+  "master_data": {
+   "agent1": "f03b49e0",
+   "agent4": "e1c55a9a",
+   "agent5": "2c2e6441",
+   "agent6": "1007911b",
+   "agent7": "d9eb6c06",
+   "agent8": "c3e68300",
+   "agent10": "3fad0e9c"
+  },
+  "scanner": {
+   "agent2": "86b3d558",
+   "agent3": "06fc76f2",
+   "agent6": "37e51933",
+   "agent8": "32b455bc",
+   "agent9": "13d301f1"
+  }
+ },
+ "verified_this_sweep": {
+  "A8_regenerated_bundle": "bundle_contract independently run on rel-2026-12-03w + 03w certification: 24 files/633,338 rows hash-clean, session_date FIXED, but ok=false \u2014 2 stale digest bindings (QA-A8-04 MEDIUM)",
+  "A8_legacy_plaintext": "committed c3e68300 accepts any admission artifact matching legacy approval sha as legacy_plaintext; S01 scoping fix UNCOMMITTED in worktree (QA-A8-05 MEDIUM)",
+  "A7_d9eb6c06": "ledger regenerated t13-2.6.0: 70,889 rows, VERIFIED_OC 54,425 (was 67,565), RESTRICTED_NON_EQUITY 13,509; 0 VERIFIED_OC with empty instrument_type \u2014 F04 fix effective; residual 'or Equity' default is latent-only (4 empty rows all already restricted); user's 2.6.1 hardening uncommitted = preventive",
+  "A1_f03b49e0": "A01-A07 remediation evidence inspected; independent spot-verify: 8/8 random staging captures sha256 MATCH manifest+recomputed; 44-session rebuild claim plausible (15,498 comparisons) \u2014 full re-derivation not rerun"
+ },
+ "defects_outstanding": [
+  {
+   "id": "QA-A8-04",
+   "severity": "MEDIUM",
+   "owner": "Agent 8",
+   "detail": "bundle manifest digest bindings stale vs rel-2026-12-03w payload"
+  },
+  {
+   "id": "QA-A8-05",
+   "severity": "MEDIUM",
+   "owner": "Agent 8",
+   "detail": "legacy plaintext approval scoping fix uncommitted; committed head retains bypass window"
+  },
+  {
+   "id": "QA-A3-01",
+   "severity": "MEDIUM",
+   "owner": "Agent 3",
+   "detail": "replay_eligible=true bypasses loader restrictions"
+  },
+  {
+   "id": "QA-A3-02",
+   "severity": "LOW",
+   "owner": "Agent 3",
+   "detail": "trade_date suffix truncation"
+  },
+  {
+   "id": "QA-A7-01/02",
+   "severity": "LOW",
+   "owner": "Agent 7",
+   "detail": "stale t20 ledger; undocumented ledger hash recipe"
+  }
+ ],
+ "not_executed": [
+  "A2 V79-V87 financial suite @86b3d558",
+  "A6 M37-M98 acceptance",
+  "scanner-side OPS injections",
+  "continuous E2E vs latest heads",
+  "independent load benchmark",
+  "physical devices (owner)"
+ ],
+ "admitted_records": 0,
+ "budget_usd": 0
+}
