@@ -2,16 +2,16 @@
  "task": "T05_admission_inventory",
  "generated": "2026-12-02",
  "inventories": {
-  "REVIEW_READY": 67565,
-  "INCOMPLETE_EVIDENCE": 3313,
+  "REVIEW_READY": 54425,
+  "INCOMPLETE_EVIDENCE": 16453,
   "QUARANTINED": 8,
   "RESTRICTED_CHRONOLOGY": 3
  },
  "decision_counts": {
-  "VERIFIED_OC": 67565,
+  "VERIFIED_OC": 54425,
+  "RESTRICTED_NON_EQUITY_INSTRUMENT": 13509,
   "RESTRICTED_OC_MISMATCH": 2148,
   "RESTRICTED_NO_REFERENCE": 30,
-  "RESTRICTED_NON_EQUITY_INSTRUMENT": 369,
   "RESTRICTED_PARTIAL_COVERAGE": 766,
   "RESTRICTED_NO_VALID_TRANSACTIONS": 8,
   "RESTRICTED_PAIR_INTEGRITY": 3
@@ -52,31 +52,31 @@
   "INCOMPLETE_EVIDENCE": [
    {
     "date": "2025-11-27",
+    "symbol": "NABILD2089",
+    "source": "hf",
+    "decision": "RESTRICTED_NON_EQUITY_INSTRUMENT"
+   },
+   {
+    "date": "2025-11-27",
+    "symbol": "GSY",
+    "source": "hf",
+    "decision": "RESTRICTED_NON_EQUITY_INSTRUMENT"
+   },
+   {
+    "date": "2025-11-27",
+    "symbol": "EBLD91",
+    "source": "hf",
+    "decision": "RESTRICTED_NON_EQUITY_INSTRUMENT"
+   },
+   {
+    "date": "2025-11-27",
+    "symbol": "ICFCD88",
+    "source": "hf",
+    "decision": "RESTRICTED_NON_EQUITY_INSTRUMENT"
+   },
+   {
+    "date": "2025-11-27",
     "symbol": "CYCL",
-    "source": "hf",
-    "decision": "RESTRICTED_OC_MISMATCH"
-   },
-   {
-    "date": "2025-11-27",
-    "symbol": "NIFRAUR85/86",
-    "source": "hf",
-    "decision": "RESTRICTED_NO_REFERENCE"
-   },
-   {
-    "date": "2025-11-27",
-    "symbol": "SBID89",
-    "source": "hf",
-    "decision": "RESTRICTED_OC_MISMATCH"
-   },
-   {
-    "date": "2025-11-27",
-    "symbol": "UNL",
-    "source": "hf",
-    "decision": "RESTRICTED_OC_MISMATCH"
-   },
-   {
-    "date": "2025-11-27",
-    "symbol": "JBLBP",
     "source": "hf",
     "decision": "RESTRICTED_OC_MISMATCH"
    }
@@ -136,8 +136,8 @@
  },
  "t17_candle_files": 207,
  "artifact_hashes": {
-  "ledger": "6ece364f694c41a29b176033f336f64f1cbc7b23e0c9b6180bac3eeb7678978b",
-  "t17_manifest": "ea69bfd0f83f79c9d53127a5ad21c065ce34c8869def1910b3060a5c3780ac85"
+  "ledger": "33ac91da963b0f52a2e90fa1d4e736db27cfc9816726eb0639f0fad8380cf528",
+  "t17_manifest": "e2214f69ac0703bf10bf4069d8fa21c981c8e3cf0dee4212919ede2be520e909"
  },
  "agent8_canonical": "PARTIAL \u2014 PR#45 head 3167343cdc; canonical release engine not executed against T13/T17 partitions in this run",
  "restrictions": "REVIEW_READY != admitted; all classes remain research evidence pending independent acceptance",

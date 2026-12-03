@@ -51,11 +51,37 @@
  "artifact_hashes": {
   "t25": "0dba330bc9f887c0677d41ac192f218783a83655d740990852959b172b4f9b21",
   "t26": "57511f377ad2c54eb7e609b527fbf5638af3f1b56d46e91aa41f3449bb709b15",
-  "t27": "aa0552b6562d986c35df082bc8c69c4e070b9c8d55bb3f938a9f6acec7aeb78d",
-  "t28": "5b5f1c2f714d52bc7a47318b3773655368aef267a87ce7466297d6361ec77eb2",
+  "t27": "b495f17b603b46e59c6b5c8db60ad2dcc7b4a543cee38960c1285da3899f50c3",
+  "t28": "ce540a19568d31c79f7cedd55a54a8adb07bcc8f9de932ff5af9ae483738bb12",
   "ledger": "6ece364f694c41a29b176033f336f64f1cbc7b23e0c9b6180bac3eeb7678978b",
-  "t17_manifest": "ea69bfd0f83f79c9d53127a5ad21c065ce34c8869def1910b3060a5c3780ac85"
+  "t17_manifest": "ea69bfd0f83f79c9d53127a5ad21c065ce34c8869def1910b3060a5c3780ac85",
+  "t30": "7d8ab844d340c69ab0a8ec1b26f6ed1bd485e6fec21d90269cc0dc60930a7652"
  },
  "admitted_records": 0,
- "production_ai_recommendations": "DISABLED"
+ "production_ai_recommendations": "DISABLED",
+ "f_closure": {
+  "F01_t25_reproducible": "tools/t25_hf_chukul_txn_equivalence.py rewritten: vendored hash-bound input (sha256 cb08dca4...), Decimal-only, executable rounding-exception rule, multiplicity-preserving multiset diff, all_ok programmatic. Result: 29 EXACT_EQUIVALENT + 3 ROUNDING_EXCEPTION = 32 dates, all_ok=true, input_hash_verified=true",
+  "F02_reconciliation": "Agent5 32 dates = 30 with missing>0 + 2025-12-10/2026-01-08 zero-missing (both verified equivalent). Missing-date split: 27 exact + 3 rounding among missing-dates; +2 exact zero-missing = 29 exact total. 223,244/223,244 cids covered, 0 uncovered. t26: 753 overlap audited, 96 truncated, 9 corrupt chukul, 1,785 pre-2023 single-source, hf==chukul counts on all verifiable severe dates",
+  "F03_candle_impact": "tools/t30_candle_impact.py: per-date turnover delta (qty*rate vs amount field) computed for all 32 dates; production rule turnover=sum(qty*rate) proven; 16,268 conflicts preserved (t22_conflict_index, 3 dates); t24 207/207 exact on regenerated 1.2.0 candles",
+  "F04_pit_identity": "DEFECT FOUND+FIXED: ~140 security_directory symbols are actually MF/NCD per listed_companies; 13,140 VERIFIED_OC obs were mislabeled Equity -> ledger 2.6.0 restricts them (RESTRICTED_NON_EQUITY_INSTRUMENT=13,509). 6 active preference shares checked - none in candidates. Symbol families injective, no substitution path. Retrospective annotation separated from date-local eligibility",
+  "F05_p313": "tests/test_t28_chronology_regression.py added (3 tests OK): reversed/mixed chukul can never be VERIFIED_CHRONOLOGY. Owner assertions untouched",
+  "F06_consumers": "t18 agent2 INTEGRATION_PASS; t23 scanner eval 8/10 sessions PARTIAL (30 blocked interval rows); t24 independent audit rerun on 1.2.0 candles; 1m remains UNAVAILABLE",
+  "F07_acceptance": "this matrix + artifact hashes + exact-head CI"
+ },
+ "final_counts": {
+  "methodology": "t13-strict-timestamp-2.6.0 / t17-t13-candles-1.2.0",
+  "VERIFIED_OC": 54425,
+  "RESTRICTED_NON_EQUITY_INSTRUMENT": 13509,
+  "RESTRICTED_OC_MISMATCH": 2148,
+  "RESTRICTED_PARTIAL_COVERAGE": 766,
+  "RESTRICTED_NO_REFERENCE": 30,
+  "RESTRICTED_NO_VALID_TRANSACTIONS": 8,
+  "RESTRICTED_PAIR_INTEGRITY": 3,
+  "inventories": {
+   "REVIEW_READY": 54425,
+   "INCOMPLETE_EVIDENCE": 16453,
+   "QUARANTINED": 8,
+   "RESTRICTED_CHRONOLOGY": 3
+  }
+ }
 }

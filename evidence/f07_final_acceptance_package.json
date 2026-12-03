@@ -1,0 +1,98 @@
+{
+ "task": "f07_final_acceptance_package",
+ "branch": "agent7/l5-historical-intraday-qualification",
+ "baseline_pr": 79,
+ "frozen_baseline": "0f583a65e846b2274ccd48b26c1181bcecf9fba0",
+ "methodologies": {
+  "t13_ledger": "t13-strict-timestamp-2.6.0",
+  "t17_candles": "t17-t13-candles-1.2.0"
+ },
+ "requirement_matrix": {
+  "F01_reproducible_t25": {
+   "status": "VERIFIED_COMPLETE",
+   "evidence": "evidence/t25_hf_chukul_txn_equivalence.json",
+   "result": "29 exact + 3 rounding = 32 dates, all_ok, hash-bound input"
+  },
+  "F02_transaction_completeness": {
+   "status": "VERIFIED_COMPLETE",
+   "evidence": "t25+t26",
+   "result": "223,244/223,244 cids covered; 96 truncated kaggle, 9 corrupt chukul, 1,785 single-source, hf complete"
+  },
+  "F03_candle_impact": {
+   "status": "VERIFIED_COMPLETE",
+   "evidence": "evidence/t30_candle_impact.json + t24",
+   "result": "zero impact proven; 16,268 conflicts preserved"
+  },
+  "F04_pit_identity": {
+   "status": "VERIFIED_COMPLETE",
+   "evidence": "t27 + ledger 2.6.0",
+   "result": "instrument-type defect found & fixed (13,140 obs restricted); injectivity proven; annotation separated from eligibility"
+  },
+  "F05_p313_handoff": {
+   "status": "READY_FOR_INDEPENDENT_REVIEW",
+   "evidence": "t28 + tests/test_t28_chronology_regression.py",
+   "result": "regression added; owner patches still required for original 2 failures"
+  },
+  "F06_intraday_consumers": {
+   "status": "PARTIAL",
+   "evidence": "t18+t23+t24",
+   "result": "agent2 INTEGRATION_PASS; scanner eval 8/10 PARTIAL; PWA rendering BLOCKED_EXTERNAL(agent9); 1m UNAVAILABLE"
+  },
+  "F07_acceptance": {
+   "status": "READY_FOR_INDEPENDENT_REVIEW",
+   "evidence": "this file"
+  }
+ },
+ "final_counts": {
+  "VERIFIED_OC": 54425,
+  "RESTRICTED_NON_EQUITY_INSTRUMENT": 13509,
+  "RESTRICTED_OC_MISMATCH": 2148,
+  "RESTRICTED_PARTIAL_COVERAGE": 766,
+  "RESTRICTED_NO_REFERENCE": 30,
+  "RESTRICTED_NO_VALID_TRANSACTIONS": 8,
+  "RESTRICTED_PAIR_INTEGRITY": 3
+ },
+ "tests": "84/84 T-suite unittest OK (incl. 3 new chronology regressions)",
+ "rejection_verification": "641/641, 0 leaks",
+ "producer_commits": {
+  "t13_ledger": "tools/t13_security_ledger.py @ HEAD",
+  "t17_candles": "tools/t17_t13_candles.py @ HEAD",
+  "t25": "tools/t25_hf_chukul_txn_equivalence.py",
+  "t26": "tools/t26_truncation_audit.py",
+  "t30": "tools/t30_candle_impact.py"
+ },
+ "consumer_commits": {
+  "agent2_smc": "336fcff47f3a0abed3f53fa0269b39cf11f5e983",
+  "agent3_gate": "cc69617d",
+  "agent5_pr72": "d80bf55b47f103b25c4444a8d3f9c05bea15266e",
+  "agent8_pr45": "298479f1"
+ },
+ "artifact_hashes": {
+  "t25_hf_chukul_txn_equivalence": "387e259d33429b60e52d681b2a200bce28f28cea354d22a435ee3db234cbf401",
+  "t26_truncation_audit": "57511f377ad2c54eb7e609b527fbf5638af3f1b56d46e91aa41f3449bb709b15",
+  "t27_pit_identity_validation": "b495f17b603b46e59c6b5c8db60ad2dcc7b4a543cee38960c1285da3899f50c3",
+  "t28_p313_failure_disposition": "ce540a19568d31c79f7cedd55a54a8adb07bcc8f9de932ff5af9ae483738bb12",
+  "t29_l5_qualification_matrix": "2616c64005273ef5b4bbb5a7636585234d298db1b30c83a9b778f6f49e13886a",
+  "t30_candle_impact": "7d8ab844d340c69ab0a8ec1b26f6ed1bd485e6fec21d90269cc0dc60930a7652",
+  "final_identity_acceptance_r85_r89": "7738210f2bbd98023fae482a8e75c309352a60d38522bbe0851d29ea200e9c78"
+ },
+ "hashes_extra": {
+  "ledger": "33ac91da963b0f52a2e90fa1d4e736db27cfc9816726eb0639f0fad8380cf528",
+  "t17_manifest": "e2214f69ac0703bf10bf4069d8fa21c981c8e3cf0dee4212919ede2be520e909",
+  "missing_tx_input": "cb08dca4475ddae7e7510d8470c3f42e3704dc5f9728e78b24d967dd1eada913"
+ },
+ "p313_disposition": "2 pre-existing failures owner-blocked; regression coverage added; assertions not weakened",
+ "pit_restrictions": "non-equity instruments restricted regardless of OC match; unresolved identities (SFCLP) preserved; retrospective identity is annotation only",
+ "blockers": {
+  "agent9_pwa": "intraday endpoint rendering not executed - BLOCKED_EXTERNAL",
+  "p313_owner_patches": "awaiting P311/P313 owners",
+  "agent11": "independent acceptance pending"
+ },
+ "admitted_records": 0,
+ "production_ai_recommendations": "DISABLED",
+ "financial": {
+  "additional_development": "$0",
+  "monthly_operating": "$0",
+  "paid_services": "NONE"
+ }
+}

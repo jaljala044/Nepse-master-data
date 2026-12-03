@@ -1,15 +1,15 @@
 {
  "task": "T13_security_ledger",
- "methodology": "t13-strict-timestamp-2.5.0",
+ "methodology": "t13-strict-timestamp-2.6.0",
  "pairs": 207,
  "ledger_rows": 70889,
  "symbol_rows": 70886,
  "pair_rows": 3,
  "decision_counts": {
-  "VERIFIED_OC": 67565,
+  "VERIFIED_OC": 54425,
+  "RESTRICTED_NON_EQUITY_INSTRUMENT": 13509,
   "RESTRICTED_OC_MISMATCH": 2148,
   "RESTRICTED_NO_REFERENCE": 30,
-  "RESTRICTED_NON_EQUITY_INSTRUMENT": 369,
   "RESTRICTED_PARTIAL_COVERAGE": 766,
   "RESTRICTED_NO_VALID_TRANSACTIONS": 8,
   "RESTRICTED_PAIR_INTEGRITY": 3

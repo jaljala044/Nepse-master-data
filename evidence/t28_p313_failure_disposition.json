@@ -28,7 +28,15 @@
  "status": "BLOCKED_EXTERNAL - awaiting owner corrective patches; assertions NOT weakened, tests NOT deleted",
  "hashes": {
   "test_file": "04cf82de2dbb86d8c3a4e1fe21b45659b8178c2134a5db1623e567e1e9cf3b46",
-  "p311_summary": "70c5c61732d62c18f726a44c4ac4b33fb8880e012e645518fe733a66c451a125"
+  "p311_summary": "70c5c61732d62c18f726a44c4ac4b33fb8880e012e645518fe733a66c451a125",
+  "regression_test": "da9cb2949141ca8897100d6ca44064f093b56f9858b861359d2c78bd8b9d14d2"
  },
- "admitted_records": 0
+ "admitted_records": 0,
+ "f05_regression_added": {
+  "file": "tests/test_t28_chronology_regression.py",
+  "tests": 3,
+  "result": "OK",
+  "proves": "classify_chukul output is never VERIFIED_CHRONOLOGY across sampled real files; REVERSE_FILE_ORDER/MIXED_ORDER are terminal restrictions; hf never verified",
+  "status": "owner-blocked original assertions unchanged; new regression supplements without weakening"
+ }
 }

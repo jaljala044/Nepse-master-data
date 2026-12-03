@@ -26,7 +26,7 @@ CLS=EV/"t05_chronology_classification_v2.csv"
 CAND=EV/"t05_oc_promotion_candidates.csv.gz"
 OUT=EV/"t13_security_eligibility_ledger.csv.gz"
 CKPT=EV/"t13_ledger_checkpoint.json"
-METHODOLOGY_VERSION="t13-strict-timestamp-2.5.0"
+METHODOLOGY_VERSION="t13-strict-timestamp-2.6.0"
 SRC_SHA={"hf":lambda d: sha(ROOT/"data/staging/hf_floorsheet"/f"{d}.csv.gz"),
          "yonepse_tail":lambda d: sha(ROOT/"data/staging/yonepse_floorsheet_tail"/f"{d}.json"),
          "mazinod13":lambda d: sha(ROOT/"data/staging/mazinod13_floorsheet"/f"{d}.csv")}
@@ -52,10 +52,14 @@ if _lc.exists():
             "status":(r.get("status") or "").strip()}
 
 def identity_for(sym):
-    """Return (security_id, instrument_type, identity_source)."""
-    if sym in SYM2ID:
-        return SYM2ID[sym],"Equity","security_directory"
+    """Return (security_id, instrument_type, identity_source).
+    listed_companies.instrumentType is authoritative for instrument class:
+    security_directory contains mutual funds/NCDs/preference shares that a
+    naive 'Equity' label would misclassify (F04)."""
     e=LCMAP.get(sym)
+    if sym in SYM2ID:
+        it=(e["instrument_type"] if e and e["instrument_type"] else "") or "Equity"
+        return SYM2ID[sym],it,"security_directory"
     if e and e["id"]:
         return e["id"],e["instrument_type"] or "","listed_companies"
     return "","","unresolved"
