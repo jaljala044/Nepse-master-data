@@ -149,6 +149,13 @@ def merge_checkpoint(idx: dict, cid: str, rec: dict, index_path: Path):
 
 
 def page_images(pdf: Path, work: Path):
+    # non-PDF payloads (single-image notice scans) -> one page
+    head = pdf.open("rb").read(8)
+    if head[:3] == b"\xff\xd8\xff" or head[:4] == b"\x89PNG":
+        ext = "jpg" if head[:3] == b"\xff\xd8\xff" else "png"
+        img = work / f"single.{ext}"
+        img.write_bytes(pdf.read_bytes())
+        return [(1, img)]
     imgs = []
     pi = run([f"{BIN}/pdfinfo", str(pdf)])
     npages = None

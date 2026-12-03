@@ -78,7 +78,11 @@ def main():
     if LEDGER.exists():
         for line in LEDGER.read_text().splitlines():
             try:
-                done.add(json.loads(line)["filePath"])
+                rec = json.loads(line)
+                # only verified payloads count as done — failed fetches
+                # are retried on resume
+                if rec.get("sha256"):
+                    done.add(rec["filePath"])
             except Exception:
                 pass
     lf = open(LEDGER, "a")
@@ -100,12 +104,27 @@ def main():
             r = client.client.get(url, timeout=120)
             rec["status"] = r.status_code
             rec["content_type"] = r.headers.get("content-type", "")
-            if r.status_code == 200 and r.content[:5] == b"%PDF-":
+            if r.status_code == 200 and r.content:
                 sha = hashlib.sha256(r.content).hexdigest()
-                name = f"{sha[:16]}.pdf"
+                head = r.content[:4]
+                if r.content[:5] == b"%PDF-":
+                    ext, kind = "pdf", "pdf"
+                elif head == b"\xff\xd8\xff\xe0" or head == b"\xff\xd8\xff\xe1":
+                    ext, kind = "jpg", "jpeg"
+                elif head == b"\x89PNG":
+                    ext, kind = "png", "png"
+                else:
+                    rec["error"] = f"status=200 unknown_magic={head!r}"
+                    lf.write(json.dumps(rec) + "\n")
+                    lf.flush()
+                    index.append(rec)
+                    time.sleep(DELAY)
+                    continue
+                name = f"{sha[:16]}.{ext}"
                 (CAPDIR / name).write_bytes(r.content)
-                rec.update({"file": f"{name}", "sha256": sha,
-                            "bytes": len(r.content)})
+                rec.update({"file": name, "sha256": sha,
+                            "bytes": len(r.content),
+                            "content_kind": kind})
             else:
                 rec["error"] = (f"status={r.status_code} "
                                 f"head={r.content[:20]!r}")
