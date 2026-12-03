@@ -1,0 +1,35 @@
+{
+ "artifact": "g12_effective_dated_security_master",
+ "generated": "2026-12-04",
+ "admitted_records": 0,
+ "rows": 1062,
+ "class_counts": {
+  "NON_EQUITY_OTHER": 614,
+  "EQUITY": 281,
+  "DEBENTURE": 87,
+  "RIGHT": 1,
+  "MUTUAL_FUND": 30,
+  "OTHER_NON_EQUITY": 42,
+  "PREFERENCE_SHARE": 7
+ },
+ "lifecycle_counts": {
+  "INACTIVE_SNAPSHOT": 3,
+  "NON_EQUITY_INSTRUMENT": 386,
+  "DELISTED_SNAPSHOT": 365,
+  "LISTED_ACTIVE_EVIDENCED": 281,
+  "SUSPENDED_SNAPSHOT": 27
+ },
+ "with_listing_date": 281,
+ "with_observed_window": 278,
+ "ticker_conflicts": [],
+ "sources": {
+  "p349_classification": "2915a8c1de8ef0428cf30919b9b3f0fb8a0b309d0d5cd09eaec7c7d6e493b90e",
+  "p349_all_statuses": "361c6df524ef917a57374cce25c7f357cc900833154f6d68dfddbb2623f04bbe",
+  "g06_resolution": "bb913a134cac797f99dc33453ef91dcccd671876cfa20d4c6d6f9ec9e0b421ca"
+ },
+ "semantics": "listing_date=official; effective_from=listing or first observed trade; effective_to empty = open (no fabricated delist); snapshot status never back-projected; non-equity excluded from equity certification scope",
+ "financial": {
+  "budget_usd": 0
+ },
+ "status": "READY_FOR_INDEPENDENT_REVIEW"
+}

@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""G13 — reassess the 8,014 factual candidates against the G12
+effective-dated security master.
+
+Eligible set = P350 7,574 + P355 440 upgraded (nonzero-dist exclusions
+removed). Lifecycle dimension upgrade rule (conservative):
+  VERIFIED_LISTED_OBSERVED iff instrument_class==EQUITY AND
+  listing_date <= trade_date AND snapshot_active_status=='A'.
+Suspension intervals remain UNVERIFIED (separate dimension, Agents 4/10).
+No promotion to fully certified; owner authorization unchanged.
+"""
+import csv
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+XW = ROOT / "evidence/p354_certification_crosswalk_2026-12-03.csv"
+P355 = ROOT / "evidence/p355_ca_window_conflict_resolution_2026-12-03.json"
+MASTER = ROOT / "evidence/g12_effective_dated_security_master_2026-12-04.csv"
+OUT = ROOT / "evidence/g13_lifecycle_reassessment_2026-12-04.json"
+
+
+def main():
+    p355 = json.loads(P355.read_text())
+    upgraded = {(r["date"], r["symbol"])
+                for r in p355["records"]
+                if r["resolution_class"] == "ZERO_DIST_NO_CA_MENTION"}
+    master = {r["symbol"]: r
+              for r in csv.DictReader(open(MASTER))}
+    rows = list(csv.DictReader(open(XW)))
+    eligible = [r for r in rows
+                if r["final_disposition"] ==
+                "FACTUALLY_ELIGIBLE_OWNER_PENDING"
+                or (r["trade_date"], r["symbol"]) in upgraded]
+    before = Counter(r["lifecycle_history"] for r in eligible)
+    after = Counter()
+    per_symbol = Counter()
+    for r in eligible:
+        m = master.get(r["symbol"])
+        ok = bool(m) and m["instrument_class"] == "EQUITY" \
+            and m["listing_date"] \
+            and m["listing_date"] <= r["trade_date"] \
+            and m["snapshot_active_status"] == "A"
+        new = "VERIFIED_LISTED_OBSERVED" if ok else "UNVERIFIED"
+        after[new] += 1
+        per_symbol[r["symbol"]] += 0 if ok else 1
+    out = {
+        "artifact": "g13_lifecycle_reassessment",
+        "generated": "2026-12-04", "admitted_records": 0,
+        "eligible_records_assessed": len(eligible),
+        "derivation": "P350 7,574 + P355 440 ZERO_DIST upgrades = 8,014",
+        "lifecycle_dimension": {
+            "before": dict(before), "after": dict(after),
+            "upgrade_rule": "EQ + official listing_date<=trade_date + "
+                            "snapshot A -> VERIFIED_LISTED_OBSERVED"},
+        "unchanged_gates": {
+            "suspension_clearance": "UNVERIFIED (agent4 ledger "
+                                    "UNVERIFIED_OCR_REVIEW; no intervals)",
+            "ca_clearance": "667 restricted unchanged (agent10 "
+                            "DECLARED_UNATTESTED only)",
+            "point_in_time": "unchanged",
+            "owner_authorization": "NOT_GRANTED",
+            "production_admission": "BLOCKED"},
+        "non_equity_or_unlisted_records": sum(after.values())
+        - after.get("VERIFIED_LISTED_OBSERVED", 0),
+        "symbols_still_unverified": sorted(
+            s for s, n in per_symbol.items() if n > 0),
+        "financial": {"budget_usd": 0},
+        "status": "READY_FOR_INDEPENDENT_REVIEW"}
+    OUT.write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps({"assessed": len(eligible),
+                      "before": dict(before), "after": dict(after)}))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

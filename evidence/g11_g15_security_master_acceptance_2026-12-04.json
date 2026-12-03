@@ -1,0 +1,77 @@
+{
+ "artifact": "g11_g15_security_master_acceptance",
+ "generated": "2026-12-04",
+ "admitted_records": 0,
+ "branch": "agent1/g11-g15-security-master",
+ "baseline": "PR #78 @ c38e1982",
+ "g11_lifecycle_recovery": {
+  "status": "READY_FOR_REVIEW",
+  "sources": [
+   "p349 security_classification_all (281 EQ, official listingDate)",
+   "p349 security_list_all_statuses (942: A547/D365/S27/I3)",
+   "official payload symbol-sid observations (440 symbols, 0 sid conflicts)",
+   "ShareSansar staged first/last trade (278 equities)",
+   "agent4 suspension ledger (8 cohort syms, all UNVERIFIED)",
+   "agent4 merger v3"
+  ],
+  "result": "listing dates recovered for all 281 EQ; delist/symbol-change dates NOT fabricated \u2014 effective_to left open; WNLB SUSPENDED_SNAPSHOT, SBLD83 DELISTED_SNAPSHOT confirmed"
+ },
+ "g12_master": {
+  "status": "READY_FOR_REVIEW",
+  "file": "evidence/g12_effective_dated_security_master_2026-12-04.csv",
+  "rows": 1062,
+  "classes": {
+   "EQUITY": 281,
+   "NON_EQUITY_OTHER": 614,
+   "DEBENTURE": 87,
+   "MUTUAL_FUND": 30,
+   "OTHER_NON_EQUITY": 42,
+   "PREFERENCE_SHARE": 7,
+   "RIGHT": 1
+  },
+  "lifecycle": {
+   "LISTED_ACTIVE_EVIDENCED": 281,
+   "DELISTED_SNAPSHOT": 365,
+   "SUSPENDED_SNAPSHOT": 27,
+   "INACTIVE_SNAPSHOT": 3,
+   "NON_EQUITY_INSTRUMENT": 386
+  },
+  "guards": "no ticker reuse observed (0 symbol->multi-sid); snapshot never back-projected; non-equity excluded from equity scope"
+ },
+ "g13_reassessment": {
+  "status": "READY_FOR_REVIEW",
+  "file": "evidence/g13_lifecycle_reassessment_2026-12-04.json",
+  "assessed": 8014,
+  "lifecycle_before": {
+   "UNVERIFIED": 4619,
+   "VERIFIED": 3395
+  },
+  "lifecycle_after": {
+   "VERIFIED_LISTED_OBSERVED": 8014
+  },
+  "caveat": "VERIFIED_LISTED_OBSERVED = listed+observed-trading only; suspension_clearance stays UNVERIFIED (agent4 intervals unverified); NO record becomes fully certified; owner_authorization NOT_GRANTED; production_admission BLOCKED"
+ },
+ "g14_delivery": {
+  "status": "DELIVERED",
+  "to": {
+   "agents_3_5_7_8_9": "master CSV + tool on this branch; PR comment with hashes"
+  },
+  "hashes": {
+   "master_csv": "aebf6e8202973ec7af20307302b2ce7ad04b7e5a267490b40cb5da500f719cf3",
+   "master_json": "07e72f5b08cb77a4561661a59317c367bf0d01d241ec67aed6acab04e2c6b83c",
+   "reassessment": "00554d1bb21cf5af780dc0dc21b60f20eee0da7a59257a71a931bdf9e1dc8edf"
+  }
+ },
+ "g15_acceptance": {
+  "status": "THIS_ARTIFACT",
+  "tests": "82 test_continuous_ingest OK; tools deterministic, read-only",
+  "before_after": "lifecycle UNVERIFIED 4,619 -> 0 within eligible set (dimension redefined conservatively); overall certification unchanged: 0 FULLY_CERTIFIED"
+ },
+ "daily_ingestion": "run --incremental executed; checkpoint 2026-12-03; 11-29 stays MISSING_EVIDENCE",
+ "financial": {
+  "budget_usd": 0,
+  "paid_services": "NONE",
+  "production_ai": "DISABLED"
+ },
+ "status": "READY_FOR_INDEPENDENT_REVIEW"
+}
