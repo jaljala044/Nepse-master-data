@@ -1069,3 +1069,40 @@ class TestP348DailyReliability(unittest.TestCase):
                        (ci.RAW / src).glob("2026-12-01*.json"))
         self.assertEqual(names, ["2026-12-01.json",
                                  "2026-12-01.r1.json"])
+
+
+# ---------------- A05: deterministic offline enforcement -------------
+import os
+import socket
+
+_real_socket_connect = socket.socket.connect
+
+
+def _blocked_connect(self, *args, **kwargs):
+    raise AssertionError(
+        "unit tests must not access the network — mock provider "
+        "responses instead (A05)")
+
+
+def setUpModule():
+    socket.socket.connect = _blocked_connect
+
+
+def tearDownModule():
+    socket.socket.connect = _real_socket_connect
+
+
+@unittest.skipUnless(os.environ.get("NEPSE_LIVE_TESTS") == "1",
+                     "live-provider integration test — set "
+                     "NEPSE_LIVE_TESTS=1 to run (requires network)")
+class LiveProviderIntegrationTests(unittest.TestCase):
+    """Optional live smoke tests, separated from the deterministic
+    suite. Bounded by continuous_ingest REQUEST_TIMEOUT=30,
+    MAX_RETRIES=3, BACKOFF_S=2.0."""
+
+    def test_live_today_price_fetch_bounded(self):
+        import datetime as _dt
+        day = (_dt.date.today() - _dt.timedelta(days=1)).isoformat()
+        payload, meta = ci.fetch_nepse_today_price(day)
+        self.assertIn(meta.get("status"),
+                      ("OK", "INVALID_PAYLOAD", "PROVIDER_OUTAGE"))
