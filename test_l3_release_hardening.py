@@ -383,3 +383,252 @@ class TestVerifiedTurnover(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestP349P350Crosswalk(unittest.TestCase):
+    """L4 T08: record-level certification crosswalk."""
+
+    def _write(self, td, name, artifact, recs):
+        p = Path(td) / name
+        p.write_text(json.dumps({"artifact": artifact,
+                                 "records": recs}))
+        return p
+
+    def _rec(self, sym="AAA", date="2026-01-05", sid="1",
+             p349_gates=None, p350_gates=None, elig=False):
+        return {"date": date, "symbol": sym, "security_id": sid,
+                "factual_gates_open": p349_gates or []}
+
+    def test_bijective_join_and_layer_separation(self):
+        import tools.p349_p350_crosswalk as cw  # noqa
+        with tempfile.TemporaryDirectory() as td:
+            r349 = [{"date": "2026-01-05", "symbol": "AAA",
+                     "security_id": "1",
+                     "factual_gates_open":
+                         ["SUSPENSION_STATUS_UNVERIFIED"]}]
+            r350 = [{"date": "2026-01-05", "symbol": "AAA",
+                     "security_id": "1",
+                     "factual_gates_open": [],
+                     "factually_eligible_pre_authorization": True,
+                     "owner_authorization": "NOT_GRANTED"}]
+            p349 = self._write(td, "p349.json",
+                               "p349_lifecycle_status_reconciliation",
+                               r349)
+            p350 = self._write(td, "p350.json",
+                               "p350_record_factual_certification",
+                               r350)
+            s = cw.build_crosswalk(p349, p350)
+            r = s["records"][0]
+            self.assertEqual(r["factual_completeness"], "COMPLETE")
+            self.assertEqual(r["mandatory_certification"],
+                             "BLOCKED_MISSING_MANDATORY_EVIDENCE")
+            self.assertEqual(r["admission"], "NOT_ADMITTED")
+            self.assertEqual(s["admitted_records"], 0)
+
+    def test_key_mismatch_aborts(self):
+        import tools.p349_p350_crosswalk as cw  # noqa
+        with tempfile.TemporaryDirectory() as td:
+            p349 = self._write(td, "p349.json",
+                               "p349_lifecycle_status_reconciliation",
+                               [{"date": "d", "symbol": "A",
+                                 "security_id": "1"}])
+            p350 = self._write(td, "p350.json",
+                               "p350_record_factual_certification",
+                               [{"date": "d", "symbol": "B",
+                                 "security_id": "1"}])
+            with self.assertRaises(SystemExit):
+                cw.build_crosswalk(p349, p350)
+
+    def test_duplicate_key_aborts(self):
+        import tools.p349_p350_crosswalk as cw  # noqa
+        with tempfile.TemporaryDirectory() as td:
+            rec = {"date": "d", "symbol": "A", "security_id": "1"}
+            p349 = self._write(td, "p349.json",
+                               "p349_lifecycle_status_reconciliation",
+                               [rec, dict(rec)])
+            p350 = self._write(td, "p350.json",
+                               "p350_record_factual_certification",
+                               [dict(rec,
+                                     factually_eligible_pre_authorization=True)])
+            with self.assertRaises(SystemExit):
+                cw.build_crosswalk(p349, p350)
+
+    def test_wrong_artifact_rejected(self):
+        import tools.p349_p350_crosswalk as cw  # noqa
+        with tempfile.TemporaryDirectory() as td:
+            p = self._write(td, "x.json", "something_else", [{}])
+            with self.assertRaises(SystemExit):
+                cw._load_records(p, "p349_lifecycle_status_reconciliation")
+
+
+class TestTurnoverCorroborationPackage(unittest.TestCase):
+    """L4 T09: versioned corroboration packaging."""
+
+    HDR = ("symbol,security_id,trade_date,agent8_source_turnover,"
+           "official_turnover,official_evidence_sha256,verdict\n")
+    SHA = "a" * 64
+
+    def _csv(self, rows):
+        return self.HDR + "".join(rows)
+
+    def _row(self, sym="AAA", sid="1", d="2026-01-05",
+             a8="10.5", off="10.5", v="EXACT_AGREE", sha=None):
+        return (f"{sym},{sid},{d},{a8},{off},{sha or self.SHA},{v}\n")
+
+    def _handoff(self, td, sha=None, exact=1):
+        p = Path(td) / "handoff.json"
+        p.write_text(json.dumps({"agent8_turnover_present_not_carried": {
+            "corroboration_csv_sha256": sha,
+            "exact_agree": exact}}))
+        return p
+
+    def _write(self, td, content):
+        p = Path(td) / "corr.csv"
+        p.write_text(content)
+        return p
+
+    def test_valid_package(self):
+        import tools.package_turnover_corroboration as pk  # noqa
+        with tempfile.TemporaryDirectory() as td:
+            csv_p = self._write(td, self._csv([self._row()]))
+            import hashlib
+            sha = hashlib.sha256(csv_p.read_bytes()).hexdigest()
+            ho = self._handoff(td, sha=sha, exact=1)
+            info = pk.validate_corroboration(csv_p, ho)
+            self.assertEqual(info["rows"], 1)
+            self.assertEqual(info["verdicts"], {"EXACT_AGREE": 1})
+
+    def test_handoff_sha_mismatch_rejected(self):
+        import tools.package_turnover_corroboration as pk  # noqa
+        with tempfile.TemporaryDirectory() as td:
+            csv_p = self._write(td, self._csv([self._row()]))
+            ho = self._handoff(td, sha="0" * 64, exact=1)
+            with self.assertRaises(SystemExit):
+                pk.validate_corroboration(csv_p, ho)
+
+    def test_duplicate_key_rejected(self):
+        import tools.package_turnover_corroboration as pk  # noqa
+        with tempfile.TemporaryDirectory() as td:
+            csv_p = self._write(td, self._csv(
+                [self._row(), self._row()]))
+            ho = self._handoff(td, sha=None, exact=2)
+            with self.assertRaises(SystemExit):
+                pk.validate_corroboration(csv_p, ho)
+
+    def test_exact_agree_violation_rejected(self):
+        import tools.package_turnover_corroboration as pk  # noqa
+        with tempfile.TemporaryDirectory() as td:
+            csv_p = self._write(td, self._csv(
+                [self._row(a8="10.5", off="11.0")]))
+            ho = self._handoff(td, sha=None, exact=1)
+            with self.assertRaises(SystemExit):
+                pk.validate_corroboration(csv_p, ho)
+
+    def test_bad_verdict_and_sha_rejected(self):
+        import tools.package_turnover_corroboration as pk  # noqa
+        with tempfile.TemporaryDirectory() as td:
+            csv_p = self._write(td, self._csv(
+                [self._row(v="MAYBE", sha="xyz")]))
+            ho = self._handoff(td, sha=None, exact=0)
+            with self.assertRaises(SystemExit):
+                pk.validate_corroboration(csv_p, ho)
+
+    def test_bundle_id_pattern_enforced(self):
+        import tools.package_turnover_corroboration as pk  # noqa
+        with tempfile.TemporaryDirectory() as td:
+            mp = Path(td) / "m.json"
+            mp.write_text(json.dumps({"kind": "staging_release_bundle"}))
+            pp = Path(td) / "p"
+            pp.mkdir()
+            with self.assertRaises(SystemExit):
+                pk.repackage(mp, pp, "certification/corroboration_x.csv",
+                             b"a,b\n1,2\n", Path(td) / "om.json",
+                             Path(td) / "op", "bad+id")
+
+
+class TestVerifiedTurnoverCertified(unittest.TestCase):
+    """L4 T11: certified-mode turnover reader hardening."""
+
+    def _sidecar(self, td, rows=None):
+        p = Path(td) / "to.csv"
+        rows = rows if rows is not None else [
+            "symbol,security_id,trade_date,turnover\n",
+            "AAA,1,2026-01-05,100.50\n"]
+        p.write_text("".join(rows))
+        return p
+
+    def _ledger(self, td, eligible=True):
+        p = Path(td) / "led.csv"
+        p.write_text("symbol,security_id,trade_date,eligible\n"
+                     f"AAA,1,2026-01-05,{'ELIGIBLE' if eligible else 'BLOCKED'}\n")
+        return p
+
+    def test_certified_requires_expected_sha(self):
+        import tools.verified_turnover as vt  # noqa
+        with tempfile.TemporaryDirectory() as td:
+            sc = self._sidecar(td)
+            with self.assertRaises(ValueError):
+                vt.VerifiedTurnover(sc, require_certified=True)
+
+    def test_certified_requires_ledger(self):
+        import tools.verified_turnover as vt  # noqa
+        import hashlib
+        with tempfile.TemporaryDirectory() as td:
+            sc = self._sidecar(td)
+            sha = hashlib.sha256(sc.read_bytes()).hexdigest()
+            with self.assertRaises(ValueError):
+                vt.VerifiedTurnover(sc, sha, require_certified=True)
+
+    def test_certified_verified_lookup(self):
+        import tools.verified_turnover as vt  # noqa
+        import hashlib
+        with tempfile.TemporaryDirectory() as td:
+            sc = self._sidecar(td)
+            led = self._ledger(td)
+            vt_ = vt.VerifiedTurnover(
+                sc, hashlib.sha256(sc.read_bytes()).hexdigest(),
+                vt.eligible_keys_from_ledger(led),
+                require_certified=True)
+            self.assertEqual(str(vt_.get("AAA", "1", "2026-01-05")),
+                             "100.50")
+
+    def test_noneligible_excluded_not_zeroed(self):
+        import tools.verified_turnover as vt  # noqa
+        import hashlib
+        with tempfile.TemporaryDirectory() as td:
+            sc = self._sidecar(td)
+            led = self._ledger(td, eligible=False)
+            vt_ = vt.VerifiedTurnover(
+                sc, hashlib.sha256(sc.read_bytes()).hexdigest(),
+                vt.eligible_keys_from_ledger(led))
+            self.assertIsNone(vt_.get("AAA", "1", "2026-01-05"))
+            self.assertEqual(vt_.rows, 0)
+
+    def test_invalid_session_date_rejected(self):
+        import tools.verified_turnover as vt  # noqa
+        with tempfile.TemporaryDirectory() as td:
+            sc = self._sidecar(td, [
+                "symbol,security_id,trade_date,turnover\n",
+                "AAA,1,2026-02-30,100\n"])
+            with self.assertRaises(ValueError):
+                vt.VerifiedTurnover(sc)
+
+    def test_ledger_sha_mismatch_rejected(self):
+        import tools.verified_turnover as vt  # noqa
+        with tempfile.TemporaryDirectory() as td:
+            led = self._ledger(td)
+            with self.assertRaises(ValueError):
+                vt.eligible_keys_from_ledger(led, "0" * 64)
+
+    def test_altered_sidecar_rejected_certified(self):
+        import tools.verified_turnover as vt  # noqa
+        import hashlib
+        with tempfile.TemporaryDirectory() as td:
+            sc = self._sidecar(td)
+            led = self._ledger(td)
+            good = hashlib.sha256(sc.read_bytes()).hexdigest()
+            sc.write_text(sc.read_text() + "BBB,2,2026-01-05,5\n")
+            with self.assertRaises(ValueError):
+                vt.VerifiedTurnover(
+                    sc, good, vt.eligible_keys_from_ledger(led),
+                    require_certified=True)

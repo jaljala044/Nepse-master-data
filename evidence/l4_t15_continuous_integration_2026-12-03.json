@@ -1,0 +1,56 @@
+{
+ "artifact": "l4_t15_continuous_integration_2026-12-03",
+ "admitted_records": 0,
+ "pipeline_stages": {
+  "acquisition_validation_reconciliation_certification": {
+   "real_data": "agent1/p353-p360-final-data-certification @31831643 (P353-P360: crosswalk, CA resolution +440, lifecycle/suspension pkg, turnover reconciliation, release candidate, acceptance) \u2014 research-only, admitted=0",
+   "corrections": "agent10/l5-production-consumer-qualification @0fd0d7b0 ledger v5 1,489 PROPOSED_REPAIR_PENDING_RELEASE_GATE (T10 validated)"
+  },
+  "canonical_release": {
+   "producer": "md-agent8-release agent8/l4-canonical-release-integration \u2014 cmd_certify evidence-driven dims (L2), bundle_contract/1 (L3+T09 corroboration contract)",
+   "synthetic_positive": "eligible=1 certified bundle staging_bundle_rel-2026-01-05a_2026-01-05f (real pipeline, no manual flags)"
+  },
+  "authenticated_test_gate": {
+   "consumer": "canonical_history_consumer.py @23c1b9bf \u2014 ADMITTED_FOR_RESEARCH, gate_approval_authenticated=true, 16/16 payload sha256 verified (T09)"
+  },
+  "database_import": {
+   "consumer": "staging_release_refresh.py @f014989c \u2014 IMPORTED+ACTIVATED, VERIFY-OK, IDEMPOTENT, tamper REJECT (T09/T14)"
+  },
+  "indicators_backtesting_scanner_api_pwa": {
+   "agent6": "market-intelligence-integration @3cc0fe53 \u2014 turnover sidecar + P341 corroboration consumed, 100% join match",
+   "scanner_api": "agent8/l4-release-status-panel @98b96bfb PR#565 \u2014 GET /v1/research/release-status live-verified vs real artifacts",
+   "pwa": "release-status.js panel renders actual API values; browser execution pending Agent-9/11 (no browser env here)",
+   "backtesting": "no certified-history backtest consumer run \u2014 production AI DISABLED; research-only"
+  },
+  "rollback": "executed B->A restore + verify-db OK (T14)"
+ },
+ "real_vs_synthetic": "real research data pipeline stages run by owning agents (heads above); synthetic positive-path certification isolated in rehearsal bundles; admitted_records=0 everywhere",
+ "agent_successor_heads_2026-12-03": {
+  "md_repo": {
+   "agent1": "31831643 p353-p360",
+   "agent3": "140eea51 p171",
+   "agent4": "e1f0ba61",
+   "agent5": "d80bf55b",
+   "agent6": "3cc0fe53",
+   "agent7": "0f583a65 l5",
+   "agent10": "0fd0d7b0 l5",
+   "agent11": "653e7126 l5-a7-qa",
+   "agent8": "this branch"
+  },
+  "scanner_repo": {
+   "agent2": "84d49ec4",
+   "agent3": "c2695417 l5",
+   "agent6": "37e51933",
+   "agent9": "66e70d70 l3-final-app-qual",
+   "agent11": "f86dada1 l5-ops"
+  }
+ },
+ "point_in_time": "PIT cutoff enforced in certified-history consumer (decision_cutoff required; decided_after_cutoff rejected \u2014 executed T09)",
+ "unauthorized_real_admission": "none \u2014 all real records BLOCKED/NOT_ADMITTED",
+ "financial": {
+  "development_usd": 0,
+  "operating_usd": 0,
+  "paid_services": "NONE",
+  "production_ai": "DISABLED"
+ }
+}

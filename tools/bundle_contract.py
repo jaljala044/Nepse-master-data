@@ -55,6 +55,14 @@ CERT_LEDGER_REQUIRED = ["symbol", "security_id", "trade_date",
                         "eligible"]
 TURNOVER_REQUIRED = ["symbol", "security_id", "trade_date",
                      "turnover"]
+# L4/T09 — versioned corroboration artifact contract
+# (nepse-turnover-corroboration/1): dual-source turnover agreement rows.
+CORROBORATION_REQUIRED = ["symbol", "security_id", "trade_date",
+                          "agent8_source_turnover",
+                          "official_turnover",
+                          "official_evidence_sha256", "verdict"]
+CORROBORATION_VERDICTS = {"EXACT_AGREE", "MISMATCH",
+                          "OFFICIAL_ROW_MISSING"}
 DATASET_FILES = {
     "datasets/floorsheet/floorsheet.csv":
         ["trade_date", "symbol", "security_id"],
@@ -210,6 +218,48 @@ def validate_bundle(manifest_path, payload_dir) -> dict:
                         errors.append(
                             f"cert_ledger_bad_eligible:{rel}")
                         break
+            elif rel.startswith("certification/corroboration") and \
+                    rel.endswith(".csv"):
+                # nepse-turnover-corroboration/1
+                missing = [c for c in CORROBORATION_REQUIRED
+                           if c not in cols]
+                if missing:
+                    errors.append(
+                        f"corroboration_missing_columns:{rel}:{missing}")
+                seen = set()
+                for r in data:
+                    k = (r.get("symbol"), r.get("security_id"),
+                         r.get("trade_date"))
+                    if k in seen:
+                        errors.append(
+                            f"corroboration_duplicate_key:{rel}:{k}")
+                        break
+                    seen.add(k)
+                    v = str(r.get("verdict", "")).strip()
+                    if v not in CORROBORATION_VERDICTS:
+                        errors.append(
+                            f"corroboration_bad_verdict:{rel}:{v}")
+                        break
+                    esha = str(r.get("official_evidence_sha256",
+                                     "")).strip()
+                    if not re.fullmatch(r"[0-9a-f]{64}", esha):
+                        errors.append(
+                            f"corroboration_bad_evidence_sha:{rel}:{k}")
+                        break
+                    a8, off = (_dec(r.get("agent8_source_turnover")),
+                               _dec(r.get("official_turnover")))
+                    if v == "EXACT_AGREE":
+                        if a8 is None or off is None or a8 != off:
+                            errors.append(
+                                f"corroboration_exact_agree_violation:"
+                                f"{rel}:{k}")
+                            break
+                    elif v == "MISMATCH":
+                        if a8 is None or off is None or a8 == off:
+                            errors.append(
+                                f"corroboration_mismatch_violation:"
+                                f"{rel}:{k}")
+                            break
             elif "turnover" in rel and rel.endswith(".csv"):
                 missing = [c for c in TURNOVER_REQUIRED
                            if c not in cols]
