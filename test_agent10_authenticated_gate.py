@@ -94,11 +94,18 @@ class GateEnv:
         assert p.returncode == 0, p.stderr + p.stdout
         return self.keys / "keyring.json", self.keys / "synthetic-owner.key"
 
+    @staticmethod
+    def _future_expiry():
+        return (datetime.now(timezone.utc) + timedelta(days=1)
+                ).isoformat()
+
     def sign_gate(self, ring, key, extra=()):
+        # A77+: --expires-at is mandatory and must be future-dated
         return _run(SIGN, "sign-gate", "--root", self.root,
                     "--key-file", key, "--keyring", ring,
                     "--reviewer", "synthetic-reviewer",
-                    "--rationale", "synthetic regression test", *extra)
+                    "--rationale", "synthetic regression test",
+                    "--expires-at", self._future_expiry(), *extra)
 
     def apply(self, ring=None):
         args = [GATE, "apply", "--root", self.root, "--stamp",
@@ -200,10 +207,40 @@ class AuthenticatedGateTests(unittest.TestCase):
     def test_expired_approval(self):
         self.env.request()
         ring, key = self.env.keygen()
-        past = (datetime.now(timezone.utc) - timedelta(hours=1)
-                ).isoformat()
-        p = self.env.sign_gate(ring, key, ["--expires-at", past])
-        self.assertEqual(p.returncode, 0, p.stderr)
+        # A77+ CLI refuses past expiry at sign time; craft the expired
+        # envelope directly with the synthetic key to test the VERIFIER
+        req = json.loads(sorted(
+            self.env.ev.glob("release_gate_request_*.json"))[-1]
+            .read_text())
+        payload = {
+            "decision": "APPROVED",
+            "request_sha256": req["tier_report_sha256"],
+            "methodology_version": "release_gate.v1",
+            "reviewer": "synthetic-reviewer",
+            "decided_at": (datetime.now(timezone.utc)
+                           - timedelta(hours=2)).isoformat(),
+            "rationale": "expired synthetic approval",
+            "expires_at": (datetime.now(timezone.utc)
+                           - timedelta(hours=1)).isoformat(),
+        }
+        sys.path.insert(0, str(VENDOR))
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "p154", VENDOR / "p154_capture_attestation.py")
+        p154 = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(p154)
+        key_bytes = bytes.fromhex(key.read_text().strip())
+        import hashlib as _hl
+        kid = "k_" + _hl.sha256(key_bytes).hexdigest()[:16]
+        self.env.approval_path().write_text(json.dumps({
+            "kind": "release_gate_approval",
+            "attestation": {
+                "attestation_version": "p166.v1",
+                "signer_key_id": kid,
+                "payload": payload,
+                "signature": p154.sign(payload, key_bytes),
+            },
+        }) + "\n")
         out = json.loads(self.env.apply(ring).stdout)
         self.assertEqual(out["admitted"], 0)
         self.assertIn("approval_expired", out["errors"])
@@ -276,6 +313,7 @@ class AuthenticatedGateTests(unittest.TestCase):
                     "--key-file", key, "--keyring", ring,
                     "--reviewer", "synthetic-reviewer",
                     "--rationale", "synthetic record approval",
+                    "--expires-at", GateEnv._future_expiry(),
                     "--record-sha256", rsha,
                     "--evidence-sha256", esha,
                     "--request-sha256", req_sha)

@@ -291,12 +291,15 @@ python3 tools/release_gate.py request --root . --stamp 2026-11-29 \
 
 ## ROUND 4 ADDENDUM — 2026-12-03 (branch agent10/final-authenticated-correction-integration)
 
-### T01 — authenticated admission verifier (Agent 8 PR #62 @ ce766ce1)
+### T01 — authenticated admission verifier (Agent 8 PR #62 successor
+`7291ce41` on `agent8/first-authenticated-release-readiness`, A77–A87)
 
 Vendored byte-identical verifier snapshot: `tests/vendor_agent8_ce766ce1/tools/`
-(release_gate, operator_sign, p150/p154/p156/p166). Upstream defect found:
-`operator_sign.py keygen` crashes when `--scope` omitted (`None.split`) —
-worked around in tests, reported for Agent 8.
+(release_gate, operator_sign, p150/p154/p156/p166) — refreshed to
+`7291ce41` (hardened signing: mandatory future `--expires-at`,
+keyring-bound key ids, APPROVE/REJECT/DEFER decision records).
+Upstream defect persists: `keygen` crashes when `--scope` omitted
+(`None.split`) — worked around in tests, reported for Agent 8.
 
 `test_agent10_authenticated_gate.py` — **12/12 PASS**, all mandatory cases
 executed against the real verifier with synthetic keys only:
@@ -306,7 +309,7 @@ executed against the real verifier with synthetic keys only:
 | missing approval | `approval_unreadable`, admitted=0 |
 | pending/plaintext APPROVED | `unsigned_approval_not_accepted` |
 | forged signature | `invalid_signature` |
-| expired (`--expires-at` past) | `approval_expired` |
+| expired (hand-signed past `expires_at`; A77+ CLI refuses at sign time) | `approval_expired` |
 | revoked (payload sha in revocations file) | `approval_revoked` |
 | out-of-scope signer key | `sign-gate` refuses before writing |
 | missing keyring | `operator_keyring_absent` |
@@ -316,12 +319,13 @@ executed against the real verifier with synthetic keys only:
 | valid synthetic per-record approvals | admitted=3, all RELEASED |
 
 **Legacy-keys proof:** `canonical_release.py build` against the real repo
-(@ ce766ce1) rejects the legacy 213,051-key admission chain:
+(@ `7291ce41`) rejects the legacy 213,051-key admission chain:
 `approval_attestation_unsupported, decision_not_approved,
 approval_request_mismatch, decided_at_invalid, missing_reviewer` →
 `ok:false`. Unauthorized legacy keys cannot influence canonical
 corrections. Rehearsal (synthetic end-to-end) all steps PASS —
-`evidence/agent10_canonical_rehearsal_ce766ce1_2026-12-03.json`.
+`evidence/agent10_canonical_rehearsal_7291ce41_2026-12-03.json`
+(earlier `..._ce766ce1_...` rehearsal also PASS).
 
 ### T02 — missing original values (66)
 
