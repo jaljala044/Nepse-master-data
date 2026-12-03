@@ -1,0 +1,227 @@
+{
+ "artifact": "p_agent4_ocr_capability_assessment",
+ "generated": "2026-12-03",
+ "agent": 4,
+ "task": "T01",
+ "budget": {
+  "additional_dev_usd": 0,
+  "monthly_usd": 0,
+  "paid_services": "NONE"
+ },
+ "environment": {
+  "host": "macOS 12.7.6 x86_64, python3.15, no Homebrew, no node",
+  "tools": [
+   {
+    "name": "tesseract",
+    "version": "5.3.4",
+    "source": "Homebrew core bottle (ghcr.io/homebrew/core/tesseract@5.3.4) extracted to /tmp/ocrroot2",
+    "license": "Apache-2.0"
+   },
+   {
+    "name": "tessdata_best eng/hin/nep",
+    "version": "best snapshot 2026-12-03",
+    "source": "github.com/tesseract-ocr/tessdata_best",
+    "license": "Apache-2.0"
+   },
+   {
+    "name": "poppler",
+    "version": "26.08.0",
+    "source": "Homebrew bottle",
+    "license": "GPL-2.0 (local CLI use only, not redistributed)"
+   },
+   {
+    "name": "leptonica/freetype/fontconfig/pango et al.",
+    "source": "Homebrew bottles",
+    "license": "BSD-2/MIT-style per-component"
+   },
+   {
+    "name": "macOS Vision OCR",
+    "langs": [
+     "en-US",
+     "fr-FR",
+     "it-IT",
+     "de-DE",
+     "es-ES",
+     "pt-BR",
+     "zh-Hans",
+     "zh-Hant"
+    ],
+    "note": "NO Nepali/Devanagari — unusable for primary corpus",
+    "license": "Apple system framework"
+   },
+   {
+    "name": "PDFKit renderer",
+    "source": "native macOS framework via tools/pdfkit_render.swift",
+    "license": "Apple system framework"
+   },
+   {
+    "name": "Pillow",
+    "version": "13.0.0",
+    "license": "MIT-CMU"
+   },
+   {
+    "name": "fontTools",
+    "version": "4.69.1",
+    "license": "MIT"
+   }
+  ],
+  "unavailable": [
+   "pypdfium2 (no cp315 wheel)",
+   "onnxruntime/rapidocr (no cp315 wheel)",
+   "tesseract nep/hin system packages (none installed; resolved via bottles)",
+   "OpenCV (no cp315 wheel)"
+  ]
+ },
+ "pipeline": "PDF -> pdfimages -j embedded scans (when 1:1 page mapping) else pdftoppm -r200 PNG -> tesseract 5.3.4 -l nep+eng --psm 4 TSV -> reconstructed text + mean confidence",
+ "twenty_page_test": [
+  {
+   "page_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/55655/page-001.txt",
+   "category": "nepali_notice",
+   "chars": 1074,
+   "mean_conf": 88.246,
+   "sample": "नेट \\ न्‌: १२९६/०६७/०६८ | वोमी लघुवित्त वित्तीय संस्था लिमिटेड | Womi Laghubitta Bittiya Sanstha Ltd. | केन्द्रीय कार्यालय: बन"
+  },
+  {
+   "page_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/55680/page-001.txt",
+   "category": "nepali_notice",
+   "chars": 1121,
+   "mean_conf": 83.344,
+   "sample": "ey सूर्योदय वोमी लघुवित्त वित्तीय संस्था लिमिटेड | Shy Suryodaya Womi Laghubitta Bittiya Sanstha Limited | er | Laghubits' | 2 ("
+  },
+  {
+   "page_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/57555/page-003.txt",
+   "category": "regulatory_letter",
+   "chars": 1772,
+   "mean_conf": 90.884,
+   "sample": "नेपाल सरकार | उद्योग, वाणिज्य तथा आपूर्ति मन्त्रालय | कम्पनी रजिष्ट्रारको कार्यालय |   | पत्रसंख्या:- ७९/८० | मिति : २०७९-०९-२१ | चल"
+  },
+  {
+   "page_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/56523/page-002.txt",
+   "category": "regulatory_letter",
+   "chars": 2141,
+   "mean_conf": 88.254,
+   "sample": "i | केन्द्रीय कार्यालय | हि बालुवाटार, काठमाडौं | ५ फोन : ४४११४०७ | (एक्सचेन्ज : ४४१९८०४,-:५ ७ | ४४१०२०१-:४१०१५८ - ४११२५० |   | छ | फ्"
+  },
+  {
+   "page_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/59822/page-001.txt",
+   "category": "press_release",
+   "chars": 2012,
+   "mean_conf": 91.351,
+   "sample": "सगरमाथा |     | इन्स्योरेन्स कं. लि. Ny | Sagarmatha ViP | INSURANCE COMPANY LTD. ORTH SHOT | ‘A JOINT VENTURE WITH CEYLINCO INSUR"
+  },
+  {
+   "page_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/59818/page-001.txt",
+   "category": "press_release",
+   "chars": 1932,
+   "mean_conf": 93.267,
+   "sample": "LUMBINI GENERAL INSURANCE COMPANY LTD | Head Office: PO Box No. 23100, Gyaneshwor, Kathmandu, Nepal, Toll Free No. 1660 01"
+  },
+  {
+   "page_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/64392/page-001.txt",
+   "category": "merger_agreement",
+   "chars": 929,
+   "mean_conf": 86.543,
+   "sample": "Pe NS SNe REE Ee यान नया ला |   | लक्मा db TCS | Laxmi Bank Limited | \"KA\" Class Institution Licensed by Nepal Rastra Bank | मिति "
+  },
+  {
+   "page_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/64393/page-001.txt",
+   "category": "merger_agreement",
+   "chars": 1140,
+   "mean_conf": 87.118,
+   "sample": "सन्राइज बैंक लिमिठेड | SUNRISE BANK LIMITED | Class \"A\" Institution Licensed by Nepal Rastra Bank |   |   | 9.9. एसआरबिएल/सिईओ/ ८ "
+  },
+  {
+   "page_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/61048/page-001.txt",
+   "category": "joint_operation_notice",
+   "chars": 1903,
+   "mean_conf": 88.275,
+   "sample": "All| इन्स्योरेन्स क लि. = | Sagarmatha | 20७० COMPANY LTD. V | =] |   | A JOINT VENTURE WITH CEYLINCO INSURANCE PLC, SRI LANKA | च"
+  },
+  {
+   "page_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/66346/page-002.txt",
+   "category": "joint_operation_notice",
+   "chars": 3055,
+   "mean_conf": 83.327,
+   "sample": "साधला लघुवित वित्तीय संस्था लिमिटेड र सबैको लघुविति वित्तीय संस्था लिमिटेड एक | आपसमा गामिए पछि सम्पदा लघुवित्त वित्तीरा स"
+  },
+  {
+   "page_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/65892/page-001.txt",
+   "category": "low_quality_scan",
+   "chars": 1665,
+   "mean_conf": 84.323,
+   "sample": "Fee लघुवित्त वित्तीय संस्था लिमिटेड | लिपाल राष्ट्र बैंकबाट, Go प्राप्त राष्ट्रिय स्तरको वित्तीय संस्या) | ART |   | Tw 20ColSY | "
+  },
+  {
+   "page_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/62170/page-001.txt",
+   "category": "merger_agreement",
+   "chars": 1227,
+   "mean_conf": 87.96,
+   "sample": "अजोड ड्न्स्योरेन्स लिमिटेड | AJOD Insurance Limited | EF कट्मको FEAT |   |   | च.न.:- २356 /०७९ सम | मिति:-- 2082192199 | श्री नेपाल स"
+  },
+  {
+   "page_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/64670/page-001.txt",
+   "category": "mou_notice",
+   "chars": 1735,
+   "mean_conf": 87.119,
+   "sample": "Laghubitta Kisan Bittiya Sanstha Ltd. | किसान लघुतित वित्तीय संस्था लिमिटेड | (नेपाल राष्ट्र बैंकबाट \"घ” वर्गको इजाजतपत्रप्र"
+  },
+  {
+   "page_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/59721/page-001.txt",
+   "category": "agm_merger",
+   "chars": 1115,
+   "mean_conf": 85.836,
+   "sample": "INSURANCE |   | DELIVERING PROMISES | पत्र संख्या: 0७९।८० TA. २९५१ | मिति: २०७९।०९।२९ | श्री नेपाल धितोपत्र विनिमय बजार लिमिटेड,"
+  },
+  {
+   "page_file": "evidence/captures/p_agent4_ocr_738_2026-12-03/p158-4a4328f4fd8c4211/page-001.txt",
+   "category": "annual_report_cover",
+   "chars": 58,
+   "mean_conf": 75.662,
+   "sample": "- कृषि विकास बैंक लि. | वि Agricultural Development Bank / | N"
+  },
+  {
+   "page_file": "evidence/captures/p_agent4_ocr_738_2026-12-03/p158-4a4328f4fd8c4211/page-005.txt",
+   "category": "annual_report_body",
+   "chars": 258,
+   "mean_conf": 42.063,
+   "sample": "बाकल्लक WTR | छा तत | पाल inne wwe |   | कृषि विकास बैंक लिमिटेड | ETE |     |   | fou चराले 2h | FRE |       | pe | ४ | | | हा हौ” aE बा गौ फन पमा "
+  },
+  {
+   "page_file": "evidence/captures/p_agent4_ocr_738_2026-12-03/p158-4a4328f4fd8c4211/page-010.txt",
+   "category": "annual_report_table_or_graph",
+   "chars": 20,
+   "mean_conf": 43.604,
+   "sample": "हाता ॥0 ITD J | [1 | छु!"
+  },
+  {
+   "page_file": "evidence/captures/p_agent4_ocr_738_2026-12-03/p158-4a4328f4fd8c4211/page-020.txt",
+   "category": "annual_report_body",
+   "chars": 1781,
+   "mean_conf": 35.862,
+   "sample": "छ me be बा Bs rT | wa ww fered SS we nie | बायन्तिक En aiWTam aration दिउला cows उल्यानन त व्यक्ाापिचता wd ma बाज थि | TEETH, "
+  },
+  {
+   "page_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/64777/page-001.txt",
+   "category": "merger_agreement",
+   "chars": 1883,
+   "mean_conf": 89.26,
+   "sample": "(2) साधना लघुवित्त वित्तीय संस्था लि. |कडन १९२७%४/०७४/०७४ | लेराबैंक/हइृपा/घ/ ४९/०७४/०७' | {z=} SADHANA LAGHUBITTA BITTIYA S"
+  },
+  {
+   "page_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/64916/page-001.txt",
+   "category": "final_approval",
+   "chars": 929,
+   "mean_conf": 78.902,
+   "sample": "बेरुडे बघुविच विचीय संस्था लितिटिङ | : ९ Quer राष्ट्र बैकबाट घ वुर्गकी par प्राप्त राष्ट्रिय स्तरको तिलिय संस्था) | पस: ०८०/"
+  }
+ ],
+ "findings": {
+  "clean_notices": "USABLE — merger/regulatory notices at 200dpi score mean_conf 83-93; Devanagari text, English, numerals and BS dates recovered accurately (verified: NIB-Mega swap 1:0.10, Sag-Lumbini GI 100:80, LBL-SRBL 1:1, dates 2079-09-21 / 2079-11-29 / 2081-06-20)",
+  "low_quality_scans": "PARTIAL — 955x886 JPEG notice still usable (conf 84) but noisy",
+  "dense_financial_reports": "MARGINAL — annual-report body pages at 200dpi score conf 35-44 with garbled Devanagari; 300dpi+nep-only and binarization did not improve; per-page confidence flags unusable pages",
+  "custom_font_pdfs": "UNSUPPORTED — original corrupted captures render blank in both poppler and PDFKit; resolved instead by re-acquisition of clean bytes",
+  "devanagari_numerals": "MOSTLY CORRECT — २०८१ etc. recovered; isolated misreads occur ('0951910' for a date) — human review required",
+  "ocr_is_not_evidence": "all OCR output UNVERIFIED; admission requires human/exchange verification"
+ },
+ "admitted_records": 0
+}

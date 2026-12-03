@@ -1,0 +1,1477 @@
+{
+ "artifact": "p_agent4_merger_human_review_package_v2",
+ "generated": "2026-12-03",
+ "agent": 4,
+ "supersedes": "p_agent4_merger_human_review_package_2026-12-02.json",
+ "note": "All 39 docs re-acquired clean (UTF-8 corruption in prior captures resolved via endpoint re-fetch) and OCR'd with tesseract nep+eng. Facts are UNVERIFIED_OCR_REVIEW candidates.",
+ "admitted_records": 0,
+ "documents": [
+  {
+   "news_id": 66346,
+   "document_title": "Joint Operation and Transaction Close [SDLBSL] ",
+   "matched_predecessors": [
+    "SDLBSL"
+   ],
+   "symbol_field": "SMPDA",
+   "published": "2024-07-08T11:04:45.85",
+   "prior_pdf_sha256": "07ce2d49074cf7bff198cf0b3b7965251a4dbc7d7ccb2bda34fb72a5c640673b",
+   "recovered_file": null,
+   "recovered_sha256": "a68d4f71da0bab758bb7312002664647fcd9a16653ee8e0cd0e6a28f384bda85",
+   "ocr": {
+    "pages": 2,
+    "mean_conf": 85.0
+   },
+   "key_fact_kinds": {
+    "merger_agreement": 7,
+    "regulatory_approval": 3,
+    "effective_date": 6,
+    "joint_operation": 2
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [
+    {
+     "kind": "joint_operation",
+     "page": 2,
+     "line": 17,
+     "text": "देखि एकीकृत कारोबार शुभारम्भ गरिने ब्यहोरा समस्त ग्राहक सदस्य, शेयरधनी, नियमनकारी निकाय तथा सम्बन्धित"
+    },
+    {
+     "kind": "joint_operation",
+     "page": 2,
+     "line": 22,
+     "text": "साथै, २०८१ साल आषाढ २० गतेदेखि दुबै संस्थाको एकीकृत कारोबार शुरु गरिने भएको हुँदा Data Migration"
+    }
+   ],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 66316,
+   "document_title": "Institution's name after merger. [SDLBSL] ",
+   "matched_predecessors": [
+    "SDLBSL"
+   ],
+   "symbol_field": "SMPDA",
+   "published": "2024-06-28T18:23:14.857",
+   "prior_pdf_sha256": "156c192bcddf3d16ac54c90479cbda18e7700e27939a35772adf06dea708d55b",
+   "recovered_file": null,
+   "recovered_sha256": "b2694bff69e0294eb25a1e229af83b8825ce12a318c5975a93f6b546e03f98d7",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 87.7
+   },
+   "key_fact_kinds": {
+    "merger_agreement": 3,
+    "regulatory_approval": 1
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 66249,
+   "document_title": "Final Approval Of Merger [SDLBSL] ",
+   "matched_predecessors": [
+    "SDLBSL"
+   ],
+   "symbol_field": "SMPDA",
+   "published": "2024-06-13T09:17:24.17",
+   "prior_pdf_sha256": "4dbb1782660288d8b74a34dcfd940235af1044ed04ddf57f2b72d245e1881523",
+   "recovered_file": null,
+   "recovered_sha256": "c0b8a790bad43dcaf35bff699e7c7b9994f19b92a013371d70a22bdee8a8c5a5",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 85.8
+   },
+   "key_fact_kinds": {
+    "regulatory_approval": 2,
+    "merger_agreement": 2
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 66101,
+   "document_title": "Information about Final Merger Agreement [SDLBSL] ",
+   "matched_predecessors": [
+    "SDLBSL"
+   ],
+   "symbol_field": "SMPDA",
+   "published": "2024-04-25T10:02:09.86",
+   "prior_pdf_sha256": "66f33091c8b0acc544ddb4ce9ad40347caee9888be9082b773df351fc1026833",
+   "recovered_file": null,
+   "recovered_sha256": "b2cab44dc6268a8c2c19a1fa54c085971f32a5fcbb5ec84aabb775c85d2a9154",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 87.3
+   },
+   "key_fact_kinds": {
+    "merger_agreement": 2,
+    "effective_date": 1
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 66007,
+   "document_title": "Merger Final MOU with Jalpa MF [KLBSL] ",
+   "matched_predecessors": [
+    "KLBSL"
+   ],
+   "symbol_field": "MATRI",
+   "published": "2024-04-02T09:50:09.373",
+   "prior_pdf_sha256": "0b7283467f8738c41631ff7e8fbe27a003452c8c60bc53d24a4a9e1c51eb2bd5",
+   "recovered_file": null,
+   "recovered_sha256": "8ca56cd7235f46bd7f7c3e9b1f0c63ecaf1190f8846bd7e0cb484a8c747465c7",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 81.2
+   },
+   "key_fact_kinds": {
+    "merger_agreement": 2
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 65937,
+   "document_title": "Appointment Of Board Of Director after merger. [NLBBL] ",
+   "matched_predecessors": [
+    "NLBBL"
+   ],
+   "symbol_field": "NMLBBL",
+   "published": "2024-03-15T14:18:19.863",
+   "prior_pdf_sha256": "6c1e706127629634dc26028565f6e656a1025ba8e42a6bb246cc3d5b2e3daa64",
+   "recovered_file": null,
+   "recovered_sha256": "67d55307fd61d2b8d3d0306bd451c10d7a805f7c2ff6b7d4fa76e5a248de12f6",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 82.4
+   },
+   "key_fact_kinds": {
+    "effective_date": 3
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 65938,
+   "document_title": "Appointment OF CEO After Merger. [NLBBL] ",
+   "matched_predecessors": [
+    "NLBBL"
+   ],
+   "symbol_field": "NMLBBL",
+   "published": "2024-03-15T14:19:14.493",
+   "prior_pdf_sha256": "328f1b98de08d970966b93b980d56638deededfc0aec9833863bdc757502b87e",
+   "recovered_file": null,
+   "recovered_sha256": "f11cb8cf0db4ad7b9aee8cea00fd466248c1e2e8d53e3f89594d8f9b1369e03b",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 87.0
+   },
+   "key_fact_kinds": {
+    "effective_date": 3
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 65939,
+   "document_title": "Appointment Of Company Secretary After Merge [NLBBL] ",
+   "matched_predecessors": [
+    "NLBBL"
+   ],
+   "symbol_field": "NMLBBL",
+   "published": "2024-03-15T14:20:32.457",
+   "prior_pdf_sha256": "b3979bb8a9d086e9566e3f21580330318a369a47993a420a993d60b7bd05ccf1",
+   "recovered_file": null,
+   "recovered_sha256": "6d1e2170aa7aa5c9f831a62b94531c6ea40a55261746b0433b9e9350939d1930",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 85.8
+   },
+   "key_fact_kinds": {
+    "effective_date": 3
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 65892,
+   "document_title": "Notice of Integration Transaction of Nerude and Mirmire   Mirmire  [NLBBL] ",
+   "matched_predecessors": [
+    "NLBBL"
+   ],
+   "symbol_field": "NMLBBL",
+   "published": "2024-03-06T10:36:08.773",
+   "prior_pdf_sha256": "cc5adb3a109e25b99d2f7e63d565e48fb12bd8632825a6d239d7b5cbc8143987",
+   "recovered_file": null,
+   "recovered_sha256": "e21d7e655c74248b81f2cb81488f82d0abba095c1548ff4b4d656fe25baf8749",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 84.3
+   },
+   "key_fact_kinds": {
+    "merger_agreement": 2,
+    "effective_date": 4,
+    "regulatory_approval": 1,
+    "book_closure": 1
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [
+    {
+     "kind": "book_closure",
+     "page": 1,
+     "line": 21,
+     "text": "सूचीकरण नभए सम्मको लागि शेयर दर्ता किताब, कारीवार बन्द गरिदिनुहन निर्णय अनुसार अनुरोध छ । साथै"
+    }
+   ],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 65892,
+   "document_title": "Notice of Integration Transaction of Nerude and Mirmire   Mirmire  [NLBBL] ",
+   "matched_predecessors": [
+    "NLBBL"
+   ],
+   "symbol_field": "NMLBBL",
+   "published": "2024-03-06T10:36:08.773",
+   "prior_pdf_sha256": "63afd62547983be5acd830357f418874f33e7a57d1f0fed0f43aa20bb5e22de8",
+   "recovered_file": null,
+   "recovered_sha256": "e21d7e655c74248b81f2cb81488f82d0abba095c1548ff4b4d656fe25baf8749",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 84.3
+   },
+   "key_fact_kinds": {
+    "merger_agreement": 2,
+    "effective_date": 4,
+    "regulatory_approval": 1,
+    "book_closure": 1
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [
+    {
+     "kind": "book_closure",
+     "page": 1,
+     "line": 21,
+     "text": "सूचीकरण नभए सम्मको लागि शेयर दर्ता किताब, कारीवार बन्द गरिदिनुहन निर्णय अनुसार अनुरोध छ । साथै"
+    }
+   ],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 64916,
+   "document_title": "Final approval of Merger [NLBBL] ",
+   "matched_predecessors": [
+    "NLBBL"
+   ],
+   "symbol_field": "NMLBBL",
+   "published": "2023-10-29T15:41:38.62",
+   "prior_pdf_sha256": "2906afadc1c30d1440628a35ef31af378516717f22eeb967b06dba6885c1886f",
+   "recovered_file": null,
+   "recovered_sha256": "102565e06c51b999285339fe8669077b9e17ce7e08e70953aa6a6c2f0aece067",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 78.9
+   },
+   "key_fact_kinds": {
+    "regulatory_approval": 2
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 64777,
+   "document_title": "MOU agreement between Sadhana MFI and Sabaiko MFI for Merger [SDLBSL] ",
+   "matched_predecessors": [
+    "SDLBSL"
+   ],
+   "symbol_field": "SMPDA",
+   "published": "2023-09-03T08:13:56.853",
+   "prior_pdf_sha256": "047d7c6513abed990baa07b8414ba5486010edf502ab998b51a40f5c3e257809",
+   "recovered_file": null,
+   "recovered_sha256": "855f98b923ac2f522b00c359a6706fa4bf964e4910714fef8fa7ec8856105584",
+   "ocr": {
+    "pages": 2,
+    "mean_conf": 81.5
+   },
+   "key_fact_kinds": {
+    "merger_agreement": 3,
+    "suspension": 2,
+    "effective_date": 1
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [
+    {
+     "kind": "suspension",
+     "page": 1,
+     "line": 14,
+     "text": "शेयरधनीहरुको शेयर कारोवार रोक्का राख्ने सम्बन्धमा । \\"
+    },
+    {
+     "kind": "suspension",
+     "page": 1,
+     "line": 23,
+     "text": "आधारभुत शेयरधनीहरुको शेयर कारोवार रोक्का राख्ने ब्यवस्था गरिदिनु हुन समेत अनुरोध गर्दछु |"
+    }
+   ],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 64670,
+   "document_title": "Regarding Merger MOU  [KLBSL] ",
+   "matched_predecessors": [
+    "KLBSL"
+   ],
+   "symbol_field": "MATRI",
+   "published": "2023-07-26T10:24:42.673",
+   "prior_pdf_sha256": "9d9dc07fc4a32510d3eb9ea9b8b6866fad1781d792e9b36221169af74afc9714",
+   "recovered_file": null,
+   "recovered_sha256": "a6315b418bdf12139c08acf47b680ee5000a1d88bfa2ef1f640275b42878a76e",
+   "ocr": {
+    "pages": 2,
+    "mean_conf": 88.8
+   },
+   "key_fact_kinds": {
+    "merger_agreement": 3,
+    "effective_date": 1,
+    "suspension": 1
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [
+    {
+     "kind": "suspension",
+     "page": 1,
+     "line": 23,
+     "text": "कारोबार रोक्का राख्ने व्यवस्था गरिदिनुहुन समेत अनुरोध गर्दछु ।"
+    }
+   ],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 64628,
+   "document_title": "Regarding Merger [PLI] ",
+   "matched_predecessors": [
+    "PLI"
+   ],
+   "symbol_field": "PMLI",
+   "published": "2023-07-13T10:35:02.457",
+   "prior_pdf_sha256": "8f2c5be8ec84ddd8c9be75a21dde003d584bf0e22e583c4fe082465308124f1d",
+   "recovered_file": null,
+   "recovered_sha256": "f6af7895e2aaa7940706cf13169b4cce1e3c0c37cd1be866e937b8b53ce14c73",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 85.6
+   },
+   "key_fact_kinds": {
+    "suspension": 2,
+    "merger_agreement": 2,
+    "effective_date": 1
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [
+    {
+     "kind": "suspension",
+     "page": 1,
+     "line": 7,
+     "text": "विषय : शेयर कारोवार रोक्का गरिदीने सम्बन्धमा |"
+    },
+    {
+     "kind": "suspension",
+     "page": 1,
+     "line": 14,
+     "text": "निर्देशिका, २०७९” को व्यवस्था बमोजिम शेयर कारोवार रोक्का गरिदिनुहुन अनुरोध गर्दछौँ |"
+    }
+   ],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 64617,
+   "document_title": "Joint Operation of SRBL & LBL [SRBL] ",
+   "matched_predecessors": [
+    "LBL"
+   ],
+   "symbol_field": "SRBL",
+   "published": "2023-07-11T16:49:27.263",
+   "prior_pdf_sha256": "bf99077f8a5a435d5295dde9e12a3d424c8a3c039db7f39b3a36ccde30b4a7d0",
+   "recovered_file": null,
+   "recovered_sha256": "063f8f328fccd3b6bd54176c73a4bb5c722ae7d10dd3cc42ee35cef96a65ebe2",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 90.4
+   },
+   "key_fact_kinds": {
+    "merger_agreement": 1
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 64614,
+   "document_title": "Joint Operation of LBL and SRBL [LBL] ",
+   "matched_predecessors": [
+    "LBL"
+   ],
+   "symbol_field": "LSL",
+   "published": "2023-07-11T11:37:08.52",
+   "prior_pdf_sha256": "66c83deffa6333842a07b4a8debbb2f98505ba82b48cbfb9769bcff5b6335b24",
+   "recovered_file": null,
+   "recovered_sha256": "9b7c4b99e8c7e061008d4395d3a032f65fc2390048f7da5cc2699913c6f05a7d",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 84.4
+   },
+   "key_fact_kinds": {
+    "joint_operation": 2,
+    "merger_agreement": 1,
+    "regulatory_approval": 1
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [
+    {
+     "kind": "joint_operation",
+     "page": 1,
+     "line": 8,
+     "text": "विषय : कम्पनी गाभिई संयुक्त कारोबार सञ्चालन गर्ने बारे ।"
+    },
+    {
+     "kind": "joint_operation",
+     "page": 1,
+     "line": 13,
+     "text": "लिमिटेड गाभिई लक्ष्मी सन्राइज बैंक लिमिटेडको नामबाट मिति २०८०/०३/२९ बाट संयुक्त कारोबार सञ्चालन"
+    }
+   ],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 64398,
+   "document_title": "Information about Joint Operation [UIC] ",
+   "matched_predecessors": [
+    "UIC"
+   ],
+   "symbol_field": "UAIL",
+   "published": "2023-05-24T15:14:38.627",
+   "prior_pdf_sha256": "a6865143194a49f758522ecc7dcf87cd7193b8f6ac62b7e4e2f3d4b702a20742",
+   "recovered_file": null,
+   "recovered_sha256": "8c48c580e11476ac9ccaee3c9413a2b41dd309a2c7f49cfc126e2c0ef2989592",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 86.3
+   },
+   "key_fact_kinds": {
+    "regulatory_approval": 1,
+    "effective_date": 2,
+    "merger_agreement": 1,
+    "joint_operation": 1,
+    "suspension": 1
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [
+    {
+     "kind": "joint_operation",
+     "page": 1,
+     "line": 21,
+     "text": "यनाइटेड अजोड इन्स्योरेन्स लि. बाट एकीकृत कारोबार संचालन गरिने व्यहोरा अनुरोध गर्दछौं । साथै"
+    }
+   ],
+   "suspension_candidates": [
+    {
+     "kind": "suspension",
+     "page": 1,
+     "line": 22,
+     "text": "श्री यूनाइटेड इन्स्योरेन्स कं (नेपाल) लि. र श्री अजोड इन्स्योरेन्स लिमिटेडको शेयर कारोबार रोक्का राखि"
+    }
+   ],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 64393,
+   "document_title": "SRBL & LBL FINAL MERGER AGREEMENT (SOA) [SRBL] ",
+   "matched_predecessors": [
+    "LBL"
+   ],
+   "symbol_field": "SRBL",
+   "published": "2023-05-23T17:26:48.767",
+   "prior_pdf_sha256": "1b5d5be132e8339ea358d7076468157b7031867a253bd74c69662759e03cc03a",
+   "recovered_file": null,
+   "recovered_sha256": "af3102ac5595b4efe47a3709735eead3c2cb52d36df9f746e0368dd410b020d8",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 87.1
+   },
+   "key_fact_kinds": {
+    "merger_agreement": 2,
+    "swap_ratio": 1,
+    "effective_date": 1,
+    "joint_operation": 1
+   },
+   "ratio_candidates": [
+    {
+     "kind": "swap_ratio",
+     "page": 1,
+     "line": 15,
+     "text": "बमोजिम यस बैंक र लक्ष्मी बैंक लिमिटेड बिच १:१ को शेयर स्वाप अनुपातमा गाभ्ने/ गाभिने"
+    }
+   ],
+   "joint_operation_candidates": [
+    {
+     "kind": "joint_operation",
+     "page": 1,
+     "line": 19,
+     "text": "कार्यालयको स्वीकृति प्राप्त भए पछि संयुक्त कारोबार शुरु गरिने व्यहोरा पनि जानकारीको निमित्त"
+    }
+   ],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 64392,
+   "document_title": "LBL SRBL Merger MOA [LBL] ",
+   "matched_predecessors": [
+    "LBL"
+   ],
+   "symbol_field": "LSL",
+   "published": "2023-05-23T10:49:00.377",
+   "prior_pdf_sha256": "1ae3c166bb631ab6e291d116b60b45185e0817a9b97edbfa77b6c2bfd277743d",
+   "recovered_file": null,
+   "recovered_sha256": "bfa634e762d775f983be08ee176527acf52ad95f44737ff2e89363acce3925c4",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 86.5
+   },
+   "key_fact_kinds": {
+    "merger_agreement": 1,
+    "swap_ratio": 1,
+    "effective_date": 1,
+    "joint_operation": 1
+   },
+   "ratio_candidates": [
+    {
+     "kind": "swap_ratio",
+     "page": 1,
+     "line": 14,
+     "text": "यस बैंक र श्री सन्राइज बैंक लिमिटेडबीच १:१ को शेयर स्वाप अनुपातमा गाभ्ने/गाभिने सम्बन्धी अन्तिम"
+    }
+   ],
+   "joint_operation_candidates": [
+    {
+     "kind": "joint_operation",
+     "page": 1,
+     "line": 17,
+     "text": "स्वीकृति प्राप्त भएपछि संयुक्त कारोबार शुरु गरिनेछ |"
+    }
+   ],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 64335,
+   "document_title": "Approval for Merger from Special General Meeting  [UIC] ",
+   "matched_predecessors": [
+    "UIC"
+   ],
+   "symbol_field": "UAIL",
+   "published": "2023-05-08T16:12:45.53",
+   "prior_pdf_sha256": "f70e31485da8b0f9548798402ccf8e1e36775b57e196eb08bba0eea70c1f17c1",
+   "recovered_file": null,
+   "recovered_sha256": "5a8a100fe496603379a425f8b289ed60f3a5c0a8d80429f21d5366356c8bf94f",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 87.5
+   },
+   "key_fact_kinds": {
+    "merger_agreement": 2,
+    "effective_date": 1
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 64320,
+   "document_title": "Information of Joint Operation (Merger) [PLIC] ",
+   "matched_predecessors": [
+    "PLI",
+    "PLIC"
+   ],
+   "symbol_field": "HLI",
+   "published": "2023-05-05T18:01:48.223",
+   "prior_pdf_sha256": "6ab46fd4436ced7ca081b24ed230c50049700337bd65dcc7c90e3580aaa78898",
+   "recovered_file": null,
+   "recovered_sha256": "f5d340b63783966dd650617d449396d55d7a9a0f2fd86ae012a08b8b0f05a9ad",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 89.5
+   },
+   "key_fact_kinds": {
+    "effective_date": 6,
+    "merger_agreement": 3,
+    "regulatory_approval": 1
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 62170,
+   "document_title": "Merger with UIC [AIL] ",
+   "matched_predecessors": [
+    "UIC"
+   ],
+   "symbol_field": "AIL",
+   "published": "2023-04-02T12:30:12.52",
+   "prior_pdf_sha256": "3e79b667628fa8173193163e3c1bf97c2ad56ca4113c811b4613c16ab5739c3a",
+   "recovered_file": null,
+   "recovered_sha256": "a9dddde5bbbb5b57b578a4b93cf58697738b0db21560ed24247815c07964c3de",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 88.0
+   },
+   "key_fact_kinds": {
+    "effective_date": 3,
+    "merger_agreement": 1
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 62166,
+   "document_title": "Information about Final Merger Agreement [NLBBL] ",
+   "matched_predecessors": [
+    "NLBBL"
+   ],
+   "symbol_field": "NMLBBL",
+   "published": "2023-04-02T10:41:33.82",
+   "prior_pdf_sha256": "b5e360ede1e8d332660404af61ce5531aa5f6c815114c7d86c9653f9c4d0b434",
+   "recovered_file": null,
+   "recovered_sha256": "9387e8e8d7335ec21e4b7394885a2068392b07a6fb70facd51bc053e9be975a2",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 84.5
+   },
+   "key_fact_kinds": {
+    "merger_agreement": 2
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 62157,
+   "document_title": "Information about Final Merger Agreement  [UIC] ",
+   "matched_predecessors": [
+    "UIC"
+   ],
+   "symbol_field": "UAIL",
+   "published": "2023-04-02T09:19:55.647",
+   "prior_pdf_sha256": "943a16bcb2aa9225fb41f666aed0b8bc58a6b8df0848a051eb3721bdae2da1cf",
+   "recovered_file": null,
+   "recovered_sha256": "7fb9fc9b483593235f7ca183a7d390ce31456b999b253b76bb1e270d643106d9",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 86.1
+   },
+   "key_fact_kinds": {
+    "merger_agreement": 2,
+    "effective_date": 1
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 61116,
+   "document_title": "Joint Operation Through Same Software [SIC] ",
+   "matched_predecessors": [
+    "SIC"
+   ],
+   "symbol_field": "SALICO",
+   "published": "2023-03-23T13:19:47.39",
+   "prior_pdf_sha256": "f6b5bf5a8b86bfb3fb5eb8ab670451661d487bac554416bf54e7695d4868809d",
+   "recovered_file": null,
+   "recovered_sha256": "ac6e65669ae19a31b210780eb19a4d3ef609f62f39d45e309e3830a8fa19c17c",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 90.3
+   },
+   "key_fact_kinds": {
+    "merger_agreement": 2,
+    "regulatory_approval": 1
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 61048,
+   "document_title": "due to Commencement of Joint Operation between  Sagarmatha Insurance Co. Ltd and Lumbini General Insurance Co. Ltd  [SIC] ",
+   "matched_predecessors": [
+    "SIC"
+   ],
+   "symbol_field": "SALICO",
+   "published": "2023-03-12T10:07:04.167",
+   "prior_pdf_sha256": "4e1d31dfd9e0e4a4f1665d803b841c6e3044f40e019673edd006db3592655ed9",
+   "recovered_file": null,
+   "recovered_sha256": "82c67cd400df90957003dec51b32436a54557a4e0ee719350ce92f24bd2fce96",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 88.3
+   },
+   "key_fact_kinds": {
+    "suspension": 1,
+    "merger_agreement": 4,
+    "regulatory_approval": 3,
+    "effective_date": 2
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [
+    {
+     "kind": "suspension",
+     "page": 1,
+     "line": 11,
+     "text": "बिषय : शेयर कारोवार रोक्का राख्ने सम्वन्धमा ।"
+    }
+   ],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 59822,
+   "document_title": "Press Release about Final Merger Agreement between SIC & LGIL [SIC] ",
+   "matched_predecessors": [
+    "SIC"
+   ],
+   "symbol_field": "SALICO",
+   "published": "2023-02-01T09:44:38.55",
+   "prior_pdf_sha256": "92d802ec5bfe2e93a8507c1aad93a7e2b27d993f771f6d71bde322500dfbdd75",
+   "recovered_file": null,
+   "recovered_sha256": "f1dbe709d218577265917f6ff0589f5ee04d833e6d4a44f40dd17e66c1c59903",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 91.4
+   },
+   "key_fact_kinds": {
+    "merger_agreement": 3,
+    "swap_ratio": 2
+   },
+   "ratio_candidates": [
+    {
+     "kind": "swap_ratio",
+     "page": 1,
+     "line": 17,
+     "text": "शेयर आदान प्रदान अनुपात (Swap Ratio) क्रमश १०० : ८० कायम रहनेछ |"
+    },
+    {
+     "kind": "swap_ratio",
+     "page": 1,
+     "line": 19,
+     "text": "Swap Ratio गणना गरी मर्जर पश्चात कायम हुने कम्पनीको चुक्ता पुजी रु.२,६२,२६,३८,१९५/- रहनेछ |"
+    }
+   ],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 59818,
+   "document_title": "Press Release about Final Merger Agreement between LGIL & SIC [LGIL] ",
+   "matched_predecessors": [
+    "SIC"
+   ],
+   "symbol_field": "LGIL",
+   "published": "2023-01-31T16:34:56.33",
+   "prior_pdf_sha256": "18bb8bb76df6e699ae2be95f6b48ea78c8081e64c88160fc8d46b7cc7e6b2c5d",
+   "recovered_file": null,
+   "recovered_sha256": "a690a5164f11480050db39da8f412b15a910bc006e384aa493e7a392316bcf45",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 93.3
+   },
+   "key_fact_kinds": {
+    "effective_date": 1,
+    "merger_agreement": 3,
+    "swap_ratio": 2
+   },
+   "ratio_candidates": [
+    {
+     "kind": "swap_ratio",
+     "page": 1,
+     "line": 26,
+     "text": "लि. र लुम्बिनी जनरल इन्स्योरेन्स कम्पनी लि. को शेयर आदान प्रदान अनुपात (Swap Ratio)"
+    },
+    {
+     "kind": "swap_ratio",
+     "page": 1,
+     "line": 30,
+     "text": "वितरण पश्चात Swap Ratio गणना गरी मर्जर पश्चात कायम हुने कम्पनीको चुक्ता पूँजी"
+    }
+   ],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 59721,
+   "document_title": "AGM approved merger  with Siddhartha Insurance  [PIC] ",
+   "matched_predecessors": [
+    "PIC"
+   ],
+   "symbol_field": "SPIL",
+   "published": "2023-01-17T13:49:47.133",
+   "prior_pdf_sha256": "e3dd55f8488344a29bbd77fc348ae07b5fa0106d43757a26d17a8c63b2f68abf",
+   "recovered_file": null,
+   "recovered_sha256": "f86541e66aba51678b2ee8d5b7bc1711384f4f080624631a5133cd8c15350bfb",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 85.8
+   },
+   "key_fact_kinds": {
+    "effective_date": 1,
+    "merger_agreement": 1
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 58595,
+   "document_title": "Merger MOU [LBL] ",
+   "matched_predecessors": [
+    "LBL"
+   ],
+   "symbol_field": "LSL",
+   "published": "2023-01-10T10:37:24.97",
+   "prior_pdf_sha256": "151adeca34621eadc1518a8920bb77351cba5da5f0f00d2a065b84d12bad6f3e",
+   "recovered_file": null,
+   "recovered_sha256": "a2ada37494fad32bd893bdb7b1fc143ed7e0f0ad39db1469ae7fbf53fd5a22af",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 88.2
+   },
+   "key_fact_kinds": {
+    "merger_agreement": 2
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 58574,
+   "document_title": "NIBL-Mega Joint Operation Notice [NIB] ",
+   "matched_predecessors": [
+    "NIB"
+   ],
+   "symbol_field": "NIMB",
+   "published": "2023-01-08T10:33:19.647",
+   "prior_pdf_sha256": "569ca8902d9ee9f9a9967f0f7de9cd11090813b73dfef53da999013a1a85c6c0",
+   "recovered_file": null,
+   "recovered_sha256": "e4d208c8f5789613ec2fe0f7c3178a203300630e98baab43e7d7af4a5292b4a3",
+   "ocr": {
+    "pages": 3,
+    "mean_conf": 90.6
+   },
+   "key_fact_kinds": {
+    "joint_operation": 1,
+    "effective_date": 18,
+    "merger_agreement": 10
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [
+    {
+     "kind": "joint_operation",
+     "page": 1,
+     "line": 14,
+     "text": "नेपाल इन्भेष्टमेण्ट मेगा बैंक लि.को नामबाट मिति २०७९/०९/२७ गते देखि एकीकृत कारोबार थालनी"
+    }
+   ],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 57555,
+   "document_title": "Approval from OCR for NIBL and Mega merger [NIB] ",
+   "matched_predecessors": [
+    "NIB"
+   ],
+   "symbol_field": "NIMB",
+   "published": "2023-01-06T09:46:15.187",
+   "prior_pdf_sha256": "3edc62b623955dad6239db51f8c6d2df63d1611d69f209c16819c59983ab6a71",
+   "recovered_file": null,
+   "recovered_sha256": "321fbf5e65a88a85d05ba1493db4821a087e5fd7f447d7a4b89a56682c10d7c4",
+   "ocr": {
+    "pages": 7,
+    "mean_conf": 88.0
+   },
+   "key_fact_kinds": {
+    "merger_agreement": 4,
+    "regulatory_approval": 6,
+    "effective_date": 1
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 56538,
+   "document_title": "SEBON Final Approval NIBL-Mega Merger [NIB] ",
+   "matched_predecessors": [
+    "NIB"
+   ],
+   "symbol_field": "NIMB",
+   "published": "2023-01-03T15:25:33.253",
+   "prior_pdf_sha256": "695f2235d4e48fe6612367567af4ddeda06e498c20cd7c5c5c15dd7e35ba39a4",
+   "recovered_file": null,
+   "recovered_sha256": "65f70d22dcffd7f62e4731f3f02d4055b794f3fae210a3989c478a7bd19b6275",
+   "ocr": {
+    "pages": 2,
+    "mean_conf": 86.9
+   },
+   "key_fact_kinds": {
+    "regulatory_approval": 5,
+    "merger_agreement": 3
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 56523,
+   "document_title": "NIBL-Mega merger final approval from NRB [NIB] ",
+   "matched_predecessors": [
+    "NIB"
+   ],
+   "symbol_field": "NIMB",
+   "published": "2023-01-02T09:44:31.923",
+   "prior_pdf_sha256": "b9fbaddeb696f63f0f67503381948e1da4597246cc116a8ad946e4e19d409b3f",
+   "recovered_file": null,
+   "recovered_sha256": "788eae525be447f1168aa2e0f89b1bdbf79841880174276e0a01f739e170f2b6",
+   "ocr": {
+    "pages": 4,
+    "mean_conf": 88.0
+   },
+   "key_fact_kinds": {
+    "merger_agreement": 22,
+    "regulatory_approval": 5,
+    "swap_ratio": 3,
+    "joint_operation": 3
+   },
+   "ratio_candidates": [
+    {
+     "kind": "swap_ratio",
+     "page": 2,
+     "line": 31,
+     "text": "बैंक लिमिटेड र मेगा बैंक नेपाल लिमिटेडको कायम हुने शेयर स्वाप अनुपात १:०.१० अनुसार"
+    },
+    {
+     "kind": "swap_ratio",
+     "page": 2,
+     "line": 34,
+     "text": "गाभिएर कायम हुने शेयरको सूचीकरण गर्नुपर्नेछ | शेयर स्वाप अनुपातको आधारमा तय हुने"
+    },
+    {
+     "kind": "swap_ratio",
+     "page": 3,
+     "line": 27,
+     "text": "(5) गाभ्ने/गाभिने (मर्जर) क्रममा दुवै संस्थाबीच निर्धारित शेयर स्वाप अनुपात अनुसार पुँजी"
+    }
+   ],
+   "joint_operation_candidates": [
+    {
+     "kind": "joint_operation",
+     "page": 3,
+     "line": 16,
+     "text": "(३) एक आपसमा गाभ्ने/गाभिने सम्बन्धी स्वीकृति प्राप्त भएपछि दुबै संस्थाले एकीकृत कारोबार"
+    },
+    {
+     "kind": "joint_operation",
+     "page": 3,
+     "line": 21,
+     "text": "गाभिएर एकीकृत रूपमा वित्तीय कारोबार शुरु गरिसक्नु पर्नेछ | सो अवधिभित्र गाभ्ने / गाभिने"
+    },
+    {
+     "kind": "joint_operation",
+     "page": 3,
+     "line": 32,
+     "text": "J संस्थाको इजाजतपत्रमा आवश्यक संशोधन गर्नुपर्ने भएकोले एकीकृत कारोबार गर्नुपूर्व दुवै"
+    }
+   ],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 56477,
+   "document_title": "Information regarding merger MOU  [NLBBL] ",
+   "matched_predecessors": [
+    "NLBBL"
+   ],
+   "symbol_field": "NMLBBL",
+   "published": "2022-12-27T09:22:42.527",
+   "prior_pdf_sha256": "9580a838d60bcec2acb279500815f6b556269bc54ff5582dc0fbe46f1949672e",
+   "recovered_file": null,
+   "recovered_sha256": "44def80ce3c74491457bb571514a73435dd761b4fe280f634daedc601bbbddb9",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 76.5
+   },
+   "key_fact_kinds": {
+    "merger_agreement": 2,
+    "effective_date": 1
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 55682,
+   "document_title": "Appointment of CEO & DCEO-(WOMI)",
+   "matched_predecessors": [
+    "WOMI"
+   ],
+   "symbol_field": "SWMF",
+   "published": "2022-04-03T11:06:52.853",
+   "prior_pdf_sha256": "fd563aa77128ad5524b2115c8ed197e1754a924dfe107a9f983308c74d23857b",
+   "recovered_file": null,
+   "recovered_sha256": "e9e67d4d1c13fd9297eb224797679842adb89b60feb83639cb6bb55ebf7734e8",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 85.9
+   },
+   "key_fact_kinds": {
+    "merger_agreement": 1
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 55681,
+   "document_title": "Appointment of Chairman & Director-(WOMI)",
+   "matched_predecessors": [
+    "WOMI"
+   ],
+   "symbol_field": "SWMF",
+   "published": "2022-04-03T11:05:19.307",
+   "prior_pdf_sha256": "a36fe0ab2cebbf5270f677b1d7befa02c9e7a6ed724db87a985692678ec081ed",
+   "recovered_file": null,
+   "recovered_sha256": "3e1c1c52fe0f4b1b4024b3191afc2f8565a07979920273f08dac1eeb5b162b0d",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 87.3
+   },
+   "key_fact_kinds": {
+    "merger_agreement": 1,
+    "effective_date": 2
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 55680,
+   "document_title": "Joint Transaction in the name of Suryodaya WOMI Laghubitta-(WOMI)",
+   "matched_predecessors": [
+    "WOMI"
+   ],
+   "symbol_field": "SWMF",
+   "published": "2022-04-03T10:44:33.313",
+   "prior_pdf_sha256": "e8b5c31af9a6ee17940723e411c95158f3f2dda53c8b90a8525f8a15e9c35702",
+   "recovered_file": null,
+   "recovered_sha256": "c75bb581f2f3fbdf07713999940cfbeefbd2bf245fa86b7e4f29116109f1537f",
+   "ocr": {
+    "pages": 1,
+    "mean_conf": 83.3
+   },
+   "key_fact_kinds": {
+    "merger_agreement": 1,
+    "effective_date": 2
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  },
+  {
+   "news_id": 55655,
+   "document_title": "Unified Transaction after Merger with Suryodaya Laghubitta-(WOMI)",
+   "matched_predecessors": [
+    "WOMI"
+   ],
+   "symbol_field": "SWMF",
+   "published": "2022-03-20T11:11:03.097",
+   "prior_pdf_sha256": "8940400665983cac8017e4bf107fb60ecb940c3b4fe4681a08b3e3d53c6626ad",
+   "recovered_file": null,
+   "recovered_sha256": "63e8fc4c5c508f21c2c892421a3acbe2771e580a30bc0a85f6e85d7b91a4a747",
+   "ocr": {
+    "pages": 2,
+    "mean_conf": 85.7
+   },
+   "key_fact_kinds": {
+    "merger_agreement": 4,
+    "effective_date": 5,
+    "joint_operation": 1,
+    "regulatory_approval": 1
+   },
+   "ratio_candidates": [],
+   "joint_operation_candidates": [
+    {
+     "kind": "joint_operation",
+     "page": 2,
+     "line": 15,
+     "text": "एकीकृत वित्तीय कारोबार सञ्चालन हुने भएक"
+    }
+   ],
+   "suspension_candidates": [],
+   "book_closure_candidates": [],
+   "remaining_questions": [
+    "merger ratio",
+    "effective/ex date",
+    "predecessor->successor identity mapping",
+    "consideration/share conversion terms"
+   ],
+   "review_status": "OCR_COMPLETE_UNVERIFIED — text recovered; candidates need human verification against page images",
+   "admitted_records": 0
+  }
+ ]
+}
