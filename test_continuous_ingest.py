@@ -628,3 +628,173 @@ class TestH80H83SecurityAcceptance(unittest.TestCase):
         self.assertTrue(any(".r1.json" in f for f in files))
         # both revisions verify
         self.assertEqual(ci.verify_stored(), [])
+
+
+class TestH85H91ReconciliationSecurity(unittest.TestCase):
+    """P335 adversarial cases A-J."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.old = (ci.STG, ci.RAW, ci.CAND)
+        ci.STG = Path(self.tmp.name) / "staging"
+        ci.RAW = ci.STG / "raw"; ci.CAND = ci.STG / "candidates"
+
+    def tearDown(self):
+        ci.STG, ci.RAW, ci.CAND = self.old
+        self.tmp.cleanup()
+
+    # A. two official rows, same security+session, different values
+    def test_a_conflicting_official_rows_quarantined(self):
+        rows, fl = ci.normalize_records(
+            "nepse_official_today_price",
+            [row("AAA", c=105), row("AAA", c=106)], "2026-12-01")
+        self.assertEqual(len(rows), 2)
+        self.assertTrue(all(r["trading_status"] == "QUARANTINED"
+                            for r in rows))
+        self.assertTrue(all("CONFLICTING_DUPLICATE_QUARANTINED" in
+                            r["flags"] for r in rows))
+        self.assertEqual(fl["CONFLICTING_DUPLICATE"], 1)
+
+    # B. identical duplicates counted once
+    def test_b_identical_duplicates_counted_once(self):
+        rows, fl = ci.normalize_records(
+            "nepse_official_today_price",
+            [row("AAA"), row("AAA"), row("AAA")], "2026-12-01")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(fl["IDENTICAL_DUPLICATE"], 2)
+
+    # C. impossible OHLC geometry rejected
+    def test_c_impossible_geometry_quarantined(self):
+        for bad in (row("AAA", o=200, h=110, l=90, c=105),
+                    row("BBB", h=80, l=90, c=85),
+                    row("CCC", o=-5, h=110, l=90, c=105)):
+            rows, _ = ci.normalize_records(
+                "nepse_official_today_price", [bad], "2026-12-01")
+            self.assertEqual(rows[0]["trading_status"], "QUARANTINED")
+
+    # D. malformed / conflicting / invalid chukul transactions are
+    #    dispositioned before aggregation
+    def test_d_tape_txn_dispositions(self):
+        cols = ["stockId", "qty", "rate", "amount", "contractId",
+                "time", "buyer", "seller"]
+        good = ["100", 10, 100, 1000, "C1", "t1", "b1", "s1"]
+        conflict = ["100", 10, 100, 1000, "C2", "t2", "bX", "s1"]
+        conflict2 = ["100", 10, 100, 1000, "C2", "t2", "bY", "s1"]
+        bad_arith = ["100", 10, 100, 1001, "C3", "t3", "b", "s"]
+        malformed = ["100", 10]  # too short
+        payload = {"columns": cols, "transactions":
+                   [good, conflict, conflict2, bad_arith, malformed]}
+        recs, stats = ci.aggregate_floorsheet_tape(payload, "2026-12-01")
+        self.assertEqual(stats["MALFORMED_ROW"], 1)
+        self.assertEqual(stats["CONFLICTING_DUPLICATE"], 2)
+        self.assertEqual(stats["INVALID_TXN_ARITHMETIC"], 1)
+        self.assertEqual(stats["ACCEPTED"], 1)
+        self.assertTrue(stats["disposition_reconciled"])
+        self.assertEqual(stats["input_transactions"], 5)
+        self.assertEqual(len(recs), 1)
+        self.assertEqual(recs[0]["volume"], "10")
+
+    # E. source business date differing from requested session rejected
+    def test_e_business_date_mismatch_quarantined(self):
+        r = row("AAA")
+        r["businessDate"] = "2026-11-30"
+        rows, fl = ci.normalize_records(
+            "nepse_official_today_price", [r], "2026-12-01")
+        self.assertIn("SOURCE_DATE_MISMATCH", rows[0]["flags"])
+        self.assertEqual(rows[0]["trading_status"], "QUARANTINED")
+        self.assertEqual(fl["SOURCE_DATE_MISMATCH"], 1)
+
+    # F. relocated archive: portable execution, no hardcoded paths
+    def test_f_relocated_staging_verifies(self):
+        p, _, _ = ci.store_raw("src", "2026-12-01", b'{"a":1}', {})
+        moved = Path(self.tmp.name) / "moved_staging"
+        ci.STG.rename(moved)
+        ci.STG = moved
+        ci.RAW = moved / "raw"
+        ci.CAND = moved / "candidates"
+        self.assertEqual(ci.verify_stored(), [])
+        self.assertTrue(all(not r["file"].startswith("/")
+                            for r in
+                            [json.loads(l) for l in
+                             (moved / "manifest.jsonl")
+                             .read_text().splitlines()]))
+
+    # G. manifest entry for existing file outside enumerated pattern
+    def test_g_manifest_outside_pattern_fully_verified(self):
+        deep = ci.RAW / "src" / "deep"
+        deep.mkdir(parents=True)
+        f = deep / "note.json"
+        f.write_bytes(b'{"note":1}')
+        import hashlib
+        dg = hashlib.sha256(f.read_bytes()).hexdigest()
+        with open(ci.STG / "manifest.jsonl", "a") as fh:
+            fh.write(json.dumps({
+                "source": "src", "date": "2026-12-01",
+                "file": f"raw/src/deep/note.json", "sha256": dg,
+                "bytes": f.stat().st_size, "status": "OK"}) + "\n")
+        self.assertEqual(ci.verify_stored(), [])
+        f.write_bytes(b'{"note":2}')  # tamper
+        probs = ci.verify_stored()
+        self.assertTrue(any(p.get("error") == "sha256_mismatch"
+                            for p in probs))
+
+    # H. manifest+payload replaced: pinned digest detects change
+    def test_h_pinned_manifest_digest_detects_replacement(self):
+        ci.store_raw("src", "2026-12-01", b'{"a":1}', {})
+        pin = ci.manifest_file_sha256()
+        self.assertIsNotNone(pin)
+        # attacker replaces payload AND manifest consistently
+        p = ci.RAW / "src" / "2026-12-01.json"
+        p.write_bytes(b'{"a":999}')
+        import hashlib
+        new_sha = hashlib.sha256(p.read_bytes()).hexdigest()
+        lines = []
+        for l in (ci.STG / "manifest.jsonl").read_text().splitlines():
+            r = json.loads(l)
+            if r.get("file", "").endswith("2026-12-01.json"):
+                r["sha256"] = new_sha
+                r["bytes"] = p.stat().st_size
+            lines.append(json.dumps(r))
+        (ci.STG / "manifest.jsonl").write_text("\n".join(lines) + "\n")
+        self.assertEqual(ci.verify_stored(), [])  # internally consistent
+        self.assertNotEqual(ci.manifest_file_sha256(), pin)
+        rc = ci.main(["verify", "--expect-manifest-sha256", pin])
+        self.assertEqual(rc, 1)
+
+    # I. absent temp acquisition state: immutable raw inventory
+    #    controls reconstruction scope
+    def test_i_rebuild_without_transient_state(self):
+        body = json.dumps({"content": [row("AAA")]}).encode()
+        ci.store_raw("nepse_official_today_price", "2026-12-01",
+                     body, {})
+        # transient acquisition artifacts absent by construction
+        self.assertFalse((ci.STG / "checkpoint.json").exists())
+        rep = ci.rebuild_day("2026-12-01", cal=CAL)
+        self.assertNotIn("error", rep)
+        self.assertTrue(rep.get("rebuilt_from_staging"))
+        cand = json.loads((ci.CAND / "2026-12-01.json").read_text())
+        self.assertEqual(len(cand["rows"]), 1)
+        self.assertEqual(cand["rows"][0]["symbol"], "AAA")
+
+    # J. incomplete current session excluded from final daily data
+    def test_j_incomplete_session_not_final(self):
+        body = json.dumps({"content": [row("AAA")]}).encode()
+        ci.store_raw("nepse_official_today_price", "2026-12-03",
+                     body, {})
+        rep = ci.rebuild_day("2026-12-03", cal=CAL)  # NOT_IN_CALENDAR
+        self.assertEqual(rep["session_class"], "MISSING_EVIDENCE")
+        cand = json.loads((ci.CAND / "2026-12-03.json").read_text())
+        self.assertTrue(all(r["obs_class"] != "COMPLETED_SESSION"
+                            for r in cand["rows"]))
+        self.assertTrue(all("INCOMPLETE_SESSION" in r["flags"]
+                            for r in cand["rows"]))
+        # bundle excludes non-final candidates
+        (ci.STG / "report_2026-12-03.json").write_text(json.dumps(
+            {"session_class": "MISSING_EVIDENCE"}))
+        out = ci.export_staging_bundle("2026-12-03")
+        man = json.loads(
+            (ci.STG / "staging_bundle_2026-12-03.json").read_text())
+        self.assertFalse(man["final_daily_eligible"])
+        self.assertFalse(any("candidates" in f["path"]
+                             for f in man["files"]))
+        self.assertEqual(out["admitted_records"], 0)

@@ -82,6 +82,8 @@ LINEAGE = {
 }
 OPEN_STATUSES = {"verified_open", "verified_exceptional_open",
                  "project_accepted_open"}
+# sessions whose observations may enter final daily reconstruction
+FINAL_SESSION_CLASSES = {"CONFIRMED_TRADING", "PARTIAL_SESSION"}
 UA = {"User-Agent": "nepse-master-data-continuous-ingest/1.0"}
 MAX_RETRIES = 3
 BACKOFF_S = 2.0
@@ -351,7 +353,34 @@ def verify_stored(source=None, day=None):
         if path_s not in seen and not Path(path_s).exists():
             problems.append({"file": path_s,
                              "error": "manifest_file_missing"})
+    # manifest entries outside the enumerated raw-file pattern (e.g.
+    # deeper nesting or non-json names): an existing file must be
+    # fully hash+length verified, not merely present (H-G)
+    for path_s, rec in manifest.items():
+        if path_s in seen:
+            continue
+        fp = Path(path_s)
+        if not fp.is_file():
+            continue
+        body = fp.read_bytes()
+        if sha256_bytes(body) != rec["sha256"]:
+            problems.append({"file": path_s, "error": "sha256_mismatch",
+                             "expected": rec["sha256"],
+                             "actual": sha256_bytes(body)})
+        if rec.get("bytes") is not None and \
+                len(body) != rec["bytes"]:
+            problems.append({"file": path_s,
+                             "error": "byte_length_mismatch",
+                             "expected": rec["bytes"],
+                             "actual": len(body)})
     return problems
+
+
+def manifest_file_sha256():
+    """SHA-256 of the manifest file itself — the externally pinnable
+    digest that detects manifest+payload replacement (H-H)."""
+    mf = STG / "manifest.jsonl"
+    return sha256_bytes(mf.read_bytes()) if mf.exists() else None
 
 
 def _manifest_rel(path):
@@ -1014,6 +1043,7 @@ def normalize_records(source, raw_items, day, prev_bars=None,
                 continue  # drop exact duplicate
             row["flags"].append("CONFLICTING_DUPLICATE_QUARANTINED")
             prior["flags"].append("CONFLICTING_DUPLICATE_QUARANTINED")
+            prior["trading_status"] = "QUARANTINED"
             flags["CONFLICTING_DUPLICATE"] = \
                 flags.get("CONFLICTING_DUPLICATE", 0) + 1
         # ---- adjacent identical-bar review (never auto-reject)
@@ -1326,6 +1356,14 @@ def _run_day_inner(day, cal, sources, sharesansar_limit, dry_run):
         _paths()
         CAND.mkdir(parents=True, exist_ok=True)
         out = CAND / f"{day}.json"
+        # H-J: only certified-complete sessions produce final daily
+        # observations; in-progress/uncertified sessions are marked,
+        # never labelled COMPLETED_SESSION
+        if report["session_class"] not in FINAL_SESSION_CLASSES:
+            for r in all_rows:
+                r["obs_class"] = report["session_class"]
+                r["flags"] = list(r.get("flags", [])) + \
+                    ["INCOMPLETE_SESSION"]
         _atomic_write(out, json.dumps({
             "trading_date": day, "generated_at": now_utc(),
             "rows": all_rows, "admitted_records": 0,
@@ -1596,6 +1634,13 @@ def rebuild_day(day, cal=None):
                             if s in REQUIRED_OHLCV]),
               "candidate_rows": len(all_rows),
               "admitted_records": 0}
+    # H-J: rebuild marks non-final sessions; they are excluded from
+    # final daily reconstruction downstream
+    if report["session_class"] not in FINAL_SESSION_CLASSES:
+        for r in all_rows:
+            r["obs_class"] = report["session_class"]
+            r["flags"] = list(r.get("flags", [])) + \
+                ["INCOMPLETE_SESSION"]
     if all_rows:
         out = CAND / f"{day}.json"
         _paths()
@@ -1619,7 +1664,18 @@ def export_staging_bundle(day):
     payload_dir.mkdir(parents=True, exist_ok=True)
     entries = []   # (rel_path, abs_path, rows)
     cand = CAND / f"{day}.json"
-    if cand.exists():
+    # H-J: candidates from non-final sessions (in-progress/uncertified)
+    # are excluded from the release bundle; the report still ships
+    session_class = None
+    rp0 = STG / f"report_{day}.json"
+    if rp0.exists():
+        try:
+            session_class = json.loads(rp0.read_text()).get(
+                "session_class")
+        except Exception:  # noqa: BLE001
+            session_class = None
+    final_daily = session_class in (None, *FINAL_SESSION_CLASSES)
+    if cand.exists() and final_daily:
         entries.append((f"continuous_ingest/candidates_{day}.json",
                         cand, None))
     rp = STG / f"report_{day}.json"
@@ -1674,7 +1730,13 @@ def export_staging_bundle(day):
                 "schema_version": 1,
                 "kind": "staging_release_bundle",
                 "bundle_id": bid,
-                "dataset_sha256": dataset_sha}
+                "dataset_sha256": dataset_sha,
+                # H-H: externally pinnable digest of the raw-evidence
+                # manifest; consumers may pin this to detect
+                # manifest+payload replacement
+                "evidence_manifest_sha256": manifest_file_sha256(),
+                "session_class": session_class,
+                "final_daily_eligible": final_daily}
     manifest = dict(man_core)
     manifest.update({
         "release_id": f"ci-{day}",
@@ -1766,6 +1828,8 @@ def main(argv=None):
     vr = sub.add_parser("verify", help="re-hash raw store vs manifest")
     vr.add_argument("--source", default=None)
     vr.add_argument("--date", default=None)
+    vr.add_argument("--expect-manifest-sha256", default=None,
+                    help="externally pinned manifest digest (H-H)")
     bu = sub.add_parser("bundle", help="export staging bundle")
     bu.add_argument("--date", required=True)
     rb = sub.add_parser("rebuild",
@@ -1798,7 +1862,16 @@ def main(argv=None):
     if args.cmd == "verify":
         if args.date: validate_day(args.date)
         mm = verify_stored(args.source, args.date)
+        pin_ok = True
+        if args.expect_manifest_sha256:
+            actual = manifest_file_sha256()
+            pin_ok = actual == args.expect_manifest_sha256
+            if not pin_ok:
+                mm = mm + [{"error": "manifest_digest_mismatch",
+                            "expected": args.expect_manifest_sha256,
+                            "actual": actual}]
         print(json.dumps({"mismatches": mm,
+                          "manifest_sha256": manifest_file_sha256(),
                           "verified": len(mm) == 0}, indent=2))
         return 0 if not mm else 1
     if args.cmd == "bundle":
