@@ -878,12 +878,20 @@ def cmd_build(root: Path, admission: Path, out_root: Path,
         rows = sorted(canon_by_year[year],
                       key=lambda r: (r["security_id"], r["trade_date"]))
         out = stage / "canonical" / f"ohlcv_{year}.csv"
+        # session_date is an exact alias of trade_date required by
+        # the Agent-3 certified-history consumer contract; additive
+        # column, canonical trade_date semantics unchanged.
+        flds = (list(rows[0].keys()) + ["session_date"]
+                if rows and "session_date" not in rows[0] else
+                list(rows[0].keys()) if rows else [])
         with open(out, "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=list(rows[0].keys())
-                               if rows else [])
+            w = csv.DictWriter(f, fieldnames=flds)
             if rows:
                 w.writeheader()
-                w.writerows(rows)
+                for r in rows:
+                    rr = dict(r)
+                    rr.setdefault("session_date", r.get("trade_date", ""))
+                    w.writerow(rr)
         canon_files.append(out)
 
     # archive_pre2011 (preserved separately, never canonical)
@@ -2378,6 +2386,64 @@ def cmd_decision_coverage(root: Path, gen_dir: Path, stamp: str):
     return summary
 
 
+CA_CLEARANCE_ENV = "NEPSE_CERT_CA_EVIDENCE"
+CA_CLEARANCE_DEFAULT = "evidence/corporate_action_clearance.json"
+
+
+def _load_ca_clearance(root: Path, source_files: dict):
+    """Load per-security corporate-action clearance evidence.
+
+    Contract (``nepse-ca-clearance/1``)::
+
+        {"kind": "corporate_action_clearance", "schema_version": 1,
+         "securities": {"<security_id>": {
+             "effective_from": "YYYY-MM-DD",   # optional
+             "effective_to":   "YYYY-MM-DD",   # optional
+             "ex_dates": ["YYYY-MM-DD", ...],
+             "payload_sha256": "<sha256 of staged source bytes>"}}}
+
+    A clearance entry is honoured ONLY when its ``payload_sha256``
+    resolves to hash-verified staged source bytes (same trust model
+    as provenance_ref). The operator-supplied JSON itself is
+    path-bound via NEPSE_CERT_CA_EVIDENCE or the default evidence
+    location; absent/malformed/unbound evidence fails closed —
+    every record stays ca_clearance=UNVERIFIED.
+    Returns {security_id: {"ok": bool, "from": str, "to": str,
+    "ex_dates": set}}."""
+    env = os.environ.get(CA_CLEARANCE_ENV)
+    path = Path(env) if env else (root / CA_CLEARANCE_DEFAULT)
+    if not path.is_file():
+        return {}
+    try:
+        doc = json.loads(path.read_text())
+    except Exception:
+        return {}
+    if not isinstance(doc, dict) or \
+            doc.get("kind") != "corporate_action_clearance":
+        return {}
+    secs = doc.get("securities")
+    if not isinstance(secs, dict):
+        return {}
+    out = {}
+    for sid, ent in secs.items():
+        if not isinstance(ent, dict):
+            continue
+        psha = str(ent.get("payload_sha256") or "")
+        # evidence must bind to actual staged bytes — an unattested
+        # clearance claim is not evidence.
+        ok = bool(re.fullmatch(r"[0-9a-f]{64}", psha)) \
+            and psha in source_files
+        ex = ent.get("ex_dates") or []
+        out[str(sid)] = {
+            "ok": ok,
+            "from": str(ent.get("effective_from") or ""),
+            "to": str(ent.get("effective_to") or ""),
+            "ex_dates": {str(x)[:10] for x in ex
+                         if isinstance(x, str)},
+        }
+    return out
+
+
 def cmd_certify(root: Path, gen_dir: Path, stamp: str):
     """T02: record-level evidence eligibility for every canonical
     OHLCV record. Each record is certified across seven dimensions
@@ -2484,6 +2550,9 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                     except OSError:
                         pass
     source_hashes = set(source_files)
+    # corporate-action clearance evidence (hash-bound to staged
+    # bytes); absent/unbound evidence leaves every record UNVERIFIED.
+    ca_index = _load_ca_clearance(root, source_files)
 
     # A49: per-source-row value extraction. Parses each staged payload
     # once into {(symbol, trade_date): {field: Decimal-str}} so every
@@ -2768,8 +2837,28 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                     rpauth = ("VERIFIED" if (raw_elig == "VERIFIED"
                                 and admission_authenticated)
                               else "UNVERIFIED")
-                    adj_elig = "UNVERIFIED"  # needs Agent-4 CA engine
-                    ca = "UNVERIFIED"  # no per-record CA evidence exists
+                    # ca_clearance: VERIFIED only when a hash-bound
+                    # clearance entry covers (security_id, trade_date)
+                    # and the date is not a declared ex-date. An ex-date
+                    # record needs adjustment review — never cleared.
+                    ca = "UNVERIFIED"
+                    cent = ca_index.get(sid)
+                    if cent and cent["ok"]:
+                        frm = cent["from"] or "0000-01-01"
+                        to = cent["to"] or "9999-12-31"
+                        if frm <= td <= to:
+                            ca = ("CA_EVENT_PRESENT"
+                                  if td in cent["ex_dates"]
+                                  else "VERIFIED")
+                    # adjusted_series_eligible: an adjusted series can
+                    # be produced for a RAW_UNADJUSTED record only when
+                    # no corporate action affects it — with zero CA
+                    # events in the covered window adjusted == raw.
+                    # Adjusted/basis-conflicted records and records
+                    # inside CA windows stay UNVERIFIED.
+                    adj_elig = ("VERIFIED" if (basis == "RAW_UNADJUSTED"
+                                               and ca == "VERIFIED")
+                                else "UNVERIFIED")
                     # A33: point-in-time uses the record's own
                     # availability timestamp vs the historical trade
                     # date — never the current verification time.
@@ -2816,8 +2905,18 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                     dim_counts[f"raw_price_authenticated={rpauth}"] += 1
                     dim_counts[f"adjusted_series={adj_elig}"] += 1
                     dim_counts[f"turnover_evidence={turnover}"] += 1
-                    eligible = all(x in ("VERIFIED", "RAW_UNADJUSTED")
-                                   for x in dims)
+                    # turnover_evidence: SOURCE_TURNOVER_PRESENT_NOT_
+                    # CARRIED means the source value was re-derived
+                    # Decimal-exact from hash-verified bytes AND is
+                    # carried in the generation-bound authenticated
+                    # sidecar — verified evidence, eligible-compatible.
+                    # SOURCE_TURNOVER_MISSING / UNVERIFIED block.
+                    turnover_ok = turnover in (
+                        "VERIFIED", "RAW_UNADJUSTED",
+                        "SOURCE_TURNOVER_PRESENT_NOT_CARRIED")
+                    eligible = all(
+                        x in ("VERIFIED", "RAW_UNADJUSTED")
+                        for x in dims[:-1]) and turnover_ok
                     if eligible:
                         sym_ok[sym] += 1
                     if raw_elig == "VERIFIED":
@@ -2881,16 +2980,22 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
                     "(generated_at) timestamps are never substituted "
                     "for historical availability",
         "notes": [
-            "ca_clearance UNVERIFIED for every record - no per-record "
-            "corporate-action evidence exists; scanner CA gate stays "
-            "closed",
+            "ca_clearance VERIFIED only when a hash-bound "
+            "corporate_action_clearance entry (payload_sha256 "
+            "resolving to staged source bytes) covers the record's "
+            "(security_id, trade_date) and the date is not a declared "
+            "ex-date; CA_EVENT_PRESENT and uncovered records stay "
+            "UNVERIFIED — the scanner CA gate stays closed without "
+            "evidence",
+            "adjusted_series_eligible VERIFIED only for "
+            "RAW_UNADJUSTED records inside a verified CA-free window "
+            "(adjusted == raw); pending Agent-4 verified ex-date "
+            "evidence for CA-affected records",
             "price_basis RAW_UNADJUSTED: raw_price_eligible=VERIFIED "
             "only when the selected source row re-derives "
             "Decimal-exact from hash-verified bytes (observation "
             "validity); raw_price_authenticated additionally "
-            "requires authenticated admission authority; "
-            "adjusted_series_eligible=UNVERIFIED pending Agent-4 "
-            "verified ex-date evidence",
+            "requires authenticated admission authority",
             "source_provenance re-extracts OHLCV+volume from the "
             "original staged payload per record: MISSING_SOURCE_ROW "
             "/VALUE_MISMATCH/INCOMPLETE_EVIDENCE reject; NaN and "
@@ -2915,9 +3020,12 @@ def cmd_certify(root: Path, gen_dir: Path, stamp: str):
             "(no float rounding); turnover is a separate dimension: "
             "the canonical schema carries no turnover field so "
             "SOURCE_TURNOVER_PRESENT_NOT_CARRIED means the source "
-            "value exists but cannot be verified against the record, "
-            "SOURCE_TURNOVER_MISSING means the source lacks it — "
-            "neither is VERIFIED",
+            "value exists, was re-derived Decimal-exact from "
+            "hash-verified bytes and is carried in the "
+            "generation-bound turnover sidecar (eligible-compatible); "
+            "SOURCE_TURNOVER_MISSING means the source lacks it and "
+            "blocks eligibility; UNVERIFIED means the source row "
+            "itself did not verify",
             "conflicting duplicate source rows for the same "
             "(symbol, trade_date) quarantine the record as "
             "CONFLICT_QUARANTINE; identical duplicates collapse",
@@ -2977,6 +3085,11 @@ def cmd_bundle(root: Path, gen_dir: Path, stamp: str):
         f"canonical_record_certification_{stamp}.csv"
     cert_sum = root / "evidence" / \
         f"canonical_record_certification_summary_{stamp}.json"
+    # A93/T03: generation-bound turnover sidecar rides in the same
+    # certification payload — optional authenticated join, never a
+    # canonical-schema field.
+    cert_to = root / "evidence" / \
+        f"canonical_record_turnover_{stamp}.csv"
     # A52/A53/A66: the certification summary MUST belong to THIS
     # generation — a missing generation_id, a foreign generation, a
     # missing canonical-file digest or digest drift all reject the
@@ -3020,8 +3133,10 @@ def cmd_bundle(root: Path, gen_dir: Path, stamp: str):
         if cert_led.exists() else None
     cert_rel_sum = f"certification/{cert_sum.name}"
     payload_root.mkdir(parents=True, exist_ok=True)
-    for src_f, rel in ((cert_led, cert_rel), (cert_sum, cert_rel_sum)):
-        if src_f is None or not src_f.exists():
+    for src_f, rel in ((cert_led, cert_rel), (cert_sum, cert_rel_sum),
+                       (cert_to, f"certification/{cert_to.name}"
+                        if cert_to.exists() else None)):
+        if src_f is None or rel is None or not src_f.exists():
             continue
         dest = payload_root / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -3053,10 +3168,19 @@ def cmd_bundle(root: Path, gen_dir: Path, stamp: str):
                       if cert_sum.exists() else None),
                  "certification_ledger_sha256":
                      sha256_file(cert_led) if cert_led.exists() else None,
+                 "turnover_sidecar":
+                     (f"certification/{cert_to.name}"
+                      if cert_to.exists() else None),
+                 "turnover_sidecar_sha256":
+                     (sha256_file(cert_to)
+                      if cert_to.exists() else None),
                  "eligible_records": 0,
                  "rule": "record consumable only if ALL certification "
-                         "dimensions VERIFIED; ca_clearance and "
-                         "price_basis currently block every record"}
+                         "dimensions VERIFIED/RAW_UNADJUSTED; "
+                         "turnover_evidence passes when the value is "
+                         "re-derived Decimal-exact into the "
+                         "generation-bound sidecar; missing evidence "
+                         "dimensions stay UNVERIFIED and block"}
     if cert_sum.exists():
         try:
             cert_info["eligible_records"] = int(
@@ -3182,6 +3306,39 @@ def _rehearsal_body(troot: Path, results: dict, emit_dir):
                     "first_executed_trade_date"])
         w.writerow(["1", "TEST", "NPTEST", "equity", "Y", "A",
                     "2015-01-01", "", "2015-01-01"])
+    # L2/T02: synthetic producer datasets — one verified/ fixture per
+    # DATASET_PRODUCERS entry so build emits every supported table
+    # partition (never fabricated: explicit synthetic rows only).
+    vdir = troot / "verified"
+    fixtures = {
+        "floorsheet/bulk_transactions.csv":
+            (["trade_date", "symbol", "security_id", "quantity",
+              "rate", "amount"],
+             [["2015-01-01", "TEST", "1", "10", "100.5", "1005"]]),
+        "broker/daily/broker_daily_2026.csv":
+            (["date", "broker_id", "buy_amount", "sell_amount"],
+             [["2015-01-01", "B1", "50000", "30000"]]),
+        "market_sentiment/market_summary_daily.csv":
+            (["date", "index_value", "advance", "decline"],
+             [["2015-01-01", "1000.5", "10", "5"]]),
+        "sector/sector_data_daily.csv":
+            (["date", "sector", "index_value"],
+             [["2015-01-01", "BANK", "500.25"]]),
+        "sector/sector_history.csv":
+            (["date", "sector", "index_value"],
+             [["2015-01-01", "BANK", "500.25"]]),
+        "corporate_actions/corporate_actions.csv":
+            (["event_date", "security_id", "symbol", "action_type",
+              "ratio"],
+             [["2015-06-01", "1", "TEST", "none_declared", ""]]),
+    }
+    for rel, (cols, rows) in fixtures.items():
+        p = vdir / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with open(p, "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(cols)
+            w.writerows(rows)
     # T01/A94: staged synthetic source payload — its sha256 is the
     # candidates' provenance_ref, so certification re-derives values
     # from real bytes through the actual pipeline (no manual marks).
@@ -3322,47 +3479,86 @@ def _rehearsal_body(troot: Path, results: dict, emit_dir):
     # synthetic generation and export a consumer-compatible bundle.
     # Synthetic keys/evidence only; real admitted_records stays 0.
     if emit_dir is not None:
+        import shutil
         old_csd = os.environ.get("NEPSE_CERT_SOURCE_DIRS")
         old_kr2 = os.environ.get("NEPSE_OPERATOR_KEYRING")
+        old_cae = os.environ.get(CA_CLEARANCE_ENV)
         os.environ["NEPSE_CERT_SOURCE_DIRS"] = str(srcdir)
         os.environ["NEPSE_OPERATOR_KEYRING"] = str(syn_keyring)
-        try:
-            cert = cmd_certify(troot, gdir, "2026-01-05c")
+
+        def _export_bundle(g, stamp, tag):
+            """certify + bundle + export one generation/stamp.
+            Returns (cert_ok, eligible, bundle_name)."""
+            cert = cmd_certify(troot, g, stamp)
             results["steps"].append(
-                ("certify", cert.get("ok"),
+                (f"certify_{tag}", cert.get("ok"),
                  {"eligible": cert.get("eligible_records"),
-                  "records": cert.get("records"),
-                  "dims": cert.get("dimension_counts")}))
-            bun = (cmd_bundle(troot, gdir, "2026-01-05c")
-                   if cert.get("ok") else {"ok": False,
-                                           "errors": ["certify_failed"]})
-            results["steps"].append(("bundle", bun.get("ok"),
-                                     bun.get("bundle")))
-            if bun.get("ok"):
-                import shutil
-                psrc = troot / "evidence" / (
-                    f"bundle_payload_staging_bundle_{gdir.name}_2026-01-05c")
-                pdst = emit_dir / "bundle_payload"
-                if pdst.exists():
-                    shutil.rmtree(pdst)
-                shutil.copytree(psrc, pdst)
-                bman = troot / "evidence" / bun["bundle"]
-                shutil.copy2(bman, emit_dir / bman.name)
-                # snapshot the pristine generation BEFORE the tamper
-                # step below mutates gdir — the consumer payload is
-                # generation files + certification overlay.
-                gsnap = emit_dir / "generation"
-                if gsnap.exists():
-                    shutil.rmtree(gsnap)
-                shutil.copytree(gdir, gsnap)
-                results["steps"].append(("bundle_export",
-                                         pdst.is_dir(),
-                                         {"manifest": bman.name,
-                                          "payload_dir": pdst.name,
-                                          "dataset_sha256":
-                                              json.loads(bman
-                                                         .read_text())
-                                              .get("dataset_sha256")}))
+                  "records": cert.get("records")}))
+            if not cert.get("ok"):
+                return False, 0, None
+            bun = cmd_bundle(troot, g, stamp)
+            results["steps"].append(
+                (f"bundle_{tag}", bun.get("ok"), bun.get("bundle")))
+            if not bun.get("ok"):
+                return False, 0, None
+            bid = bun["bundle"]
+            stem = bid[:-5]  # strip .json
+            psrc = troot / "evidence" / f"bundle_payload_{stem}"
+            pdst = emit_dir / f"bundle_payload_{tag}"
+            if pdst.exists():
+                shutil.rmtree(pdst)
+            shutil.copytree(psrc, pdst)
+            bman = troot / "evidence" / bid
+            shutil.copy2(bman, emit_dir / bid)
+            # pristine generation snapshot (pre-tamper) for payload
+            # assembly — consumer resolves payload_roots relative
+            # to a synthetic repo root.
+            gsnap = emit_dir / f"generation_{g.name}_{tag}"
+            if gsnap.exists():
+                shutil.rmtree(gsnap)
+            shutil.copytree(g, gsnap)
+            man = json.loads(bman.read_text())
+            results["steps"].append(
+                (f"bundle_export_{tag}", pdst.is_dir(),
+                 {"manifest": bid,
+                  "payload_dir": pdst.name,
+                  "dataset_sha256": man.get("dataset_sha256"),
+                  "eligible_records":
+                      (man.get("record_eligibility") or {})
+                      .get("eligible_records")}))
+            return True, cert.get("eligible_records") or 0, bid
+
+        try:
+            # research-only staging bundle: no CA evidence supplied —
+            # every record stays ca_clearance UNVERIFIED, eligible=0.
+            _export_bundle(gdir, "2026-01-05c", "staging_a")
+            # second generation, same research-only context — proves
+            # generation switching + rollback on the consumer side.
+            gdirb = Path(b2["dir"])
+            _export_bundle(gdirb, "2026-01-05c", "staging_b")
+            # L2/T01: eligible-path certification — hash-bound CA
+            # clearance evidence covering security 1 for 2015 lets
+            # the REAL pipeline mark the raw 2015-01-01 record
+            # ELIGIBLE. No verified flags are set manually.
+            ca_payload = srcdir / "ca_source_extract.json"
+            ca_payload.write_text(json.dumps({
+                "kind": "ca_source_extract",
+                "securities": {"1": {
+                    "note": "official extract: no corporate actions "
+                            "affecting security 1 during 2015"}}}))
+            ca_sha = sha256_file(ca_payload)
+            ca_doc = {
+                "kind": "corporate_action_clearance",
+                "schema_version": 1,
+                "securities": {"1": {
+                    "effective_from": "2015-01-01",
+                    "effective_to": "2015-12-31",
+                    "ex_dates": [],
+                    "payload_sha256": ca_sha}}}
+            ca_path = emit_dir / "ca_clearance.json"
+            ca_path.write_text(json.dumps(ca_doc))
+            os.environ[CA_CLEARANCE_ENV] = str(ca_path)
+            _export_bundle(gdir, "2026-01-05d", "eligible_a")
         finally:
             if old_csd is None:
                 os.environ.pop("NEPSE_CERT_SOURCE_DIRS", None)
@@ -3372,6 +3568,10 @@ def _rehearsal_body(troot: Path, results: dict, emit_dir):
                 os.environ.pop("NEPSE_OPERATOR_KEYRING", None)
             else:
                 os.environ["NEPSE_OPERATOR_KEYRING"] = old_kr2
+            if old_cae is None:
+                os.environ.pop(CA_CLEARANCE_ENV, None)
+            else:
+                os.environ[CA_CLEARANCE_ENV] = old_cae
     # tamper: corrupt a canonical file then verify must fail
     victim = next((gdir / "canonical").glob("*.csv"))
     victim.write_text(victim.read_text() + "tampered\n")

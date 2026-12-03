@@ -933,6 +933,192 @@ class TestCertificationHardening(unittest.TestCase):
             self.assertNotEqual(out["state"], "APPROVED")
 
 
+class TestCaClearanceEligibility(unittest.TestCase):
+    """L2/T01: ca_clearance/adjusted_series are evidence-driven, never
+    assumed. A hash-bound clearance artifact covering a record lets
+    the REAL pipeline mark it ELIGIBLE; every defect fails closed."""
+
+    COLS = TestCertificationHardening.COLS
+
+    def _fixture(self, td, ca=None):
+        """Full positive-path fixture: authenticated gate approval,
+        canonical-named admission with key set, verified source
+        payload, per-date available_at, optional CA clearance."""
+        import os
+        root, adm = make_fixture(td)
+        sdir = Path(td) / "src"
+        sdir.mkdir(exist_ok=True)
+        rows = [["2015-01-01", 100, 101, 99, 100.5, 100.5, 100.4,
+                 1000, 100500, 0.5],
+                ["2015-01-02", 100.5, 102, 100, 101.5, 101.5, 101,
+                 800, 81200, 1.0]]
+        (sdir / "TEST.json").write_text(json.dumps(
+            {"symbol": "TEST", "cols": self.COLS, "rows": rows}))
+        prov_sha = sha(sdir / "TEST.json")
+        cand = root / "evidence/admission_candidates_syn.csv"
+        lines = cand.read_text().splitlines()
+        out = [lines[0] + ",captured_at,available_at"]
+        for ln in lines[1:]:
+            f = ln.split(",")
+            if f[4] == "raw":
+                f[12] = f"{prov_sha}:TEST.json"
+                f += ["2026-11-29T00:00:00+00:00",
+                      f"{f[3]}T00:00:00+00:00"]
+            else:
+                f += ["", ""]
+            out.append(",".join(f))
+        cand.write_text("\n".join(out) + "\n")
+        os.environ["NEPSE_CERT_SOURCE_DIRS"] = str(sdir)
+        self.addCleanup(os.environ.pop, "NEPSE_CERT_SOURCE_DIRS",
+                        None)
+        # external keyring carrying the fixture gate key
+        kr = Path(td) / "keyring.json"
+        kr.write_text(json.dumps({"keys": [
+            {"key_id": GATE_KID, "key_hex": GATE_KEY.hex()}]}))
+        os.environ["NEPSE_OPERATOR_KEYRING"] = str(kr)
+        self.addCleanup(os.environ.pop, "NEPSE_OPERATOR_KEYRING",
+                        None)
+        # admission artifact at the certification-bound name, with
+        # the approved key set
+        adm2 = json.loads(
+            (root / "evidence/release_admission_syn.json").read_text())
+        adm2["keys"] = [["1", "2015-01-01", "raw"],
+                        ["1", "2015-01-02", "raw"]]
+        (root / "evidence/release_admission_2026-11-29.json"
+         ).write_text(json.dumps(adm2))
+        r = cr.cmd_build(root, adm, root / "releases", "t02")
+        self.assertTrue(r["ok"], r.get("errors"))
+        gdir = Path(r["dir"])
+        if ca is not None:
+            kind = ca.pop("kind", "corporate_action_clearance")
+            ent = dict(ca)
+            payload_sha = ent.pop("payload_sha256", None)
+            if payload_sha == "AUTO":
+                cap = sdir / "ca_source_extract.json"
+                cap.write_text(json.dumps({"kind": "ca_source_extract",
+                                           "note": "synthetic"}))
+                payload_sha = sha(cap)
+            doc = {"kind": kind, "schema_version": 1,
+                   "securities": {"1": dict(
+                       ent, payload_sha256=payload_sha)}}
+            ca_path = Path(td) / "ca_clearance.json"
+            ca_path.write_text(json.dumps(doc))
+            os.environ["NEPSE_CERT_CA_EVIDENCE"] = str(ca_path)
+            self.addCleanup(os.environ.pop,
+                            "NEPSE_CERT_CA_EVIDENCE", None)
+        return root, gdir
+
+    def _rows(self, root, gdir):
+        r = cr.cmd_certify(root, gdir, "t02")
+        self.assertTrue(r.get("ok"), r.get("errors"))
+        return {x["trade_date"]: x for x in csv.DictReader(open(
+            root / "evidence"
+            / "canonical_record_certification_t02.csv"))}
+
+    def test_bound_ca_clearance_enables_eligible(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, gdir = self._fixture(
+                td, ca={"effective_from": "2015-01-01",
+                        "effective_to": "2015-12-31",
+                        "ex_dates": [], "payload_sha256": "AUTO"})
+            got = self._rows(root, gdir)
+            r1 = got["2015-01-01"]
+            self.assertEqual(r1["ca_clearance"], "VERIFIED")
+            self.assertEqual(r1["adjusted_series_eligible"], "VERIFIED")
+            self.assertEqual(r1["admission_authority"], "VERIFIED")
+            self.assertEqual(r1["eligible"], "ELIGIBLE")
+            # the adj-conflicted date remains honestly blocked
+            self.assertEqual(got["2015-01-02"]["eligible"], "BLOCKED")
+
+    def test_unbound_ca_payload_fails_closed(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, gdir = self._fixture(
+                td, ca={"effective_from": "2015-01-01",
+                        "effective_to": "2015-12-31",
+                        "ex_dates": [],
+                        "payload_sha256": "0" * 64})
+            got = self._rows(root, gdir)
+            self.assertEqual(got["2015-01-01"]["ca_clearance"],
+                             "UNVERIFIED")
+            self.assertEqual(got["2015-01-01"]["eligible"], "BLOCKED")
+
+    def test_ca_ex_date_never_cleared(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, gdir = self._fixture(
+                td, ca={"effective_from": "2015-01-01",
+                        "effective_to": "2015-12-31",
+                        "ex_dates": ["2015-01-01"],
+                        "payload_sha256": "AUTO"})
+            got = self._rows(root, gdir)
+            self.assertEqual(got["2015-01-01"]["ca_clearance"],
+                             "CA_EVENT_PRESENT")
+            self.assertEqual(got["2015-01-01"]["eligible"], "BLOCKED")
+
+    def test_ca_window_excludes_record(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, gdir = self._fixture(
+                td, ca={"effective_from": "2015-01-02",
+                        "effective_to": "2015-12-31",
+                        "ex_dates": [], "payload_sha256": "AUTO"})
+            got = self._rows(root, gdir)
+            self.assertEqual(got["2015-01-01"]["ca_clearance"],
+                             "UNVERIFIED")
+            self.assertEqual(got["2015-01-01"]["eligible"], "BLOCKED")
+
+    def test_malformed_ca_document_fails_closed(self):
+        import os
+        with tempfile.TemporaryDirectory() as td:
+            root, gdir = self._fixture(td)
+            bad = Path(td) / "ca_bad.json"
+            bad.write_text("{not json")
+            os.environ["NEPSE_CERT_CA_EVIDENCE"] = str(bad)
+            self.addCleanup(os.environ.pop,
+                            "NEPSE_CERT_CA_EVIDENCE", None)
+            got = self._rows(root, gdir)
+            self.assertEqual(got["2015-01-01"]["ca_clearance"],
+                             "UNVERIFIED")
+            self.assertEqual(got["2015-01-01"]["eligible"], "BLOCKED")
+
+    def test_turnover_missing_blocks_even_with_ca(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, gdir = self._fixture(
+                td, ca={"effective_from": "2015-01-01",
+                        "effective_to": "2015-12-31",
+                        "ex_dates": [], "payload_sha256": "AUTO"})
+            # strip 'to' from source rows -> SOURCE_TURNOVER_MISSING
+            sp = Path(td) / "src" / "TEST.json"
+            doc = json.loads(sp.read_text())
+            for r in doc["rows"]:
+                r[8] = ""
+            sp.write_text(json.dumps(doc))
+            # provenance_ref changed -> rebuild candidates
+            prov_sha = sha(sp)
+            cand = root / "evidence/admission_candidates_syn.csv"
+            lines = cand.read_text().splitlines()
+            out = []
+            for ln in lines:
+                f = ln.split(",")
+                if len(f) > 12 and ":" in f[12]:
+                    f[12] = f"{prov_sha}:TEST.json"
+                out.append(",".join(f))
+            cand.write_text("\n".join(out) + "\n")
+            r = cr.cmd_build(root,
+                             root / "evidence"
+                             / "release_admission_syn.json",
+                             root / "releases", "t03")
+            self.assertTrue(r["ok"], r.get("errors"))
+            rr = cr.cmd_certify(root, Path(r["dir"]), "t03")
+            self.assertTrue(rr.get("ok"), rr.get("errors"))
+            got = {x["trade_date"]: x for x in csv.DictReader(open(
+                root / "evidence"
+                / "canonical_record_certification_t03.csv"))}
+            self.assertEqual(got["2015-01-01"]["ca_clearance"],
+                             "VERIFIED")
+            self.assertEqual(got["2015-01-01"]["turnover_evidence"],
+                             "SOURCE_TURNOVER_MISSING")
+            self.assertEqual(got["2015-01-01"]["eligible"], "BLOCKED")
+
+
 if __name__ == "__main__":
     unittest.main()
 
