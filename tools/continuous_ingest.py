@@ -157,6 +157,34 @@ def session_status(cal, day):
     return cal.get(day, ("NOT_IN_CALENDAR", ""))[0]
 
 
+# NEPSE equity session closes 15:00 NPT; staged data is treated as
+# post-close final only after a settlement buffer.
+SESSION_FINAL_AFTER_NPT = (15, 30)
+FINAL_OK_FINALITY = {"VERIFIED_POST_CLOSE", "HISTORICAL_COMPLETE"}
+
+
+def session_finality(day, now=None):
+    """Temporal finality of a trading date's observations:
+    - HISTORICAL_COMPLETE: day before today (NPT) — exchange data settled
+    - VERIFIED_POST_CLOSE: today, at/after close+buffer
+    - INTRADAY_UNVERIFIED: today, before close+buffer — revisions may
+      still arrive; never finalize
+    - FUTURE_DATE: day after today (NPT)
+    Finality is necessary but not sufficient: session_class must also
+    be in FINAL_SESSION_CLASSES for daily reconstruction."""
+    now = now or datetime.now(NPT)
+    today = now.date().isoformat()
+    if day < today:
+        return "HISTORICAL_COMPLETE"
+    if day == today:
+        close = now.replace(hour=SESSION_FINAL_AFTER_NPT[0],
+                            minute=SESSION_FINAL_AFTER_NPT[1],
+                            second=0, microsecond=0)
+        return ("VERIFIED_POST_CLOSE" if now >= close
+                else "INTRADAY_UNVERIFIED")
+    return "FUTURE_DATE"
+
+
 # ---------------- security master ----------------
 
 def load_security_master():
@@ -236,6 +264,16 @@ def latest_day_payload(source, day):
     highest revision drives candidates/reconciliation."""
     return latest_revision_file(
         RAW / _safe_component(source, "source"), day)
+
+
+def day_payload_revisions(source, day):
+    """All preserved revisions of a staged day payload, newest first
+    (base capture ranks below .r1/.r2/...)."""
+    base = RAW / _safe_component(source, "source")
+    hits = [p for p in base.glob(f"{day}*.json")
+            if _day_file_revision(p, day) >= 0]
+    return sorted(hits, key=lambda p: _day_file_revision(p, day),
+                  reverse=True)
 
 
 def _atomic_write(path, data: bytes):
@@ -1323,6 +1361,8 @@ def run_day(day, cal=None, sources=None, sharesansar_limit=None,
     dry_run performs fetches but writes NOTHING (no raw, manifest,
     checkpoint, freshness, state, candidates or report)."""
     day = validate_day(day)
+    if day > datetime.now(NPT).date().isoformat():
+        raise ValueError(f"future trading date rejected: {day}")
     sources = validate_sources(sources) if sources else sources
     cal = cal if cal is not None else load_calendar()
     lockfh = _lock() if (lock and not dry_run) else None
@@ -1346,6 +1386,7 @@ def _run_day_inner(day, cal, sources, sharesansar_limit, dry_run):
     cal_status = session_status(cal, day)
     report = {"trading_date": day, "retrieved_at": now_utc(),
               "calendar_status": cal_status,
+              "session_finality": session_finality(day),
               "dry_run": dry_run,
               "sources": {}, "session_class": None,
               "required_failed": [], "admitted_records": 0}
@@ -1466,12 +1507,18 @@ def _run_day_inner(day, cal, sources, sharesansar_limit, dry_run):
         out = CAND / f"{day}.json"
         # H-J: only certified-complete sessions produce final daily
         # observations; in-progress/uncertified sessions are marked,
-        # never labelled COMPLETED_SESSION
-        if report["session_class"] not in FINAL_SESSION_CLASSES:
+        # never labelled COMPLETED_SESSION. P348: same-day sessions
+        # before the post-close buffer are INTRADAY_NOT_FINAL even
+        # when all sources report OK — revisions may still arrive.
+        non_final = report["session_class"] not in FINAL_SESSION_CLASSES \
+            or report["session_finality"] not in FINAL_OK_FINALITY
+        if non_final:
+            flag = ("INTRADAY_NOT_FINAL"
+                    if report["session_finality"] == "INTRADAY_UNVERIFIED"
+                    else "INCOMPLETE_SESSION")
             for r in all_rows:
                 r["obs_class"] = report["session_class"]
-                r["flags"] = list(r.get("flags", [])) + \
-                    ["INCOMPLETE_SESSION"]
+                r["flags"] = list(r.get("flags", [])) + [flag]
         _atomic_write(out, json.dumps({
             "trading_date": day, "generated_at": now_utc(),
             "rows": all_rows, "admitted_records": 0,
@@ -1684,12 +1731,23 @@ def repair_encoding_mismatches():
     return repairs
 
 
-def rebuild_day(day, cal=None):
+def rebuild_day(day, cal=None, lock=True):
     """Reproduce candidates + report for `day` purely from preserved
     raw bytes — zero network. Repairs legacy encoding mismatches,
     then verifies hashes before use."""
-    cal = cal if cal is not None else load_calendar()
     day = validate_day(day)
+    lockfh = _lock() if lock else None
+    try:
+        return _rebuild_day_inner(day, cal)
+    finally:
+        if lockfh is not None:
+            import fcntl  # noqa: PLC0415
+            fcntl.flock(lockfh.fileno(), fcntl.LOCK_UN)
+            lockfh.close()
+
+
+def _rebuild_day_inner(day, cal):
+    cal = cal if cal is not None else load_calendar()
     repairs = repair_encoding_mismatches()
     mism = verify_stored()
     if mism:
@@ -1704,16 +1762,29 @@ def rebuild_day(day, cal=None):
         src = src_dir.name
         if src == "nepse_live_snapshot":
             continue
-        p = latest_day_payload(src, day)
+        revisions = day_payload_revisions(src, day)
+        if not revisions:
+            continue
+        # P348: newest-first with fallback — an unparseable newest
+        # revision must not mask a valid older capture; the fallback
+        # is recorded, never silent.
+        p = payload = None
+        skipped_invalid = []
+        for cand in revisions:
+            try:
+                payload = json.loads(cand.read_bytes())
+                p = cand
+                break
+            except Exception:  # noqa: BLE001
+                skipped_invalid.append(cand.name)
         if p is None:
+            sources_out[src] = {
+                "status": "INVALID_PAYLOAD",
+                "revisions_tried": [r.name for r in revisions],
+                "unparseable": skipped_invalid}
             continue
         body = p.read_bytes()
         digest = sha256_bytes(body)
-        try:
-            payload = json.loads(body)
-        except Exception:  # noqa: BLE001
-            sources_out[src] = {"status": "INVALID_PAYLOAD"}
-            continue
         if src == "nepse_official_today_price":
             items = payload.get("content") or []
         elif src == "yonepse_floorsheet":
@@ -1729,13 +1800,18 @@ def rebuild_day(day, cal=None):
             src, items, day, prev_bars=prev_bars,
             evidence={"file": str(p), "sha256": digest})
         all_rows.extend(rows)
-        sources_out[src] = {"status": "OK", "rows": len(rows),
-                            "sha256": digest, "bytes": len(body),
-                            "already_staged": True,
-                            "quarantine": fl}
+        sentry = {"status": "OK", "rows": len(rows),
+                  "sha256": digest, "bytes": len(body),
+                  "already_staged": True,
+                  "revision_file": p.name,
+                  "quarantine": fl}
+        if skipped_invalid:
+            sentry["newer_invalid_revisions"] = skipped_invalid
+        sources_out[src] = sentry
     report = {"trading_date": day, "rebuilt_from_staging": True,
               "retrieved_at": now_utc(),
               "calendar_status": session_status(cal, day),
+              "session_finality": session_finality(day),
               "sources": sources_out,
               "session_class": classify_session(
                   day, session_status(cal, day), sources_out,
@@ -1744,12 +1820,17 @@ def rebuild_day(day, cal=None):
               "candidate_rows": len(all_rows),
               "admitted_records": 0}
     # H-J: rebuild marks non-final sessions; they are excluded from
-    # final daily reconstruction downstream
-    if report["session_class"] not in FINAL_SESSION_CLASSES:
+    # final daily reconstruction downstream. P348: intraday sessions
+    # are never final even when all staged sources parse cleanly.
+    non_final = report["session_class"] not in FINAL_SESSION_CLASSES \
+        or report["session_finality"] not in FINAL_OK_FINALITY
+    if non_final:
+        flag = ("INTRADAY_NOT_FINAL"
+                if report["session_finality"] == "INTRADAY_UNVERIFIED"
+                else "INCOMPLETE_SESSION")
         for r in all_rows:
             r["obs_class"] = report["session_class"]
-            r["flags"] = list(r.get("flags", [])) + \
-                ["INCOMPLETE_SESSION"]
+            r["flags"] = list(r.get("flags", [])) + [flag]
     if all_rows:
         out = CAND / f"{day}.json"
         _paths()
@@ -1776,14 +1857,24 @@ def export_staging_bundle(day):
     # H-J: candidates from non-final sessions (in-progress/uncertified)
     # are excluded from the release bundle; the report still ships
     session_class = None
+    session_finality = None
     rp0 = STG / f"report_{day}.json"
     if rp0.exists():
         try:
-            session_class = json.loads(rp0.read_text()).get(
-                "session_class")
+            _rep = json.loads(rp0.read_text())
+            session_class = _rep.get("session_class")
+            session_finality = _rep.get("session_finality")
         except Exception:  # noqa: BLE001
             session_class = None
-    final_daily = session_class in (None, *FINAL_SESSION_CLASSES)
+            session_finality = None
+    # P348: daily reconstruction requires BOTH a final session class
+    # AND verified post-close/historical finality. Missing finality
+    # evidence fails closed.
+    if session_class is None:
+        final_daily = True
+    else:
+        final_daily = session_class in FINAL_SESSION_CLASSES \
+            and session_finality in FINAL_OK_FINALITY
     if cand.exists() and final_daily:
         entries.append((f"continuous_ingest/candidates_{day}.json",
                         cand, None))

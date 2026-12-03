@@ -934,3 +934,138 @@ class TestH93H100FinalAcceptance(unittest.TestCase):
                              set())
         finally:
             ci.EXTERNAL_QUARANTINE_FILE = old
+
+
+class TestP348DailyReliability(unittest.TestCase):
+    """P348: revision ordering/fallback, finality gate, future dates."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.old = (ci.STG, ci.RAW, ci.CAND)
+        ci.STG = Path(self.tmp.name) / "staging"
+        ci.RAW = ci.STG / "raw"; ci.CAND = ci.STG / "candidates"
+
+    def tearDown(self):
+        ci.STG, ci.RAW, ci.CAND = self.old
+        self.tmp.cleanup()
+
+    def _store_revs(self, day="2026-12-01", src="nepse_official_today_price"):
+        bodies = [b'{"content":[{"symbol":"AAA"}]}',
+                  b'{"content":[{"symbol":"AAA"},{"symbol":"BBB"}]}',
+                  b'{"content":[{"symbol":"AAA"},{"symbol":"BBB"},'
+                  b'{"symbol":"CCC"}]}']
+        for b in bodies:
+            ci.store_raw(src, day, b, {})
+        # manually add r9/r10 to prove numeric (not lexical) ordering
+        d = ci.RAW / src
+        (d / f"{day}.r9.json").write_bytes(b'{"x":9}')
+        (d / f"{day}.r10.json").write_bytes(b'{"x":10}')
+        return d
+
+    def test_r9_vs_r10_numeric_ordering(self):
+        d = self._store_revs()
+        p = ci.latest_day_payload("nepse_official_today_price",
+                                  "2026-12-01")
+        self.assertEqual(p.name, "2026-12-01.r10.json")
+        revs = ci.day_payload_revisions("nepse_official_today_price",
+                                        "2026-12-01")
+        self.assertEqual([r.name for r in revs][:3],
+                         ["2026-12-01.r10.json",
+                          "2026-12-01.r9.json",
+                          "2026-12-01.r2.json"])
+
+    def test_invalid_newest_falls_back_to_valid_older(self):
+        src = "nepse_official_today_price"
+        ci.store_raw(src, "2026-12-01",
+                     b'{"content":[{"symbol":"AAA"}]}', {})
+        ci.store_raw(src, "2026-12-01",
+                     b'{"content":[{"symbol":"AAA"},{"symbol":"BBB"}]}',
+                     {})
+        # corrupt the newest manifested revision only
+        (ci.RAW / src / "2026-12-01.r1.json").write_bytes(b"{not json")
+        # re-pin manifest hash so verify_stored passes and the
+        # payload-parse fallback is what is exercised
+        import hashlib
+        p = ci.RAW / src / "2026-12-01.r1.json"
+        lines = []
+        for l in (ci.STG / "manifest.jsonl").read_text().splitlines():
+            r = json.loads(l)
+            if r.get("file", "").endswith("2026-12-01.r1.json"):
+                r["sha256"] = hashlib.sha256(
+                    p.read_bytes()).hexdigest()
+                r["bytes"] = p.stat().st_size
+            lines.append(json.dumps(r))
+        (ci.STG / "manifest.jsonl").write_text("\n".join(lines) + "\n")
+        rep = ci.rebuild_day("2026-12-01", cal=CAL, lock=False)
+        self.assertNotIn("error", rep)
+        s = rep["sources"][src]
+        self.assertEqual(s["status"], "OK")
+        self.assertEqual(s["revision_file"], "2026-12-01.json")
+        self.assertIn("2026-12-01.r1.json",
+                      s["newer_invalid_revisions"])
+
+    def test_all_revisions_invalid_still_invalid_payload(self):
+        ci.store_raw("nepse_official_today_price", "2026-12-01",
+                     b'{"content":[{"symbol":"AAA"}]}', {})
+        p = ci.RAW / "nepse_official_today_price" / "2026-12-01.json"
+        p.write_bytes(b"{bad")
+        rep = ci.rebuild_day("2026-12-01", cal=CAL, lock=False)
+        # hash mismatch is caught before payload parse
+        self.assertIn("error", rep)
+
+    def test_future_date_rejected_no_mutation(self):
+        future = "2999-01-05"
+        with self.assertRaises(ValueError):
+            ci.run_day(future, cal={}, sources=[], dry_run=True)
+        self.assertFalse((ci.STG / "raw").exists())
+
+    def test_session_finality_boundaries(self):
+        from datetime import datetime
+        npt = ci.NPT
+        pre = datetime(2026, 12, 3, 10, 0, tzinfo=npt)
+        post = datetime(2026, 12, 3, 16, 0, tzinfo=npt)
+        self.assertEqual(ci.session_finality("2026-12-02", now=pre),
+                         "HISTORICAL_COMPLETE")
+        self.assertEqual(ci.session_finality("2026-12-03", now=pre),
+                         "INTRADAY_UNVERIFIED")
+        self.assertEqual(ci.session_finality("2026-12-03", now=post),
+                         "VERIFIED_POST_CLOSE")
+        self.assertEqual(ci.session_finality("2026-12-04", now=post),
+                         "FUTURE_DATE")
+
+    def test_intraday_same_day_not_final(self):
+        # freeze "now" inside the trading day via monkeypatched datetime
+        real_dt = ci.datetime
+        class FakeDT(real_dt):
+            @classmethod
+            def now(cls, tz=None):
+                return real_dt(2026, 12, 1, 10, 0,
+                               tzinfo=ci.NPT)
+        ci.datetime = FakeDT
+        try:
+            body = json.dumps({"content": [row("AAA")]}).encode()
+            ci.store_raw("nepse_official_today_price", "2026-12-01",
+                         body, {})
+            rep = ci.rebuild_day("2026-12-01", cal=CAL, lock=False)
+            self.assertEqual(rep["session_finality"],
+                             "INTRADAY_UNVERIFIED")
+            self.assertEqual(rep["session_class"], "CONFIRMED_TRADING")
+            cand = json.loads(
+                (ci.CAND / "2026-12-01.json").read_text())
+            self.assertTrue(all("INTRADAY_NOT_FINAL" in r["flags"]
+                                for r in cand["rows"]))
+        finally:
+            ci.datetime = real_dt
+
+    def test_duplicate_identical_revision_not_rewritten(self):
+        src = "nepse_official_today_price"
+        ci.store_raw(src, "2026-12-01", b'{"a":1}', {})
+        ci.store_raw(src, "2026-12-01", b'{"a":2}', {})
+        # republish identical to latest revision -> no new file
+        p, d, skip = ci.store_raw(src, "2026-12-01", b'{"a":2}', {})
+        self.assertTrue(skip)
+        self.assertEqual(p.name, "2026-12-01.r1.json")
+        names = sorted(x.name for x in
+                       (ci.RAW / src).glob("2026-12-01*.json"))
+        self.assertEqual(names, ["2026-12-01.json",
+                                 "2026-12-01.r1.json"])
