@@ -1,0 +1,30 @@
+{
+ "artifact": "p323_broker_identity_dependency_register",
+ "generated_at": "2026-12-03T07:13:43+00:00",
+ "methodology_version": "p323-v1",
+ "broker_codes_observed": 93,
+ "identity_status": "UNVERIFIED_CODE_ONLY",
+ "search_scope": "P323 web check 2026-12-03: NEPSE official brokers page https://www.nepalstock.com/brokers exists (JS SPA; backing API GET /api/nots/member requires Authorization bearer \u2014 anonymous access returns 'WARNING: UNAUTHORIZED ACCESS'). Google-indexed snapshot shows columns SN/Name/Contact/Code/Status/TMS for ~92 members e.g. code 1=Kumari Securities, 3=Arun Securities, 4=Opal Securities, 5=Market Securities, 6=Agrawal Securities. SEBON https://www.sebon.gov.np/intermediaries/stock-brokers lists ~90 licensed stock brokers by legal name + contact + 'Valid Till 2079/03/32' but NO broker codes and paginated (9 pages).",
+ "blocker": "EXTERNAL \u2014 requires NEPSE member directory or SEBON licensed-entity register with effective dates",
+ "unsupported_dealer_ids": "non-numeric codes (e.g. D01) classified separately, never merged into numeric space",
+ "placeholder_txn_ids": "files with degenerate constant transact ids quarantined wholesale (2023-02-16 kaggle, 2024-12-19 hf)",
+ "admitted_records": 0,
+ "new_evidence_found": {
+  "nepse_brokers_page": {
+   "url": "https://www.nepalstock.com/brokers",
+   "type": "official_current_snapshot",
+   "contains": "broker code <-> legal name <-> status (ACTIVE)",
+   "access_barrier": "SPA + JWT-gated API; anonymous fetch blocked",
+   "effective_dates": "NONE \u2014 current snapshot only",
+   "historical_validity": "CANNOT be applied to 2015-2025 history without effective-date evidence; codes may have been reassigned"
+  },
+  "sebon_stock_brokers": {
+   "url": "https://www.sebon.gov.np/intermediaries/stock-brokers",
+   "type": "official_current_snapshot",
+   "contains": "licensed entity names, addresses, contacts, license validity (BS 2079/03/32)",
+   "broker_codes": "NOT PROVIDED",
+   "effective_dates": "license validity only, not code effective dates"
+  }
+ },
+ "conclusion": "PARTIAL \u2014 official current-state directories confirmed to exist but (a) NEPSE code mapping is auth-gated, (b) neither source provides historical effective dates. All 93 observed codes remain UNVERIFIED_CODE_ONLY for historical analytics; current-snapshot names may seed a FUTURE verified mapping once effective-date evidence is obtained."
+}
