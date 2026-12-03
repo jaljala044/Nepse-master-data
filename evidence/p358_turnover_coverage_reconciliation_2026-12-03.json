@@ -1,0 +1,58 @@
+{
+ "artifact": "p358_turnover_coverage_reconciliation",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "denominators_kept_separate": {
+  "canonical_population": 211311,
+  "source_turnover_missing": 127777,
+  "present_not_carried": 83534,
+  "turnover_sidecar_carried": 83534,
+  "corroborated_subset": 8947,
+  "single_source_remainder": 74587,
+  "certification_cohort": 11743
+ },
+ "cohort_turnover_evidence": {
+  "cohort_keys_with_agent8_cert_row": 6651,
+  "cohort_keys_without_agent8_cert_row": 5092,
+  "turnover_evidence_dimension_on_certified_subset": {
+   "UNVERIFIED": 6651
+  },
+  "corroborated_records_inside_cohort": 6651,
+  "corroborated_records_outside_cohort": 2296
+ },
+ "missing_turnover_recovery": {
+  "recoverable_from_new_evidence": 0,
+  "reason": "127,777 SOURCE_TURNOVER_MISSING lie outside the 44 recovered sessions and no new authorized source covers them; incremental only, zero-fill prohibited"
+ },
+ "executed_consumers": [
+  {
+   "consumer": "Agent-1 P344 turnover consumer verifier",
+   "commit": "agent1/p343-p347-data-closure @9c6a47b5",
+   "result": "8,947/8,947 verified, 0 problems"
+  },
+  {
+   "consumer": "Agent-6 turnover sidecar integration",
+   "commit": "agent6/ohlcv-evidence-recovery @3cc0fe53",
+   "result": "83,534 sidecar rows joined 100% vs verified OHLCV; 0 dupes/conflicts; 474 sessions coverage-bounded; sector aggregation BLOCKED (no effective-dated sector membership)"
+  },
+  {
+   "consumer": "Agent-9 typed DB import + verify-db",
+   "commit": "nepse-elite-ai-scanner-pro @82af1459",
+   "result": "P347 orchestrator rc=0 + P353 31/31 rehearsal"
+  }
+ ],
+ "new_december_sessions": {
+  "note": "2026-11-30/12-01/12-02/12-03 rows all carry official turnover (2,852 rows) \u2014 outside canonical certification population, handed to Agent-8 next generation (P351)"
+ },
+ "input_sha256": {
+  "p349": "01b3ceed1a6e29b2eb8342e318019101c2df8408ddcffa4f2168efe4f42d6ae4",
+  "p354_crosswalk": "9ee09cae23fe47bedff7a807dc823192e7189c00714b62bcbec52159f326aaa5",
+  "corroboration_csv": "161b91f94679669edf6548cd55d3c1b6bfa3978615156d1ac8af3238371fccce",
+  "agent8_cert_csv": "1a9bbd22c0d954908332ab15c44c3e09939851c98a4c9ee92d34e70e47199f85"
+ },
+ "financial": {
+  "budget_usd": 0,
+  "paid_services": "NONE"
+ },
+ "status": "READY_FOR_INDEPENDENT_REVIEW"
+}

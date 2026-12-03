@@ -1,0 +1,7 @@
+REJECT: size mismatch: canonical/ohlcv_2015.csv
+2026-12-03T14:05:10Z validation attempt 1 failed; backoff 5s
+REJECT: size mismatch: canonical/ohlcv_2015.csv
+2026-12-03T14:05:15Z validation attempt 2 failed; backoff 10s
+REJECT: size mismatch: canonical/ohlcv_2015.csv
+2026-12-03T14:05:26Z validation attempt 3 failed; backoff 15s
+2026-12-03T14:05:41Z FATAL: manifest validation failed — committed checkpoint unchanged
