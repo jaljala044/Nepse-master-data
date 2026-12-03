@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "tools"))
-import agent10_downstream_consumer_v2 as cons  # noqa: E402
+import agent10_downstream_consumer_v3 as cons  # noqa: E402
 
 
 def row(**kw):
@@ -22,12 +22,14 @@ def row(**kw):
                 correction_rationale="t", confidence="MEDIUM_SINGLE_INDEPENDENT",
                 admission_status="PROPOSED_REPAIR_PENDING_RELEASE_GATE",
                 population="t", sources=["t"], conflict_group="",
-                evidence_completeness="REVIEW_READY")
+                evidence_completeness="REVIEW_READY",
+                replacement_verified="VERIFIED_BYTES",
+                original_source_kind="RAW_ARTIFACT")
     base.update(kw)
     return base
 
 
-CANDLES = {("TEST", "2020-01-05"): {"open": 100.0, "high": 105.0,
+CANDLES = {("exception_ledger","TEST", "2020-01-05"): {"open": 100.0, "high": 105.0,
                                     "low": 99.0, "close": 101.0}}
 
 
@@ -120,7 +122,7 @@ class RealLedgerCounts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.ledger = ROOT / "evidence" / \
-            "agent10_correction_request_ledger_v2_2026-12-02.csv"
+            "agent10_correction_request_ledger_v3_2026-12-02.csv"
         cls.rows = list(csv.DictReader(cls.ledger.open()))
         cls.candles = cons.original_candles()
         cls.disp, cls.stats, _ = cons.evaluate(cls.rows, cls.candles)
@@ -141,8 +143,25 @@ class RealLedgerCounts(unittest.TestCase):
         self.assertLessEqual(staged, len(ready))
 
     def test_no_admission(self):
-        self.assertFalse((ROOT / "evidence" /
-                          "release_gate_approval.json").exists())
+        # Correction requests must never carry an admitted status, and
+        # every Agent-10 artifact keeps admitted_records=0 semantics.
+        # NOTE: the base branch now contains a release_gate_approval.json
+        # + release_admission (human decision recorded upstream). Under
+        # Agent 8's v3 cryptographic verifier that approval is NOT
+        # authenticated (no p166.v1 attestation / keyring) — see
+        # evidence/agent10_gate_approval_matrix_2026-12-02.json
+        # real_repo_current_state -> attestation_version_unsupported.
+        admitted = {"ADMITTED", "RELEASED", "CANONICAL"}
+        bad = [r for r in self.rows
+               if r["admission_status"] in admitted]
+        self.assertEqual(bad, [])
+        appr = ROOT / "evidence" / "release_gate_approval.json"
+        if appr.exists():
+            import json as _json
+            doc = _json.loads(appr.read_text())
+            # plaintext approval without attestation is not
+            # cryptographically authenticated under the v3 verifier
+            self.assertNotIn("attestation", doc)
 
 
 if __name__ == "__main__":

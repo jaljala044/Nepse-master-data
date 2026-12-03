@@ -1,0 +1,23 @@
+{
+ "artifact": "agent10_correction_request_ledger_v3_2026-12-02",
+ "requests": 1489,
+ "by_completeness": {
+  "REVIEW_READY": 1418,
+  "INCOMPLETE_EVIDENCE": 65,
+  "REFERENCE_ONLY_PRE2015": 6
+ },
+ "by_source_kind": {
+  "RAW_ARTIFACT": 1488,
+  "DERIVED_OR_UNRESOLVED": 1
+ },
+ "replacement_verified": {
+  "VERIFIED_BYTES": 1489,
+  "REVIEW_READY": 1418,
+  "INCOMPLETE_EVIDENCE": 65,
+  "REFERENCE_ONLY_PRE2015": 6
+ },
+ "value_mismatches_raw": [],
+ "value_mismatch_count": 0,
+ "note": "REVIEW_READY recomputed against raw artifacts + verified replacement bytes; not carried over from v2",
+ "admitted_records": 0
+}
