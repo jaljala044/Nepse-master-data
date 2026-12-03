@@ -1,0 +1,55 @@
+{
+ "artifact": "agent11_p322_per_contract_disposition_audit",
+ "producer_commit_tested": "a9b92220 worktree; aggregate_floorsheet_tape byte-identical in 21bcfb3d (diff confined to _safe_component/_raw_path/verify_stored/_append_manifest)",
+ "payloads": "Nepse-master-data/data/staging/continuous_ingest/raw/yonepse_floorsheet/{date}.json",
+ "payload_sha256": {
+  "2026-11-27": "9a9fb1c7eeb529c9243bdabf2bc3227b0d7467375e5531ef0c516077624095a4",
+  "2026-11-30": "2e13876c0e7d4e482b3b6ec5127ef2856254bab981a74301b3241d9d92240977",
+  "2026-12-01": "2dd31dbf1deb6aa05f0f7a6373f2f80f1eae5563ad3ef706956dea17c0551333",
+  "2026-12-02": "2081f4c1ee8b596c0aa3d0fde60004f8654deca987e9c4b4a7b2b86d9a5e4ee0"
+ },
+ "results": {
+  "2026-11-27": {
+   "input": 42821,
+   "accepted": 42821,
+   "symbols": 353,
+   "conflict_contracts": 0,
+   "dispositions": {
+    "ACCEPTED": 42821
+   },
+   "reconciled": true
+  },
+  "2026-11-30": {
+   "input": 42776,
+   "accepted": 42776,
+   "symbols": 358,
+   "conflict_contracts": 0,
+   "dispositions": {
+    "ACCEPTED": 42776
+   },
+   "reconciled": true
+  },
+  "2026-12-01": {
+   "input": 44840,
+   "accepted": 44840,
+   "symbols": 350,
+   "conflict_contracts": 0,
+   "dispositions": {
+    "ACCEPTED": 44840
+   },
+   "reconciled": true
+  },
+  "2026-12-02": {
+   "input": 48001,
+   "accepted": 48001,
+   "symbols": 366,
+   "conflict_contracts": 0,
+   "dispositions": {
+    "ACCEPTED": 48001
+   },
+   "reconciled": true
+  }
+ },
+ "admitted_records": 0,
+ "note": "All 178,438 transactions individually dispositioned ACCEPTED; zero conflicting duplicates, zero malformed rows, zero restricted dispositions on these four dates. Per-symbol aggregates match candidate_rows (353/358/350/366 symbols)."
+}
