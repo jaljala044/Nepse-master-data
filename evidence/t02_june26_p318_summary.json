@@ -1,0 +1,13 @@
+{
+ "task": "T02_june26_p318_reconciliation",
+ "ledger_rows": 359,
+ "join_counts": {
+  "('VERIFIED_OC', 'TAPE_CONFIRMS_PUBLISHED', 'oc_diff')": 247,
+  "('VERIFIED_OC', 'TAPE_PARTIAL_MATCH_HLV', 'oc_diff')": 73,
+  "('VERIFIED_OC', 'TAPE_CONFIRMS_PUBLISHED', 'oc_agree')": 20,
+  "('VERIFIED_OC', 'TAPE_REFUTES_PUBLISHED', 'oc_diff')": 2,
+  "('RESTRICTED_OC_MISMATCH', 'TAPE_REFUTES_PUBLISHED', 'oc_diff')": 16,
+  "('RESTRICTED_OC_MISMATCH', 'TAPE_PARTIAL_MATCH_HLV', 'oc_diff')": 1
+ },
+ "admitted_records": 0
+}

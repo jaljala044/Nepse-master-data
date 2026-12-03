@@ -1,0 +1,42 @@
+{
+ "admitted_records": 0,
+ "blocking_dimensions": [
+  "ca_clearance=UNVERIFIED (no per-record CA evidence)",
+  "point_in_time=UNVERIFIED (available_at postdates trade dates; acquisition-time substitution prohibited)",
+  "source_bytes=UNVERIFIED for 83,534 records (exception_ledger/nepse_official lack staged payload bytes)",
+  "price_basis=RAW_UNADJUSTED (Agent-4: all 291 price-basis verdicts HOLD, no verified ex-dates)"
+ ],
+ "buy_signals": "DISABLED - scanner assess() rejects every row; no evidence combination currently yields eligibility",
+ "certification_ledger": "evidence/canonical_record_certification_2026-12-02p.csv",
+ "certification_ledger_sha256": "a7e4497ed01e02656fe27e45da89482ca57b5fcf6af932064950cbb4c6d20503",
+ "consumer": "nepse-elite-ai-scanner-pro backend/app/scanner_eligibility.assess @ e6f41480",
+ "consumer_test": "assess('NIMB',5 canonical rows,{},...) -> 40 errors, all dimensions unverified; BUY DISABLED",
+ "dimension_counts": {
+  "adjusted_series_eligible=UNVERIFIED": 211311,
+  "admission_authority=UNVERIFIED": 211311,
+  "ca_clearance=UNVERIFIED": 211311,
+  "eligible=BLOCKED": 211311,
+  "identity=VERIFIED": 211311,
+  "lifecycle=VERIFIED": 211311,
+  "point_in_time=UNVERIFIED": 211311,
+  "price_basis=RAW_UNADJUSTED": 211311,
+  "raw_price_eligible=VERIFIED": 211311,
+  "session=VERIFIED": 211311,
+  "source_bytes=UNVERIFIED": 83534,
+  "source_bytes=VERIFIED": 127777,
+  "source_provenance=VERIFIED": 211311
+ },
+ "eligible_records": 0,
+ "eligible_symbols": 0,
+ "generated_at_utc": "2026-12-02T00:00:00+00:00",
+ "generation_id": "rel-2026-12-02n",
+ "kind": "scanner_record_eligibility_manifest",
+ "records": 211311,
+ "symbols": 204,
+ "warmup_coverage": {
+  "150": 0,
+  "200": 0,
+  "252": 0,
+  "50": 0
+ }
+}

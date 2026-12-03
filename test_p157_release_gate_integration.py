@@ -13,6 +13,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -42,6 +43,11 @@ class Fixture(unittest.TestCase):
         import shutil
         self.tmp = Path(tempfile.mkdtemp())
         self.addCleanup(lambda: shutil.rmtree(self.tmp, ignore_errors=True))
+        self._old_kr = os.environ.pop("NEPSE_OPERATOR_KEYRING", None)
+        self.addCleanup(lambda: os.environ.__setitem__(
+            "NEPSE_OPERATOR_KEYRING", self._old_kr)
+            if self._old_kr else os.environ.pop(
+                "NEPSE_OPERATOR_KEYRING", None))
         self.root = self.tmp / "repo"
         (self.root / "evidence").mkdir(parents=True)
         tiers = {
@@ -58,25 +64,39 @@ class Fixture(unittest.TestCase):
         req = json.loads(
             (self.root / "evidence" / "release_gate_request_t.json")
             .read_text())
-        (self.root / "evidence" / "release_gate_approval.json").write_text(
-            json.dumps({
-                "kind": "release_gate_approval",
-                "request_sha256": req["tier_report_sha256"],
-                "decision": "APPROVED", "reviewer": "rev-1",
-                "decided_at": "2026-12-01T00:00:00+00:00",
-                "rationale": "ok"}))
-        # capture-side fixtures (outside repo/evidence to keep keyring external)
-        self.capdir = self.tmp / "caps" / "batch1" / "fragments"
-        self.capdir.mkdir(parents=True)
-        (self.capdir / "raw.bin").write_bytes(b"{}")
+        self.request = req
         self.keyfile = self.tmp / "sign.key"
         self.keyfile.write_text(KEY.hex())
         self.kid = p154.key_id(KEY)
         self.keyring = self.tmp / "keyring.json"
         self.keyring.write_text(json.dumps({"keys": [
             {"key_id": self.kid, "key_hex": KEY.hex()}]}))
+        self._write_gate_approval(req)
+        # capture-side fixtures (outside repo/evidence to keep keyring external)
+        self.capdir = self.tmp / "caps" / "batch1" / "fragments"
+        self.capdir.mkdir(parents=True)
+        (self.capdir / "raw.bin").write_bytes(b"{}")
         self.frag = self.capdir / "cap-1.fetch.json"
         self._write_frag()
+
+    def _write_gate_approval(self, req, **over):
+        payload = {
+            "decision": "APPROVED",
+            "request_sha256": req["tier_report_sha256"],
+            "methodology_version": "release_gate.v1",
+            "reviewer": "rev-1",
+            "decided_at": "2026-12-01T00:00:00+00:00",
+            "rationale": "ok",
+        }
+        payload.update(over)
+        (self.root / "evidence" / "release_gate_approval.json").write_text(
+            json.dumps({
+                "kind": "release_gate_approval",
+                "attestation": {
+                    "attestation_version": "p166.v1",
+                    "signer_key_id": self.kid,
+                    "payload": payload,
+                    "signature": p154.sign(payload, KEY)}}))
 
     def _write_frag(self, **over):
         rec = {
@@ -152,7 +172,9 @@ class AttestedPath(Fixture):
         self._attest()
         r = self._apply(keys=None)
         self.assertEqual(r["admitted"], 0)
-        self.assertEqual(r["release_state"], "BLOCKED_AUTHENTICITY")
+        # approval signature cannot be verified without a keyring —
+        # fails closed at the approval boundary before captures.
+        self.assertEqual(r["release_state"], "BLOCKED_APPROVAL")
         self.assertFalse((self.root / "evidence" /
                           "release_admission_t.json").exists())
 
@@ -176,12 +198,13 @@ class AttestedPath(Fixture):
 
     def test_unknown_signer_after_key_rotation_blocks(self):
         self._attest()
-        # rotate: keyring loses the signing key
+        # rotate: keyring loses the signing key — the gate approval
+        # itself can no longer authenticate (unknown signer).
         self.keyring.write_text(json.dumps({"keys": [
             {"key_id": "k_" + "0" * 16, "key_hex": ("dd" * 32)}]}))
         r = self._apply()
         self.assertEqual(r["admitted"], 0)
-        self.assertEqual(r["release_state"], "BLOCKED_AUTHENTICITY")
+        self.assertEqual(r["release_state"], "BLOCKED_APPROVAL")
 
     def test_spoofed_url_despite_valid_sig_blocks(self):
         self._write_frag(final_url="https://nepalstock.com.np.evil.com/x")
@@ -229,12 +252,13 @@ class ApprovalStillEnforced(Fixture):
         self.assertEqual(r["release_state"], "BLOCKED_APPROVAL")
 
     def test_direct_apply_gate_same_boundary(self):
-        # direct function call (bypass CLI) hits identical checks
+        # direct function call (bypass CLI) hits identical checks;
+        # without a keyring the signed approval cannot authenticate.
         self._attest()
         r = rg.apply_gate(self.root, "t", trusted_keys=None,
                           captures_root=self.tmp / "caps")
         self.assertEqual(r["admitted"], 0)
-        self.assertEqual(r["release_state"], "BLOCKED_AUTHENTICITY")
+        self.assertEqual(r["release_state"], "BLOCKED_APPROVAL")
 
 
 if __name__ == "__main__":

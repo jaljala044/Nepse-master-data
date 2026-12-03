@@ -1,0 +1,15 @@
+{
+ "artifact": "p317_field_correction_requests",
+ "generated": "2026-12-02",
+ "consensus_fields": 8348,
+ "by_field": {
+  "high": 2090,
+  "low": 2024,
+  "volume": 2161,
+  "turnover": 2073
+ },
+ "note": "field-level PARTIAL_FIELD_CORRECTION requests only; no incomplete candle promoted to scanner-ready OHLCV; P159-style binding with field-scoped key",
+ "csv": "p317_field_correction_requests_2026-12-02.csv",
+ "full_requests_artifact": "p317_field_requests_full_2026-12-02.json",
+ "admitted_records": 0
+}

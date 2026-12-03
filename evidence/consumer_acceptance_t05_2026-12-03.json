@@ -1,0 +1,103 @@
+{
+ "admitted_records": 0,
+ "assignment": "T05 latest-head consumer re-verification",
+ "consumer_gaps": [
+  "declared files[].rows not cross-checked against actual CSV row counts (digest binding covers bytes; producer-side row counts verified separately)",
+  "new certification stamps t/u cannot ship until owner issues attested gate approval and generation approval chain is re-bound \u2014 intentional fail-closed, not a defect"
+ ],
+ "consumers": {
+  "agent9": {
+   "head": "8f77d6fec5f85b62cf8d5b70a5dd9072ca36fd20",
+   "note": "known baseline 84bbf89c superseded; inspected diff 73dbba6e..8f77d6fe \u2014 consumer script byte-identical",
+   "pr": 546,
+   "script": "scripts/staging_release_refresh.py (UNCHANGED since 73dbba6e; head adds merged PR542/PR547/backtesting-v5/fundamentals context)",
+   "worktree": "/private/tmp/agent9-wt"
+  }
+ },
+ "executed": [
+  {
+   "result": "DRY-RUN OK both bundles: files=23 rows=549805 blocked=['broker_aggregates']",
+   "step": 1,
+   "test": "evidence validation (dry-run)"
+  },
+  {
+   "result": "canonical_release.py rehearsal ok=true \u2014 p166.v1 attested approval, build/verify/contract/scope/archive/activate/rollback/tamper/no-approval all pass in isolated tempdir",
+   "step": 2,
+   "test": "synthetic authenticated review"
+  },
+  {
+   "result": "rehearsal build admitted_matched=4 synthetic records; A70-A76 suite 20 tests pass (forged/plaintext/revoked/expired/missing-keyring rejected)",
+   "step": 3,
+   "test": "record-level admission rehearsal"
+  },
+  {
+   "result": "rel-2026-12-02n immutable generation reused (no rebuild); manifest sha f8fae8c4...",
+   "step": 4,
+   "test": "canonical generation"
+  },
+  {
+   "result": "--expected-digest enforced on import; mismatch rejected",
+   "step": 5,
+   "test": "dataset digest"
+  },
+  {
+   "result": "payload_sha256 23/23 coverage both directions; certification ledger+summary bindings mandatory",
+   "step": 6,
+   "test": "bundle verification"
+  },
+  {
+   "result": "IMPORTED+ACTIVATED bundle_r: 20 tables previous=None; then bundle_s: previous=r obsolete_views_dropped=1",
+   "step": 7,
+   "test": "typed database import"
+  },
+  {
+   "result": "cert view 211,311 rows; ohlcv_2026 34,795 rows; NIMB 2026-01-04 close=Decimal('191.800000000') volume=68376 BIGINT; types verified",
+   "step": 8,
+   "test": "backend readback"
+  },
+  {
+   "result": "scanner_eligibility.assess on real canonical rows -> 32 unverified-dimension errors (identity/lifecycle/session/provenance/basis/CA/availability) -> REJECT, no signals",
+   "step": 9,
+   "test": "application-level verification"
+  },
+  {
+   "result": "--rollback s->r: views restored from stored manifest; cert view back to _r; NIMB close re-verified 191.8",
+   "step": 10,
+   "test": "generation rollback"
+  },
+  {
+   "result": "kill -9 ~6s mid-import -> 0 staging_* tables -> immediate re-import IMPORTED+ACTIVATED clean",
+   "step": 11,
+   "test": "interrupted-import recovery"
+  },
+  {
+   "result": "admitted_records=1 -> REJECT; doctored payload_sha256 -> REJECT binding mismatch; post-import row UPDATE -> --verify-db REJECT digest mismatch",
+   "step": 12,
+   "test": "unauthorized promotion rejection"
+  }
+ ],
+ "generated_at_utc": "2026-12-03T08:15:00+00:00",
+ "kind": "release_consumer_acceptance_v3",
+ "producer": {
+  "branch": "agent8/admission-readiness",
+  "bundle_a": "evidence/staging_bundle_rel-2026-12-02n_2026-12-02r.json",
+  "bundle_a_sha256": "3f6def2f002b10dde4017e40e2c5426155e533edd415e2e73d16f5109a44f7ae",
+  "bundle_b": "evidence/staging_bundle_rel-2026-12-02n_2026-12-02s.json",
+  "bundle_b_sha256": "b98f76ae5ceaf24572e0aebbac84462dbcb2fd272610d69a3117efa2dad4a140",
+  "certification_note": "stamps t/u re-certified 211,311/211,311 source_bytes VERIFIED (price-volume-history recovery); new bundles at t/u correctly REJECTED by live_chain \u2014 generation's recorded approval is pre-A70 plaintext; owner-attested re-approval required before new bundles ship (see docs/FIRST_RELEASE_PROCEDURE.md)",
+  "certification_stamps": [
+   "t",
+   "u"
+  ],
+  "dataset_sha256_a": "6d5aeb26a23461fbc06cfc463c28eefe5d03d6c6412864c2366e5a14ea226f20",
+  "dataset_sha256_b": "576f43870a393033320d197666110aace3ca33c7c5bd87b5983c50560aaed91e",
+  "generation_id": "rel-2026-12-02n"
+ },
+ "restrictions": [
+  "research-only",
+  "admitted_records=0",
+  "no production escalation",
+  "previous generation preserved"
+ ],
+ "scanner_backtest": "scanner_eligibility.assess rejects real canonical rows on unverified dimensions @8f77d6fe; admission_allowed remains false"
+}

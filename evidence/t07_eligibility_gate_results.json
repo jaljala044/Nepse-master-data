@@ -1,0 +1,23 @@
+{
+ "rows_checked": 577042,
+ "violation_gate_counts": {
+  "G5": 180066,
+  "G4": 141,
+  "G1": 5
+ },
+ "verdict": "FAIL_CLOSED",
+ "note": "G5 dominates: Agent3 identity master covers only 281 symbols vs thousands of historical floorsheet symbols (bonds/funds/delisted). Identity coverage gap is an Agent-3 blocker, not a reconstruction defect.",
+ "per_dir": {
+  "evidence/t05_incremental_ohlcv": {
+   "rows": 15424,
+   "violations": 3179
+  },
+  "evidence/p311_chronology_ohlcv": {
+   "rows": 561618,
+   "violations": 176954
+  }
+ },
+ "calendar_sessions": 3629,
+ "identity_symbols": 281,
+ "admitted_records": 0
+}

@@ -1,0 +1,2453 @@
+{
+ "artifact": "p_agent4_june26_ca_clearance",
+ "generated": "2026-12-02",
+ "agent": 4,
+ "session": "2026-06-26",
+ "window": [
+  "2026-05-12",
+  "2026-08-10"
+ ],
+ "inputs": {
+  "agent1_p318_decisions": {
+   "commit": "673045ad06d972a1477800cbd074d83b510c3ad0",
+   "path": "evidence/p_agent4_june26_inputs/p318_june26_record_decisions_a1_673045ad.json",
+   "sha256": "7cc259d333ce1bd0f1ee0d0de154d457f2972b1114e0f27f001325688b8a65aa",
+   "manifest_recorded_sha256": "7cc259d033ce1bd0f1ee0d0de154d457f2972b1114e0f27f001325688b8a65aa"
+  },
+  "agent8_revalidation": {
+   "commit": "24ce35877475dafc6b03387b0f2d5af7359afa24",
+   "path": "evidence/p_agent4_june26_inputs/june26_2026_quarantine_revalidation_a8_24ce3587.csv",
+   "sha256": "b85d3f494d223e73dac6f95e5c6057039921d6e9275bcda1c36e7e231bf4060b"
+  },
+  "agent4_consolidated_events": {
+   "path": "evidence/p_agent4_ca_consolidated_events_2026-12-02.json",
+   "sha256": "6bd0e03280bf85bbfd10df63870f631cab06d17045e132f62978e60b13ba129b"
+  }
+ },
+ "priority_95_tail_symbols": 189,
+ "decision_counts": {
+  "CA_CLEAR_RAW_COMPARABILITY": 150,
+  "CA_HOLD_EVENT_WINDOW": 19,
+  "CA_HOLD_UNRESOLVED_CONFLICT": 14,
+  "CA_HOLD_NO_COVERAGE": 6
+ },
+ "results": [
+  {
+   "symbol": "AHL",
+   "security_id": "9150",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 3,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "AHPC",
+   "security_id": "360",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 12,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "AKJCL",
+   "security_id": "2788",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_EVENT_WINDOW",
+   "ca_reason": "3 CA event(s) within 2026-05-12..2026-08-10",
+   "window_hits": [
+    {
+     "kind": "agm_book_closure",
+     "book_close_date": "2026-06-05"
+    },
+    {
+     "kind": "agm_book_closure",
+     "book_close_date": "2026-06-05"
+    },
+    {
+     "kind": "agm_book_closure",
+     "agm_date": "2026-06-14"
+    }
+   ],
+   "ca_event_count_total": 7,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "AKPL",
+   "security_id": "2757",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 4,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "ALBSL",
+   "security_id": "2807",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_HOLD_UNRESOLVED_CONFLICT",
+   "ca_reason": "symbol in revised/conflicting proposal group",
+   "window_hits": [],
+   "ca_event_count_total": 14,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "ANLB",
+   "security_id": "9161",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 10,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "APHL",
+   "security_id": "9337",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_HOLD_NO_COVERAGE",
+   "ca_reason": "symbol outside 281-equity NEPSE-app acquisition cohort",
+   "window_hits": [],
+   "ca_event_count_total": 0,
+   "in_acquisition_coverage": false,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "API",
+   "security_id": "697",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_UNRESOLVED_CONFLICT",
+   "ca_reason": "symbol in revised/conflicting proposal group",
+   "window_hits": [],
+   "ca_event_count_total": 18,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "AVYAN",
+   "security_id": "8117",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_EVENT_WINDOW",
+   "ca_reason": "1 CA event(s) within 2026-05-12..2026-08-10",
+   "window_hits": [
+    {
+     "kind": "agm_book_closure",
+     "book_close_date": "2026-06-30"
+    }
+   ],
+   "ca_event_count_total": 4,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "BANDIPUR",
+   "security_id": "9297",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 1,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "BARUN",
+   "security_id": "686",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 11,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "BEDC",
+   "security_id": "9171",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 3,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "BGWT",
+   "security_id": "9214",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 4,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "BHCL",
+   "security_id": "9267",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 4,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "BHL",
+   "security_id": "8055",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 10,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "BHPL",
+   "security_id": "9135",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_UNRESOLVED_CONFLICT",
+   "ca_reason": "symbol in revised/conflicting proposal group",
+   "window_hits": [],
+   "ca_event_count_total": 3,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "BJHL",
+   "security_id": "9322",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 3,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "BNHC",
+   "security_id": "8032",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 7,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "BUNGAL",
+   "security_id": "9296",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 1,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "CGH",
+   "security_id": "2917",
+   "p318_decision_class": "TAPE_REFUTES_PUBLISHED",
+   "p318_request_type": "CORRECTION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 7,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "CHDC",
+   "security_id": "3946",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_EVENT_WINDOW",
+   "ca_reason": "1 CA event(s) within 2026-05-12..2026-08-10",
+   "window_hits": [
+    {
+     "kind": "agm_book_closure",
+     "book_close_date": "2026-05-13"
+    }
+   ],
+   "ca_event_count_total": 7,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "CHL",
+   "security_id": "2766",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 3,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "CITY",
+   "security_id": "9173",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 4,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "CKHL",
+   "security_id": "9232",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 3,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "CLI",
+   "security_id": "9209",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 10,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "CREST",
+   "security_id": "9252",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 1,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "CYCL",
+   "security_id": "8065",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 10,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "DHEL",
+   "security_id": "9293",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 1,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "DHPL",
+   "security_id": "2754",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 4,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "DOLTI",
+   "security_id": "9170",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 3,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "DORDI",
+   "security_id": "8070",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 3,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "EHPL",
+   "security_id": "8131",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 5,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "FMDBL",
+   "security_id": "490",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 16,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "FOWAD",
+   "security_id": "2758",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 10,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "GBBL",
+   "security_id": "417",
+   "p318_decision_class": "TAPE_REFUTES_PUBLISHED",
+   "p318_request_type": "CORRECTION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 14,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "GCIL",
+   "security_id": "9193",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 8,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "GHL",
+   "security_id": "2806",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 3,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "GLBSL",
+   "security_id": "2826",
+   "p318_decision_class": "TAPE_REFUTES_PUBLISHED",
+   "p318_request_type": "CORRECTION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 16,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "GLH",
+   "security_id": "2924",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 4,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "GMFBS",
+   "security_id": "2815",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 7,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "GMLI",
+   "security_id": "9246",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 9,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "GRDBL",
+   "security_id": "2744",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 8,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "GUFL",
+   "security_id": "204",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 5,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "GVL",
+   "security_id": "8045",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 5,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "HATHY",
+   "security_id": "9213",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 9,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "HDHPC",
+   "security_id": "2880",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_EVENT_WINDOW",
+   "ca_reason": "2 CA event(s) within 2026-05-12..2026-08-10",
+   "window_hits": [
+    {
+     "kind": "agm_book_closure",
+     "book_close_date": "2026-06-04"
+    },
+    {
+     "kind": "agm_book_closure",
+     "book_close_date": "2026-06-04"
+    }
+   ],
+   "ca_event_count_total": 5,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "HFIN",
+   "security_id": "9308",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_NO_COVERAGE",
+   "ca_reason": "symbol outside 281-equity NEPSE-app acquisition cohort",
+   "window_hits": [],
+   "ca_event_count_total": 0,
+   "in_acquisition_coverage": false,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "HHL",
+   "security_id": "8076",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 7,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "HIDCL",
+   "security_id": "2742",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 16,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "HIMSTAR",
+   "security_id": "9270",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 1,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "HPPL",
+   "security_id": "2767",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_EVENT_WINDOW",
+   "ca_reason": "2 CA event(s) within 2026-05-12..2026-08-10",
+   "window_hits": [
+    {
+     "kind": "agm_book_closure",
+     "book_close_date": "2026-07-02"
+    },
+    {
+     "kind": "agm_book_closure",
+     "book_close_date": "2026-07-02"
+    }
+   ],
+   "ca_event_count_total": 6,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "HRL",
+   "security_id": "9234",
+   "p318_decision_class": "TAPE_REFUTES_PUBLISHED",
+   "p318_request_type": "CORRECTION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 5,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "HURJA",
+   "security_id": "2824",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 2,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "IHL",
+   "security_id": "9176",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 4,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "ILBS",
+   "security_id": "2832",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 10,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "ILI",
+   "security_id": "9184",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_HOLD_UNRESOLVED_CONFLICT",
+   "ca_reason": "symbol in revised/conflicting proposal group",
+   "window_hits": [],
+   "ca_event_count_total": 10,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "JBLB",
+   "security_id": "4951",
+   "p318_decision_class": "TAPE_REFUTES_PUBLISHED",
+   "p318_request_type": "CORRECTION_CANDIDATE",
+   "ca_decision": "CA_HOLD_UNRESOLVED_CONFLICT",
+   "ca_reason": "symbol in revised/conflicting proposal group",
+   "window_hits": [],
+   "ca_event_count_total": 22,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "JHAPA",
+   "security_id": "9300",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 1,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "JOSHI",
+   "security_id": "2789",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 1,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "KBSH",
+   "security_id": "9196",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 7,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "KDL",
+   "security_id": "9151",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 13,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "KHPL",
+   "security_id": "9334",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_NO_COVERAGE",
+   "ca_reason": "symbol outside 281-equity NEPSE-app acquisition cohort",
+   "window_hits": [],
+   "ca_event_count_total": 0,
+   "in_acquisition_coverage": false,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "KKHC",
+   "security_id": "2751",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 4,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "KMCDB",
+   "security_id": "593",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 12,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "KPCL",
+   "security_id": "2787",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 12,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "KSBBL",
+   "security_id": "459",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_HOLD_EVENT_WINDOW",
+   "ca_reason": "1 CA event(s) within 2026-05-12..2026-08-10",
+   "window_hits": [
+    {
+     "kind": "cash_dividend",
+     "added_date": "2026-08-07",
+     "fy": "2025-2026",
+     "cash_dividend": 15.0,
+     "bonus_share": 0.0,
+     "right_share": 0.0
+    }
+   ],
+   "ca_event_count_total": 13,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "LBBL",
+   "security_id": "358",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 13,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "LEC",
+   "security_id": "2903",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 4,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "LLBS",
+   "security_id": "618",
+   "p318_decision_class": "TAPE_REFUTES_PUBLISHED",
+   "p318_request_type": "CORRECTION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 9,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "MABEL",
+   "security_id": "9287",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_EVENT_WINDOW",
+   "ca_reason": "1 CA event(s) within 2026-05-12..2026-08-10",
+   "window_hits": [
+    {
+     "kind": "agm_book_closure",
+     "book_close_date": "2026-06-26"
+    }
+   ],
+   "ca_event_count_total": 2,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "MAKAR",
+   "security_id": "9166",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 10,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "MANDU",
+   "security_id": "9212",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_EVENT_WINDOW",
+   "ca_reason": "2 CA event(s) within 2026-05-12..2026-08-10",
+   "window_hits": [
+    {
+     "kind": "bonus_share",
+     "added_date": "2026-06-01",
+     "fy": "2024-2025",
+     "cash_dividend": 0.5263,
+     "bonus_share": 10.0,
+     "right_share": 0.0
+    },
+    {
+     "kind": "cash_dividend",
+     "added_date": "2026-06-01",
+     "fy": "2024-2025",
+     "cash_dividend": 0.5263,
+     "bonus_share": 10.0,
+     "right_share": 0.0
+    }
+   ],
+   "ca_event_count_total": 10,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "MATRI",
+   "security_id": "694",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_EVENT_WINDOW",
+   "ca_reason": "2 CA event(s) within 2026-05-12..2026-08-10",
+   "window_hits": [
+    {
+     "kind": "agm_book_closure",
+     "book_close_date": "2026-07-07"
+    },
+    {
+     "kind": "agm_book_closure",
+     "book_close_date": "2026-06-07"
+    }
+   ],
+   "ca_event_count_total": 9,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "MBJC",
+   "security_id": "8031",
+   "p318_decision_class": "TAPE_REFUTES_PUBLISHED",
+   "p318_request_type": "CORRECTION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 5,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "MCHL",
+   "security_id": "9175",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 3,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "MEHL",
+   "security_id": "9203",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 5,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "MEL",
+   "security_id": "9179",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 6,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "MEN",
+   "security_id": "2913",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 14,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "MERO",
+   "security_id": "1741",
+   "p318_decision_class": "TAPE_REFUTES_PUBLISHED",
+   "p318_request_type": "CORRECTION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 13,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "MFIL",
+   "security_id": "516",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 13,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "MHCL",
+   "security_id": "9158",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 4,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "MHL",
+   "security_id": "8102",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 10,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "MHNL",
+   "security_id": "2811",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 6,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "MKCL",
+   "security_id": "9230",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 8,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "MKHC",
+   "security_id": "9149",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 2,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "MKHL",
+   "security_id": "9167",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 4,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "MKJC",
+   "security_id": "8005",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 10,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "MLBL",
+   "security_id": "401",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 14,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "MLBSL",
+   "security_id": "2925",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 8,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "MMKJL",
+   "security_id": "9217",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 4,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "MPFL",
+   "security_id": "471",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 6,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "MSHL",
+   "security_id": "9215",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 6,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "MSLB",
+   "security_id": "2768",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_UNRESOLVED_CONFLICT",
+   "ca_reason": "symbol in revised/conflicting proposal group",
+   "window_hits": [],
+   "ca_event_count_total": 15,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "NADEP",
+   "security_id": "2784",
+   "p318_decision_class": "TAPE_REFUTES_PUBLISHED",
+   "p318_request_type": "CORRECTION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 10,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "NBL",
+   "security_id": "517",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 8,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "NESDO",
+   "security_id": "8041",
+   "p318_decision_class": "TAPE_REFUTES_PUBLISHED",
+   "p318_request_type": "CORRECTION_CANDIDATE",
+   "ca_decision": "CA_HOLD_UNRESOLVED_CONFLICT",
+   "ca_reason": "symbol in revised/conflicting proposal group",
+   "window_hits": [],
+   "ca_event_count_total": 16,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "NGPL",
+   "security_id": "2743",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 9,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "NHDL",
+   "security_id": "2769",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 14,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "NICLBSL",
+   "security_id": "2887",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_EVENT_WINDOW",
+   "ca_reason": "1 CA event(s) within 2026-05-12..2026-08-10",
+   "window_hits": [
+    {
+     "kind": "agm_book_closure",
+     "book_close_date": "2026-06-02"
+    }
+   ],
+   "ca_event_count_total": 9,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "NIFRA",
+   "security_id": "2919",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 11,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "NIMB",
+   "security_id": "132",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 8,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "NLG",
+   "security_id": "559",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 15,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "NMB",
+   "security_id": "238",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 13,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "NMFBS",
+   "security_id": "2746",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_HOLD_UNRESOLVED_CONFLICT",
+   "ca_reason": "symbol in revised/conflicting proposal group",
+   "window_hits": [],
+   "ca_event_count_total": 18,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "NMIC",
+   "security_id": "9250",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 3,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "NMLBBL",
+   "security_id": "396",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_EVENT_WINDOW",
+   "ca_reason": "2 CA event(s) within 2026-05-12..2026-08-10",
+   "window_hits": [
+    {
+     "kind": "agm_book_closure",
+     "book_close_date": "2026-07-03"
+    },
+    {
+     "kind": "agm_book_closure",
+     "book_close_date": "2026-07-03"
+    }
+   ],
+   "ca_event_count_total": 12,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "NRIC",
+   "security_id": "2881",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 12,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "NRM",
+   "security_id": "9183",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 4,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "NRN",
+   "security_id": "2898",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 13,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "NWCL",
+   "security_id": "9233",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 5,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "NYADI",
+   "security_id": "8026",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 6,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "OMPL",
+   "security_id": "9256",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 3,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "PCIL",
+   "security_id": "9330",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_EVENT_WINDOW",
+   "ca_reason": "1 CA event(s) within 2026-05-12..2026-08-10",
+   "window_hits": [
+    {
+     "kind": "agm_book_closure",
+     "book_close_date": "2026-05-19"
+    }
+   ],
+   "ca_event_count_total": 1,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "PHCL",
+   "security_id": "8133",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 5,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "PMHPL",
+   "security_id": "2786",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 3,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "PPCL",
+   "security_id": "2813",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 5,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "PPL",
+   "security_id": "8122",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 3,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "PRVU",
+   "security_id": "255",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 8,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "PURE",
+   "security_id": "9258",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 5,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "RADHI",
+   "security_id": "2776",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 8,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "RAWA",
+   "security_id": "9181",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 3,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "RFPL",
+   "security_id": "8066",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_EVENT_WINDOW",
+   "ca_reason": "1 CA event(s) within 2026-05-12..2026-08-10",
+   "window_hits": [
+    {
+     "kind": "agm_book_closure",
+     "book_close_date": "2026-05-21"
+    }
+   ],
+   "ca_event_count_total": 2,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "RHGCL",
+   "security_id": "8108",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 3,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "RHPL",
+   "security_id": "2841",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 5,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "RLEL",
+   "security_id": "9324",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 2,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "RNLI",
+   "security_id": "9199",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 8,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "RSDC",
+   "security_id": "2748",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_UNRESOLVED_CONFLICT",
+   "ca_reason": "symbol in revised/conflicting proposal group",
+   "window_hits": [],
+   "ca_event_count_total": 13,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "RSML",
+   "security_id": "9306",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 2,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "RURU",
+   "security_id": "2935",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 11,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SABBL",
+   "security_id": "9305",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_HOLD_EVENT_WINDOW",
+   "ca_reason": "1 CA event(s) within 2026-05-12..2026-08-10",
+   "window_hits": [
+    {
+     "kind": "agm_book_closure",
+     "book_close_date": "2026-06-17"
+    }
+   ],
+   "ca_event_count_total": 1,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SAGAR",
+   "security_id": "9294",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 3,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SAHAS",
+   "security_id": "8021",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 8,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SAIL",
+   "security_id": "9301",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 2,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SANVI",
+   "security_id": "9263",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 1,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SAPDBL",
+   "security_id": "2860",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_EVENT_WINDOW",
+   "ca_reason": "1 CA event(s) within 2026-05-12..2026-08-10",
+   "window_hits": [
+    {
+     "kind": "agm_book_closure",
+     "book_close_date": "2026-06-16"
+    }
+   ],
+   "ca_event_count_total": 2,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SARBTM",
+   "security_id": "9242",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 11,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SBL",
+   "security_id": "145",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_HOLD_UNRESOLVED_CONFLICT",
+   "ca_reason": "symbol in revised/conflicting proposal group",
+   "window_hits": [],
+   "ca_event_count_total": 17,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SGHC",
+   "security_id": "8100",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 5,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SHEL",
+   "security_id": "2934",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 6,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SHINE",
+   "security_id": "473",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 20,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SHIVM",
+   "security_id": "2809",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 13,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SHPC",
+   "security_id": "591",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 7,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SIFC",
+   "security_id": "244",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_UNRESOLVED_CONFLICT",
+   "ca_reason": "symbol in revised/conflicting proposal group",
+   "window_hits": [],
+   "ca_event_count_total": 13,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SIKLES",
+   "security_id": "8126",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 9,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SINDU",
+   "security_id": "561",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 6,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SJCL",
+   "security_id": "2842",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 5,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SKBBL",
+   "security_id": "574",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 15,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SKHEL",
+   "security_id": "9325",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 1,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SKHL",
+   "security_id": "9323",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_NO_COVERAGE",
+   "ca_reason": "symbol outside 281-equity NEPSE-app acquisition cohort",
+   "window_hits": [],
+   "ca_event_count_total": 0,
+   "in_acquisition_coverage": false,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SLBBL",
+   "security_id": "545",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_HOLD_EVENT_WINDOW",
+   "ca_reason": "1 CA event(s) within 2026-05-12..2026-08-10",
+   "window_hits": [
+    {
+     "kind": "agm_book_closure",
+     "agm_date": "2026-05-15"
+    }
+   ],
+   "ca_event_count_total": 15,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SLBSL",
+   "security_id": "2804",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_UNRESOLVED_CONFLICT",
+   "ca_reason": "symbol in revised/conflicting proposal group",
+   "window_hits": [],
+   "ca_event_count_total": 10,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SMATA",
+   "security_id": "2761",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 13,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SMB",
+   "security_id": "2771",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 18,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SMFBS",
+   "security_id": "2829",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_UNRESOLVED_CONFLICT",
+   "ca_reason": "symbol in revised/conflicting proposal group",
+   "window_hits": [
+    {
+     "kind": "agm_book_closure",
+     "book_close_date": "2026-07-06"
+    }
+   ],
+   "ca_event_count_total": 12,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SMH",
+   "security_id": "9148",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_UNRESOLVED_CONFLICT",
+   "ca_reason": "symbol in revised/conflicting proposal group",
+   "window_hits": [],
+   "ca_event_count_total": 9,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SMHL",
+   "security_id": "9146",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 9,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SMJC",
+   "security_id": "9159",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 5,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SMPDA",
+   "security_id": "2896",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_HOLD_EVENT_WINDOW",
+   "ca_reason": "1 CA event(s) within 2026-05-12..2026-08-10",
+   "window_hits": [
+    {
+     "kind": "agm_book_closure",
+     "book_close_date": "2026-05-19"
+    }
+   ],
+   "ca_event_count_total": 9,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SNLI",
+   "security_id": "9201",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 8,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SNORL",
+   "security_id": "9344",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 3,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SOHL",
+   "security_id": "9311",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_NO_COVERAGE",
+   "ca_reason": "symbol outside 281-equity NEPSE-app acquisition cohort",
+   "window_hits": [],
+   "ca_event_count_total": 0,
+   "in_acquisition_coverage": false,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SONA",
+   "security_id": "9216",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 4,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SOPL",
+   "security_id": "9336",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_NO_COVERAGE",
+   "ca_reason": "symbol outside 281-equity NEPSE-app acquisition cohort",
+   "window_hits": [],
+   "ca_event_count_total": 0,
+   "in_acquisition_coverage": false,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SPC",
+   "security_id": "8025",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 5,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SPDL",
+   "security_id": "2759",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 5,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SPHL",
+   "security_id": "8121",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 5,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SPL",
+   "security_id": "9147",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 2,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SSHL",
+   "security_id": "2907",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 5,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SWASTIK",
+   "security_id": "9295",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 2,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "SYPNL",
+   "security_id": "9303",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 1,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "TAMOR",
+   "security_id": "9156",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 6,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "TPC",
+   "security_id": "8022",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 6,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "TPKHL",
+   "security_id": "9343",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 2,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "TSHL",
+   "security_id": "9194",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 2,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "TTL",
+   "security_id": "9262",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 2,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "TVCL",
+   "security_id": "9218",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 5,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "UHEWA",
+   "security_id": "8099",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 8,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "ULBSL",
+   "security_id": "8063",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_EVENT_WINDOW",
+   "ca_reason": "3 CA event(s) within 2026-05-12..2026-08-10",
+   "window_hits": [
+    {
+     "kind": "agm_book_closure",
+     "book_close_date": "2026-05-13"
+    },
+    {
+     "kind": "agm_book_closure",
+     "book_close_date": "2026-05-14"
+    },
+    {
+     "kind": "agm_book_closure",
+     "book_close_date": "2026-05-13"
+    }
+   ],
+   "ca_event_count_total": 12,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "ULHC",
+   "security_id": "9208",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 1,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "UMRH",
+   "security_id": "2914",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 12,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "UNHPL",
+   "security_id": "2831",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 9,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "UNLB",
+   "security_id": "9140",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 4,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "UPCL",
+   "security_id": "2810",
+   "p318_decision_class": "TAPE_PARTIAL_MATCH_HLV",
+   "p318_request_type": "HOLD",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 5,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "UPPER",
+   "security_id": "2792",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 7,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "USHEC",
+   "security_id": "8104",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 3,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "USHL",
+   "security_id": "9192",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 6,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "VLBS",
+   "security_id": "687",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_HOLD_EVENT_WINDOW",
+   "ca_reason": "1 CA event(s) within 2026-05-12..2026-08-10",
+   "window_hits": [
+    {
+     "kind": "agm_book_closure",
+     "book_close_date": "2026-06-25"
+    }
+   ],
+   "ca_event_count_total": 8,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "VLUCL",
+   "security_id": "9225",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 3,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  },
+  {
+   "symbol": "YMHL",
+   "security_id": "9342",
+   "p318_decision_class": "TAPE_CONFIRMS_PUBLISHED",
+   "p318_request_type": "ADMISSION_CANDIDATE",
+   "ca_decision": "CA_CLEAR_RAW_COMPARABILITY",
+   "ca_reason": "no CA event in window, no unresolved conflict, coverage present; adjusted-series eligibility still requires verified effective dates",
+   "window_hits": [],
+   "ca_event_count_total": 1,
+   "in_acquisition_coverage": true,
+   "domain_note": "CA clearance only; admission/exclusion decided by Agents 1/8 via release gate"
+  }
+ ],
+ "admitted_records": 0
+}

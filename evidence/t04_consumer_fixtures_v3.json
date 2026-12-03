@@ -1,0 +1,435 @@
+{
+ "task": "T04_consumer_fixtures_v3",
+ "generated": "2026-12-02",
+ "consumes": [
+  "t13_security_eligibility_ledger.csv.gz",
+  "t17_intraday/ + t17_intraday_manifest.json"
+ ],
+ "fixtures": [
+  {
+   "producer_sha": "761c04690a3fd271a7828dcbbea9899dddc32c67",
+   "consumer_sha": "761c04690a3fd271a7828dcbbea9899dddc32c67",
+   "consumer": "t14_consumer_fixtures_v3",
+   "date": "2026-08-26",
+   "symbol": "NABIL",
+   "source": "hf",
+   "interval": "15m",
+   "decision_ts": "2026-08-26T18:00:00+05:45",
+   "decision_ts_utc": "2026-08-26T12:15:00+00:00",
+   "intervals": 17,
+   "features": {
+    "bos_choch": [],
+    "fvg": [
+     {
+      "type": "FVG_BEAR",
+      "zone_low": "536.80",
+      "zone_high": "537.00",
+      "at_bucket": "870"
+     }
+    ],
+    "sweeps": [],
+    "volume_confirmation": "UNAVAILABLE",
+    "ambiguous_intervals": [
+     [
+      645,
+      "AMBIGUITY_UNKNOWN"
+     ],
+     [
+      660,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      675,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      705,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      720,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      735,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      750,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      780,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      810,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      825,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      840,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      855,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      870,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ]
+    ],
+    "sequencing_restricted_features": [
+     "liquidity_sweeps"
+    ],
+    "note": "interval OHLC does not prove intra-interval transaction sequence; no order-book depth inferred"
+   },
+   "ledger_sha256": "75f6fb78521fdd5185591655680ea6e782ef2250f630d05170636387ad90cb36",
+   "candle_file_sha256": "7c94b89cf490d62ac21bdfc337d1479257640497b3a2a2d19a1d2f9070c4a8d7",
+   "verdict": "PASS_WITH_RESTRICTIONS"
+  },
+  {
+   "producer_sha": "761c04690a3fd271a7828dcbbea9899dddc32c67",
+   "consumer_sha": "761c04690a3fd271a7828dcbbea9899dddc32c67",
+   "consumer": "t14_consumer_fixtures_v3",
+   "date": "2026-06-26",
+   "symbol": "NABIL",
+   "source": "hf",
+   "interval": "15m",
+   "decision_ts": "2026-06-26T18:00:00+05:45",
+   "decision_ts_utc": "2026-06-26T12:15:00+00:00",
+   "intervals": 16,
+   "features": {
+    "bos_choch": [],
+    "fvg": [
+     {
+      "type": "FVG_BEAR",
+      "zone_low": "521.00",
+      "zone_high": "522.00",
+      "at_bucket": "705"
+     }
+    ],
+    "sweeps": [],
+    "volume_confirmation": "UNAVAILABLE",
+    "ambiguous_intervals": [
+     [
+      660,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      675,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      690,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      705,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      720,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      735,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      765,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      780,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      795,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      810,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      825,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      840,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      870,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      885,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ]
+    ],
+    "sequencing_restricted_features": [
+     "liquidity_sweeps"
+    ],
+    "note": "interval OHLC does not prove intra-interval transaction sequence; no order-book depth inferred"
+   },
+   "ledger_sha256": "75f6fb78521fdd5185591655680ea6e782ef2250f630d05170636387ad90cb36",
+   "candle_file_sha256": "73452fd090fb0498f757c0685598dbb878c71bbaf65ffc04ec7b375192bce09f",
+   "verdict": "PASS_WITH_RESTRICTIONS"
+  },
+  {
+   "producer_sha": "761c04690a3fd271a7828dcbbea9899dddc32c67",
+   "consumer_sha": "761c04690a3fd271a7828dcbbea9899dddc32c67",
+   "consumer": "t14_consumer_fixtures_v3",
+   "date": "2026-08-26",
+   "symbol": "ADBL",
+   "source": "hf",
+   "interval": "15m",
+   "decision_ts": "2026-08-26T18:00:00+05:45",
+   "decision_ts_utc": "2026-08-26T12:15:00+00:00",
+   "intervals": 16,
+   "features": {
+    "bos_choch": [],
+    "fvg": [
+     {
+      "type": "FVG_BEAR",
+      "zone_low": "299.00",
+      "zone_high": "300.00",
+      "at_bucket": "705"
+     },
+     {
+      "type": "FVG_BEAR",
+      "zone_low": "296.10",
+      "zone_high": "297.10",
+      "at_bucket": "735"
+     },
+     {
+      "type": "FVG_BULL",
+      "zone_low": "296.20",
+      "zone_high": "298.00",
+      "at_bucket": "795"
+     },
+     {
+      "type": "FVG_BEAR",
+      "zone_low": "297.10",
+      "zone_high": "298.00",
+      "at_bucket": "810"
+     }
+    ],
+    "sweeps": [],
+    "volume_confirmation": "UNAVAILABLE",
+    "ambiguous_intervals": [
+     [
+      690,
+      "AMBIGUITY_UNKNOWN"
+     ],
+     [
+      720,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      735,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      750,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      765,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      780,
+      "AMBIGUITY_UNKNOWN"
+     ],
+     [
+      810,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      825,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      840,
+      "AMBIGUITY_UNKNOWN"
+     ],
+     [
+      855,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      870,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      885,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ]
+    ],
+    "sequencing_restricted_features": [
+     "liquidity_sweeps"
+    ],
+    "note": "interval OHLC does not prove intra-interval transaction sequence; no order-book depth inferred"
+   },
+   "ledger_sha256": "75f6fb78521fdd5185591655680ea6e782ef2250f630d05170636387ad90cb36",
+   "candle_file_sha256": "7c94b89cf490d62ac21bdfc337d1479257640497b3a2a2d19a1d2f9070c4a8d7",
+   "verdict": "PASS_WITH_RESTRICTIONS"
+  },
+  {
+   "producer_sha": "761c04690a3fd271a7828dcbbea9899dddc32c67",
+   "consumer_sha": "761c04690a3fd271a7828dcbbea9899dddc32c67",
+   "consumer": "t14_consumer_fixtures_v3",
+   "date": "2026-06-26",
+   "symbol": "ADBL",
+   "source": "hf",
+   "interval": "15m",
+   "decision_ts": "2026-06-26T18:00:00+05:45",
+   "decision_ts_utc": "2026-06-26T12:15:00+00:00",
+   "intervals": 15,
+   "features": {
+    "bos_choch": [],
+    "fvg": [
+     {
+      "type": "FVG_BEAR",
+      "zone_low": "304.00",
+      "zone_high": "307.80",
+      "at_bucket": "690"
+     },
+     {
+      "type": "FVG_BULL",
+      "zone_low": "304.00",
+      "zone_high": "306.00",
+      "at_bucket": "735"
+     },
+     {
+      "type": "FVG_BULL",
+      "zone_low": "305.00",
+      "zone_high": "306.00",
+      "at_bucket": "750"
+     },
+     {
+      "type": "FVG_BEAR",
+      "zone_low": "304.50",
+      "zone_high": "306.00",
+      "at_bucket": "795"
+     }
+    ],
+    "sweeps": [],
+    "volume_confirmation": "UNAVAILABLE",
+    "ambiguous_intervals": [
+     [
+      660,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      675,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      690,
+      "AMBIGUITY_UNKNOWN"
+     ],
+     [
+      705,
+      "AMBIGUITY_UNKNOWN"
+     ],
+     [
+      720,
+      "AMBIGUITY_UNKNOWN"
+     ],
+     [
+      735,
+      "AMBIGUITY_UNKNOWN"
+     ],
+     [
+      750,
+      "AMBIGUITY_UNKNOWN"
+     ],
+     [
+      765,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      780,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      795,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      810,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      840,
+      "AMBIGUITY_UNKNOWN"
+     ],
+     [
+      855,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ],
+     [
+      870,
+      "AMBIGUITY_UNKNOWN"
+     ],
+     [
+      885,
+      "AMBIGUOUS_TIMESTAMP_TIES"
+     ]
+    ],
+    "sequencing_restricted_features": [
+     "liquidity_sweeps"
+    ],
+    "note": "interval OHLC does not prove intra-interval transaction sequence; no order-book depth inferred"
+   },
+   "ledger_sha256": "75f6fb78521fdd5185591655680ea6e782ef2250f630d05170636387ad90cb36",
+   "candle_file_sha256": "73452fd090fb0498f757c0685598dbb878c71bbaf65ffc04ec7b375192bce09f",
+   "verdict": "PASS_WITH_RESTRICTIONS"
+  }
+ ],
+ "negative": [
+  {
+   "case": "missing_decision_ts",
+   "verdict": "REJECTED_DECISION_TIMESTAMP_MISSING"
+  },
+  {
+   "case": "malformed_decision_ts",
+   "verdict": "REJECTED_DECISION_TIMESTAMP_MALFORMED"
+  },
+  {
+   "case": "naive_decision_ts",
+   "verdict": "REJECTED_DECISION_TIMESTAMP_NOT_TIMEZONE_AWARE"
+  },
+  {
+   "case": "future_decision_ts",
+   "verdict": "REJECTED_DECISION_TIMESTAMP_IN_FUTURE"
+  },
+  {
+   "case": "t13_demoted_but_t06_verified",
+   "verdict": "REJECTED_NO_T13_ROW"
+  },
+  {
+   "case": "unverified_date",
+   "verdict": "REJECTED_NO_T13_ROW"
+  },
+  {
+   "case": "missing_symbol",
+   "verdict": "REJECTED_NO_T13_ROW"
+  },
+  {
+   "case": "verified_nabil",
+   "verdict": "PASS_WITH_RESTRICTIONS",
+   "intervals": 17
+  }
+ ],
+ "status": "PARTIAL",
+ "admitted_records": 0
+}

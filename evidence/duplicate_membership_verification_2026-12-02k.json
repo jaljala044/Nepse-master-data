@@ -1,0 +1,19 @@
+{
+ "admitted_occurrences_by_candidate_set": {
+  "chukul_history": 385,
+  "nepse_official": 37699,
+  "sharesansar_history": 37314
+ },
+ "admitted_records": 0,
+ "generated_at_utc": "2026-12-02T00:00:00+00:00",
+ "generation_id": "rel-2026-12-02k",
+ "group_size_distribution_incl_first": {
+  "2": 37699
+ },
+ "groups": 37699,
+ "held_member_rows": 37699,
+ "kind": "duplicate_membership_verification",
+ "method": "every held duplicate key re-counted against all admission_candidates_*.csv rows whose key is in release_admission keys; expected occurrences = held members + 1 first occurrence",
+ "occurrence_mismatches": 0,
+ "total_admitted_occurrences": 75398
+}

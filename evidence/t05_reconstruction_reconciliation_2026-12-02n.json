@@ -1,0 +1,21 @@
+{
+ "admission": "NONE \u2014 open/close unresolved (HOLD_UNRESOLVED_ORDER), chronology UNAVAILABLE per t04_field_eligibility; hlvtv fields CONDITIONAL on 6 gates incl Agent3 identity + Agent4 price basis",
+ "admitted_records": 0,
+ "canonical_overlap_pairs": 8947,
+ "field_eligibility": {
+  "hlvtv_conditional_oc_hold": 15424
+ },
+ "generated_by": "agent8 canonical_release integration",
+ "head": "b177fafb502cfb0f79e9d32912e687d28c713093",
+ "new_pairs_by_year": {
+  "2026": 6477
+ },
+ "oc_status": {
+  "HOLD_UNRESOLVED_ORDER": 15424
+ },
+ "pr": "#50",
+ "rows": 15424,
+ "source": "evidence/t05_incremental_ohlcv (45 session files, Agent7 t05_incremental_recon)",
+ "task": "T05_agent7_reconstruction_integration",
+ "unique_symbols": 435
+}

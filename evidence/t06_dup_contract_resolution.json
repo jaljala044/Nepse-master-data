@@ -1,0 +1,22 @@
+{
+ "task": "T06_dup_contracts",
+ "fail_txn_gt_unique_total": 4443,
+ "by_year_source": {
+  "2015|kaggle": 46,
+  "2016|kaggle": 53,
+  "2018|kaggle": 22,
+  "2019|kaggle": 49,
+  "2021|kaggle": 5,
+  "2024|hf": 1747,
+  "2025|hf": 2521
+ },
+ "blocked_no_contract_evidence": 353,
+ "blocked": {
+  "2026-07-24|": 353
+ },
+ "resolution": "353 resolved via chukul transaction IDs; 4,443 FAIL_TXN_GT_UNIQUE remain UNRESOLVED (hf 2024-25: 4,268; kaggle: 175) pending Agent5 contract-level dedup",
+ "admitted_records": 0,
+ "resolved_353": "all 353 rows (2026-07-24, source column absent legacy schema) verified: txn_count <= unique chukul `transaction` ids per symbol, 353/353 symbols covered -> G2 PASS",
+ "resolved_count": 353,
+ "unresolved_count": 4443
+}

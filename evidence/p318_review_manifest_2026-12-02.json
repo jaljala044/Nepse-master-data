@@ -1,0 +1,43 @@
+{
+ "artifact": "p318_review_manifest",
+ "generated": "2026-12-02",
+ "branch": "agent1/historical-ohlcv-acquisition-2017-onward",
+ "reproduce": "python3 tools/p318_priority_quarantine.py",
+ "tests": "python3 -m unittest test_p318_priority_quarantine",
+ "inputs": {
+  "committed": [
+   "evidence/p213_reconstructed_ohlcv_v2/",
+   "quarantine/",
+   "partially_verified/",
+   "verified/ohlcv/daily/",
+   "evidence/p170_*_2026-12-02.json",
+   "evidence/p317_field_correction_requests_2026-12-02.csv",
+   "evidence/p316_*_2026-12-02.*"
+  ],
+  "staged": [
+   "data/staging/p317_inputs/p95_*",
+   "data/staging/p315_recovery_candidates_full_2026-12-01.json",
+   "data/staging/p316_recovery_2026-12-02/",
+   "data/staging/p317_quarantine_2026-12-02/",
+   "data/staging/hf_floorsheet/",
+   "data/staging/srijan_nepse_data/",
+   "data/staging/chukul_ohlcv_2015_2026/",
+   "data/staging/sharesansar_ohlcv_2015_2026/",
+   "data/staging/ten_year_ohlcv/",
+   "data/staging/ibliss/"
+  ]
+ },
+ "artifacts": {
+  "p318_agent8_handoff_2026-12-02.json": "7d94b9c2770edbff65a5eb77091dd3db68461408021788f86f5f8f460e104421",
+  "p318_field_certification_2026-12-02.json": "bd354d7355f834e9088442cf7338e6c08e81dd9f0d23fdcc2fbc320327be1e18",
+  "p318_final_report_2026-12-02.json": "fdfe3a2ddcc116a70cf79dcf81f788cbbb125827dd6f64cc2c1fe220a5856e97",
+  "p318_june26_decisions_2026-12-02.json": "83fec82b2df3cb6c9478536a629c1a228085569f50bc789a89b61abeeabc5b5d",
+  "p318_p170_reassessment_2026-12-02.json": "779210c71a9d996f83b27e03c07923908881c37403ed945d2075c60b7282e008",
+  "p318_repeat_rootcause_2026-12-02.json": "b5708e833456f54283e9791a05aad0c6afd07323d0662f862c25ed141106224a",
+  "p318_staging_manifest_2026-12-02.json": "abd2a71500eb56bef76343fce21d1c0f0fe8fea49798bf9db8aa2b5189a4f47e",
+  "p318_sypnl_decision_2026-12-02.json": "f97d9d96baa25b5f71d10fbfa9ed743080cbbbd6319f19aecc743e26970fcc59",
+  "p318_w200_targeted_probe_2026-12-02.json": "1f12acf4c8f84ef77c0b709e797f755874e06dedbe23a5f508d4d6f64e306363"
+ },
+ "staging_manifest": "evidence/p318_staging_manifest_2026-12-02.json",
+ "admitted_records": 0
+}
