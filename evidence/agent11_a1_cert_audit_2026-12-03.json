@@ -1,0 +1,31 @@
+{
+ "artifact": "agent11_a1_cert_audit_2026-12-03",
+ "auditor": "Agent 11 independent QA",
+ "producer": {
+  "repo": "jaljala044/Nepse-master-data",
+  "branch": "agent1/p353-p360-final-data-certification",
+  "head": "3183164398ca8af3296afd85f8072d0a38b9873f",
+  "supersedes": "95f25dee (PR #75)"
+ },
+ "audit_scope": "P338-P352 reconciliation + P353-P360 successor; 7,574 factually-eligible vs suspension-status question",
+ "verified_findings": {
+  "p354_crosswalk_rows": "11,743 data rows + header verified by independent csv parse",
+  "suspension_clearance": "UNVERIFIED for ALL 11,743 rows incl. all 7,574 FACTUALLY_ELIGIBLE_OWNER_PENDING -> mandatory dimension NOT satisfied; records are NOT fully certified",
+  "point_in_time": "NOT_CERTIFIED 5,092 / UNVERIFIED 6,651 / certified 0",
+  "owner_authorization": "NOT_GRANTED all 11,743",
+  "production_admission": "BLOCKED all 11,743",
+  "factual_completeness_PASS_7574": "conjunction of price_volume VERIFIED + session PASS + lifecycle/ca/pit dims per P350; does NOT include suspension clearance or owner auth",
+  "p350_input_sha256": "4b9b026d362ad4b5180cff48428ac9db89112451dd0384398b7e70baaaee84cc independently recomputed == claimed",
+  "p353_repair": "P352 defects (null result, stale producer head, /tmp ephemeral paths, truncated digests) repaired: durable evidence/p353/ committed, 31/31 steps, full sha256, exact producer 6ce240a7 / consumer 82af1459",
+  "agent8_certification_coverage": "6,651/11,743 cohort keys have Agent-8 rows; 5,092 lack (3,062 non-equity scope + ~2,030 equity identity/lifecycle gaps)"
+ },
+ "conclusion": "Agent 1 labels are honest and fail-closed: 0 certified, 8,014 owner-pending, 3,062 reference-only, 667 restricted (p359). The 7,574 factually-eligible records do NOT satisfy every mandatory certification dimension (suspension_clearance UNVERIFIED all; point_in_time unverified; owner auth absent). No defect found; consistent with 'do not accept incomplete factual dimensions as full certification'.",
+ "remaining_gaps": [
+  "suspension registry evidence absent (Owner/Agent-3 external)",
+  "PIT certification for 11,743",
+  "44 rebuilds/15,424 obs/8,947 corroborations spot-verified via digests, not full re-derivation",
+  "two P313 failures remain owner-blocked"
+ ],
+ "admitted_records": 0,
+ "budget_usd": 0
+}
