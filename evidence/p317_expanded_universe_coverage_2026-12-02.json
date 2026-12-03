@@ -1,0 +1,45 @@
+{
+ "artifact": "p317_expanded_universe_coverage",
+ "generated": "2026-12-02",
+ "scope_start": "2015-01-01",
+ "p168_records": 952,
+ "symbols_with_effective_dates": 281,
+ "open_sessions_2015plus": 2720,
+ "symbol_session_pairs_evaluated": "computed",
+ "new_missing_pairs": 54740,
+ "missing_by_lifecycle_state": {
+  "eligible_trading_candidate": 54740
+ },
+ "missing_by_instrument_class": {
+  "ordinary_equity": 54740
+ },
+ "missing_split": {
+  "symbol_has_verified_rows_somewhere": 12257,
+  "symbol_zero_verified_rows_suspension_suspect": 42483,
+  "zero_verified_symbols": {
+   "NLO": 2649,
+   "BNL": 2286,
+   "UAIL": 1956,
+   "HLI": 1940,
+   "SALICO": 1914,
+   "SPIL": 1886,
+   "SJLIC": 1843,
+   "RIDI": 1752,
+   "HEI": 1741,
+   "SWMF": 1481,
+   "LSL": 1480,
+   "NABBC": 1333,
+   "NICL": 1237,
+   "NFS": 1172,
+   "STC": 1084,
+   "NABIL": 1044,
+   "BBC": 960,
+   "CORBL": 947,
+   "UNL": 944,
+   "BFC": 837
+  }
+ },
+ "note": "universe = P168 effective-dated identities (trading/listing start required) minus P169 suspension windows; 952 reference securities NOT treated as historically tradable; missing = absent from all partitions",
+ "detail_artifact": "p317_expanded_universe_missing_2026-12-02.csv",
+ "admitted_records": 0
+}

@@ -1,0 +1,28 @@
+{
+ "admitted_records": 0,
+ "all_pass": true,
+ "checks": [
+  {
+   "check": "invalid_date_blocked",
+   "result": "PASS"
+  },
+  {
+   "check": "nimb_predecessor_blocked",
+   "result": "PASS"
+  },
+  {
+   "check": "non_equity_flagged",
+   "result": "PASS"
+  },
+  {
+   "check": "identity_only_not_verified",
+   "result": "PASS"
+  },
+  {
+   "check": "missing_dates_not_verified",
+   "result": "PASS"
+  }
+ ],
+ "consumer_tests_version": "p171-identity-integration-1.0.0",
+ "generated_at": "2026-12-02T05:02:41.217320+00:00"
+}

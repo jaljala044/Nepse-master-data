@@ -1,0 +1,17 @@
+{
+ "admitted_records": 0,
+ "branch": "agent3/quantitative-backtesting-engine",
+ "file_sha256": {
+  "canonical_data_admission.py": "19cd8173f2e147e3ebb72336d59009551a9dd39dc189d93668fe2ce258c17533",
+  "historical_segment_eligibility.py": "a4aedf3294579c541629da29bcfadc01b70d9430afc4ec3dee839d79945ef9b6"
+ },
+ "files": {
+  "canonical_data_admission.py": "vendor/pr545/canonical_data_admission.py",
+  "historical_segment_eligibility.py": "vendor/pr545/historical_segment_eligibility.py"
+ },
+ "head_sha": "3cd7bcb927f07136ec887243db9efb7e4c666730",
+ "kind": "agent3_pr545_vendored_gate_files",
+ "note": "PIT admission + historical segment gates consumed read-only for T04 consumer acceptance; consumer repo/commit pinned, not weakened",
+ "pull_request": 545,
+ "source_repo": "jaljala044/nepse-elite-ai-scanner-pro"
+}

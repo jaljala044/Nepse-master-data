@@ -1,0 +1,216 @@
+{
+ "artifact": "p322_calendar_certification_evidence",
+ "generated_at": "2026-12-02",
+ "admitted_records": 0,
+ "note": "Observed trading activity is NOT independently certified calendar status. No session auto-certified. Restrictions preserved.",
+ "dates": {
+  "2026-11-29": {
+   "calendar_status": "NOT_IN_CALENDAR",
+   "session_class": "MISSING_EVIDENCE",
+   "retrieved_at": "2026-12-02T14:41:19.366843+00:00",
+   "sources": {
+    "nepse_official_today_price": {
+     "status": "UNKNOWN_CALENDAR",
+     "sha256": null,
+     "rows": 0,
+     "error": "schema: empty content[] for open session",
+     "updated_at": "2026-12-02T14:41:21.261967+00:00"
+    },
+    "yonepse_floorsheet": {
+     "status": "UNKNOWN_CALENDAR",
+     "sha256": null,
+     "rows": 0,
+     "error": "yonepse_floorsheet:2026-11-29: RuntimeError: HTTP 404",
+     "updated_at": "2026-12-02T14:41:28.020395+00:00"
+    }
+   },
+   "raw_artifacts": [],
+   "candidate_rows": null,
+   "calendar_decision_proposal": "PROPOSE_NON_TRADING_REVIEW",
+   "restrictions": [
+    "NOT_IN_CALENDAR",
+    "MISSING_EVIDENCE",
+    "AWAITING_CALENDAR_OWNER_CERTIFICATION"
+   ]
+  },
+  "2026-11-30": {
+   "calendar_status": "NOT_IN_CALENDAR",
+   "session_class": "MISSING_EVIDENCE",
+   "retrieved_at": "2026-12-02T12:56:33.588473+00:00",
+   "sources": {
+    "nepse_official_today_price": {
+     "status": "UNKNOWN_CALENDAR",
+     "sha256": "60e0b6d988e82c47f3276058d3dde2ff56b6c786c5011d1f3bf87fe5e45df65c",
+     "rows": 358,
+     "error": null,
+     "updated_at": "2026-12-02T12:56:36.451409+00:00"
+    },
+    "yonepse_floorsheet": {
+     "status": "UNKNOWN_CALENDAR",
+     "sha256": "2e13876c0e7d4e482b3b6ec5127ef2856254bab981a74301b3241d9d92240977",
+     "rows": 358,
+     "error": null,
+     "updated_at": "2026-12-02T12:56:38.439473+00:00"
+    }
+   },
+   "raw_artifacts": [
+    {
+     "source": "nepse_official_today_price",
+     "file": "2026-11-30.json",
+     "sha256": "60e0b6d988e82c47f3276058d3dde2ff56b6c786c5011d1f3bf87fe5e45df65c",
+     "bytes": 185185,
+     "retrieved_at": "2026-12-02T12:56:36.401715+00:00",
+     "status": "OK"
+    },
+    {
+     "source": "yonepse_floorsheet",
+     "file": "2026-11-30.json",
+     "sha256": "2e13876c0e7d4e482b3b6ec5127ef2856254bab981a74301b3241d9d92240977",
+     "bytes": 2478240,
+     "retrieved_at": "2026-12-02T12:56:38.410513+00:00",
+     "status": "OK"
+    }
+   ],
+   "candidate_rows": 716,
+   "calendar_decision_proposal": "PROPOSE_OPEN_REVIEW",
+   "restrictions": [
+    "NOT_IN_CALENDAR",
+    "MISSING_EVIDENCE",
+    "AWAITING_CALENDAR_OWNER_CERTIFICATION"
+   ],
+   "floorsheet_transaction_count_raw": 42776
+  },
+  "2026-12-01": {
+   "calendar_status": "NOT_IN_CALENDAR",
+   "session_class": "MISSING_EVIDENCE",
+   "retrieved_at": "2026-12-02T12:56:39.135697+00:00",
+   "sources": {
+    "nepse_official_today_price": {
+     "status": "UNKNOWN_CALENDAR",
+     "sha256": "1990c632f21db101b746b6ceed411dd24e250be48fc5d4e6715034e66245f6f3",
+     "rows": 350,
+     "error": null,
+     "updated_at": "2026-12-02T12:56:41.830798+00:00"
+    },
+    "yonepse_floorsheet": {
+     "status": "UNKNOWN_CALENDAR",
+     "sha256": "2dd31dbf1deb6aa05f0f7a6373f2f80f1eae5563ad3ef706956dea17c0551333",
+     "rows": 350,
+     "error": null,
+     "updated_at": "2026-12-02T12:56:45.412204+00:00"
+    }
+   },
+   "raw_artifacts": [
+    {
+     "source": "nepse_official_today_price",
+     "file": "2026-12-01.json",
+     "sha256": "1990c632f21db101b746b6ceed411dd24e250be48fc5d4e6715034e66245f6f3",
+     "bytes": 181021,
+     "retrieved_at": "2026-12-02T12:56:41.790482+00:00",
+     "status": "OK"
+    },
+    {
+     "source": "yonepse_floorsheet",
+     "file": "2026-12-01.json",
+     "sha256": "2dd31dbf1deb6aa05f0f7a6373f2f80f1eae5563ad3ef706956dea17c0551333",
+     "bytes": 2598617,
+     "retrieved_at": "2026-12-02T12:56:45.372972+00:00",
+     "status": "OK"
+    }
+   ],
+   "candidate_rows": 700,
+   "calendar_decision_proposal": "PROPOSE_OPEN_REVIEW",
+   "restrictions": [
+    "NOT_IN_CALENDAR",
+    "MISSING_EVIDENCE",
+    "AWAITING_CALENDAR_OWNER_CERTIFICATION"
+   ],
+   "floorsheet_transaction_count_raw": 44840
+  },
+  "2026-12-02": {
+   "calendar_status": "NOT_IN_CALENDAR",
+   "session_class": "MISSING_EVIDENCE",
+   "retrieved_at": "2026-12-02T12:56:46.250333+00:00",
+   "sources": {
+    "nepse_official_today_price": {
+     "status": "UNKNOWN_CALENDAR",
+     "sha256": "5868bd3ae62c9d742b81e07e6a29730e90ad57f451f2c6913629e10172cb288c",
+     "rows": 366,
+     "error": null,
+     "updated_at": "2026-12-02T12:56:48.829792+00:00"
+    },
+    "yonepse_floorsheet": {
+     "status": "UNKNOWN_CALENDAR",
+     "sha256": "2081f4c1ee8b596c0aa3d0fde60004f8654deca987e9c4b4a7b2b86d9a5e4ee0",
+     "rows": 366,
+     "error": null,
+     "updated_at": "2026-12-02T12:56:50.513714+00:00"
+    }
+   },
+   "raw_artifacts": [
+    {
+     "source": "nepse_official_today_price",
+     "file": "2026-12-02.json",
+     "sha256": "5868bd3ae62c9d742b81e07e6a29730e90ad57f451f2c6913629e10172cb288c",
+     "bytes": 189331,
+     "retrieved_at": "2026-12-02T12:56:48.793876+00:00",
+     "status": "OK"
+    },
+    {
+     "source": "yonepse_floorsheet",
+     "file": "2026-12-02.json",
+     "sha256": "2081f4c1ee8b596c0aa3d0fde60004f8654deca987e9c4b4a7b2b86d9a5e4ee0",
+     "bytes": 2788354,
+     "retrieved_at": "2026-12-02T12:56:50.488563+00:00",
+     "status": "OK"
+    }
+   ],
+   "candidate_rows": 732,
+   "calendar_decision_proposal": "PROPOSE_OPEN_REVIEW",
+   "restrictions": [
+    "NOT_IN_CALENDAR",
+    "MISSING_EVIDENCE",
+    "AWAITING_CALENDAR_OWNER_CERTIFICATION"
+   ],
+   "floorsheet_transaction_count_raw": 48001
+  }
+ },
+ "transaction_disposition_ledgers": {
+  "2026-11-30": {
+   "transactions": 42776,
+   "accepted_txns": 42776,
+   "conflict_contracts": 0,
+   "ACCEPTED": 42776,
+   "disposition_reconciled": true,
+   "input_transactions": 42776,
+   "tape_rows": 358
+  },
+  "2026-12-01": {
+   "transactions": 44840,
+   "accepted_txns": 44840,
+   "conflict_contracts": 0,
+   "ACCEPTED": 44840,
+   "disposition_reconciled": true,
+   "input_transactions": 44840,
+   "tape_rows": 350
+  },
+  "2026-12-02": {
+   "transactions": 48001,
+   "accepted_txns": 48001,
+   "conflict_contracts": 0,
+   "ACCEPTED": 48001,
+   "disposition_reconciled": true,
+   "input_transactions": 48001,
+   "tape_rows": 366
+  },
+  "2026-11-27": {
+   "transactions": 42821,
+   "accepted_txns": 42821,
+   "conflict_contracts": 0,
+   "ACCEPTED": 42821,
+   "disposition_reconciled": true,
+   "input_transactions": 42821,
+   "tape_rows": 353
+  }
+ }
+}

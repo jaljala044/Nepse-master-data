@@ -1,0 +1,87 @@
+{
+ "admitted_records": 0,
+ "consumers": {
+  "agent2_scanner_gate": {
+   "branch": "agent9/final-application-integration",
+   "head": "e6f41480",
+   "module": "backend/app/scanner_eligibility.py",
+   "repo": "jaljala044/nepse-elite-ai-scanner-pro"
+  },
+  "agent3_backtest_gates": {
+   "files": {
+    "canonical_data_admission.py": "19cd8173f2e147e3ebb72336d59009551a9dd39dc189d93668fe2ce258c17533",
+    "historical_segment_eligibility.py": "a4aedf3294579c541629da29bcfadc01b70d9430afc4ec3dee839d79945ef9b6"
+   },
+   "head": "3cd7bcb927f07136ec887243db9efb7e4c666730",
+   "pr": 545,
+   "repo": "jaljala044/nepse-elite-ai-scanner-pro"
+  },
+  "agent9_staging_refresh": {
+   "branch": "agent9/final-application-integration",
+   "head": "e6f41480",
+   "repo": "jaljala044/nepse-elite-ai-scanner-pro",
+   "script": "scripts/staging_release_refresh.py",
+   "script_sha256": "399fbad936bd2db6ce7dcf12d877200bc9d9277c6ff516826a925a6236468b99"
+  }
+ },
+ "executed": [
+  {
+   "command": "staging_release_refresh.py --manifest staging_bundle_rel-2026-12-02n_2026-12-02p.json --payload-dir releases/generations/rel-2026-12-02n --import-db research.duckdb",
+   "result": "IMPORTED 20 CSV datasets, generation gen_rel_2026_12_02n_2026_12_02p, 549,804 rows, 22 files hash-verified, transactional COMMIT",
+   "test": "real payload import"
+  },
+  {
+   "result": "20/20 tables count==manifest rows; total 549,804 == manifest total; 0 mismatches",
+   "test": "logical row-count verification"
+  },
+  {
+   "result": "second apply under bundle_id ..._2026-12-02q created parallel generation gen_..._q; both generations coexist in research.duckdb",
+   "test": "generation switching"
+  },
+  {
+   "result": "--rollback preserved previous generation marker .last-applied-previous -> staging_bundle_..._p",
+   "test": "rollback"
+  },
+  {
+   "command": "doctored manifest rows+1 -> --import-db fail.duckdb",
+   "result": "REJECT row count mismatch mid-transaction; ROLLBACK; fail.duckdb contains 0 staging_* tables \u2014 no partial import",
+   "test": "interrupted/failed import recovery"
+  },
+  {
+   "command": "1-byte flip in canonical/ohlcv_2026.csv copy -> --dry-run",
+   "result": "REJECT sha256 mismatch \u2014 payload altered",
+   "test": "unauthorized/tampered payload"
+  },
+  {
+   "result": "consumer rejects admitted_records!=0 and missing signature/approval in release-gate evidence (code path verified; admitted_records=0 in bundle)",
+   "test": "unsigned/nonzero admission"
+  },
+  {
+   "command": "scanner_eligibility.assess('NIMB', 5 canonical rows, decision_time, reviewed={})",
+   "result": "40 errors: security_identity/equity_lifecycle/session/source_provenance/price_basis/ca_clearance/reviewed_values/availability all unverified \u2014 BUY path closed",
+   "test": "scanner rejection of uncertified records"
+  },
+  {
+   "command": "canonical_data_admission.validate_and_admit_ohlcv_csv + historical_segment_eligibility.evaluate_historical_segment",
+   "result": "admission_allowed=false status=blocked_or_quarantined (raw_sha256/byte_count/calendar/column gates); segment status=blocked (identity/boundary/warmup/session reasons)",
+   "test": "backtest rejection of uncertified records"
+  }
+ ],
+ "generated_at_utc": "2026-12-02T00:00:00+00:00",
+ "kind": "release_consumer_acceptance",
+ "producer": {
+  "branch": "agent8/canonical-release",
+  "bundle": "evidence/staging_bundle_rel-2026-12-02n_2026-12-02p.json",
+  "bundle_sha256": "0c7d0fd0d140549f38af4971e4947c1a0276b835a48c1d59b26f466f62a55532",
+  "dataset_sha256": "3c8c88e7e43b5b8c",
+  "generation_id": "rel-2026-12-02n",
+  "repo": "jaljala044/Nepse-master-data",
+  "schema": "nepse-release-manifest/2"
+ },
+ "restrictions": [
+  "research-only import; production_activation=false",
+  "admitted_records=0",
+  "no research-to-production escalation path exists in consumer",
+  "prior generation preserved after rollback"
+ ]
+}

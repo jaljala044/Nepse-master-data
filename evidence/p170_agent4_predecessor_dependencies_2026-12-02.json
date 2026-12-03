@@ -1,0 +1,409 @@
+{
+ "admitted_records": 0,
+ "coordination_note": "Agent 3 does not acquire corporate-action evidence; this spec hands off exact fields needed to resolve predecessor identities for the 21 floorsheet-traded candidates.",
+ "dependencies": [
+  {
+   "blocks": "Agent-1 OHLCV pairs for this symbol pre-cutover",
+   "known_context": {
+    "floorsheet_first_trade": "2015-01-05",
+    "floorsheet_last_trade": "2022-05-05",
+    "floorsheet_sessions": 1507,
+    "security_ids_observed": [],
+    "unresolved_pairs": 7
+   },
+   "requested_evidence": [
+    "predecessor security_id (NEPSE/CDSC historical)",
+    "predecessor ISIN if issued",
+    "identity validity interval (valid_from/valid_to BS+AD)",
+    "corporate action linking predecessor->successor (merger/conversion/demerger) with effective date",
+    "successor security_id for cross-check"
+   ],
+   "status": "AWAITING_AGENT4_CORPORATE_ACTION_EVIDENCE",
+   "symbol": "HGI"
+  },
+  {
+   "blocks": "Agent-1 OHLCV pairs for this symbol pre-cutover",
+   "known_context": {
+    "floorsheet_first_trade": "2021-01-04",
+    "floorsheet_last_trade": "2024-07-10",
+    "floorsheet_sessions": 816,
+    "security_ids_observed": [],
+    "unresolved_pairs": 26
+   },
+   "requested_evidence": [
+    "predecessor security_id (NEPSE/CDSC historical)",
+    "predecessor ISIN if issued",
+    "identity validity interval (valid_from/valid_to BS+AD)",
+    "corporate action linking predecessor->successor (merger/conversion/demerger) with effective date",
+    "successor security_id for cross-check"
+   ],
+   "status": "AWAITING_AGENT4_CORPORATE_ACTION_EVIDENCE",
+   "symbol": "KLBSL"
+  },
+  {
+   "blocks": "Agent-1 OHLCV pairs for this symbol pre-cutover",
+   "known_context": {
+    "floorsheet_first_trade": "2021-07-12",
+    "floorsheet_last_trade": "2024-06-30",
+    "floorsheet_sessions": 34,
+    "security_ids_observed": [],
+    "unresolved_pairs": 1
+   },
+   "requested_evidence": [
+    "predecessor security_id (NEPSE/CDSC historical)",
+    "predecessor ISIN if issued",
+    "identity validity interval (valid_from/valid_to BS+AD)",
+    "corporate action linking predecessor->successor (merger/conversion/demerger) with effective date",
+    "successor security_id for cross-check"
+   ],
+   "status": "AWAITING_AGENT4_CORPORATE_ACTION_EVIDENCE",
+   "symbol": "KLBSLP"
+  },
+  {
+   "blocks": "Agent-1 OHLCV pairs for this symbol pre-cutover",
+   "known_context": {
+    "floorsheet_first_trade": "2015-12-08",
+    "floorsheet_last_trade": "2019-05-13",
+    "floorsheet_sessions": 607,
+    "security_ids_observed": [],
+    "unresolved_pairs": 5
+   },
+   "requested_evidence": [
+    "predecessor security_id (NEPSE/CDSC historical)",
+    "predecessor ISIN if issued",
+    "identity validity interval (valid_from/valid_to BS+AD)",
+    "corporate action linking predecessor->successor (merger/conversion/demerger) with effective date",
+    "successor security_id for cross-check"
+   ],
+   "status": "AWAITING_AGENT4_CORPORATE_ACTION_EVIDENCE",
+   "symbol": "KMFL"
+  },
+  {
+   "blocks": "Agent-1 OHLCV pairs for this symbol pre-cutover",
+   "known_context": {
+    "floorsheet_first_trade": "2015-01-01",
+    "floorsheet_last_trade": "2023-07-13",
+    "floorsheet_sessions": 1918,
+    "security_ids_observed": [],
+    "unresolved_pairs": 6
+   },
+   "requested_evidence": [
+    "predecessor security_id (NEPSE/CDSC historical)",
+    "predecessor ISIN if issued",
+    "identity validity interval (valid_from/valid_to BS+AD)",
+    "corporate action linking predecessor->successor (merger/conversion/demerger) with effective date",
+    "successor security_id for cross-check"
+   ],
+   "status": "AWAITING_AGENT4_CORPORATE_ACTION_EVIDENCE",
+   "symbol": "LBL"
+  },
+  {
+   "blocks": "Agent-1 OHLCV pairs for this symbol pre-cutover",
+   "known_context": {
+    "floorsheet_first_trade": "2015-01-01",
+    "floorsheet_last_trade": "2022-12-29",
+    "floorsheet_sessions": 1440,
+    "security_ids_observed": [],
+    "unresolved_pairs": 8
+   },
+   "requested_evidence": [
+    "predecessor security_id (NEPSE/CDSC historical)",
+    "predecessor ISIN if issued",
+    "identity validity interval (valid_from/valid_to BS+AD)",
+    "corporate action linking predecessor->successor (merger/conversion/demerger) with effective date",
+    "successor security_id for cross-check"
+   ],
+   "status": "AWAITING_AGENT4_CORPORATE_ACTION_EVIDENCE",
+   "symbol": "NIB"
+  },
+  {
+   "blocks": "Agent-1 OHLCV pairs for this symbol pre-cutover",
+   "known_context": {
+    "floorsheet_first_trade": "2015-01-04",
+    "floorsheet_last_trade": "2023-01-10",
+    "floorsheet_sessions": 1427,
+    "security_ids_observed": [],
+    "unresolved_pairs": 8
+   },
+   "requested_evidence": [
+    "predecessor security_id (NEPSE/CDSC historical)",
+    "predecessor ISIN if issued",
+    "identity validity interval (valid_from/valid_to BS+AD)",
+    "corporate action linking predecessor->successor (merger/conversion/demerger) with effective date",
+    "successor security_id for cross-check"
+   ],
+   "status": "AWAITING_AGENT4_CORPORATE_ACTION_EVIDENCE",
+   "symbol": "NIBPO"
+  },
+  {
+   "blocks": "Agent-1 OHLCV pairs for this symbol pre-cutover",
+   "known_context": {
+    "floorsheet_first_trade": "2015-01-01",
+    "floorsheet_last_trade": "2024-03-12",
+    "floorsheet_sessions": 2010,
+    "security_ids_observed": [],
+    "unresolved_pairs": 9
+   },
+   "requested_evidence": [
+    "predecessor security_id (NEPSE/CDSC historical)",
+    "predecessor ISIN if issued",
+    "identity validity interval (valid_from/valid_to BS+AD)",
+    "corporate action linking predecessor->successor (merger/conversion/demerger) with effective date",
+    "successor security_id for cross-check"
+   ],
+   "status": "AWAITING_AGENT4_CORPORATE_ACTION_EVIDENCE",
+   "symbol": "NLBBL"
+  },
+  {
+   "blocks": "Agent-1 OHLCV pairs for this symbol pre-cutover",
+   "known_context": {
+    "floorsheet_first_trade": "2015-01-01",
+    "floorsheet_last_trade": "2020-02-03",
+    "floorsheet_sessions": 893,
+    "security_ids_observed": [],
+    "unresolved_pairs": 2
+   },
+   "requested_evidence": [
+    "predecessor security_id (NEPSE/CDSC historical)",
+    "predecessor ISIN if issued",
+    "identity validity interval (valid_from/valid_to BS+AD)",
+    "corporate action linking predecessor->successor (merger/conversion/demerger) with effective date",
+    "successor security_id for cross-check"
+   ],
+   "status": "AWAITING_AGENT4_CORPORATE_ACTION_EVIDENCE",
+   "symbol": "NNLB"
+  },
+  {
+   "blocks": "Agent-1 OHLCV pairs for this symbol pre-cutover",
+   "known_context": {
+    "floorsheet_first_trade": "2018-06-14",
+    "floorsheet_last_trade": "2020-12-15",
+    "floorsheet_sessions": 466,
+    "security_ids_observed": [],
+    "unresolved_pairs": 5
+   },
+   "requested_evidence": [
+    "predecessor security_id (NEPSE/CDSC historical)",
+    "predecessor ISIN if issued",
+    "identity validity interval (valid_from/valid_to BS+AD)",
+    "corporate action linking predecessor->successor (merger/conversion/demerger) with effective date",
+    "successor security_id for cross-check"
+   ],
+   "status": "AWAITING_AGENT4_CORPORATE_ACTION_EVIDENCE",
+   "symbol": "NSEWA"
+  },
+  {
+   "blocks": "Agent-1 OHLCV pairs for this symbol pre-cutover",
+   "known_context": {
+    "floorsheet_first_trade": "2015-01-01",
+    "floorsheet_last_trade": "2023-02-28",
+    "floorsheet_sessions": 1675,
+    "security_ids_observed": [],
+    "unresolved_pairs": 8
+   },
+   "requested_evidence": [
+    "predecessor security_id (NEPSE/CDSC historical)",
+    "predecessor ISIN if issued",
+    "identity validity interval (valid_from/valid_to BS+AD)",
+    "corporate action linking predecessor->successor (merger/conversion/demerger) with effective date",
+    "successor security_id for cross-check"
+   ],
+   "status": "AWAITING_AGENT4_CORPORATE_ACTION_EVIDENCE",
+   "symbol": "PIC"
+  },
+  {
+   "blocks": "Agent-1 OHLCV pairs for this symbol pre-cutover",
+   "known_context": {
+    "floorsheet_first_trade": "2021-01-03",
+    "floorsheet_last_trade": "2023-07-13",
+    "floorsheet_sessions": 499,
+    "security_ids_observed": [],
+    "unresolved_pairs": 1
+   },
+   "requested_evidence": [
+    "predecessor security_id (NEPSE/CDSC historical)",
+    "predecessor ISIN if issued",
+    "identity validity interval (valid_from/valid_to BS+AD)",
+    "corporate action linking predecessor->successor (merger/conversion/demerger) with effective date",
+    "successor security_id for cross-check"
+   ],
+   "status": "AWAITING_AGENT4_CORPORATE_ACTION_EVIDENCE",
+   "symbol": "PLI"
+  },
+  {
+   "blocks": "Agent-1 OHLCV pairs for this symbol pre-cutover",
+   "known_context": {
+    "floorsheet_first_trade": "2015-01-01",
+    "floorsheet_last_trade": "2023-05-08",
+    "floorsheet_sessions": 1697,
+    "security_ids_observed": [],
+    "unresolved_pairs": 5
+   },
+   "requested_evidence": [
+    "predecessor security_id (NEPSE/CDSC historical)",
+    "predecessor ISIN if issued",
+    "identity validity interval (valid_from/valid_to BS+AD)",
+    "corporate action linking predecessor->successor (merger/conversion/demerger) with effective date",
+    "successor security_id for cross-check"
+   ],
+   "status": "AWAITING_AGENT4_CORPORATE_ACTION_EVIDENCE",
+   "symbol": "PLIC"
+  },
+  {
+   "blocks": "Agent-1 OHLCV pairs for this symbol pre-cutover",
+   "known_context": {
+    "floorsheet_first_trade": "2015-01-01",
+    "floorsheet_last_trade": "2021-11-03",
+    "floorsheet_sessions": 1474,
+    "security_ids_observed": [],
+    "unresolved_pairs": 6
+   },
+   "requested_evidence": [
+    "predecessor security_id (NEPSE/CDSC historical)",
+    "predecessor ISIN if issued",
+    "identity validity interval (valid_from/valid_to BS+AD)",
+    "corporate action linking predecessor->successor (merger/conversion/demerger) with effective date",
+    "successor security_id for cross-check"
+   ],
+   "status": "AWAITING_AGENT4_CORPORATE_ACTION_EVIDENCE",
+   "symbol": "RHPC"
+  },
+  {
+   "blocks": "Agent-1 OHLCV pairs for this symbol pre-cutover",
+   "known_context": {
+    "floorsheet_first_trade": "2020-08-06",
+    "floorsheet_last_trade": "2024-07-11",
+    "floorsheet_sessions": 931,
+    "security_ids_observed": [],
+    "unresolved_pairs": 27
+   },
+   "requested_evidence": [
+    "predecessor security_id (NEPSE/CDSC historical)",
+    "predecessor ISIN if issued",
+    "identity validity interval (valid_from/valid_to BS+AD)",
+    "corporate action linking predecessor->successor (merger/conversion/demerger) with effective date",
+    "successor security_id for cross-check"
+   ],
+   "status": "AWAITING_AGENT4_CORPORATE_ACTION_EVIDENCE",
+   "symbol": "SDLBSL"
+  },
+  {
+   "blocks": "Agent-1 OHLCV pairs for this symbol pre-cutover",
+   "known_context": {
+    "floorsheet_first_trade": "2020-11-04",
+    "floorsheet_last_trade": "2022-07-13",
+    "floorsheet_sessions": 409,
+    "security_ids_observed": [],
+    "unresolved_pairs": 1
+   },
+   "requested_evidence": [
+    "predecessor security_id (NEPSE/CDSC historical)",
+    "predecessor ISIN if issued",
+    "identity validity interval (valid_from/valid_to BS+AD)",
+    "corporate action linking predecessor->successor (merger/conversion/demerger) with effective date",
+    "successor security_id for cross-check"
+   ],
+   "status": "AWAITING_AGENT4_CORPORATE_ACTION_EVIDENCE",
+   "symbol": "SGI"
+  },
+  {
+   "blocks": "Agent-1 OHLCV pairs for this symbol pre-cutover",
+   "known_context": {
+    "floorsheet_first_trade": "2015-01-01",
+    "floorsheet_last_trade": "2023-03-12",
+    "floorsheet_sessions": 1603,
+    "security_ids_observed": [],
+    "unresolved_pairs": 5
+   },
+   "requested_evidence": [
+    "predecessor security_id (NEPSE/CDSC historical)",
+    "predecessor ISIN if issued",
+    "identity validity interval (valid_from/valid_to BS+AD)",
+    "corporate action linking predecessor->successor (merger/conversion/demerger) with effective date",
+    "successor security_id for cross-check"
+   ],
+   "status": "AWAITING_AGENT4_CORPORATE_ACTION_EVIDENCE",
+   "symbol": "SIC"
+  },
+  {
+   "blocks": "Agent-1 OHLCV pairs for this symbol pre-cutover",
+   "known_context": {
+    "floorsheet_first_trade": "2015-01-01",
+    "floorsheet_last_trade": "2022-06-26",
+    "floorsheet_sessions": 1659,
+    "security_ids_observed": [],
+    "unresolved_pairs": 7
+   },
+   "requested_evidence": [
+    "predecessor security_id (NEPSE/CDSC historical)",
+    "predecessor ISIN if issued",
+    "identity validity interval (valid_from/valid_to BS+AD)",
+    "corporate action linking predecessor->successor (merger/conversion/demerger) with effective date",
+    "successor security_id for cross-check"
+   ],
+   "status": "AWAITING_AGENT4_CORPORATE_ACTION_EVIDENCE",
+   "symbol": "SLICL"
+  },
+  {
+   "blocks": "Agent-1 OHLCV pairs for this symbol pre-cutover",
+   "known_context": {
+    "floorsheet_first_trade": "2020-11-02",
+    "floorsheet_last_trade": "2021-08-17",
+    "floorsheet_sessions": 196,
+    "security_ids_observed": [],
+    "unresolved_pairs": 1
+   },
+   "requested_evidence": [
+    "predecessor security_id (NEPSE/CDSC historical)",
+    "predecessor ISIN if issued",
+    "identity validity interval (valid_from/valid_to BS+AD)",
+    "corporate action linking predecessor->successor (merger/conversion/demerger) with effective date",
+    "successor security_id for cross-check"
+   ],
+   "status": "AWAITING_AGENT4_CORPORATE_ACTION_EVIDENCE",
+   "symbol": "SNLB"
+  },
+  {
+   "blocks": "Agent-1 OHLCV pairs for this symbol pre-cutover",
+   "known_context": {
+    "floorsheet_first_trade": "2015-01-04",
+    "floorsheet_last_trade": "2023-05-24",
+    "floorsheet_sessions": 1778,
+    "security_ids_observed": [],
+    "unresolved_pairs": 7
+   },
+   "requested_evidence": [
+    "predecessor security_id (NEPSE/CDSC historical)",
+    "predecessor ISIN if issued",
+    "identity validity interval (valid_from/valid_to BS+AD)",
+    "corporate action linking predecessor->successor (merger/conversion/demerger) with effective date",
+    "successor security_id for cross-check"
+   ],
+   "status": "AWAITING_AGENT4_CORPORATE_ACTION_EVIDENCE",
+   "symbol": "UIC"
+  },
+  {
+   "blocks": "Agent-1 OHLCV pairs for this symbol pre-cutover",
+   "known_context": {
+    "floorsheet_first_trade": "2015-12-10",
+    "floorsheet_last_trade": "2021-08-31",
+    "floorsheet_sessions": 840,
+    "security_ids_observed": [],
+    "unresolved_pairs": 4
+   },
+   "requested_evidence": [
+    "predecessor security_id (NEPSE/CDSC historical)",
+    "predecessor ISIN if issued",
+    "identity validity interval (valid_from/valid_to BS+AD)",
+    "corporate action linking predecessor->successor (merger/conversion/demerger) with effective date",
+    "successor security_id for cross-check"
+   ],
+   "status": "AWAITING_AGENT4_CORPORATE_ACTION_EVIDENCE",
+   "symbol": "WOMI"
+  }
+ ],
+ "dependency_count": 21,
+ "dependency_spec_version": "p170-identity-certification-1.0.0",
+ "generated_at": "2026-12-02T03:50:09.365738+00:00",
+ "owner": "agent4"
+}

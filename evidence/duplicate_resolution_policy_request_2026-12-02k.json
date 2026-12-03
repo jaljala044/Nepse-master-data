@@ -1,0 +1,33 @@
+{
+ "admitted_records": 0,
+ "decision_required": {
+  "alternatives": [
+   "count once, cite ALL provenances (multi-source attestation)",
+   "count once per unique source lineage (OHLCV archives are one NEPSE-history lineage per AGENTS.md)"
+  ],
+  "constraints": [
+   "all 37,699 groups verified identical values (0 conflicting)",
+   "every original source reference already preserved in member ledger",
+   "no winner may be selected without this authenticated policy"
+  ],
+  "proposed_deterministic_rule": "count each business key once; cite provenance of the occurrence whose (candidate_set, source_id, source_record, provenance_ref) is minimal under the audit order in duplicate_reconciliation.resolution_policy.audit_order",
+  "question": "for each identical duplicate pair, which single occurrence counts toward canonical record totals and which provenance is cited"
+ },
+ "generated_at_utc": "2026-12-02T00:00:00+00:00",
+ "generation_id": "rel-2026-12-02k",
+ "kind": "duplicate_admission_policy_request",
+ "note": "unsigned template only - no dedup applied; engine emits PENDING_AUTHENTICATED_POLICY until signed policy exists",
+ "required_approval": "human-signed artifact kind=duplicate_admission_policy covering request_sha256=<computed-at-signing>",
+ "schema_version": 1,
+ "scope": {
+  "group_size_distribution": {
+   "2": 37699
+  },
+  "groups": 37699,
+  "held_member_rows": 37699,
+  "member_ledger": "releases/generations/rel-2026-12-02k/held/duplicate_groups.csv",
+  "total_admitted_occurrences": 75398,
+  "verification": "evidence/duplicate_membership_verification_2026-12-02k.json"
+ },
+ "status": "PENDING_AUTHENTICATED_POLICY"
+}

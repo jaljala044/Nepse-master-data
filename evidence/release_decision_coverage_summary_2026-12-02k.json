@@ -1,0 +1,21 @@
+{
+ "admitted_records": 0,
+ "class_counts": {
+  "current": 204,
+  "unresolved_lifecycle": 77
+ },
+ "decision_date": "2026-11-27",
+ "decision_date_status": "verified_open",
+ "generated_at_utc": "2026-12-02T03:17:35.211044+00:00",
+ "generation_id": "rel-2026-12-02k",
+ "kind": "release_decision_coverage",
+ "ledger": "release_decision_coverage_2026-12-02k.csv",
+ "notes": [
+  "common certified decision date for ALL symbols - stale symbols cannot appear current via contiguous trailing observations",
+  "stale_missing_observations = floorsheet trade evidence exists for recent missing sessions (true gaps)",
+  "stale_unresolved_sessions = no trade evidence; likely no-trade/suspension but unconfirmed without complete transaction tape",
+  "confirmed non-trading requires a complete floorsheet tape - bulk-candidate tape is partial"
+ ],
+ "schema_version": 1,
+ "symbols_evaluated": 281
+}

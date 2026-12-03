@@ -1,0 +1,85 @@
+{
+ "artifact": "p_agent4_human_review_queue",
+ "generated": "2026-12-02",
+ "agent": 4,
+ "purpose": "Prioritized human-review batches for ChatGPT Work Phase-3 independent document review; implementation freeze after this round",
+ "batches": [
+  {
+   "batch": "B1_merger_ratios_21",
+   "scope": "21 predecessor merger ratios + successor identity mapping + effective/ex dates",
+   "docs": "evidence/p_agent4_merger_human_review_package_2026-12-02.json (39 PDFs, sha256 ledger, page counts added)",
+   "reviewer": "ChatGPT Work Phase 3",
+   "status": "BLOCKED_EXTERNAL_no_permitted_ocr"
+  },
+  {
+   "batch": "B2_missing_milestones_10",
+   "scope": "predecessors with zero dated merger milestones in acquired sources",
+   "symbols": [
+    "HGI",
+    "KLBSLP",
+    "KMFL",
+    "NIBPO",
+    "NNLB",
+    "NSEWA",
+    "RHPC",
+    "SGI",
+    "SLICL",
+    "SNLB"
+   ],
+   "required": "CDSC/SEBON/NRB/insurer notices or issuer annual reports \u2014 none acquired",
+   "status": "BLOCKED_EXTERNAL"
+  },
+  {
+   "batch": "B3_agm_confirmations_5",
+   "scope": "proposals lacking AGM approval evidence",
+   "items": [
+    {
+     "symbol": "MEGA",
+     "fy": "2077-2078"
+    },
+    {
+     "symbol": "MLBBL",
+     "fy": "2080-2081"
+    },
+    {
+     "symbol": "RSDC",
+     "fy": "2080-2081"
+    },
+    {
+     "symbol": "SIFC",
+     "fy": "2080-2081"
+    },
+    {
+     "symbol": "SMH",
+     "fy": "2081-2082"
+    }
+   ],
+   "source": "evidence/p_agent4_ca_conflict_adjudication_2026-12-02.json",
+   "required_human_decision": "confirm final approved amounts from AGM minutes or mark proposal unverified"
+  },
+  {
+   "batch": "B4_amount_disagreement_1",
+   "scope": "AGM-approved amounts differ between proposal records",
+   "items": [
+    {
+     "symbol": "PICL",
+     "fy": "2078-2079"
+    }
+   ],
+   "required_human_decision": "identify authoritative approved figure"
+  },
+  {
+   "batch": "B5_bhpl_cancellation",
+   "scope": "BHPL 7th AGM cancellation record unresolved",
+   "items": [
+    {
+     "symbol": "BHPL",
+     "headline": "Information about 7th AGM [BHPL]",
+     "added_date": "2023-04-17T12:42:17.347"
+    }
+   ],
+   "required_human_decision": "confirm cancellation vs superseded proposal using issuer document"
+  }
+ ],
+ "admitted_records": 0
+}
