@@ -162,8 +162,13 @@ def verify_admission_chain(root: Path, admission_path: Path):
     legacy_plaintext = False
     if att.get("attestation_version") != "p166.v1":
         approval_file_sha = sha256_file(appr_path)
+        # S01: legacy acceptance is restricted to historical research
+        # reconstruction of the single frozen admission artifact —
+        # hash binding only, NOT cryptographic owner authentication.
         if approval_file_sha in LEGACY_PRE_ATTESTATION_APPROVAL_SHA256 \
-                and adm.get("approval_sha256") == approval_file_sha:
+                and adm.get("approval_sha256") == approval_file_sha \
+                and sha256_file(admission_path) in \
+                LEGACY_PRE_ATTESTATION_ADMISSION_SHA256:
             legacy_plaintext = True
         else:
             errors.append("approval_attestation_unsupported")
@@ -1950,6 +1955,15 @@ LEGACY_PRE_ATTESTATION_APPROVAL_SHA256 = {
     # Jaljala, frozen into release_admission_2026-11-29.json
     "d7f770f27e7e9c9eaa9d28979f8981b2dd13ba4a914b5b6d55d9c5a95435fbca",
 }
+# S01: the legacy exception is scoped to historical research
+# reconstruction of EXACTLY ONE admission artifact — the released
+# Tier-A admission frozen on 2026-11-29. Any other admission artifact
+# (altered keys, expanded scope, different request) combined with the
+# legacy approval is rejected. New admissions and any production
+# activation still require a valid p166.v1 attestation.
+LEGACY_PRE_ATTESTATION_ADMISSION_SHA256 = {
+    "852b18966db09c566a94abcd955aff535d8ff1eb825e97286a5c4a6a63acb655",
+}
 
 
 def _legacy_gate_payload_errors(payload: dict, tier_sha: str,
@@ -2074,7 +2088,9 @@ def verify_release_gate_approval(root: Path, keyring=None):
         # so the legacy field set is checked instead.
         gate_file_sha = sha256_file(gate_path)
         if gate_file_sha in LEGACY_PRE_ATTESTATION_APPROVAL_SHA256 \
-                and adm.get("approval_sha256") == gate_file_sha:
+                and adm.get("approval_sha256") == gate_file_sha \
+                and sha256_file(adm_path) in \
+                LEGACY_PRE_ATTESTATION_ADMISSION_SHA256:
             legacy_plaintext = True
             payload = appr
         else:
@@ -2142,7 +2158,11 @@ def verify_release_gate_approval(root: Path, keyring=None):
     if not out["errors"]:
         out["authenticated"] = True
         if legacy_plaintext:
-            out["authenticator"] = "sha256_frozen_in_admission_artifact"
+            # S01: hash-frozen binding is integrity evidence, NOT
+            # cryptographic owner authentication — p166.v1 attestation
+            # remains mandatory for new admissions/activation.
+            out["authenticator"] = \
+                "sha256_frozen_in_admission_artifact_HASH_BINDING_ONLY"
         else:
             out["signer_key_id"] = att.get("signer_key_id")
         out["reviewer"] = payload.get("reviewer")
