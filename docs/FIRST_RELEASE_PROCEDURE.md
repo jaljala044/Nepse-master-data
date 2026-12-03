@@ -59,7 +59,12 @@ Decisions append to `evidence/identity_record_approvals/audit_log.jsonl`.
 python3 tools/release_gate.py request --root . --stamp 2026-11-29 \
   --tiers evidence/exception_admission_tiers_2026-11-29.json
 python3 tools/operator_sign.py sign-gate \
-  --keyring ~/.nepse-operator-keyring.json --root .
+  --key-file ~/nepse-operator-keys/<signer>.key \
+  --keyring ~/.nepse-operator-keyring.json \
+  --key-id <k_...> \
+  --reviewer "<name>" --rationale "<what was reviewed>" \
+  --expires-at <future ISO8601 with timezone> \
+  --root .
 python3 tools/release_gate.py apply --root . --stamp 2026-11-29
 ```
 

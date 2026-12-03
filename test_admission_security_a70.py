@@ -211,6 +211,7 @@ class A71NonCircularEndToEnd(GateFixture):
                         "--keyring", args.keyring,
                         "--reviewer", "owner",
                         "--rationale", "synthetic e2e",
+                        "--expires-at", "2030-01-01T00:00:00+00:00",
                         "--root", str(self.root)]
             self.assertEqual(opsign.main(), 0)
         finally:
@@ -497,6 +498,7 @@ class A75ReuseScopeExpiry(GateFixture):
                             "--record-sha256", "ab" * 32,
                             "--evidence-sha256", "cd" * 32,
                             "--request-sha256", "ef" * 32,
+                            "--expires-at", "2030-01-01T00:00:00+00:00",
                             "--root", str(self.root)]
                 opsign.main()
             finally:
