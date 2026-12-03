@@ -1,0 +1,70 @@
+{
+ "artifact": "p_agent4_independent_review_package_v2",
+ "generated": "2026-12-02",
+ "agent": 4,
+ "task": "T09/C20",
+ "supersedes": "p_agent4_independent_review_package_2026-12-02.json (794-record stats)",
+ "for": "ChatGPT Work independent review \u2014 no self-approval",
+ "current_inventory": {
+  "normalized_records": 2168,
+  "multi_record_groups": 48,
+  "revised_or_conflicting": 36,
+  "adjudication": {
+   "FINAL_APPROVED_AT_AGM": 30,
+   "NO_AGM_EVIDENCE": 5,
+   "AGM_AMOUNTS_DIFFER": 1
+  },
+  "acquisition_files": "980 endpoint payloads (562 security_master+P155 cohort + 418 P170 remaining-209)",
+  "fetch_failures": 0
+ },
+ "approval_evidence": {
+  "agm_final_approvals": "30/36 conflicts FINAL_APPROVED_AT_AGM via agmNotice amounts; see conflict_adjudication artifact",
+  "june26_ca_clearance": "150/189 priority-tail CA_CLEAR_RAW_COMPARABILITY",
+  "field_clearance": "6517/8141 fields RAW_COMPARABLE_NO_CA_IN_WINDOW",
+  "predecessor_merger_milestones": "11/21 symbols with dated company-news merger milestones"
+ },
+ "rejection_evidence": {
+  "unverified_exdate_events": "1624 fields CA_EVENT_WINDOW_UNVERIFIED remain HOLD",
+  "no_coverage": "6 june26 symbols + any symbol outside 490-equity register",
+  "predecessor_ratios": "0 verified merger ratios \u2014 scanned Devanagari PDFs + no OCR engine",
+  "declared_unattested": "all 2168 NEPSE-app records DECLARED_UNATTESTED; C16-C19 gates reject them for adjustment"
+ },
+ "outstanding_restrictions": [
+  "978 no_text_layer P158 PDFs + 29 scanned merger docs",
+  "29->36 revised/conflicting proposals; 5 NO_AGM_EVIDENCE + 1 AGM_AMOUNTS_DIFFER + BHPL cancellation",
+  "222 FY-overlap price-basis restrictions (symbols outside acquisition cohort)",
+  "NMB scope-exclusion remains INFERRED"
+ ],
+ "artifact_sha256": {
+  "p_agent4_ca_events_normalized_2026-12-02.jsonl": "0e8140e92e81af5642a4c4093268f46d433375117cf7e6761a8523016053fbcd",
+  "p_agent4_ca_reconciliation_2026-12-02.json": "3012ba65a478f8e14a0d0dfc7c0733fe28768d12bedf4f9c6451241bb3914c71",
+  "p_agent4_ca_consolidated_events_2026-12-02.json": "6bd0e03280bf85bbfd10df63870f631cab06d17045e132f62978e60b13ba129b",
+  "p_agent4_ca_conflict_adjudication_2026-12-02.json": "ec69d2eef1f8dda83e2fabac747615806bab5b7e54147a152791ad996eec3296",
+  "p_agent4_june26_ca_clearance_2026-12-02.json": "6f0ab34eea8d4bcd29e68c8d2a58f2afa6b2189af5af1812f234baafea1edfbe",
+  "p_agent4_field_correction_clearance_2026-12-02.json": "329048fdd11e361b378b32707d7f211f3687c55688a49662e034d219ef7f2f50",
+  "p_agent4_consumer_integration_2026-12-02.json": "de8c2c61751cc60489142a9fc1d74d23ba76c61f62feebaef458c7411a0d788e",
+  "p_agent4_predecessor_ca_dispositions_2026-12-02.json": "b24ea5689c3dd0e4f38b6418769417e965948d04d19561c8990521b6645c92e6",
+  "p_agent4_predecessor_merger_timelines_2026-12-02.json": "5bae1eb1d7e858454dcfcf489240cd7586acbb75a13ab29d6da2b55e6487af30",
+  "p_agent4_predecessor_merger_news_2026-12-02.json": "197825b46c69c5a3097b6cf90825ab31a44079250a8ff674981fd03c483cea81",
+  "p_agent4_p170_remaining209_2026-12-02.json": "472827de170913d432b6a9fb3531a5b993a9bdcc47918faad3fcbe4c8d3a8479",
+  "p_agent4_t07_nmb_discrepancy_decision_2026-12-02.json": "b27560be39beeecc430ff282d33ac133aafa38f53847fef8b213c407cc8813cc",
+  "p_agent4_price_basis_reassessment_2026-12-02.json": "972df0f7baa9ce3ee8f5df0b8dff58f896c928c83360b3d049374e7a4c8ac4fb",
+  "p_agent4_ca_pdf_extraction_summary.json": "2c44808be032bb3c95a3258f1418fbe2bbd0624d756932799d25e8473a7963b7",
+  "p_agent4_blockers_2026-12-02.json": "8dc6a7aa1d52648c1b6ae03c2b6026912978e97cbb1b1d6b7b8f32dd184860f3",
+  "p_agent4_adjustment_consumer_test_2026-12-02.json": "474dab485e62f9a8e325c76dea4d8c8b3d8b3a2a2531d2979312cdec4c784eb9"
+ },
+ "tool_sha256": {
+  "p_agent4_adjustment_engine.py": "7cbdc0fc90df48cbc9ad868851a3946d0746754f26d7d6c194c697af1d5ffd9f",
+  "p_agent4_backward_adjustment.py": "f613a888b5d1100855be8d2544d002db7290e80152cf5ebcbd2793490d969732",
+  "p_agent4_authenticated_adjustment.py": "4f51c072de585d12a339c81d63476a7c64956580f073766728ea0a070d6f5c58",
+  "p_agent4_ca_normalize_reconcile.py": "433dd1afcdc02d6c1791bfa33ccb91bd41476695fbeb4072c82e0cdd32e485ac",
+  "p_agent4_ca_conflict_adjudication.py": "89d590eb9a39003a72302cf76d26c6308abd793864ffcc48c505e3e3a2515246",
+  "p_agent4_june26_ca_clearance.py": "d7b34a79d666029cfa082b18952f16a13bb3e2e8f1fc12779fe8ef911aed2018",
+  "p_agent4_field_correction_clearance.py": "e0b8b18b94962fee13131a80e30a88baf89fd6520fa20e1568e2b2565216a978",
+  "p_agent4_consumer_integration.py": "92f16a26f40bb124c60e1d6b411a91b443b4573a286b1c6417944a1859745004",
+  "p_agent4_nepse_app_ca_acquire.py": "7a2a17230df0ec9b163f32121e6ac15fea688012448f613f26fb7039689aa2d3",
+  "p_agent4_nepse_app_ca_normalize.py": "c06f6833053efa27cd7af86572f480e5776e9eeada169b0da7f461acc4578249"
+ },
+ "missing_files": [],
+ "admitted_records": 0
+}

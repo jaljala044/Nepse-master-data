@@ -1,0 +1,275 @@
+{
+ "task": "T04_consumer_fixtures",
+ "generated": "2026-12-02",
+ "verified_dates": 168,
+ "fixtures": [
+  {
+   "producer_sha": "t06_intraday_recon.py",
+   "consumer": "t14_consumer_fixtures",
+   "date": "2026-08-26",
+   "symbol": "NABIL",
+   "intervals": 17,
+   "bos_choch": [
+    [
+     "BOS_BEAR",
+     "720"
+    ],
+    [
+     "BOS_BEAR",
+     "735"
+    ]
+   ],
+   "fvg": [
+    [
+     "FVG_BEAR",
+     "690"
+    ],
+    [
+     "FVG_BEAR",
+     "720"
+    ],
+    [
+     "FVG_BULL",
+     "735"
+    ],
+    [
+     "FVG_BEAR",
+     "735"
+    ],
+    [
+     "FVG_BEAR",
+     "750"
+    ],
+    [
+     "FVG_BULL",
+     "765"
+    ],
+    [
+     "FVG_BULL",
+     "795"
+    ],
+    [
+     "FVG_BULL",
+     "825"
+    ],
+    [
+     "FVG_BEAR",
+     "825"
+    ],
+    [
+     "FVG_BEAR",
+     "870"
+    ],
+    [
+     "FVG_BULL",
+     "885"
+    ]
+   ],
+   "sweeps": [],
+   "volume_confirmation": [],
+   "ambiguous_intervals": 0,
+   "note": "interval OHLC does not prove intra-interval transaction sequence; no order-book depth inferred",
+   "verdict": "INTEGRATION_PASS"
+  },
+  {
+   "producer_sha": "t06_intraday_recon.py",
+   "consumer": "t14_consumer_fixtures",
+   "date": "2026-06-26",
+   "symbol": "NABIL",
+   "intervals": 16,
+   "bos_choch": [
+    [
+     "BOS_BEAR",
+     "705"
+    ]
+   ],
+   "fvg": [
+    [
+     "FVG_BEAR",
+     "690"
+    ],
+    [
+     "FVG_BULL",
+     "750"
+    ],
+    [
+     "FVG_BEAR",
+     "765"
+    ],
+    [
+     "FVG_BULL",
+     "795"
+    ],
+    [
+     "FVG_BULL",
+     "810"
+    ],
+    [
+     "FVG_BULL",
+     "855"
+    ],
+    [
+     "FVG_BEAR",
+     "855"
+    ]
+   ],
+   "sweeps": [],
+   "volume_confirmation": [],
+   "ambiguous_intervals": 0,
+   "note": "interval OHLC does not prove intra-interval transaction sequence; no order-book depth inferred",
+   "verdict": "INTEGRATION_PASS"
+  },
+  {
+   "producer_sha": "t06_intraday_recon.py",
+   "consumer": "t14_consumer_fixtures",
+   "date": "2026-08-26",
+   "symbol": "ADBL",
+   "intervals": 16,
+   "bos_choch": [
+    [
+     "BOS_BEAR",
+     "705"
+    ],
+    [
+     "BOS_BEAR",
+     "720"
+    ],
+    [
+     "BOS_BEAR",
+     "735"
+    ]
+   ],
+   "fvg": [
+    [
+     "FVG_BEAR",
+     "690"
+    ],
+    [
+     "FVG_BEAR",
+     "720"
+    ],
+    [
+     "FVG_BEAR",
+     "735"
+    ],
+    [
+     "FVG_BULL",
+     "765"
+    ],
+    [
+     "FVG_BEAR",
+     "765"
+    ],
+    [
+     "FVG_BULL",
+     "780"
+    ],
+    [
+     "FVG_BEAR",
+     "810"
+    ],
+    [
+     "FVG_BULL",
+     "840"
+    ],
+    [
+     "FVG_BEAR",
+     "840"
+    ],
+    [
+     "FVG_BULL",
+     "885"
+    ],
+    [
+     "FVG_BEAR",
+     "885"
+    ]
+   ],
+   "sweeps": [],
+   "volume_confirmation": [],
+   "ambiguous_intervals": 0,
+   "note": "interval OHLC does not prove intra-interval transaction sequence; no order-book depth inferred",
+   "verdict": "INTEGRATION_PASS"
+  },
+  {
+   "producer_sha": "t06_intraday_recon.py",
+   "consumer": "t14_consumer_fixtures",
+   "date": "2026-06-26",
+   "symbol": "ADBL",
+   "intervals": 15,
+   "bos_choch": [],
+   "fvg": [
+    [
+     "FVG_BULL",
+     "690"
+    ],
+    [
+     "FVG_BULL",
+     "705"
+    ],
+    [
+     "FVG_BEAR",
+     "780"
+    ],
+    [
+     "FVG_BULL",
+     "840"
+    ],
+    [
+     "FVG_BEAR",
+     "840"
+    ],
+    [
+     "FVG_BEAR",
+     "870"
+    ]
+   ],
+   "sweeps": [],
+   "volume_confirmation": [],
+   "ambiguous_intervals": 0,
+   "note": "interval OHLC does not prove intra-interval transaction sequence; no order-book depth inferred",
+   "verdict": "INTEGRATION_PASS"
+  },
+  {
+   "producer_sha": "t06_intraday_recon.py",
+   "consumer": "t14_consumer_fixtures",
+   "date": "2026-08-26",
+   "symbol": "NIB",
+   "verdict": "REJECTED_MISSING_INTERVALS"
+  },
+  {
+   "producer_sha": "t06_intraday_recon.py",
+   "consumer": "t14_consumer_fixtures",
+   "date": "2026-06-26",
+   "symbol": "NIB",
+   "verdict": "REJECTED_MISSING_INTERVALS"
+  }
+ ],
+ "negative": [
+  {
+   "case": "unverified_date",
+   "verdict": "REJECTED_UNVERIFIED_CHRONOLOGY"
+  },
+  {
+   "case": "future_date",
+   "verdict": "REJECTED_UNVERIFIED_CHRONOLOGY"
+  },
+  {
+   "case": "missing_symbol",
+   "verdict": "REJECTED_MISSING_INTERVALS"
+  },
+  {
+   "case": "verified_nabil",
+   "verdict": "INTEGRATION_PASS",
+   "intervals": 17
+  }
+ ],
+ "external_consumers": {
+  "agent2_smc_ict": "BLOCKED_EXTERNAL \u2014 no consumer PR/branch in repo",
+  "agent3_backtest": "BLOCKED_EXTERNAL \u2014 PR#545 not present",
+  "agent8_canonical": "BLOCKED_EXTERNAL \u2014 PR#45 is release engine, not intraday consumer",
+  "agent9_app": "BLOCKED_EXTERNAL \u2014 PR#546 not present"
+ },
+ "status": "PARTIAL \u2014 fixtures pass on verified partitions; external consumer integration pending their deliveries",
+ "admitted_records": 0
+}

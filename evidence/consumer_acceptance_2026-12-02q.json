@@ -1,0 +1,102 @@
+{
+ "admitted_records": 0,
+ "consumers": {
+  "agent11": {
+   "head": "55cdcc9adcfca239208430c264c0aac92c35c02b",
+   "pr": 549
+  },
+  "agent2_scanner": {
+   "heads": [
+    "05d0058cb5f105dcece92248a7fd9fddb3b5eff1",
+    "8e1b5fd0ed923ae760d884a25bbabe2db34e11fe"
+   ],
+   "prs": [
+    542,
+    547
+   ]
+  },
+  "agent3_backtest": {
+   "head": "74cc692c9f7b8887ee6640a7479e5639d89d8595 (v3 reconciled order-level ledger)",
+   "pr": 545
+  },
+  "agent9": {
+   "head": "bda0c10d4049e732f5727036d5b9024f5520356d",
+   "pr": 546,
+   "repo": "jaljala044/nepse-elite-ai-scanner-pro",
+   "script": "scripts/staging_release_refresh.py (generation pointer, views, digests, --verify-db, transactional rollback)"
+  }
+ },
+ "executed": [
+  {
+   "result": "IMPORTED+ACTIVATED staging_bundle_..._q: 20 tables, previous=None, transactional",
+   "step": 1,
+   "test": "generation A import"
+  },
+  {
+   "result": "live views ohlcv_2015..2026 + certification ledger view; logical values/types verified (e.g. NIMB 2026-01-04 close=191.8 float, trade_date date type)",
+   "step": 2,
+   "test": "generation A readback"
+  },
+  {
+   "result": "IMPORTED+ACTIVATED ..._r: 20 tables, previous=..._q; gen-A tables preserved",
+   "step": 3,
+   "test": "generation B import"
+  },
+  {
+   "result": "staging_release_state active=..._r previous=..._q in one tx",
+   "step": 4,
+   "test": "transactional active-generation switch"
+  },
+  {
+   "result": "views serve gen-B tables",
+   "step": 5,
+   "test": "generation B readback"
+  },
+  {
+   "result": "--rollback: active=..._q previous=..._r; views re-pointed to gen-A tables",
+   "step": 6,
+   "test": "rollback to generation A"
+  },
+  {
+   "result": "ohlcv_2026 view count=34,795; NIMB close view==gen-A table (191.8) \u2014 REAL database rollback, not marker relocation",
+   "step": 7,
+   "test": "generation A restored readback"
+  },
+  {
+   "step": 8,
+   "test": "corruption rejection",
+   "test2": "tampered 1 row in gen-A ohlcv_2026 -> --verify-db: REJECT post-import tampering detected (digest mismatch)"
+  },
+  {
+   "result": "doctored rows+1 -> REJECT mid-transaction; fail2.duckdb has 0 staging_* tables",
+   "step": 9,
+   "test": "interrupted-import recovery"
+  },
+  {
+   "result": "admitted_records=5 -> REJECT nonzero admitted_records; unsigned gate evidence rejected by code path",
+   "step": 10,
+   "test": "unauthorized admission rejection"
+  }
+ ],
+ "generated_at_utc": "2026-12-02T00:00:00+00:00",
+ "kind": "release_consumer_acceptance_v2",
+ "producer": {
+  "branch": "agent8/canonical-release",
+  "bundle": "evidence/staging_bundle_rel-2026-12-02n_2026-12-02q.json",
+  "bundle_sha256": "0053d13df34d527aeb3591b0e6f35354f5eb64f060754fd58711bd6c336534b1",
+  "certification_ledger": "certification/canonical_record_certification_2026-12-02q.csv",
+  "certification_summary": "certification/canonical_record_certification_summary_2026-12-02q.json",
+  "dataset_sha256": "29e8a57b77aeb87733a2ceebdaf207cf45524582c2e16ecc96815ef82bcd3ed0",
+  "files": 23,
+  "generation_id": "rel-2026-12-02n",
+  "repo": "jaljala044/Nepse-master-data",
+  "schema": "nepse-release-manifest/2"
+ },
+ "restrictions": [
+  "research-only",
+  "admitted_records=0",
+  "no production escalation path",
+  "previous generation preserved"
+ ],
+ "scanner_backtest_rejection": "scanner_eligibility.assess -> 40 unverified-dimension errors on real canonical rows; Agent-3 PR545 gates admission_allowed=false / segment blocked (verified @3cd7bcb9, v3 @74cc692c same contract)"
+}

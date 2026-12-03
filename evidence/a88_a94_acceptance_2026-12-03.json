@@ -1,0 +1,58 @@
+{
+  "kind": "final_owner_security_acceptance_a88_a94",
+  "generated_at_utc": "2026-12-03T13:00:00+00:00",
+  "admitted_records": 0,
+  "producer": {
+    "repo": "jaljala044/Nepse-master-data",
+    "branch": "agent8/final-owner-security-acceptance",
+    "baseline": "7291ce412f8ae59f88adfcff1c81dd1f2fb341df"
+  },
+  "t01_review_interface_a88_a92": {
+    "status": "SYNTHETIC_TEST_PASS",
+    "implemented": [
+      "cryptographically random per-process session token (secrets.token_urlsafe(32)), HttpOnly+SameSite=Strict cookie, one-time session URL printed at startup",
+      "CSRF token bound to session, required on every POST",
+      "strict Host (127.0.0.1/localhost:port only) and Origin validation",
+      "explicit owner confirmation checkbox required before signing",
+      "evidence-digest binding: POST must echo sha256 of the exact package JSON reviewed; stale evidence -> 409",
+      "request body cap 64KiB",
+      "process-wide sign lock (concurrent signing serialized)",
+      "replay protection: identical (request,decision,reviewer,rationale) resubmission -> 409; existing decision file requires explicit overwrite confirmation",
+      "existing decisions signature-verified against NEPSE_OPERATOR_KEYRING + expiry + revocation before display; forged files render UNVERIFIED",
+      "SIGINT/SIGTERM + POST /shutdown (session+csrf) clean shutdown",
+      "localhost bind enforced; key material never handled"
+    ],
+    "tests": "test_human_review_server.py — 5 tests covering session, CSRF, Host/Origin, confirm+digest, limits/replay/verified-display/shutdown; all pass with synthetic keys"
+  },
+  "t02_turnover_sidecar": {
+    "status": "INTEGRATION_PASS",
+    "verification": "tools/verify_turnover_sidecar.py --stamp v: independent parser re-derived all 83,534 turnover values Decimal-exact from actual staged source bytes; bijection with ledger PRESENT_NOT_CARRIED exact; 0 duplicate join keys; 0 fabricated values for the 127,777 SOURCE_TURNOVER_MISSING records; 0 bad source hashes; provenance via canonical provenance_ref -> payload sha256 -> staged bytes",
+    "result": {"ok": true, "values_checked": 83534, "bad_values": 0, "bad_source_hash": 0, "duplicate_join_keys": 0, "fabricated_for_missing": 0},
+    "consumer_note": "no downstream consumer reads the sidecar yet — it is an optional authenticated join; Agent-9/10/5/6 adoption pending; canonical generations unchanged"
+  },
+  "t03_certification_dependencies": {
+    "status": "PARTIAL",
+    "consumed": {
+      "agent1_pr64_d5328ac9": "fetched refs/pull/64/head — P333-P337 reconciliation/eligibility inventories inspected",
+      "agent1_pr66_edca9e11": "fetched refs/pull/66/head — P338-P342 final-acceptance (newer than assigned d5328ac9)",
+      "agent7_pr63_c13a6044": "fetched refs/pull/63/head — T22 quarantine: 16,268 conflict contract-ids restricted, RESTRICTED_IDENTITY_UNRESOLVED preserved as restriction not clearance"
+    },
+    "reassessment": "ca_clearance remains UNVERIFIED — no per-record corporate-action effective-window evidence accepted; point_in_time remains UNVERIFIED — publication-time evidence not supplied; raw_price_authenticated/admission_authority remain UNVERIFIED — requires owner-signed approvals, never substituted by agent evidence; adjusted_series UNVERIFIED pending Agent-4 ex-dates",
+    "honest_result": "eligible_records=0 preserved; no dimension promoted without factual evidence"
+  },
+  "t04_continuous_rehearsal": {
+    "status": "PARTIAL",
+    "executed": "producer rehearsal (attested synthetic approval, build/verify/contract/activate/rollback/tamper/blocked) + consumer suite 41/41 @ab25936b (prior round, blob-identical consumer)",
+    "blocker": "a single continuous run binding one authenticated synthetic generation through bundle->typed import->readback requires a consumer-consumable synthetic bundle; cmd_rehearsal generations lack certification artifacts and the consumer expects the 20-table bundle schema — needs either a certified synthetic generation fixture or consumer fixture support; NOT substituted with separate runs per assignment rule"
+  },
+  "t05_freeze_readiness": {
+    "status": "READY_FOR_INDEPENDENT_REVIEW",
+    "distinction": "146 review-ready requests (evidence-verified, NOT approved) vs 3 unresolved (1 chronology HBL, 1 identity RBBD89, 1 duplicate-policy) vs 0 authenticated owner decisions vs certified data (211,311 source/provenance-verified records, 0 eligible) vs research-only data vs production-eligible data (none)"
+  },
+  "restrictions": [
+    "0 real approvals; synthetic keys only",
+    "review UI localhost-only; never expose publicly",
+    "production AI recommendations disabled",
+    "canonical implementation frozen pending independent acceptance"
+  ]
+}

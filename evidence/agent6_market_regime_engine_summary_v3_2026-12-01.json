@@ -1,0 +1,52 @@
+{
+ "artifact": "agent6_market_regime_engine",
+ "version": "v3.1-closure",
+ "generated": "2026-12-01",
+ "baseline_commit": "ccfb60cd5bd659d04496607a3fa9fc3a8d4211e8",
+ "defects_resolved": "M59-M64, M67-M68, M70-M79",
+ "T01_closure": {
+  "conflict_quarantine": "close OR volume divergence on same security-date -> group quarantined",
+  "index_date_conflicts": "duplicate (date,sector) groups quarantined before pivot",
+  "price_turnover_validation": "finite positive prices, nonnegative turnover enforced",
+  "session_grid_windows": "drawdown/vol/trend/sector-returns on certified sessions",
+  "legacy_health_removed": "trend & volatility recomputed from eligible NEPSE index closes",
+  "exposure_fail_closed": "omitted risk availability or mandatory health -> CAPITAL_PRESERVATION"
+ },
+ "outputs": {
+  "breadth_v3": 2719,
+  "regime_v3": 2719,
+  "risk_v3": 2719,
+  "exposure_v3": 2719,
+  "rotation_v3": 35347,
+  "decision_table": 48
+ },
+ "risk_level_counts": {
+  "UNSCORED_INSUFFICIENT_INPUTS": 872,
+  "MODERATE": 643,
+  "LOW": 577,
+  "ELEVATED": 444,
+  "HIGH": 154,
+  "SEVERE": 29
+ },
+ "exposure_counts": {
+  "CAPITAL_PRESERVATION": 1795,
+  "HOLD_RESEARCH_ONLY": 482,
+  "AGGRESSIVE_TRADING_RESEARCH_ONLY": 270,
+  "SELECTIVE_TRADING_RESEARCH_ONLY": 172
+ },
+ "regime_counts": {
+  "BULL": 743,
+  "UNSCORED_INSUFFICIENT_INPUTS": 740,
+  "MARKDOWN": 620,
+  "CORRECTION": 349,
+  "SIDEWAYS": 183,
+  "MARKUP": 40,
+  "ACCUMULATION": 30,
+  "DISTRIBUTION": 14
+ },
+ "incremental_check": "PASS (agent6_incremental_rebuild_check_v2.json: 0 mismatches across breadth/regime/risk/exposure/rotation)",
+ "calendar_proposals": "agent6_calendar_decision_proposals_v1.json",
+ "api": "agent6_market_intelligence_api_v3.json",
+ "v1_v2_outputs_preserved": true,
+ "admitted_records": 0
+}

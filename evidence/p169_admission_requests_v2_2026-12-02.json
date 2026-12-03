@@ -1,0 +1,4273 @@
+{
+ "admitted_records": 0,
+ "generated_at": "2026-12-02T03:27:59.253858+00:00",
+ "integrity_invalid": [],
+ "integrity_valid": 118,
+ "methodology_version": "p169.v1",
+ "note": "P165-schema requests for INDEPENDENT review only. Unsigned review packages; no approval artifacts generated.",
+ "requests": [
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "7f5b9a1a0b4ad09066826ef3b7290679127c0e69679569140533fa718d058f9f",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE001A11010",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "4960",
+    "symbol": "ADBLB"
+   },
+   "request_id": "p168-eb7803a3306c1759",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "a84372a27a584f5781751f269246812d0559ca3cd09bf22e7cf2a104e74dbe90",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE001A11028",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "8029",
+    "symbol": "ADBLB86"
+   },
+   "request_id": "p168-c64354602a171afb",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "ae9dff2796a2e76255e33f3207551c18e5a2d27bdec0f254c412406fa8601146",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE001A11036",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "8030",
+    "symbol": "ADBLB87"
+   },
+   "request_id": "p168-a2c039c35e5c3faa",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "b640fe29dbd59e5fb897da04e1bd876889add6b92ead7979503232a09036ed4e",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE001A11002",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2886",
+    "symbol": "ADBLD83"
+   },
+   "request_id": "p168-3dac77e5ac28bd86",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "3f019c2436362cb78af461766fa09aa0c5abee4ba78eb119305fe2f3265f28e8",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE003A11024",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "4961",
+    "symbol": "BOKD86"
+   },
+   "request_id": "p168-9c4c5b5ce3bb29ca",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "7f109e20c2f6664c43b9ec0d9ce39ddebcda9870cd61a5ec92739aa927388cf0",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE003A11032",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9136",
+    "symbol": "BOKD86KA"
+   },
+   "request_id": "p168-d6d36f178cb9c503",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "0b8aa363dfe3010531881412d41bae69e5b26e6571c025f7a07eef552bea7494",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE313A35026",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9191",
+    "symbol": "C30MF"
+   },
+   "request_id": "p168-a0bab06d11a31eb2",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "2327aca6986c3c23dffff7fc9e006e830497824d9a765ba9c68515e8c0fcafc7",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE012A11009",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "8043",
+    "symbol": "CBLD88"
+   },
+   "request_id": "p168-6f4ae3b1204b0810",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "0b8113cff974702cf402724c6c5a9f1b5e49da3b50059b4338932ebe63b9aec4",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE011A11001",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2889",
+    "symbol": "CIZBD86"
+   },
+   "request_id": "p168-a150fa653398d2b8",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "65b15a594af3533e04990465480e0bdd265990117e17ff28e095387bf2fe5383",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE011A11019",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9231",
+    "symbol": "CIZBD90"
+   },
+   "request_id": "p168-a2e43f60a6e67694",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "07f2d609755b0aa0df80d2c22779b73a6cb7076870752e0a4f5cf394d30a3f65",
+     "source": "nepse_security_detail"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "cf37413f925446e1f6b1d9873b5c4bf9513989b1009f0f9cac9c22babc41f88d",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "S",
+    "instrument_class": "ordinary_equity",
+    "isin": "NPE120A00003",
+    "lifecycle_state_candidate": "suspended_candidate"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "259",
+    "symbol": "CMB"
+   },
+   "request_id": "p168-5985d7ddc2d8de25",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "55caaa6c41af98321fe8ae75ee99582eae3d79bca92fce20621687211df3d65c",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "D",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE313A35000",
+    "lifecycle_state_candidate": "delisted_candidate"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2780",
+    "symbol": "CMF1"
+   },
+   "request_id": "p168-f2e625dbf91cd890",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "29d8333260a5db9a5f9abf4a85454555718edbae5e1cc802ca66c3f0e7a8766e",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "D",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE313A35018",
+    "lifecycle_state_candidate": "delisted_candidate"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2862",
+    "symbol": "CMF2"
+   },
+   "request_id": "p168-107fd02a61e8367b",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "b203bced7de258e5333bfb503bf08b140659cf657454dae39629bd528554777b",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE313A35034",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9304",
+    "symbol": "CSY"
+   },
+   "request_id": "p168-8f759a74eba68c25",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "4fe61e7cc96979e09b9dcb91f0ae9d3ec4947d2b58e836d065882a487735881f",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE016A11034",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "8119",
+    "symbol": "EBLD85"
+   },
+   "request_id": "p168-f96c1f068e3ee2ef",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "a9f29cb6574a63c11fb840c5f2027d3923ea42542dc3ca5b1c1050493627efad",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE016A11026",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "8044",
+    "symbol": "EBLD86"
+   },
+   "request_id": "p168-8d49224d5dd20a8d",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "1a736dd22908ac1b1bead42c47618664986b99014e132a871bcbb4a300a29cae",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE016A11059",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9255",
+    "symbol": "EBLD91"
+   },
+   "request_id": "p168-9bb611055f5ac73d",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "3a525388a6ebe5bc3a3b83239aef3b8e3eaa5ea2f7cb718d1d7d6a73c22cc2d1",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE016A11042",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9152",
+    "symbol": "EBLEB89"
+   },
+   "request_id": "p168-a0a959c0161008d4",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "a89ae3bd7c63a36c1dec9724e1136d886cde1fafe230e3e5245ec502c6373d03",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE053A11003",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "8033",
+    "symbol": "GBBD85"
+   },
+   "request_id": "p168-c953c0d72311c93c",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "1659f58c60f4456917905fd6ccc09196ff27accdc62288ae2f9d6711b3849b28",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE017A11024",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9168",
+    "symbol": "GBILD84/85"
+   },
+   "request_id": "p168-ca4fb670c411a085",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "5089d279c8bb9577675b2ed494056118a518221c5c67e6d8a4eedb665b8151cc",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE017A11016",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "8004",
+    "symbol": "GBILD86/87"
+   },
+   "request_id": "p168-8b79d0ee040cf93b",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "6ff91c0d23721b73e58e1abbee3245770a6a67f5b6ead1dacde973b08d504a25",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE409A35014",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9269",
+    "symbol": "GBIMESY2"
+   },
+   "request_id": "p168-0a25e3d64c64a4a5",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "7612233075e13a0409a10f122598c51fd22036efe4a71100285889485f3789c5",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE409A35006",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "8106",
+    "symbol": "GIBF1"
+   },
+   "request_id": "p168-673116564f33f017",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "3ce6531aad6a8d0d0a3691e63b65e205d91347f27a82ae52e0cc46db86cd3cab",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE475A35007",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9248",
+    "symbol": "GSY"
+   },
+   "request_id": "p168-46e484313d3c41ad",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "0af6263da367397c340c1a883cd399b22ea5aacf8a2d8046c0951201e1415f80",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE124A11002",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2883",
+    "symbol": "GWFD83"
+   },
+   "request_id": "p168-9134c5b26ee5c4f8",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "ce9219ab5a16446560f3adbe0497fc02b625c3bb34e7d6694db987de9baedfbf",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE466A35006",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9221",
+    "symbol": "H8020"
+   },
+   "request_id": "p168-a445efc1491a5379",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "cecab3cf01accbee9ab4346a723a5938756e2e1c0cbaca2c6929bbe020537d91",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "D",
+    "instrument_class": "debenture",
+    "isin": "NPE019A11004",
+    "lifecycle_state_candidate": "delisted_candidate"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2873",
+    "symbol": "HBLD83"
+   },
+   "request_id": "p168-ec43cc61681d07da",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "a1dfabea4c8b11663a236e028f218364e8c9306a46fbcc11bc6b3d9e5c17ce90",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE019A11012",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9137",
+    "symbol": "HBLD86"
+   },
+   "request_id": "p168-9376ec28bf505974",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "fe63ca86fc5228c5526f7640b6733cf9e99d20ff0bc73d076a6f4c965efb1f9c",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE490A35006",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9290",
+    "symbol": "HLICF"
+   },
+   "request_id": "p168-81bb06202717ae97",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "cd796381c261bdbc59e98fb9ddaad866cdca72baefa67c5999ad672c66cb0dbd",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE128A11003",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2882",
+    "symbol": "ICFCD83"
+   },
+   "request_id": "p168-7beba145d24671bd",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "5bf18fe23bd084ba184f5a2aa0c3f7db84831495d3b0b9c4972574fd870e7ddf",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE128A11011",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9249",
+    "symbol": "ICFCD88"
+   },
+   "request_id": "p168-f607d6678d84a146",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "342bc4b175651af820c6ce29f7861642fa88d661f7be3077acda3a78bbc0da4a",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE128A11029",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9327",
+    "symbol": "ICFCD89"
+   },
+   "request_id": "p168-ffd178c6aac96fb9",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "ed64469b0950b8103b40a2b819ba8ecc417a2c82b8487d9edaed978d333e9fd5",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE061A11006",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "8020",
+    "symbol": "JBBD87"
+   },
+   "request_id": "p168-41e2255ebdb54012",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "c4d82d2c91265ea6af61c9fe517764b4906693f078fa7730b0ced499481561e3",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE021A11000",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2885",
+    "symbol": "KBLD86"
+   },
+   "request_id": "p168-386e1679d6d4e151",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "b8c7c8a6c443f89e5595f6e0df81c225fe6627594d18b0dba8b7d56cb7be290c",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE021A11018",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "8127",
+    "symbol": "KBLD89"
+   },
+   "request_id": "p168-f9cde5de010c6735",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "59ad98de19f52309f07a1f5b16032da9d707167adfd71bde4cf2f6ece34dd988",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE021A11026",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9220",
+    "symbol": "KBLD90"
+   },
+   "request_id": "p168-b1042804a88e0553",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "87a6fb82b0a5f5d18e35b0567a6c19fb21c72699b1f016e1d999846a88542c02",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE373A35012",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "8074",
+    "symbol": "KDBY"
+   },
+   "request_id": "p168-52a67eb30d04fba4",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "94603c8ab2713fc288ac7c5fd61220193ab8f1031b671d165f9d7e9443faf8f2",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE373A35004",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2933",
+    "symbol": "KEF"
+   },
+   "request_id": "p168-a080c6e9e33a25b2",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "07f2d609755b0aa0df80d2c22779b73a6cb7076870752e0a4f5cf394d30a3f65",
+     "source": "nepse_security_detail"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "7528c3af841e9a7502f457a3c7b25cb51c0bac101956b8c08e7b4ebd3e2543a5",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "S",
+    "instrument_class": "ordinary_equity",
+    "isin": "NPE070A00000",
+    "lifecycle_state_candidate": "suspended_candidate"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "428",
+    "symbol": "KRBL"
+   },
+   "request_id": "p168-fca957c9592d94e3",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "342c6599695155f19c634360627610dc871d2552fc7088b35846870d75a68d27",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE068A11001",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "4948",
+    "symbol": "KSBBLD87"
+   },
+   "request_id": "p168-5d5a3c5a75e11460",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "ff9c928007119681a1a242ea211f8e74b700ed5eebd2c1ac2a3da5a201858abd",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "preference_share",
+    "isin": "NPE068A55008",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9328",
+    "symbol": "KSBBLPNP"
+   },
+   "request_id": "p168-e76c6c19f8f1503c",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "d57eb613f467e2a6672d4de62e297f07c21be73acd5291535bd021a4af8355df",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE373A35020",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9241",
+    "symbol": "KSY"
+   },
+   "request_id": "p168-352769988912bd01",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "ab160be27d8615fd2586c5829177c5b7c0597f24f8d92a5249f4afdd87b99fd4",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE304A11000",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9197",
+    "symbol": "LBBLD89"
+   },
+   "request_id": "p168-1195360eeea57221",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "80dea5d9e6bf104ad0baecb747df8569eaaaeb67cc90b727c7c83b69491d1f58",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE004A11006",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2879",
+    "symbol": "LBLD86"
+   },
+   "request_id": "p168-225e1484edf51124",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "9f6ce1b2c894769e54713d582c306da25c40e710394f20cc78fd0dce064275eb",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE004A11014",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "5984",
+    "symbol": "LBLD88"
+   },
+   "request_id": "p168-0c9960bcf82744a7",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "8a180a313fa9c657365fd88985956f65b570746e9a57af32b1b06703a11db8e3",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE004A11022",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9355",
+    "symbol": "LSD92"
+   },
+   "request_id": "p168-1fa77e7b17b2687f",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "0e8f833141407aa37ddd41c2396e66219ca74600e2f08907bcd0b9012d3689b8",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE359A35029",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9350",
+    "symbol": "LSH12"
+   },
+   "request_id": "p168-f4c60254d1a8f215",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "b9564d472fe2333a095fccaf5405115cdb18eb472245090feafa891e4dc6feb4",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE359A35003",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2902",
+    "symbol": "LUK"
+   },
+   "request_id": "p168-05fb3b0905e7ab19",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "785a916ac2fd0a439392c85d422b37dcfe698d0f251859f16126d3f616090db7",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE359A35011",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9198",
+    "symbol": "LVF2"
+   },
+   "request_id": "p168-4e2f9ac4d2a246af",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "4f35763257928a74a83e44ca054d2e40b2afe3fe4aeeb985e49f85546a475fa3",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE024A11004",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2866",
+    "symbol": "MBLD2085"
+   },
+   "request_id": "p168-2bf2924d6bcc0a96",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "f1b32e1c07a1053bcd18990aa59414de92abc1986c7f9778a96652ef5907e172",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE024A11012",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "7985",
+    "symbol": "MBLD87"
+   },
+   "request_id": "p168-9921bc7b95d0f55d",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "58106f486d5c45660236384d6f171cbb9797c1aff48c5218a3c656f37595d324",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE479A35009",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9257",
+    "symbol": "MBLEF"
+   },
+   "request_id": "p168-c3e57d17ff0003f5",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "cd02aa75e7f9068d23754c10fdf0e660125addf1849da73e573973edfb5171f5",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "preference_share",
+    "isin": "NPE024A55001",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9335",
+    "symbol": "MBLPNP"
+   },
+   "request_id": "p168-70c85a13629640e8",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "707dd80eb7d8567ebdf129412b2ae4d6788847565cf95bd9828d7751bbb0d105",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE137A11004",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2932",
+    "symbol": "MFLD85"
+   },
+   "request_id": "p168-4f7264f7ac1eab8e",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "6b24a946a6f2d2ee9112c581b64e5fb3fee2999562dc5e10ac08f644ba814886",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE112A11007",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9195",
+    "symbol": "MLBLD89"
+   },
+   "request_id": "p168-faed71ef2ff50fe0",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "3770dd2d8b9bdcb23200245490d2003c4f061ace376aad5407cd2689058249ea",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE388A35002",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "8023",
+    "symbol": "MMF1"
+   },
+   "request_id": "p168-23d19ac800001b11",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "c5845e24fd618879db034b1c69fc8b3a8587d40f15cb0d183c83ee32accd58e1",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE075A11006",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "4969",
+    "symbol": "MND84/85"
+   },
+   "request_id": "p168-9c79efc9aaa8867a",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "926389b6300797040f481cd98a3a735d04a872dc624a76c18a280ff8a622a82b",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE473A35002",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9245",
+    "symbol": "MNMF1"
+   },
+   "request_id": "p168-449ef16db483c6fe",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "a71185b763dff7873ca2f690d896c56f2f1887b6e722e5e9cdab98ea13ad3911",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE473A35010",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9358",
+    "symbol": "MNMF2"
+   },
+   "request_id": "p168-d003abf416f8082f",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "3e4183b90fc8d34a4d7120f4cbc7d13ad520b86cc473ebd92483de8eacf0b3c0",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE025A11043",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9299",
+    "symbol": "NABILD2089"
+   },
+   "request_id": "p168-2e8df0a06d5e227f",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "c6c19cac20ade1b8ce4f6c35f82c54c54604ff2f00f50f11137e4d7546953253",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE025A11035",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9238",
+    "symbol": "NABILD87"
+   },
+   "request_id": "p168-5f266247ecdc95c8",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "c58585fe33260fc751e6af6f19c8fa298cf485c7e6d230958f693e64b613bcc8",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "preference_share",
+    "isin": "NPE025A55008",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9326",
+    "symbol": "NABILPNP"
+   },
+   "request_id": "p168-dd1bb55ea833fc20",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "9af71287593ef55ce026ad3da11d9ace9bdcf48b0bf4be6d248536f8083b363b",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE013A11007",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2854",
+    "symbol": "NBBD2085"
+   },
+   "request_id": "p168-858854eea7e4d078",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "82740ea3d02feafd3bca2a1390048094627367a7172d55cc45dc65ad2b55a5cc",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE341A35001",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2835",
+    "symbol": "NBF2"
+   },
+   "request_id": "p168-cd87090286f8805b",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "2dea0cdefccb357afb9a4839c113c384d0ee9d5e7aadc3d8274349b94ced0e62",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE341A35019",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "8024",
+    "symbol": "NBF3"
+   },
+   "request_id": "p168-5c3b1cf094bbde95",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "9e5c14b6fb039ee01604b68582c7f62226251b657d23236dcda3d3dd23149590",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE025A11019",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2892",
+    "symbol": "NBLD82"
+   },
+   "request_id": "p168-8216d99a206f510d",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "aed34c167da813363ddef4df77acd53eb9a015dbed6a3557b485ae36b5c2d896",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE025A11027",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "8027",
+    "symbol": "NBLD85"
+   },
+   "request_id": "p168-d2b26eae771f7d04",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "ca1d43ad65d0e3ed834afb94588326186b9b7ef03dec96b63380d5c2b5767568",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE026A11009",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "4959",
+    "symbol": "NBLD87"
+   },
+   "request_id": "p168-2648066eaea6cd3d",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "4ed2e110f15eb2f7365a0c56f50125ca4abb5fc133599e174ece47152d2d81f9",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE027A11007",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2936",
+    "symbol": "NCCD86"
+   },
+   "request_id": "p168-f2badd110288e4d3",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "d9cf4b62529c548c33eff1b3f5d95389c194797aebba8dedcae1d233c427818b",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE028A11047",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2931",
+    "symbol": "NIBD84"
+   },
+   "request_id": "p168-d21f3cc3e433fde5",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "1192162646936dc39e6462c0dcc8d340511c471b3126bf4a1ae41c0c409f7f05",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE427A35008",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9138",
+    "symbol": "NIBLGF"
+   },
+   "request_id": "p168-00ee5158c4b5cc44",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "1223560f6bb0653253d823e474b1370661745553b754b397349f93200139dfee",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "D",
+    "instrument_class": "debenture",
+    "isin": "NPE029A11029",
+    "lifecycle_state_candidate": "delisted_candidate"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2869",
+    "symbol": "NICAD8283"
+   },
+   "request_id": "p168-f59928ed49fcac8a",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "1d99f92f6f3a60793044d67c8c8ffee123c4cb75e4f25773acedac121b26a74c",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE029A11037",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2825",
+    "symbol": "NICAD85/86"
+   },
+   "request_id": "p168-aa22963adacc2592",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "a93927a098ebbb48ac670b73795622253abeaf00797eb9b5072d8fbe15d460cb",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE369A11011",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9261",
+    "symbol": "NIFRAGED"
+   },
+   "request_id": "p168-9f9a2ae2d43b000a",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "707c3fff88f6bcb12d5e5ab0fb6d498ede1b44ab4d8278a302b8b5a3541e174f",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE369A11003",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9141",
+    "symbol": "NIFRAUR85/86"
+   },
+   "request_id": "p168-3011829c44f3f541",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "b08676c4f5d6e07b895dbde91e7f8d95560f94d7e467b0e9ab983349909d9296",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE028A11054",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9243",
+    "symbol": "NIMBD90"
+   },
+   "request_id": "p168-6ef718d2554fdb3d",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "51cce7cfb18ea9a6bdb2f34ecf0880ca8472159a6a5b16e78bb38bb0331a2876",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE500A35002",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9312",
+    "symbol": "NSY"
+   },
+   "request_id": "p168-6b72f453308d1617",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "4021451af6735168113b86a8d139ce4115ddab6a7f12a1e33060125063e3f668",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE031A11025",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "8116",
+    "symbol": "PBD84"
+   },
+   "request_id": "p168-ff67cacdc35245ce",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "546b09cdc1cc465467412d4866ba33ea79de57137304fe734537ffba823b29b4",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE031A11009",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "6984",
+    "symbol": "PBD85"
+   },
+   "request_id": "p168-917f7318e585d25b",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "355b683e7fed54a51c48575c71dd8ba9c86e8053861e83615a0c6b1b8ae0fc7e",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE031A11017",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "8097",
+    "symbol": "PBD88"
+   },
+   "request_id": "p168-ea556f833693aaff",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "1b1084063aa4d37b853daa3888894618cd6c2df1022eae2a08a9f601d5b43852",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE031A11033",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9354",
+    "symbol": "PBD93"
+   },
+   "request_id": "p168-9415059136fa99de",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "e311084ab2344808dff4f3f92ff62ebf160aa3eb8a4c14e9c6694972554d19cf",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE383A11012",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9264",
+    "symbol": "RBBD2088"
+   },
+   "request_id": "p168-bfa618cf7580c8a9",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "36922b15e9224e1fcdd7092c26e57c7f15602b32190128df9e714f0c86dd4ec0",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE383A11004",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "8003",
+    "symbol": "RBBD83"
+   },
+   "request_id": "p168-462fbd2502f8738c",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    }
+   ],
+   "evidence_sha256": "f10b172471f33a19790b4ac0d09a2245cda94437f775de2c9ce0eafb5eec78c6",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": null,
+    "instrument_class": "debenture",
+    "isin": "NPE383A11020",
+    "lifecycle_state_candidate": "unknown_lifecycle"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "",
+    "symbol": "RBBD89"
+   },
+   "request_id": "p168-7e65116348d03232",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "dc8ac304623beeb4836969d72c0838c01befa307a8563efa478503985316b1da",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE381A35023",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9302",
+    "symbol": "RBBF40"
+   },
+   "request_id": "p168-dc4be771c608f74b",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "5b0851a731f46a291ff625ca771d638d9446cef1b1825c3d5ad7ca2f6fc7a0c6",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE381A35007",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "4968",
+    "symbol": "RMF1"
+   },
+   "request_id": "p168-93d2b1250bc81c01",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "f13bd76566d950347ff5053b0859b18718e1bc84551184a71d0a16c4254b80d8",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE381A35015",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9178",
+    "symbol": "RMF2"
+   },
+   "request_id": "p168-4eeff0b506383e12",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "3e94788e4c673b3637d6e3e937bd03707a21987dfcc84721317f59bd2844c7da",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE481A35005",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9259",
+    "symbol": "RSY"
+   },
+   "request_id": "p168-9bf2803175855bb4",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "da95ff21dd95b3a1bb92392282bf1145fc1e9b13b852878648e566d519d50226",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE481A35013",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9351",
+    "symbol": "RSY2"
+   },
+   "request_id": "p168-0925eee0e0761f96",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "557f66ecc616878860dbf144325c344131a1524032a02c50ce0b56cc1856d905",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE310A35030",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9349",
+    "symbol": "SAEF2"
+   },
+   "request_id": "p168-1a93d9e5112f2e89",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "c07593708fe19502da0376c46012f200381f26fd96c9e3dc7bb2d822aa06ffdb",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE310A35022",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9139",
+    "symbol": "SAGF"
+   },
+   "request_id": "p168-9d7ef50bea0e8113",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "6f16d0f6c8deca7bbba73a782e2c65eeb869aa81c7f9e95627f519a813b2ce2b",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE032A11007",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2828",
+    "symbol": "SAND2085"
+   },
+   "request_id": "p168-f4a798f4d47d203d",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "fa2c72981200ecdafa5dbddce16c3fa6e01420702c98aba28f0d00e4145dfe32",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "preference_share",
+    "isin": "NPE032A55004",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9333",
+    "symbol": "SANIMAPNP"
+   },
+   "request_id": "p168-d227edccc2cf4c18",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "88309e9aab6a6ea93ed971d3dbc425564c8707c3f6030a7b210a6d3da66bb544",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE351A35018",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2937",
+    "symbol": "SBCF"
+   },
+   "request_id": "p168-b5f1c51d06f69c0c",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "692f3ebe3617cd02487441c6274791c7af49469d5b66add793d23450d4380b96",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE032A11015",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2922",
+    "symbol": "SBD87"
+   },
+   "request_id": "p168-53dbc3ecbf05e26e",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "28926c822b48a7c018019d571473541e3664c1f98ea082cc98c0068ffd10ab95",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE032A11023",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "8109",
+    "symbol": "SBD89"
+   },
+   "request_id": "p168-43978e1a5948669b",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "3ddd2651955091bc535d6243b61e2a2b6a3beca8fc238c9416a461f3536131f6",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE007A11033",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2890",
+    "symbol": "SBIBD86"
+   },
+   "request_id": "p168-907eb33f6c346ab3",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "2b875bc02d82cbcf5d494ffefb47b5d20cedcf5c5bdd54b162e994c2797c368d",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE007A11066",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9289",
+    "symbol": "SBID2090"
+   },
+   "request_id": "p168-823d9770f60bea37",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "9a83996e4d54480208c041e0db2fb3f38206420f41f00325dae405049d9d6581",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE007A11041",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "8110",
+    "symbol": "SBID83"
+   },
+   "request_id": "p168-7eb8c0022aee7cb4",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "57f07c2c1bae8ed31e3862e77cd8e08b9f4941cf1379ce7c98d158b04d3c1faa",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE007A11058",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9211",
+    "symbol": "SBID89"
+   },
+   "request_id": "p168-146dac31043cfd0c",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "500c950a04f139d628969bd6ba9477eb3a39942974901aefc173d7c9178011ef",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE009A11047",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9271",
+    "symbol": "SBLD2091"
+   },
+   "request_id": "p168-ded654403dffb64d",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "614eaf4ab9e549aa55bbf501d9257a045b4897cd48908f82f27a5b32fda6ca11",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE009A11021",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2912",
+    "symbol": "SBLD84"
+   },
+   "request_id": "p168-b94cb68fa02d72c2",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "d197d6b394f9ba8024655968455c366503d32f57b8cc7ca2c8de8346b5483fe0",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE009A11039",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "8098",
+    "symbol": "SBLD89"
+   },
+   "request_id": "p168-3c3bf4f4061ed3fb",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "098f481f15ef5a02070c1016e5b167fcb388d496f8c6eba717d9c84cc2c57914",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "preference_share",
+    "isin": "NPE009A55002",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9331",
+    "symbol": "SBLPNP"
+   },
+   "request_id": "p168-5d58c10f02fe5757",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "72c215e44e637daec06478232500f54c180b0fdfce421060cf050f3814529cbd",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE033A11005",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9177",
+    "symbol": "SCBD"
+   },
+   "request_id": "p168-6ddaadfab3e6e3a5",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "78784c505859fcb8f6f79fd4bc53943726b08f9ab9f16ae1a10cea0e96d397ac",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE093A11009",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "6985",
+    "symbol": "SDBD87"
+   },
+   "request_id": "p168-cf24a3a470300803",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "55e380b5eff78ee8c04ecd39a5962b7e32ecbf1842d5b70f7e87ed11f1676b16",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE307A35002",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2770",
+    "symbol": "SEF"
+   },
+   "request_id": "p168-ef1a15e58f38d05e",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "f8adb9cf52317ebea42a674c4b10e30086ccaa2f6c29ca4bc0a94bb3bb987103",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE347A35024",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9348",
+    "symbol": "SEF2"
+   },
+   "request_id": "p168-be4ac7ac43838316",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "adf6ca138b043d7316bbd43c1ced9f78b208d375065f83f86edae669a6335ce0",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE351A35026",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9154",
+    "symbol": "SFEF"
+   },
+   "request_id": "p168-abd18697bcb9b304",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "d9f2df08d47599e19eed456bbebc61643c67b62f71eadc56200b6f01eaabdc1e",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE351A35000",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2877",
+    "symbol": "SFMF"
+   },
+   "request_id": "p168-50efa0ddbbc1cf31",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "5b09850352a2c14c372efa46ae91852164144c1d149d4b1d56058717ff21f020",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE097A11000",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9286",
+    "symbol": "SHINED"
+   },
+   "request_id": "p168-10668c272c2f62b3",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "47161996dffb4971bfb9826c8d89972fde8ec2a478ecd690eba6280de629f17b",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE347A35008",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2859",
+    "symbol": "SIGS2"
+   },
+   "request_id": "p168-d5275f6d386fed92",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "b73a968afe27a265dc3fd60e77516c989510eca3de24166dcb083f63a173ea83",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE347A35016",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "9182",
+    "symbol": "SIGS3"
+   },
+   "request_id": "p168-937d7afe4a81792f",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "96d2029a0c54934c0c1f565a3df02d188d4d12a99204078152a407b5d8744635",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE310A35014",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2923",
+    "symbol": "SLCF"
+   },
+   "request_id": "p168-621655113ae1cadd",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "728c5d596fc7b9a7ed1684ef01291a4e4af06e5f0cb61420a269f7cac9f68823",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE014A11013",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2878",
+    "symbol": "SRBLD83"
+   },
+   "request_id": "p168-b5091f9e817ff3af",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "97e4f24f3fd434b6077417091c32fabf7100e80311a028054aea077e9af5ce7c",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "D",
+    "instrument_class": "debenture",
+    "isin": "NPE014A11005",
+    "lifecycle_state_candidate": "delisted_candidate"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2834",
+    "symbol": "SRD80"
+   },
+   "request_id": "p168-38b82f689b4adb46",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "07f2d609755b0aa0df80d2c22779b73a6cb7076870752e0a4f5cf394d30a3f65",
+     "source": "nepse_security_detail"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "3543aa32e203479bd2137590998aa5ea47212b1a828537757669e96d726dc688",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "S",
+    "instrument_class": "ordinary_equity",
+    "isin": "NPE187A00002",
+    "lifecycle_state_candidate": "suspended_candidate"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "230",
+    "symbol": "SRS"
+   },
+   "request_id": "p168-9423e7f9a51f023d",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  },
+  {
+   "_integrity_errors": [],
+   "admitted_records": 0,
+   "counterparty": null,
+   "event_semantics": "security_identity_classification",
+   "evidence": [
+    {
+     "sha256": "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+     "source": "cdsc_isinscrip"
+    },
+    {
+     "sha256": "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e",
+     "source": "nepse_company_list"
+    },
+    {
+     "sha256": "07f2d609755b0aa0df80d2c22779b73a6cb7076870752e0a4f5cf394d30a3f65",
+     "source": "nepse_security_detail"
+    },
+    {
+     "sha256": "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+     "source": "nepse_security_list"
+    }
+   ],
+   "evidence_sha256": "73b8725db4966dace3a6eec4b9340459769da590cbfa6e9a732eefef2e3c904b",
+   "kind": "identity_lifecycle_admission_request",
+   "methodology_version": "p169.v1",
+   "proposed_value": {
+    "active_status": "S",
+    "instrument_class": "ordinary_equity",
+    "isin": "NPE314A00002",
+    "lifecycle_state_candidate": "suspended_candidate"
+   },
+   "record_key": {
+    "field": "security_identity",
+    "security_id": "2781",
+    "symbol": "WNLB"
+   },
+   "request_id": "p168-eb1b1fb503376da7",
+   "status": "PENDING_INDEPENDENT_REVIEW"
+  }
+ ],
+ "requests_total": 118,
+ "requests_version": "p169.v1",
+ "skipped_no_classification": []
+}

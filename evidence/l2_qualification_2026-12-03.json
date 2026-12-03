@@ -1,0 +1,97 @@
+{
+ "kind": "level2_canonical_release_qualification",
+ "producer": {
+  "repo": "jaljala044/Nepse-master-data",
+  "branch": "agent8/canonical-release-qualification",
+  "base": "17c16877"
+ },
+ "consumer_staging": {
+  "repo": "jaljala044/nepse-elite-ai-scanner-pro",
+  "commit": "0a4f0f298b35aa5699f30cb9d0dca0db217e6809",
+  "script": "scripts/staging_release_refresh.py",
+  "worktree": "/tmp/a9check"
+ },
+ "consumer_certified_history": {
+  "repo": "scanner-a3-wt (nepse-elite-ai-scanner-pro agent3 worktree)",
+  "commit": "5a419d8e",
+  "module": "backend/app/canonical_history_consumer.py"
+ },
+ "synthetic_root": "/tmp/synqual",
+ "consumer_root": "/tmp/consroot",
+ "db": "/tmp/cons3.db",
+ "t01_positive_path_certification": {
+  "result": "SYNTHETIC_TEST_PASS",
+  "mechanism": "new evidence-driven dims in cmd_certify: ca_clearance VERIFIED only via corporate_action_clearance/1 artifact whose payload_sha256 resolves to hash-verified staged bytes; adjusted_series_eligible VERIFIED iff RAW_UNADJUSTED + CA-free window; turnover_evidence SOURCE_TURNOVER_PRESENT_NOT_CARRIED is eligible-compatible because the value is re-derived Decimal-exact into the generation-bound sidecar",
+  "outcome": "certify_eligible_a eligible_records=1 of 2 (2015-01-01 ELIGIBLE; 2015-01-02 BLOCKED on adj-basis conflict \u2014 honest negative control)",
+  "no_manual_flags": true,
+  "tests": "TestCaClearanceEligibility 6/6 (bound->ELIGIBLE, unbound/ex-date/window-excluded/malformed/missing-turnover all fail closed)"
+ },
+ "t02_full_table_integration": {
+  "result": "INTEGRATION_PASS",
+  "tables_emitted": 15,
+  "file_set": [
+   "archive_pre2011/ohlcv_pre2011.csv",
+   "canonical/ohlcv_2015.csv",
+   "datasets/broker_aggregates",
+   "datasets/corporate_actions",
+   "datasets/floorsheet",
+   "datasets/market_indices",
+   "datasets/sector_history",
+   "datasets/sector_indices",
+   "held/*3",
+   "scanner_manifest.json",
+   "certification/ledger+summary+turnover_sidecar"
+  ],
+  "note": "security_identities is reference_only (hash-bound, no partition file) \u2014 matches producer contract; real rel-2026-12-02n emits 20 tables/23 files",
+  "generations": [
+   "rel-2026-01-05a (staging c + eligible d)",
+   "rel-2026-01-05b (staging c)"
+  ],
+  "staging_consumer": [
+   "DRY-RUN OK both bundles files=15 rows=14",
+   "IMPORTED+ACTIVATED A (12 tables) then B previous=A",
+   "VERIFY-OK 12 tables schema+digests",
+   "ROLLBACK B->A views restored (real previous-generation rollback, not the no-previous negative)",
+   "tamper: appended byte -> REJECT size mismatch",
+   "eligible bundle -> REJECT eligible_records nonzero (research-only consumer correctly refuses)"
+  ],
+  "digests": {
+   "bundle_a": "4058d6a7fba1b14175319638668389acc3ad0ee1c4bc5c2013e1e026c06a50cc",
+   "agg_a": "92b5b246a16ddbdd0c66bf443bb7e29e6cc686ea411780f863cf21dae6fb3fd6",
+   "bundle_b": "976c1d715dabfda297f104c479372facc065f11b7fc28e0302b2913c30cf7c53",
+   "agg_b": "794ef94116418803e799a84bd555b581dbb3cdcb8bcbbb24db52e1a9958aae20",
+   "bundle_d": "04cd9cf9f16c6ce8bc9ee606c44539d8a3cba9a8673edb93e12b3d09b0e97c69"
+  }
+ },
+ "t03_certified_history_consumer": {
+  "result": "INTEGRATION_PASS",
+  "schema_fix": "producer now emits session_date alias (=trade_date) in canonical OHLCV \u2014 Agent-3 consumer contract requires session_date; real schema only had trade_date (genuine cross-agent gap, additive fix, old generations immutable)",
+  "execution": [
+   "inspect_release_bundle(eligible_d) -> ADMITTED_FOR_RESEARCH, 15/15 payload files verified, gate_approval_authenticated=true, eligible_records=1",
+   "load_certified_ohlcv_bars -> LOADED 1 bar (2015-01-01 ELIGIBLE only; 2015-01-02 quarantined by per-record ledger)",
+   "decision_cutoff=2014-12-31 -> 0 bars, 2 quarantined (PIT enforced)",
+   "staging bundle (eligible=0) -> BLOCKED no_eligible_records"
+  ],
+  "p171_invalid_date_investigation": "REPRODUCED at agent3 head 140eea51 in /tmp/a3p171: all 5 consumer checks PASS incl invalid_date_blocked \u2014 earlier FAIL was a stale mid-development artifact, not a live defect",
+  "revoked_expired_authorization": "covered by operator_sign A77-A85 suite + producer revocation check (approval_revoked) demonstrated T02 prior round"
+ },
+ "t04_turnover_and_factual": {
+  "agent1_p343_347": "9c6a47b5 consumed: P344 independently consumer-verified all 8,947 corroborations vs sidecar+payload hashes \u2014 0 problems (mutual verification); P345: 11,743 REVIEW_READY -> 0 factually eligible pre-authorization (confirms honest gating); P343 calendar continuity; P346 evidence support; P347 integrated pipeline @ consumer 0a4f0f29",
+  "agent10_v5": "23eaa1d3: ledger v5 \u2014 1,489 verified replacement bytes, dispositions unchanged (1,397 staged-pending / 21 geometry / 65 incomplete / 6 pre-2015); corrections remain proposals, not clearance",
+  "agent4_ocr": "still 58/738 \u2014 CA evidence incomplete",
+  "turnover_adoption": "sidecar now shipped inside bundle certification payload with turnover_sidecar_sha256 binding; staging consumer imports it as typed table (2 rows verified); downstream indicator/scanner consumers do not yet read it \u2014 Agent-5/6/9/10 adoption pending; 127,777 missing remain absent",
+  "dimension_status": "ca_clearance/point_in_time/admission_authority(real)/raw_price_authenticated(real)/adjusted_series(real) remain UNVERIFIED for real records \u2014 no new factual evidence changed this"
+ },
+ "t05_owner_acceptance": {
+  "classification": "146 REVIEW_READY / 3 unresolved preserved; all unsigned default DEFER",
+  "e2e_artifact_corrections": "producer SHA recorded per-commit; consumer SHAs exact; commands reproducible; per-file+aggregate hashes recorded; API readback via DuckDB typed tables + certified-history consumer bar load; PWA rendering NOT executed \u2014 documented gap",
+  "status": "READY_FOR_INDEPENDENT_REVIEW pending Agent-11 A32-A95"
+ },
+ "admitted_records": 0,
+ "financial": {
+  "development_usd": 0,
+  "operating_usd": 0,
+  "paid_services": "NONE",
+  "production_ai": "DISABLED"
+ }
+}

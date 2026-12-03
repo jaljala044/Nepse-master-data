@@ -1,0 +1,22 @@
+{
+ "admitted_records": 0,
+ "blocked_records": 211311,
+ "dimension_counts": {
+  "RAW_UNADJUSTED": 211311,
+  "UNVERIFIED": 211311,
+  "VERIFIED": 1267866
+ },
+ "eligible_records": 0,
+ "generated_at_utc": "2026-12-02T04:46:02.518007+00:00",
+ "generation_id": "rel-2026-12-02m",
+ "kind": "canonical_record_certification",
+ "ledger": "canonical_record_certification_2026-12-02n.csv",
+ "notes": [
+  "ca_clearance UNVERIFIED for every record - no per-record corporate-action evidence exists; scanner CA gate stays closed",
+  "price_basis is RAW_UNADJUSTED - not an approved adjusted basis",
+  "eligible requires ALL dimensions; current count reflects missing CA/PIT evidence, not data defects"
+ ],
+ "records": 211311,
+ "schema_version": 1,
+ "symbols_with_eligible_records": 0
+}
