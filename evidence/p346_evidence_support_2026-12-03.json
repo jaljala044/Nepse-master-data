@@ -1,0 +1,48 @@
+{
+ "artifact": "p346_index_broker_evidence_support",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "scope": "Agents 5/6/7 dependency investigation \u2014 only newly accessible evidence used",
+ "agent5_33_source_difference_dates": {
+  "status": "PACKAGED",
+  "dates": 33,
+  "evidence": [
+   "evidence/p341_cross_agent_handoff_2026-12-03.json",
+   "evidence/p340_discrepancy_packages_2026-12-03.json"
+  ],
+  "note": "119 residual H/L obs (78 symbol-dates) + GCIL aggregate + SEF2 basis preserved unresolved; no new txn-level evidence acquired \u2014 chukul bydate archives already exhausted at current coverage"
+ },
+ "agent6_calendar_index_dependencies": {
+  "calendar": {
+   "uncovered": [
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02"
+   ],
+   "status": "BLOCKED_EXTERNAL \u2014 awaiting calendar-owner certification; observed sessions never auto-certified"
+  },
+  "index": {
+   "status": "PARTIAL \u2014 nepse_live_snapshot END_OF_DAY payload captured 2026-12-03 (16.2MB, sha256-bound, real_time_claimed=false); no systematic historical index acquisition exists in authorized free sources"
+  }
+ },
+ "agent7_500_unresolved_identities": {
+  "status": "BLOCKED_EXTERNAL \u2014 exact register not located in agent7 published artifacts; related evidence: p217_security_identity_master.csv, security_identity_lifecycle_master_2026-11-29.csv (281 equities), contract-ID recovery 2,313,342 records @3f5e1b2a resolves hf intraday identity only",
+  "agent1_relevant_finding": "19 non-security-master symbols in recovered scope already CONFLICT_QUARANTINE for unverified lot semantics (p340)",
+  "needed": "Agent-7 to point to the authoritative unresolved-identities register"
+ },
+ "partial_coverage_transactions": {
+  "status": "PRESERVED \u2014 chukul bydate tape covers 2023+ only; pre-2023 floorsheet txn evidence remains archive-blocked (P336 register)",
+  "agent7_contract_recovery": "2,313,342 contract identities recovered @3f5e1b2a \u2014 hf-source only, does not extend tape coverage dates"
+ },
+ "119_unresolved_price_discrepancies": {
+  "status": "PRESERVED_UNRESOLVED",
+  "observations": 119,
+  "symbol_dates": 78,
+  "evidence": "evidence/p340_discrepancy_packages_2026-12-03.json"
+ },
+ "financial": {
+  "expenditure_usd": 0,
+  "paid_services": "NONE"
+ }
+}

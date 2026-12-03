@@ -205,6 +205,39 @@ def _raw_path(source, day):
     return p
 
 
+def _day_file_revision(path, day):
+    """Revision rank for staged day payloads: base file = 0,
+    .r{n} = n (later revisions supersede earlier captures).
+    Non-conforming names rank -1."""
+    name = path.name
+    if name == f"{day}.json":
+        return 0
+    prefix = f"{day}.r"
+    if name.startswith(prefix) and name.endswith(".json"):
+        try:
+            return int(name[len(prefix):-len(".json")])
+        except ValueError:
+            return -1
+    return -1
+
+
+def latest_revision_file(directory, stem):
+    """Highest preserved revision payload for `stem` in `directory`
+    (stem.json = base capture, stem.rN.json = revision N)."""
+    hits = [p for p in directory.glob(f"{stem}*.json")
+            if _day_file_revision(p, stem) >= 0]
+    return max(hits, key=lambda p: _day_file_revision(p, stem)) \
+        if hits else None
+
+
+def latest_day_payload(source, day):
+    """Newest preserved revision of a staged day payload. Returns the
+    path or None. All revisions remain raw + manifested; only the
+    highest revision drives candidates/reconciliation."""
+    return latest_revision_file(
+        RAW / _safe_component(source, "source"), day)
+
+
 def _atomic_write(path, data: bytes):
     """Interruption-safe write: tmp file + fsync + os.replace."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -262,6 +295,10 @@ def store_raw(source, day, body: bytes, meta):
     if p.exists() and p.stat().st_size > 0:
         existing = p.read_bytes()
         if sha256_bytes(existing) != digest:
+            latest = latest_revision_file(p.parent, p.stem)
+            if latest is not None and latest != p and \
+                    sha256_bytes(latest.read_bytes()) == digest:
+                return latest, digest, True
             rev = 1
             while (RAW / source / f"{day}.r{rev}.json").exists():
                 rev += 1
@@ -649,6 +686,12 @@ def fetch_sharesansar_day(day, symbols=None, limit=None,
         rev_status = "OK"
         if p.exists():
             if sha256_bytes(p.read_bytes()) == digest:
+                stats["skipped_covered"] += 1
+                stats["symbols"][sym] = "UNCHANGED"
+                continue
+            latest = latest_revision_file(p.parent, sym)
+            if latest is not None and latest != p and \
+                    sha256_bytes(latest.read_bytes()) == digest:
                 stats["skipped_covered"] += 1
                 stats["symbols"][sym] = "UNCHANGED"
                 continue
@@ -1530,8 +1573,8 @@ def reconcile_day(day, cal=None):
                             it["_srcfile"] = f.name
                             rows.append(it)
         else:
-            p = _raw_path(src, day)
-            if p.exists():
+            p = latest_day_payload(src, day)
+            if p is not None:
                 try:
                     d = json.loads(p.read_text())
                     rows = d.get("records") or d.get("content") or []
@@ -1661,10 +1704,9 @@ def rebuild_day(day, cal=None):
         src = src_dir.name
         if src == "nepse_live_snapshot":
             continue
-        hits = sorted(src_dir.glob(f"{day}*.json"))
-        if not hits:
+        p = latest_day_payload(src, day)
+        if p is None:
             continue
-        p = hits[0]
         body = p.read_bytes()
         digest = sha256_bytes(body)
         try:
