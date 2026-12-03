@@ -1,0 +1,253 @@
+{
+ "artifact": "p329_remaining_session_classification",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "inventory_reconciliation": {
+  "agent7_total_missing": 76,
+  "recovered_by_agent1_official": 44,
+  "remaining": 32,
+  "note": "44 recovered are official OHLCV only \u2014 NOT floorsheet/tape recovery"
+ },
+ "agent7_contract_identity_recovery": {
+  "commit": "3f5e1b2a on t05_final_integration",
+  "finding": "hf contract_no apostrophe artifact stripped: 2,313,342 records recovered; ledger v2.1 70,886 candidates fully dispositioned (VERIFIED_OC 68,683 / OC_MISMATCH 2,172 / NO_REFERENCE 31)",
+  "impact_on_p329": "resolves hf-source contract-identity restrictions for 2024+ intraday eligibility; does NOT recover any of the 32 missing session dates (hf coverage ends 2026-08-26 and these dates are 2015-2020)"
+ },
+ "remaining_32": [
+  {
+   "date": "2015-06-01",
+   "srijan_daily_rows": 92,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2016-02-21",
+   "srijan_daily_rows": 113,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2016-04-05",
+   "srijan_daily_rows": 124,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2016-08-08",
+   "srijan_daily_rows": 130,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2016-08-09",
+   "srijan_daily_rows": 84,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2016-08-10",
+   "srijan_daily_rows": 146,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2016-09-03",
+   "srijan_daily_rows": 146,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2016-11-30",
+   "srijan_daily_rows": 135,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2017-01-11",
+   "srijan_daily_rows": 119,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2017-02-01",
+   "srijan_daily_rows": 137,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2017-02-14",
+   "srijan_daily_rows": 137,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2017-03-05",
+   "srijan_daily_rows": 141,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2017-03-06",
+   "srijan_daily_rows": 140,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2017-03-23",
+   "srijan_daily_rows": 143,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2017-03-29",
+   "srijan_daily_rows": 147,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2017-04-04",
+   "srijan_daily_rows": 144,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2017-04-11",
+   "srijan_daily_rows": 144,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2017-04-13",
+   "srijan_daily_rows": 143,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2017-07-18",
+   "srijan_daily_rows": 155,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2017-07-19",
+   "srijan_daily_rows": 155,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2017-08-31",
+   "srijan_daily_rows": 160,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2017-10-17",
+   "srijan_daily_rows": 161,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2018-01-28",
+   "srijan_daily_rows": 158,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2018-04-04",
+   "srijan_daily_rows": 161,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2018-08-22",
+   "srijan_daily_rows": 153,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2018-11-11",
+   "srijan_daily_rows": 124,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2019-01-14",
+   "srijan_daily_rows": 158,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2019-01-22",
+   "srijan_daily_rows": 156,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2019-09-12",
+   "srijan_daily_rows": 168,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2020-07-26",
+   "srijan_daily_rows": 190,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2020-08-26",
+   "srijan_daily_rows": 186,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  },
+  {
+   "date": "2020-08-30",
+   "srijan_daily_rows": 186,
+   "floorsheet_tape": "HEADER_ONLY_RAJEEVPAUDEL_NO_OTHER_ARCHIVE",
+   "official_api": "REJECTED_PRE2026_HTTP500",
+   "classification": "BLOCKED_NO_TAPE_ANY_ARCHIVE_DAILY_BARS_SINGLE_LINEAGE"
+  }
+ ],
+ "partial_7_preserved": "2015-06-01,2016-02-21,2016-04-05,2016-08-08,2016-08-09,2016-08-10,2016-11-30 remain BLOCKED unless new authorized evidence appears",
+ "new_methods_exhausted": [
+  "kaggle",
+  "nepse_historical",
+  "rajeevpaudel(header-only verified all 32)",
+  "chukul(2023+)",
+  "hf(2024-2026-08)",
+  "mazinod13/samir(2026)",
+  "yonepse gaps",
+  "official API(pre-2026 rejected)"
+ ]
+}

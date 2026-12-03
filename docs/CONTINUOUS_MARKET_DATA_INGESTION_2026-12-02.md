@@ -431,3 +431,91 @@ official blocked at source) · P326 INTEGRATION_PASS (shared staging
 verified from foreign root) · P327 INTEGRATION_PASS (consumer+DB+
 rollback executed; app endpoint BLOCKED_EXTERNAL).
 `admitted_records=0` throughout; no merge, no production activation.
+
+---
+
+# P328–P332 — historical recovery integration (2026-12-03)
+
+Branch `agent1/p328-p332-recovery-integration` (from `21bcfb3d`).
+
+## P328 — recovered-session reconciliation
+
+`tools/p328_recovered_session_reconciliation.py` →
+`evidence/p328_recovered_session_reconciliation_2026-12-03.json`:
+44 dates × ~350 symbols = **15,424 official records** verified against
+three independent local sources:
+
+| source | compared | agree_fields | conflict_fields | note |
+|---|---|---|---|---|
+| srijan daily | 15,422 | 92,527 | **5** | near-total agreement (same NEPSE-history lineage) |
+| chukul tape H/L/V/T/n | 15,424 | 73,276 | 3,844 | dominated by `low` (2,122) — systematic odd-lot/secondary-trade basis diffs (~50/date, concentrated symbols); consistent with existing `odd_lot_low_reconciliation` evidence; V/T/n agree (1 conflict each) |
+| ShareSansar history | 12,201 | 73,203 | 3 | partial coverage (3,223 symbol-dates absent — history depth limit) |
+
+All conflicts preserved per-record with provenance; no first-source
+selection. Official OHLCV recovery is NOT floorsheet recovery.
+Artifacts delivered via committed evidence + shared staging.
+
+## P329 — remaining 32 sessions classified
+
+`evidence/p329_remaining_session_classification_2026-12-03.json`:
+all 32 = `BLOCKED_NO_TAPE_ANY_ARCHIVE` — rajeevpaudel files verified
+header-only (all 32), no kaggle/hist/chukul/hf/mazino/samir/yonepse
+coverage, official API rejects pre-2026, srijan daily bars exist
+(84–190 rows, single lineage). Partial-7 preserved. Agent-7's
+2,313,342 contract-ID recovery (t05_final_integration @3f5e1b2a)
+resolves hf intraday identity restrictions — does NOT recover these
+dates (hf ends 2026-08-26; dates are 2015–2020).
+
+## P330 — consumer-environment acceptance
+
+`tools/p330_shared_staging_verify.py` (stdlib-only, manifest-driven)
+executed from **all four consumer worktrees**: agent6, agent8,
+agent10, agent11 — each **VERIFIED 334/334 records, 0 problems**
+(sha256 + byte-length + relative-path + unmanifested/conflict gates).
+Agent-11 independently authenticated real payloads (2621bab1:
+178,438 txns all ACCEPTED). Agent-10's `data` symlink resolves to
+shared staging; regeneration inputs present. Evidence:
+`evidence/p330_shared_evidence_consumer_acceptance_2026-12-03.json`.
+
+## P331 — H80–H83 security acceptance
+
+Three reproduced defects fixed (tests in `TestH80H83SecurityAcceptance`):
+- **A** unknown source → `validate_sources` rejects before any write
+- **B/C** impossible/non-ISO dates → `validate_day` (regex + real
+  calendar date) at run_day/rebuild/bundle/reconcile/verify entry
+- **E** invalid input + nonexistent staging → `store_raw` validates
+  components BEFORE `_paths()` mkdir — zero mutation
+- **D/F** symlink containment + revision manifest equivalence —
+  already defended by `_raw_path` resolve+containment; regression
+  tests added. D-P322-01 coverage preserved (47+6=53 tests total).
+
+## P332 — continuous ingestion + application integration
+
+- 2026-12-03 probed twice (12:52/12:58 NPT, session in progress):
+  official rows grew 48→324; republished payloads preserved as
+  `.r1`/`.r2` REVISION_OBSERVED; floorsheet 404 → MISSING_EVIDENCE +
+  retry queue. In-progress intraday kept separate from daily finals.
+- Consumer re-executed at **latest** Agent-9 PR #546 head
+  `3670b9ea`: orchestrator → Agent-8 bundle s → DuckDB import (20
+  tables) → VERIFY-OK → SQL readback → freshness `stale=true,
+  BLOCKED` → checkpoint committed, rc=0.
+- **Actual backend endpoint**: FastAPI app launched from agent9-wt
+  @3670b9ea — `GET /health` → `{"status":"ok","mode":"research_only"}`;
+  `GET /v1/market-health` → honest `insufficient_evidence` /
+  `PRESERVE_CAPITAL` (fail-closed, no fabricated score).
+- Rollback/idempotency/interruption-recovery verified at 6c85524f
+  (P327 evidence); bundle s re-committed cleanly at 3670b9ea.
+- Agent-1 bundles remain correctly REJECTED without Agent-8
+  certification bindings — no bypass.
+
+## Tests
+
+`test_continuous_ingest` — **53 tests** (47 + 6 H80–H83).
+
+## Status
+
+P328 INTEGRATION_PASS · P329 READY_FOR_REVIEW (all remaining blocked,
+documented) · P330 INTEGRATION_PASS · P331 SYNTHETIC_TEST_PASS (+2
+real fixes) · P332 INTEGRATION_PASS (app endpoint live-verified;
+12-03 final session pending market close — retry queue holds it).
+`admitted_records=0`; no merge, no production activation.
