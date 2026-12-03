@@ -10,13 +10,12 @@ Per document:
   - checkpoint per page; index JSON rewritten after every document
 
 Outputs (committed):
-  evidence/captures/p_agent4_ocr_738_2026-12-03/<capture_id>/page-NNN.txt
-  evidence/captures/p_agent4_ocr_738_2026-12-03/<capture_id>/page-NNN.conf
-  evidence/captures/p_agent4_ocr_738_2026-12-03/<capture_id>/page-NNN.tsvsha
+  evidence/captures/p_agent4_ocr_738_2026-12-03/<capture_id>/page-NNN.{txt,conf,tsv,tsvsha}
   evidence/p_agent4_ocr_738_index_2026-12-03.json
 
-Page renders + TSVs stay in /private/tmp/ocr738_work (local only; sha256
-recorded in the index). Originals are never modified.
+Page renders stay in /private/tmp/ocr738_work (local only; image sha256
+recorded per page in the index). TSVs are committed alongside txt/conf so
+the sha256 in .tsvsha binds durable evidence. Originals are never modified.
 OCR text is UNVERIFIED research output — not admitted evidence.
 admitted_records=0.
 """
@@ -59,8 +58,16 @@ def run(cmd):
 def ocr_page(img: Path, stem: Path):
     tsv_path = Path(str(stem) + ".tsv")
     txt_path = stem.with_suffix(".txt")
-    if txt_path.exists():
-        return True
+    conf_path = stem.with_suffix(".conf")
+    sha_path = stem.with_suffix(".tsvsha")
+    # resume safety: skip only when the full artifact set is present and
+    # the recorded TSV sha256 still matches the committed TSV bytes
+    if all(p.exists() for p in (txt_path, conf_path, sha_path, tsv_path)):
+        try:
+            if sha_path.read_text().strip() == sha_file(tsv_path):
+                return True
+        except OSError:
+            pass
     run([f"{BIN}/tesseract", str(img), str(stem), "-l", "nep+eng",
          "--psm", "4", "tsv"])
     if not tsv_path.exists():
@@ -80,12 +87,8 @@ def ocr_page(img: Path, stem: Path):
         out.append(" ".join(w for _, w in sorted(lines[key])))
     txt_path.write_text("\n".join(out) + ("\n" if out else ""))
     if confs:
-        stem.with_suffix(".conf").write_text(f"{sum(confs)/len(confs):.3f}\n")
-    work_tsv = WORK / stem.parent.name / (stem.name + ".tsv")
-    work_tsv.parent.mkdir(parents=True, exist_ok=True)
-    tsv_sha = sha_file(tsv_path)
-    tsv_path.rename(work_tsv)
-    stem.with_suffix(".tsvsha").write_text(tsv_sha + "\n")
+        conf_path.write_text(f"{sum(confs)/len(confs):.3f}\n")
+    sha_path.write_text(sha_file(tsv_path) + "\n")
     return True
 
 
@@ -123,6 +126,23 @@ def load_index():
             "admitted_records": 0, "documents": {}}
 
 
+def engine_versions():
+    tess = run([f"{BIN}/tesseract", "--version"]).stdout.splitlines()
+    pop = run([f"{BIN}/pdftoppm", "-v"]).stderr.splitlines()
+    td = "/tmp/ocrroot2/share/tessdata"
+    trained = {}
+    for lang in ("nep", "eng", "hin"):
+        p = Path(td) / f"{lang}.traineddata"
+        if p.exists():
+            trained[lang] = sha_file(p)
+    script = Path(__file__).resolve()
+    return {"tesseract": tess[0] if tess else "unknown",
+            "poppler": pop[0] if pop else "unknown",
+            "traineddata_sha256": trained,
+            "dpi": DPI, "psm": "4", "langs": "nep+eng",
+            "script_sha256": sha_file(script)}
+
+
 def main():
     limit = None
     if "--limit" in sys.argv:
@@ -145,8 +165,31 @@ def main():
         docs = [d for j, d in enumerate(docs) if j % n_shards == i]
     idx = load_index()
     idx["documents"] = idx.get("documents", {})
+    idx["engine"] = engine_versions()
+    # config fingerprint covering only output-affecting settings
+    # (script hash excluded so tool edits do not invalidate checkpoints)
+    eng = idx["engine"]
+    engine_sig = sha_bytes(json.dumps(
+        {k: eng[k] for k in ("tesseract", "traineddata_sha256", "dpi",
+                             "psm", "langs")},
+        sort_keys=True).encode())[:16]
+    idx["engine_sig"] = engine_sig
+    # register-level payload groups: every capture_id sharing a sha256,
+    # so duplicate payloads keep all source references
+    payload_groups = {}
+    for d in reg["documents"]:
+        s = d.get("sha256")
+        if s:
+            payload_groups.setdefault(s, []).append(d["capture_id"])
+    # payload-level dedup: map verified payload sha -> first completed cid
+    sha_done = {}
+    for k, v in idx["documents"].items():
+        ps = v.get("payload_sha256")
+        if ps and v.get("status") == "done" and k not in sha_done:
+            sha_done[ps] = k
     done_ids = {k for k, v in idx["documents"].items()
-                if v.get("status") == "done"}
+                if v.get("status") == "done"
+                and v.get("engine_sig", engine_sig) == engine_sig}
     n = 0
     for doc in docs:
         cid = doc["capture_id"]
@@ -170,6 +213,13 @@ def main():
                 rec["payload_sha256"] = actual
                 if actual != doc.get("sha256"):
                     rec["status"] = "sha_mismatch"
+                elif actual in sha_done:
+                    rec["status"] = "duplicate_of"
+                    rec["duplicate_of"] = sha_done[actual]
+                    rec["duplicate_capture_ids"] = sorted(
+                        payload_groups.get(actual, [cid]))
+                    rec["payload_sha256"] = actual
+                    rec["finished_at"] = datetime.now(timezone.utc).isoformat()
                 else:
                     work = WORK / cid
                     work.mkdir(parents=True, exist_ok=True)
@@ -177,13 +227,17 @@ def main():
                     od = OUTDIR / cid
                     od.mkdir(parents=True, exist_ok=True)
                     precs = []
+                    suspect = []
+                    seen_images = set()
                     for pno, img in imgs:
                         stem = od / f"page-{pno:03d}"
                         ok = ocr_page(img, stem)
                         pr = {"page": pno, "image_sha256": sha_file(img)}
-                        cf = Path(str(stem) + ".conf")
-                        if not cf.exists():
-                            cf = stem.with_suffix(".conf")
+                        if pr["image_sha256"] in seen_images:
+                            pr["suspect"] = True
+                            suspect.append(f"page_{pno}_duplicate_image")
+                        seen_images.add(pr["image_sha256"])
+                        cf = stem.with_suffix(".conf")
                         if cf.exists():
                             try:
                                 pr["mean_conf"] = float(cf.read_text().strip())
@@ -193,12 +247,33 @@ def main():
                         if tx.exists():
                             pr["chars"] = len(tx.read_text(errors="replace").strip())
                             pr["text_file"] = str(tx.relative_to(ROOT))
+                            pr["tsv_file"] = str(Path(str(stem) + ".tsv").relative_to(ROOT))
+                            pr["tsv_sha256"] = (stem.with_suffix(".tsvsha")
+                                                .read_text().strip()
+                                                if stem.with_suffix(".tsvsha").exists() else None)
+                        if not ok or pr.get("chars", 0) == 0:
+                            pr["suspect"] = True
+                            suspect.append(pno)
+                        elif (pr.get("mean_conf") is not None
+                              and pr["mean_conf"] < 50.0):
+                            pr["suspect"] = True
+                            pr["suspect_reason"] = "low_confidence"
+                            suspect.append(f"page_{pno}_low_conf")
                         if not ok:
                             pr["error"] = "ocr_failed"
                         precs.append(pr)
                     rec["pages"] = precs
+                    rec["pages_ocr'd"] = len(precs)
+                    if (rec.get("pages_expected") is not None
+                            and len(precs) != rec["pages_expected"]):
+                        rec["page_count_mismatch"] = True
+                        suspect.append("page_count")
+                    if suspect:
+                        rec["suspect_pages"] = suspect
+                    rec["engine_sig"] = engine_sig
                     rec["status"] = "done"
                     rec["finished_at"] = datetime.now(timezone.utc).isoformat()
+                    sha_done[actual] = cid
         except Exception as e:  # noqa: BLE001
             rec["status"] = "error"
             rec["error"] = f"{type(e).__name__}: {e}"[:200]
@@ -214,7 +289,9 @@ def main():
             except Exception:
                 pass
         idx["documents"][cid] = rec
-        INDEX.write_text(json.dumps(idx))
+        tmp = INDEX.with_suffix(".tmp")
+        tmp.write_text(json.dumps(idx))
+        os.replace(tmp, INDEX)  # atomic checkpoint
         n += 1
         print(cid, doc.get("symbol"), doc.get("document_class"),
               rec["status"], flush=True)

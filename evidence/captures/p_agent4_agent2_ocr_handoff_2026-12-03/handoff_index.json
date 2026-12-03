@@ -1,0 +1,2310 @@
+{
+ "artifact": "p_agent4_agent2_ocr_handoff",
+ "generated": "2026-12-03",
+ "agent": 4,
+ "consumer": "agent2 extract_p158_ocr.py (PR #558 @ b3a6c05a)",
+ "producer_head": "see git HEAD",
+ "engine": {
+  "tesseract": "tesseract 5.3.4",
+  "poppler": "pdftoppm version 26.08.0",
+  "traineddata_sha256": {
+   "nep": "54907633d05bb9fae7dbfb3d8a61ddf2f579127375aa53b8afc657efb34a79f0",
+   "eng": "8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba",
+   "hin": "bd2e65a2184af08a167b0be2439e91fa5edbc4394399ca2f692b843ae26e78d6"
+  },
+  "dpi": "200",
+  "psm": "4",
+  "langs": "nep+eng",
+  "script_sha256": "1c9d83625cb507e40813e2b7c4eb54608acadb81cbedc80da4ded51d6b78d06e"
+ },
+ "worklist_docs": 250,
+ "class_counts": {
+  "annual_report": 4,
+  "quarterly_statement": 246
+ },
+ "documents": {
+  "p158-4a4328f4fd8c4211": {
+   "symbol": "ADBL",
+   "document_class": "annual_report",
+   "published_at": "2025-12-16",
+   "payload_sha256": "0bf83303bd49f486b852f5538acf5432706fa1ad26e4fc67f32cfcf955f5fba1",
+   "pages": 152,
+   "mean_conf": 46.2283178807947,
+   "suspect_pages": [
+    2,
+    8,
+    9,
+    67,
+    68,
+    79,
+    83,
+    84,
+    86,
+    94,
+    107,
+    108,
+    109,
+    127,
+    130,
+    132,
+    141,
+    142,
+    151
+   ]
+  },
+  "p158-a4aef46155c0bddf": {
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "published_at": "2025-12-15",
+   "payload_sha256": "195e1790a087a3d9b980f7aef14f9c7a8cfc54c7e9aa6cf35435646a20cd92f1",
+   "pages": 11,
+   "mean_conf": 71.55172727272726,
+   "suspect_pages": null
+  },
+  "p158-d7224401e1e47cdd": {
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "published_at": "2025-12-15",
+   "payload_sha256": "b3ee020dc2146321a4af8611ccc5de3d9156b295c77cc1c9fdea6a0f9c427075",
+   "pages": 15,
+   "mean_conf": 74.43666666666667,
+   "suspect_pages": null
+  },
+  "p158-b436a9edf8b7b016": {
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "published_at": "2024-11-29",
+   "payload_sha256": "544b5d9336127b1cbd08075d02a64d4cdc867c3d91076310cf57087192a7c53e",
+   "pages": 20,
+   "mean_conf": 80.71725,
+   "suspect_pages": null
+  },
+  "p158-c5346dc50cbdb588": {
+   "symbol": "HBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-11-25",
+   "payload_sha256": "b935999aea76d87503d7c970e91ff90e3541f6e37c348606246330c1c9bf276f",
+   "pages": 1,
+   "mean_conf": 52.868,
+   "suspect_pages": null
+  },
+  "p158-507ee68c105ea2ed": {
+   "symbol": "ALICL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-11-17",
+   "payload_sha256": "87cf12f34b9b09a9687cc3f14901d104d797e99d85d8860ab9e036a6a7849f5b",
+   "pages": 1,
+   "mean_conf": 68.58,
+   "suspect_pages": null
+  },
+  "p158-701aa7b44ed2aed2": {
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-11-13",
+   "payload_sha256": "5b42b65a9701c797823020deb4704e3f861ac5f37817d745a8bd09bd414f5991",
+   "pages": 4,
+   "mean_conf": 87.822,
+   "suspect_pages": null
+  },
+  "p158-d85b8710db560dce": {
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-11-13",
+   "payload_sha256": "10cb4dab4b7a9b5ac0d5b2a3512283131f0f9e19548cf669369940eb3e617bca",
+   "pages": 1,
+   "mean_conf": 85.42,
+   "suspect_pages": null
+  },
+  "p158-d22906abe847d900": {
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-11-06",
+   "payload_sha256": "e103eef4f6a91bbfbb65b53850151f1e9fb3690cfb90a7624631402d19cd1890",
+   "pages": 2,
+   "mean_conf": 82.521,
+   "suspect_pages": null
+  },
+  "p158-0890bf8d1382deb5": {
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-11-06",
+   "payload_sha256": "06ab4268fb3834eb7c5b81300e7fd9fb824e39ea3aa7b04f906d8cf580aa1dfa",
+   "pages": 2,
+   "mean_conf": 67.61250000000001,
+   "suspect_pages": null
+  },
+  "p158-5d9bf9b1efa56e59": {
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-11-05",
+   "payload_sha256": "c5ae46e885bc540dcaf504e6e7100a0744722e42ac8c304ffe0d9ec3727161f3",
+   "pages": 1,
+   "mean_conf": 84.693,
+   "suspect_pages": null
+  },
+  "p158-0a9b4b166def831e": {
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-11-05",
+   "payload_sha256": "8ba10474118a1ab5d4ee60868520037f761142060abaf1236f8001d7d742b892",
+   "pages": 1,
+   "mean_conf": 83.924,
+   "suspect_pages": null
+  },
+  "p158-fb21c04e58ff758c": {
+   "symbol": "BFC",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-11-03",
+   "payload_sha256": "39260f33fd473efa1f1192a7dd54c99ec85ec268587d23a464a27b55be299e22",
+   "pages": 1,
+   "mean_conf": 84.805,
+   "suspect_pages": null
+  },
+  "p158-60b743abaaa5020a": {
+   "symbol": "CZBIL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-11-02",
+   "payload_sha256": "5aba876013449c52a37861ecefb10296472ee1e99a4a3bf20a11b1c41e9c0b91",
+   "pages": 1,
+   "mean_conf": 84.847,
+   "suspect_pages": null
+  },
+  "p158-3107001eaca93a38": {
+   "symbol": "CORBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-11-02",
+   "payload_sha256": "dfb6576604c40c47cc23e94cc09c8675455e8874d46fee2186d7bea2e18eabb6",
+   "pages": 1,
+   "mean_conf": 69.136,
+   "suspect_pages": null
+  },
+  "p158-eaf38f88733a7b64": {
+   "symbol": "GBIME",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-11-02",
+   "payload_sha256": "2bc8e3291923e651879fc4d57f90db895c725d661ffcc834f2452110aae9215b",
+   "pages": 6,
+   "mean_conf": 68.99016666666667,
+   "suspect_pages": null
+  },
+  "p158-7a4a3b523cd59f73": {
+   "symbol": "GFCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-11-02",
+   "payload_sha256": "ca7639f5756a07d26e69b986622b0d5cbf9c09376aa5b09c44ea9081994d4ac9",
+   "pages": 1,
+   "mean_conf": 85.076,
+   "suspect_pages": null
+  },
+  "p158-8beabdf6a2906ffe": {
+   "symbol": "ALICL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-08-17",
+   "payload_sha256": "af3e0660378b2851fe638dad7169dc86cf6831abfb6b72e056cdb4c31c99e29e",
+   "pages": 1,
+   "mean_conf": 84.768,
+   "suspect_pages": null
+  },
+  "p158-611efdf882bd82fa": {
+   "symbol": "GFCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-08-17",
+   "payload_sha256": "6ad91ef0273b14009499bd33b537cc0d28e33040c5938fa40b8bcfdfc7a99cdb",
+   "pages": 1,
+   "mean_conf": 86.089,
+   "suspect_pages": null
+  },
+  "p158-7a23f84cb9c84da6": {
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-08-14",
+   "payload_sha256": "958d0c7e55366bf92246e3db27037a815994280fcb248e92d63e1c53384018c5",
+   "pages": 4,
+   "mean_conf": 88.98,
+   "suspect_pages": null
+  },
+  "p158-d5c1dee65175eaa4": {
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-08-14",
+   "payload_sha256": "bdbd35feb4b2827b7e572d1392d7d160804290bb84880e73561f45be1820ef81",
+   "pages": 2,
+   "mean_conf": 66.7255,
+   "suspect_pages": null
+  },
+  "p158-267fcbeb579c97ac": {
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-08-13",
+   "payload_sha256": "f76afe68ab2f3d3458b8ffc06799d5cfd6d8e7e25b32629998f74476d6da39a8",
+   "pages": 1,
+   "mean_conf": 83.924,
+   "suspect_pages": null
+  },
+  "p158-27c56dbb7955f50f": {
+   "symbol": "CORBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-08-13",
+   "payload_sha256": "5180d158572dda37dcca0a678c0a1396c0f267d06029ec6db0f8a72c414ec5f9",
+   "pages": 1,
+   "mean_conf": 85.001,
+   "suspect_pages": null
+  },
+  "p158-b54c93eddc092737": {
+   "symbol": "GILB",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-08-13",
+   "payload_sha256": "3c026872c3b86b5c19550fc8afe66dfcd6aa9d69a850c77f9efc781d44e3a253",
+   "pages": 1,
+   "mean_conf": 89.755,
+   "suspect_pages": null
+  },
+  "p158-b744180b1c93444d": {
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-08-12",
+   "payload_sha256": "ac486386a231603bd1e192474eda4a6f152198fe2edc5c195d14eb5851232de7",
+   "pages": 2,
+   "mean_conf": 79.5995,
+   "suspect_pages": null
+  },
+  "p158-fd43f4a4079b7351": {
+   "symbol": "EBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-08-12",
+   "payload_sha256": "48dedd4808250677a81f723d51135766acef49e45f247855b94a1b7c750e5008",
+   "pages": 7,
+   "mean_conf": 90.76599999999999,
+   "suspect_pages": null
+  },
+  "p158-94949e2f5b0e376c": {
+   "symbol": "EDBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-08-04",
+   "payload_sha256": "ff76ad40dd4b19c2c2b8b2e79db261141563b5f965ed73ffd40ed809c9e8a1b4",
+   "pages": 2,
+   "mean_conf": 77.685,
+   "suspect_pages": null
+  },
+  "p158-0192fdf136f8c5a7": {
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-05-12",
+   "payload_sha256": "ceeccb01e448534050d8897b6fa1cb1397e3e78797e77e6beb7915e2c22ae6b2",
+   "pages": 2,
+   "mean_conf": 74.23949999999999,
+   "suspect_pages": null
+  },
+  "p158-64f85d070c0cd649": {
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-05-12",
+   "payload_sha256": "f37da092ee912e95e751c20001bade51b0191d5f4199240767187d6e81cca399",
+   "pages": 4,
+   "mean_conf": 89.00425,
+   "suspect_pages": null
+  },
+  "p158-f72a9a938d795f15": {
+   "symbol": "GFCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-05-12",
+   "payload_sha256": "279b1479ba8a1983ee9ea6397d72d7a42535ee47ccab012c885f21e79434edb3",
+   "pages": 1,
+   "mean_conf": 85.491,
+   "suspect_pages": null
+  },
+  "p158-aeb77e892dea7155": {
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-05-11",
+   "payload_sha256": "dd039ce7bf2322d8f5957173ec13f84a39a3918292b577e36ff9c4d1a29e31a4",
+   "pages": 1,
+   "mean_conf": 84.693,
+   "suspect_pages": null
+  },
+  "p158-3f50a53dfe97dc62": {
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-05-11",
+   "payload_sha256": "233b751e84d67266b9c9e423db39aeee21fb481f90d2669627916bb1340bf115",
+   "pages": 1,
+   "mean_conf": 83.924,
+   "suspect_pages": null
+  },
+  "p158-68e7be61a4eba90a": {
+   "symbol": "GILB",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-05-10",
+   "payload_sha256": "f9b898e1ce3ca326ca6d9137b054da62db705209f831824877a7dcfc88cd4091",
+   "pages": 1,
+   "mean_conf": 55.989,
+   "suspect_pages": null
+  },
+  "p158-2010773b3d4d560a": {
+   "symbol": "GILB",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-05-10",
+   "payload_sha256": "253179c58099c0998d43b27a236a779af8e2fd7c0c4861d03255e599819cae1b",
+   "pages": 1,
+   "mean_conf": 90.25,
+   "suspect_pages": null
+  },
+  "p158-052e90982d0df2eb": {
+   "symbol": "GILB",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-05-10",
+   "payload_sha256": "91975ec22633d4321cc99c267237caeaf49742029cd91d03d3aa5bcb25a51b16",
+   "pages": 6,
+   "mean_conf": 82.86966666666667,
+   "suspect_pages": null
+  },
+  "p158-bc4df5099667fffe": {
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-05-08",
+   "payload_sha256": "e1c22700b722154499ca390ba48e830ad8771f37b124746feacc7e047db9186d",
+   "pages": 2,
+   "mean_conf": 69.7915,
+   "suspect_pages": null
+  },
+  "p158-9ede13d817a6159a": {
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-05-04",
+   "payload_sha256": "cf2f90e57d9d42bb6e11856309cd83aac1f4ea5fac344bb0fe4cbda6090f0a9f",
+   "pages": 1,
+   "mean_conf": 89.986,
+   "suspect_pages": null
+  },
+  "p158-54eb6812c02b7386": {
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-04-30",
+   "payload_sha256": "9b8feede2befaffcd9d477574ebcbec58ff548dfbe6a15937efcce9cd2f5563f",
+   "pages": 1,
+   "mean_conf": 87.653,
+   "suspect_pages": null
+  },
+  "p158-e90450712d6d0a8e": {
+   "symbol": "EBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-04-29",
+   "payload_sha256": "1d9fdd913c9fe35499201f3937e87c075fee593ea13a36ae2f01ea5c601c167d",
+   "pages": 7,
+   "mean_conf": 88.90228571428572,
+   "suspect_pages": null
+  },
+  "p158-69cc3301c4b4f080": {
+   "symbol": "BFC",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-04-28",
+   "payload_sha256": "c96c29913fe9e10ba47d6068f571bf7bcbeee2cfb820bc62e1fc7664a99b7a0d",
+   "pages": 1,
+   "mean_conf": 77.612,
+   "suspect_pages": null
+  },
+  "p158-376a933aadb2611d": {
+   "symbol": "CORBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-04-28",
+   "payload_sha256": "28450773e56337ec12a287996900c32c3912536240ffd83a5eb8e9c8e25a5ebb",
+   "pages": 1,
+   "mean_conf": 75.407,
+   "suspect_pages": null
+  },
+  "p158-48568f60a2537aa8": {
+   "symbol": "CZBIL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-04-28",
+   "payload_sha256": "e6199e13d9352ac45833cb835f60ed4649218daa1357aef24e9bba8b253575c3",
+   "pages": 1,
+   "mean_conf": 42.708,
+   "suspect_pages": null
+  },
+  "p158-07f39f334e6622d7": {
+   "symbol": "GFCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-04-28",
+   "payload_sha256": "c397f8c1be891f5b392d1ebe389dbd8fafd8c620606d72334712333ca719e5f6",
+   "pages": 1,
+   "mean_conf": 84.891,
+   "suspect_pages": null
+  },
+  "p158-1ef161833e7b7c59": {
+   "symbol": "HBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-03-03",
+   "payload_sha256": "5d23ce77833e4bc69c86ac8c917493b74f322ed680d3e072fa8ef1c1450eff5b",
+   "pages": 1,
+   "mean_conf": 85.534,
+   "suspect_pages": null
+  },
+  "p158-03775998aeb01087": {
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-02-12",
+   "payload_sha256": "4df1fc5740f049a2b3e89312ed375fa37965e5993f99bcb069cd758f4e568225",
+   "pages": 1,
+   "mean_conf": 84.693,
+   "suspect_pages": null
+  },
+  "p158-16851753cf04d718": {
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-02-12",
+   "payload_sha256": "2cf5b5db742db34aa35d516210d4af10fa59f99d32a0a41ed402927dabe40d50",
+   "pages": 1,
+   "mean_conf": 83.924,
+   "suspect_pages": null
+  },
+  "p158-f5b6170e971531b7": {
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-02-12",
+   "payload_sha256": "a201dc6c3f73245e04f0942c07027f8b1cda9142590f3006fa1f00563c58ee30",
+   "pages": 1,
+   "mean_conf": 84.567,
+   "suspect_pages": null
+  },
+  "p158-144cd103243c1eac": {
+   "symbol": "GBLBS",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-02-11",
+   "payload_sha256": "2ee639f764f0920100c46b48b9a739c7b10ae2e8636a7c95d7abe1845cd8bcf2",
+   "pages": 1,
+   "mean_conf": 45.129,
+   "suspect_pages": null
+  },
+  "p158-2f20b98f820be7b9": {
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-02-10",
+   "payload_sha256": "0d5d32768a9c794155a0ad63866bf8a2580ca636a624c6a4d21b37c911561778",
+   "pages": 4,
+   "mean_conf": 92.28975,
+   "suspect_pages": null
+  },
+  "p158-35881632a3b6fdaf": {
+   "symbol": "ALICL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-02-06",
+   "payload_sha256": "e6f2eebe76f16171c3eb9655f0f0da8b2718c0639074cf7150014dd171e3aae0",
+   "pages": 1,
+   "mean_conf": 57.261,
+   "suspect_pages": null
+  },
+  "p158-d60c30a9063af5ff": {
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-02-06",
+   "payload_sha256": "5c3952b215963f7b9f90e68b1f017ea82f7cd3a1628c3bd213670e1a3b5a8d00",
+   "pages": 2,
+   "mean_conf": 62.1635,
+   "suspect_pages": null
+  },
+  "p158-c27db2d03d384f29": {
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-02-03",
+   "payload_sha256": "7682dffff68fde7930d4c8f1794164947007b32c55848a52e233dc9580e4c323",
+   "pages": 1,
+   "mean_conf": 83.729,
+   "suspect_pages": null
+  },
+  "p158-c2081ae87fa28614": {
+   "symbol": "EBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-02-03",
+   "payload_sha256": "a5fa260d8d254a81dde85f7b9e73a647c353ba76d4f70f6bf8b4cb2f4d3a1433",
+   "pages": 8,
+   "mean_conf": 85.385875,
+   "suspect_pages": null
+  },
+  "p158-72b5bac4e1db6064": {
+   "symbol": "HLBSL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-02-02",
+   "payload_sha256": "d218ecf46231a50ca2a2494dc671cc10e0fada8eaed8e3260007fff32b58f053",
+   "pages": 1,
+   "mean_conf": 88.021,
+   "suspect_pages": null
+  },
+  "p158-9a11eb54492d91b8": {
+   "symbol": "BFC",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-02-01",
+   "payload_sha256": "74f63a4665574ff21e119825357bea228a2a5ce4660a563e70373038c29b636e",
+   "pages": 1,
+   "mean_conf": 84.647,
+   "suspect_pages": null
+  },
+  "p158-fc45e5335f708f5e": {
+   "symbol": "CORBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-02-01",
+   "payload_sha256": "0e84511e9561ba6ca4f4d81544377e534921ef286ff7f7e87e887f06ac0a31f2",
+   "pages": 1,
+   "mean_conf": 74.921,
+   "suspect_pages": null
+  },
+  "p158-38c7fe6696882f81": {
+   "symbol": "GFCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-01-29",
+   "payload_sha256": "86bae0c2a1d3baef6e42b248f9bc360c159d971f145c4ab39af4ce188a87cebf",
+   "pages": 1,
+   "mean_conf": 84.413,
+   "suspect_pages": null
+  },
+  "p158-a5cc3d73087772e3": {
+   "symbol": "CZBIL",
+   "document_class": "quarterly_statement",
+   "published_at": "2026-01-28",
+   "payload_sha256": "57981ca7d50dad5aefda0ba582abade3da7e4cdd502edf2875966bfb92df34f7",
+   "pages": 1,
+   "mean_conf": 55.114,
+   "suspect_pages": null
+  },
+  "p158-d9ea8dcf39694d78": {
+   "symbol": "HBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-11-30",
+   "payload_sha256": "2d65ef45ce20a722b44c94e7ba0610d8af7ab4fc4cb8e04c91b85ba7afb5c0a8",
+   "pages": 1,
+   "mean_conf": 84.871,
+   "suspect_pages": null
+  },
+  "p158-c1260e1537973278": {
+   "symbol": "ALICL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-11-16",
+   "payload_sha256": "0e589e4ddfd91cdb3f8c87b12e3152e3aff123c58792733e387673ba4e072795",
+   "pages": 1,
+   "mean_conf": 65.231,
+   "suspect_pages": null
+  },
+  "p158-65d80232574dd33d": {
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-11-16",
+   "payload_sha256": "7faf54fcb3b7eb79619b2d7a29b32e2ec20619528774a297955f6f9e128060f9",
+   "pages": 2,
+   "mean_conf": 67.6395,
+   "suspect_pages": null
+  },
+  "p158-d281e8768f932803": {
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-11-16",
+   "payload_sha256": "359fca0433f7be8e2d313e5a01df492a0f82206d95cf1893e874da38b2f0e1b0",
+   "pages": 1,
+   "mean_conf": 84.252,
+   "suspect_pages": null
+  },
+  "p158-76a8e43708e62f5e": {
+   "symbol": "EBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-11-16",
+   "payload_sha256": "68574d9523cdc981a13c8abd75e414191feffea487c8e72862124ca438212164",
+   "pages": 6,
+   "mean_conf": 87.34216666666667,
+   "suspect_pages": null
+  },
+  "p158-e7499c639771d6c6": {
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-11-14",
+   "payload_sha256": "677be65cb48a6c551de2ab3c89f554cbebffe2e503d63e23dd649cae4e7a18f1",
+   "pages": 1,
+   "mean_conf": 84.693,
+   "suspect_pages": null
+  },
+  "p158-259906b803ef0de3": {
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-11-14",
+   "payload_sha256": "0ee3dad731f283d59fe93cbe7d781a5f5844e8ad116e3f56be5960b2cd6e2773",
+   "pages": 4,
+   "mean_conf": 87.6715,
+   "suspect_pages": null
+  },
+  "p158-b1ff958b32fb0d55": {
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-11-14",
+   "payload_sha256": "940427949f28ea26628ed0f54b70134a8811f783e3a2ce871fb84a93471dc159",
+   "pages": 1,
+   "mean_conf": 83.924,
+   "suspect_pages": null
+  },
+  "p158-37e4e634be627988": {
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-11-13",
+   "payload_sha256": "9fe804b9f068c2ed72cafa2fdd3433ea822edd46d14fb3e63b54a8e8730e7299",
+   "pages": 1,
+   "mean_conf": 60.986,
+   "suspect_pages": null
+  },
+  "p158-0de25424606e8335": {
+   "symbol": "JBBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-11-13",
+   "payload_sha256": "e92cf05f59ddbdb5b8129ceece94543202df0d4538dfe6e0bed35f8875d64309",
+   "pages": 1,
+   "mean_conf": 76.64,
+   "suspect_pages": null
+  },
+  "p158-e3d466fa20c01cc8": {
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-11-11",
+   "payload_sha256": "b64d3ac067b1141bf6d25310ec8a23f697cdb10ac0c2edbd969ba3cd59dc5c61",
+   "pages": 1,
+   "mean_conf": 87.772,
+   "suspect_pages": null
+  },
+  "p158-e419a18100cfbc8f": {
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-11-11",
+   "payload_sha256": "e0b1c6fca8cc40660090f6ff30591ce128270be82f83c8d14b775a471401285b",
+   "pages": 1,
+   "mean_conf": 77.056,
+   "suspect_pages": null
+  },
+  "p158-9d2cb5d0538393ff": {
+   "symbol": "BFC",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-11-07",
+   "payload_sha256": "6bf12bdcaf67b257b2600fea646452442d18359b00b423aa140fea9e965d6410",
+   "pages": 1,
+   "mean_conf": 88.277,
+   "suspect_pages": null
+  },
+  "p158-b2370403b1029ec9": {
+   "symbol": "CORBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-11-07",
+   "payload_sha256": "280403afca69c12a33b846690d1aa414799774dc06b0d2a8e646874b820c3bc1",
+   "pages": 1,
+   "mean_conf": 72.968,
+   "suspect_pages": null
+  },
+  "p158-f185bd499272ec94": {
+   "symbol": "CZBIL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-11-07",
+   "payload_sha256": "8725c01788522186495b5df79b136ea12103551f812e0cb7100435ec867e2873",
+   "pages": 1,
+   "mean_conf": 42.377,
+   "suspect_pages": null
+  },
+  "p158-92d636126bf37c41": {
+   "symbol": "GFCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-11-07",
+   "payload_sha256": "e2b89ac3401d27a469d6b9faf238c82e09d028bda3dbca38f57d345559525707",
+   "pages": 1,
+   "mean_conf": 85.194,
+   "suspect_pages": null
+  },
+  "p158-1523385f529e2dc6": {
+   "symbol": "CORBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-08-17",
+   "payload_sha256": "558f7441005cc8b6072c87874768f8d049dd9a90fd81b56f3b2004b595d5bbfa",
+   "pages": 1,
+   "mean_conf": 71.498,
+   "suspect_pages": null
+  },
+  "p158-600bcf0a978e07b1": {
+   "symbol": "BFC",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-08-15",
+   "payload_sha256": "f6eade6c2825f596f9618185ecc172d30473c6491890729114a2e92df6d86603",
+   "pages": 1,
+   "mean_conf": 83.141,
+   "suspect_pages": null
+  },
+  "p158-8e94992fe73b0eec": {
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-08-15",
+   "payload_sha256": "5038597532a2b934f75eb0332670a3860494b1166cf28085dd7b504065ec1ace",
+   "pages": 1,
+   "mean_conf": 84.693,
+   "suspect_pages": null
+  },
+  "p158-ad33a06f2e9c61e4": {
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-08-15",
+   "payload_sha256": "660e807d3ade13b436e58d678f1b3f48ebc2e69f1b12a4550e04ef539e481b30",
+   "pages": 1,
+   "mean_conf": 83.924,
+   "suspect_pages": null
+  },
+  "p158-1e14494172d354cc": {
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-08-15",
+   "payload_sha256": "dfe812bc4ae8932625b7c3ccac3bd08bbe6d0eb7cc85b22db16d6b7237aeb340",
+   "pages": 2,
+   "mean_conf": 67.5335,
+   "suspect_pages": null
+  },
+  "p158-f1359e0b32c29c74": {
+   "symbol": "GFCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-08-15",
+   "payload_sha256": "85e0367f770544c2f90ff33124c5ed9844234b12de218d49ba2a247917ca433d",
+   "pages": 1,
+   "mean_conf": 84.874,
+   "suspect_pages": null
+  },
+  "p158-d72ff1f325f65844": {
+   "symbol": "GMFIL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-08-15",
+   "payload_sha256": "67fd84bff57b9c76dd9771b9e20ef96ab6be25137db39a8545b72cce67cea501",
+   "pages": 2,
+   "mean_conf": 76.5185,
+   "suspect_pages": null
+  },
+  "p158-46adffbd81e54f0b": {
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-08-14",
+   "payload_sha256": "98addf5d66dcd3c8ed688a8cd9e719d126f61053230a328bea3516c54517a0e0",
+   "pages": 4,
+   "mean_conf": 89.464,
+   "suspect_pages": null
+  },
+  "p158-c23c78fd06a13a9d": {
+   "symbol": "GBLBS",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-08-14",
+   "payload_sha256": "e8bd71fc6fd2db381f2459f072d82c8862bd94ba0fdb9447a30d27735c63ce12",
+   "pages": 1,
+   "mean_conf": 83.473,
+   "suspect_pages": null
+  },
+  "p158-929295ec34a88b0b": {
+   "symbol": "ICFC",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-08-14",
+   "payload_sha256": "557da31c12926a86905164fc339f3c9b53696b5828d0cf5b5dbfaff78146c211",
+   "pages": 1,
+   "mean_conf": 76.766,
+   "suspect_pages": null
+  },
+  "p158-9da06b41d096b560": {
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-08-14",
+   "payload_sha256": "c837461a8eb3156fd96ad4150232ec3d733b3861d784de259dd558de0784afc0",
+   "pages": 1,
+   "mean_conf": 90.674,
+   "suspect_pages": null
+  },
+  "p158-14bf0f64500a997f": {
+   "symbol": "EBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-08-13",
+   "payload_sha256": "cbef9d2fb7f2a24f8284de00ac5bd54a13138c06a710c39d9ccac3485a5e7f3d",
+   "pages": 6,
+   "mean_conf": 86.8195,
+   "suspect_pages": null
+  },
+  "p158-a3badb31ae4f091c": {
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-08-12",
+   "payload_sha256": "2fca4890c7db974d71bdf878f22005357593be0deaa474cf4451547e14403c28",
+   "pages": 1,
+   "mean_conf": 84.39,
+   "suspect_pages": null
+  },
+  "p158-93a478f2ebc0bfd9": {
+   "symbol": "CZBIL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-08-11",
+   "payload_sha256": "c74f4a54ccf74ee5d26530ffde11782389203759dd3762bc3aaadcf8bce0c751",
+   "pages": 1,
+   "mean_conf": 54.138,
+   "suspect_pages": null
+  },
+  "p158-ff79fce38c7d7acd": {
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-07-30",
+   "payload_sha256": "29b27bcfa7333a3abe109e5358153c2755a1157e5e75249e9e308b5755b5108a",
+   "pages": 2,
+   "mean_conf": 85.4685,
+   "suspect_pages": null
+  },
+  "p158-e9fd004aa1835733": {
+   "symbol": "HBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-05-18",
+   "payload_sha256": "1c251e86b10b2abfea267497dbefda7e0beeac5cd5d4be62bfe34a4697206d9a",
+   "pages": 1,
+   "mean_conf": 85.072,
+   "suspect_pages": null
+  },
+  "p158-7482e5d076573049": {
+   "symbol": "HLI",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-05-14",
+   "payload_sha256": "eba6f57527b8a6f5966dc204865a4108c8258c0c3508daf775d2607e87a3b423",
+   "pages": 1,
+   "mean_conf": 46.721,
+   "suspect_pages": null
+  },
+  "p158-849faa121a7b4746": {
+   "symbol": "ALICL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-05-13",
+   "payload_sha256": "d6b17ce760ebfbf86abdf6b3029ab7fd369f6ea33dda228d3ff651e2b7a363da",
+   "pages": 1,
+   "mean_conf": 53.185,
+   "suspect_pages": null
+  },
+  "p158-1e0be2bf35ee9147": {
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-05-13",
+   "payload_sha256": "d3d54f9710850de1bdc2d70ba26f2df8a845828db9164de02cf6038417ae47bd",
+   "pages": 1,
+   "mean_conf": 78.552,
+   "suspect_pages": null
+  },
+  "p158-5eb95475e60af8a6": {
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-05-12",
+   "payload_sha256": "42b0ad2cc1144cda34c19f0e907c6df28b6f917a19159d2e9d31ad2f8319d4ce",
+   "pages": 4,
+   "mean_conf": 86.562,
+   "suspect_pages": null
+  },
+  "p158-091999b26573737c": {
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-05-11",
+   "payload_sha256": "37587fe4a4179756b7c9821db9414b135b2656953892c1c8780e134a3a2361bf",
+   "pages": 2,
+   "mean_conf": 78.737,
+   "suspect_pages": null
+  },
+  "p158-d7a7afd62e585643": {
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-05-11",
+   "payload_sha256": "f8d2e584ee7e6741fd51722727ddde6548c4abfa68f9586a50be91e1fdeaade4",
+   "pages": 2,
+   "mean_conf": 62.57,
+   "suspect_pages": null
+  },
+  "p158-fe56240e33d7b76b": {
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-05-08",
+   "payload_sha256": "7e733aaf6d9c14699328e5f5c381bc1c8f36fcfc8d84887c8f6c4cfedacb0b78",
+   "pages": 1,
+   "mean_conf": 65.843,
+   "suspect_pages": null
+  },
+  "p158-66264f2a0467cac1": {
+   "symbol": "GFCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-05-08",
+   "payload_sha256": "0828720b1d6b7102325def733b762f8008b54377bf1bb85a85a491a1187cbf75",
+   "pages": 1,
+   "mean_conf": 85.098,
+   "suspect_pages": null
+  },
+  "p158-ed3c207e9f774cec": {
+   "symbol": "GFCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-05-08",
+   "payload_sha256": "fbadbe462bd86652d7c2a6c38929a337d75c6d52291431c12b8f921a621217de",
+   "pages": 1,
+   "mean_conf": 84.838,
+   "suspect_pages": null
+  },
+  "p158-0e6687f13853a3a9": {
+   "symbol": "HLBSL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-04-25",
+   "payload_sha256": "666c3f5847e96db8980ba96cbfb7f860e3725637468b59c7b12e91a05344df61",
+   "pages": 1,
+   "mean_conf": 91.333,
+   "suspect_pages": null
+  },
+  "p158-e505f20ce3341e20": {
+   "symbol": "CORBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-04-24",
+   "payload_sha256": "049dcfe05a8ba24ae5e6bbe13fb6cec10329840ee6080f7368280824d64510cc",
+   "pages": 1,
+   "mean_conf": 79.79,
+   "suspect_pages": null
+  },
+  "p158-683a292c1ca2fd42": {
+   "symbol": "EBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-04-22",
+   "payload_sha256": "fc4e99e871bb80f8bc27170551ebb48029103d8ee698604f110544b2507592d6",
+   "pages": 7,
+   "mean_conf": 89.432,
+   "suspect_pages": null
+  },
+  "p158-ccc97beb756a903e": {
+   "symbol": "CZBIL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-04-20",
+   "payload_sha256": "2db5b6d545b56ecb3dfa79ceb2b7d099afb165a649de3ac70ff398419f45e4b5",
+   "pages": 1,
+   "mean_conf": 94.566,
+   "suspect_pages": null
+  },
+  "p158-b12357ee030ce63a": {
+   "symbol": "ALICL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-02-12",
+   "payload_sha256": "908ffcdd151da259233a1f1bedb1baf87999f81436bec44b7d57ff6f6de0f11c",
+   "pages": 1,
+   "mean_conf": 54.759,
+   "suspect_pages": null
+  },
+  "p158-05d51dd5fe9deb38": {
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-02-12",
+   "payload_sha256": "c79d4fe840021e0a7ba651e6ddcd54176556d16d14df5373e79f26e7c725d38f",
+   "pages": 4,
+   "mean_conf": 90.00399999999999,
+   "suspect_pages": null
+  },
+  "p158-34cb3c6b00b9a9c8": {
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-02-11",
+   "payload_sha256": "e7ffa92ccfd54bf0c1a2452c310dcf35dd5f3ca235c9a560d9be242b7aa3d4a9",
+   "pages": 1,
+   "mean_conf": 65.843,
+   "suspect_pages": null
+  },
+  "p158-158de40578515bf5": {
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-02-11",
+   "payload_sha256": "ab5c82da87d4b263b1e51ab380acf6e78f81f7b99e655bf715ddd519ab64db52",
+   "pages": 1,
+   "mean_conf": 69.862,
+   "suspect_pages": null
+  },
+  "p158-308be575996bd051": {
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-02-11",
+   "payload_sha256": "89f4f0d96d004f81dee5ea22eaed848a146896007801c05455dfcfcbdd6c3cf2",
+   "pages": 1,
+   "mean_conf": 85.719,
+   "suspect_pages": null
+  },
+  "p158-9fb7e3694b5701c8": {
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-02-09",
+   "payload_sha256": "76df8ff293f0a4ab6970f364007ff927ace30e4134d017da49690db338b561e4",
+   "pages": 2,
+   "mean_conf": 83.146,
+   "suspect_pages": null
+  },
+  "p158-5416f76c71c37739": {
+   "symbol": "CIT",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-02-06",
+   "payload_sha256": "51a160a2823e423ff5177c52afb10624275609c6e3eec6582029bc0b7bbbc7c5",
+   "pages": 1,
+   "mean_conf": 75.385,
+   "suspect_pages": null
+  },
+  "p158-4362c89e5862c985": {
+   "symbol": "CIT",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-02-06",
+   "payload_sha256": "b14d5316da2e3072204584b281896f0abaffc8c02f0387d0918e1e9a41b0d7b6",
+   "pages": 1,
+   "mean_conf": 87.991,
+   "suspect_pages": null
+  },
+  "p158-3514a40fdcdadc05": {
+   "symbol": "JBBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-02-05",
+   "payload_sha256": "b80232ce6f81ffe55f6c1c5f813bd198041e6e55e4729ff27056df9fd9958278",
+   "pages": 1,
+   "mean_conf": 55.576,
+   "suspect_pages": null
+  },
+  "p158-256d3419bfe9809f": {
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-02-03",
+   "payload_sha256": "3366acd373e2d1594234092306c003240b381bb5db67d1898c771260c5e7a23a",
+   "pages": 1,
+   "mean_conf": 67.137,
+   "suspect_pages": null
+  },
+  "p158-babb36f3026e5031": {
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-01-26",
+   "payload_sha256": "2eca1f4595dc38102ba7e5bdd440f83c1daf1f2929c17a5bc5cb5c62fbcde236",
+   "pages": 1,
+   "mean_conf": 78.669,
+   "suspect_pages": null
+  },
+  "p158-e9e6704fef176ef4": {
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-01-26",
+   "payload_sha256": "e5bf0af9306f96a8fd32d0f5722b1e20038b2eeb59fa14680d10436a528a2552",
+   "pages": 1,
+   "mean_conf": 86.51,
+   "suspect_pages": null
+  },
+  "p158-81fadfa8399fd54e": {
+   "symbol": "EBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-01-26",
+   "payload_sha256": "927b081ea27bb3809e6c3fb52110e3965846f75d143970712b488239493eb982",
+   "pages": 6,
+   "mean_conf": 87.19616666666667,
+   "suspect_pages": null
+  },
+  "p158-2a622a3370bd3835": {
+   "symbol": "CORBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-01-20",
+   "payload_sha256": "08f7e430156fa17062d87e4623895d7d3b40cf16119314f483c38cb16d2fe4b2",
+   "pages": 1,
+   "mean_conf": 67.465,
+   "suspect_pages": null
+  },
+  "p158-ef7641d55c8d956b": {
+   "symbol": "GMFIL",
+   "document_class": "quarterly_statement",
+   "published_at": "2025-01-20",
+   "payload_sha256": "43d98bf7ea56450a5288aa768a83d4d66da3709432f5551271891e8223addefb",
+   "pages": 2,
+   "mean_conf": 80.79249999999999,
+   "suspect_pages": null
+  },
+  "p158-bf8a6900c6d31619": {
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-11-15",
+   "payload_sha256": "5925a29feacda62e03ae0b16b69aa8cef7d3ce1258201afe8d073f0a9b306df0",
+   "pages": 2,
+   "mean_conf": 90.50800000000001,
+   "suspect_pages": [
+    1
+   ]
+  },
+  "p158-f01113e7be69935d": {
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-11-15",
+   "payload_sha256": "26fac3de04c4e04c5e3c8dbd3a01eae2a2bd7307bb5bc20ea6c3f4ec58f10c9a",
+   "pages": 1,
+   "mean_conf": 58.811,
+   "suspect_pages": null
+  },
+  "p158-9ab8c19806e7f9e2": {
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-11-14",
+   "payload_sha256": "3e279088afc6967b53b33c56520ee72b42ac6f0472ee24a6fcc1f0105cbfd3dd",
+   "pages": 4,
+   "mean_conf": 86.2505,
+   "suspect_pages": null
+  },
+  "p158-3be8d6421c6bd2d4": {
+   "symbol": "IGI",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-11-14",
+   "payload_sha256": "7e4b2c39fd6c8721610a0db12767797b4140049a29f192a0b850aab2932ab0a9",
+   "pages": 1,
+   "mean_conf": 87.697,
+   "suspect_pages": null
+  },
+  "p158-3822db6e7bfa566b": {
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-11-13",
+   "payload_sha256": "90fd91973839e7d545d6529e4a30c222350663c7bf5bd38dcabd45c534dea7b9",
+   "pages": 3,
+   "mean_conf": 43.61266666666666,
+   "suspect_pages": null
+  },
+  "p158-daccbc54a867900c": {
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-11-13",
+   "payload_sha256": "1a971e52dbdb336152e4fb3525c1d4cfbbfcd8bfe5021c860148aad891bde5dd",
+   "pages": 3,
+   "mean_conf": 41.87833333333334,
+   "suspect_pages": null
+  },
+  "p158-f4467c63eeb65b25": {
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-11-11",
+   "payload_sha256": "95aaedda6b45cc6d13c93fda14271acf61754724cdb3122cb5cdca81fc5725b3",
+   "pages": 2,
+   "mean_conf": 80.711,
+   "suspect_pages": null
+  },
+  "p158-1dd3a91e6884f3a1": {
+   "symbol": "CORBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-11-05",
+   "payload_sha256": "530d5cfb4ebfbd3bfefde05a343d8b3882a1ccadeaab85825643109b2d587c3a",
+   "pages": 1,
+   "mean_conf": 79.923,
+   "suspect_pages": null
+  },
+  "p158-f81c07bcab4b38ed": {
+   "symbol": "EBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-10-30",
+   "payload_sha256": "095e8b4de0136b445eb0b662150c4f52dbcb036cc03e960a80123f3b5b37ca1e",
+   "pages": 6,
+   "mean_conf": 86.96933333333334,
+   "suspect_pages": null
+  },
+  "p158-1c974cae8d936162": {
+   "symbol": "GFCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-10-25",
+   "payload_sha256": "4442ccabbbece21994af2688487fddcd2403b728982f8a88538a98c95e7d0812",
+   "pages": 1,
+   "mean_conf": 86.022,
+   "suspect_pages": null
+  },
+  "p158-f84ac6fd2e8cd074": {
+   "symbol": "BFC",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-10-23",
+   "payload_sha256": "31fb8d25e65f7d13b13c0bb48d5c11fd2d17cbf38ef2019182d7645684c37493",
+   "pages": 1,
+   "mean_conf": 81.186,
+   "suspect_pages": null
+  },
+  "p158-d9adaf5f31ff4c20": {
+   "symbol": "BFC",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-10-23",
+   "payload_sha256": "b4a6356ec1795c6ca4f8ca75ae98b8b1c3e6b953e304b5ee8ea353781b2f4755",
+   "pages": 1,
+   "mean_conf": 84.198,
+   "suspect_pages": null
+  },
+  "p158-9ca00f2d5dd0f92f": {
+   "symbol": "CZBIL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-10-23",
+   "payload_sha256": "de5c7cddc78a7403d407d435fac908396afdad3cc8faf180e52f563d1efa4cb9",
+   "pages": 1,
+   "mean_conf": 84.273,
+   "suspect_pages": null
+  },
+  "p158-bdcc5d9365dd46ca": {
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-10-23",
+   "payload_sha256": "1f017c5f30aab25f8abcc57b4a63058be58c7dd8135688c2b0e3eccd0e989e10",
+   "pages": 1,
+   "mean_conf": 86.435,
+   "suspect_pages": null
+  },
+  "p158-fb62a47481ff7cd1": {
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-10-23",
+   "payload_sha256": "f2efd44cc9e2da5340c08d6c7af997036a3ec710f39e8c7b242d72321bc08842",
+   "pages": 1,
+   "mean_conf": 87.569,
+   "suspect_pages": null
+  },
+  "p158-40a9011731357533": {
+   "symbol": "CORBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-08-21",
+   "payload_sha256": "2d01f260e38a592b4608457f383b394f93f464fbcf5c92948691b63842377f9c",
+   "pages": 1,
+   "mean_conf": 81.257,
+   "suspect_pages": null
+  },
+  "p158-8950016116eab7fb": {
+   "symbol": "HBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-08-16",
+   "payload_sha256": "a195fd5be6dd3aab470bc576533bdf942d8cf16918a6c172a0eaf43429851615",
+   "pages": 1,
+   "mean_conf": 76.268,
+   "suspect_pages": null
+  },
+  "p158-575551ccf0409925": {
+   "symbol": "HBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-08-16",
+   "payload_sha256": "a195fd5be6dd3aab470bc576533bdf942d8cf16918a6c172a0eaf43429851615",
+   "pages": 1,
+   "mean_conf": 76.268,
+   "suspect_pages": null
+  },
+  "p158-2a03c2dfa340df03": {
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-08-15",
+   "payload_sha256": "88e8d6b4be5305536a484d38da20f333694f6026e928b898680d5c630b615f2c",
+   "pages": 4,
+   "mean_conf": 91.976,
+   "suspect_pages": null
+  },
+  "p158-b4a1df3a197fe71d": {
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-08-14",
+   "payload_sha256": "68e6909283c6427ef35839583c963aff68abd0d8b4b047794a5bf32e21742b69",
+   "pages": 1,
+   "mean_conf": 80.316,
+   "suspect_pages": null
+  },
+  "p158-74bed0a5fdbc55b7": {
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-08-14",
+   "payload_sha256": "42bf8026438c7b851a991bf4000c5f7246c44eabab79e75b5f95e508cb708264",
+   "pages": 1,
+   "mean_conf": 83.952,
+   "suspect_pages": null
+  },
+  "p158-e6e7e846da36ffe0": {
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-08-14",
+   "payload_sha256": "a55eafeafe1fafae56015c86555a2670b558db9f3fbf4db254717a1d82101789",
+   "pages": 2,
+   "mean_conf": 85.2555,
+   "suspect_pages": null
+  },
+  "p158-0fda4ac9084bd392": {
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-08-14",
+   "payload_sha256": "1c579bba9644669ceb6c56eaf135d0448e26bbb7598a0d6dc8cb981a1da8d333",
+   "pages": 1,
+   "mean_conf": 87.897,
+   "suspect_pages": null
+  },
+  "p158-88d209e2c2beffa6": {
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-08-14",
+   "payload_sha256": "eedf3d5c75e49a1a8adbdbad923d16c4d1e9beb4da4b0dfb54fcdb3d1e612a37",
+   "pages": 1,
+   "mean_conf": 85.415,
+   "suspect_pages": null
+  },
+  "p158-f7519fddbb0479ec": {
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-08-13",
+   "payload_sha256": "efbd08eaf0663e52d5207bda7157f493a3fbf16ce46dd413bcefdddfc32a8629",
+   "pages": 2,
+   "mean_conf": 81.9735,
+   "suspect_pages": null
+  },
+  "p158-88dafef037a0b197": {
+   "symbol": "EBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-08-13",
+   "payload_sha256": "29c6a547214dbe93d256bf7350328f05f40bad307d64c88fae11f4ea1b6febe0",
+   "pages": 7,
+   "mean_conf": 89.91785714285713,
+   "suspect_pages": null
+  },
+  "p158-a89ee4978544d730": {
+   "symbol": "BFC",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-08-07",
+   "payload_sha256": "2fc435b7997dd7c10eabdd5da3a06f0bd82cb3ccdfe07a866c7708ec641c9564",
+   "pages": 1,
+   "mean_conf": 83.735,
+   "suspect_pages": null
+  },
+  "p158-cdf57d66f844b136": {
+   "symbol": "GBIME",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-08-05",
+   "payload_sha256": "9e29c320fa2e0e0c7282f1a317f291aac968400fa6d8c960c22d17a187e933e6",
+   "pages": 5,
+   "mean_conf": 69.82660000000001,
+   "suspect_pages": null
+  },
+  "p158-7c75cdd89570751f": {
+   "symbol": "GFCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-08-05",
+   "payload_sha256": "ce925ef7670a16eea04aa6266e29c9960d3e9378d5919e1fab48e7778d4686c6",
+   "pages": 1,
+   "mean_conf": 84.941,
+   "suspect_pages": null
+  },
+  "p158-f9c8271fff79db5f": {
+   "symbol": "HLBSL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-08-02",
+   "payload_sha256": "214143581709454ace65bc20483b11514028a2a4e00725423c993867eed98c21",
+   "pages": 1,
+   "mean_conf": 75.586,
+   "suspect_pages": null
+  },
+  "p158-0334cf303c40aa22": {
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-05-23",
+   "payload_sha256": "ea16da38f5c42e5d72bb7b2c0737aa4e5d09416e346946f0e84c515bea2e4321",
+   "pages": 1,
+   "mean_conf": 80.316,
+   "suspect_pages": null
+  },
+  "p158-d6fce280013f3d1d": {
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-05-23",
+   "payload_sha256": "ea16da38f5c42e5d72bb7b2c0737aa4e5d09416e346946f0e84c515bea2e4321",
+   "pages": 1,
+   "mean_conf": 80.316,
+   "suspect_pages": null
+  },
+  "p158-61fd6bb55a4742d9": {
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-05-23",
+   "payload_sha256": "4faf2dc58226cbee32cb8d34a5b969d9f447e14f27d7b9572f73b4e3c91d7d22",
+   "pages": 1,
+   "mean_conf": 83.952,
+   "suspect_pages": null
+  },
+  "p158-5ceac1494037e431": {
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-05-20",
+   "payload_sha256": "760be00a97b080a798a0730f71162d9990ef2a385472308a0ea1ea97886c6543",
+   "pages": 4,
+   "mean_conf": 90.753,
+   "suspect_pages": null
+  },
+  "p158-60e616aca47c1c0d": {
+   "symbol": "HBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-05-13",
+   "payload_sha256": "72bc53ade1a79337ffa18f1efdf87bf5f3ece8df380bfd919e6bfe156ddd5114",
+   "pages": 1,
+   "mean_conf": 76.268,
+   "suspect_pages": null
+  },
+  "p158-730b1bc0f592e1d5": {
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-05-10",
+   "payload_sha256": "1466648c4fcf7608502bdf1a0349a0c2abfc6dfbc0b7471d0c5516be40c23b2c",
+   "pages": 2,
+   "mean_conf": 65.73,
+   "suspect_pages": null
+  },
+  "p158-68042872768e4653": {
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-05-07",
+   "payload_sha256": "217614b8037dc7fc7532ecf0a7e8bbe2766733318181e9ad1f259f14366b05d8",
+   "pages": 2,
+   "mean_conf": 79.516,
+   "suspect_pages": null
+  },
+  "p158-3ed01a0bfd3bf19c": {
+   "symbol": "EBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-05-07",
+   "payload_sha256": "71c3cfb8aa3605b95cf2124fa31bb1d1e5827d9735fb89b36c822b68f1fc55be",
+   "pages": 6,
+   "mean_conf": 90.21083333333333,
+   "suspect_pages": null
+  },
+  "p158-a9c8d19494ed636a": {
+   "symbol": "GFCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-05-06",
+   "payload_sha256": "1422f5479d60de022c00a5b8a14d89660537f825ebd34446c49bdb3056f50957",
+   "pages": 1,
+   "mean_conf": 83.86,
+   "suspect_pages": null
+  },
+  "p158-c0fea7b83d2896d4": {
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-05-05",
+   "payload_sha256": "8a6afd9c38f3617933044cd0199533f000597943060b0e2597fceed61fafcbfe",
+   "pages": 3,
+   "mean_conf": 60.99633333333333,
+   "suspect_pages": [
+    1
+   ]
+  },
+  "p158-95c43f464aac7f66": {
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-05-03",
+   "payload_sha256": "474d4cf3a6978b4953b5da58d03a36d0a5fc0dadef833a7580cfd491e85a4fa8",
+   "pages": 1,
+   "mean_conf": 84.995,
+   "suspect_pages": null
+  },
+  "p158-4e038a0078cfe7a8": {
+   "symbol": "CORBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-04-30",
+   "payload_sha256": "399426dc3fd1d7556053b9a456236c54c1fd2fc94fe36d5fd2bc7a47d7fc3e99",
+   "pages": 1,
+   "mean_conf": 78.996,
+   "suspect_pages": null
+  },
+  "p158-b49218b98afd14b1": {
+   "symbol": "BFC",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-04-19",
+   "payload_sha256": "1b71be308401a9639346a095baf10812b293191149b86ef12386d016603b488e",
+   "pages": 1,
+   "mean_conf": 79.614,
+   "suspect_pages": null
+  },
+  "p158-fcefb86b1da82387": {
+   "symbol": "BFC",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-04-19",
+   "payload_sha256": "1b71be308401a9639346a095baf10812b293191149b86ef12386d016603b488e",
+   "pages": 1,
+   "mean_conf": 79.614,
+   "suspect_pages": null
+  },
+  "p158-6d23fa5742d4485e": {
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-02-16",
+   "payload_sha256": "cb6e87a6390d67577dc96f2b148763afe91683e9076cd71d80679a001552a3e0",
+   "pages": 1,
+   "mean_conf": 86.022,
+   "suspect_pages": null
+  },
+  "p158-27f593a22c3a6c5f": {
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-02-16",
+   "payload_sha256": "6e5816b214dd4f97c255139f421e8f5093cfca11cea232863dc3929022e5a667",
+   "pages": 3,
+   "mean_conf": 92.69933333333334,
+   "suspect_pages": null
+  },
+  "p158-725fe4e6c9e2cd53": {
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-02-16",
+   "payload_sha256": "894942820939ceb8db5ae8774c5f4a0eb8dd3cae2b494f2060c271c1953d1b28",
+   "pages": 1,
+   "mean_conf": 90.481,
+   "suspect_pages": null
+  },
+  "p158-f9bc0b7572955249": {
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-02-16",
+   "payload_sha256": "399799710d81d354666bffd0297ac1a52da1c1be20a2cc7be014f607f4468af5",
+   "pages": 3,
+   "mean_conf": 93.56400000000001,
+   "suspect_pages": null
+  },
+  "p158-0717ecc601ff27ac": {
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-02-14",
+   "payload_sha256": "757e8863e252e7a415bc0eb76a4631b59681e922fb879c1ea9647d5098350b97",
+   "pages": 3,
+   "mean_conf": 87.87666666666667,
+   "suspect_pages": null
+  },
+  "p158-ef132cd1e8f74319": {
+   "symbol": "CIT",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-02-11",
+   "payload_sha256": "7d78f65d6a6088d450c01cf9441ab920059aef0fd4109ccb8e1069f619cc5acc",
+   "pages": 1,
+   "mean_conf": 80.949,
+   "suspect_pages": null
+  },
+  "p158-0d121d0103f7fea6": {
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-02-11",
+   "payload_sha256": "1e44b3afca11a59620af59ef3534d40d88286049a35aa879ec179a76648fc339",
+   "pages": 1,
+   "mean_conf": 85.18,
+   "suspect_pages": null
+  },
+  "p158-b87140ad975a00b9": {
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-02-11",
+   "payload_sha256": "7bae2c07dd55e7fe416c1d160a2274a72da1ebfb75682aa28d1c338118a43afc",
+   "pages": 1,
+   "mean_conf": 90.49,
+   "suspect_pages": null
+  },
+  "p158-53807db6ea67a42d": {
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-02-05",
+   "payload_sha256": "0e71dcb79c1407806194532f46a1b745bc60c790121d2193fbf75ca2a6c7d17c",
+   "pages": 1,
+   "mean_conf": 89.696,
+   "suspect_pages": null
+  },
+  "p158-95bc5f94d1afa8d4": {
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-02-01",
+   "payload_sha256": "6b7b523d940a43d018f0e1d81e88dd2d04f9a11c4a9cd1f0fc0dafe88fd7d280",
+   "pages": 2,
+   "mean_conf": 81.202,
+   "suspect_pages": null
+  },
+  "p158-68375374e4f66d06": {
+   "symbol": "EBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-01-31",
+   "payload_sha256": "b8b3a7ea64ae3ba9adb71cac9856c15a24336c93cbb47e516b1d20913dcb89d0",
+   "pages": 5,
+   "mean_conf": 87.134,
+   "suspect_pages": null
+  },
+  "p158-21dca55d7ffea4ed": {
+   "symbol": "CORBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-01-22",
+   "payload_sha256": "656332eec46af634839469101a58cb9401dfae44e795b5ff96db298843893b75",
+   "pages": 1,
+   "mean_conf": 87.142,
+   "suspect_pages": null
+  },
+  "p158-cab8aadabc45a668": {
+   "symbol": "GBIME",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-01-22",
+   "payload_sha256": "ee1b376645d8d07258d2e2d16acced026fdb77f10d2692421648ef5390f39987",
+   "pages": 5,
+   "mean_conf": 60.614599999999996,
+   "suspect_pages": null
+  },
+  "p158-b7405297dc2ed553": {
+   "symbol": "HBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-01-22",
+   "payload_sha256": "b6ee608a5975bada53fd6c399c5a59c2186d19cbc4d5ac4485482737c5e0f5a4",
+   "pages": 1,
+   "mean_conf": 76.268,
+   "suspect_pages": null
+  },
+  "p158-bd0d3f1d9fb2990f": {
+   "symbol": "BFC",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-01-21",
+   "payload_sha256": "5a32f810595e0e1a5650805289f62622ba45c1d14a25295f27d6afa6ec98233a",
+   "pages": 1,
+   "mean_conf": 82.16,
+   "suspect_pages": null
+  },
+  "p158-e6d3456670c0769e": {
+   "symbol": "BFC",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-01-21",
+   "payload_sha256": "feb6ba00537db98954ffbe2c4a015ce7e274033a593e4c3bf7c165f1e758c150",
+   "pages": 1,
+   "mean_conf": 82.761,
+   "suspect_pages": null
+  },
+  "p158-c869e753b6fafdb9": {
+   "symbol": "GFCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2024-01-21",
+   "payload_sha256": "9049c588f7feaab431ae05a30680361f102eca3463dfefe13677248d71246e88",
+   "pages": 1,
+   "mean_conf": 84.382,
+   "suspect_pages": null
+  },
+  "p158-8a391ce0f1d0f619": {
+   "symbol": "BFC",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-12-18",
+   "payload_sha256": "8159723e5e5c9b0708376426be35c8d48557c83485662ff338fee451d351ec7c",
+   "pages": 1,
+   "mean_conf": 85.627,
+   "suspect_pages": null
+  },
+  "p158-93f5fad28b9a89ba": {
+   "symbol": "JBBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-12-13",
+   "payload_sha256": "f74e22c0f863c5995c0699227bd070663a5a82753f878766b099fe1816d507d8",
+   "pages": 1,
+   "mean_conf": 46.585,
+   "suspect_pages": [
+    "page_1_low_conf"
+   ]
+  },
+  "p158-8772f015f33fc3eb": {
+   "symbol": "GBLBS",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-11-21",
+   "payload_sha256": "d090a6d32298cdb3b32b105aa68ce2abd5a160ff8f716ddbe2c69e43de639e82",
+   "pages": 3,
+   "mean_conf": 75.18333333333334,
+   "suspect_pages": null
+  },
+  "p158-d53bff3a56079972": {
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-11-17",
+   "payload_sha256": "abee1e757efbfa52cab1b5e6375337b41778cd7d75647ca4254d80f7b7e81043",
+   "pages": 1,
+   "mean_conf": 58.937,
+   "suspect_pages": null
+  },
+  "p158-8ce13f4f674caa18": {
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-11-17",
+   "payload_sha256": "72a16f14fae731e526fb6eeee9f5a8a45037b98d82c24d89c1dcfb169b4b53bf",
+   "pages": 1,
+   "mean_conf": 59.132,
+   "suspect_pages": null
+  },
+  "p158-232bef4fdfb7c071": {
+   "symbol": "BFC",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-11-10",
+   "payload_sha256": "14fccc9ad946454334f7c010cb359e411717df71194fc7eca82a6e3721c5a914",
+   "pages": 1,
+   "mean_conf": 84.498,
+   "suspect_pages": null
+  },
+  "p158-3ca326d74c4cfd8e": {
+   "symbol": "BFC",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-11-10",
+   "payload_sha256": "e9ea402070d3d9e1fa3e2e42a1e73a96cf1f313134121c95e1c7333d27214708",
+   "pages": 1,
+   "mean_conf": 70.477,
+   "suspect_pages": null
+  },
+  "p158-e622cb24d4da686d": {
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-11-10",
+   "payload_sha256": "b81046112348eb0a57f6819127479114001291b19fbee32df621046a1448aa63",
+   "pages": 4,
+   "mean_conf": 91.047,
+   "suspect_pages": null
+  },
+  "p158-90236ec6063096ab": {
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-11-10",
+   "payload_sha256": "3588159722ff45735e5a88a47632935900a52ef3053097f8b6bb057de057f2d9",
+   "pages": 1,
+   "mean_conf": 83.308,
+   "suspect_pages": null
+  },
+  "p158-4fb95c1e8d64b8fb": {
+   "symbol": "EBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-11-10",
+   "payload_sha256": "e8d37d530825a3422da96f32e7a6b4522ad215d4949aac5930e3541cac6b2a96",
+   "pages": 5,
+   "mean_conf": 87.76599999999999,
+   "suspect_pages": null
+  },
+  "p158-955fe4de399ed398": {
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-11-10",
+   "payload_sha256": "609c5a75488ebaef84c804d0192f444eb1fd629e7259ef0fd407d9065ce81575",
+   "pages": 1,
+   "mean_conf": 86.694,
+   "suspect_pages": null
+  },
+  "p158-3593cdb5bbcb8aa5": {
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-11-10",
+   "payload_sha256": "ed0a621b04cd0967b2d5fa75bd5a156558bdabaebb0927f2cc199c726ff2d993",
+   "pages": 1,
+   "mean_conf": 88.872,
+   "suspect_pages": null
+  },
+  "p158-fe512e75bc9f6e37": {
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-11-09",
+   "payload_sha256": "abcfac69e0385b0099049b3eb131b8376741bd554117c5290e3d6f95d60df549",
+   "pages": 2,
+   "mean_conf": 69.613,
+   "suspect_pages": null
+  },
+  "p158-270f5b780f311380": {
+   "symbol": "HBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-11-06",
+   "payload_sha256": "f018f487e349935841778ea969683d3219a52616e5d08bc0ef489ee9351b0b44",
+   "pages": 1,
+   "mean_conf": 76.268,
+   "suspect_pages": null
+  },
+  "p158-95d3e60f8bc061a8": {
+   "symbol": "GFCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-11-03",
+   "payload_sha256": "5cfb8c0e8917385327a14ff72603ca1cf115ed8d050591d384731dde282e6ff8",
+   "pages": 1,
+   "mean_conf": 82.335,
+   "suspect_pages": null
+  },
+  "p158-b957342d30db953c": {
+   "symbol": "GFCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-09-25",
+   "payload_sha256": "58517a3417daaddbe22619d6363b034c43f235e1048444a6a0c944387ac93faa",
+   "pages": 1,
+   "mean_conf": 82.867,
+   "suspect_pages": null
+  },
+  "p158-69e3768f64a8b3b0": {
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-08-17",
+   "payload_sha256": "d55bc15488bc28595290678b845cce0672a38d85825feae9bebad20ac30996b3",
+   "pages": 1,
+   "mean_conf": 50.296,
+   "suspect_pages": null
+  },
+  "p158-4aa70ff5e8e32022": {
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-08-17",
+   "payload_sha256": "d55bc15488bc28595290678b845cce0672a38d85825feae9bebad20ac30996b3",
+   "pages": 1,
+   "mean_conf": 50.296,
+   "suspect_pages": null
+  },
+  "p158-008d9619d4b5004e": {
+   "symbol": "EBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-08-15",
+   "payload_sha256": "5a117f1f14dbb0c21163fd2d7f69a19426b3f06878584a17d09efcee8a23318e",
+   "pages": 6,
+   "mean_conf": 87.8075,
+   "suspect_pages": null
+  },
+  "p158-2595f74f3c935a0b": {
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-08-15",
+   "payload_sha256": "66aacd718401354c3f45a6714d3355ab8dc5c516d6edab35477c204d064f5eed",
+   "pages": 1,
+   "mean_conf": 90.895,
+   "suspect_pages": null
+  },
+  "p158-c1a893e1da2b8f41": {
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-08-15",
+   "payload_sha256": "144664235deba96cc8cadd2a8f686abd307aeabfc9ec8491e0c6b1e2bd6e59a3",
+   "pages": 1,
+   "mean_conf": 85.629,
+   "suspect_pages": null
+  },
+  "p158-2f33155bf6d6ec1f": {
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-08-15",
+   "payload_sha256": "fad52b6add68e6a952c25d82534e3571e87e6e0aca2fdef8780478d9cbe2226f",
+   "pages": 1,
+   "mean_conf": 83.035,
+   "suspect_pages": null
+  },
+  "p158-89c02404e736651f": {
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-08-15",
+   "payload_sha256": "cab7283e2b017dc86a2d94b855c9ae35903469f375f9826ab807c8bf86e00b00",
+   "pages": 1,
+   "mean_conf": 90.334,
+   "suspect_pages": null
+  },
+  "p158-9e6f98c5077b4823": {
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-08-14",
+   "payload_sha256": "04c6a7cca532f6974f03500645308efdeae8110f4b275f57099d4bfe9d94214c",
+   "pages": 2,
+   "mean_conf": 88.7025,
+   "suspect_pages": [
+    1
+   ]
+  },
+  "p158-984dfbd14460430c": {
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-08-11",
+   "payload_sha256": "b95e264fa04cfb28874e352c6f9040b6ee3e7e208e7d58c4b64cccd691e878b6",
+   "pages": 3,
+   "mean_conf": 88.94466666666666,
+   "suspect_pages": null
+  },
+  "p158-9b2dd138961ee11e": {
+   "symbol": "HLBSL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-08-01",
+   "payload_sha256": "562410f5378de89c4abecec2f1459934a91d1d58a6ecb0fa1d1bd2ca989a11e6",
+   "pages": 1,
+   "mean_conf": 83.448,
+   "suspect_pages": null
+  },
+  "p158-2481126321d332e0": {
+   "symbol": "HBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-06-02",
+   "payload_sha256": "111dcdd837340e22478d94d2cf6d0cab9cbc25861bd2c32608c58be6aee9920b",
+   "pages": 1,
+   "mean_conf": 86.329,
+   "suspect_pages": null
+  },
+  "p158-4bbdf51ca8e8460f": {
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-05-15",
+   "payload_sha256": "c927285ffc5a0363af0e8e9042ce1c0475896a31672f420f396e0399ba12a387",
+   "pages": 3,
+   "mean_conf": 86.62400000000001,
+   "suspect_pages": null
+  },
+  "p158-13d9e061773d008f": {
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-05-15",
+   "payload_sha256": "50ceebd4c61dd7f716b45b5e0bb356aece242e20f30821e00afa0701a4e812fe",
+   "pages": 1,
+   "mean_conf": 90.617,
+   "suspect_pages": null
+  },
+  "p158-a25ef7dd557bfe11": {
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-05-15",
+   "payload_sha256": "bb628513457f7092c4f75a0f0f14459bfe99543aaa13cf4d2e0763b7ed99e836",
+   "pages": 1,
+   "mean_conf": 83.168,
+   "suspect_pages": null
+  },
+  "p158-1e96e6daeedebc35": {
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-05-14",
+   "payload_sha256": "bacd38f2278308e04ced29cd598b76339ac33b9d960e86a83a043875559c9c55",
+   "pages": 3,
+   "mean_conf": 92.44066666666667,
+   "suspect_pages": null
+  },
+  "p158-96b72a4fbf69e46d": {
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-05-14",
+   "payload_sha256": "c86864245c686d4deb9ad07996c38731c167568f7df9a15740ae15fa5e1477a7",
+   "pages": 3,
+   "mean_conf": 91.32433333333334,
+   "suspect_pages": null
+  },
+  "p158-ed12b32b026be46c": {
+   "symbol": "DDBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-05-09",
+   "payload_sha256": "ee95c3285aff19a7bcec483e37944d397ef3da90cf9173cf2f4860692dfe21b1",
+   "pages": 1,
+   "mean_conf": 92.455,
+   "suspect_pages": null
+  },
+  "p158-8be68163095c3150": {
+   "symbol": "HLBSL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-05-08",
+   "payload_sha256": "673a957c0a94628db81bb4a6450586f7145eae13f3f7289fdddbe0f62295308f",
+   "pages": 1,
+   "mean_conf": 87.982,
+   "suspect_pages": null
+  },
+  "p158-1746598308263b6c": {
+   "symbol": "EBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-05-07",
+   "payload_sha256": "47955bd7d3589e6c7a2cf3e37899c85ede26e92305c196d1732c9567cc6c0d63",
+   "pages": 4,
+   "mean_conf": 88.1365,
+   "suspect_pages": null
+  },
+  "p158-efe555abb95d201b": {
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-05-04",
+   "payload_sha256": "358866fa043941219ff2c5099f2b95f57cb9d0285cc9acce6497f7d7c0a33b30",
+   "pages": 1,
+   "mean_conf": 85.545,
+   "suspect_pages": null
+  },
+  "p158-ea24caaa00196d28": {
+   "symbol": "GFCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-04-23",
+   "payload_sha256": "53d530a764981367f69220fe36103e6dadc5c99bab752daf1028d134504a0890",
+   "pages": 1,
+   "mean_conf": 88.181,
+   "suspect_pages": null
+  },
+  "p158-54725ad50644e82a": {
+   "symbol": "BFC",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-04-20",
+   "payload_sha256": "86edbad06aba861abb92390bf9d7db0427d378c4e6537156678fa0c50e0be156",
+   "pages": 1,
+   "mean_conf": 85.554,
+   "suspect_pages": null
+  },
+  "p158-1aed2980b9ab3cca": {
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-02-20",
+   "payload_sha256": "ba1e4bdeb5cbcaa1db19e2a4442ed2bc42c15998728d88596d1a414292a436b1",
+   "pages": 2,
+   "mean_conf": 63.7255,
+   "suspect_pages": null
+  },
+  "p158-08daf31d598fdc3a": {
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-02-20",
+   "payload_sha256": "5787e747bf4b1fea59dff2d5091a2817ba406372270f2c1bd8a73634cf68bed1",
+   "pages": 1,
+   "mean_conf": 59.9,
+   "suspect_pages": null
+  },
+  "p158-6f882fe4465ee624": {
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-02-20",
+   "payload_sha256": "b488171a90384431474f0bcbaddee881cc17f38e2dd3a948c6c7b599e38f41f3",
+   "pages": 1,
+   "mean_conf": 61.784,
+   "suspect_pages": null
+  },
+  "p158-258600754ef2cce0": {
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-02-20",
+   "payload_sha256": "4b2b8ba36f4e2dbca5fb918c2f9c5b5a9542e73bc49f6b0dcdb551054219ff45",
+   "pages": 2,
+   "mean_conf": 51.1265,
+   "suspect_pages": null
+  },
+  "p158-2ac67627b114d321": {
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-02-13",
+   "payload_sha256": "35a1ccf695d5fc3805be0f99a686c29cc31f75bdfc8be819436effe94a7e6798",
+   "pages": 1,
+   "mean_conf": 90.382,
+   "suspect_pages": null
+  },
+  "p158-b97dbc02e6d46040": {
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-02-13",
+   "payload_sha256": "d8c074ecbb800af5ec188c24b7441addfa108c86405188a295b4e92fda92f068",
+   "pages": 1,
+   "mean_conf": 79.193,
+   "suspect_pages": null
+  },
+  "p158-7932d30ad5ddf63d": {
+   "symbol": "DDBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-02-10",
+   "payload_sha256": "67ef97ee16c69322136547dfb9c40aa6dd35379cd16f9fb30e9b0463d7f6769e",
+   "pages": 1,
+   "mean_conf": 85.302,
+   "suspect_pages": null
+  },
+  "p158-2b49c5445fa00aa9": {
+   "symbol": "EBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-02-09",
+   "payload_sha256": "40af192c3899539f4e2fe87e0a02cb8b191cc2b06ae06ac755a238b2263b63d1",
+   "pages": 6,
+   "mean_conf": 83.65483333333333,
+   "suspect_pages": null
+  },
+  "p158-465273960f9f775e": {
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-02-08",
+   "payload_sha256": "eb08b349257c690beba7beb32f5073f23cc4d0bb76ae5e7865ec4a407a909193",
+   "pages": 3,
+   "mean_conf": 89.17733333333332,
+   "suspect_pages": null
+  },
+  "p158-a09910401ba8a0eb": {
+   "symbol": "CORBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-02-01",
+   "payload_sha256": "45a1be974291f7173f2fc2bfcc76438a16fea5ca9a6380c82300882f32bd4032",
+   "pages": 1,
+   "mean_conf": 78.52,
+   "suspect_pages": null
+  },
+  "p158-2b1626f0086c6e1e": {
+   "symbol": "CORBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-02-01",
+   "payload_sha256": "1319d88f3b485b7233cfce38d8b251392eff55fd696ed6115cb6baf5c5c099ea",
+   "pages": 1,
+   "mean_conf": 78.276,
+   "suspect_pages": null
+  },
+  "p158-d3b1e9544aaa40b4": {
+   "symbol": "GFCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-01-24",
+   "payload_sha256": "1a2b92e141f9511d1253db441ad708499df89f702024175f0aa6389969ef87a1",
+   "pages": 1,
+   "mean_conf": 69.676,
+   "suspect_pages": null
+  },
+  "p158-cdc08a68050da1bf": {
+   "symbol": "GFCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-01-24",
+   "payload_sha256": "bee02875523875c55f9f30bb6f0dd0d55c0e115a061be63373fa6a77a5909751",
+   "pages": 1,
+   "mean_conf": 85.014,
+   "suspect_pages": null
+  },
+  "p158-01917d96a6b4ee44": {
+   "symbol": "CZBIL",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-01-23",
+   "payload_sha256": "75798eacc71ff9f597705ead7d300d06ab0b9828eae3fa5ba0bbe55f035d533b",
+   "pages": 1,
+   "mean_conf": 86.255,
+   "suspect_pages": null
+  },
+  "p158-e5de4ebbcc94b39f": {
+   "symbol": "GBIME",
+   "document_class": "quarterly_statement",
+   "published_at": "2023-01-23",
+   "payload_sha256": "dab0eaca9fa0ee6ae8ea7ba214e94f76e594efbd9cfa415283e38c8bf80e7898",
+   "pages": 6,
+   "mean_conf": 82.53333333333333,
+   "suspect_pages": [
+    2
+   ]
+  },
+  "p158-6e7a422013e16324": {
+   "symbol": "EDBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2022-11-23",
+   "payload_sha256": "0227307525e865d4443798b30b2327ae32adae57a5b3b5d90b776d9bfc28796f",
+   "pages": 1,
+   "mean_conf": 82.43,
+   "suspect_pages": null
+  },
+  "p158-d17f97e92a0e629e": {
+   "symbol": "EDBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2022-11-23",
+   "payload_sha256": "6e25721cdde1019c2e6ce7a32659e11166b9e8a9fec80ebce41c1b4064575d83",
+   "pages": 1,
+   "mean_conf": 87.419,
+   "suspect_pages": null
+  },
+  "p158-99ab7c9b73f279ca": {
+   "symbol": "GILB",
+   "document_class": "quarterly_statement",
+   "published_at": "2022-11-23",
+   "payload_sha256": "d74869e014c7be7e2e704144646d0c42979fef098764d6b3d6513fa3bb8f73b4",
+   "pages": 8,
+   "mean_conf": 81.73875,
+   "suspect_pages": null
+  },
+  "p158-14a16a1ebdb106f3": {
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "published_at": "2022-11-17",
+   "payload_sha256": "f03584b270ddd63ab2d6ced8bf2e203eb4de75f5503d21fe8edfb6a1d70d43ff",
+   "pages": 2,
+   "mean_conf": 51.614,
+   "suspect_pages": null
+  },
+  "p158-6d3bed7759f6d019": {
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "published_at": "2022-11-17",
+   "payload_sha256": "2f92a760202e1333bc20ae542ca87836cdd5ab15ca438fbcb0667cf1514cb21d",
+   "pages": 2,
+   "mean_conf": 54.0675,
+   "suspect_pages": null
+  },
+  "p158-83b1fdc13b29b01f": {
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "published_at": "2022-11-17",
+   "payload_sha256": "2f6d481c68961e730828cfdd8a2bc48504cd7a01887bebf6c04253ed21665e1a",
+   "pages": 1,
+   "mean_conf": 90.123,
+   "suspect_pages": null
+  },
+  "p158-9f6e2b7214d9e718": {
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "published_at": "2022-11-17",
+   "payload_sha256": "34e4b88791db41fe46e541def63d5c560e52da89a0c38ae0e3b5efc94c15bbb4",
+   "pages": 1,
+   "mean_conf": 89.493,
+   "suspect_pages": null
+  },
+  "p158-bc877ebd61a4ce8b": {
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "published_at": "2022-11-17",
+   "payload_sha256": "f9307b140944f7d827abdafc527a95e14f256ec0a2ff76401192812ac9221659",
+   "pages": 1,
+   "mean_conf": 90.342,
+   "suspect_pages": null
+  },
+  "p158-45752411ba467e11": {
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2022-11-15",
+   "payload_sha256": "fc1bccb9206e77bc074b9a8e1a2f7c5d0ac2843ce883ad8460e1f397550cfc0e",
+   "pages": 4,
+   "mean_conf": 0.0,
+   "suspect_pages": null
+  },
+  "p158-376b486544131e3d": {
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2022-11-15",
+   "payload_sha256": "12a46d6d11f90ddd170d5faab2662d3b4de3195eaec6c543fe718c44bcbd60f3",
+   "pages": 1,
+   "mean_conf": 90.994,
+   "suspect_pages": null
+  },
+  "p158-2121d23c05544522": {
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "published_at": "2022-11-14",
+   "payload_sha256": "6a74fdb9b9a7022f467797a22b1e9a45de8c1d8a523624f9ee474fc66784e873",
+   "pages": 1,
+   "mean_conf": 88.138,
+   "suspect_pages": null
+  },
+  "p158-3acd7c93c51914fa": {
+   "symbol": "HLBSL",
+   "document_class": "quarterly_statement",
+   "published_at": "2022-11-07",
+   "payload_sha256": "ab180dae8f1f0239040ced3c76bd7ea539a948014cab6604734b71500801287e",
+   "pages": 1,
+   "mean_conf": 82.883,
+   "suspect_pages": null
+  },
+  "p158-4ecc9b3a6a13e982": {
+   "symbol": "EBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2022-11-02",
+   "payload_sha256": "60c217bb7f5ab867b6cc1be12521b2ac2a81c9a7cc1de2dbeedebf772b8b6df2",
+   "pages": 6,
+   "mean_conf": 89.6785,
+   "suspect_pages": null
+  },
+  "p158-4a85ce364d41ccb3": {
+   "symbol": "GBIME",
+   "document_class": "quarterly_statement",
+   "published_at": "2022-11-01",
+   "payload_sha256": "9ac66ed1bdd1c5b4ee42de4854107ab0d35f433654ab55745031d72101a99f09",
+   "pages": 8,
+   "mean_conf": 85.130875,
+   "suspect_pages": null
+  },
+  "p158-e83caa80caedfe54": {
+   "symbol": "CIT",
+   "document_class": "quarterly_statement",
+   "published_at": "2022-08-21",
+   "payload_sha256": "5189fc82a7c929003c36c4a827271606bbd8a7c8d085223cb0236ce00b0a9d07",
+   "pages": 2,
+   "mean_conf": 43.4935,
+   "suspect_pages": null
+  },
+  "p158-6df4f3f73320f3b2": {
+   "symbol": "GMFIL",
+   "document_class": "quarterly_statement",
+   "published_at": "2022-08-05",
+   "payload_sha256": "ead7faf6fcda76fca2b98e1615fa83fd4840a13f6278151fad389afa56c9ba01",
+   "pages": 2,
+   "mean_conf": 63.3805,
+   "suspect_pages": null
+  },
+  "p158-2a69b251ae395e80": {
+   "symbol": "EBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2022-07-31",
+   "payload_sha256": "378d97a04421e93e08f9fe7e9c8b5e551648b81e697aff08f72608c25833f7f7",
+   "pages": 6,
+   "mean_conf": 89.24783333333333,
+   "suspect_pages": null
+  },
+  "p158-3a03f88b9363f4f8": {
+   "symbol": "EBL",
+   "document_class": "quarterly_statement",
+   "published_at": "2022-07-31",
+   "payload_sha256": "378d97a04421e93e08f9fe7e9c8b5e551648b81e697aff08f72608c25833f7f7",
+   "pages": 6,
+   "mean_conf": 89.24783333333333,
+   "suspect_pages": null
+  }
+ },
+ "usage": "python3 backend/extract_p158_ocr.py --worklist <abs>/worklist.json --out <out>.jsonl --ocr-root <abs>/ocr_text",
+ "note": "Pre-OCR'd Tesseract text; Agent 2 period/unit/sanity gates still apply. UNVERIFIED research output.",
+ "admitted_records": 0
+}

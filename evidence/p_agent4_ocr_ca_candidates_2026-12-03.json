@@ -1,0 +1,3804 @@
+{
+ "artifact": "p_agent4_ocr_ca_candidates",
+ "generated": "2026-12-03",
+ "agent": 4,
+ "task": "OCR integrity round T05: CA candidate extraction",
+ "docs_scanned": 250,
+ "total_candidates": 223,
+ "admitted_records": 0,
+ "note": "Candidates only — declaration is not ex-date proof; OCR text requires human verification before any factor.",
+ "candidates": [
+  {
+   "capture_id": "p158-052e90982d0df2eb",
+   "symbol": "GILB",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "91975ec22633d4321cc99c267237caeaf49742029cd91d03d3aa5bcb25a51b16",
+   "page": 3,
+   "line": 14,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Dividend received - -",
+   "numbers_seen": [],
+   "page_mean_conf": 94.105,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-052e90982d0df2eb",
+   "symbol": "GILB",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "91975ec22633d4321cc99c267237caeaf49742029cd91d03d3aa5bcb25a51b16",
+   "page": 3,
+   "line": 55,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Dividend received",
+   "numbers_seen": [],
+   "page_mean_conf": 94.105,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-052e90982d0df2eb",
+   "symbol": "GILB",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "91975ec22633d4321cc99c267237caeaf49742029cd91d03d3aa5bcb25a51b16",
+   "page": 3,
+   "line": 66,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Dividend paid - =",
+   "numbers_seen": [],
+   "page_mean_conf": 94.105,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-05d51dd5fe9deb38",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "c79d4fe840021e0a7ba651e6ddcd54176556d16d14df5373e79f26e7c725d38f",
+   "page": 3,
+   "line": 55,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Accordingly, this change will have impact on dividend income of the Company till for the period supported by the dividend income from other ongoing projects.",
+   "numbers_seen": [],
+   "page_mean_conf": 92.892,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-05d51dd5fe9deb38",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "c79d4fe840021e0a7ba651e6ddcd54176556d16d14df5373e79f26e7c725d38f",
+   "page": 4,
+   "line": 20,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "१ Land acquisition and compensation challenges for ongoing projects;",
+   "numbers_seen": [
+    "1"
+   ],
+   "page_mean_conf": 91.617,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-0717ecc601ff27ac",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "757e8863e252e7a415bc0eb76a4631b59681e922fb879c1ea9647d5098350b97",
+   "page": 2,
+   "line": 65,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Accordingly, this change will have impact on dividend income of the Company ill for the period supported by the dividend income from other ongoing projects.",
+   "numbers_seen": [],
+   "page_mean_conf": 91.046,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-0717ecc601ff27ac",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "757e8863e252e7a415bc0eb76a4631b59681e922fb879c1ea9647d5098350b97",
+   "page": 3,
+   "line": 21,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "+ Land acquisition and compensation challenges for ongoing projects;",
+   "numbers_seen": [],
+   "page_mean_conf": 89.116,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-0890bf8d1382deb5",
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "06ab4268fb3834eb7c5b81300e7fd9fb824e39ea3aa7b04f906d8cf580aa1dfa",
+   "page": 2,
+   "line": 44,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "Current Tax Liabilities 105,332,655.26 120,854,943.33 | [Bonus share issued",
+   "numbers_seen": [
+    "105,332,655.26",
+    "120,854,943.33"
+   ],
+   "page_mean_conf": 81.769,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-0890bf8d1382deb5",
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "06ab4268fb3834eb7c5b81300e7fd9fb824e39ea3aa7b04f906d8cf580aa1dfa",
+   "page": 2,
+   "line": 45,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Provisions 40,428,113,52 40,428,113,92 | [Cash Dividend Paid -",
+   "numbers_seen": [
+    "40,428,113,52",
+    "40,428,113,92"
+   ],
+   "page_mean_conf": 81.769,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-08daf31d598fdc3a",
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "5787e747bf4b1fea59dff2d5091a2817ba406372270f2c1bd8a73634cf68bed1",
+   "page": 1,
+   "line": 108,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "८.९७ प्रतिशत बोनस पारित तरकारीखेती सम्बन्धी तालीम छिटो ना का ही कै",
+   "numbers_seen": [
+    "8.97"
+   ],
+   "page_mean_conf": 59.9,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-08daf31d598fdc3a",
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "5787e747bf4b1fea59dff2d5091a2817ba406372270f2c1bd8a73634cf68bed1",
+   "page": 1,
+   "line": 121,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "बोनस पारित गरिएको छ। बोनस गरेको छ, कम्पनीले जारी गरिको वित्तीय संस्थाले लुम्बिनी हि ला TIT ol उड्छ",
+   "numbers_seen": [],
+   "page_mean_conf": 59.9,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-08daf31d598fdc3a",
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "5787e747bf4b1fea59dff2d5091a2817ba406372270f2c1bd8a73634cf68bed1",
+   "page": 1,
+   "line": 124,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "ATE उक्त बोनस पारित प्राइम लाइफ Te र ग्रोसतालीम दिएको छ । संस्याको fee छै wm जु wm",
+   "numbers_seen": [],
+   "page_mean_conf": 59.9,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-08daf31d598fdc3a",
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "5787e747bf4b1fea59dff2d5091a2817ba406372270f2c1bd8a73634cf68bed1",
+   "page": 1,
+   "line": 126,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "Sowstoc को नाफाबाट बीनस गाभिने सन्बन्वमा भएको प्रारम्भिक रहेको tir | [7 er Worth per Share (very 2863) 2413",
+   "numbers_seen": [
+    "7",
+    "2863",
+    "2413"
+   ],
+   "page_mean_conf": 59.9,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-08daf31d598fdc3a",
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "5787e747bf4b1fea59dff2d5091a2817ba406372270f2c1bd8a73634cf68bed1",
+   "page": 1,
+   "line": 127,
+   "kinds": [
+    "trading_suspension"
+   ],
+   "raw_text": "fen गर्न लागेको हो । विहीबार Ae, कम्पनीको शोमर रोक्का. कार्यालयन्ने संस्थामा ard Note:",
+   "numbers_seen": [],
+   "page_mean_conf": 59.9,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-08daf31d598fdc3a",
+   "symbol": "BNL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "5787e747bf4b1fea59dff2d5091a2817ba406372270f2c1bd8a73634cf68bed1",
+   "page": 1,
+   "line": 130,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "बोनस वितरणको प्रस्ताव पारित कार्य गर्न लेखापरीक्षक/परामरशगता दिएको हो । संस्थामा आवद्ध",
+   "numbers_seen": [],
+   "page_mean_conf": 59.9,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-091999b26573737c",
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "37587fe4a4179756b7c9821db9414b135b2656953892c1c8780e134a3a2361bf",
+   "page": 2,
+   "line": 174,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "वैमासिकमा ५ वटा शाखाहरुलाई एक आपसमा मर्जर गरी १२४ बटा शाखाहरुबाट वित्तीय सेवा प्रदान गर्दै आएको छ",
+   "numbers_seen": [
+    "5",
+    "124"
+   ],
+   "page_mean_conf": 70.852,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-0de25424606e8335",
+   "symbol": "JBBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "e92cf05f59ddbdb5b8129ceece94543202df0d4538dfe6e0bed35f8875d64309",
+   "page": 1,
+   "line": 96,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "Derivative Financial Instruments > छ छ - | | Bonus share issued En -",
+   "numbers_seen": [],
+   "page_mean_conf": 76.64,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-0de25424606e8335",
+   "symbol": "JBBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "e92cf05f59ddbdb5b8129ceece94543202df0d4538dfe6e0bed35f8875d64309",
+   "page": 1,
+   "line": 97,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Deposits from Customers 62,738,562,826 60,367,847,961 62,850,686,358 60,482,530,192 | | Cash Dividend paid | छ",
+   "numbers_seen": [
+    "62,738,562,826",
+    "60,367,847,961",
+    "62,850,686,358",
+    "60,482,530,192"
+   ],
+   "page_mean_conf": 76.64,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-13d9e061773d008f",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "50ceebd4c61dd7f716b45b5e0bb356aece242e20f30821e00afa0701a4e812fe",
+   "page": 1,
+   "line": 42,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "पर्ने पारिश्रमिक, उपदान, बोनस, बीमा, बिदाको रकम र अन्य हरहिसाबहरु नपाएकाले उपलब्ध गराउन निवेदन दिएकोमा सम्बन्धित श्रम तथा रोजगारदाता कार्यालय, विरगन्ज पर्साले यस कम्पनीसंग उल्लेखित विषयमा",
+   "numbers_seen": [],
+   "page_mean_conf": 90.617,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-13d9e061773d008f",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "50ceebd4c61dd7f716b45b5e0bb356aece242e20f30821e00afa0701a4e812fe",
+   "page": 1,
+   "line": 219,
+   "kinds": [
+    "stock_split"
+   ],
+   "raw_text": "Earning per equity share (face value of Rs. 100 each)",
+   "numbers_seen": [
+    "100"
+   ],
+   "page_mean_conf": 90.617,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-13d9e061773d008f",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "50ceebd4c61dd7f716b45b5e0bb356aece242e20f30821e00afa0701a4e812fe",
+   "page": 1,
+   "line": 230,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "- Corresponding Previous Year's Basic & Diluted EPS has been restated to reflect the effect of issuance of Bonus Shares",
+   "numbers_seen": [],
+   "page_mean_conf": 90.617,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-1e0be2bf35ee9147",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "d3d54f9710850de1bdc2d70ba26f2df8a845828db9164de02cf6038417ae47bd",
+   "page": 1,
+   "line": 54,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "ता गा छ न) भेटे को ३ करोड नगद लाभांश वापत A भएको रकमलाई अन्य",
+   "numbers_seen": [
+    "3"
+   ],
+   "page_mean_conf": 78.552,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-1e0be2bf35ee9147",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "d3d54f9710850de1bdc2d70ba26f2df8a845828db9164de02cf6038417ae47bd",
+   "page": 1,
+   "line": 133,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "rR क it am S00 पुँजीको २ पतिशत नगद लाभांश तथा मुनाफा रकमबाट चुक्ता पुँजीको १० प्रतिशत बोनश सेयर वितरण गर्ने",
+   "numbers_seen": [
+    "00",
+    "2",
+    "10"
+   ],
+   "page_mean_conf": 78.552,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-1e14494172d354cc",
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "dfe812bc4ae8932625b7c3ccac3bd08bbe6d0eb7cc85b22db16d6b7237aeb340",
+   "page": 2,
+   "line": 104,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "Borrowings 3,023,696,719.27 4,301,709,274.13 Bonus share issued 238,173,768.00 141,770,100.00",
+   "numbers_seen": [
+    "3,023,696,719.27",
+    "4,301,709,274.13",
+    "238,173,768.00",
+    "141,770,100.00"
+   ],
+   "page_mean_conf": 85.174,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-1ef161833e7b7c59",
+   "symbol": "HBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "5d23ce77833e4bc69c86ac8c917493b74f322ed680d3e072fa8ef1c1450eff5b",
+   "page": 1,
+   "line": 116,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "Due to Nepal Rastra Bank I EE Bonus Shares Issued I",
+   "numbers_seen": [],
+   "page_mean_conf": 85.534,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-1ef161833e7b7c59",
+   "symbol": "HBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "5d23ce77833e4bc69c86ac8c917493b74f322ed680d3e072fa8ef1c1450eff5b",
+   "page": 1,
+   "line": 117,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Derivative financial instruments 92,957,073 60,382,578 92,957,073 60,382,578 Cash Dividend Paid I",
+   "numbers_seen": [
+    "92,957,073",
+    "60,382,578",
+    "92,957,073",
+    "60,382,578"
+   ],
+   "page_mean_conf": 85.534,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-1ef161833e7b7c59",
+   "symbol": "HBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "5d23ce77833e4bc69c86ac8c917493b74f322ed680d3e072fa8ef1c1450eff5b",
+   "page": 1,
+   "line": 133,
+   "kinds": [
+    "trading_suspension"
+   ],
+   "raw_text": "375 156 2240 005 छे 5 257 907 6. Accured Interest for the quarter on non performing loans (Stage 3 loans) has been suspended in line with guidelines issued by NRB.",
+   "numbers_seen": [
+    "375",
+    "156",
+    "2240",
+    "005",
+    "5",
+    "257",
+    "907",
+    "6."
+   ],
+   "page_mean_conf": 85.534,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-2121d23c05544522",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "6a74fdb9b9a7022f467797a22b1e9a45de8c1d8a523624f9ee474fc66784e873",
+   "page": 1,
+   "line": 149,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "'गएको छ | हालको नगद मौज्दातलाई लाभांश दिन, नयाँ आयोजनाको पहिचान, अध्ययन तथा विकास गर्न र कार्यालय",
+   "numbers_seen": [],
+   "page_mean_conf": 88.138,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-2121d23c05544522",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "6a74fdb9b9a7022f467797a22b1e9a45de8c1d8a523624f9ee474fc66784e873",
+   "page": 1,
+   "line": 211,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "जग्गा अधिग्रहणका लागि विभिन्न कामहरु मै रहेका छन्‌ |",
+   "numbers_seen": [],
+   "page_mean_conf": 88.138,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-2595f74f3c935a0b",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "66aacd718401354c3f45a6714d3355ab8dc5c516d6edab35477c204d064f5eed",
+   "page": 1,
+   "line": 171,
+   "kinds": [
+    "stock_split"
+   ],
+   "raw_text": "ग. बजारमा यस कम्पनीले उत्पादन गरी बिक्री वितरण गरेका Golden Oak र Black Oak मदिराको बिक्री वितरणलाई प्रभाव पार्न र उपभोक्तालाई (face value of Rs. 100 each)",
+   "numbers_seen": [
+    "100"
+   ],
+   "page_mean_conf": 90.895,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-2595f74f3c935a0b",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "66aacd718401354c3f45a6714d3355ab8dc5c516d6edab35477c204d064f5eed",
+   "page": 1,
+   "line": 196,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "- Corresponding Previous Year's Basic & Diluted EPS has been restated to reflect the effect of issuance of Bonus Shares",
+   "numbers_seen": [],
+   "page_mean_conf": 90.895,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-259906b803ef0de3",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "0ee3dad731f283d59fe93cbe7d781a5f5844e8ad116e3f56be5960b2cd6e2773",
+   "page": 4,
+   "line": 19,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "+ Land acquisition and compensation challenges for ongoing projects;",
+   "numbers_seen": [],
+   "page_mean_conf": 90.363,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-2a03c2dfa340df03",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "88e8d6b4be5305536a484d38da20f333694f6026e928b898680d5c630b615f2c",
+   "page": 3,
+   "line": 60,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Accordingly, this change will have impact on dividend income of the Company till for the period supported by the dividend income from other ongoing projects.",
+   "numbers_seen": [],
+   "page_mean_conf": 91.257,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-2a03c2dfa340df03",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "88e8d6b4be5305536a484d38da20f333694f6026e928b898680d5c630b615f2c",
+   "page": 4,
+   "line": 20,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "+ Land acquisition and compensation challenges for ongoing projects:",
+   "numbers_seen": [],
+   "page_mean_conf": 91.811,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-2ac67627b114d321",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "35a1ccf695d5fc3805be0f99a686c29cc31f75bdfc8be819436effe94a7e6798",
+   "page": 1,
+   "line": 209,
+   "kinds": [
+    "stock_split"
+   ],
+   "raw_text": "Earning per equity share (face value of Rs. 100 each)",
+   "numbers_seen": [
+    "100"
+   ],
+   "page_mean_conf": 90.382,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-2ac67627b114d321",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "35a1ccf695d5fc3805be0f99a686c29cc31f75bdfc8be819436effe94a7e6798",
+   "page": 1,
+   "line": 223,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "* Corresponding Previous Year's Basic & Diluted EPS has been restated to reflect the effect of issuance of Bonus Shares",
+   "numbers_seen": [],
+   "page_mean_conf": 90.382,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-2f20b98f820be7b9",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "0d5d32768a9c794155a0ad63866bf8a2580ca636a624c6a4d21b37c911561778",
+   "page": 4,
+   "line": 19,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "« Land acquisition and compensation challenges for ongoing projects;",
+   "numbers_seen": [],
+   "page_mean_conf": 90.843,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-3593cdb5bbcb8aa5",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "ed0a621b04cd0967b2d5fa75bd5a156558bdabaebb0927f2cc199c726ff2d993",
+   "page": 1,
+   "line": 204,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "- Corresponding Previous Year's Basic & Diluted EPS has been restated to reflect the effect of issuance of Bonus Shares",
+   "numbers_seen": [],
+   "page_mean_conf": 88.872,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-376b486544131e3d",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "12a46d6d11f90ddd170d5faab2662d3b4de3195eaec6c543fe718c44bcbd60f3",
+   "page": 1,
+   "line": 140,
+   "kinds": [
+    "trading_suspension"
+   ],
+   "raw_text": "suspended since last 2 years due to termination of the EPC Contract and IDA/IFC loan. Process for converting dollar based",
+   "numbers_seen": [
+    "2"
+   ],
+   "page_mean_conf": 90.994,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-376b486544131e3d",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "12a46d6d11f90ddd170d5faab2662d3b4de3195eaec6c543fe718c44bcbd60f3",
+   "page": 1,
+   "line": 170,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "this change will have impact on dividend income of the Company till for the period supported by the dividend income from",
+   "numbers_seen": [],
+   "page_mean_conf": 90.994,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-376b486544131e3d",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "12a46d6d11f90ddd170d5faab2662d3b4de3195eaec6c543fe718c44bcbd60f3",
+   "page": 1,
+   "line": 195,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "Land acquisition and compensation challenges for ongoing projects;",
+   "numbers_seen": [],
+   "page_mean_conf": 90.994,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-37e4e634be627988",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "9fe804b9f068c2ed72cafa2fdd3433ea822edd46d14fb3e63b54a8e8730e7299",
+   "page": 1,
+   "line": 205,
+   "kinds": [
+    "stock_split"
+   ],
+   "raw_text": "[कम्पनीले स्वतन्त तपमा लेखा परीक्षक नियुक्त गरी लेखा परीक्षण गरन कार्यलाई निरन्तरता बिएको | कम्पनीले आफै ar ढाँचामा समेत Aud face value of Rs 100 each)",
+   "numbers_seen": [
+    "100"
+   ],
+   "page_mean_conf": 60.986,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-465273960f9f775e",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "eb08b349257c690beba7beb32f5073f23cc4d0bb76ae5e7865ec4a407a909193",
+   "page": 2,
+   "line": 34,
+   "kinds": [
+    "trading_suspension",
+    "trading_resumption"
+   ],
+   "raw_text": "of 37.6 MW Kabeli -A project developed by Kabeli Energy Limited (KEL) suspended since last 2 years is being resumed under the revival process through different modality.",
+   "numbers_seen": [
+    "37.6",
+    "2"
+   ],
+   "page_mean_conf": 92.14,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-465273960f9f775e",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "eb08b349257c690beba7beb32f5073f23cc4d0bb76ae5e7865ec4a407a909193",
+   "page": 2,
+   "line": 51,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "will have impact on dividend income of the Company till for the period supported by the dividend income from other ongoing projects.",
+   "numbers_seen": [],
+   "page_mean_conf": 92.14,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-465273960f9f775e",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "eb08b349257c690beba7beb32f5073f23cc4d0bb76ae5e7865ec4a407a909193",
+   "page": 3,
+   "line": 20,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "+ Land acquisition and compensation challenges for ongoing projects;",
+   "numbers_seen": [],
+   "page_mean_conf": 90.979,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-46adffbd81e54f0b",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "98addf5d66dcd3c8ed688a8cd9e719d126f61053230a328bea3516c54517a0e0",
+   "page": 3,
+   "line": 69,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Accordingly, ths change will have impact on dividend income of the Company till for the period supported by the dividend income from other ongoing projects.",
+   "numbers_seen": [],
+   "page_mean_conf": 91.517,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-46adffbd81e54f0b",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "98addf5d66dcd3c8ed688a8cd9e719d126f61053230a328bea3516c54517a0e0",
+   "page": 4,
+   "line": 23,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "+ Land acquisition and compensation challenges for ongoing projects;",
+   "numbers_seen": [],
+   "page_mean_conf": 90.347,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-4a85ce364d41ccb3",
+   "symbol": "GBIME",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "9ac66ed1bdd1c5b4ee42de4854107ab0d35f433654ab55745031d72101a99f09",
+   "page": 3,
+   "line": 44,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "8) The Bank has entered into merger agreement with the Bank of Kathmandu Ltd on 16\" June 2022. During",
+   "numbers_seen": [
+    "8",
+    "16",
+    "2022."
+   ],
+   "page_mean_conf": 88.465,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-4a85ce364d41ccb3",
+   "symbol": "GBIME",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "9ac66ed1bdd1c5b4ee42de4854107ab0d35f433654ab55745031d72101a99f09",
+   "page": 3,
+   "line": 45,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "this reporting period Nepal Rastra Bank has given preliminary approval for the merger.",
+   "numbers_seen": [],
+   "page_mean_conf": 88.465,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-4a85ce364d41ccb3",
+   "symbol": "GBIME",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "9ac66ed1bdd1c5b4ee42de4854107ab0d35f433654ab55745031d72101a99f09",
+   "page": 7,
+   "line": 7,
+   "kinds": [
+    "merger_acquisition",
+    "trading_suspension"
+   ],
+   "raw_text": "मिति २०७९,/०३,/०२ मा बैंक अफ काठमाण्डौ लि. संग मर्जर सहमति पश्चात शेयर कारोवार रोक्का रहेको छ ।",
+   "numbers_seen": [
+    "2079,",
+    "03,",
+    "02"
+   ],
+   "page_mean_conf": 90.529,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-4bbdf51ca8e8460f",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "c927285ffc5a0363af0e8e9042ce1c0475896a31672f420f396e0399ba12a387",
+   "page": 2,
+   "line": 49,
+   "kinds": [
+    "trading_suspension",
+    "trading_resumption"
+   ],
+   "raw_text": "developed by Kabell Energy Limited (KEL) suspended since last 2 years is being resumed under the revival process through different modality. Kabeli will be locally financed and",
+   "numbers_seen": [
+    "2"
+   ],
+   "page_mean_conf": 90.793,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-4bbdf51ca8e8460f",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "c927285ffc5a0363af0e8e9042ce1c0475896a31672f420f396e0399ba12a387",
+   "page": 2,
+   "line": 69,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "ported by the dividend income from other ongoing projects.",
+   "numbers_seen": [],
+   "page_mean_conf": 90.793,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-4bbdf51ca8e8460f",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "c927285ffc5a0363af0e8e9042ce1c0475896a31672f420f396e0399ba12a387",
+   "page": 2,
+   "line": 70,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "will have impact on dividend income of the Company til for the period sup",
+   "numbers_seen": [],
+   "page_mean_conf": 90.793,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-4bbdf51ca8e8460f",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "c927285ffc5a0363af0e8e9042ce1c0475896a31672f420f396e0399ba12a387",
+   "page": 3,
+   "line": 20,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "« Land acquisition and compensation challenges for ongoing projects;",
+   "numbers_seen": [],
+   "page_mean_conf": 89.788,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-53807db6ea67a42d",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "0e71dcb79c1407806194532f46a1b745bc60c790121d2193fbf75ca2a6c7d17c",
+   "page": 1,
+   "line": 38,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "हजार अर्थात 96.68% ले न्युन हुन गएको छ | हालको नगद मौज्दातलाई लाभांश दिन, नयाँ आयोजनाको पहिचान",
+   "numbers_seen": [
+    "96.68"
+   ],
+   "page_mean_conf": 89.696,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-53807db6ea67a42d",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "0e71dcb79c1407806194532f46a1b745bc60c790121d2193fbf75ca2a6c7d17c",
+   "page": 1,
+   "line": 41,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "लाभांश रकम भुक्तानी नभैसकेकोले व्यवस्था (Provision) मा देखाउँदा यस शिर्षकमा दायित्व वृद्धि हुन गएको",
+   "numbers_seen": [],
+   "page_mean_conf": 89.696,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-53807db6ea67a42d",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "0e71dcb79c1407806194532f46a1b745bc60c790121d2193fbf75ca2a6c7d17c",
+   "page": 1,
+   "line": 54,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "धनी दर्ता कितावमा नाम दर्ता रहेका सेयरधनीहरुले पाउने गरी कम्पनीको चुक्ता पुँजीको ५ प्रतिशत नगद लाभांश",
+   "numbers_seen": [
+    "5"
+   ],
+   "page_mean_conf": 89.696,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-5416f76c71c37739",
+   "symbol": "CIT",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "51a160a2823e423ff5177c52afb10624275609c6e3eec6582029bc0b7bbbc7c5",
+   "page": 1,
+   "line": 39,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "EL SANSA UI] प्राप्त सेवा शुल्क, व्याज आम्दानी तथा नगद लाभांश रहेको छ ।",
+   "numbers_seen": [],
+   "page_mean_conf": 75.385,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-54eb6812c02b7386",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "9b8feede2befaffcd9d477574ebcbec58ff548dfbe6a15937efcce9cd2f5563f",
+   "page": 1,
+   "line": 164,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "आम्दानी तर्फ गत आ.वमा चेस्कोबाट प्राप्त नगद लाभांश समावेश थियो भने चालू आ.व.मा",
+   "numbers_seen": [],
+   "page_mean_conf": 87.653,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-54eb6812c02b7386",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "9b8feede2befaffcd9d477574ebcbec58ff548dfbe6a15937efcce9cd2f5563f",
+   "page": 1,
+   "line": 166,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "रहेको छ । हालको नगद मौज्दातलाई लाभांश दिन, नयाँ आयोजनाको पहिचान एवं",
+   "numbers_seen": [],
+   "page_mean_conf": 87.653,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-54eb6812c02b7386",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "9b8feede2befaffcd9d477574ebcbec58ff548dfbe6a15937efcce9cd2f5563f",
+   "page": 1,
+   "line": 173,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "गरे बमोजिमको ४५ नगद लाभांश रकम करिव भुक्तानी भैसकेको छ |",
+   "numbers_seen": [
+    "45"
+   ],
+   "page_mean_conf": 87.653,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-5ceac1494037e431",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "760be00a97b080a798a0730f71162d9990ef2a385472308a0ea1ea97886c6543",
+   "page": 3,
+   "line": 56,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Accordingly, this change will have impact on dividend income of the Company till for the period supported by the dividend income from other ongoing projects.",
+   "numbers_seen": [],
+   "page_mean_conf": 92.411,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-5ceac1494037e431",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "760be00a97b080a798a0730f71162d9990ef2a385472308a0ea1ea97886c6543",
+   "page": 4,
+   "line": 21,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "* Land acquisition and compensation challenges for ongoing projects;",
+   "numbers_seen": [],
+   "page_mean_conf": 90.208,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-5eb95475e60af8a6",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "42b0ad2cc1144cda34c19f0e907c6df28b6f917a19159d2e9d31ad2f8319d4ce",
+   "page": 3,
+   "line": 54,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Accordingly, this change may have adverse impact on dividend income of the Company till for the period supported by the dividend income from other ongoing projects.",
+   "numbers_seen": [],
+   "page_mean_conf": 90.893,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-5eb95475e60af8a6",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "42b0ad2cc1144cda34c19f0e907c6df28b6f917a19159d2e9d31ad2f8319d4ce",
+   "page": 4,
+   "line": 24,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "* Land acquisition and compensation challenges for ongoing projects;",
+   "numbers_seen": [],
+   "page_mean_conf": 90.485,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-60b743abaaa5020a",
+   "symbol": "CZBIL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "5aba876013449c52a37861ecefb10296472ee1e99a4a3bf20a11b1c41e9c0b91",
+   "page": 1,
+   "line": 101,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "Deposits From Customers 240,922,098 610 231,703,401,560 | 241,019,536,745 231,731,236. 975 Bonus share jssued momen",
+   "numbers_seen": [
+    "240,922,098",
+    "610",
+    "231,703,401,560",
+    "241,019,536,745",
+    "231,731,236.",
+    "975"
+   ],
+   "page_mean_conf": 84.847,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-64f85d070c0cd649",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "f37da092ee912e95e751c20001bade51b0191d5f4199240767187d6e81cca399",
+   "page": 4,
+   "line": 18,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "न Land acquisition and compensation challenges for ongoing projects.",
+   "numbers_seen": [],
+   "page_mean_conf": 91.12,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-65d80232574dd33d",
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "7faf54fcb3b7eb79619b2d7a29b32e2ec20619528774a297955f6f9e128060f9",
+   "page": 2,
+   "line": 75,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "Provisions 40,428,113.92 40,428,113.02 Bonus share issued",
+   "numbers_seen": [
+    "40,428,113.92",
+    "40,428,113.02"
+   ],
+   "page_mean_conf": 80.097,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-68042872768e4653",
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "217614b8037dc7fc7532ecf0a7e8bbe2766733318181e9ad1f259f14366b05d8",
+   "page": 2,
+   "line": 115,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "- | आ.व. को दोस्रो त्रैमासिकमा ६ वटा शाखाहरुलाई एक आपसमा मर्जर गरी १४० बटा शाखाहरुबाट वित्तीय सेवा",
+   "numbers_seen": [
+    "6",
+    "140"
+   ],
+   "page_mean_conf": 78.361,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-6f882fe4465ee624",
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "b488171a90384431474f0bcbaddee881cc17f38e2dd3a948c6c7b599e38f41f3",
+   "page": 1,
+   "line": 241,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "विजय लघुवित्तको लाभांश प्रस्ताव | « ao on शेर कारोबार an Reems eae one ace पा ics sed anergy",
+   "numbers_seen": [],
+   "page_mean_conf": 61.784,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-6f882fe4465ee624",
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "b488171a90384431474f0bcbaddee881cc17f38e2dd3a948c6c7b599e38f41f3",
+   "page": 1,
+   "line": 242,
+   "kinds": [
+    "trading_suspension"
+   ],
+   "raw_text": "ad रोक्का का धितीपत्र बजारमा संस्थाको बोयर कारोबार सामान्व प्रकारबाट नै मै रहेको छ । यस is कन्पतीको शेधरको ie hikes caused by inflationary pressures.",
+   "numbers_seen": [],
+   "page_mean_conf": 61.784,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-6f882fe4465ee624",
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "b488171a90384431474f0bcbaddee881cc17f38e2dd3a948c6c7b599e38f41f3",
+   "page": 1,
+   "line": 243,
+   "kinds": [
+    "trading_suspension"
+   ],
+   "raw_text": "शेयर कारोबार रोक्का fever निम्न बनुसार सोको छ। By का गा ति sl anges",
+   "numbers_seen": [],
+   "page_mean_conf": 61.784,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-6f882fe4465ee624",
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "b488171a90384431474f0bcbaddee881cc17f38e2dd3a948c6c7b599e38f41f3",
+   "page": 1,
+   "line": 246,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "गरेको छ । कम्पनीले हाल कायम EA २० प्रतिशत बोनस ७००० | ४२०० | W000 | २०0० | Whoo | २०६0०७०० [कृर्न०००.०० Toe Ces",
+   "numbers_seen": [
+    "20",
+    "7000",
+    "4200",
+    "000",
+    "2000",
+    "20600700",
+    "000.00"
+   ],
+   "page_mean_conf": 61.784,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-6f882fe4465ee624",
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "b488171a90384431474f0bcbaddee881cc17f38e2dd3a948c6c7b599e38f41f3",
+   "page": 1,
+   "line": 248,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "लाभांश बितरण गर्ने प्रस्ताव गरेको हो । पस्तावित लाभांश नेपाल राष्ट पानीको उपलब्धता, free प्रशारण लाईनमा हुनै प्राविधिक समस्याहरु को चन November 2022 and Annual General Meeting on 11\" January 2023.",
+   "numbers_seen": [
+    "2022",
+    "11",
+    "2023."
+   ],
+   "page_mean_conf": 61.784,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-6f882fe4465ee624",
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "b488171a90384431474f0bcbaddee881cc17f38e2dd3a948c6c7b599e38f41f3",
+   "page": 1,
+   "line": 251,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "समिति बैठकले उक्त लाभांश बितरण गर्ने प्रस्ताब गरेको हो । ror गरीएको । belief, the information contained in this report is true, accurate and complete and there",
+   "numbers_seen": [],
+   "page_mean_conf": 61.784,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-6f882fe4465ee624",
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "b488171a90384431474f0bcbaddee881cc17f38e2dd3a948c6c7b599e38f41f3",
+   "page": 1,
+   "line": 252,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "A कम्पनीले लाभांश धोषणासम्बन्धी सूचना समयमै नदिएपछि | ७. सत्य, ae सम्बन्धमा कार्यकारी एमुखको उदघोधण : re [मितिसम्म बस se उल्लेखित are no other matters concealed the omission of which shall adversely affect the informed",
+   "numbers_seen": [
+    "7."
+   ],
+   "page_mean_conf": 61.784,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-6f882fe4465ee624",
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "b488171a90384431474f0bcbaddee881cc17f38e2dd3a948c6c7b599e38f41f3",
+   "page": 1,
+   "line": 253,
+   "kinds": [
+    "trading_suspension"
+   ],
+   "raw_text": "Sr dr कारीबार रोक्का गरेको छ । कम्पनीले माघ १० गते जानकारी सया RRS A सम्वन्धमा SH रुपमा fe निन्छु। गोला decison boy te fromsors.",
+   "numbers_seen": [
+    "10"
+   ],
+   "page_mean_conf": 61.784,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-701aa7b44ed2aed2",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "5b42b65a9701c797823020deb4704e3f861ac5f37817d745a8bd09bd414f5991",
+   "page": 4,
+   "line": 18,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "२ Land acquisition and compensation challenges for ongoing projects.",
+   "numbers_seen": [
+    "2"
+   ],
+   "page_mean_conf": 91.273,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-725fe4e6c9e2cd53",
+   "symbol": "BNT",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "894942820939ceb8db5ae8774c5f4a0eb8dd3cae2b494f2060c271c1953d1b28",
+   "page": 1,
+   "line": 60,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "उपकरणबाट धमाधम तरलता भएको बताइएको छ । अधिग्रहण",
+   "numbers_seen": [],
+   "page_mean_conf": 90.481,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-72b5bac4e1db6064",
+   "symbol": "HLBSL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "d218ecf46231a50ca2a2494dc671cc10e0fada8eaed8e3260007fff32b58f053",
+   "page": 1,
+   "line": 37,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "Bonus Share issued (21,267,906)",
+   "numbers_seen": [
+    "21,267,906"
+   ],
+   "page_mean_conf": 88.021,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-72b5bac4e1db6064",
+   "symbol": "HLBSL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "d218ecf46231a50ca2a2494dc671cc10e0fada8eaed8e3260007fff32b58f053",
+   "page": 1,
+   "line": 38,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Cash Dividend Paid (1,119,363)",
+   "numbers_seen": [
+    "1,119,363"
+   ],
+   "page_mean_conf": 88.021,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-7932d30ad5ddf63d",
+   "symbol": "DDBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "67ef97ee16c69322136547dfb9c40aa6dd35379cd16f9fb30e9b0463d7f6769e",
+   "page": 1,
+   "line": 191,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "Total Equity 3,295,456,459 3,089,432,658 पुँजी, कार्यक्षेत्र र व्यवसाय वृद्धिका लागि उपयुक्त लघुवित्त वित्तीय संस्था लिमिटेडसँग मर्जर तथा प्राप्ति गर्न आवश्यक गृहकार्य भईरहेको",
+   "numbers_seen": [
+    "3,295,456,459",
+    "3,089,432,658"
+   ],
+   "page_mean_conf": 85.302,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-83b1fdc13b29b01f",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "2f6d481c68961e730828cfdd8a2bc48504cd7a01887bebf6c04253ed21665e1a",
+   "page": 1,
+   "line": 212,
+   "kinds": [
+    "stock_split"
+   ],
+   "raw_text": "Earning per equity share (face value of Rs. 100 each)",
+   "numbers_seen": [
+    "100"
+   ],
+   "page_mean_conf": 90.123,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-83b1fdc13b29b01f",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "2f6d481c68961e730828cfdd8a2bc48504cd7a01887bebf6c04253ed21665e1a",
+   "page": 1,
+   "line": 221,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "* Corresponding Previous Year's Basic & Diluted EPS has been restated to reflect the effect of issuance of Bonus Shares as per NFRS.",
+   "numbers_seen": [],
+   "page_mean_conf": 90.123,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-8772f015f33fc3eb",
+   "symbol": "GBLBS",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "d090a6d32298cdb3b32b105aa68ce2abd5a160ff8f716ddbe2c69e43de639e82",
+   "page": 2,
+   "line": 72,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "-४ | बोनस तथा कर्‌ अधिको मुनाफा (३40) f __ १०३६ ।",
+   "numbers_seen": [
+    "4",
+    "340",
+    "1036"
+   ],
+   "page_mean_conf": 68.244,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-8772f015f33fc3eb",
+   "symbol": "GBLBS",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "d090a6d32298cdb3b32b105aa68ce2abd5a160ff8f716ddbe2c69e43de639e82",
+   "page": 2,
+   "line": 73,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "३११ | adh बोनस व्यवस्था _ 1953]",
+   "numbers_seen": [
+    "311",
+    "1953"
+   ],
+   "page_mean_conf": 68.244,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-88d209e2c2beffa6",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "eedf3d5c75e49a1a8adbdbad923d16c4d1e9beb4da4b0dfb54fcdb3d1e612a37",
+   "page": 1,
+   "line": 186,
+   "kinds": [
+    "stock_split"
+   ],
+   "raw_text": "जुणस्तरमा मदिरा उत्पादन तथा बिक्री वितरण JRE कार्यले पनि कम्पनीको बिक्री केही घट्न IU अनुभव भएको छ | {face value of Rs. 100 each)",
+   "numbers_seen": [
+    "100"
+   ],
+   "page_mean_conf": 85.415,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-88d209e2c2beffa6",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "eedf3d5c75e49a1a8adbdbad923d16c4d1e9beb4da4b0dfb54fcdb3d1e612a37",
+   "page": 1,
+   "line": 205,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "©. Jo तथ्य सम्बन्धमा प्रकूख कार्यकारी अधिकृतको उद्घोषण: - Corresponding Previous Year's Basic & Diluted EPS has been restated to reflect the effect of issuance of Bonus Shares",
+   "numbers_seen": [],
+   "page_mean_conf": 85.415,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-89c02404e736651f",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "cab7283e2b017dc86a2d94b855c9ae35903469f375f9826ab807c8bf86e00b00",
+   "page": 1,
+   "line": 42,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "पर्ने पारिश्रमिक, उपदान, बोनस, बीमा, बिदाको रकम र अन्य हरहिसाबहरु नपाएकाले उपलब्ध गराउन निवेदन दिएकोमा सम्बन्धित श्रम तथा रोजगारदाता कार्यालय, विरगन्ज पर्साले यस कम्पनीसंग उल्लेखित विषयमा",
+   "numbers_seen": [],
+   "page_mean_conf": 90.334,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-89c02404e736651f",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "cab7283e2b017dc86a2d94b855c9ae35903469f375f9826ab807c8bf86e00b00",
+   "page": 1,
+   "line": 219,
+   "kinds": [
+    "stock_split"
+   ],
+   "raw_text": "Earning per equity share (face value of Rs. 100 each)",
+   "numbers_seen": [
+    "100"
+   ],
+   "page_mean_conf": 90.334,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-89c02404e736651f",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "cab7283e2b017dc86a2d94b855c9ae35903469f375f9826ab807c8bf86e00b00",
+   "page": 1,
+   "line": 230,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "- Corresponding Previous Year's Basic & Diluted EPS has been restated to reflect the effect of issuance of Bonus Shares",
+   "numbers_seen": [],
+   "page_mean_conf": 90.334,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-8be68163095c3150",
+   "symbol": "HLBSL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "673a957c0a94628db81bb4a6450586f7145eae13f3f7289fdddbe0f62295308f",
+   "page": 1,
+   "line": 85,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "Property and Equipment 29,740,246 41,406,070 Bonus Share issued (31,693,689)",
+   "numbers_seen": [
+    "29,740,246",
+    "41,406,070",
+    "31,693,689"
+   ],
+   "page_mean_conf": 87.982,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-8be68163095c3150",
+   "symbol": "HLBSL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "673a957c0a94628db81bb4a6450586f7145eae13f3f7289fdddbe0f62295308f",
+   "page": 1,
+   "line": 86,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Goodwill and Intangible Assets 949,306 934,306 Cash Dividend Paid (1,668,089)",
+   "numbers_seen": [
+    "949,306",
+    "934,306",
+    "1,668,089"
+   ],
+   "page_mean_conf": 87.982,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-90236ec6063096ab",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "3588159722ff45735e5a88a47632935900a52ef3053097f8b6bb057de057f2d9",
+   "page": 1,
+   "line": 60,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "|Current Assets assets | गर्दै आएको र आव. २०७८/०७९ का लागि घोषणा भएको नगद लाभांश वितरण गरेका कारण नगद मौज्दातमा कमी हुन जाँदा",
+   "numbers_seen": [
+    "2078",
+    "079"
+   ],
+   "page_mean_conf": 83.308,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-90236ec6063096ab",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "3588159722ff45735e5a88a47632935900a52ef3053097f8b6bb057de057f2d9",
+   "page": 1,
+   "line": 61,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Inventory | 5,90013] aersesz| 158,90091 सोही अनुसार व्याज आम्दानी पनि न्युन हुँदै गएको | हालको नगद मौज्दातलाई लाभांश दिन, नयाँ आयोजनाको पहिचान एवं",
+   "numbers_seen": [
+    "5,90013",
+    "158,90091"
+   ],
+   "page_mean_conf": 83.308,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-90236ec6063096ab",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "3588159722ff45735e5a88a47632935900a52ef3053097f8b6bb057de057f2d9",
+   "page": 1,
+   "line": 77,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Se Smaseite| Ssousase| Lumens कितावमा नाम दर्ता रहेका सेयरधनीहरुले पाउने गरी कम्पनीको चुक्ता पुँजीको ७.५ प्रतिशत नगद लाभांश तथा मुनाफा रकमबाट",
+   "numbers_seen": [
+    "7.5"
+   ],
+   "page_mean_conf": 83.308,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-94949e2f5b0e376c",
+   "symbol": "EDBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "ff76ad40dd4b19c2c2b8b2e79db261141563b5f965ed73ffd40ed809c9e8a1b4",
+   "page": 2,
+   "line": 139,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "Bonus Share Issued Namo oe",
+   "numbers_seen": [],
+   "page_mean_conf": 77.413,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-94949e2f5b0e376c",
+   "symbol": "EDBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "ff76ad40dd4b19c2c2b8b2e79db261141563b5f965ed73ffd40ed809c9e8a1b4",
+   "page": 2,
+   "line": 141,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "= ash Dividend Pai Satay ies",
+   "numbers_seen": [],
+   "page_mean_conf": 77.413,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-95bc5f94d1afa8d4",
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "6b7b523d940a43d018f0e1d81e88dd2d04f9a11c4a9cd1f0fc0dafe88fd7d280",
+   "page": 2,
+   "line": 118,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "Total Eq 1 530,119,900 515,937,614 को दोस्रो त्रैमासिकमा ६ वटा शाखाहरुलाई एक आपसमा मर्जर गरी १४० बटा शाखाहरुबाट वित्तीय सेवा प्रदान",
+   "numbers_seen": [
+    "1",
+    "530,119,900",
+    "515,937,614",
+    "6",
+    "140"
+   ],
+   "page_mean_conf": 79.78,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-984dfbd14460430c",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "b95e264fa04cfb28874e352c6f9040b6ee3e7e208e7d58c4b64cccd691e878b6",
+   "page": 2,
+   "line": 39,
+   "kinds": [
+    "trading_resumption"
+   ],
+   "raw_text": "Limited (KEL) has been resumed under the revival process through different modality. Kabeli project is being locally financed and PPA has already been amended on RoR basis.",
+   "numbers_seen": [],
+   "page_mean_conf": 91.327,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-984dfbd14460430c",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "b95e264fa04cfb28874e352c6f9040b6ee3e7e208e7d58c4b64cccd691e878b6",
+   "page": 2,
+   "line": 56,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "will have impact on dividend income of the Company till for the period supported by the dividend income from other ongoing projects.",
+   "numbers_seen": [],
+   "page_mean_conf": 91.327,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-984dfbd14460430c",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "b95e264fa04cfb28874e352c6f9040b6ee3e7e208e7d58c4b64cccd691e878b6",
+   "page": 3,
+   "line": 20,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "+ Land acquisition and compensation challenges for ongoing projects:",
+   "numbers_seen": [],
+   "page_mean_conf": 89.949,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-99ab7c9b73f279ca",
+   "symbol": "GILB",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "d74869e014c7be7e2e704144646d0c42979fef098764d6b3d6513fa3bb8f73b4",
+   "page": 1,
+   "line": 14,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "2 Proposed bonus share",
+   "numbers_seen": [
+    "2"
+   ],
+   "page_mean_conf": 85.809,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-99ab7c9b73f279ca",
+   "symbol": "GILB",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "d74869e014c7be7e2e704144646d0c42979fef098764d6b3d6513fa3bb8f73b4",
+   "page": 3,
+   "line": 76,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "1.3 Proposed Bonus Share FY For orc. CRR = 0 OOo]",
+   "numbers_seen": [
+    "1.3",
+    "0"
+   ],
+   "page_mean_conf": 88.794,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-99ab7c9b73f279ca",
+   "symbol": "GILB",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "d74869e014c7be7e2e704144646d0c42979fef098764d6b3d6513fa3bb8f73b4",
+   "page": 3,
+   "line": 86,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "1.7.6 Dividend Equalization Fund 4. Investment on Securities Except Shares",
+   "numbers_seen": [
+    "1.7.6",
+    "4."
+   ],
+   "page_mean_conf": 88.794,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-99ab7c9b73f279ca",
+   "symbol": "GILB",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "d74869e014c7be7e2e704144646d0c42979fef098764d6b3d6513fa3bb8f73b4",
+   "page": 3,
+   "line": 118,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "5.8 Proposed and Payable Dividend 475.98 8.2 Stationary Stock 2,3]",
+   "numbers_seen": [
+    "5.8",
+    "475.98",
+    "8.2",
+    "2,3"
+   ],
+   "page_mean_conf": 88.794,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-99ab7c9b73f279ca",
+   "symbol": "GILB",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "d74869e014c7be7e2e704144646d0c42979fef098764d6b3d6513fa3bb8f73b4",
+   "page": 4,
+   "line": 18,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "5.10.3 Additional Loan Loss Provision 8481.07) 9.2 Merger Expenses",
+   "numbers_seen": [
+    "5.10.3",
+    "8481.07",
+    "9.2"
+   ],
+   "page_mean_conf": 88.818,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-9ab8c19806e7f9e2",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "3e279088afc6967b53b33c56520ee72b42ac6f0472ee24a6fcc1f0105cbfd3dd",
+   "page": 3,
+   "line": 61,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Accordingly, this change will have impact on dividend income of the Company il for the period supported by the dividend income from other ongoing projects.",
+   "numbers_seen": [],
+   "page_mean_conf": 90.613,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-9ab8c19806e7f9e2",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "3e279088afc6967b53b33c56520ee72b42ac6f0472ee24a6fcc1f0105cbfd3dd",
+   "page": 4,
+   "line": 22,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "+ Land acquisition and compensation challenges for ongoing projects;",
+   "numbers_seen": [],
+   "page_mean_conf": 88.99,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-9ca00f2d5dd0f92f",
+   "symbol": "CZBIL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "de5c7cddc78a7403d407d435fac908396afdad3cc8faf180e52f563d1efa4cb9",
+   "page": 1,
+   "line": 103,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "Due To Nepal Rastra Bank I EE Bonus share issued I",
+   "numbers_seen": [],
+   "page_mean_conf": 84.273,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-9ca00f2d5dd0f92f",
+   "symbol": "CZBIL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "de5c7cddc78a7403d407d435fac908396afdad3cc8faf180e52f563d1efa4cb9",
+   "page": 1,
+   "line": 104,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Derivative Financial Instruments काका का [CashDividendPa (822,161,653) (1,278,087,661)",
+   "numbers_seen": [
+    "822,161,653",
+    "1,278,087,661"
+   ],
+   "page_mean_conf": 84.273,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-9da06b41d096b560",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "c837461a8eb3156fd96ad4150232ec3d733b3861d784de259dd558de0784afc0",
+   "page": 1,
+   "line": 183,
+   "kinds": [
+    "stock_split"
+   ],
+   "raw_text": "(face value of Rs. 100 each)\"",
+   "numbers_seen": [
+    "100"
+   ],
+   "page_mean_conf": 90.674,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-9da06b41d096b560",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "c837461a8eb3156fd96ad4150232ec3d733b3861d784de259dd558de0784afc0",
+   "page": 1,
+   "line": 213,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "- Corresponding Previous Year's Basic & Diluted EPS has been restated to reflect the effect of issuance of Bonus Shares",
+   "numbers_seen": [],
+   "page_mean_conf": 90.674,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-9e6f98c5077b4823",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "04c6a7cca532f6974f03500645308efdeae8110f4b275f57099d4bfe9d94214c",
+   "page": 2,
+   "line": 48,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "‘Non-Current Assets १६६७ ले बृद्धि हुन गएको छ | हालको नगद मौज्दातलाई लाभांश दिन, नयाँ आयोजनाको पहिचान एवं विकास,",
+   "numbers_seen": [
+    "1667"
+   ],
+   "page_mean_conf": 82.405,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-9e6f98c5077b4823",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "04c6a7cca532f6974f03500645308efdeae8110f4b275f57099d4bfe9d94214c",
+   "page": 2,
+   "line": 51,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "दा पा rr 2 भएको २६ औं वार्षिक साधारण समाले पारित गरे बमोजिमको ७५% नगद लाभांश र रकम मध्ये केही अंश",
+   "numbers_seen": [
+    "2",
+    "26",
+    "75"
+   ],
+   "page_mean_conf": 82.405,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-9e6f98c5077b4823",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "04c6a7cca532f6974f03500645308efdeae8110f4b275f57099d4bfe9d94214c",
+   "page": 2,
+   "line": 69,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Retained छ 330167238 3,157,801-72. 302687745 नगद लाभांश तथा मुनाफा रकमबाट gol पूँजीको ७५ प्रतिशत वोनश शेयर वितरण गर्ने प्रस्ताव",
+   "numbers_seen": [
+    "330167238",
+    "3,157,801",
+    "72.",
+    "302687745",
+    "75"
+   ],
+   "page_mean_conf": 82.405,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-9ede13d817a6159a",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "cf2f90e57d9d42bb6e11856309cd83aac1f4ea5fac344bb0fe4cbda6090f0a9f",
+   "page": 1,
+   "line": 183,
+   "kinds": [
+    "stock_split"
+   ],
+   "raw_text": "पारदर्शी राख्नका लागि सहयोग पुन्याउने छ | कारखानामा उत्पादन हुने बस्तुहरु अन्त: शुल्क ऐन, नियमावली, निर्देशिका, मदिरा ऐन, ऐन नियम बमोजिम (face value of Rs. 100 each)",
+   "numbers_seen": [
+    "100"
+   ],
+   "page_mean_conf": 89.986,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-9ede13d817a6159a",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "cf2f90e57d9d42bb6e11856309cd83aac1f4ea5fac344bb0fe4cbda6090f0a9f",
+   "page": 1,
+   "line": 212,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "तथा यस कम्पनीका शुभ चिन्तकहरुबाट समेत प्रत्यक्ष, अप्रत्यक्ष रुपमा व्यवसाय वृद्धि र कारोवार पारदर्शी बनाउने विषयमा उपयुक्त सहयोग र सल्लाहा अपेक्षा « Corresponding Previous Year's Basic & Diluted EPS has been restated to reflect the effect of issuance of Bonus Shares",
+   "numbers_seen": [],
+   "page_mean_conf": 89.986,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-9f6e2b7214d9e718",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "34e4b88791db41fe46e541def63d5c560e52da89a0c38ae0e3b5efc94c15bbb4",
+   "page": 1,
+   "line": 214,
+   "kinds": [
+    "stock_split"
+   ],
+   "raw_text": "Earning per equity share (face value of Rs. 100 each)",
+   "numbers_seen": [
+    "100"
+   ],
+   "page_mean_conf": 89.493,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-9f6e2b7214d9e718",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "34e4b88791db41fe46e541def63d5c560e52da89a0c38ae0e3b5efc94c15bbb4",
+   "page": 1,
+   "line": 224,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "* Corresponding Previous Quarter's Basic & Diluted EPS has been restated to reflect the effect of issuance of Bonus Shares as per NFRS",
+   "numbers_seen": [],
+   "page_mean_conf": 89.493,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-9fb7e3694b5701c8",
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "76df8ff293f0a4ab6970f364007ff927ace30e4134d017da49690db338b561e4",
+   "page": 2,
+   "line": 80,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "etre TE Te मन 2 | Cash Dividend Paid — _",
+   "numbers_seen": [
+    "2"
+   ],
+   "page_mean_conf": 77.005,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-a3badb31ae4f091c",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "2fca4890c7db974d71bdf878f22005357593be0deaa474cf4451547e14403c28",
+   "page": 1,
+   "line": 61,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "[राना 20024522 [ 20011231 उ लाभांश दिन, नयाँ आयोजनाको पहिचान एवं विकास गर्न, चिलिमे कर्पोरेट टावर निर्माण गर्न तथा",
+   "numbers_seen": [
+    "20024522",
+    "20011231"
+   ],
+   "page_mean_conf": 84.39,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-a3badb31ae4f091c",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "2fca4890c7db974d71bdf878f22005357593be0deaa474cf4451547e14403c28",
+   "page": 1,
+   "line": 63,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Assets २८ गतेको २८ औं वार्षिक साधारण सभाले पारित गरे बमोजिमको २% नगद लाभांश शेयर रजिष्ट्रार",
+   "numbers_seen": [
+    "28",
+    "28",
+    "2"
+   ],
+   "page_mean_conf": 84.39,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-a3badb31ae4f091c",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "2fca4890c7db974d71bdf878f22005357593be0deaa474cf4451547e14403c28",
+   "page": 1,
+   "line": 80,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "ईन्जिनियरिङ एण्ड सर्भिसेस कं. लि. बाट रु ३ करोड नगद लाभांश वापत प्राप्त भएको रकमलाई",
+   "numbers_seen": [
+    "3"
+   ],
+   "page_mean_conf": 84.39,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-a3badb31ae4f091c",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "2fca4890c7db974d71bdf878f22005357593be0deaa474cf4451547e14403c28",
+   "page": 1,
+   "line": 102,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "छ - - गरी कम्पनीको चुक्ता पुँजीको २ प्रतिशत नगद लाभांश तथा मुनाफा रकमबाट चुक्ता पुँजीको १०",
+   "numbers_seen": [
+    "2",
+    "10"
+   ],
+   "page_mean_conf": 84.39,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-a4aef46155c0bddf",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "195e1790a087a3d9b980f7aef14f9c7a8cfc54c7e9aa6cf35435646a20cd92f1",
+   "page": 2,
+   "line": 33,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "बोनस अगाडिको नाफा १८३,९११,११६ २०२,९४६,३९४५",
+   "numbers_seen": [
+    "183,911,116",
+    "202,946,3945"
+   ],
+   "page_mean_conf": 75.059,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-a4aef46155c0bddf",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "195e1790a087a3d9b980f7aef14f9c7a8cfc54c7e9aa6cf35435646a20cd92f1",
+   "page": 2,
+   "line": 34,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "कर्मचारी बोनस व्यवस्था १३,६२३,०४६ १५,०३३,०६६",
+   "numbers_seen": [
+    "13,623,046",
+    "15,033,066"
+   ],
+   "page_mean_conf": 75.059,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-a4aef46155c0bddf",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "195e1790a087a3d9b980f7aef14f9c7a8cfc54c7e9aa6cf35435646a20cd92f1",
+   "page": 3,
+   "line": 97,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "क) शेयर पंजीको निष्काशनरसमायोजन (बोनस शेयर बाहेक)",
+   "numbers_seen": [],
+   "page_mean_conf": 79.932,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-a4aef46155c0bddf",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "195e1790a087a3d9b980f7aef14f9c7a8cfc54c7e9aa6cf35435646a20cd92f1",
+   "page": 3,
+   "line": 101,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "m लाभांश वितरण",
+   "numbers_seen": [],
+   "page_mean_conf": 79.932,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-a4aef46155c0bddf",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "195e1790a087a3d9b980f7aef14f9c7a8cfc54c7e9aa6cf35435646a20cd92f1",
+   "page": 7,
+   "line": 62,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "(ग) तिर्नुपर्ने बांकी लाभांश ३,०९१,७१३ ३,०९१,७१३",
+   "numbers_seen": [
+    "3,091,713",
+    "3,091,713"
+   ],
+   "page_mean_conf": 72.675,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-a4aef46155c0bddf",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "195e1790a087a3d9b980f7aef14f9c7a8cfc54c7e9aa6cf35435646a20cd92f1",
+   "page": 7,
+   "line": 65,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "(च) बोनस दिन बांकी ४५,५४८,७४३ ३०,५१५,६७७",
+   "numbers_seen": [
+    "45,548,743",
+    "30,515,677"
+   ],
+   "page_mean_conf": 72.675,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-b436a9edf8b7b016",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "544b5d9336127b1cbd08075d02a64d4cdc867c3d91076310cf57087192a7c53e",
+   "page": 2,
+   "line": 25,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "मिती २०७५।५।२५ को चौथो संशोधन समेतकी बोनस नियमावलीको नियम ६(१) अनुसार ५ प्रक्शितले हुने रकम रु'",
+   "numbers_seen": [
+    "2075।5।25",
+    "6",
+    "1",
+    "5"
+   ],
+   "page_mean_conf": 87.036,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-b436a9edf8b7b016",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "544b5d9336127b1cbd08075d02a64d4cdc867c3d91076310cf57087192a7c53e",
+   "page": 2,
+   "line": 26,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "छ४,६७|६८५।०० मात्र कर्मचारी बोनस व्यवस्था गर्नुपर्नेमा कम्पनीले प्रस्तुत आ.व. २०७५।०७६ को आय विवरणमा ८ प्रतिशतले रु",
+   "numbers_seen": [
+    "4,67",
+    "685।00",
+    "2075।076",
+    "8"
+   ],
+   "page_mean_conf": 87.036,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-b436a9edf8b7b016",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "544b5d9336127b1cbd08075d02a64d4cdc867c3d91076310cf57087192a7c53e",
+   "page": 2,
+   "line": 27,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "१,३१,४८,२९७०० व्यवस्था गरेको देखिएकाले बढी व्यवस्था गरेको रकम रु ५०,८०,६११।०० बोनस नियमावली अनुरुप देखिदैन |",
+   "numbers_seen": [
+    "1,31,48,29700",
+    "50,80,611।00"
+   ],
+   "page_mean_conf": 87.036,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-b436a9edf8b7b016",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "544b5d9336127b1cbd08075d02a64d4cdc867c3d91076310cf57087192a7c53e",
+   "page": 7,
+   "line": 95,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "क To AE निष्काशनरसमायीजन बोनस शेयर बाहेक/",
+   "numbers_seen": [],
+   "page_mean_conf": 63.635,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-b436a9edf8b7b016",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "544b5d9336127b1cbd08075d02a64d4cdc867c3d91076310cf57087192a7c53e",
+   "page": 12,
+   "line": 133,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "(ग) तिर्नपर्ने बांकी लाभांश, 3,099,493 3,009,413",
+   "numbers_seen": [
+    "3,099,493",
+    "3,009,413"
+   ],
+   "page_mean_conf": 76.699,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-b436a9edf8b7b016",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "544b5d9336127b1cbd08075d02a64d4cdc867c3d91076310cf57087192a7c53e",
+   "page": 12,
+   "line": 136,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "=) बोनस fe बांकी १६,९५७,/४७५ ६१२४,७०४५",
+   "numbers_seen": [
+    "16,957,",
+    "475",
+    "6124,7045"
+   ],
+   "page_mean_conf": 76.699,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-b436a9edf8b7b016",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "544b5d9336127b1cbd08075d02a64d4cdc867c3d91076310cf57087192a7c53e",
+   "page": 16,
+   "line": 13,
+   "kinds": [
+    "trading_suspension"
+   ],
+   "raw_text": "WET ATA गरेको कारण निजहरु हाल सञ्चालक्रको पदबाट निलम्बनमा रहेको हुँदा वाँकी रहेका सञ्चालकहरुले कम्पनीको",
+   "numbers_seen": [],
+   "page_mean_conf": 85.326,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-b436a9edf8b7b016",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "544b5d9336127b1cbd08075d02a64d4cdc867c3d91076310cf57087192a7c53e",
+   "page": 17,
+   "line": 15,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "५. कर्मचारी बोनस व्यवस्था : :",
+   "numbers_seen": [
+    "5."
+   ],
+   "page_mean_conf": 88.689,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-b436a9edf8b7b016",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "544b5d9336127b1cbd08075d02a64d4cdc867c3d91076310cf57087192a7c53e",
+   "page": 17,
+   "line": 16,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "बोनस ऐन, २०३० AAR कर्मचारी बोनस व्यवस्था गर्ने नीति रहेको छ |",
+   "numbers_seen": [
+    "2030"
+   ],
+   "page_mean_conf": 88.689,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-b436a9edf8b7b016",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "544b5d9336127b1cbd08075d02a64d4cdc867c3d91076310cf57087192a7c53e",
+   "page": 18,
+   "line": 15,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "६. बोनस शेयर :",
+   "numbers_seen": [
+    "6."
+   ],
+   "page_mean_conf": 87.003,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-b436a9edf8b7b016",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "544b5d9336127b1cbd08075d02a64d4cdc867c3d91076310cf57087192a7c53e",
+   "page": 18,
+   "line": 23,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "5. लाभांश : ;",
+   "numbers_seen": [
+    "5."
+   ],
+   "page_mean_conf": 87.003,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-b436a9edf8b7b016",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "544b5d9336127b1cbd08075d02a64d4cdc867c3d91076310cf57087192a7c53e",
+   "page": 18,
+   "line": 24,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "सम्मानित सर्वोच्च अदालतको मिती २०।५।२०६८ का अन्तरिम आदेश पश्चात लाभांश धोषणा गरि वितरण गर्ने कार्य",
+   "numbers_seen": [
+    "20।5।2068"
+   ],
+   "page_mean_conf": 87.003,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-b744180b1c93444d",
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "ac486386a231603bd1e192474eda4a6f152198fe2edc5c195d14eb5851232de7",
+   "page": 2,
+   "line": 130,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "tal Equ र डडेल्धुरा मा ५ वटा नयाँ शाखाहरु विस्तार गरीएको र तेस्रो वैमासमा ६ बटा शाखा मर्जर पश्चात ५७ जिल्ला",
+   "numbers_seen": [
+    "5",
+    "6",
+    "57"
+   ],
+   "page_mean_conf": 77.475,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-b87140ad975a00b9",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "7bae2c07dd55e7fe416c1d160a2274a72da1ebfb75682aa28d1c338118a43afc",
+   "page": 1,
+   "line": 168,
+   "kinds": [
+    "stock_split"
+   ],
+   "raw_text": "घ. सम्मानित सर्वोच्च अदालतबाट मदिराजन्य वस्तृहरुको विज्ञापन कुनै पनि माध्यमवाट गर्न नमिल्ने गरी अन्तरिम आदेश जारी भएबाट | Earning per equity share (face value of Rs. 100",
+   "numbers_seen": [
+    "100"
+   ],
+   "page_mean_conf": 90.49,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-b87140ad975a00b9",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "7bae2c07dd55e7fe416c1d160a2274a72da1ebfb75682aa28d1c338118a43afc",
+   "page": 1,
+   "line": 194,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "छुट्याईएको रकमबाट ऐन, नियमले निर्देशन गरेका शिर्षकमा अधिकतम्‌ कार्य गर्ने प्रयास जारी रहेको जानकारी गराउँदछौं । + Corresponding Previous Year's Basic & Diluted EPS has been restated to reflect the effect of issuance of Bonus Shares",
+   "numbers_seen": [],
+   "page_mean_conf": 90.49,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-babb36f3026e5031",
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "2eca1f4595dc38102ba7e5bdd440f83c1daf1f2929c17a5bc5cb5c62fbcde236",
+   "page": 1,
+   "line": 133,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "[1 आ.व.को चौथो त्रैमासिकमा ५ बेटा शी 'खाहरुलाई एक आपसमा मर्जर",
+   "numbers_seen": [
+    "1",
+    "5"
+   ],
+   "page_mean_conf": 78.669,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-bc4df5099667fffe",
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "e1c22700b722154499ca390ba48e830ad8771f37b124746feacc7e047db9186d",
+   "page": 2,
+   "line": 105,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "Current Tax Liabilities | [ Bonus share issued 401,918,233.50 238,173,768.00",
+   "numbers_seen": [
+    "401,918,233.50",
+    "238,173,768.00"
+   ],
+   "page_mean_conf": 86.33,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-bc4df5099667fffe",
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "e1c22700b722154499ca390ba48e830ad8771f37b124746feacc7e047db9186d",
+   "page": 2,
+   "line": 106,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Provisions 40,428,113.92 40,428,113.92 | | Cash Dividend Paid 401,918,233.50 208,402,047.00",
+   "numbers_seen": [
+    "40,428,113.92",
+    "40,428,113.92",
+    "401,918,233.50",
+    "208,402,047.00"
+   ],
+   "page_mean_conf": 86.33,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-bc877ebd61a4ce8b",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "f9307b140944f7d827abdafc527a95e14f256ec0a2ff76401192812ac9221659",
+   "page": 1,
+   "line": 223,
+   "kinds": [
+    "stock_split"
+   ],
+   "raw_text": "Earning per equity share (face value of Rs. 100 each)",
+   "numbers_seen": [
+    "100"
+   ],
+   "page_mean_conf": 90.342,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-bc877ebd61a4ce8b",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "f9307b140944f7d827abdafc527a95e14f256ec0a2ff76401192812ac9221659",
+   "page": 1,
+   "line": 234,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "* Corresponding Previous Quarter's Basic & Diluted EPS has been restated to reflect the effect of issuance of Bonus Shares as per NFRS",
+   "numbers_seen": [],
+   "page_mean_conf": 90.342,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-bdcc5d9365dd46ca",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "1f017c5f30aab25f8abcc57b4a63058be58c7dd8135688c2b0e3eccd0e989e10",
+   "page": 1,
+   "line": 179,
+   "kinds": [
+    "stock_split"
+   ],
+   "raw_text": "जा. मदिरा जन्य वस्तुहरुको कुनै पनि माध्यमद्धारा विज्ञापन जार्न नपाउने जारी सम्मानित सर्वोच्च अदालतबाठ अन्तरिम आदेश जारी भएबाठ (face value of Rs. 100 each)",
+   "numbers_seen": [
+    "100"
+   ],
+   "page_mean_conf": 86.435,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-bdcc5d9365dd46ca",
+   "symbol": "HDL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "1f017c5f30aab25f8abcc57b4a63058be58c7dd8135688c2b0e3eccd0e989e10",
+   "page": 1,
+   "line": 204,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "सम्म यस प्रतिवेदनका विवरणहरुमा कनै पनि सत्य, तथ्य लुकाईएको छैन | कम्पनीले आफूना लजानीकर्ताहरुलाई सू-सुचित जराउनका - Corresponding Previous Year's Basic & Diluted EPS has been restated to reflect the effect of issuance of Bonus Shares",
+   "numbers_seen": [],
+   "page_mean_conf": 86.435,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-bf8a6900c6d31619",
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "5925a29feacda62e03ae0b16b69aa8cef7d3ce1258201afe8d073f0a9b306df0",
+   "page": 2,
+   "line": 110,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "न उ Cash Dividend Paid | । 7]",
+   "numbers_seen": [
+    "7"
+   ],
+   "page_mean_conf": 86.016,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-c2081ae87fa28614",
+   "symbol": "EBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "a5fa260d8d254a81dde85f7b9e73a647c353ba76d4f70f6bf8b4cb2f4d3a1433",
+   "page": 8,
+   "line": 52,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "Bonus Shares Issued (776,682) (1,176,790)",
+   "numbers_seen": [
+    "776,682",
+    "1,176,790"
+   ],
+   "page_mean_conf": 75.689,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-c2081ae87fa28614",
+   "symbol": "EBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "a5fa260d8d254a81dde85f7b9e73a647c353ba76d4f70f6bf8b4cb2f4d3a1433",
+   "page": 8,
+   "line": 53,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "___ Cash Dividend DividendPaid Paid _ (1,812,257) (50,765).",
+   "numbers_seen": [
+    "1,812,257",
+    "50,765"
+   ],
+   "page_mean_conf": 75.689,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-c5346dc50cbdb588",
+   "symbol": "HBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "b935999aea76d87503d7c970e91ff90e3541f6e37c348606246330c1c9bf276f",
+   "page": 1,
+   "line": 128,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "[Derivative nancial instrument नाप जा TT] [Cosh Dividend Foi . क",
+   "numbers_seen": [],
+   "page_mean_conf": 52.868,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-c5346dc50cbdb588",
+   "symbol": "HBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "b935999aea76d87503d7c970e91ff90e3541f6e37c348606246330c1c9bf276f",
+   "page": 1,
+   "line": 146,
+   "kinds": [
+    "trading_suspension"
+   ],
+   "raw_text": "6 Aceured Interest fo (he utero nom performing loans (Stage 3 loans) hes heen suspended in line with guidelines issued by",
+   "numbers_seen": [
+    "6",
+    "3"
+   ],
+   "page_mean_conf": 52.868,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-cab8aadabc45a668",
+   "symbol": "GBIME",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "ee1b376645d8d07258d2e2d16acced026fdb77f10d2692421648ef5390f39987",
+   "page": 4,
+   "line": 54,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "Transfer from Merger UE क ७5,223)",
+   "numbers_seen": [
+    "75,223"
+   ],
+   "page_mean_conf": 81.226,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-cab8aadabc45a668",
+   "symbol": "GBIME",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "ee1b376645d8d07258d2e2d16acced026fdb77f10d2692421648ef5390f39987",
+   "page": 4,
+   "line": 56,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "Bonus shares issued छ छ {857,711} (713,873)",
+   "numbers_seen": [
+    "857,711",
+    "713,873"
+   ],
+   "page_mean_conf": 81.226,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-cab8aadabc45a668",
+   "symbol": "GBIME",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "ee1b376645d8d07258d2e2d16acced026fdb77f10d2692421648ef5390f39987",
+   "page": 4,
+   "line": 57,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Cash Dividend Paid (2,861,685) (2,522,350)",
+   "numbers_seen": [
+    "2,861,685",
+    "2,522,350"
+   ],
+   "page_mean_conf": 81.226,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-cab8aadabc45a668",
+   "symbol": "GBIME",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "ee1b376645d8d07258d2e2d16acced026fdb77f10d2692421648ef5390f39987",
+   "page": 5,
+   "line": 76,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "© हालें बैंकिङ्ग क्षेत्रमा भएका ठूला मर्जरका कारण बैंकिङ्ग व्यवसायमा आउने विभिन्न चनौतीहरु ।",
+   "numbers_seen": [],
+   "page_mean_conf": 84.372,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-cdf57d66f844b136",
+   "symbol": "GBIME",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "9e29c320fa2e0e0c7282f1a317f291aac968400fa6d8c960c22d17a187e933e6",
+   "page": 3,
+   "line": 50,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "merger/acquisitions and issue of shares on premium. The tax amount has been accounted to Retained Earning of the bank.",
+   "numbers_seen": [],
+   "page_mean_conf": 91.816,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-cdf57d66f844b136",
+   "symbol": "GBIME",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "9e29c320fa2e0e0c7282f1a317f291aac968400fa6d8c960c22d17a187e933e6",
+   "page": 4,
+   "line": 67,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "Bonus shares issued (357,711) (713,873)",
+   "numbers_seen": [
+    "357,711",
+    "713,873"
+   ],
+   "page_mean_conf": 83.763,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-cdf57d66f844b136",
+   "symbol": "GBIME",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "9e29c320fa2e0e0c7282f1a317f291aac968400fa6d8c960c22d17a187e933e6",
+   "page": 4,
+   "line": 68,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Cash Dividend Paid (2,861,685) (2,522,350)",
+   "numbers_seen": [
+    "2,861,685",
+    "2,522,350"
+   ],
+   "page_mean_conf": 83.763,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-cdf57d66f844b136",
+   "symbol": "GBIME",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "9e29c320fa2e0e0c7282f1a317f291aac968400fa6d8c960c22d17a187e933e6",
+   "page": 5,
+   "line": 57,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "९ गत वर्ष सम्पन्न मर्जरका कारण बैंकको जनशक्ति, व्यवसाय तथा संजालमा भएको आकस्मिक वृद्धि संगसगै सञ्चालन",
+   "numbers_seen": [
+    "9"
+   ],
+   "page_mean_conf": 88.165,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-cdf57d66f844b136",
+   "symbol": "GBIME",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "9e29c320fa2e0e0c7282f1a317f291aac968400fa6d8c960c22d17a187e933e6",
+   "page": 5,
+   "line": 74,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "० Fm बैंकिङ्ग क्षेत्रमा भएका ठुला मर्जरका कारण बैंकिङ्ग व्यवसायमा आउने विभिन्न चुनौतीहरु ।",
+   "numbers_seen": [
+    "0"
+   ],
+   "page_mean_conf": 88.165,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d22906abe847d900",
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "e103eef4f6a91bbfbb65b53850151f1e9fb3690cfb90a7624631402d19cd1890",
+   "page": 2,
+   "line": 34,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Cash Dividend Paid",
+   "numbers_seen": [],
+   "page_mean_conf": 83.237,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d22906abe847d900",
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "e103eef4f6a91bbfbb65b53850151f1e9fb3690cfb90a7624631402d19cd1890",
+   "page": 2,
+   "line": 85,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "कन्चनपुर, डोटी र डडेल्धुरा मा ५ वटा नयाँ शाखाहरु विस्तार गरीएको र तेस्रो त्रैमासमा ६ वटा शाखा मर्जर",
+   "numbers_seen": [
+    "5",
+    "6"
+   ],
+   "page_mean_conf": 83.237,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d281e8768f932803",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "359fca0433f7be8e2d313e5a01df492a0f82206d95cf1893e874da38b2f0e1b0",
+   "page": 1,
+   "line": 73,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Financial Assets I पु चु प्राप्त भाडालाई अन्य आम्दानीमा देखाइएकोले अन्य आम्दानी पनि बृद्धि हुन गएको छ। हालको नगद मौज्दातलाई लाभांश दिन, नयाँ",
+   "numbers_seen": [],
+   "page_mean_conf": 84.252,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d281e8768f932803",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "359fca0433f7be8e2d313e5a01df492a0f82206d95cf1893e874da38b2f0e1b0",
+   "page": 1,
+   "line": 90,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "pes = नाम दर्ता रहेका सेयरधनीहरूले पाउने गरी कम्पनीको चुक्ता पूँजीको ५ प्रतिशत नगद लाभांश तथा मुनाफा रकमबाट चुक्ता पुँजीको १०",
+   "numbers_seen": [
+    "5",
+    "10"
+   ],
+   "page_mean_conf": 84.252,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d5c1dee65175eaa4",
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "bdbd35feb4b2827b7e572d1392d7d160804290bb84880e73561f45be1820ef81",
+   "page": 2,
+   "line": 103,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "Current Tax Liabilities | । Bonus share issued 401,918,233.50 238,173,768.00",
+   "numbers_seen": [
+    "401,918,233.50",
+    "238,173,768.00"
+   ],
+   "page_mean_conf": 87.515,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d5c1dee65175eaa4",
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "bdbd35feb4b2827b7e572d1392d7d160804290bb84880e73561f45be1820ef81",
+   "page": 2,
+   "line": 104,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Provisions 40,428,113.92 40,428,113.92 | | Cash Dividend Paid 401,918,233.50 208,402,047.00",
+   "numbers_seen": [
+    "40,428,113.92",
+    "40,428,113.92",
+    "401,918,233.50",
+    "208,402,047.00"
+   ],
+   "page_mean_conf": 87.515,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d60c30a9063af5ff",
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "5c3952b215963f7b9f90e68b1f017ea82f7cd3a1628c3bd213670e1a3b5a8d00",
+   "page": 2,
+   "line": 102,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "Current Tax Liabilities [ ।[ Bonus share issued 401,918,233.50 238,173,768.00",
+   "numbers_seen": [
+    "401,918,233.50",
+    "238,173,768.00"
+   ],
+   "page_mean_conf": 87.206,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d60c30a9063af5ff",
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "5c3952b215963f7b9f90e68b1f017ea82f7cd3a1628c3bd213670e1a3b5a8d00",
+   "page": 2,
+   "line": 103,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Provisions 40,428,113.92 40,428,113.92| | Cash Dividend Paid 401,918,233.50 208,402,047.00",
+   "numbers_seen": [
+    "40,428,113.92",
+    "40,428,113.92",
+    "401,918,233.50",
+    "208,402,047.00"
+   ],
+   "page_mean_conf": 87.206,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d7224401e1e47cdd",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "b3ee020dc2146321a4af8611ccc5de3d9156b295c77cc1c9fdea6a0f9c427075",
+   "page": 7,
+   "line": 55,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "(च) बोनस दिन बांकी",
+   "numbers_seen": [],
+   "page_mean_conf": 72.781,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d7224401e1e47cdd",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "b3ee020dc2146321a4af8611ccc5de3d9156b295c77cc1c9fdea6a0f9c427075",
+   "page": 11,
+   "line": 6,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": ". कर्मचारी बोनस व्यवस्था :",
+   "numbers_seen": [],
+   "page_mean_conf": 89.375,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d7224401e1e47cdd",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "b3ee020dc2146321a4af8611ccc5de3d9156b295c77cc1c9fdea6a0f9c427075",
+   "page": 11,
+   "line": 7,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "बोनस ऐन, २०३० अनुसार कर्मचारी बोनस व्यवस्था गर्ने नीति रहेको छ |",
+   "numbers_seen": [
+    "2030"
+   ],
+   "page_mean_conf": 89.375,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d7224401e1e47cdd",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "b3ee020dc2146321a4af8611ccc5de3d9156b295c77cc1c9fdea6a0f9c427075",
+   "page": 11,
+   "line": 8,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "कम्पनीले बोनस ऐन, -.२०३० अनुसार कर्मचारीलाई वितरण गर्नुपर्ने बोनसको, प्रावधान विगतका आर्थिक वर्षहरू",
+   "numbers_seen": [
+    "2030"
+   ],
+   "page_mean_conf": 89.375,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d7224401e1e47cdd",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "b3ee020dc2146321a4af8611ccc5de3d9156b295c77cc1c9fdea6a0f9c427075",
+   "page": 11,
+   "line": 9,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "-२०७३/७४, २०७४/७५, र २०७१/७६ मा गरेको छ | तर यी वर्षहरूको बोनस हालसम्म वितरण भएको छैन | यस",
+   "numbers_seen": [
+    "2073",
+    "74,",
+    "2074",
+    "75,",
+    "2071",
+    "76"
+   ],
+   "page_mean_conf": 89.375,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d7224401e1e47cdd",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "b3ee020dc2146321a4af8611ccc5de3d9156b295c77cc1c9fdea6a0f9c427075",
+   "page": 11,
+   "line": 10,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "आर्थिक वर्ष २०७६/७७ अन्त्यसम्म जम्मा वितरण नभएको बोनस रकम रु २४,/४२४५,१६०।०० रहेको छ र यस २०७६/७७",
+   "numbers_seen": [
+    "2076",
+    "77",
+    "24,",
+    "4245,160।00",
+    "2076",
+    "77"
+   ],
+   "page_mean_conf": 89.375,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d7224401e1e47cdd",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "b3ee020dc2146321a4af8611ccc5de3d9156b295c77cc1c9fdea6a0f9c427075",
+   "page": 11,
+   "line": 11,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "आर्थिक वर्षको बोनसको प्रावधान रु ९,६६८,७४९।०० रहेको छ |",
+   "numbers_seen": [
+    "9,668,749।00"
+   ],
+   "page_mean_conf": 89.375,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d7224401e1e47cdd",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "b3ee020dc2146321a4af8611ccc5de3d9156b295c77cc1c9fdea6a0f9c427075",
+   "page": 11,
+   "line": 12,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "व्यवस्थापनले बोनस ऐन, २०३० तथा श्रम सम्बन्धी लागू कानूनहरूको पालना गर्दै उक्त बाँकी बोनस यथाशिघ्र",
+   "numbers_seen": [
+    "2030"
+   ],
+   "page_mean_conf": 89.375,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d7224401e1e47cdd",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "b3ee020dc2146321a4af8611ccc5de3d9156b295c77cc1c9fdea6a0f9c427075",
+   "page": 12,
+   "line": 13,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "६. बोनस शेयर :",
+   "numbers_seen": [
+    "6."
+   ],
+   "page_mean_conf": 87.69,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d7224401e1e47cdd",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "b3ee020dc2146321a4af8611ccc5de3d9156b295c77cc1c9fdea6a0f9c427075",
+   "page": 12,
+   "line": 21,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "व. लाभांश :",
+   "numbers_seen": [],
+   "page_mean_conf": 87.69,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d7224401e1e47cdd",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "b3ee020dc2146321a4af8611ccc5de3d9156b295c77cc1c9fdea6a0f9c427075",
+   "page": 12,
+   "line": 22,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "सम्मानित सर्वोच्च अदालतको मिति २०।८।२०६८ को अन्तरिम आदेश पश्चात लाभांश घोषणा गरि वितरण गर्ने कार्य",
+   "numbers_seen": [
+    "20।8।2068"
+   ],
+   "page_mean_conf": 87.69,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d7224401e1e47cdd",
+   "symbol": "BBC",
+   "document_class": "annual_report",
+   "payload_sha256": "b3ee020dc2146321a4af8611ccc5de3d9156b295c77cc1c9fdea6a0f9c427075",
+   "page": 15,
+   "line": 17,
+   "kinds": [
+    "trading_suspension"
+   ],
+   "raw_text": "TET दायर गरेको कारण निजहरु हाल सञ्चालकको पदबाट निलम्बनमा रहेको हुँदा बाँकी रहेका सञ्चालकहरुले कम्पनीको",
+   "numbers_seen": [],
+   "page_mean_conf": 87.083,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d7a7afd62e585643",
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "f8d2e584ee7e6741fd51722727ddde6548c4abfa68f9586a50be91e1fdeaade4",
+   "page": 2,
+   "line": 39,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "Provisions 0,428113.92 5.478 113,57] | Bonus share issued 238,173,768.00) 770;",
+   "numbers_seen": [
+    "0,428113.92",
+    "5.478",
+    "113,57",
+    "238,173,768.00",
+    "770"
+   ],
+   "page_mean_conf": 78.717,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d7a7afd62e585643",
+   "symbol": "CBBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "f8d2e584ee7e6741fd51722727ddde6548c4abfa68f9586a50be91e1fdeaade4",
+   "page": 2,
+   "line": 40,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Deferred Tax ables Cash Dividend Paid 208,402,047.00] 285,540,200,00",
+   "numbers_seen": [
+    "208,402,047.00",
+    "285,540,200,00"
+   ],
+   "page_mean_conf": 78.717,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d85b8710db560dce",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "10cb4dab4b7a9b5ac0d5b2a3512283131f0f9e19548cf669369940eb3e617bca",
+   "page": 1,
+   "line": 96,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Tavestment in Associates S901.12590]  5.90037590| 590037590 कारण क्षतिग्रस्त संरचनाको पुनर्निर्माण, आगामी दिनमा घोषणा गरिने लाभांश दायित्व, र चालू वित्तीय",
+   "numbers_seen": [
+    "901.12590",
+    "5.90037590",
+    "590037590"
+   ],
+   "page_mean_conf": 85.42,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d85b8710db560dce",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "10cb4dab4b7a9b5ac0d5b2a3512283131f0f9e19548cf669369940eb3e617bca",
+   "page": 1,
+   "line": 121,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Provisions for employee benefits 48,469.68 21,854.85 27,376.24 कम्पनीको चुक्ता पुँजीको ४ प्रतिशत नगद लाभांश तथा मुनाफा oid ll ८ प्रतिशत",
+   "numbers_seen": [
+    "48,469.68",
+    "21,854.85",
+    "27,376.24",
+    "4",
+    "8"
+   ],
+   "page_mean_conf": 85.42,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d85b8710db560dce",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "10cb4dab4b7a9b5ac0d5b2a3512283131f0f9e19548cf669369940eb3e617bca",
+   "page": 1,
+   "line": 221,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "न सेयरधनीहरुलाई उचित प्रतिफल (लाभांश) वितरण गर्ने कार्यमा । छै विश्वसनीयता र कागुनी srt aS Rm WET lug",
+   "numbers_seen": [],
+   "page_mean_conf": 85.42,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d9ea8dcf39694d78",
+   "symbol": "HBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "2d65ef45ce20a722b44c94e7ba0610d8af7ab4fc4cb8e04c91b85ba7afb5c0a8",
+   "page": 1,
+   "line": 107,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "Due to Nepal Rastra Bank I EE Bonus Shares Issued I",
+   "numbers_seen": [],
+   "page_mean_conf": 84.871,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d9ea8dcf39694d78",
+   "symbol": "HBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "2d65ef45ce20a722b44c94e7ba0610d8af7ab4fc4cb8e04c91b85ba7afb5c0a8",
+   "page": 1,
+   "line": 108,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Derivative financial instruments 56,305,088 60,382,578 56,305,088 60,382,578 Cash Dividend Paid I",
+   "numbers_seen": [
+    "56,305,088",
+    "60,382,578",
+    "56,305,088",
+    "60,382,578"
+   ],
+   "page_mean_conf": 84.871,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d9ea8dcf39694d78",
+   "symbol": "HBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "2d65ef45ce20a722b44c94e7ba0610d8af7ab4fc4cb8e04c91b85ba7afb5c0a8",
+   "page": 1,
+   "line": 123,
+   "kinds": [
+    "trading_suspension"
+   ],
+   "raw_text": "Retained Earnings (5,371,508,311) (4,776,176,441) (7,546,487,427) (6,993,002,427) 6. Accured Interest for the quarter on non performing loans (Stage 3 loans) has been suspended in line with guidelines issued by NRB.",
+   "numbers_seen": [
+    "5,371,508,311",
+    "4,776,176,441",
+    "7,546,487,427",
+    "6,993,002,427",
+    "6.",
+    "3"
+   ],
+   "page_mean_conf": 84.871,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-d9ea8dcf39694d78",
+   "symbol": "HBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "2d65ef45ce20a722b44c94e7ba0610d8af7ab4fc4cb8e04c91b85ba7afb5c0a8",
+   "page": 1,
+   "line": 133,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "Habib Bank Ltd. is a foreign investment partner of the bank holding 12.93% of share capital (20% prior to acquisition of Civil",
+   "numbers_seen": [
+    "12.93",
+    "20"
+   ],
+   "page_mean_conf": 84.871,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-e419a18100cfbc8f",
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "e0b1c6fca8cc40660090f6ff30591ce128270be82f83c8d14b775a471401285b",
+   "page": 1,
+   "line": 91,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Loan and advances to B/Fls | [CashDividend Paid",
+   "numbers_seen": [],
+   "page_mean_conf": 77.056,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-e5de4ebbcc94b39f",
+   "symbol": "GBIME",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "dab0eaca9fa0ee6ae8ea7ba214e94f76e594efbd9cfa415283e38c8bf80e7898",
+   "page": 4,
+   "line": 5,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "Transfer from Merger 452,567",
+   "numbers_seen": [
+    "452,567"
+   ],
+   "page_mean_conf": 92.888,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-e5de4ebbcc94b39f",
+   "symbol": "GBIME",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "dab0eaca9fa0ee6ae8ea7ba214e94f76e594efbd9cfa415283e38c8bf80e7898",
+   "page": 4,
+   "line": 18,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "1. Cash Dividend Paid (2,522,350)",
+   "numbers_seen": [
+    "1.",
+    "2,522,350"
+   ],
+   "page_mean_conf": 92.888,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-e5de4ebbcc94b39f",
+   "symbol": "GBIME",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "dab0eaca9fa0ee6ae8ea7ba214e94f76e594efbd9cfa415283e38c8bf80e7898",
+   "page": 4,
+   "line": 19,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "2. Bonus Shares Issued (713,873)",
+   "numbers_seen": [
+    "2.",
+    "713,873"
+   ],
+   "page_mean_conf": 92.888,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-e5de4ebbcc94b39f",
+   "symbol": "GBIME",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "dab0eaca9fa0ee6ae8ea7ba214e94f76e594efbd9cfa415283e38c8bf80e7898",
+   "page": 5,
+   "line": 93,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "का रणनीति “लक्ष्य २०२४” अनुरुप कार्य भईरहेको र सो कार्यलाई अझ विस्तृत रुपमा अघि बढाउँदै लैजानका लागि हालै मात्र सम्पन्न मर्जर पश्चात बैंकको व्यापार तथा ह",
+   "numbers_seen": [
+    "2024"
+   ],
+   "page_mean_conf": 83.842,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-e5de4ebbcc94b39f",
+   "symbol": "GBIME",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "dab0eaca9fa0ee6ae8ea7ba214e94f76e594efbd9cfa415283e38c8bf80e7898",
+   "page": 6,
+   "line": 51,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "« हालै सम्पन्न बैंकको विग मर्जरका कारण बैंकको जनशक्ति, व्यवसाय तथा संजालमा भएको आकस्मिक वृद्धि संगसगै सञ्चालन जोखिम र व्यवस्थापन खर्चमा मितव्ययीता अपनाउनु ।",
+   "numbers_seen": [],
+   "page_mean_conf": 87.574,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-e5de4ebbcc94b39f",
+   "symbol": "GBIME",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "dab0eaca9fa0ee6ae8ea7ba214e94f76e594efbd9cfa415283e38c8bf80e7898",
+   "page": 6,
+   "line": 64,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "० हातै बैंकिङ्ग क्षेत्रमा भएका ठुला मर्जरका कारण बैंकिङ्ग व्यवसायमा आउने विभिन्न चुनौती हरु ।",
+   "numbers_seen": [
+    "0"
+   ],
+   "page_mean_conf": 87.574,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-e622cb24d4da686d",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "b81046112348eb0a57f6819127479114001291b19fbee32df621046a1448aa63",
+   "page": 3,
+   "line": 56,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "will have impact on dividend income of the Company till for the period supported by the dividend income from other angoing projects.",
+   "numbers_seen": [],
+   "page_mean_conf": 93.112,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-e622cb24d4da686d",
+   "symbol": "BPCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "b81046112348eb0a57f6819127479114001291b19fbee32df621046a1448aa63",
+   "page": 4,
+   "line": 20,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "« Land acquisition and compensation challenges for ongoing projects;",
+   "numbers_seen": [],
+   "page_mean_conf": 90.237,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-e90450712d6d0a8e",
+   "symbol": "EBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "1d9fdd913c9fe35499201f3937e87c075fee593ea13a36ae2f01ea5c601c167d",
+   "page": 7,
+   "line": 42,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "Bonus Shares Issued (776,682) (1,176,790)",
+   "numbers_seen": [
+    "776,682",
+    "1,176,790"
+   ],
+   "page_mean_conf": 89.283,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-e90450712d6d0a8e",
+   "symbol": "EBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "1d9fdd913c9fe35499201f3937e87c075fee593ea13a36ae2f01ea5c601c167d",
+   "page": 7,
+   "line": 43,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Cash Dividend Paid _ (1.812257) (650,765)",
+   "numbers_seen": [
+    "1.812257",
+    "650,765"
+   ],
+   "page_mean_conf": 89.283,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-e9fd004aa1835733",
+   "symbol": "HBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "1c251e86b10b2abfea267497dbefda7e0beeac5cd5d4be62bfe34a4697206d9a",
+   "page": 1,
+   "line": 107,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "Due to Nepal Rastra Bank I र र Bonus Shares Issued rr]",
+   "numbers_seen": [],
+   "page_mean_conf": 85.072,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-e9fd004aa1835733",
+   "symbol": "HBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "1c251e86b10b2abfea267497dbefda7e0beeac5cd5d4be62bfe34a4697206d9a",
+   "page": 1,
+   "line": 108,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Derivative financial instruments 14,094,425 13,851,829 14,094,425 13,851,829] |Cash Dividend Paid या",
+   "numbers_seen": [
+    "14,094,425",
+    "13,851,829",
+    "14,094,425",
+    "13,851,829"
+   ],
+   "page_mean_conf": 85.072,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-e9fd004aa1835733",
+   "symbol": "HBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "1c251e86b10b2abfea267497dbefda7e0beeac5cd5d4be62bfe34a4697206d9a",
+   "page": 1,
+   "line": 124,
+   "kinds": [
+    "trading_suspension"
+   ],
+   "raw_text": "Reserves 122.850.877.480 22.423.289473 122.835.904.059 22.407.091.450| 6. Accured Interest for the quarter on non performing loans has been suspended using the best possible estimate.",
+   "numbers_seen": [
+    "122.850.877.480",
+    "22.423.289473",
+    "122.835.904.059",
+    "22.407.091.450",
+    "6."
+   ],
+   "page_mean_conf": 85.072,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-e9fd004aa1835733",
+   "symbol": "HBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "1c251e86b10b2abfea267497dbefda7e0beeac5cd5d4be62bfe34a4697206d9a",
+   "page": 1,
+   "line": 136,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "Habib Bank Ltd. is now a foreign investment partner of the bank holding 12.93% of share capital (20% prior to acquisition",
+   "numbers_seen": [
+    "12.93",
+    "20"
+   ],
+   "page_mean_conf": 85.072,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-ef132cd1e8f74319",
+   "symbol": "CIT",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "7d78f65d6a6088d450c01cf9441ab920059aef0fd4109ccb8e1069f619cc5acc",
+   "page": 1,
+   "line": 95,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Se EEE : आम्दानी तथा नगद लाभांश रहेको छ | कोषले बन्दमुखी सामुहिक कोष",
+   "numbers_seen": [],
+   "page_mean_conf": 80.949,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-efe555abb95d201b",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "358866fa043941219ff2c5099f2b95f57cb9d0285cc9acce6497f7d7c0a33b30",
+   "page": 1,
+   "line": 64,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Inventory 163,640.50 159,441.73 158,914.33 64% नगद लाभांश रकम मध्ये DE अंश भुक्तानी नमैसकेकोले अल्पकालिन दायित्व (Short-term Liabilities)",
+   "numbers_seen": [
+    "163,640.50",
+    "159,441.73",
+    "158,914.33",
+    "64"
+   ],
+   "page_mean_conf": 85.545,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-f4467c63eeb65b25",
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "95aaedda6b45cc6d13c93fda14271acf61754724cdb3122cb5cdca81fc5725b3",
+   "page": 2,
+   "line": 89,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "“fotal Equity Attributable to equity holders I ey SR AR 521,086,099 आ.व. को चौथो चैमासिकमा ५ वटा शाखाहरुलाई एक आपसमा मर्जर गरी १३५ बटा शाखाहरुबाट बित्तीय",
+   "numbers_seen": [
+    "521,086,099",
+    "5",
+    "135"
+   ],
+   "page_mean_conf": 74.107,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-f5b6170e971531b7",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "a201dc6c3f73245e04f0942c07027f8b1cda9142590f3006fa1f00563c58ee30",
+   "page": 1,
+   "line": 56,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Ce Work Fat ress 283,019.59 284,391.22 264,521.29 % ले न्यून हुन गएको छ । हालको नगद मौज्दातलाई लाभांश दिन, नयाँ आयोजनाको",
+   "numbers_seen": [
+    "283,019.59",
+    "284,391.22",
+    "264,521.29"
+   ],
+   "page_mean_conf": 84.567,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-f5b6170e971531b7",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "a201dc6c3f73245e04f0942c07027f8b1cda9142590f3006fa1f00563c58ee30",
+   "page": 1,
+   "line": 59,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "TTS — ETE ET छ SED ETT वार्षिक साधारण सभाले पारित गरे बमोजिमको ४% नगद लाभांश रकम FOE नमैसके",
+   "numbers_seen": [
+    "4"
+   ],
+   "page_mean_conf": 84.567,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-f5b6170e971531b7",
+   "symbol": "CHCL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "a201dc6c3f73245e04f0942c07027f8b1cda9142590f3006fa1f00563c58ee30",
+   "page": 1,
+   "line": 77,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Deferred ta Lisliities Jor.20097 127080 ilo i030 सेयरधनीहरुले पाउने गरी कम्पनीको चुक्ता पुँजीको ४ प्रतिशत नगद लाभांश तथा मुनाफा",
+   "numbers_seen": [
+    "20097",
+    "127080",
+    "030",
+    "4"
+   ],
+   "page_mean_conf": 84.567,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-f7519fddbb0479ec",
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "efbd08eaf0663e52d5207bda7157f493a3fbf16ce46dd413bcefdddfc32a8629",
+   "page": 2,
+   "line": 109,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "आ.ब.२०८०।०८१ को चौथो वैमासमा ५ वटा शाखाहरुलाई एक आपसमा मर्जर गरी १३१ बटा शाखाहरुबाट वित्तीय सेवा प्रदान",
+   "numbers_seen": [
+    "2080।081",
+    "5",
+    "131"
+   ],
+   "page_mean_conf": 78.096,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-fd43f4a4079b7351",
+   "symbol": "EBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "48dedd4808250677a81f723d51135766acef49e45f247855b94a1b7c750e5008",
+   "page": 3,
+   "line": 45,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "Bonus Shares Issued (776,682) (1,176,790)",
+   "numbers_seen": [
+    "776,682",
+    "1,176,790"
+   ],
+   "page_mean_conf": 88.518,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-fd43f4a4079b7351",
+   "symbol": "EBL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "48dedd4808250677a81f723d51135766acef49e45f247855b94a1b7c750e5008",
+   "page": 3,
+   "line": 46,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "Cash Dividend Paid _ (1,812.27) _ (650,765)",
+   "numbers_seen": [
+    "1,812.27",
+    "650,765"
+   ],
+   "page_mean_conf": 88.518,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-ff79fce38c7d7acd",
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "29b27bcfa7333a3abe109e5358153c2755a1157e5e75249e9e308b5755b5108a",
+   "page": 2,
+   "line": 82,
+   "kinds": [
+    "bonus_issue"
+   ],
+   "raw_text": "Derivative financial instruments 3 -| [Bonus shares issued",
+   "numbers_seen": [
+    "3"
+   ],
+   "page_mean_conf": 82.279,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-ff79fce38c7d7acd",
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "29b27bcfa7333a3abe109e5358153c2755a1157e5e75249e9e308b5755b5108a",
+   "page": 2,
+   "line": 83,
+   "kinds": [
+    "dividend"
+   ],
+   "raw_text": "|Other tradingassets 2 - [Cash Dividend Paid",
+   "numbers_seen": [
+    "2"
+   ],
+   "page_mean_conf": 82.279,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-ff79fce38c7d7acd",
+   "symbol": "ACLBSL",
+   "document_class": "quarterly_statement",
+   "payload_sha256": "29b27bcfa7333a3abe109e5358153c2755a1157e5e75249e9e308b5755b5108a",
+   "page": 2,
+   "line": 148,
+   "kinds": [
+    "merger_acquisition"
+   ],
+   "raw_text": "तैमासिकमा ५ वटा शाखाहरुलाई एक आपसमा मर्जर गरी १३४५ बटा शाखाहरुबाट वित्तीय सेवा प्रदान गर्दै आएको छ",
+   "numbers_seen": [
+    "5",
+    "1345"
+   ],
+   "page_mean_conf": 82.279,
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  }
+ ]
+}
