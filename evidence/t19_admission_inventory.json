@@ -2,13 +2,17 @@
  "task": "T05_admission_inventory",
  "generated": "2026-12-02",
  "inventories": {
-  "REVIEW_READY": 68683,
-  "INCOMPLETE_EVIDENCE": 2203
+  "REVIEW_READY": 67434,
+  "INCOMPLETE_EVIDENCE": 3444,
+  "RESTRICTED_CHRONOLOGY": 3
  },
  "decision_counts": {
-  "VERIFIED_OC": 68683,
-  "RESTRICTED_OC_MISMATCH": 2172,
-  "RESTRICTED_NO_REFERENCE": 31
+  "VERIFIED_OC": 67434,
+  "RESTRICTED_OC_MISMATCH": 2148,
+  "RESTRICTED_NO_REFERENCE": 30,
+  "RESTRICTED_IDENTITY_UNRESOLVED": 500,
+  "RESTRICTED_PARTIAL_COVERAGE": 766,
+  "RESTRICTED_PAIR_INTEGRITY": 3
  },
  "samples": {
   "REVIEW_READY": [
@@ -74,14 +78,34 @@
     "source": "hf",
     "decision": "RESTRICTED_OC_MISMATCH"
    }
+  ],
+  "RESTRICTED_CHRONOLOGY": [
+   {
+    "date": "2025-12-01",
+    "symbol": "__PAIR__",
+    "source": "hf",
+    "decision": "RESTRICTED_PAIR_INTEGRITY"
+   },
+   {
+    "date": "2025-12-02",
+    "symbol": "__PAIR__",
+    "source": "hf",
+    "decision": "RESTRICTED_PAIR_INTEGRITY"
+   },
+   {
+    "date": "2025-12-03",
+    "symbol": "__PAIR__",
+    "source": "hf",
+    "decision": "RESTRICTED_PAIR_INTEGRITY"
+   }
   ]
  },
  "t17_candle_files": 207,
  "artifact_hashes": {
-  "ledger": "0a8c3937122f70306e70d9638f9ce0b7a0b3184f7f0a635c1f4d6d61f7e500f7",
-  "t17_manifest": "18124d5a38a6d0ce78142c0c780e6130690ca8a787f648ba502459d301162eef"
+  "ledger": "59ff0dce7a86f758a4bbe3b69d68b3fc369174800a6affe5a5261e0532cbe6c2",
+  "t17_manifest": "b0325fea18201ae3f1fd4e60972b65ed2fe70c592159bfae4bd6e57e8e0632be"
  },
- "agent8_canonical": "INTEGRATION_PASS(rejection path) \u2014 canonical_release.py build @298479f1 (PR#45 head 3167343cdc) executed: forged/empty admission -> ok:false with admission_kind_mismatch/approval_request_mismatch/request_artifact_missing; no release built (admitted_records=0)",
+ "agent8_canonical": "PARTIAL \u2014 PR#45 head 3167343cdc; canonical release engine not executed against T13/T17 partitions in this run",
  "restrictions": "REVIEW_READY != admitted; all classes remain research evidence pending independent acceptance",
  "admitted_records": 0
 }

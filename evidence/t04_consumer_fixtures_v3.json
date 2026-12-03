@@ -7,8 +7,8 @@
  ],
  "fixtures": [
   {
-   "producer_sha": "3f5e1b2a398836ffc497105650ae9f97d256b768",
-   "consumer_sha": "3f5e1b2a398836ffc497105650ae9f97d256b768",
+   "producer_sha": "a1526f4bf26e8e76d8025c381345ecff6878457a",
+   "consumer_sha": "a1526f4bf26e8e76d8025c381345ecff6878457a",
    "consumer": "t14_consumer_fixtures_v3",
    "date": "2026-08-26",
    "symbol": "NABIL",
@@ -88,15 +88,15 @@
     ],
     "note": "interval OHLC does not prove intra-interval transaction sequence; no order-book depth inferred"
    },
-   "ledger_sha256": "0a8c3937122f70306e70d9638f9ce0b7a0b3184f7f0a635c1f4d6d61f7e500f7",
-   "producer_module_sha256": "1a40bfa25acef9efc010baf6af24610e30fbd9d53cfb9f8714d3fb3f5abac74f",
+   "ledger_sha256": "59ff0dce7a86f758a4bbe3b69d68b3fc369174800a6affe5a5261e0532cbe6c2",
+   "producer_module_sha256": "a236454efffd3fe37508d0dc083707ecab09759e497f2b13f3881dd34a00e6d2",
    "consumer_module_sha256": "dc7c37387d07e37a7c1a6d2e5170e99b1c848d279979bf6d9344de3dbd37ad66",
-   "candle_file_sha256": "7c94b89cf490d62ac21bdfc337d1479257640497b3a2a2d19a1d2f9070c4a8d7",
+   "candle_file_sha256": "39b6a3c48341e321340785002e5356c1a257f710805b0f87488f78a0f8d7338e",
    "verdict": "PASS_WITH_RESTRICTIONS"
   },
   {
-   "producer_sha": "3f5e1b2a398836ffc497105650ae9f97d256b768",
-   "consumer_sha": "3f5e1b2a398836ffc497105650ae9f97d256b768",
+   "producer_sha": "a1526f4bf26e8e76d8025c381345ecff6878457a",
+   "consumer_sha": "a1526f4bf26e8e76d8025c381345ecff6878457a",
    "consumer": "t14_consumer_fixtures_v3",
    "date": "2026-06-26",
    "symbol": "NABIL",
@@ -180,15 +180,15 @@
     ],
     "note": "interval OHLC does not prove intra-interval transaction sequence; no order-book depth inferred"
    },
-   "ledger_sha256": "0a8c3937122f70306e70d9638f9ce0b7a0b3184f7f0a635c1f4d6d61f7e500f7",
-   "producer_module_sha256": "1a40bfa25acef9efc010baf6af24610e30fbd9d53cfb9f8714d3fb3f5abac74f",
+   "ledger_sha256": "59ff0dce7a86f758a4bbe3b69d68b3fc369174800a6affe5a5261e0532cbe6c2",
+   "producer_module_sha256": "a236454efffd3fe37508d0dc083707ecab09759e497f2b13f3881dd34a00e6d2",
    "consumer_module_sha256": "dc7c37387d07e37a7c1a6d2e5170e99b1c848d279979bf6d9344de3dbd37ad66",
-   "candle_file_sha256": "73452fd090fb0498f757c0685598dbb878c71bbaf65ffc04ec7b375192bce09f",
+   "candle_file_sha256": "2ba0dd457ff562837bce2d4d3c5c0ac2d3db5c4722291c39988a1b820574c0db",
    "verdict": "PASS_WITH_RESTRICTIONS"
   },
   {
-   "producer_sha": "3f5e1b2a398836ffc497105650ae9f97d256b768",
-   "consumer_sha": "3f5e1b2a398836ffc497105650ae9f97d256b768",
+   "producer_sha": "a1526f4bf26e8e76d8025c381345ecff6878457a",
+   "consumer_sha": "a1526f4bf26e8e76d8025c381345ecff6878457a",
    "consumer": "t14_consumer_fixtures_v3",
    "date": "2026-08-26",
    "symbol": "ADBL",
@@ -282,15 +282,15 @@
     ],
     "note": "interval OHLC does not prove intra-interval transaction sequence; no order-book depth inferred"
    },
-   "ledger_sha256": "0a8c3937122f70306e70d9638f9ce0b7a0b3184f7f0a635c1f4d6d61f7e500f7",
-   "producer_module_sha256": "1a40bfa25acef9efc010baf6af24610e30fbd9d53cfb9f8714d3fb3f5abac74f",
+   "ledger_sha256": "59ff0dce7a86f758a4bbe3b69d68b3fc369174800a6affe5a5261e0532cbe6c2",
+   "producer_module_sha256": "a236454efffd3fe37508d0dc083707ecab09759e497f2b13f3881dd34a00e6d2",
    "consumer_module_sha256": "dc7c37387d07e37a7c1a6d2e5170e99b1c848d279979bf6d9344de3dbd37ad66",
-   "candle_file_sha256": "7c94b89cf490d62ac21bdfc337d1479257640497b3a2a2d19a1d2f9070c4a8d7",
+   "candle_file_sha256": "39b6a3c48341e321340785002e5356c1a257f710805b0f87488f78a0f8d7338e",
    "verdict": "PASS_WITH_RESTRICTIONS"
   },
   {
-   "producer_sha": "3f5e1b2a398836ffc497105650ae9f97d256b768",
-   "consumer_sha": "3f5e1b2a398836ffc497105650ae9f97d256b768",
+   "producer_sha": "a1526f4bf26e8e76d8025c381345ecff6878457a",
+   "consumer_sha": "a1526f4bf26e8e76d8025c381345ecff6878457a",
    "consumer": "t14_consumer_fixtures_v3",
    "date": "2026-06-26",
    "symbol": "ADBL",
@@ -396,10 +396,10 @@
     ],
     "note": "interval OHLC does not prove intra-interval transaction sequence; no order-book depth inferred"
    },
-   "ledger_sha256": "0a8c3937122f70306e70d9638f9ce0b7a0b3184f7f0a635c1f4d6d61f7e500f7",
-   "producer_module_sha256": "1a40bfa25acef9efc010baf6af24610e30fbd9d53cfb9f8714d3fb3f5abac74f",
+   "ledger_sha256": "59ff0dce7a86f758a4bbe3b69d68b3fc369174800a6affe5a5261e0532cbe6c2",
+   "producer_module_sha256": "a236454efffd3fe37508d0dc083707ecab09759e497f2b13f3881dd34a00e6d2",
    "consumer_module_sha256": "dc7c37387d07e37a7c1a6d2e5170e99b1c848d279979bf6d9344de3dbd37ad66",
-   "candle_file_sha256": "73452fd090fb0498f757c0685598dbb878c71bbaf65ffc04ec7b375192bce09f",
+   "candle_file_sha256": "2ba0dd457ff562837bce2d4d3c5c0ac2d3db5c4722291c39988a1b820574c0db",
    "verdict": "PASS_WITH_RESTRICTIONS"
   }
  ],

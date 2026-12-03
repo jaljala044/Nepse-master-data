@@ -2,146 +2,14 @@
  "task": "T23_intraday_scanner_eval",
  "consumer": "t14_consumer_fixtures_v3 + t23 T+2 derivation",
  "consumer_module_sha256": "dc7c37387d07e37a7c1a6d2e5170e99b1c848d279979bf6d9344de3dbd37ad66",
- "producer_module_sha256": "1a40bfa25acef9efc010baf6af24610e30fbd9d53cfb9f8714d3fb3f5abac74f",
+ "producer_module_sha256": "a236454efffd3fe37508d0dc083707ecab09759e497f2b13f3881dd34a00e6d2",
  "evaluations": [
   {
    "date": "2025-12-01",
    "symbol": "NABIL",
    "source": "hf",
-   "intervals": {
-    "5m": {
-     "interval": "5m",
-     "status": "OK",
-     "completed_intervals": 43,
-     "bos_choch": [
-      [
-       "CHoCH_BULL",
-       890
-      ]
-     ],
-     "fvg_count": 7,
-     "sweeps": [],
-     "volume_confirmation": 1,
-     "ambiguous_intervals": 14,
-     "sequencing_restricted": [
-      "liquidity_sweeps"
-     ],
-     "t2_setup": {
-      "last_close": "512.00",
-      "inferred_resistance": "512.50",
-      "inferred_support": "510.50",
-      "fvg_zones": [
-       {
-        "type": "FVG_BULL",
-        "zone_low": "512.00",
-        "zone_high": "513.00",
-        "at_bucket": "720"
-       },
-       {
-        "type": "FVG_BULL",
-        "zone_low": "511.00",
-        "zone_high": "513.00",
-        "at_bucket": "835"
-       },
-       {
-        "type": "FVG_BEAR",
-        "zone_low": "511.30",
-        "zone_high": "512.00",
-        "at_bucket": "870"
-       }
-      ],
-      "t2_entry_zone": {
-       "type": "RANGE_RETEST",
-       "low": "510.50",
-       "high": "512.50"
-      },
-      "t2_invalidation": "510.50"
-     },
-     "buy_eligibility": "BLOCKED_SEQUENCING_RESTRICTED"
-    },
-    "15m": {
-     "interval": "15m",
-     "status": "OK",
-     "completed_intervals": 16,
-     "bos_choch": [],
-     "fvg_count": 1,
-     "sweeps": [],
-     "volume_confirmation": "UNAVAILABLE",
-     "ambiguous_intervals": 12,
-     "sequencing_restricted": [
-      "liquidity_sweeps"
-     ],
-     "t2_setup": {
-      "last_close": "512.00",
-      "inferred_resistance": "515.00",
-      "inferred_support": "510.00",
-      "fvg_zones": [
-       {
-        "type": "FVG_BEAR",
-        "zone_low": "515.00",
-        "zone_high": "516.00",
-        "at_bucket": "690"
-       }
-      ],
-      "t2_entry_zone": {
-       "type": "RANGE_RETEST",
-       "low": "510.00",
-       "high": "515.00"
-      },
-      "t2_invalidation": "510.00"
-     },
-     "buy_eligibility": "BLOCKED_SEQUENCING_RESTRICTED"
-    },
-    "30m": {
-     "interval": "30m",
-     "status": "OK",
-     "completed_intervals": 8,
-     "bos_choch": [],
-     "fvg_count": 0,
-     "sweeps": [],
-     "volume_confirmation": "UNAVAILABLE",
-     "ambiguous_intervals": 7,
-     "sequencing_restricted": [
-      "liquidity_sweeps"
-     ],
-     "t2_setup": {
-      "last_close": "512.00",
-      "inferred_resistance": "520.00",
-      "inferred_support": null,
-      "fvg_zones": [],
-      "t2_entry_zone": null,
-      "t2_invalidation": null
-     },
-     "buy_eligibility": "BLOCKED_SEQUENCING_RESTRICTED"
-    },
-    "60m": {
-     "interval": "60m",
-     "status": "OK",
-     "completed_intervals": 4,
-     "bos_choch": [],
-     "fvg_count": 0,
-     "sweeps": [],
-     "volume_confirmation": "UNAVAILABLE",
-     "ambiguous_intervals": 4,
-     "sequencing_restricted": [
-      "liquidity_sweeps"
-     ],
-     "t2_setup": {
-      "last_close": "512.00",
-      "inferred_resistance": null,
-      "inferred_support": null,
-      "fvg_zones": [],
-      "t2_entry_zone": null,
-      "t2_invalidation": null
-     },
-     "buy_eligibility": "BLOCKED_SEQUENCING_RESTRICTED"
-    },
-    "SESSION": {
-     "interval": "SESSION",
-     "status": "REJECTED_INSUFFICIENT_COMPLETED_INTERVALS"
-    }
-   },
-   "verdict": "EVALUATED_RESEARCH_ONLY"
+   "intervals": {},
+   "verdict": "REJECTED_T13_RESTRICTED_PARTIAL_COVERAGE"
   },
   {
    "date": "2026-02-02",
@@ -746,168 +614,8 @@
    "date": "2025-12-01",
    "symbol": "ADBL",
    "source": "hf",
-   "intervals": {
-    "5m": {
-     "interval": "5m",
-     "status": "OK",
-     "completed_intervals": 45,
-     "bos_choch": [
-      [
-       "CHoCH_BULL",
-       750
-      ],
-      [
-       "BOS_BULL",
-       795
-      ],
-      [
-       "CHoCH_BEAR",
-       820
-      ],
-      [
-       "CHoCH_BULL",
-       885
-      ]
-     ],
-     "fvg_count": 11,
-     "sweeps": [
-      [
-       "SWEEP_LOW",
-       815
-      ],
-      [
-       "SWEEP_LOW",
-       880
-      ]
-     ],
-     "volume_confirmation": 1,
-     "ambiguous_intervals": 24,
-     "sequencing_restricted": [
-      "liquidity_sweeps"
-     ],
-     "t2_setup": {
-      "last_close": "303.90",
-      "inferred_resistance": "303.00",
-      "inferred_support": "296.00",
-      "fvg_zones": [
-       {
-        "type": "FVG_BEAR",
-        "zone_low": "303.00",
-        "zone_high": "303.50",
-        "at_bucket": "800"
-       },
-       {
-        "type": "FVG_BEAR",
-        "zone_low": "301.10",
-        "zone_high": "301.40",
-        "at_bucket": "835"
-       },
-       {
-        "type": "FVG_BULL",
-        "zone_low": "303.00",
-        "zone_high": "303.60",
-        "at_bucket": "890"
-       }
-      ],
-      "t2_entry_zone": {
-       "type": "BREAKOUT_RETEST",
-       "low": "303.00",
-       "high": "303.90"
-      },
-      "t2_invalidation": "296.00"
-     },
-     "buy_eligibility": "BLOCKED_SEQUENCING_RESTRICTED"
-    },
-    "15m": {
-     "interval": "15m",
-     "status": "OK",
-     "completed_intervals": 16,
-     "bos_choch": [
-      [
-       "CHoCH_BEAR",
-       825
-      ]
-     ],
-     "fvg_count": 0,
-     "sweeps": [],
-     "volume_confirmation": "UNAVAILABLE",
-     "ambiguous_intervals": 13,
-     "sequencing_restricted": [
-      "liquidity_sweeps"
-     ],
-     "t2_setup": {
-      "last_close": "303.90",
-      "inferred_resistance": "305.00",
-      "inferred_support": "301.60",
-      "fvg_zones": [],
-      "t2_entry_zone": {
-       "type": "RANGE_RETEST",
-       "low": "301.60",
-       "high": "305.00"
-      },
-      "t2_invalidation": "301.60"
-     },
-     "buy_eligibility": "BLOCKED_SEQUENCING_RESTRICTED"
-    },
-    "30m": {
-     "interval": "30m",
-     "status": "OK",
-     "completed_intervals": 8,
-     "bos_choch": [
-      [
-       "CHoCH_BEAR",
-       810
-      ]
-     ],
-     "fvg_count": 0,
-     "sweeps": [],
-     "volume_confirmation": "UNAVAILABLE",
-     "ambiguous_intervals": 8,
-     "sequencing_restricted": [
-      "liquidity_sweeps"
-     ],
-     "t2_setup": {
-      "last_close": "303.90",
-      "inferred_resistance": "305.00",
-      "inferred_support": "301.60",
-      "fvg_zones": [],
-      "t2_entry_zone": {
-       "type": "RANGE_RETEST",
-       "low": "301.60",
-       "high": "305.00"
-      },
-      "t2_invalidation": "301.60"
-     },
-     "buy_eligibility": "BLOCKED_SEQUENCING_RESTRICTED"
-    },
-    "60m": {
-     "interval": "60m",
-     "status": "OK",
-     "completed_intervals": 4,
-     "bos_choch": [],
-     "fvg_count": 0,
-     "sweeps": [],
-     "volume_confirmation": "UNAVAILABLE",
-     "ambiguous_intervals": 4,
-     "sequencing_restricted": [
-      "liquidity_sweeps"
-     ],
-     "t2_setup": {
-      "last_close": "303.90",
-      "inferred_resistance": null,
-      "inferred_support": null,
-      "fvg_zones": [],
-      "t2_entry_zone": null,
-      "t2_invalidation": null
-     },
-     "buy_eligibility": "BLOCKED_SEQUENCING_RESTRICTED"
-    },
-    "SESSION": {
-     "interval": "SESSION",
-     "status": "REJECTED_INSUFFICIENT_COMPLETED_INTERVALS"
-    }
-   },
-   "verdict": "EVALUATED_RESEARCH_ONLY"
+   "intervals": {},
+   "verdict": "REJECTED_T13_RESTRICTED_PARTIAL_COVERAGE"
   },
   {
    "date": "2026-02-02",
@@ -1521,9 +1229,9 @@
    "verdict": "EVALUATED_RESEARCH_ONLY"
   }
  ],
- "sessions_evaluated": 10,
- "interval_rows_blocked_by_sequencing": 38,
+ "sessions_evaluated": 8,
+ "interval_rows_blocked_by_sequencing": 30,
  "chart_only_caveat": "inferred S/R and FVG zones are chart-derived; no order-book depth is claimed or verified",
- "status": "INTEGRATION_PASS",
+ "status": "PARTIAL",
  "admitted_records": 0
 }
