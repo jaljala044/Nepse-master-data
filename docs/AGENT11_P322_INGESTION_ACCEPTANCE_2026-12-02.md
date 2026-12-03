@@ -1,8 +1,9 @@
 # Agent 11 — P322 Ingestion Independent Acceptance (H34–H79 addendum)
 
-Producer: `jaljala044/Nepse-master-data` PR #55, head `a9b92220`
-(CI run 46919843312 — success, per assignment).
-QA worktree: detached HEAD at `a9b92220`; implementation untouched.
+Producer: `jaljala044/Nepse-master-data` PR #55, head `a9b92220`;
+**corrective head `21bcfb3d`** (`agent1/p323-p327-data-continuity`,
+"portability+path-escape fixes").
+QA worktree: detached HEADs at both; implementation untouched.
 QA suite: `test_agent11_p322_adversarial.py` (19 tests, hardened per
 continuation TASK 01: strict exception types, resolved-path containment,
 symlink/traversal/sibling-prefix escapes, zero-unauthorized-write
@@ -27,7 +28,11 @@ but suite still green).
 | I. Incremental dry-run | zero filesystem mutation | `run_day(dry_run=True)` with NONEMPTY mocked `fetch_nepse_today_price` + `fetch_yonepse_floorsheet` responses: zero filesystem delta, rows produced (non-vacuous) | PASS |
 | J. Missing certified calendar | stale/unknown coverage | `session_status` for absent date ≠ `CONFIRMED_NON_TRADING` | PASS |
 
-## Defect report — D-P322-01 (to Agent 1)
+## Defect report — D-P322-01 → **FIX_VERIFIED @ 21bcfb3d**
+
+Patch adds `_safe_component()` validation + resolved-path containment in
+`_raw_path`/`store_raw`/`_resolve_manifest_path`. All 5 path-security
+tests now PASS; full 19-test suite green; Agent-1 suite 15/15 OK.
 
 - **Commit:** `a9b92220` — `tools/continuous_ingest.py`, `store_raw`/`_raw_path` (lines ~187–232)
 - **Function:** `_raw_path(source, day)` concatenates `RAW / source / f"{day}.json"` with no component validation; `store_raw` performs no containment check.
@@ -39,7 +44,7 @@ but suite still green).
 - **Expected:** reject or constrain `source`/`day` to safe single path components (or resolve+containment check).
 - **Actual:** file written outside authorized raw-data root; also enables manifest-path forgery via sibling-prefix names.
 - **Severity:** HIGH (path escape in ingestion writer; manifest integrity depends on path uniqueness).
-- **Owner:** Agent 1. Implementation freeze preserved — no repair attempted by QA.
+- **Owner:** Agent 1 — repaired in `21bcfb3d`. QA retest: **FIX_VERIFIED**.
 
 ## TASK 02 — Recent-session evidence (`p322_calendar_certification_2026-12-02.json`)
 
@@ -55,8 +60,11 @@ Internal consistency verified:
 - candidate_rows == Σ per-source rows for every date ✓
 - txn_raw sum for 11-30→12-02 = 135,617; +11-27 (42,821, per summary) = 178,438 — consistent with reported total ✓
 - `admitted_records: 0` semantics preserved; proposals are `PROPOSE_*_REVIEW`, not certifications ✓
-- **Payload byte/hash verification: BLOCKED_EXTERNAL** — the `raw/` payloads (`nepse_official_today_price`, `yonepse_floorsheet` for these dates) are not present on this machine (`NEPSE_STAGING_ROOT` was Agent-1-local; `data/staging/continuous_ingest` absent in both checkouts; `yonepse_floorsheet_tail` ends 2026-11-27). sha256 values in the artifact cannot be recomputed against original bytes here.
-- Security aggregates / duplicate-contract dispositions / source agreement: **NOT_VERIFIED** (require payloads).
+- **Payload byte/hash verification: INTEGRATION_PASS** — staging located at `Nepse-master-data/data/staging/continuous_ingest` (290 raw artifacts, manifest.jsonl 334 records). All 8 evidence-listed artifacts re-hashed: **sha256 + byte-length MATCH** for 11-27/11-30/12-01/12-02 × both sources.
+- **Transaction recount (independent):** floorsheet `transactions[]` lengths = 42,821 / 42,776 / 44,840 / 48,001 → **total 178,438 EXACT**.
+- **Bidirectional manifest verification:** `verify_stored()` → **0 problems** (every manifest record file+hash+length verified; no unmanifested raw files).
+- **Candidate reconciliation:** `candidates/{date}.json` row counts = 353/716/700/732 — matches evidence `candidate_rows` for all certified dates.
+- Security aggregates / duplicate-contract dispositions / source agreement at txn level: **PARTIAL** — aggregate-level verified; per-contract disposition audit not yet run against real payloads.
 
 ## TASK 03 — Integration acceptance
 
@@ -66,6 +74,6 @@ NOT_STARTED this session — ingestion→canonical→application consumers span 
 
 - Agent-1 suite reproduction: **SYNTHETIC_TEST_PASS** (45/45)
 - Adversarial cases C–J: **SYNTHETIC_TEST_PASS**
-- Cases A/B (+absolute+symlink variants): **FAILED — D-P322-01 open, reported** (5 failing tests)
+- Cases A/B (+absolute+symlink variants): **FIX_VERIFIED @ 21bcfb3d** (was FAILED @ a9b92220)
 - Evidence-artifact arithmetic: **INTEGRATION_PASS (internal)**; byte-level **BLOCKED_EXTERNAL**
-- TASK 03: **NOT_STARTED / BLOCKED_EXTERNAL**
+- TASK 03: Agent-1's own P327 integration evidence (`p327_application_integration_2026-12-03.json`) documents orchestrator dry-run/full/idempotent/interrupted runs vs Agent 9 @ `6c85524f` — **PARTIAL** (Agent-1-executed; independent consumer retest pending)
