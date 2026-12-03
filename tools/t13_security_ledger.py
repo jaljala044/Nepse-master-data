@@ -26,7 +26,7 @@ CLS=EV/"t05_chronology_classification_v2.csv"
 CAND=EV/"t05_oc_promotion_candidates.csv.gz"
 OUT=EV/"t13_security_eligibility_ledger.csv.gz"
 CKPT=EV/"t13_ledger_checkpoint.json"
-METHODOLOGY_VERSION="t13-strict-timestamp-2.3.0"
+METHODOLOGY_VERSION="t13-strict-timestamp-2.5.0"
 SRC_SHA={"hf":lambda d: sha(ROOT/"data/staging/hf_floorsheet"/f"{d}.csv.gz"),
          "yonepse_tail":lambda d: sha(ROOT/"data/staging/yonepse_floorsheet_tail"/f"{d}.json"),
          "mazinod13":lambda d: sha(ROOT/"data/staging/mazinod13_floorsheet"/f"{d}.csv")}
@@ -39,6 +39,26 @@ IDMAP={}
 for r in csv.DictReader(open(ROOT/"data/staging/nepsepy_2026-11-23/security_directory.csv",encoding="utf-8-sig")):
     IDMAP[r["id"]]=r["symbol"]
 SYM2ID={v:k for k,v in IDMAP.items()}
+
+# T01/R80-82: effective-dated identity fallback — official NEPSE listing
+# register (includes delisted instruments absent from active directory).
+LCMAP={}   # symbol -> {"id","instrument_type","status"}
+_lc=ROOT/"data/staging/nepsepy_2026-11-23/listed_companies.csv"
+if _lc.exists():
+    for r in csv.DictReader(open(_lc,encoding="utf-8-sig")):
+        sym=(r.get("symbol") or "").strip()
+        if sym: LCMAP[sym]={"id":(r.get("id") or "").strip(),
+            "instrument_type":(r.get("instrumentType") or "").strip(),
+            "status":(r.get("status") or "").strip()}
+
+def identity_for(sym):
+    """Return (security_id, instrument_type, identity_source)."""
+    if sym in SYM2ID:
+        return SYM2ID[sym],"Equity","security_directory"
+    e=LCMAP.get(sym)
+    if e and e["id"]:
+        return e["id"],e["instrument_type"] or "","listed_companies"
+    return "","","unresolved"
 
 def iso_to_hms(s):
     # "2026-11-04T10:46:00.00274" -> "10:46:00.00274"
@@ -113,7 +133,9 @@ def process_pair(date,source):
              "unique_contracts":str(len(u)),"benign_dups":str(b),
              "quarantined_groups":str(len(q)),"rounding_review":str(rounding),
              "timestamp_coverage":round(cov,4),
-             "security_id":SYM2ID.get(sym,""),
+             "security_id":identity_for(sym)[0],
+             "instrument_type":identity_for(sym)[1],
+             "identity_source":identity_for(sym)[2],
              "invalid_by_reason":json.dumps(dict(invalid.get(sym,{}))),
              "ref_open":"", "ref_close":"", "open":"", "close":"",
              "first_exec_price":"","last_exec_price":"",
@@ -151,7 +173,37 @@ def process_pair(date,source):
             # R80-R82: unresolved security identity cannot bind to canonical
             # security master -> restricted even when OC verifies
             rec["decision"]="RESTRICTED_IDENTITY_UNRESOLVED";rec["restrictions"]="no_security_master_mapping"
+        elif rec.get("instrument_type") and rec["instrument_type"]!="Equity":
+            # resolved non-equity instrument (mutual fund / NCD) — identity
+            # known via listed_companies but outside equity eligibility scope
+            rec["decision"]="RESTRICTED_NON_EQUITY_INSTRUMENT"
+            rec["restrictions"]=f"instrument_type:{rec['instrument_type']}"
         else: rec["decision"]="VERIFIED_OC"
+        out[sym]=rec
+    # T02/R-denominator: symbols whose EVERY record is invalid/quarantined
+    # still hold a candidate disposition — emit an explicit restricted row
+    # instead of silently dropping the observation.
+    for sym in sorted(set(total)-set(per)):
+        rec={"date":date,"symbol":sym,"source":source,
+             "txn_count_raw":str(total[sym]),"valid_tx":"0",
+             "unique_contracts":"0","benign_dups":"0",
+             "quarantined_groups":"0","rounding_review":"0",
+             "timestamp_coverage":0.0,
+             "security_id":identity_for(sym)[0],
+             "instrument_type":identity_for(sym)[1],
+             "identity_source":identity_for(sym)[2],
+             "invalid_by_reason":json.dumps(dict(invalid.get(sym,{}))),
+             "ref_open":"","ref_close":"","open":"","close":"",
+             "first_exec_price":"","last_exec_price":"",
+             "first_exec_time":"","last_exec_time":"",
+             "open_tx_contract":"","open_tx_time":"",
+             "close_tx_contract":"","close_tx_time":"",
+             "open_semantics":"FIRST_LAST_EXECUTED_PRICE_NOT_OFFICIAL_OC",
+             "high":"","low":"","volume":"","turnover":"",
+             "open_match":False,"close_match":False,"ref_sha256":"",
+             "decision":"RESTRICTED_NO_VALID_TRANSACTIONS",
+             "restrictions":"all_records_invalid_or_quarantined:"+
+                 ",".join(sorted(invalid.get(sym,{}).keys()))}
         out[sym]=rec
     # pair-level integrity row when invalids exist or nothing emitted
     inv_total=sum(sum(c.values()) for c in invalid.values())

@@ -2,16 +2,18 @@
  "task": "T05_admission_inventory",
  "generated": "2026-12-02",
  "inventories": {
-  "REVIEW_READY": 67434,
-  "INCOMPLETE_EVIDENCE": 3444,
+  "REVIEW_READY": 67565,
+  "INCOMPLETE_EVIDENCE": 3313,
+  "QUARANTINED": 8,
   "RESTRICTED_CHRONOLOGY": 3
  },
  "decision_counts": {
-  "VERIFIED_OC": 67434,
+  "VERIFIED_OC": 67565,
   "RESTRICTED_OC_MISMATCH": 2148,
   "RESTRICTED_NO_REFERENCE": 30,
-  "RESTRICTED_IDENTITY_UNRESOLVED": 500,
+  "RESTRICTED_NON_EQUITY_INSTRUMENT": 369,
   "RESTRICTED_PARTIAL_COVERAGE": 766,
+  "RESTRICTED_NO_VALID_TRANSACTIONS": 8,
   "RESTRICTED_PAIR_INTEGRITY": 3
  },
  "samples": {
@@ -79,6 +81,38 @@
     "decision": "RESTRICTED_OC_MISMATCH"
    }
   ],
+  "QUARANTINED": [
+   {
+    "date": "2025-12-01",
+    "symbol": "EBLD86",
+    "source": "hf",
+    "decision": "RESTRICTED_NO_VALID_TRANSACTIONS"
+   },
+   {
+    "date": "2025-12-01",
+    "symbol": "NCCD86",
+    "source": "hf",
+    "decision": "RESTRICTED_NO_VALID_TRANSACTIONS"
+   },
+   {
+    "date": "2025-12-02",
+    "symbol": "KBLPO",
+    "source": "hf",
+    "decision": "RESTRICTED_NO_VALID_TRANSACTIONS"
+   },
+   {
+    "date": "2025-12-02",
+    "symbol": "NBLD87",
+    "source": "hf",
+    "decision": "RESTRICTED_NO_VALID_TRANSACTIONS"
+   },
+   {
+    "date": "2025-12-03",
+    "symbol": "MLBLD89",
+    "source": "hf",
+    "decision": "RESTRICTED_NO_VALID_TRANSACTIONS"
+   }
+  ],
   "RESTRICTED_CHRONOLOGY": [
    {
     "date": "2025-12-01",
@@ -102,8 +136,8 @@
  },
  "t17_candle_files": 207,
  "artifact_hashes": {
-  "ledger": "59ff0dce7a86f758a4bbe3b69d68b3fc369174800a6affe5a5261e0532cbe6c2",
-  "t17_manifest": "b0325fea18201ae3f1fd4e60972b65ed2fe70c592159bfae4bd6e57e8e0632be"
+  "ledger": "6ece364f694c41a29b176033f336f64f1cbc7b23e0c9b6180bac3eeb7678978b",
+  "t17_manifest": "ea69bfd0f83f79c9d53127a5ad21c065ce34c8869def1910b3060a5c3780ac85"
  },
  "agent8_canonical": "PARTIAL \u2014 PR#45 head 3167343cdc; canonical release engine not executed against T13/T17 partitions in this run",
  "restrictions": "REVIEW_READY != admitted; all classes remain research evidence pending independent acceptance",

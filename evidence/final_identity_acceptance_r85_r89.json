@@ -1,0 +1,74 @@
+{
+ "task": "final_identity_acceptance_r85_r89",
+ "branch": "agent7/final-identity-acceptance",
+ "baseline": "c13a604479b2324381c9a158984c7ec494c916c6",
+ "methodology": "t13-strict-timestamp-2.5.0 / t17-t13-candles-1.1.0",
+ "t01_identity_recovery": {
+  "resolved_via": "data/staging/nepsepy_2026-11-23/listed_companies.csv (official NEPSE listing register, effective-dated, includes delisted instruments)",
+  "SFCL": {
+   "security_id": "256",
+   "instrument_type": "Equity",
+   "status": "D",
+   "result": "131 VERIFIED_OC recovered to REVIEW_READY; 5 remain restricted (3 PARTIAL_COVERAGE,2 OC_MISMATCH)"
+  },
+  "non_equity_restricted": {
+   "symbols": [
+    "CMF2",
+    "NMB50",
+    "HBLD83",
+    "NIBD2082",
+    "NICD83/84",
+    "SBLD83",
+    "SBLD2082"
+   ],
+   "count": 369,
+   "decision": "RESTRICTED_NON_EQUITY_INSTRUMENT",
+   "reason": "identity resolved but Mutual Funds / Non-Convertible Debentures outside equity eligibility scope"
+  },
+  "unresolved_preserved": "SFCLP (1 obs, OC_MISMATCH) and __PAIR__ rows have no listing-register entry -> remain restricted; no identity fabricated",
+  "new_fields": [
+   "instrument_type",
+   "identity_source"
+  ]
+ },
+ "t02_denominator_reconciliation": {
+  "previous_inventory": 70886,
+  "previous_reported_sum": 70881,
+  "gap": 5,
+  "resolution": "exact bijection verified: 70,886 candidate keys <-> 70,886 symbol ledger rows, 0 missing either direction; +3 __PAIR__ RESTRICTED_PAIR_INTEGRITY rows = 70,889 ledger rows total",
+  "gap_explanation": "prior sum omitted explicit dispositions for candidates whose every transaction was invalid/quarantined (now RESTRICTED_NO_VALID_TRANSACTIONS=8) and pair-integrity rows (3); no counts forced",
+  "traceability": "every candidate (date,symbol,source) has exactly one ledger disposition"
+ },
+ "t03_restricted_recovery": {
+  "agent1_pr64_reviewed": "p333-p337 daily-bar continuity/price-adjudication evidence; no new authorized intraday floorsheet evidence for restricted classes",
+  "no_reference_30": "NIFRAUR85/86 (NCD, 29 obs) + RLEL (1 obs): listing identities resolved but reference bars absent -> remain RESTRICTED_NO_REFERENCE; no fabrication",
+  "pair_integrity_3": "2025-12-01/02/03|hf __PAIR__ rows preserved as RESTRICTED_PAIR_INTEGRITY",
+  "oc_mismatch_2148": "reassessed: first/last EXECUTED prices vs official reference bars; conflicts with official OC semantics remain restricted; not promoted",
+  "partial_coverage_766": "timestamp coverage <0.99 remains restricted"
+ },
+ "t04_downstream": {
+  "t17_regenerated_pairs": 131,
+  "reason": "SFCL newly VERIFIED_OC -> candles rebuilt for affected pairs only; checkpoint-surgical regen, methodology unchanged",
+  "broker_exclusion": "t22 conflict index + non-VERIFIED_OC decisions propagate via t14_consumer_fixtures.t13_eligible (decision!=VERIFIED_OC -> reject)",
+  "agent5_agent8_agent9": "coordination artifacts unchanged from c13a6044; no new authorized endpoints/evidence delivered"
+ },
+ "t05_acceptance": {
+  "rejection_verification": "641/641 rejected, 0 leaks, 3 pair-integrity dates",
+  "t_suite": "81/81 unittest OK",
+  "t24_independent_audit": "207/207 pairs (see t24_independent_candle_ref.json)",
+  "p313_preexisting": "2 failures remain owner-blocked (eac72479/c65f2b59), unchanged",
+  "admitted_records": 0,
+  "status": "READY_FOR_INDEPENDENT_REVIEW"
+ },
+ "artifact_hashes": {
+  "ledger": "6ece364f694c41a29b176033f336f64f1cbc7b23e0c9b6180bac3eeb7678978b",
+  "t17_manifest": "ea69bfd0f83f79c9d53127a5ad21c065ce34c8869def1910b3060a5c3780ac85",
+  "t13_summary": "45561a589a227fc9b32266fcdbe323595ae13c7a5b57456b28e74c8d9b32a843"
+ },
+ "financial": {
+  "additional_development": "$0",
+  "monthly_operating": "$0",
+  "paid_services": "NONE",
+  "production_ai_recommendations": "DISABLED"
+ }
+}
