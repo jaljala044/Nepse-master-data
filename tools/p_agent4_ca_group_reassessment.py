@@ -34,6 +34,10 @@ GROUPS = ROOT / "evidence" / "p_agent4_ca_acquisition_group_resolution_2026-12-0
 PAYLOADS = (BASE / "Nepse-master-data" / "evidence" / "captures"
             / "p158_nepse_filing_2026-12-01" / "acquisition" / "payloads")
 OUT = ROOT / "evidence" / "p_agent4_ca_group_reassessment_2026-12-03.json"
+CA_OCRDIR = (ROOT / "evidence" / "captures"
+             / "p_agent4_ocr_ca_notices_2026-12-03")
+CA_OCRIDX = (ROOT / "evidence"
+             / "p_agent4_ocr_ca_notices_index_2026-12-03.json")
 
 DEV = str.maketrans("०१२३४५६७८९", "0123456789")
 BS_DATE = re.compile(r"(२०\d{2})\s*[।\.]\s*(\d{1,2})\s*[।\.]\s*(\d{1,2})")
@@ -91,6 +95,8 @@ def main():
 
     text_cache = {}
     notice_results = {}
+    oidx = (json.loads(CA_OCRIDX.read_text())
+            if CA_OCRIDX.exists() else {"documents": {}})
     for sha, refs in notice_shas.items():
         p = payload_path(sha)
         rec = {"sha256": sha, "payload_exists": p.exists(),
@@ -105,7 +111,25 @@ def main():
             full = "\n".join(pages)
             rec["text_chars"] = len(full.strip())
             rec["pages_with_text"] = sum(1 for x in pages if x.strip())
-            if rec["text_chars"] < 200:
+            # fall back to Agent-4 Tesseract OCR output when the embedded
+            # text layer is custom-font mojibake or absent
+            ocr_cid = f"ca-{sha[:16]}"
+            ocr_pages = []
+            odoc = oidx.get("documents", {}).get(ocr_cid, {})
+            if odoc.get("status") == "done":
+                od = CA_OCRDIR / ocr_cid
+                for txt in sorted(od.glob("page-*.txt")):
+                    ocr_pages.append(txt.read_text(errors="replace"))
+            ocr_full = "\n".join(ocr_pages).strip()
+            rec["ocr_pages"] = len(ocr_pages)
+            rec["ocr_text_chars"] = len(ocr_full)
+            if len(ocr_full) > len(full.strip()):
+                pages, full = ocr_pages, ocr_full
+                rec["text_source"] = "tesseract_ocr"
+            else:
+                rec["text_source"] = "pypdf_text_layer"
+            usable = full.strip()
+            if len(usable) < 200:
                 rec["status"] = "needs_ocr"
             else:
                 rec["status"] = "text_extracted"
@@ -128,6 +152,7 @@ def main():
                             cands.append({"kind": kind, "date_raw": raw,
                                           "date_fmt": fmt, "page": pi + 1,
                                           "line": i + 1,
+                                          "text_source": rec["text_source"],
                                           "raw_text": t[:250]})
                 rec["date_candidates"] = cands[:200]
                 rec["n_date_candidates"] = len(cands)
