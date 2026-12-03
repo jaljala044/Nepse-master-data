@@ -56,23 +56,9 @@ def run(cmd):
                           timeout=900)
 
 
-def ocr_page(img: Path, stem: Path):
-    tsv_path = Path(str(stem) + ".tsv")
-    txt_path = stem.with_suffix(".txt")
-    conf_path = stem.with_suffix(".conf")
-    sha_path = stem.with_suffix(".tsvsha")
-    # resume safety: skip only when the full artifact set is present and
-    # the recorded TSV sha256 still matches the committed TSV bytes
-    if all(p.exists() for p in (txt_path, conf_path, sha_path, tsv_path)):
-        try:
-            if sha_path.read_text().strip() == sha_file(tsv_path):
-                return True
-        except OSError:
-            pass
-    run([f"{BIN}/tesseract", str(img), str(stem), "-l", "nep+eng",
-         "--psm", "4", "tsv"])
-    if not tsv_path.exists():
-        return False
+def derive_text_conf(tsv_path: Path):
+    """Recompute (text, mean_conf) from a Tesseract TSV — the single
+    source of truth for derived page artifacts."""
     lines, confs = {}, []
     for row in tsv_path.read_text(errors="replace").splitlines()[1:]:
         p = row.split("\t")
@@ -86,11 +72,80 @@ def ocr_page(img: Path, stem: Path):
     out = []
     for key in sorted(lines, key=lambda k: tuple(int(x) for x in k)):
         out.append(" ".join(w for _, w in sorted(lines[key])))
-    txt_path.write_text("\n".join(out) + ("\n" if out else ""))
-    if confs:
-        conf_path.write_text(f"{sum(confs)/len(confs):.3f}\n")
+    text = "\n".join(out) + ("\n" if out else "")
+    conf = sum(confs) / len(confs) if confs else None
+    return text, conf
+
+
+def page_artifacts_valid(stem: Path) -> bool:
+    """Independent integrity check: all four artifacts must exist, the
+    recorded TSV sha256 must match the committed TSV bytes, and the
+    derived .txt/.conf must equal recomputation from that TSV — so a
+    corrupted text or confidence file is detected even when the TSV
+    hash is intact."""
+    tsv_path = Path(str(stem) + ".tsv")
+    txt_path = stem.with_suffix(".txt")
+    conf_path = stem.with_suffix(".conf")
+    sha_path = stem.with_suffix(".tsvsha")
+    try:
+        if sha_path.read_text().strip() != sha_file(tsv_path):
+            return False
+        text, conf = derive_text_conf(tsv_path)
+        if txt_path.read_text(errors="replace") != text:
+            return False
+        if conf is None:
+            return not conf_path.exists()
+        return (conf_path.exists()
+                and conf_path.read_text().strip() == f"{conf:.3f}")
+    except (OSError, ValueError):
+        return False
+
+
+def ocr_page(img: Path, stem: Path):
+    tsv_path = Path(str(stem) + ".tsv")
+    txt_path = stem.with_suffix(".txt")
+    conf_path = stem.with_suffix(".conf")
+    sha_path = stem.with_suffix(".tsvsha")
+    # resume safety: skip only when the full artifact set verifies —
+    # TSV hash AND independently recomputed derived text/confidence
+    if page_artifacts_valid(stem):
+        return True
+    run([f"{BIN}/tesseract", str(img), str(stem), "-l", "nep+eng",
+         "--psm", "4", "tsv"])
+    if not tsv_path.exists():
+        return False
+    text, conf = derive_text_conf(tsv_path)
+    txt_path.write_text(text)
+    if conf is not None:
+        conf_path.write_text(f"{conf:.3f}\n")
+    elif conf_path.exists():
+        conf_path.unlink()
     sha_path.write_text(sha_file(tsv_path) + "\n")
     return True
+
+
+def config_current(rec: dict, engine_sig: str) -> bool:
+    """A completed record is current only if it was produced under the
+    active OCR configuration fingerprint."""
+    return rec.get("engine_sig", engine_sig) == engine_sig
+
+
+def merge_checkpoint(idx: dict, cid: str, rec: dict, index_path: Path):
+    """Merge-on-write checkpoint: reload the on-disk index so concurrent
+    shard workers cannot clobber each other's records, then atomically
+    replace the index file."""
+    if index_path.exists():
+        try:
+            disk = json.loads(index_path.read_text())
+            for k, v in disk.get("documents", {}).items():
+                if k != cid:
+                    idx["documents"].setdefault(k, v)
+        except Exception:
+            pass
+    idx["documents"][cid] = rec
+    tmp = index_path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(idx))
+    os.replace(tmp, index_path)
 
 
 def page_images(pdf: Path, work: Path):
@@ -197,7 +252,7 @@ def main():
             sha_done[ps] = k
     done_ids = {k for k, v in idx["documents"].items()
                 if v.get("status") == "done"
-                and v.get("engine_sig", engine_sig) == engine_sig}
+                and config_current(v, engine_sig)}
     n = 0
     for doc in docs:
         cid = doc["capture_id"]
@@ -285,21 +340,7 @@ def main():
         except Exception as e:  # noqa: BLE001
             rec["status"] = "error"
             rec["error"] = f"{type(e).__name__}: {e}"[:200]
-        # merge-on-write: reload disk index so concurrent shards don't
-        # clobber each other's checkpoints
-        if INDEX.exists():
-            try:
-                disk = json.loads(INDEX.read_text())
-                disk_docs = disk.get("documents", {})
-                for k, v in disk_docs.items():
-                    if k != cid:
-                        idx["documents"].setdefault(k, v)
-            except Exception:
-                pass
-        idx["documents"][cid] = rec
-        tmp = INDEX.with_suffix(".tmp")
-        tmp.write_text(json.dumps(idx))
-        os.replace(tmp, INDEX)  # atomic checkpoint
+        merge_checkpoint(idx, cid, rec, INDEX)  # atomic, shard-safe
         n += 1
         print(cid, doc.get("symbol"), doc.get("document_class"),
               rec["status"], flush=True)

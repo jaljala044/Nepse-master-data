@@ -115,13 +115,118 @@ class OcrPageIntegrityTest(unittest.TestCase):
         self.assertTrue(ok)  # artifact written; suspect flag is caller's job
         self.assertEqual(self.stem.with_suffix(".txt").read_text().strip(), "")
 
+    def test_corrupted_txt_detected_despite_valid_tsvsha(self):
+        calls = []
+        with mock.patch.object(batch, "run", fake_run_factory(calls=calls)):
+            batch.ocr_page(self.img, self.stem)
+        # tamper derived text only — TSV + tsvsha untouched
+        self.stem.with_suffix(".txt").write_text("tampered\n")
+        with mock.patch.object(batch, "run", fake_run_factory(calls=calls)):
+            self.assertTrue(batch.ocr_page(self.img, self.stem))
+        self.assertEqual(len(calls), 2)
+        self.assertIn("Hello world",
+                      self.stem.with_suffix(".txt").read_text())
+
+    def test_corrupted_conf_detected_despite_valid_tsvsha(self):
+        calls = []
+        with mock.patch.object(batch, "run", fake_run_factory(calls=calls)):
+            batch.ocr_page(self.img, self.stem)
+        self.stem.with_suffix(".conf").write_text("99.999\n")
+        with mock.patch.object(batch, "run", fake_run_factory(calls=calls)):
+            self.assertTrue(batch.ocr_page(self.img, self.stem))
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(self.stem.with_suffix(".conf").read_text().strip(),
+                         "90.250")
+
+    def test_interrupted_write_triggers_reprocess(self):
+        calls = []
+        with mock.patch.object(batch, "run", fake_run_factory(calls=calls)):
+            batch.ocr_page(self.img, self.stem)
+        # simulate crash after txt write but before conf/tsvsha
+        self.stem.with_suffix(".conf").unlink()
+        self.stem.with_suffix(".tsvsha").unlink()
+        with mock.patch.object(batch, "run", fake_run_factory(calls=calls)):
+            self.assertTrue(batch.ocr_page(self.img, self.stem))
+        self.assertEqual(len(calls), 2)
+
+    def test_page_artifacts_valid_unit(self):
+        with mock.patch.object(batch, "run", fake_run_factory()):
+            batch.ocr_page(self.img, self.stem)
+        self.assertTrue(batch.page_artifacts_valid(self.stem))
+        self.stem.with_suffix(".txt").write_text("corrupt")
+        self.assertFalse(batch.page_artifacts_valid(self.stem))
+
+
+class MergeCheckpointTest(unittest.TestCase):
+    def test_concurrent_workers_preserve_each_others_records(self):
+        with tempfile.TemporaryDirectory() as td:
+            idx_path = Path(td) / "index.json"
+            idx_path.write_text(json.dumps({"documents": {}}))
+            idx_a = json.loads(idx_path.read_text())
+            idx_a["documents"]["doc-a"] = {"status": "done"}
+            batch.merge_checkpoint(idx_a, "doc-a",
+                                   {"status": "done"}, idx_path)
+            idx_b = json.loads(idx_path.read_text())
+            idx_b["documents"]["doc-b"] = {"status": "done"}
+            batch.merge_checkpoint(idx_b, "doc-b",
+                                   {"status": "done"}, idx_path)
+            final = json.loads(idx_path.read_text())
+            self.assertIn("doc-a", final["documents"])
+            self.assertIn("doc-b", final["documents"])
+
+    def test_merge_does_not_clobber_unrelated_disk_records(self):
+        with tempfile.TemporaryDirectory() as td:
+            idx_path = Path(td) / "index.json"
+            idx_path.write_text(json.dumps(
+                {"documents": {"other": {"status": "done"}}}))
+            idx = {"documents": {"mine": {"status": "done"}}}
+            batch.merge_checkpoint(idx, "mine", {"status": "done"}, idx_path)
+            final = json.loads(idx_path.read_text())
+            self.assertEqual(set(final["documents"]), {"other", "mine"})
+
+
+class ConfigIntegrityTest(unittest.TestCase):
+    def test_config_current_rejects_stale_engine_sig(self):
+        self.assertTrue(batch.config_current({"engine_sig": "abc"}, "abc"))
+        self.assertFalse(batch.config_current({"engine_sig": "old"}, "abc"))
+        # records without engine_sig are treated as current (legacy)
+        self.assertTrue(batch.config_current({}, "abc"))
+
+    def test_engine_sig_excludes_script_hash(self):
+        src = Path(batch.__file__).read_text()
+        sig_block = src[src.index("engine_sig = sha_bytes"):]
+        self.assertNotIn("script_sha256", sig_block[:400])
+
+
+class CrossBatchIntegrityTest(unittest.TestCase):
+    def test_738_and_ca_notice_payloads_are_disjoint(self):
+        root = Path(batch.__file__).resolve().parents[1]
+        r1 = json.loads((root / "evidence" /
+                         "p_agent4_no_text_layer_review_register_2026-12-02.json")
+                        .read_text())
+        r2 = json.loads((root / "evidence" /
+                         "p_agent4_ca_notice_ocr_register_2026-12-03.json")
+                        .read_text())
+        s1 = {d["sha256"] for d in r1["documents"]}
+        s2 = {d["sha256"] for d in r2["documents"]}
+        self.assertEqual(s1 & s2, set())
+
+    def test_stale_suspect_flags_recomputed_on_reprocess(self):
+        # suspect flags are rebuilt from scratch per document record;
+        # a reprocessed doc cannot inherit stale flags because rec is
+        # reconstructed before merge_checkpoint
+        src = Path(batch.__file__).read_text()
+        self.assertIn('rec = {"symbol": doc.get("symbol")', src)
+        self.assertIn('rec["suspect_pages"] = suspect', src)
+
 
 class IndexIntegrityTest(unittest.TestCase):
     def test_atomic_index_write_pattern(self):
-        # os.replace is used for checkpoint atomicity; verify the pattern
-        # exists in source (guards against regression to direct write_text)
+        # os.replace is used for checkpoint atomicity inside
+        # merge_checkpoint (guards against regression to direct write)
         src = Path(batch.__file__).read_text()
-        self.assertIn("os.replace(tmp, INDEX)", src)
+        self.assertIn("os.replace(tmp, index_path)", src)
+        self.assertIn("merge_checkpoint(idx, cid, rec, INDEX)", src)
 
     def test_engine_sig_excludes_script_hash(self):
         src = Path(batch.__file__).read_text()
