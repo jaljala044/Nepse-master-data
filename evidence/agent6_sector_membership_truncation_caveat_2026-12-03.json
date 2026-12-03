@@ -1,0 +1,45 @@
+{
+ "artifact": "agent6_sector_membership_truncation_caveat",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "status": "RESEARCH_ONLY",
+ "subject": "evidence/agent6_sector_membership_pit_2026-12-03.csv (1155 rows, 434 symbols, hf_floorsheet-derived)",
+ "upstream_evidence": {
+  "agent5_branch": "agent5/p333-p340-broker-history-recovery @ 2c2e64419c09ae77db16b26daaf3a2084bb8d97d",
+  "p326_truncation_diffs_sha256": "315398fbb46f0149ea3d287a1d1629ab35815f0592e1b0c45c91596cc9f6483f",
+  "p326_truncation_audit_sha256": "f6c80f0e014e4e46510bba4f75f5b167cc5d428e96aaa114b5f25f371a87411a",
+  "audit_findings": "672 SUBSET_TRUNCATED dates (664 chukul->kaggle, 8 hf->kaggle i.e. kaggle truncated), 4 chukul->hf SUBSET_TRUNCATED dates where HF is the missing side, 261 chukul<->hf PARTIAL_OVERLAP dates"
+ },
+ "hf_truncated_dates_in_membership_window": [
+  {
+   "date": "2025-07-29",
+   "missing_txn_rows_vs_chukul": 500
+  },
+  {
+   "date": "2025-07-30",
+   "missing_txn_rows_vs_chukul": 500
+  },
+  {
+   "date": "2026-01-25",
+   "missing_txn_rows_vs_chukul": 9455
+  },
+  {
+   "date": "2026-01-26",
+   "missing_txn_rows_vs_chukul": 18319
+  }
+ ],
+ "partial_overlap_dates_chukul_hf": 261,
+ "impact_assessment": [
+  "Membership labels are transaction-observed: truncation can only REMOVE observations, never fabricate a sector label. Observed labels remain valid.",
+  "On the 4 hf-truncated dates up to ~28.3k transactions are absent; symbols traded only via missing rows lose that day observation.",
+  "Single-day holes do not split PIT segments (split rule: gap >10 sessions); effective_from/to may be understated for symbols whose boundary observations fell on truncated/partial dates.",
+  "effective_to remains a lower bound near corpus end (2026-08-26) and around truncated dates; consumers must treat membership as LOWER-BOUND coverage, not authoritative absence.",
+  "261 PARTIAL_OVERLAP dates have unquantified hf-side missing transactions (p333 notes max-source completeness unproven)."
+ ],
+ "recommendation": "Sector aggregation consumers should require minimum per-sector observation coverage and treat membership gaps as UNAVAILABLE evidence, never as non-membership.",
+ "restrictions": [
+  "no membership extension beyond hf corpus window",
+  "no current-classification inference",
+  "admitted_records=0"
+ ]
+}

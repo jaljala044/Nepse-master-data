@@ -58,7 +58,7 @@ class ResearchViewTest(unittest.TestCase):
 
     def test_scope_boundary(self):
         self.assertTrue(all(r["date"] >= "2015-01-01" for r in self.rows))
-        self.assertLessEqual(max(r["date"] for r in self.rows), "2026-12-01")
+        self.assertLessEqual(max(r["date"] for r in self.rows), "2026-12-03")
 
     def test_unique_keys(self):
         keys = [(r["date"], r["sector"]) for r in self.rows]
@@ -71,8 +71,9 @@ class ResearchViewTest(unittest.TestCase):
         self.assertEqual(bad, [])
 
     def test_acquired_tail_present(self):
-        tail = [r for r in self.rows if r["date"] == "2026-11-30"]
-        self.assertGreater(len(tail), 10)
+        for d in ("2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03"):
+            tail = [r for r in self.rows if r["date"] == d]
+            self.assertGreater(len(tail), 10, d)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,17 @@
+{
+ "artifact": "agent6_l4_research_analytics",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "status": "RESEARCH_ONLY",
+ "sessions": 2723,
+ "market_metric_rows": 2723,
+ "sector_metric_rows": 30520,
+ "index_metric_rows": 2723,
+ "unavailable_semantics": "metrics return UNAVAILABLE/NaN-excluded rather than invented values; confidence HIGH>=0.9 MEDIUM>=0.6 LOW>0 else UNAVAILABLE",
+ "provenance": {
+  "market_metrics": "verified_ohlcv_daily + trading_calendar (incl. l4ext official-API rows)",
+  "index_metrics": "sector_index_research_view incl. ShareSansar L4 tail 12-01..12-03",
+  "sector_metrics": "index closes/turnover per sector; symbol-level sector aggregation uses agent6_sector_membership_pit when verified"
+ },
+ "note": "isolated research layer; frozen engine outputs unchanged; no production authorization"
+}

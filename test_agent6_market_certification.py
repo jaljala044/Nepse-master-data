@@ -32,7 +32,10 @@ class MarketCertificationTest(unittest.TestCase):
         self.assertFalse(self.cert["production_activation"])
 
     def test_certification_covers_view(self):
-        self.assertEqual(len(self.certs), 41403)
+        view_rows = sum(1 for _ in csv.DictReader(open(
+            ROOT / "research/sector_index/"
+            "sector_index_research_view_2015_2026.csv")))
+        self.assertEqual(len(self.certs), view_rows)
         classes = {r["certified"] for r in self.certs}
         self.assertIn("GEOMETRY_OK", classes)
         self.assertIn("SEMANTIC_CLOSE_OUTSIDE_RANGE_FLAGGED", classes)
