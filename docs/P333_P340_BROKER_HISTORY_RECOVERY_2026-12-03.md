@@ -1,0 +1,127 @@
+# P333–P340 — Historical Broker Data Recovery
+
+Date: 2026-12-03 · Branch: `agent5/p333-p340-broker-history-recovery`
+Base: `5915e85d` (PR #80) · Research-only: `admitted_records=0`,
+`production_activation=false`.
+
+Tool: `tools/p333_p340_broker_history_recovery.py`
+(`p333-equalcount`, `p333-inventory`, `p334`, `p335`, `p336`, `p337`,
+`verify`).
+
+## P333 — Complete truncation inventory — COMPLETE
+
+- `evidence/p333_truncation_inventory_2026-12-03.csv`: **715 affected
+  dates** (698 count-mismatch + 15 equal-count-id-diff + T22 union),
+  per-source row counts, per-source verdicts, max source, recovery
+  population, missing-vs-max per date. Full list — no truncation.
+- `p333_equalcount_diffs`: parsed txn-id multisets compared on all
+  **138 equal-count overlap dates → 33 non-identical pairs** — dates
+  previously treated as clean carry genuine source differences.
+- Reconciliation: 676 SUBSET_TRUNCATED pair-comparisons ↔ 672 distinct
+  dates; 664 of those are kaggle⊊other; T22's 32 dates are a subset.
+- **Exact remaining recovery population: 3,185,739 transaction rows**
+  (Σ max-source − selected-source per affected date; upper bound —
+  does not prove the max source complete).
+
+## P334 — Source completeness qualification — PARTIAL
+
+`evidence/p334_source_completeness_2026-12-03.csv` classifies all 715
+affected dates:
+
+| Class | Dates |
+|---|---:|
+| RECOVERABLE | 421 |
+| PARTIAL | 278 |
+| VERIFIED_COMPLETE | 16 |
+| CONFLICT / SINGLE_SOURCE / BLOCKED | 0 (all affected dates have ≥2 sources) |
+
+Criteria: RECOVERABLE = a strictly-larger non-kaggle source exists
+with no bidirectional conflict; PARTIAL = bidirectional overlap
+differences; VERIFIED_COMPLETE = kaggle is max and others subsets.
+Tuple-level equivalence upgrade (Agent 7 T25 methodology) applied to
+T22 dates in PR #79; per-date tuple verification for the remaining
+RECOVERABLE dates is the documented next step — row-count/id-set
+superset is necessary but not sufficient for VERIFIED_COMPLETE.
+
+## P335 — Historical aggregate reconstruction — COMPLETE (research tier)
+
+`p335_rebuild_summary` + checkpoint: **421/421 RECOVERABLE dates
+rebuilt** from the best non-kaggle source (chukul bydate or hf),
+resumable via `p335_rebuild_checkpoint` (per-date input SHA-256,
+output SHA-256, done_dates).
+
+- `p335_recovered_broker_daily_*.csv.gz`: 31,225 rows (sha256 in
+  checkpoint).
+- `p335_recovered_broker_symbol_daily_*.csv.gz`: ~3M rows,
+  **120MB gz — kept out of git** as a regenerable artifact;
+  independently accessible via checkpoint output_sha256
+  `c1ac2791…b00d25` (P339 hash-bound evidence policy).
+- Eligibility: positive qty, finite amount, numeric broker codes;
+  original P322–P324 outputs untouched; conflict quarantines retained.
+- Two resume-cycle bugs found and fixed (Counter subscript, plain-text
+  write into .gz); final artifacts verified gzipped with recorded
+  hashes.
+
+## P336 — Exact turnover reconciliation — COMPLETE
+
+`p336_sidecar_exact_reconciliation` — all-Decimal vs Agent-8 sidecar
+(SHA-256 verified, 0 duplicate keys rejected):
+
+| Category | Records |
+|---|---:|
+| EXACT_AGREE | 76,052 |
+| TOLERANCE_ONLY | 363 |
+| DIFF | 5,930 |
+| UNAVAILABLE | 1,189 |
+
+P328's float-tolerance "match" count (76,415) decomposes into 76,052
+exact + 363 tolerance-only — tolerance is reported separately, never
+promoted. The 5,930 DIFFs and 1,189 UNAVAILABLE (null, not zero)
+remain restricted pending investigation.
+
+## P337 — Footprint window restrictions — COMPLETE (bounded)
+
+`p337_window_restrictions`: 698 truncated/restricted dates; 420
+rebuilt; **278 still restricted** (= the PARTIAL class). Seven windows
+inherit p323 expected/available/missing session semantics — restricted
+dates propagate as missing, never zero. Concentration/persistence on
+qualified populations only.
+
+## P338 — Scanner/strategy integration — PARTIAL
+
+Reused P324/P330 real-API evidence (scanner @ `bda0c10d`): research
+endpoints execute with genuine artifacts and fail closed where
+calendar/identity evidence is uncertified. Historical backtesting and
+production broker scoring remain BLOCKED wherever mandatory evidence
+is absent (effective-dated identities, certified calendar, sector
+master). No new scanner changes required — producer-side artifacts
+are versioned and hash-bound.
+
+## P339 — Durable evidence — COMPLETE
+
+- Input inventory: `p326_source_completeness_counts` (4,032 files).
+- Output hashes: p335 checkpoint `output_sha256` + per-date
+  `input_sha256`; p336 sidecar pin; p333/p334/p336/p337 JSON+CSV.
+- Reproduction: `python3 tools/p333_p340_broker_history_recovery.py
+  <subcommand>`; `--archive-root` configurable; p335 resumable.
+- Large regenerables NOT committed (per P321 precedent): p335 symbol
+  daily 120MB gz, p322 per-year symbol daily, flagged exceptions,
+  p324 T22 reconciliation gz — all hash-bound in checkpoints/manifests.
+- PR #80 lineage verified: this branch bases on `5915e85d` (PR #80
+  head), which bases on `d80bf55b` (PR #72) — no base rewrite.
+
+## P340 — Independent acceptance package
+
+Submitted for Agent 11 review: 715-date inventory CSV, class counts
+(421/278/16), exact reconciliation categories (76,052/363/5,930/1,189),
+seven-window restriction bound (278 still-restricted), real consumer
+execution evidence, full SHAs + hosted CI. No fabricated data,
+ownership or manipulation claims; admissions=0; production disabled.
+
+## Remaining external blockers
+
+Tuple-level equivalence for 421 RECOVERABLE dates (upgrade path to
+VERIFIED_COMPLETE) · investigation of 5,930 DIFF + 1,189 UNAVAILABLE
+sidecar records · authoritative NEPSE rounding/dedup/odd-lot policy ·
+effective-dated broker directory & sector master · exchange-certified
+calendar · independent human review/merge of PRs #41/#61/#72/#80/#79.

@@ -1,0 +1,45 @@
+{
+ "artifact": "p337_window_restrictions",
+ "generated_utc": "2026-12-03T19:41:20+00:00",
+ "methodology_version": "p333-p340-v1",
+ "truncated_or_restricted_dates": 698,
+ "rebuilt_dates": 420,
+ "still_restricted_dates": 278,
+ "classification_counts": {
+  "RECOVERABLE": 421,
+  "PARTIAL": 278,
+  "VERIFIED_COMPLETE": 16
+ },
+ "windows": {
+  "1D": {
+   "policy": "expected/available/missing session counts already emitted per broker in p323 window exports; restricted dates propagate as sessions_missing/missing_source_dates \u2014 never zero",
+   "restricted_dates_in_window": "per-anchor computed downstream; this report bounds the affected set"
+  },
+  "1W": {
+   "policy": "expected/available/missing session counts already emitted per broker in p323 window exports; restricted dates propagate as sessions_missing/missing_source_dates \u2014 never zero",
+   "restricted_dates_in_window": "per-anchor computed downstream; this report bounds the affected set"
+  },
+  "1M": {
+   "policy": "expected/available/missing session counts already emitted per broker in p323 window exports; restricted dates propagate as sessions_missing/missing_source_dates \u2014 never zero",
+   "restricted_dates_in_window": "per-anchor computed downstream; this report bounds the affected set"
+  },
+  "3M": {
+   "policy": "expected/available/missing session counts already emitted per broker in p323 window exports; restricted dates propagate as sessions_missing/missing_source_dates \u2014 never zero",
+   "restricted_dates_in_window": "per-anchor computed downstream; this report bounds the affected set"
+  },
+  "6M": {
+   "policy": "expected/available/missing session counts already emitted per broker in p323 window exports; restricted dates propagate as sessions_missing/missing_source_dates \u2014 never zero",
+   "restricted_dates_in_window": "per-anchor computed downstream; this report bounds the affected set"
+  },
+  "1Y": {
+   "policy": "expected/available/missing session counts already emitted per broker in p323 window exports; restricted dates propagate as sessions_missing/missing_source_dates \u2014 never zero",
+   "restricted_dates_in_window": "per-anchor computed downstream; this report bounds the affected set"
+  },
+  "2Y": {
+   "policy": "expected/available/missing session counts already emitted per broker in p323 window exports; restricted dates propagate as sessions_missing/missing_source_dates \u2014 never zero",
+   "restricted_dates_in_window": "per-anchor computed downstream; this report bounds the affected set"
+  }
+ },
+ "admitted_records": 0,
+ "production_activation": false
+}
