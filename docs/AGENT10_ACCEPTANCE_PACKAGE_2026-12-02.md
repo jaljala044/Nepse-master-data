@@ -1,5 +1,30 @@
 # Agent 10 — acceptance package (N01–N26, round 3 final)
 
+## Round 4 + targeted-acceptance addendum (2026-12-03)
+
+Branch `agent10/final-authenticated-correction-integration`, draft PR #67.
+Details: `AGENT10_A95_TRANSFER_2026-12-03.md`,
+`AGENT10_AGENT11_SUBMISSION_2026-12-03.md`,
+`evidence/agent10_invalid_geometry_dispositions_2026-12-03.{csv,json}`.
+
+- **T01:** vendored Agent 8 authenticated verifier @ `7291ce1`;
+  12/12 mandatory gate cases pass (`test_agent10_authenticated_gate.py`);
+  real-repo `canonical_release build` fails closed — legacy 213,051 keys
+  cannot influence corrections.
+- **Ledger v5** (`agent10_ledger_v5_provenance.py`): per-field value
+  re-verification with unadjusted-series identity; PRIMARY 1,430 /
+  REBIND 58 / VALUE_UNVERIFIED 1 (SKBBL pre-2015). Consumer v3 → v5:
+  dispositions unchanged (1,397 / 21 / 65 / 6).
+- **66 missing originals:** Agent 1's 15,424 observations are all 2026
+  sessions — zero overlap with 2014–2020 unresolved dates; permanent
+  restriction documented (`AGENT10_ROUND3_DISPOSITIONS_2026-12-02.md`).
+- **21 invalid geometry:** all `ORIGINAL_CANDLE_INVALID`; no invented values.
+- **Synthetic v5 integration:** `agent10_synthetic_v5_integration.py` —
+  synthetic repo + keyring through vendored release_gate/operator_sign/
+  canonical_release; all checks PASS (see evidence JSON).
+- Upstream defects reported: `operator_sign keygen` `--scope` crash;
+  sign-gate refuses past `--expires-at`.
+
 ## Round 3 addendum
 
 Branch head: `2dc8bd34` (+ docs commit). Base merged through

@@ -31,8 +31,8 @@ import agent10_downstream_consumer_v3 as CON  # noqa: E402
 
 EVID = ROOT / "evidence"
 STAMP = "2026-12-03"
-OUT = EVID / f"agent10_integrity_audit_v4_{STAMP}.json"
-LEDGER = EVID / "agent10_correction_request_ledger_v4_2026-12-03.csv"
+OUT = EVID / f"agent10_integrity_audit_v5_{STAMP}.json"
+LEDGER = EVID / "agent10_correction_request_ledger_v5_2026-12-03.csv"
 
 FIELD_MAP_BAR = {"open": "o", "high": "h", "low": "l", "close": "c",
                  "volume": "vol"}
@@ -315,12 +315,12 @@ def main():
 
     # disposition reconciliation vs consumer v3 output
     disp = json.loads(
-        (EVID / "agent10_downstream_execution_v4_2026-12-03.json")
+        (EVID / "agent10_downstream_execution_v5_2026-12-03.json")
         .read_text())
     completeness = Counter(r["evidence_completeness"] for r in rows)
 
     report = {
-        "artifact": f"agent10_integrity_audit_v4_{STAMP}",
+        "artifact": f"agent10_integrity_audit_v5_{STAMP}",
         "ledger": LEDGER.name,
         "requests": len(rows),
         "original_binding": {

@@ -34,8 +34,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EVID = ROOT / "evidence"
 STAMP = "2026-12-03"
-LEDGER = EVID / "agent10_correction_request_ledger_v4_2026-12-03.csv"
-OUT = EVID / f"agent10_downstream_execution_v4_{STAMP}.json"
+LEDGER = EVID / "agent10_correction_request_ledger_v5_2026-12-03.csv"
+OUT = EVID / f"agent10_downstream_execution_v5_{STAMP}.json"
 LEDGER_RAW = EVID / "ohlcv_exception_recovery_ledger_2026-11-28.csv"
 
 VERIFIED = {"VERIFIED_OPEN", "VERIFIED_EXCEPTIONAL_OPEN"}
