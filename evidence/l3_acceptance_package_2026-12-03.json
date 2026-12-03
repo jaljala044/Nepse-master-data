@@ -1,0 +1,80 @@
+{
+ "artifact": "l3_acceptance_package_2026-12-03",
+ "for": "Agent 11 independent acceptance (A32-A95 + L3)",
+ "admitted_records": 0,
+ "producer": {
+  "repo": "jaljala044/Nepse-master-data",
+  "branch": "agent8/l3-final-release-hardening",
+  "base": "6ce240a745bc2fcf704b10d941763c82afdcc0cc",
+  "head": "e2769ee1c5e36e64e6ddb521a40758d943a9828a"
+ },
+ "consumer_shas": {
+  "staging_release_refresh": "0a4f0f298b35aa5699f30cb9d0dca0db217e6809",
+  "canonical_history_consumer": "5a419d8e (scanner-a3-wt)",
+  "pwa_frontend": "37e51933 (scanner-a9-verify, agent6/t08-pwa-schema-fix)"
+ },
+ "requirement_matrix": {
+  "T01_contract_enforcement": {
+   "status": "SYNTHETIC_TEST_PASS",
+   "evidence": "tools/bundle_contract.py + test_l3_release_hardening.py 19 tests; validates all bundle manifests incl. real staged bundles; session/trade_date consistency; schema-version rejection; missing/conflicting/corrupted mandatory fields rejected"
+  },
+  "T02_turnover_reader": {
+   "status": "SYNTHETIC_TEST_PASS",
+   "evidence": "tools/verified_turnover.py contract nepse-turnover-reader/1; VERIFIED/MISSING lookup; require() fails closed; tamper/sha-mismatch rejected; duplicate/conflict tests"
+  },
+  "T03_ca_pit_clearance": {
+   "status": "PARTIAL",
+   "evidence": "inspected latest heads: agent3 p171@140eea51 (unchanged since L2), agent4@7be2acfe (unchanged). NO verified suspension ledger, NO completed CA ledger exists. ca_clearance/PIT remain UNVERIFIED; unsupported records stay BLOCKED; no manufactured clearance. Owner: Agent-3/4 external evidence."
+  },
+  "T04_pwa_qualification": {
+   "status": "PARTIAL",
+   "evidence": "evidence/l3_t04_t06_ui_adversarial_2026-12-03.json; PWA contract port-check PASS; review UI exercised over HTTP (all rejection paths + synthetic sign + replay); NO real browser/mobile emulation available; NO release-status PWA panel exists in scanner frontend \u2014 surface pending Agent-9/6"
+  },
+  "T05_owner_decision_package": {
+   "status": "SYNTHETIC_TEST_PASS",
+   "evidence": "evidence/owner_decision_package_unsigned_2026-12-03.json sha256 775c6791\u2026; 146 REVIEW_READY + 2 unresolved requests + duplicate-policy case = 3 unresolved preserved; all default DEFER; expired/wrong-key/replay/altered-payload covered by test_operator_sign_a77 (12/12) + test_human_review_server (5/5)"
+  },
+  "T06_adversarial": {
+   "status": "SYNTHETIC_TEST_PASS",
+   "evidence": "9 attack classes mapped in evidence/l3_t04_t06_ui_adversarial_2026-12-03.json incl. NEW contamination guards (production_activation, nonzero admissions, self-activation, mutable generation)"
+  },
+  "T07_this_package": {
+   "status": "READY_FOR_INDEPENDENT_REVIEW"
+  }
+ },
+ "reproduce": [
+  "python3 -m unittest test_l3_release_hardening test_canonical_release test_operator_sign_a77 test_human_review_server",
+  "python3 tools/bundle_contract.py --manifest <bundle_manifest> --payload-dir <payload>",
+  "python3 tools/verified_turnover.py --sidecar <csv> --symbol <S> --security-id <ID> --trade-date <D> [--expected-sha256 <hex>] [--eligible-ledger <cert_ledger>]",
+  "python3 tools/owner_decision_package.py --root . --stamp 2026-12-03"
+ ],
+ "blockers": [
+  {
+   "blocker": "owner signature (NEPSE_OPERATOR_KEYRING)",
+   "owner": "human owner"
+  },
+  {
+   "blocker": "146 human decisions pending (default DEFER)",
+   "owner": "human owner"
+  },
+  {
+   "blocker": "CA/PIT factual evidence \u2014 no suspension/CA ledgers",
+   "owner": "Agent-3/4"
+  },
+  {
+   "blocker": "release-status PWA panel + mobile render evidence",
+   "owner": "Agent-9/6"
+  },
+  {
+   "blocker": "turnover sidecar adoption in scanner/indicators/backtest",
+   "owner": "Agent-5/6/9/10"
+  }
+ ],
+ "ci": "pending \u2014 draft PR on exact head",
+ "financial": {
+  "development_usd": 0,
+  "operating_usd": 0,
+  "paid_services": "NONE",
+  "production_ai": "DISABLED"
+ }
+}
