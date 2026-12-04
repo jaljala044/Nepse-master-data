@@ -1,0 +1,176 @@
+{
+  "artifact": "chatgpt_ca_page_review",
+  "schema_version": 1,
+  "review_date": "2026-12-04",
+  "review_method": "AI visual transcription of six committed source-page renders, not independent human attestation",
+  "upstream_commit": "64fbc81812c12e97be39c94b72baec582b48852d",
+  "source_manifest": "evidence/p_agent4_agent10_review_pages_2026-12-03/manifest.json",
+  "source_manifest_git_blob_sha": "33589859030c6982bbd16b40e0d2eccefcc3dbc0",
+  "admitted_records": 0,
+  "production_activation": false,
+  "restriction": "REMAINS_RESTRICTED",
+  "pages": [
+    {
+      "file": "gmfil_proposal_bonus_dividend_p1.jpg",
+      "sha256": "904773053e58f6c1337901305f23829f5b5dc8d87bc5ba8e9774c07867d16bed",
+      "bytes": 720948,
+      "path": "evidence/p_agent4_agent10_review_pages_2026-12-03/gmfil_proposal_bonus_dividend_p1.jpg",
+      "source_payload_sha256": "87e15ab6b06be22dbcc822a2e5951d3d2c241aabdd7d592e35803235008d9115",
+      "source_payload_sha256_basis": "producer register, not independently rehashed source bytes"
+    },
+    {
+      "file": "gmfil_revised_bonus_dividend_p1.jpg",
+      "sha256": "a92e031a518b9db306dc3b6f3c37f0a412488d91b372dbbd50783c717155b831",
+      "bytes": 790652,
+      "path": "evidence/p_agent4_agent10_review_pages_2026-12-03/gmfil_revised_bonus_dividend_p1.jpg",
+      "source_payload_sha256": "369bf23eda4829e5f95e770f3fdc0a85c91e08055dca0dbf2ad77f202d533645",
+      "source_payload_sha256_basis": "producer register, not independently rehashed source bytes"
+    },
+    {
+      "file": "klbsl_final_mou_corruptdate_p1.png",
+      "sha256": "164aa20d93238b03be8ab897a7dfc53349f5e8af1ec61a513bb5a4688cf21d6b",
+      "bytes": 1731652,
+      "path": "evidence/p_agent4_agent10_review_pages_2026-12-03/klbsl_final_mou_corruptdate_p1.png",
+      "source_payload_sha256": "8ca56cd7235f46bd7f7c3e9b1f0c63ecaf1190f8846bd7e0cb484a8c747465c7",
+      "source_payload_sha256_basis": "producer register, not independently rehashed source bytes"
+    },
+    {
+      "file": "klbsl_mou_signing_p1.png",
+      "sha256": "9be1e111e4ae651de0059e79c429da01f057141b59962c078159a44d66819fd8",
+      "bytes": 2062851,
+      "path": "evidence/p_agent4_agent10_review_pages_2026-12-03/klbsl_mou_signing_p1.png",
+      "source_payload_sha256": "a6315b418bdf12139c08acf47b680ee5000a1d88bfa2ef1f640275b42878a76e",
+      "source_payload_sha256_basis": "producer register, not independently rehashed source bytes"
+    },
+    {
+      "file": "nimb_integrated_ops_p1.png",
+      "sha256": "a56760e6b7291937d721daac683517e1b37a9809250efad78a64fac864be039c",
+      "bytes": 1235257,
+      "path": "evidence/p_agent4_agent10_review_pages_2026-12-03/nimb_integrated_ops_p1.png",
+      "source_payload_sha256": "e4d208c8f5789613ec2fe0f7c3178a203300630e98baab43e7d7af4a5292b4a3",
+      "source_payload_sha256_basis": "producer register, not independently rehashed source bytes"
+    },
+    {
+      "file": "nimb_swap_ratio_p2.png",
+      "sha256": "f71a646c87d1a4c957e66139ec29f8e9e0333dd660d8817de5a6f36f227f0986",
+      "bytes": 1884308,
+      "path": "evidence/p_agent4_agent10_review_pages_2026-12-03/nimb_swap_ratio_p2.png",
+      "source_payload_sha256": "788eae525be447f1168aa2e0f89b1bdbf79841880174276e0a01f739e170f2b6",
+      "source_payload_sha256_basis": "producer register, not independently rehashed source bytes"
+    }
+  ],
+  "distribution_reviews": [
+    {
+      "symbol": "GMFIL",
+      "application_id": 19790,
+      "fy": "2078/2079",
+      "app_source_sha256": "f2624bc8089686e85182bcc99adff1f04d1984dc65ba0c75e5ce38f53c3d7295",
+      "page": "gmfil_proposal_bonus_dividend_p1.jpg",
+      "notice_date_bs": "2079-09-05",
+      "event_stage": "BOARD_PROPOSAL",
+      "bonus_percent": "7.00",
+      "cash_percent": "0.37",
+      "paid_up_capital_npr": "950400000",
+      "bonus_amount_npr": "66528000",
+      "bonus_unit": "DIRECT_PERCENT",
+      "x100_rejected": true,
+      "raw_excerpt": "७.०० प्रतिशतले",
+      "approval_status": "DECLARED_UNATTESTED",
+      "effective_date": null,
+      "actionable": false
+    },
+    {
+      "symbol": "GMFIL",
+      "application_id": 19936,
+      "fy": "2078/2079",
+      "app_source_sha256": "f2624bc8089686e85182bcc99adff1f04d1984dc65ba0c75e5ce38f53c3d7295",
+      "page": "gmfil_revised_bonus_dividend_p1.jpg",
+      "notice_date_bs": "2079-09-11",
+      "event_stage": "REVISED_BOARD_PROPOSAL",
+      "bonus_percent": "6.50",
+      "cash_percent": "0.34",
+      "paid_up_capital_npr": "950400000",
+      "bonus_amount_npr": "61776000",
+      "bonus_unit": "DIRECT_PERCENT",
+      "x100_rejected": true,
+      "raw_excerpt": "६.५० प्रतिशतले",
+      "supersedes_proposal_application_id": 19790,
+      "approval_status": "DECLARED_UNATTESTED",
+      "effective_date": null,
+      "actionable": false
+    }
+  ],
+  "merger_reviews": [
+    {
+      "doc_id": 56523,
+      "page": "nimb_swap_ratio_p2.png",
+      "event_stage": "NRB_FINAL_APPROVAL",
+      "parties": [
+        "Nepal Investment Bank Ltd.",
+        "Mega Bank Nepal Ltd."
+      ],
+      "ratio_transcribed": "1:0.90",
+      "raw_excerpt": "१:०.९०",
+      "rejected_ocr": "1:0.10",
+      "notice_date_bs": "2079-09-17",
+      "direction_status": "NAMED_PARTIES_IN_ORDER; ENTITY_SHARE_CONVERSION_REQUIRES_SCHEME_CONFIRMATION",
+      "effective_date": null,
+      "actionable": false
+    },
+    {
+      "doc_id": 58574,
+      "page": "nimb_integrated_ops_p1.png",
+      "event_stage": "INTEGRATED_OPERATIONS_NOTICE",
+      "notice_date_bs": "2079-09-24",
+      "integrated_operations_start_bs": "2079-09-27",
+      "integrated_operations_start_ad": "2023-01-11",
+      "ad_conversion_basis": "Agent 4 prior conversion, not independently reconverted",
+      "trading_resumption_date": null,
+      "actionable": false
+    },
+    {
+      "doc_id": 64670,
+      "page": "klbsl_mou_signing_p1.png",
+      "event_stage": "MOU_SIGNING",
+      "parties": [
+        "Kisan Laghubitta Bittiya Sanstha Ltd.",
+        "Jalpa Samudayik Laghubitta"
+      ],
+      "notice_date_bs": "2080-04-10",
+      "event_date_bs": "2080-04-09",
+      "event_date_ad": "2023-07-24",
+      "ad_conversion_basis": "Agent 4 prior conversion, not independently reconverted",
+      "trading_restriction": "Request concerning substantial shareholders until AGM; not proof of exchange-wide suspension",
+      "actionable": false
+    },
+    {
+      "doc_id": 66007,
+      "page": "klbsl_final_mou_corruptdate_p1.png",
+      "event_stage": "FINAL_MERGER_AGREEMENT_SIGNING",
+      "parties": [
+        "Kisan Laghubitta Bittiya Sanstha Ltd.",
+        "Jalpa Samudayik Laghubitta"
+      ],
+      "notice_date_bs": "2080-12-19",
+      "event_date_bs": "2080-12-18",
+      "event_date_ad": null,
+      "raw_excerpt": "२०८०/१२/१८ गते आईतवार",
+      "rejected_ocr": "2050/93/95",
+      "swap_ratio": null,
+      "effective_date": null,
+      "actionable": false
+    }
+  ],
+  "consumer_policy": [
+    "Do not use 700% or 650% for GMFIL applications 19790 and 19936.",
+    "Do not apply the NIMB ratio as a conversion factor without party-direction, effective date and approval gates.",
+    "Do not interpret agreement signing or integrated operation dates as trading resumption.",
+    "All 667 CA-restricted records remain restricted; no adjustment factor, admission or production authorization."
+  ],
+  "pending": [
+    "Independent human verification and source payload authentication",
+    "NEPSE suspension/resumption notices",
+    "Merger scheme, security identifiers and effective dates",
+    "Remaining OCR batches and stale acceptance register"
+  ]
+}
