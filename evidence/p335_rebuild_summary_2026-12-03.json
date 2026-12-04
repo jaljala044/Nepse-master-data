@@ -1,13 +1,13 @@
 {
  "artifact": "p335_rebuild_summary",
- "generated_utc": "2026-12-03T19:39:54+00:00",
+ "generated_utc": "2026-12-04T06:51:37+00:00",
  "methodology_version": "p333-p340-v1",
- "recoverable_dates": 421,
- "rebuilt_dates": 421,
- "processed_this_run": 1,
+ "recoverable_dates": 698,
+ "rebuilt_dates": 703,
+ "processed_this_run": 282,
  "output_sha256": {
-  "broker_daily": "44a7c40313d542b837bb610085f93d68a208e64daad5e56fe30c264441059664",
-  "symbol_daily": "4baef2dc0f8fdd8bc2287350db349cdf8901def70aa8d7e34f9b71f992f4fff3"
+  "broker_daily": "81a1cac55b64fd01ff735c35d1b4f59bc071d7d6438ddded8b6a31b0deb93c1b",
+  "symbol_daily": "c0982a4ddf2e6d9084def22d4d952aece65f7ad9c2d28c94c6336b0c7fb89844"
  },
  "note": "aggregates from best non-kaggle source only; eligibility: positive qty, finite amount, numeric broker codes; original P322-P324 outputs untouched; conflicts stay quarantined",
  "admitted_records": 0,

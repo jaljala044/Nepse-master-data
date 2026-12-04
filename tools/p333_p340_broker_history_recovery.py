@@ -359,19 +359,21 @@ def cmd_p336(args):
     # broker sell per (date,symbol) — reuse p328 loader logic inline
     sell = defaultdict(Decimal)
     buy = defaultdict(Decimal)
+    rec_dates = set()
+    if REB_CKPT.is_file():
+        rec_dates = set(json.loads(REB_CKPT.read_text())
+                        .get("done_dates", []))
     t22 = set()
     sf = EV / f"p324_t22_corrected_symbol_daily_{STAMP}.csv.gz"
     with gzip.open(sf, "rt", newline="") as f:
         for r in csv.DictReader(f):
             t22.add(r["trade_date"])
+            if r["trade_date"] in rec_dates:
+                continue  # p335 rebuilt population supersedes p324
             k = (r["trade_date"], r["symbol"])
             sell[k] += Decimal(r["verified_sell_turnover"] or "0")
             buy[k] += Decimal(r["verified_buy_turnover"] or "0")
-    # p335 recovered aggregates REPLACE p322 rows on rebuilt dates
-    rec_dates = set()
-    if REB_CKPT.is_file():
-        rec_dates = set(json.loads(REB_CKPT.read_text())
-                        .get("done_dates", []))
+    # p335 recovered aggregates REPLACE p322/p324 rows on rebuilt dates
     rsym = EV / f"p335_recovered_broker_symbol_daily_{STAMP}.csv.gz"
     if rsym.is_file():
         with gzip.open(rsym, "rt", newline="") as f:
@@ -478,7 +480,7 @@ def cmd_p335(args):
     best = {}
     if CLS.is_file():
         for r in csv.DictReader(CLS.open(newline="")):
-            if r["classification"] == "RECOVERABLE":
+            if r["classification"] in ("RECOVERABLE", "VERIFIED_COMPLETE"):
                 rec_dates.add(r["trade_date"])
                 # pick best non-kaggle source by row count
                 sc = counts.get(r["trade_date"], {})

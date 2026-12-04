@@ -173,3 +173,26 @@ calendar · independent human review/merge of PRs #41/#61/#72/#80/#79.
 - **P345**: acceptance package — all artifacts hash-bound; large
   symbol-daily regenerable via checkpoint output_sha256; commits and
   CI recorded in PR #83.
+
+## Final adjudication closure (2026-12-04)
+
+- **P341 complete**: 488 dual-source dates adjudicated —
+  **474 EXACT_EQUIVALENT + 3 ROUNDING_EQUIVALENT** (rounding pairs
+  4,956–6,014 per date on 2025-12-01/02/03 only) + **11 PARTIAL_DIFF**
+  genuine conflicts. The earlier 261 hf↔chukul "PARTIAL_OVERLAP"
+  verdicts were id-format artifacts, not conflicts.
+- **Classification upgraded**: VERIFIED_COMPLETE 477 / RECOVERABLE
+  221 / PARTIAL 15 / CONFLICT 2 (2024-07-29, 2024-08-01 — massive
+  bidirectional population disagreement ~70k rows each way).
+- **P335 second rebuild**: +282 dates (all newly-qualified) →
+  **703 total rebuilt dates**, checkpoint output_sha256 updated.
+- **P336 final (dedupe-fixed)**: p335 supersedes p324 on rebuilt
+  dates — fixed a double-count that had shown EXACT 79,652/DIFF
+  2,780. Final: **82,975 EXACT_AGREE (99.33%) / 347 TOLERANCE_ONLY /
+  58 DIFF / 154 UNAVAILABLE**. Residual DIFFs fully explained:
+  49 on 2024-09-15 (PARTIAL), 8 on 2024-07-29 (CONFLICT), 1 APHL
+  symbol on 2026-07-29. UNAVAILABLE = the 2 CONFLICT dates only.
+- **P337 final**: 686/698 restricted dates rebuilt; **12 remain
+  restricted** (genuine conflicts — never zero-filled).
+- **P343 handoff**: broker populations for 463 OHLCV-gap dates
+  delivered hash-bound; OHLCV reconstruction remains Agents 1/6/7.
