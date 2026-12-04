@@ -30,7 +30,7 @@ CKPT=EV/"t17_candles_checkpoint.json"
 CLS=EV/"t05_chronology_classification_v2.csv"
 LEDGER=EV/"t13_security_eligibility_ledger.csv.gz"
 BUCKETS=(5,15,30,60)
-METHODOLOGY="t17-t13-candles-1.3.0"
+METHODOLOGY="t17-t13-candles-1.3.1"
 
 def sha(p):
     try:return hashlib.sha256(Path(p).read_bytes()).hexdigest()
