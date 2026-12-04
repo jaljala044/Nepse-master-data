@@ -83,5 +83,22 @@
   "agent8_coordination": "evidence/g08_agent8_historical_price_handoff_2026-12-04.json \u2014 281 EQ with listing/observed windows; NABIL prioritized; agent6 independently produced identical 1,426-row Dec turnover fill (bc730738) corroborating g04",
   "agent4_incremental": "p_agent4_p355_triggering_events @f899c878 reproduces 619+48 classes with per-record DECLARED_UNATTESTED detail \u2014 no promotion; 667 remain restricted",
   "generated": "2026-12-04"
+ },
+ "final_coverage_clearance_2026-12-04": {
+  "1_sfcl_conflict": "RESOLVED \u2014 listed_companies (Agent-7 register) classifies SFCL id256 as Equity/D; my earlier NON_EQUITY_OTHER was a classifier-default artifact. g12 now uses listed_companies instrumentType as authoritative: 209 delisted/suspended equities reclassified EQUITY; UNCLASSIFIED bucket (276) honest-unknown, never defaulted non-equity",
+  "2_traded_evidence": "g13 now requires TRADED candidate row + bound evidence sha256 per record date \u2014 caught BENH 2026-10-15 QUARANTINED(NONPOSITIVE_PRICE) inside eligible set -> 8,013 VERIFIED / 1 UNVERIFIED (real P350 edge, kept restricted)",
+  "3_counts_hashes": "regenerated: master 942 rows (EQUITY 490, UNCLASSIFIED 276, DEBENTURE 86, MF 40, PREF 8, OTHER 42); lifecycle LISTED_ACTIVE 281 / DELISTED 365 / SUSPENDED 27 / INACTIVE 3 / CLASS_UNRESOLVED 121 / NON_EQUITY 145",
+  "4_ss_missing": "BHPL/GHL/HPPL NOT actually missing \u2014 histories exist in ingest RAW revisions (2024-03-04..2026-12-02, 943 rows); only the SS_LIVE mirror lacked them. g12 now reads RAW revisions first; with_observed_window 278->281 equities",
+  "5_nabil_adbl": "g08 handoff updated with priority pair identity bounds (NABIL id131 listing 1985-11-24; ADBL id397 listing 2010-08-16); Agents 6/8/9 coordination noted",
+  "6_daily": "incremental run executed; checkpoint 2026-12-03; 12-04 pending session close",
+  "7_agent4_10": "agent4 f899c878->700c7597 OCR progress only; triggering-events artifact consumed (619+48 DECLARED_UNATTESTED); agent10 no new CA facts",
+  "8_submission": "this artifact + corrected CSV/JSON/tools",
+  "hashes": {
+   "master_csv": "b494ce2795bec026a3922b0d4099c6ccb7b786be8ea7c82d4fe439efaa329daa",
+   "master_json": "240087dd3108ed1ed5c3cd5e4b8f2318af2470ec0efef706a7ae6f53ef2135d5",
+   "g13": "a8a3e58a85e8f01f64f2e3dab5645a88f16b46eb5713123f0122f59f8adaf50e",
+   "g08_handoff": "4547b01532c83d7506400207f0d1a99d7664808792e97b38a2413176715b2574"
+  },
+  "preserved": "suspension/CA/owner gates unchanged; 667 CA-restricted; 11-29 uncertified; admitted_records=0"
  }
 }

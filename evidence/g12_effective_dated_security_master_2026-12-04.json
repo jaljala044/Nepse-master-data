@@ -4,28 +4,29 @@
  "admitted_records": 0,
  "rows": 942,
  "class_counts": {
-  "NON_EQUITY_OTHER": 494,
-  "EQUITY": 281,
-  "DEBENTURE": 87,
-  "RIGHT": 1,
-  "MUTUAL_FUND": 30,
+  "UNCLASSIFIED": 276,
+  "EQUITY": 490,
+  "DEBENTURE": 86,
+  "MUTUAL_FUND": 40,
   "OTHER_NON_EQUITY": 42,
-  "PREFERENCE_SHARE": 7
+  "PREFERENCE_SHARE": 8
  },
  "lifecycle_counts": {
   "INACTIVE_SNAPSHOT": 3,
   "DELISTED_SNAPSHOT": 365,
   "LISTED_ACTIVE_EVIDENCED": 281,
-  "NON_EQUITY_INSTRUMENT": 266,
+  "CLASS_UNRESOLVED": 121,
+  "NON_EQUITY_INSTRUMENT": 145,
   "SUSPENDED_SNAPSHOT": 27
  },
  "with_listing_date": 281,
- "with_observed_window": 278,
+ "with_observed_window": 281,
  "ticker_conflicts": [],
  "sources": {
   "p349_classification": "2915a8c1de8ef0428cf30919b9b3f0fb8a0b309d0d5cd09eaec7c7d6e493b90e",
   "p349_all_statuses": "361c6df524ef917a57374cce25c7f357cc900833154f6d68dfddbb2623f04bbe",
-  "g06_resolution": "bb913a134cac797f99dc33453ef91dcccd671876cfa20d4c6d6f9ec9e0b421ca"
+  "g06_resolution": "bb913a134cac797f99dc33453ef91dcccd671876cfa20d4c6d6f9ec9e0b421ca",
+  "listed_companies": "a3e4eb92cf145e56d1b00942eda016f44f3b6051b5d6dfebb5970f4d467fd05d"
  },
  "input_manifest": {
   "official_payload_files": 51,
@@ -84,6 +85,8 @@
   },
   "ss_history_files": 279,
   "ss_history_combined_sha256": "6d9cc43844cee6ca0669c97e765030f172248f3743a585c952cee2df016e03cc",
+  "ss_raw_revision_files": 574,
+  "ss_raw_combined_sha256": "33a0a76cb3a210e8fd43da5faf488901e8916b21ed9d6e81171466a6020dc4a3",
   "staging_root_env": "NEPSE_STAGING_ROOT",
   "ss_dir_env": "NEPSE_SS_DIR"
  },

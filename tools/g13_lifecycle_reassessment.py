@@ -11,6 +11,7 @@ No promotion to fully certified; owner authorization unchanged.
 """
 import csv
 import json
+import os
 import sys
 from collections import Counter
 from pathlib import Path
@@ -43,6 +44,35 @@ def main():
     after = Counter()
     per_symbol = Counter()
     identity_conflicts = []
+
+    # date-level TRADED evidence pre-pass: VERIFIED_LISTED_OBSERVED
+    # requires a TRADED candidate row with bound evidence sha256 on the
+    # record's own trading_date
+    import hashlib
+    stg = Path(os.environ.get(
+        "NEPSE_STAGING_ROOT",
+        "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/"
+        "staging/continuous_ingest"))
+    cand_by_date, cand_hashes = {}, {}
+    traded_by_key = {}
+    for r in eligible:
+        d, s = r["trade_date"], r["symbol"]
+        if d not in cand_by_date:
+            cf = stg / "candidates" / f"{d}.json"
+            if cf.exists():
+                cand_hashes[d] = hashlib.sha256(
+                    cf.read_bytes()).hexdigest()
+                cand_by_date[d] = json.loads(cf.read_text())["rows"]
+            else:
+                cand_by_date[d] = []
+        traded_by_key[(d, s)] = any(
+            x.get("symbol") == s
+            and x.get("trading_status") == "TRADED"
+            and (x.get("evidence") or {}).get("sha256")
+            for x in cand_by_date[d])
+    traded_ok = sum(1 for v in traded_by_key.values() if v)
+    traded_missing = len(traded_by_key) - traded_ok
+
     for r in eligible:
         key = (r["symbol"], r["security_id"])
         m = master.get(key)
@@ -57,7 +87,8 @@ def main():
         ok = bool(m) and m["instrument_class"] == "EQUITY" \
             and m["listing_date"] \
             and m["listing_date"] <= r["trade_date"] \
-            and m["snapshot_active_status"] == "A"
+            and m["snapshot_active_status"] == "A" \
+            and traded_by_key.get((r["trade_date"], r["symbol"]), False)
         new = "VERIFIED_LISTED_OBSERVED" if ok else "UNVERIFIED"
         after[new] += 1
         per_symbol[r["symbol"]] += 0 if ok else 1
@@ -82,6 +113,13 @@ def main():
         - after.get("VERIFIED_LISTED_OBSERVED", 0),
         "identity_conflicts": identity_conflicts,
         "identity_conflict_count": len(identity_conflicts),
+        "traded_evidence": {
+            "traded_rows_verified": traded_ok,
+            "traded_rows_missing": traded_missing,
+            "candidate_sha256_by_date": cand_hashes,
+            "semantics": "VERIFIED_LISTED_OBSERVED requires a TRADED "
+                         "candidate row with bound evidence sha256 on "
+                         "the record's own trading_date"},
         "symbols_still_unverified": sorted(
             s for s, n in per_symbol.items() if n > 0),
         "financial": {"budget_usd": 0},

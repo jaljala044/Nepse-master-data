@@ -2267,9 +2267,35 @@
    "last_observed": "2026-11-27"
   }
  ],
- "master_sha256": "2c36de08c359322a9c6e0276110fa25362c4337e31e6990cc86734eaff1af5f2",
+ "master_sha256": "b494ce2795bec026a3922b0d4099c6ccb7b786be8ea7c82d4fe439efaa329daa",
  "financial": {
   "budget_usd": 0
  },
- "status": "READY_FOR_INDEPENDENT_REVIEW"
+ "status": "READY_FOR_INDEPENDENT_REVIEW",
+ "priority_pair": {
+  "NABIL": {
+   "security_id": "131",
+   "isin": "NPE025A00004",
+   "listing_date": "1985-11-24",
+   "first_observed_trade": "2024-03-04",
+   "last_observed_trade": "2026-12-03",
+   "lifecycle_class": "LISTED_ACTIVE_EVIDENCED"
+  },
+  "ADBL": {
+   "security_id": "397",
+   "isin": "NPE001A00005",
+   "listing_date": "2010-08-16",
+   "first_observed_trade": "2024-03-04",
+   "last_observed_trade": "2026-12-03",
+   "lifecycle_class": "LISTED_ACTIVE_EVIDENCED"
+  }
+ },
+ "coordination": {
+  "agents": [
+   6,
+   8,
+   9
+  ],
+  "note": "Agent-6 recovered 112 missing OHLCV (bc730738) + identical Dec turnover fill; Agent-8 owns canonical generation; Agent-9 consumer rehearsal. This handoff supplies identity/listing bounds only \u2014 no price fabrication."
+ }
 }
