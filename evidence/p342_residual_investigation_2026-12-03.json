@@ -1,6 +1,6 @@
 {
  "artifact": "p342_residual_investigation",
- "generated_utc": "2026-12-04T00:00:00+00:00",
+ "generated_utc": "2026-12-04T06:00:00+00:00",
  "methodology_version": "p333-p340-v1",
  "diff_records": 2780,
  "diff_dates": 48,
@@ -10,12 +10,14 @@
  },
  "unclassified_date": {
   "trade_date": "2026-07-29",
-  "classification": "NOT_IN_P334_INVENTORY",
+  "classification": "RESOLVED_SINGLE_SYMBOL_CONFLICT",
   "counts": {
-   "chukul_floorsheet": 48072,
-   "hf_floorsheet": 48072
+   "hf": 48072,
+   "chukul": 48072,
+   "kaggle": "absent (post-2026-04-29)"
   },
-  "note": "sidecar date outside affected inventory \u2014 requires source audit"
+  "finding": "verified_open session; hf==chukul equal counts AND equal txn-id multisets (no EQDIFF row) -> dual-source consistent population. Sidecar: 200/201 EXACT_AGREE; single DIFF = APHL broker sell 15,009,935.70 vs verified 14,950,505.70 (diff 59,430, 0.40%) \u2014 floorsheet buy==sell self-consistent; genuine single-symbol source difference retained restricted, not resolved",
+  "admitted_records": 0
  },
  "partial_conflict_dates": [
   "2024-07-15",

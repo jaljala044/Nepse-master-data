@@ -25,8 +25,12 @@ STAMP = "2026-12-03"
 OUT = EV / f"p341_rounding_adjudication_{STAMP}.csv"
 OUT2 = None
 SUM = EV / f"p341_rounding_adjudication_{STAMP}.json"
-ARCH = Path("/Users/mac/Desktop/Nepse Elite V3.01/"
-            "Nepse-master-data/data/staging")
+def _arch():
+    import os
+    return Path(os.environ.get(
+        "NEPSE_ARCHIVE_ROOT",
+        "/Users/mac/Desktop/Nepse Elite V3.01/"
+        "Nepse-master-data")) / "data/staging"
 
 sys.path.insert(0, str(ROOT / "tools"))
 import p322_broker_intelligence_hardening as p322  # noqa: E402
@@ -82,7 +86,13 @@ def is_rounding(hf_r, ch_r):
     if None in (hf_r["amount"], ch_r["amount"], hf_r["quantity"],
                 hf_r["rate"]):
         return False
-    diff = abs(hf_r["amount"] - ch_r["amount"])
+    try:
+        diff = abs(hf_r["amount"] - ch_r["amount"])
+    except Exception:
+        return False
+    if not (diff.is_finite() and hf_r["amount"].is_finite()
+            and ch_r["amount"].is_finite()):
+        return False
     if diff >= Decimal("1.0"):
         return False
     prod = (hf_r["quantity"] * hf_r["rate"]).quantize(
@@ -163,8 +173,9 @@ def main():
     totals = Counter()
     for idx, r in enumerate(rows):
         d = r["trade_date"]
-        hf_p = ARCH / "hf_floorsheet" / f"{d}.csv.gz"
-        ch_p = ARCH / "chukul_floorsheet/bydate" / f"{d}.json"
+        arch = _arch()
+        hf_p = arch / "hf_floorsheet" / f"{d}.csv.gz"
+        ch_p = arch / "chukul_floorsheet/bydate" / f"{d}.json"
         rec = {"trade_date": d, "prior_5field": r["hf_chukul"]}
         try:
             hf_rows = list(norm_rows("hf", hf_p)) if hf_p.is_file() \
