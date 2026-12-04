@@ -1,0 +1,54 @@
+{
+ "artifact": "agent10_ca_certification_closure",
+ "generated": "2026-12-03",
+ "agent": 10,
+ "upstream": {
+  "agent4_head": "e76bf088",
+  "clearance": "agent10_ca_clearance_2026-12-03"
+ },
+ "t02_incremental": {
+  "clearance_event_tiers": {
+   "PARTIALLY_CORROBORATED_EVENT": 454,
+   "VERIFIED_DISTRIBUTION_EVENT": 86,
+   "PENDING_OCR_EVENT": 284,
+   "ZERO_DISTRIBUTION_EVENT": 77
+  },
+  "clearance_record_tiers": {
+   "PARTIALLY_CORROBORATED_EVENT": 333,
+   "VERIFIED_DISTRIBUTION_EVENT": 86,
+   "PENDING_OCR_EVENT": 200,
+   "ZERO_DISTRIBUTION_EVENT": 48
+  },
+  "note": "Agent 4 app-CA OCR index grew 211->256 docs; VERIFIED records rose 27->86, PENDING fell 437->200 records."
+ },
+ "t01_certification": {
+  "records": 86,
+  "all_single_application_id": true,
+  "identity_verified": 86,
+  "approval_language_present": 64,
+  "book_close_mentioned": 7,
+  "effective_mentioned": 0
+ },
+ "t03_discrepancies": {
+  "rows": 396,
+  "by_field": {
+   "cashDividend": 101,
+   "bonusShare": 75,
+   "(event-level)": 220
+  },
+  "high_priority_rows": 396
+ },
+ "t05_zero_review": {
+  "events": 70,
+  "by_class": {
+   "NO_DISTRIBUTION_FIELDS_DECLARED": 70
+  },
+  "verified_zeros": 0
+ },
+ "t04_merger": {
+  "nimb": "SINGLE_SOURCE_UNVERIFIED — condition (2) of NRB letter 56523 states ratio १:०.१० in order 'नइब र मेगा' (NIBL first); acquirer NIBL verified (doc 57555) but direction of 1:0.10 and scheme-document terms remain unresolved. Do NOT use for adjustment.",
+  "klbsl_66007": "NEEDS_IMAGE_REVIEW — dual-engine OCR (tesseract + Apple Vision) both fail on all dates; scan degradation confirmed. MOU doc 64670 verified: BS 2080/04/09 signing, letter 2080/04/10.",
+  "gmfil": "UNRESOLVED_PENDING_PAGE_REVIEW — arithmetic cross-check: revised bonus रु.६,१७,७६,००० on ~950.4M paid-up ≈6.5% consistent with app 6.5 direct; proposal ~70% vs app 7.0 ambiguity persists."
+ },
+ "admitted_records": 0
+}
