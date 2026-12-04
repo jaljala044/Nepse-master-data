@@ -7,18 +7,18 @@
   "unique_payload_sha256": 720,
   "duplicate_payload_groups": 18
  },
- "index_documents": 499,
- "pending_documents": 239,
+ "index_documents": 639,
+ "pending_documents": 99,
  "status_counts": {
-  "done": 496,
+  "done": 636,
   "duplicate_of": 3
  },
  "done_by_class": {
-  "quarterly_statement": 482,
-  "annual_report": 14
+  "quarterly_statement": 619,
+  "annual_report": 17
  },
- "unique_payloads_completed": 488,
- "suspect_documents": 38,
+ "unique_payloads_completed": 626,
+ "suspect_documents": 51,
  "page_count_mismatch_documents": 0,
  "inaccessible_documents": 0,
  "failed_documents": 0,
@@ -33,13 +33,14 @@
   "dpi": "200",
   "psm": "4",
   "langs": "nep+eng",
-  "script_sha256": "1c9d83625cb507e40813e2b7c4eb54608acadb81cbedc80da4ded51d6b78d06e"
+  "script_sha256": "a653ec36ad1e6d2da03d64d8461b6ac85649a45267902ed9d39e51a1e435255c"
  },
  "engine_sig": "f2c9d816094242a6",
  "reconcile_note": "738 register docs dedup to 720 unique payloads; duplicate_of entries preserve all capture_ids via duplicate_capture_ids.",
  "agent_packages": {
   "agent_1": [
    "p_agent4_app_ca_conflict_join_2026-12-03.json",
+   "p_agent4_p355_triggering_events_2026-12-03.json",
    "p_agent4_app_ca_event_timeline_2026-12-03.json",
    "p_agent4_p355_resolution_evidence_2026-12-03.json",
    "p_agent4_ca_evidence_ledger_2026-12-03.json",
@@ -68,7 +69,9 @@
   ],
   "agent_10": [
    "p_agent4_ocr_738_index_2026-12-03.json (suspect_pages)",
-   "p_agent4_bs_ad_audit_2026-12-03.json"
+   "p_agent4_bs_ad_audit_2026-12-03.json",
+   "p_agent4_ratio_review_notes_2026-12-03.json",
+   "p_agent4_p355_triggering_events_2026-12-03.json"
   ],
   "agent_11": [
    "test_p_agent4_ocr_integrity.py",
@@ -78,7 +81,9 @@
    "p_agent4_bs_ad_audit_2026-12-03.json",
    "p_agent4_p355_resolution_evidence_2026-12-03.json",
    "p_agent4_app_ca_conflict_join_2026-12-03.json",
-   "p_agent4_app_ca_event_timeline_2026-12-03.json"
+   "p_agent4_app_ca_event_timeline_2026-12-03.json",
+   "p_agent4_p355_triggering_events_2026-12-03.json",
+   "p_agent4_ratio_review_notes_2026-12-03.json"
   ]
  },
  "admitted_records": 0
