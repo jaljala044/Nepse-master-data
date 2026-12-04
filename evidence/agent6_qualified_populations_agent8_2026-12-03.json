@@ -1,0 +1,42 @@
+{
+ "artifact": "agent6_qualified_populations_for_agent8",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "status": "STAGED_CANDIDATES_FOR_IMMUTABLE_GENERATION",
+ "populations": {
+  "floorsheet_reconstructed_ohlcv": {
+   "file": "evidence/agent6_ohlcv_v2_reconstructed_2026-12-03.csv",
+   "rows": 35287,
+   "sessions": 112,
+   "sha256": "912b85bc83626925ecc672cf7f402bc5579cdd573374fd3422308dc6f1a94fd2",
+   "qualification": "per-record ohlc_order_class; open/close NaN where Agent-7 p306 chronology unproven; primary=max qualified OC coverage (chukul>hf>kaggle); security_id/instrument_type/lifecycle joined from Agent-1 p349 master (8,288 rows unresolved -> non-EQ-master instruments, flagged not guessed)",
+   "eq_rows": 26999,
+   "unresolved_security_id_rows": 8288
+  },
+  "historydata_recovered_ohlcv": {
+   "file": "evidence/agent6_chukul_historydata_recovered_ohlcv_2026-12-03.csv",
+   "rows": 26999,
+   "sessions": 112,
+   "sha256": "c8066bc21652004a7eee4c9ea900c7173ee8a19146ccd050ed8e1eb6258c0bfa",
+   "qualification": "NEPSE-history lineage bars; Decimal-category validation vs floorsheet in companion artifact"
+  },
+  "nonuniverse_equity_price_histories": {
+   "file": "evidence/agent6_nonuniverse_price_histories_2026-12-03.csv",
+   "rows": 159442,
+   "symbols": 77,
+   "sha256": "168fd7661e35becf193eedfde895eecfd015a104129634292dcde47f5f5f7fa8",
+   "qualification": "EQ-only per Agent-1 p349 master; full chukul_historydata history; includes NABIL/ADBL and other non-204-universe equities"
+  },
+  "decimal_category_detail": {
+   "file": "evidence/agent6_ohlcv_v2_decimal_categories_2026-12-03.csv",
+   "sha256": "59753680436073aebe3e57c44c680029fbbae08f7446e67be0f506932d43e9c0",
+   "note": "per-key EXACT/TOLERANCE_ONLY/CONFLICT/MISSING_FLOOR for all 26,999 overlaps"
+  }
+ },
+ "turnover_note": "1,426 December turnover rows already delivered by Agent-1 g04 gap-fill \u2014 corroboration only, NOT re-counted here",
+ "restrictions": [
+  "admission decision belongs to Agent-8 immutable successor generation / calendar owner",
+  "admitted_records=0; research-only",
+  "November 29 remains uncertified"
+ ]
+}
