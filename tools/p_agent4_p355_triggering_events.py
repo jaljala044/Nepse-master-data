@@ -176,6 +176,10 @@ def main():
                  else "ZERO_OR_NO_AMOUNT_EVENTS_IN_WINDOW"
                  if hits else "NO_TRIGGERING_EVENT_FOUND")
         cls_counts[klass] += 1
+        # record-level rollup for adjudication
+        nonzero_amts = [t["amounts"] for t in trig
+                        if sum(t["amounts"].values()) > 0]
+        rels = Counter(t["record_vs_book_close"] for t in trig)
         out_records.append({
             "date": r["date"], "symbol": r["symbol"],
             "security_id": r.get("security_id"),
@@ -183,6 +187,20 @@ def main():
             "triggering_stage_keys": sorted(
                 {h["stage_key"] for h in hits}),
             "match_class": klass,
+            "rollup": {
+                "n_events": len(trig),
+                "n_nonzero_events": len(nonzero_amts),
+                "nonzero_amounts": nonzero_amts,
+                "book_close_relations": dict(rels),
+                "earliest_book_close": min(
+                    (t["stage_dates"].get("book_close_date")
+                     for t in trig if t["stage_dates"].get(
+                         "book_close_date")), default=None),
+                "latest_book_close": max(
+                    (t["stage_dates"].get("book_close_date")
+                     for t in trig if t["stage_dates"].get(
+                         "book_close_date")), default=None),
+            },
             "triggering_events": trig,
         })
 
