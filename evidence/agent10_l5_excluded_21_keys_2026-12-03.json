@@ -1,0 +1,585 @@
+{
+ "admitted_records": 0,
+ "artifact": "agent10_l5_excluded_21_keys_2026-12-03",
+ "count": 21,
+ "keys": [
+  {
+   "affected_field": "close",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "original_ohlc": {
+    "close": "270.0",
+    "high": "279.0",
+    "low": "270.0",
+    "open": "280.0"
+   },
+   "price_basis": "unadjusted",
+   "proposed_value": "270",
+   "reconstructed_ohlc": {
+    "close": "270",
+    "high": "279",
+    "low": "270",
+    "open": "280.0"
+   },
+   "replacement_source_hash": "a6a4f207f4ab282155d9b69cf5f88319a3753022b2f33d83d49440ca6ac0d168",
+   "security_id": "360",
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "symbol": "AHPC",
+   "trade_date": "2015-12-06",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID"
+  },
+  {
+   "affected_field": "high",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "original_ohlc": {
+    "close": "270.0",
+    "high": "279.0",
+    "low": "270.0",
+    "open": "280.0"
+   },
+   "price_basis": "unadjusted",
+   "proposed_value": "279",
+   "reconstructed_ohlc": {
+    "close": "270",
+    "high": "279",
+    "low": "270",
+    "open": "280.0"
+   },
+   "replacement_source_hash": "a6a4f207f4ab282155d9b69cf5f88319a3753022b2f33d83d49440ca6ac0d168",
+   "security_id": "360",
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "symbol": "AHPC",
+   "trade_date": "2015-12-06",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID"
+  },
+  {
+   "affected_field": "low",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "original_ohlc": {
+    "close": "270.0",
+    "high": "279.0",
+    "low": "270.0",
+    "open": "280.0"
+   },
+   "price_basis": "unadjusted",
+   "proposed_value": "270",
+   "reconstructed_ohlc": {
+    "close": "270",
+    "high": "279",
+    "low": "270",
+    "open": "280.0"
+   },
+   "replacement_source_hash": "a6a4f207f4ab282155d9b69cf5f88319a3753022b2f33d83d49440ca6ac0d168",
+   "security_id": "360",
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "symbol": "AHPC",
+   "trade_date": "2015-12-06",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID"
+  },
+  {
+   "affected_field": "open",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "geometry_violation": [
+    "high_below_low",
+    "high_below_open_or_close",
+    "low_above_open_or_close"
+   ],
+   "original_ohlc": {
+    "close": "99.0",
+    "high": "99.0",
+    "low": "100.0",
+    "open": "102.0"
+   },
+   "price_basis": "unadjusted",
+   "proposed_value": "102",
+   "reconstructed_ohlc": {
+    "close": "99.0",
+    "high": "99.0",
+    "low": "100.0",
+    "open": "102"
+   },
+   "replacement_source_hash": "510b6b03de63e225bf66852e214344cb2bf787c3df9769e93d4de1a352285443",
+   "security_id": "360",
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "symbol": "AHPC",
+   "trade_date": "2019-09-19",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID"
+  },
+  {
+   "affected_field": "open",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "geometry_violation": [
+    "high_below_low",
+    "high_below_open_or_close",
+    "low_above_open_or_close"
+   ],
+   "original_ohlc": {
+    "close": "100.0",
+    "high": "99.0",
+    "low": "100.0",
+    "open": "97.0"
+   },
+   "price_basis": "unadjusted",
+   "proposed_value": "97",
+   "reconstructed_ohlc": {
+    "close": "100.0",
+    "high": "99.0",
+    "low": "100.0",
+    "open": "97"
+   },
+   "replacement_source_hash": "510b6b03de63e225bf66852e214344cb2bf787c3df9769e93d4de1a352285443",
+   "security_id": "360",
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "symbol": "AHPC",
+   "trade_date": "2020-01-16",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID"
+  },
+  {
+   "affected_field": "close",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "original_ohlc": {
+    "close": "1326.0",
+    "high": "1326.0",
+    "low": "1230.0",
+    "open": "1206.0"
+   },
+   "price_basis": "unadjusted",
+   "proposed_value": "1352",
+   "reconstructed_ohlc": {
+    "close": "1352",
+    "high": "1326",
+    "low": "1230",
+    "open": "1230"
+   },
+   "replacement_source_hash": "b523bdd1206607dc067424c72a1c916299e762e8fa062b42dd8fd65047f848e1",
+   "security_id": "1741",
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "symbol": "MERO",
+   "trade_date": "2017-04-27",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID"
+  },
+  {
+   "affected_field": "high",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "original_ohlc": {
+    "close": "1326.0",
+    "high": "1326.0",
+    "low": "1230.0",
+    "open": "1206.0"
+   },
+   "price_basis": "unadjusted",
+   "proposed_value": "1326",
+   "reconstructed_ohlc": {
+    "close": "1352",
+    "high": "1326",
+    "low": "1230",
+    "open": "1230"
+   },
+   "replacement_source_hash": "b523bdd1206607dc067424c72a1c916299e762e8fa062b42dd8fd65047f848e1",
+   "security_id": "1741",
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "symbol": "MERO",
+   "trade_date": "2017-04-27",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID"
+  },
+  {
+   "affected_field": "low",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "original_ohlc": {
+    "close": "1326.0",
+    "high": "1326.0",
+    "low": "1230.0",
+    "open": "1206.0"
+   },
+   "price_basis": "unadjusted",
+   "proposed_value": "1230",
+   "reconstructed_ohlc": {
+    "close": "1352",
+    "high": "1326",
+    "low": "1230",
+    "open": "1230"
+   },
+   "replacement_source_hash": "b523bdd1206607dc067424c72a1c916299e762e8fa062b42dd8fd65047f848e1",
+   "security_id": "1741",
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "symbol": "MERO",
+   "trade_date": "2017-04-27",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID"
+  },
+  {
+   "affected_field": "open",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "original_ohlc": {
+    "close": "1326.0",
+    "high": "1326.0",
+    "low": "1230.0",
+    "open": "1206.0"
+   },
+   "price_basis": "unadjusted",
+   "proposed_value": "1230",
+   "reconstructed_ohlc": {
+    "close": "1352",
+    "high": "1326",
+    "low": "1230",
+    "open": "1230"
+   },
+   "replacement_source_hash": "b523bdd1206607dc067424c72a1c916299e762e8fa062b42dd8fd65047f848e1",
+   "security_id": "1741",
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "symbol": "MERO",
+   "trade_date": "2017-04-27",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID"
+  },
+  {
+   "affected_field": "close",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "original_ohlc": {
+    "close": "2805.0",
+    "high": "2805.0",
+    "low": "2601.0",
+    "open": "2550.0"
+   },
+   "price_basis": "unadjusted",
+   "proposed_value": "2861",
+   "reconstructed_ohlc": {
+    "close": "2861",
+    "high": "2805",
+    "low": "2601",
+    "open": "2601"
+   },
+   "replacement_source_hash": "b523bdd1206607dc067424c72a1c916299e762e8fa062b42dd8fd65047f848e1",
+   "security_id": "1741",
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "symbol": "MERO",
+   "trade_date": "2017-05-22",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID"
+  },
+  {
+   "affected_field": "high",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "original_ohlc": {
+    "close": "2805.0",
+    "high": "2805.0",
+    "low": "2601.0",
+    "open": "2550.0"
+   },
+   "price_basis": "unadjusted",
+   "proposed_value": "2805",
+   "reconstructed_ohlc": {
+    "close": "2861",
+    "high": "2805",
+    "low": "2601",
+    "open": "2601"
+   },
+   "replacement_source_hash": "b523bdd1206607dc067424c72a1c916299e762e8fa062b42dd8fd65047f848e1",
+   "security_id": "1741",
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "symbol": "MERO",
+   "trade_date": "2017-05-22",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID"
+  },
+  {
+   "affected_field": "low",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "original_ohlc": {
+    "close": "2805.0",
+    "high": "2805.0",
+    "low": "2601.0",
+    "open": "2550.0"
+   },
+   "price_basis": "unadjusted",
+   "proposed_value": "2601",
+   "reconstructed_ohlc": {
+    "close": "2861",
+    "high": "2805",
+    "low": "2601",
+    "open": "2601"
+   },
+   "replacement_source_hash": "b523bdd1206607dc067424c72a1c916299e762e8fa062b42dd8fd65047f848e1",
+   "security_id": "1741",
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "symbol": "MERO",
+   "trade_date": "2017-05-22",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID"
+  },
+  {
+   "affected_field": "open",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "original_ohlc": {
+    "close": "2805.0",
+    "high": "2805.0",
+    "low": "2601.0",
+    "open": "2550.0"
+   },
+   "price_basis": "unadjusted",
+   "proposed_value": "2601",
+   "reconstructed_ohlc": {
+    "close": "2861",
+    "high": "2805",
+    "low": "2601",
+    "open": "2601"
+   },
+   "replacement_source_hash": "b523bdd1206607dc067424c72a1c916299e762e8fa062b42dd8fd65047f848e1",
+   "security_id": "1741",
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "symbol": "MERO",
+   "trade_date": "2017-05-22",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID"
+  },
+  {
+   "affected_field": "close",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "geometry_violation": [
+    "low_above_open_or_close"
+   ],
+   "original_ohlc": {
+    "close": "1380.0",
+    "high": "1380.0",
+    "low": "1377.0",
+    "open": "1365.0"
+   },
+   "price_basis": "unadjusted",
+   "proposed_value": "1380",
+   "reconstructed_ohlc": {
+    "close": "1380",
+    "high": "1380",
+    "low": "1377",
+    "open": "1365.0"
+   },
+   "replacement_source_hash": "18dcb004e992c1313f240bfb158564e72582aecd5bb4f298dcc0a651dfafab37",
+   "security_id": "1741",
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "symbol": "MERO",
+   "trade_date": "2018-01-09",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID"
+  },
+  {
+   "affected_field": "high",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "geometry_violation": [
+    "low_above_open_or_close"
+   ],
+   "original_ohlc": {
+    "close": "1380.0",
+    "high": "1380.0",
+    "low": "1377.0",
+    "open": "1365.0"
+   },
+   "price_basis": "unadjusted",
+   "proposed_value": "1380",
+   "reconstructed_ohlc": {
+    "close": "1380",
+    "high": "1380",
+    "low": "1377",
+    "open": "1365.0"
+   },
+   "replacement_source_hash": "18dcb004e992c1313f240bfb158564e72582aecd5bb4f298dcc0a651dfafab37",
+   "security_id": "1741",
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "symbol": "MERO",
+   "trade_date": "2018-01-09",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID"
+  },
+  {
+   "affected_field": "low",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "geometry_violation": [
+    "low_above_open_or_close"
+   ],
+   "original_ohlc": {
+    "close": "1380.0",
+    "high": "1380.0",
+    "low": "1377.0",
+    "open": "1365.0"
+   },
+   "price_basis": "unadjusted",
+   "proposed_value": "1377",
+   "reconstructed_ohlc": {
+    "close": "1380",
+    "high": "1380",
+    "low": "1377",
+    "open": "1365.0"
+   },
+   "replacement_source_hash": "18dcb004e992c1313f240bfb158564e72582aecd5bb4f298dcc0a651dfafab37",
+   "security_id": "1741",
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "symbol": "MERO",
+   "trade_date": "2018-01-09",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID"
+  },
+  {
+   "affected_field": "close",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "original_ohlc": {
+    "close": "1460.0",
+    "high": "1460.0",
+    "low": "1452.0",
+    "open": "1466.0"
+   },
+   "price_basis": "unadjusted",
+   "proposed_value": "1460",
+   "reconstructed_ohlc": {
+    "close": "1460",
+    "high": "1460",
+    "low": "1452",
+    "open": "1466.0"
+   },
+   "replacement_source_hash": "32d47056ede66e95a204722d22df1e8c0e890a94616dba82e4028d625b69af69",
+   "security_id": "574",
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "symbol": "SKBBL",
+   "trade_date": "2015-04-22",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID"
+  },
+  {
+   "affected_field": "high",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "original_ohlc": {
+    "close": "1460.0",
+    "high": "1460.0",
+    "low": "1452.0",
+    "open": "1466.0"
+   },
+   "price_basis": "unadjusted",
+   "proposed_value": "1460",
+   "reconstructed_ohlc": {
+    "close": "1460",
+    "high": "1460",
+    "low": "1452",
+    "open": "1466.0"
+   },
+   "replacement_source_hash": "32d47056ede66e95a204722d22df1e8c0e890a94616dba82e4028d625b69af69",
+   "security_id": "574",
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "symbol": "SKBBL",
+   "trade_date": "2015-04-22",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID"
+  },
+  {
+   "affected_field": "low",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "original_ohlc": {
+    "close": "1460.0",
+    "high": "1460.0",
+    "low": "1452.0",
+    "open": "1466.0"
+   },
+   "price_basis": "unadjusted",
+   "proposed_value": "1452",
+   "reconstructed_ohlc": {
+    "close": "1460",
+    "high": "1460",
+    "low": "1452",
+    "open": "1466.0"
+   },
+   "replacement_source_hash": "32d47056ede66e95a204722d22df1e8c0e890a94616dba82e4028d625b69af69",
+   "security_id": "574",
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "symbol": "SKBBL",
+   "trade_date": "2015-04-22",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID"
+  },
+  {
+   "affected_field": "open",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "geometry_violation": [
+    "high_below_low",
+    "high_below_open_or_close"
+   ],
+   "original_ohlc": {
+    "close": "100.0",
+    "high": "99.0",
+    "low": "100.0",
+    "open": "101.0"
+   },
+   "price_basis": "unadjusted",
+   "proposed_value": "101",
+   "reconstructed_ohlc": {
+    "close": "100.0",
+    "high": "99.0",
+    "low": "100.0",
+    "open": "101"
+   },
+   "replacement_source_hash": "49cbd5920c2541359de61e67b23c127d45fce1aa133c7baaf4ac8778926291f4",
+   "security_id": "2759",
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "symbol": "SPDL",
+   "trade_date": "2020-07-27",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID"
+  },
+  {
+   "affected_field": "open",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "geometry_violation": [
+    "high_below_low",
+    "low_above_open_or_close"
+   ],
+   "original_ohlc": {
+    "close": "98.0",
+    "high": "99.0",
+    "low": "100.0",
+    "open": "96.0"
+   },
+   "price_basis": "unadjusted",
+   "proposed_value": "96",
+   "reconstructed_ohlc": {
+    "close": "98.0",
+    "high": "99.0",
+    "low": "100.0",
+    "open": "96"
+   },
+   "replacement_source_hash": "49cbd5920c2541359de61e67b23c127d45fce1aa133c7baaf4ac8778926291f4",
+   "security_id": "2759",
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "symbol": "SPDL",
+   "trade_date": "2020-08-05",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID"
+  }
+ ],
+ "purpose": "exact replay-population handoff: the 21 REJECT_INVALID_GEOMETRY keys excluded from the 1,397 staged package and from the 1,418 REVIEW_READY impact cohort denominator",
+ "reconciliation": "1,418 REVIEW_READY = 1,397 staged + these 21 keys (exact set equality)",
+ "research_only": true,
+ "source_artifact": "agent10_invalid_geometry_dispositions_2026-12-03.json",
+ "source_sha256": "f032c84b5df258397d21bf0223bf8227809279e45b364f5e98a47fbc534dd50b"
+}
