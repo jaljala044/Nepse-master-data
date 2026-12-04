@@ -93,7 +93,8 @@ DATASET_FILES = {
 
 def _dec(v):
     try:
-        return Decimal(str(v).strip())
+        value = Decimal(str(v).strip())
+        return value if value.is_finite() else None
     except (InvalidOperation, TypeError, ValueError):
         return None
 
@@ -305,13 +306,13 @@ def validate_bundle(manifest_path, payload_dir) -> dict:
                     a8, off = (_dec(r.get("agent8_source_turnover")),
                                _dec(r.get("official_turnover")))
                     if v == "EXACT_AGREE":
-                        if a8 is None or off is None or a8 != off:
+                        if a8 is None or off is None or min(a8, off) < 0 or a8 != off:
                             errors.append(
                                 f"corroboration_exact_agree_violation:"
                                 f"{rel}:{k}")
                             break
                     elif v == "MISMATCH":
-                        if a8 is None or off is None or a8 == off:
+                        if a8 is None or off is None or min(a8, off) < 0 or a8 == off:
                             errors.append(
                                 f"corroboration_mismatch_violation:"
                                 f"{rel}:{k}")
