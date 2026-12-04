@@ -35,7 +35,8 @@ ST = rec.ST
 STAMP = "2026-12-03"
 
 P306 = EV / "agent7_p306_chronology_classification_2026-12-03.csv"
-SECMASTER = EV / "agent1_p349_security_lifecycle_package_2026-12-03.csv"
+SECMASTER = EV / "agent1_g12_effective_dated_security_master_2026-12-04.csv"
+P346_RESTRICTION = EV / "agent5_p346_restricted_window_matrix_2026-12-04.json"
 HIST = EV / "agent6_chukul_historydata_recovered_ohlcv_2026-12-03.csv"
 
 TOL_ABS = Decimal("0.01")
@@ -159,9 +160,12 @@ def phase_b(floors, hist, secmaster):
         per_key.append(row)
     pk = pd.DataFrame(per_key)
     # security master join (Agent-1 effective-dated package)
-    sm = secmaster[["security_id", "symbol", "instrument_type",
-                    "listing_date", "trading_start_date",
-                    "permitted_to_trade", "lifecycle_evidence_status"]]
+    gcols = ["security_id", "instrument_class", "effective_from",
+             "effective_to", "lifecycle_class", "listing_date",
+             "first_observed_trade", "last_observed_trade",
+             "snapshot_active_status", "ticker_sid_conflicts",
+             "evidence"]
+    sm = secmaster[["security_id", "symbol"] + gcols[1:]]
     floors = floors.drop(columns=["security_id"], errors="ignore")
     floors = floors.merge(sm, on="symbol", how="left")
     return m, pk, cat, floors
@@ -240,7 +244,7 @@ def nonuniverse_histories():
                            "ohlcv_verified_*.csv")):
         uni |= set(pd.read_csv(f, usecols=["symbol"]).symbol)
     sm = pd.read_csv(SECMASTER)
-    eq = set(sm[sm.instrument_type == "EQ"].symbol)
+    eq = set(sm[sm.instrument_class == "EQUITY"].symbol)
     missing_eq = sorted(eq - uni)
     rows = []
     for sym in missing_eq:
@@ -280,13 +284,24 @@ def main():
         pk.to_csv(EV / f"agent6_ohlcv_v2_decimal_categories_"
                   f"{STAMP}.csv", index=False)
     else:
+        gcols = ["security_id", "instrument_class", "effective_from",
+                 "effective_to", "lifecycle_class", "listing_date",
+                 "first_observed_trade", "last_observed_trade",
+                 "snapshot_active_status", "ticker_sid_conflicts",
+                 "evidence"]
         floors_sm = floors.merge(
-            secmaster[["security_id", "symbol", "instrument_type",
-                       "listing_date", "trading_start_date",
-                       "permitted_to_trade",
-                       "lifecycle_evidence_status"]],
+            secmaster[["security_id", "symbol"] + gcols[1:]],
             on="symbol", how="left")
 
+    if P346_RESTRICTION.exists():
+        rm = json.loads(P346_RESTRICTION.read_text())
+        restr = set(rm.get("unresolved_restricted_dates", []))
+        part = set(rm.get("partial_rebuilt_dates", []))
+        floors_sm["agent5_broker_adjudication"] = \
+            floors_sm.trade_date.map(
+                lambda d: "UNRESOLVED_RESTRICTED" if d in restr
+                else ("PARTIAL_REBUILT_FLAGGED" if d in part
+                      else "OK"))
     floors_sm.to_csv(EV / f"agent6_ohlcv_v2_reconstructed_"
                      f"{STAMP}.csv", index=False)
     nu, missing_eq, uni = nonuniverse_histories()
@@ -308,12 +323,12 @@ def main():
             int(nu.symbol.nunique()) if not nu.empty else 0,
         "order_class_counts": floors.ohlc_order_class.value_counts()
         .to_dict() if "ohlc_order_class" in floors else {},
-        "eq_rows": int((floors_sm.instrument_type == "EQ").sum())
-        if "instrument_type" in floors_sm else None,
-        "non_eq_rows": int((floors_sm.instrument_type.notna()
-                            & (floors_sm.instrument_type != "EQ"))
-                           .sum())
-        if "instrument_type" in floors_sm else None,
+        "eq_rows": int((floors_sm.instrument_class == "EQUITY").sum())
+        if "instrument_class" in floors_sm else None,
+        "non_eq_rows": int((floors_sm.instrument_class.notna()
+                            & (floors_sm.instrument_class
+                               != "EQUITY")).sum())
+        if "instrument_class" in floors_sm else None,
         "unresolved_security_id_rows": int(
             floors_sm.security_id.isna().sum())
         if "security_id" in floors_sm else None,
@@ -343,12 +358,27 @@ def main():
                               .sum()),
             "note": "replaces ad-hoc verified-OHLCV symbol->sid map; "
                     "covers non-universe equities (ADBL/NABIL etc.)"},
+        "oddlot_investigation": "tools/agent6_oddlot_investigation.py "
+                                "-> evidence/agent6_oddlot_investigation_"
+                                "2026-12-03.json (deterministic "
+                                "every-kth sample of all low-CONFLICT "
+                                "keys; 100% odd-lot qty<=10)",
+        "source_bindings": "tools/agent6_ohlcv_source_bindings.py -> "
+                           "evidence/agent6_ohlcv_v2_source_bindings_"
+                           "2026-12-03.json (per date x source sha256)",
+        "nonuniverse_provenance": "evidence/agent6_nonuniverse_history_"
+                                  "provenance_2026-12-03.json (per-symbol "
+                                  "raw payload sha256 + UTC+1 ts rule)",
         "agent5_adjudication_consumed": {
             "p344_final_footprint": "421 rebuilt dates = truncation "
                                     "affected; qualified populations "
                                     "supersede truncated p322 rows",
             "p341_rounding": "195/208 EXACT_EQUIVALENT; 8 "
                              "CHUKUL_PARSE_ERROR; 5 PARTIAL_DIFF",
+            "p346_final": "703 dates rebuilt, sha256-verified repro; "
+                          "12 unresolved restricted dates + 5 partial "
+                          "rebuilt dates propagated as "
+                          "agent5_broker_adjudication column",
             "note": "broker-side adjudication is Agent-5 lane; my "
                     "floorsheet aggregates are OHLCV lane — no "
                     "double-counting"},

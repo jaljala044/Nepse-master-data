@@ -1,6 +1,6 @@
 {
  "artifact": "agent6_ohlcv_v2_reconstruct_qualify",
- "generated": "2026-12-03",
+ "generated": "2026-12-04",
  "admitted_records": 0,
  "status": "RESEARCH_ONLY_QUALIFIED_CANDIDATES",
  "phases": {
@@ -102,22 +102,49 @@
   "eq_rows": 26999,
   "non_eq_rows": 8288,
   "unresolved_security_id_rows": 8288,
-  "reconstructed_csv_sha256": "912b85bc83626925ecc672cf7f402bc5579cdd573374fd3422308dc6f1a94fd2"
+  "reconstructed_csv_sha256": "912b85bc83626925ecc672cf7f402bc5579cdd573374fd3422308dc6f1a94fd2",
+  "g12_resolved_rows": 35233,
+  "g12_unresolved_rows": 54,
+  "g12_equity_rows": 27458,
+  "g12_debenture_rows": 2903,
+  "g12_mutual_fund_rows": 2334,
+  "g12_other_non_equity_rows": 2347,
+  "g12_unclassified_rows": 191,
+  "p346_flagged_rows": 636,
+  "p346_unresolved_restricted_rows": 636
  },
  "security_master": {
-  "source": "agent1_p349_security_lifecycle_package_2026-12-03.csv (Agent-1 @ c38e1982)",
-  "eq_symbols": 281,
-  "note": "replaces ad-hoc verified-OHLCV symbol->sid map; covers non-universe equities (ADBL/NABIL etc.)"
+  "source": "agent1_g12_effective_dated_security_master_2026-12-04.csv (Agent-1 g11-g15 @ 9de9ea77)",
+  "rows": 942,
+  "supersedes": "p349 EQ-only package",
+  "class_counts": {
+   "EQUITY": 281,
+   "DEBENTURE": 87,
+   "MUTUAL_FUND": 30,
+   "OTHER_NON_EQUITY": 42,
+   "PREFERENCE_SHARE": 7,
+   "RIGHT": 1,
+   "NON_EQUITY_OTHER": 494
+  },
+  "floorsheet_resolution": "35,233/35,287 rows resolved; EQUITY 27,458 / DEBENTURE 2,903 / OTHER_NON_EQUITY 2,347 / MUTUAL_FUND 2,334 / UNCLASSIFIED 191 / unresolved 54"
  },
  "agent5_adjudication_consumed": {
   "p344_final_footprint": "421 rebuilt dates = truncation affected; qualified populations supersede truncated p322 rows",
   "p341_rounding": "195/208 EXACT_EQUIVALENT; 8 CHUKUL_PARSE_ERROR; 5 PARTIAL_DIFF",
-  "note": "broker-side adjudication is Agent-5 lane; my floorsheet aggregates are OHLCV lane \u2014 no double-counting"
+  "note": "broker-side adjudication is Agent-5 lane; my floorsheet aggregates are OHLCV lane \u2014 no double-counting",
+  "p346_final": "703 dates rebuilt sha256-verified; 12 unresolved restricted + 5 partial rebuilt dates propagated as agent5_broker_adjudication column (636 rows on 6 overlapping dates)"
  },
  "restrictions": [
   "staged candidates only \u2014 Agent-8 immutable generation decides admission",
   "open/close NaN where chronology unproven",
   "turnover candidates for Dec sessions DUPLICATE Agent-1 g04 delivery (1,426 identical keys/values) \u2014 corroboration only, not double-counted",
   "admitted_records=0"
- ]
+ ],
+ "handoff_artifacts": {
+  "source_bindings": "evidence/agent6_ohlcv_v2_source_bindings_2026-12-03.json (336 date x source sha256)",
+  "oddlot_investigation": "evidence/agent6_oddlot_investigation_2026-12-03.json",
+  "nonuniverse_provenance": "evidence/agent6_nonuniverse_history_provenance_2026-12-03.json (77 symbols, 159,442 bars, per-file sha256)",
+  "chart_coverage": "evidence/agent6_nonuniverse_chart_coverage_2026-12-04.json",
+  "agent8_handoff": "evidence/agent6_qualified_populations_agent8_2026-12-03.json"
+ }
 }
