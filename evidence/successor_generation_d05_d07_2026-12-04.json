@@ -1,0 +1,133 @@
+{
+  "admitted_records": 0,
+  "artifact": "successor_generation_d05_d07",
+  "budget_usd": 0,
+  "consumer_heads": {
+    "agent3": "scanner-a3-wt @ cebf2c8c",
+    "agent9": "scanner-a9-wt @ c878e291"
+  },
+  "d01_daily_extension": {
+    "artifact": "evidence/successor_input_validation_d01_d02_2026-12-04.json",
+    "artifact_sha256": "867cb1b70a3dd4220abd60e27557d943c0ab44333afcd280a7651e7e91cae3c2",
+    "coverage": "2026-11-30 through 2026-12-03; 2026-11-29 remains MISSING_EVIDENCE; no December 4 rows were available or validated",
+    "partition": "datasets/daily_ohlcv_extension/daily_ohlcv_extension.csv",
+    "rows": 7370,
+    "source": "verified/ohlcv/daily/ohlcv_verified_2026_l4ext.csv",
+    "source_sha256": "827e2628e0f5883ce869f7213c45747ff2a5806d995f6600aabba60ca9eab328"
+  },
+  "d02_turnover": {
+    "artifact": "evidence/successor_input_validation_d01_d02_2026-12-04.json",
+    "artifact_sha256": "867cb1b70a3dd4220abd60e27557d943c0ab44333afcd280a7651e7e91cae3c2",
+    "by_date": {
+      "2026-11-30": 358,
+      "2026-12-01": 350,
+      "2026-12-02": 366,
+      "2026-12-03": 352
+    },
+    "checks": "1,426 unique keys; Decimal-exact turnover; per-row evidence_sha256; zero overlap with latest canonical turnover sidecar; 313 non-master rows resolved by g06 as non-equity and retained research-only",
+    "partition": "datasets/turnover_gap_fill/turnover_gap_fill.csv",
+    "rows": 1426,
+    "source": "evidence/g04_turnover_sidecar_gap_fill_2026-12-04.csv",
+    "source_sha256": "5a8dad0edd8d87f58c0c3ca52b24728b61b3ae3d65db2cef734b4e4df071b7f3"
+  },
+  "d03_corporate_actions": {
+    "artifact": "evidence/d03_ca667_reassessment_2026-12-04.json",
+    "artifact_sha256": "e1dc615cee6cf6451f64b91b2078efd34321eee784722c287d00d8c76faa5a33",
+    "adjudication": {
+      "PRIMARY_DOC_HELD_OCR_NO_CORROBORATION": 70,
+      "PRIMARY_DOC_HELD_PENDING_OCR": 506,
+      "PRIMARY_DOC_VERIFIED": 91
+    },
+    "resolution": {
+      "NONZERO_DISTRIBUTION_EVENT_IN_WINDOW": 619,
+      "ZERO_STRUCTURED_BODY_MENTIONS_UNCERTAIN": 48
+    },
+    "restriction_status": "REMAINS_RESTRICTED for all 667 records",
+    "status": "No filing association was promoted to a certified effective corporate-action event"
+  },
+  "d04_historical_availability": {
+    "artifact": "evidence/d04_lifecycle_unverified_chukul_history_2026-12-04.json",
+    "artifact_sha256": "720ed8de79bc51182e038d6cd36aa8fadb098ff738f29be28ad8db78e47acccf",
+    "cohort": "77 lifecycle-unverified equities from segment_eligibility_2026-11-29.csv",
+    "coverage": "2024-03-07 through 2025-11-27",
+    "nabil_rows": 112,
+    "partition": "datasets/lifecycle_unverified_history/lifecycle_unverified_history.csv",
+    "rows": 8467,
+    "semantics": "Research-only history; does not clear lifecycle or certification gates"
+  },
+  "d05_immutable_successor": {
+    "bundle_contract": {
+      "checked_files": 27,
+      "checked_rows": 650601,
+      "command": "python3 tools/bundle_contract.py --manifest evidence/staging_bundle_rel-2026-12-04a_2026-12-04a.json --payload-dir /tmp/payload_rel-2026-12-04a",
+      "errors": [],
+      "ok": true
+    },
+    "bundle_manifest": "evidence/staging_bundle_rel-2026-12-04a_2026-12-04a.json",
+    "bundle_manifest_sha256": "c8d998740163b2c9e49d9c0cab474576f56572440e5eec3418b1fb4e8d97e327",
+    "dataset_sha256": "58c63f2a06dbb9e2a10686ee9171b72e258b9b129a2aed264500bd7a16ae112c",
+    "generation": "rel-2026-12-04a",
+    "generation_manifest_sha256": "dea9ac3985da40ee36270e74d7b466e6f9184a11dd4c43dc723e8ee92109c41c",
+    "generation_verify": {
+      "command": "python3 tools/canonical_release.py --root . verify releases/generations/rel-2026-12-04a",
+      "ok": true
+    },
+    "payload_roots": {
+      "certification": "evidence/bundle_payload_staging_bundle_rel-2026-12-04a_2026-12-04a",
+      "generation": "releases/generations/rel-2026-12-04a"
+    },
+    "production_activation": false,
+    "research_only": true
+  },
+  "d06_consumer_integration": {
+    "agent3": {
+      "consumer": "backend/app/canonical_history_consumer.py::load_certified_ohlcv_bars",
+      "head": "cebf2c8c",
+      "result": {
+        "bars": 0,
+        "reasons": ["no_eligible_records", "gate:unsigned_approval"],
+        "status": "BLOCKED",
+        "verdict_admission_allowed": false,
+        "verdict_verified_payload_files": 27
+      }
+    },
+    "agent9": {
+      "consumer": "scripts/staging_release_refresh.py",
+      "head": "c878e291",
+      "import_result": "IMPORTED+ACTIVATED staging_bundle_rel-2026-12-04a_2026-12-04a: 24 tables, previous=None",
+      "readback": {
+        "canonical_record_certification_2026_12_04a_rows": 211311,
+        "canonical_record_turnover_2026_12_04a_rows": 83534,
+        "daily_ohlcv_extension_rows": 7370,
+        "eligible_records": 0,
+        "lifecycle_unverified_history_rows": 8467,
+        "ohlcv_2026_session_date_column": true,
+        "turnover_gap_fill_rows": 1426
+      },
+      "verify_db": "VERIFY-OK generation staging_bundle_rel-2026-12-04a_2026-12-04a: 24 tables match stored schema+digests"
+    }
+  },
+  "d07_handoff": {
+    "agents": ["3", "5", "6", "9", "11"],
+    "matrix_rows": "six successor rows submitted on agent8/a11-retest-matrix for Agent-11 reconciliation",
+    "status": "READY_FOR_INDEPENDENT_REVIEW"
+  },
+  "financial": {
+    "budget_usd": 0,
+    "paid_services": "NONE",
+    "production_ai": "DISABLED"
+  },
+  "generated": "2026-12-04",
+  "kind": "successor_historical_generation_handoff",
+  "production_activation": false,
+  "restrictions": [
+    "canonical/ remains governed by the existing admission artifact with admitted_records=0",
+    "all new market/history partitions are RESEARCH_ONLY dataset partitions",
+    "all 667 CA-restricted records remain REMAINS_RESTRICTED",
+    "lifecycle-unverified history does not clear lifecycle or certification gates",
+    "2026-11-29 remains missing evidence and 2026-12-04 was not available/validated",
+    "no owner approval, admission, merge, paid service, or production activation was performed"
+  ],
+  "schema_version": 1,
+  "status": "BLOCKED_PENDING_DEPENDENCIES"
+}

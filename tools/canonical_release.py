@@ -613,6 +613,32 @@ DATASET_PRODUCERS = {
 }
 
 
+# Successor historical-generation research partitions (D01/D02/D04).
+# These are emitted beside DATASET_PRODUCERS so older immutable
+# generations remain verifiable; every row stays RESEARCH_ONLY and is
+# never promoted into canonical/ or the admitted-key set.
+RESEARCH_EXTENSION_PRODUCERS = {
+    "daily_ohlcv_extension": {
+        "path": "verified/ohlcv/daily/ohlcv_verified_2026_l4ext.csv",
+        "date_col": "trade_date",
+        "scope": "l4_official_today_price_research",
+        "status": "available",
+    },
+    "turnover_gap_fill": {
+        "path": "evidence/g04_turnover_sidecar_gap_fill_2026-12-04.csv",
+        "date_col": "trade_date",
+        "scope": "official_turnover_gap_fill",
+        "status": "available",
+    },
+    "lifecycle_unverified_history": {
+        "path": "evidence/d04_lifecycle_unverified_chukul_history_2026-12-04.csv",
+        "date_col": "trade_date",
+        "scope": "lifecycle_unverified_research_history",
+        "status": "available",
+    },
+}
+
+
 def emit_dataset_partition(root: Path, stage: Path, name: str,
                            spec: dict):
     """Copy the eligible (>=2015) slice of a producer dataset into the
@@ -936,6 +962,8 @@ def cmd_build(root: Path, admission: Path, out_root: Path,
     # T09: multi-dataset partitions (eligible producers only)
     datasets = {}
     for name, spec in DATASET_PRODUCERS.items():
+        datasets[name] = emit_dataset_partition(root, stage, name, spec)
+    for name, spec in RESEARCH_EXTENSION_PRODUCERS.items():
         datasets[name] = emit_dataset_partition(root, stage, name, spec)
 
     # T08: duplicate reconciliation over the held ledger
