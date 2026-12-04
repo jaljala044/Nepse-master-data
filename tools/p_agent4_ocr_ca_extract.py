@@ -70,6 +70,7 @@ def main():
     docs_scanned = 0
     seen_payloads = set()
     payload_dupes_skipped = 0
+    suppressed = {}
     for cid, v in sorted(docs.items()):
         if v.get("status") != "done":
             continue
@@ -81,6 +82,7 @@ def main():
         if ps:
             if ps in seen_payloads:
                 payload_dupes_skipped += 1
+                suppressed.setdefault(ps, []).append(cid)
                 continue
             seen_payloads.add(ps)
         docs_scanned += 1
@@ -125,8 +127,11 @@ def main():
         "task": "OCR integrity round T05: CA candidate extraction",
         "docs_scanned": docs_scanned,
         "payload_dupes_skipped": payload_dupes_skipped,
-        "dedup_rule": "first capture_id per payload_sha256; raced "
-                      "duplicate capture_ids suppressed",
+        "suppressed_capture_ids_by_payload": suppressed,
+        "dedup_rule": "lexically-first capture_id per payload_sha256 "
+                      "(sorted order — deterministic across input order "
+                      "and checkpoint resumes); suppressed capture_ids "
+                      "preserved above for provenance",
         "total_candidates": len(candidates),
         "admitted_records": 0,
         "note": "Candidates only — declaration is not ex-date proof; "
