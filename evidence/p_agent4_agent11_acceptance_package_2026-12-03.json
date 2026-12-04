@@ -1,15 +1,15 @@
 {
  "artifact": "p_agent4_agent11_acceptance_package",
- "generated": "2026-12-03T21:18:30.759521+00:00",
+ "generated": "2026-12-04T09:50:50.964897+00:00",
  "agent": 4,
  "branch": "agent4/local-ocr-evidence-recovery",
- "head": "8e58eb06583aa7365faf8385be67fd754824da8c",
+ "head": "c27f02ab0ce65a179583a6a5ed03307feda67ee2",
  "task": "T15 final acceptance package for Agent 11",
  "artifacts": [
   {
    "file": "evidence/p_agent4_ocr_738_index_2026-12-03.json",
-   "sha256": "0c3dcbf40307e15ea4dacf95334aee1bc38e2e210031043219cf753086af819d",
-   "bytes": 906785,
+   "sha256": "8b4dd13e848974c2e40294e509b60d5f9bc24c8ddbc692a58370a6333ab7547e",
+   "bytes": 1455799,
    "artifact": "p_agent4_ocr_738_index",
    "generated": "2026-12-03",
    "agent": 4,
@@ -87,8 +87,8 @@
   },
   {
    "file": "evidence/p_agent4_app_ca_conflict_join_2026-12-03.json",
-   "sha256": "21d36c383aa7ddf6d4dccd0a5dfd03df2d13184981affff3257e5287212fe659",
-   "bytes": 6419086,
+   "sha256": "7f77c0f863b6faea5c699414e73468782c6d8b6a5e12e0d2b9a91adc1c3deab5",
+   "bytes": 7162940,
    "artifact": "p_agent4_app_ca_conflict_join",
    "generated": "2026-12-03",
    "agent": 4,
@@ -96,8 +96,8 @@
   },
   {
    "file": "evidence/p_agent4_app_ca_event_timeline_2026-12-03.json",
-   "sha256": "38d21ecbf4aa1751dbba93c2de23b590e2cd216c392af69cfce63bfba150dbd9",
-   "bytes": 1952360,
+   "sha256": "c24733fd6b762501dedcf0c994860b4d72f0d75110c01f3f8c991cb58c36ae14",
+   "bytes": 2132336,
    "artifact": "p_agent4_app_ca_event_timeline",
    "generated": "2026-12-03",
    "agent": 4,
@@ -105,17 +105,21 @@
   },
   {
    "file": "evidence/p_agent4_app_ca_docs_index_2026-12-03.json",
-   "sha256": null,
-   "bytes": null,
-   "artifact": "p_agent4_app_ca_docs_index_2026-12-03.json",
-   "status": "MISSING"
+   "sha256": "38c80369a78e53c10b268bfbe522b9def075a3477ea32ae7f24a0ba651fabfc5",
+   "bytes": 606692,
+   "artifact": "p_agent4_app_ca_docs_index",
+   "generated": "2026-12-03",
+   "agent": 4,
+   "admitted_records": 0
   },
   {
    "file": "evidence/p_agent4_app_ca_ocr_register_2026-12-03.json",
-   "sha256": null,
-   "bytes": null,
-   "artifact": "p_agent4_app_ca_ocr_register_2026-12-03.json",
-   "status": "MISSING"
+   "sha256": "93c4d52830aec8fe2d09571c3c3ce02e248914d3465e1ad54e9bade894003c68",
+   "bytes": 685269,
+   "artifact": "p_agent4_app_ca_ocr_register",
+   "generated": "2026-12-03",
+   "agent": 4,
+   "admitted_records": 0
   },
   {
    "file": "evidence/p_agent4_merger_structured_evidence_2026-12-03.json",
@@ -137,8 +141,8 @@
   },
   {
    "file": "evidence/p_agent4_bs_ad_audit_2026-12-03.json",
-   "sha256": "194afbd3b074e8ef0e68f58e66feea7d6935fd8f1215cefaee8b0d4ba7864be7",
-   "bytes": 72685,
+   "sha256": "f8fdf8d5a5791ea79031d47b0929470483202eb1b0afb7537f1aac715626c447",
+   "bytes": 72725,
    "artifact": "p_agent4_bs_ad_audit",
    "generated": "2026-12-03",
    "agent": 4,
@@ -146,8 +150,8 @@
   },
   {
    "file": "evidence/p_agent4_ocr_progress_register_2026-12-03.json",
-   "sha256": "c15dc793e6409ff845c63c2c011e236987edc89c0898749d92a8171687cd6f9d",
-   "bytes": 2942,
+   "sha256": "4e0766b5be07126955a47cc17d26914ff9b022a4da444e77a97a89d1e667b525",
+   "bytes": 3203,
    "artifact": "p_agent4_ocr_progress_register",
    "generated": "2026-12-03",
    "agent": 4,
@@ -187,7 +191,7 @@
   },
   {
    "file": "tools/p_agent4_bs_ad_audit.py",
-   "sha256": "b78dab33a8e274bd23ef97ecaa1a490504e76c7074212282b7dffb594fa02471"
+   "sha256": "a701176d3bab97445b99db42150d372f5ec0352640679a88371e500cc39c93a1"
   },
   {
    "file": "tools/p_agent4_p355_resolution_evidence.py",
@@ -195,11 +199,11 @@
   },
   {
    "file": "tools/p_agent4_app_ca_conflict_join.py",
-   "sha256": "34d17bce4f8f88e2e6f0d38e6af09ff6c7403b733a892317001a0b2c5b6296b7"
+   "sha256": "8ad66fe5b1f3fca366f4270823e17509969fc440d1781e87298de6ea5b5d7000"
   },
   {
    "file": "tools/p_agent4_app_ca_event_timeline.py",
-   "sha256": "c10f2b8f699a1cddbb4ec1b2ea1f520d433586036198d0ad7a7c580b40bd8229"
+   "sha256": "bdf3f0ba650479b09a9d1fcfd81778c590407e516b9243f90a8f0a1d5e35d4e5"
   },
   {
    "file": "tools/p_agent4_app_ca_doc_acquire.py",
@@ -207,11 +211,11 @@
   },
   {
    "file": "tools/p_agent4_app_ca_ocr_register.py",
-   "sha256": "a71097dfd34769054fe71a2181dd524e2f61c8a2268f8488c0cd517a467a9bfb"
+   "sha256": "a121cbef26019579c6800e967ea9985901a8343c65c9d488a1ef51bfb31fb382"
   },
   {
    "file": "tools/p_agent4_ocr_progress_register.py",
-   "sha256": "1b9eb5edb0bde1bea7c3a54a04d944280fd38cb5eaf55126c87a1f773dab9979"
+   "sha256": "62df662ccf2d531ee1d41fec5b93cc81917afc26e38ebf59f9c876fcdd0c5006"
   }
  ],
  "verification_commands": [
