@@ -1,0 +1,51 @@
+{
+ "artifact": "l4_dependency_reconciliation_2026-12-03",
+ "admitted_records": 0,
+ "t08_crosswalk_reconciliation": {
+  "mine": "tools/p349_p350_crosswalk.py + evidence/t08_p349_p350_crosswalk_2026-12-03.json \u2014 bijective 11,743 join, layers separated",
+  "agent1_p354": "evidence/agent1_p353_p360/p354_certification_crosswalk_2026-12-03.json \u2014 SUPERSET: also joins p344 corroboration + agent8 certification CSV; dimension counts agree on cohort (7,574 factual PASS at p350 snapshot; P355 later upgraded +440 -> 8,014 per P359)",
+  "disposition": "P354 adopted as authoritative crosswalk; mine retained as independent layer-separation verification; no conflicting promotion \u2014 both keep admitted=0"
+ },
+ "t12_owner_interface": {
+  "status": "QUALIFIED",
+  "coverage": {
+   "evidence_inspection": "GET /request embeds sha256-bound package + resolved bytes",
+   "original_vs_proposed": "shown per request",
+   "decisions": "APPROVE/REJECT/DEFER via review_queue.py sign p166.v1",
+   "default_defer": "146 review-ready + package defaults DEFER",
+   "per_record_binding": "evidence digest echoed on POST, 409 on change",
+   "decision_preview": "request page IS the preview (all evidence before sign)",
+   "expiry": "expires_at required + verified",
+   "revocation": "_revoked_ids checked before display; revoked -> UNVERIFIED",
+   "replay": "identical resubmission 409 + seen-set",
+   "audit_history": "evidence/identity_record_approvals/_audit_log.jsonl append-only",
+   "secure_signing": "external key file only; server never sees key material"
+  },
+  "agent10_separation": "1,397 staged corrections live in agent10 ledger v5 pipeline \u2014 DISJOINT from 148 owner-review decisions; never mixed",
+  "gaps": [
+   "no batch approval (by design)",
+   "browser-based sign flow tested at HTTP level only"
+  ]
+ },
+ "t14_resilience_executed": {
+  "concurrent_activation": "ReleaseLock O_EXCL \u2014 second acquire rejected 'release_lock_held' (executed)",
+  "crashed_process_lock": "fresh lock held -> reject; stale >300s broken -> acquire OK (executed)",
+  "generation_switch": "consumer IMPORTED gen B previous=gen A, obsolete_views_dropped=1 (executed /tmp/t09.db)",
+  "rollback": "consumer ROLLED BACK B->A, views restored, verify-db OK 13 tables (executed)",
+  "invalid_db_readback": "corrupted corroboration row -> REJECT post-import tampering digest mismatch (executed)",
+  "tampered_payload": "REJECT size/sha256 mismatch (executed)",
+  "missing_expected_digest": "REJECT certified import requires --expected-digest (executed)",
+  "interrupted_import": "orchestrator in_progress.json verified-on-restart (agent9 P347/P352 evidence @f014989c)",
+  "revoked_approval": "approval_revoked blocks activation (L2 evidence + consumer gate tests)",
+  "synthetic_to_production": "contract guards production_activation_flagged/nonzero_admitted_records/self_activation_allowed/generation_mutable + consumer admitted_records!=0 reject",
+  "partial_generation": "contract mandatory_file_absent + consumer payload coverage fail-closed",
+  "disk_write_failure": "not directly injected \u2014 covered by transactional import (BEGIN/COMMIT in consumer) + atomic CURRENT os.replace",
+  "process_restart": "state persisted in DuckDB staging_release_state + CURRENT/PREVIOUS files; restart reads committed state only"
+ },
+ "financial": {
+  "development_usd": 0,
+  "operating_usd": 0,
+  "paid_services": "NONE",
+  "production_ai": "DISABLED"
+ }
+}

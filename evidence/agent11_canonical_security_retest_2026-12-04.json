@@ -1,0 +1,34 @@
+{
+ "artifact": "agent11_canonical_security_final_retest_2026-12-04",
+ "generated_at_utc": "2026-12-03T21:31:23.620660+00:00",
+ "admitted_records": 0,
+ "scope": "independent retest of Agent-8 PR #81 @280ba7c6 per Agent-11 assignment",
+ "items": {
+  "1_qa_a8_04_05_closure": {
+   "QA-A8-04": "REPRODUCED-CLOSED: staging_bundle_rel-2026-12-03w_2026-12-03x validates ok=true (24 files, 633,338 CSV rows, all payload hashes + session_date + manifest bindings). Superseded _2026-12-03w bundle correctly fails closed with sha256_mismatch vs restored original.",
+   "QA-A8-05": "REPRODUCED-CLOSED: LEGACY_PRE_ATTESTATION_ADMISSION_SHA256 pinning is committed at HEAD 280ba7c6 (tools/canonical_release.py lines ~171/1964/2093); S01LegacyApprovalBoundary 4/4 pass."
+  },
+  "2_generations": "rel-2026-12-02n restored byte-identical (21 files re-hashed vs manifest f8fae8c4, verify ok, session_date absent); rel-2026-12-03w distinct identity, identical counts 211,311 canonical, verify+certify+bundle ok",
+  "3_bundle_hashes": "every payload hash verified via bundle_contract ok=true on merged payload (gen + certification overlay)",
+  "4_row_counts": "633,338 CSV data rows + 1 certification-summary JSON row = 633,339 consumer rows \u2014 reconciled",
+  "5_adversarial": "altered admission -> approval_attestation_unsupported; expanded keys -> rejected; approval_revoked honored (live revocation test); missing keyring -> attested path fails closed operator_keyring_absent, legacy path keyring-independent by design (hash-bound)",
+  "6_legacy_prod_guard": "apply/apply-records require p166.v1 (A70 suite green); production_activation_flagged rejected by contract; legacy path yields admitted_records=0 research-only",
+  "7_consumer_guards": "agent9 guard @1b676164 on unchanged head c73ef4bc (45/45 tests); agent3 guard REBASED onto latest 8c0bb3fb -> @02d71626 (31/31 tests, undeclared_payload verified live); guards pending owner merge \u2014 not yet in canonical heads",
+  "8_consumer_e2e": "staging_release_refresh on guarded consumer: x IMPORTED+ACTIVATED (21 tables) -> s IMPORTED+ACTIVATED previous=x -> ROLLED BACK to x (views restored, session_date present) -> VERIFY-OK; tamper + undeclared + substituted-manifest all REJECT",
+  "9_matrix": "evidence/nepse_v31_acceptance_matrix.csv updated on scanner branch agent8/a11-retest-matrix @c2cf0c75 (base agent11/l5-operational-release-qualification @2ef99aaa): A8-CHAIN refreshed + 6 new retest rows; 162 unique requirement IDs"
+ },
+ "defects_found": "none new; QA-A8-04/05 closures independently reproduced",
+ "blockers": [
+  "owner signature",
+  "146+3 DEFER decisions",
+  "Agent-4 CA/PIT factual clearance",
+  "Agent-9 browser qualification",
+  "consumer guard branch merges"
+ ],
+ "financial": {
+  "development_usd": 0,
+  "operating_usd": 0,
+  "paid_services": "NONE",
+  "production_ai": "DISABLED"
+ }
+}

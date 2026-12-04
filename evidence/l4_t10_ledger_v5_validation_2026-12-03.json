@@ -1,0 +1,57 @@
+{
+ "artifact": "l4_t10_agent10_ledger_v5_validation",
+ "admitted_records": 0,
+ "csv": "evidence/agent10_v5/agent10_correction_request_ledger_v5_2026-12-03.csv",
+ "csv_sha256": "28c301c80393862fb496aa28ae25accef31b1538c39f067588a162b1e7a6cc4a",
+ "rows": 1489,
+ "price_basis": {
+  "raw": 572,
+  "unadjusted": 917
+ },
+ "admission_status": {
+  "PROPOSED_REPAIR_PENDING_RELEASE_GATE": 1489
+ },
+ "value_binding": {
+  "PRIMARY_VALUE_MATCH": 1430,
+  "REBIND_SINGLE_SOURCE": 58,
+  "VALUE_UNVERIFIED": 1
+ },
+ "pre2015_rows": 6,
+ "non64hex_hash_rows": 0,
+ "audit_cross_check": {
+  "original_binding": {
+   "verified_raw": 1488,
+   "hash_or_value_mismatches": [],
+   "unresolved": 1
+  },
+  "replacement_binding": {
+   "verified_bytes": 1489,
+   "failures": [],
+   "value_extraction": {
+    "VALUE_MATCH": 1488,
+    "VALUE_NOT_EXTRACTABLE": 1
+   },
+   "value_mismatches": []
+  },
+  "dispositions": {
+   "STAGED_PENDING_APPROVAL": 1397,
+   "REJECT_INVALID_GEOMETRY": 21,
+   "INCOMPLETE_EVIDENCE": 65,
+   "REFERENCE_ONLY": 6
+  }
+ },
+ "hash_spot_check": {
+  "checked": 30,
+  "hash_ok": 30,
+  "problems": []
+ },
+ "errors": [],
+ "ok": true,
+ "dispositions_expected": {
+  "STAGED_PENDING_APPROVAL": 1397,
+  "REJECT_INVALID_GEOMETRY": 21,
+  "INCOMPLETE_EVIDENCE": 65,
+  "REFERENCE_ONLY": 6
+ },
+ "note": "all rows remain PROPOSED_REPAIR_PENDING_RELEASE_GATE; unapproved real corrections are blocked; nothing here admits or activates"
+}

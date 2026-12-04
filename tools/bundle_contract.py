@@ -55,6 +55,14 @@ CERT_LEDGER_REQUIRED = ["symbol", "security_id", "trade_date",
                         "eligible"]
 TURNOVER_REQUIRED = ["symbol", "security_id", "trade_date",
                      "turnover"]
+# L4/T09 — versioned corroboration artifact contract
+# (nepse-turnover-corroboration/1): dual-source turnover agreement rows.
+CORROBORATION_REQUIRED = ["symbol", "security_id", "trade_date",
+                          "agent8_source_turnover",
+                          "official_turnover",
+                          "official_evidence_sha256", "verdict"]
+CORROBORATION_VERDICTS = {"EXACT_AGREE", "MISMATCH",
+                          "OFFICIAL_ROW_MISSING"}
 DATASET_FILES = {
     "datasets/floorsheet/floorsheet.csv":
         ["trade_date", "symbol", "security_id"],
@@ -68,6 +76,18 @@ DATASET_FILES = {
         ["date", "sector"],
     "datasets/corporate_actions/corporate_actions.csv":
         ["event_date", "security_id", "symbol"],
+    "datasets/daily_ohlcv_extension/daily_ohlcv_extension.csv":
+        ["security_id", "symbol", "trade_date", "open", "high",
+         "low", "close", "volume", "price_basis", "candidate_set",
+         "source_id", "provenance_ref", "tier", "verification_status"],
+    "datasets/turnover_gap_fill/turnover_gap_fill.csv":
+        ["symbol", "security_id", "trade_date", "turnover",
+         "evidence_sha256"],
+    "datasets/lifecycle_unverified_history/lifecycle_unverified_history.csv":
+        ["security_id", "symbol", "trade_date", "open", "high",
+         "low", "close", "volume", "price_basis", "candidate_set",
+         "source_id", "source_record", "provenance_ref",
+         "lifecycle_status", "verification_status"],
 }
 
 
@@ -196,6 +216,50 @@ def validate_bundle(manifest_path, payload_dir) -> dict:
                     if missing:
                         errors.append(
                             f"dataset_missing_columns:{rel}:{missing}")
+                if {"open", "high", "low", "close"} <= cols:
+                    seen = set()
+                    for r in data:
+                        k = (r.get("security_id"), r.get("symbol"),
+                             r.get("trade_date"))
+                        if k in seen:
+                            errors.append(
+                                f"dataset_duplicate_key:{rel}:{k}")
+                            break
+                        seen.add(k)
+                        o, h, l, c = (_dec(r.get(k2)) for k2 in
+                                      ("open", "high", "low", "close"))
+                        if None in (o, h, l, c):
+                            errors.append(
+                                f"dataset_non_decimal_ohlcv:{rel}:{k}")
+                            break
+                        if not (l <= min(o, c) and h >= max(o, c)):
+                            errors.append(
+                                f"dataset_ohlcv_geometry_violation:"
+                                f"{rel}:{k}")
+                            break
+                if "turnover" in rel:
+                    seen = set()
+                    for r in data:
+                        k = (r.get("symbol"), r.get("security_id"),
+                             r.get("trade_date"))
+                        if k in seen:
+                            errors.append(
+                                f"dataset_turnover_duplicate_key:"
+                                f"{rel}:{k}")
+                            break
+                        seen.add(k)
+                        if _dec(r.get("turnover")) is None:
+                            errors.append(
+                                f"dataset_turnover_non_decimal:"
+                                f"{rel}:{k}")
+                            break
+                        esha = str(r.get("evidence_sha256", "")).strip()
+                        if esha and not re.fullmatch(r"[0-9a-f]{64}",
+                                                     esha):
+                            errors.append(
+                                f"dataset_turnover_bad_evidence_sha:"
+                                f"{rel}:{k}")
+                            break
             elif rel.startswith("certification/") and \
                     "certification_" in rel and \
                     rel.endswith(".csv") and "turnover" not in rel:
@@ -210,6 +274,48 @@ def validate_bundle(manifest_path, payload_dir) -> dict:
                         errors.append(
                             f"cert_ledger_bad_eligible:{rel}")
                         break
+            elif rel.startswith("certification/corroboration") and \
+                    rel.endswith(".csv"):
+                # nepse-turnover-corroboration/1
+                missing = [c for c in CORROBORATION_REQUIRED
+                           if c not in cols]
+                if missing:
+                    errors.append(
+                        f"corroboration_missing_columns:{rel}:{missing}")
+                seen = set()
+                for r in data:
+                    k = (r.get("symbol"), r.get("security_id"),
+                         r.get("trade_date"))
+                    if k in seen:
+                        errors.append(
+                            f"corroboration_duplicate_key:{rel}:{k}")
+                        break
+                    seen.add(k)
+                    v = str(r.get("verdict", "")).strip()
+                    if v not in CORROBORATION_VERDICTS:
+                        errors.append(
+                            f"corroboration_bad_verdict:{rel}:{v}")
+                        break
+                    esha = str(r.get("official_evidence_sha256",
+                                     "")).strip()
+                    if not re.fullmatch(r"[0-9a-f]{64}", esha):
+                        errors.append(
+                            f"corroboration_bad_evidence_sha:{rel}:{k}")
+                        break
+                    a8, off = (_dec(r.get("agent8_source_turnover")),
+                               _dec(r.get("official_turnover")))
+                    if v == "EXACT_AGREE":
+                        if a8 is None or off is None or a8 != off:
+                            errors.append(
+                                f"corroboration_exact_agree_violation:"
+                                f"{rel}:{k}")
+                            break
+                    elif v == "MISMATCH":
+                        if a8 is None or off is None or a8 == off:
+                            errors.append(
+                                f"corroboration_mismatch_violation:"
+                                f"{rel}:{k}")
+                            break
             elif "turnover" in rel and rel.endswith(".csv"):
                 missing = [c for c in TURNOVER_REQUIRED
                            if c not in cols]
@@ -244,6 +350,31 @@ def validate_bundle(manifest_path, payload_dir) -> dict:
                         f"summary_generation_mismatch:{rel}")
                 if not summ.get("dimension_counts"):
                     errors.append(f"summary_no_dimensions:{rel}")
+    # F02: payload security — every file physically present in the
+    # payload dir must be declared in the manifest. Undeclared files
+    # (smuggled datasets, substituted certification evidence, stray
+    # payloads) are rejected even when all declared files verify.
+    declared = set(paths)
+    if pdir.is_dir():
+        for fp in sorted(pdir.rglob("*")):
+            if not fp.is_file():
+                continue
+            rel = fp.relative_to(pdir).as_posix()
+            # manifest.json is the generation manifest — bound
+            # separately via release_manifest_sha256, verified below.
+            if rel == "manifest.json":
+                continue
+            if rel not in declared:
+                errors.append(f"undeclared_payload:{rel}")
+    # the generation manifest must be present and byte-identical to
+    # the digest the bundle manifest binds.
+    gmanifest = pdir / "manifest.json"
+    if not gmanifest.is_file():
+        errors.append("release_manifest_absent")
+    elif m.get("release_manifest_sha256") and \
+            hashlib.sha256(gmanifest.read_bytes()).hexdigest() != \
+            m["release_manifest_sha256"]:
+        errors.append("release_manifest_sha256_mismatch")
     # mandatory artifacts — manifest.json is digest-bound via
     # release_manifest_sha256 (generation payload root), not a
     # payload_sha256 file entry.
