@@ -17,12 +17,37 @@
   "langs": "nep+eng",
   "script_sha256": "a653ec36ad1e6d2da03d64d8461b6ac85649a45267902ed9d39e51a1e435255c"
  },
- "worklist_docs": 641,
+ "worklist_docs": 655,
  "class_counts": {
-  "annual_report": 22,
+  "annual_report": 36,
   "quarterly_statement": 619
  },
  "documents": {
+  "p158-be2610f231bcb2b8": {
+   "symbol": "JBBL",
+   "document_class": "annual_report",
+   "published_at": "2026-10-05",
+   "payload_sha256": "9d19730866b458d5747946d8498e1a5c015c3a17c63421f8aa140d91e3a5d401",
+   "pages": 230,
+   "mean_conf": 87.01284210526316,
+   "suspect_pages": [
+    2,
+    4,
+    8,
+    41,
+    42,
+    60,
+    "page_62_low_conf",
+    67,
+    72,
+    116,
+    "page_190_low_conf",
+    "page_191_low_conf",
+    "page_192_low_conf",
+    "page_194_low_conf",
+    "page_206_low_conf"
+   ]
+  },
   "p158-6f828fb6355a5d21": {
    "symbol": "CIT",
    "document_class": "annual_report",
@@ -130,6 +155,17 @@
     149
    ]
   },
+  "p158-a383d94954fd14c9": {
+   "symbol": "HLBSL",
+   "document_class": "annual_report",
+   "published_at": "2026-01-14",
+   "payload_sha256": "54c8ea61f2fdb0b25b431f0ea707e38d211e932a8dc3a3f31fe992c1fc226aad",
+   "pages": 105,
+   "mean_conf": 88.1350380952381,
+   "suspect_pages": [
+    "page_90_low_conf"
+   ]
+  },
   "p158-39b9d20ca86ee5c3": {
    "symbol": "CZBIL",
    "document_class": "annual_report",
@@ -194,6 +230,47 @@
    "pages": 15,
    "mean_conf": 74.43666666666667,
    "suspect_pages": null
+  },
+  "p158-dcdbc0c464ed3162": {
+   "symbol": "HLBSL",
+   "document_class": "annual_report",
+   "published_at": "2025-12-14",
+   "payload_sha256": "c70defdfb7d82358130849cff867dd58c8540eb010886b0ffc5ac3f741c9bd35",
+   "pages": 129,
+   "mean_conf": 80.02220930232558,
+   "suspect_pages": [
+    1,
+    20,
+    21,
+    "page_35_low_conf",
+    "page_37_low_conf",
+    38,
+    84,
+    "page_85_low_conf",
+    87,
+    126,
+    127,
+    128,
+    129
+   ]
+  },
+  "p158-446175ddac367dbd": {
+   "symbol": "ICFC",
+   "document_class": "annual_report",
+   "published_at": "2025-12-12",
+   "payload_sha256": "9c31872dbeb6b8fddbb0a9456a131d5183fac465620c6b7231fcf277e9542378",
+   "pages": 128,
+   "mean_conf": 86.83338095238095,
+   "suspect_pages": [
+    8,
+    "page_10_duplicate_image",
+    10,
+    123,
+    124,
+    125,
+    "page_126_duplicate_image",
+    126
+   ]
   },
   "p158-019705aaf17fd4df": {
    "symbol": "CHCL",
@@ -284,6 +361,34 @@
     28,
     "page_52_low_conf",
     70
+   ]
+  },
+  "p158-be03b63c6c5a3a39": {
+   "symbol": "HLBSL",
+   "document_class": "annual_report",
+   "published_at": "2024-12-12",
+   "payload_sha256": "54c8ea61f2fdb0b25b431f0ea707e38d211e932a8dc3a3f31fe992c1fc226aad",
+   "pages": 105,
+   "mean_conf": 88.1350380952381,
+   "suspect_pages": [
+    "page_90_low_conf"
+   ]
+  },
+  "p158-30bf088dc4c29962": {
+   "symbol": "JFL",
+   "document_class": "annual_report",
+   "published_at": "2024-12-05",
+   "payload_sha256": "5e4214647c1efe53269dc8d451eaae079b29f18bcc88b7a7c00897e91ac8cab9",
+   "pages": 104,
+   "mean_conf": 72.23351923076923,
+   "suspect_pages": [
+    "page_24_low_conf",
+    "page_27_low_conf",
+    "page_62_low_conf",
+    "page_84_low_conf",
+    "page_88_low_conf",
+    "page_91_low_conf",
+    "page_97_low_conf"
    ]
   },
   "p158-f0925743d2ea1482": {
@@ -385,6 +490,19 @@
     207
    ]
   },
+  "p158-9fc034ebfe8938e1": {
+   "symbol": "HLBSL",
+   "document_class": "annual_report",
+   "published_at": "2024-01-10",
+   "payload_sha256": "d8dcb34e7ed192331e64088f30978654f594e847b80f616ff763de9e97dd3418",
+   "pages": 126,
+   "mean_conf": 86.49894444444445,
+   "suspect_pages": [
+    "page_102_low_conf",
+    "page_103_low_conf",
+    "page_109_low_conf"
+   ]
+  },
   "p158-780cdbfa9d77d562": {
    "symbol": "GFCL",
    "document_class": "annual_report",
@@ -405,6 +523,219 @@
     84,
     85,
     86
+   ]
+  },
+  "p158-8e53bd96d3a6684c": {
+   "symbol": "HEI",
+   "document_class": "annual_report",
+   "published_at": "2023-04-02",
+   "payload_sha256": "08198f0a80544f7330914a78022d6875876774228c0c5c42137b8dc1c942ee6b",
+   "pages": 292,
+   "mean_conf": 56.89374914089346,
+   "suspect_pages": [
+    4,
+    "page_11_low_conf",
+    "page_12_low_conf",
+    "page_13_low_conf",
+    14,
+    16,
+    "page_19_low_conf",
+    "page_34_low_conf",
+    "page_35_low_conf",
+    "page_36_low_conf",
+    "page_39_low_conf",
+    "page_40_low_conf",
+    "page_56_low_conf",
+    "page_58_low_conf",
+    "page_59_low_conf",
+    "page_60_low_conf",
+    "page_61_low_conf",
+    "page_62_low_conf",
+    "page_63_low_conf",
+    "page_64_low_conf",
+    "page_66_low_conf",
+    "page_67_low_conf",
+    68,
+    "page_70_low_conf",
+    "page_71_low_conf",
+    "page_72_low_conf",
+    "page_73_low_conf",
+    "page_74_low_conf",
+    "page_76_low_conf",
+    "page_77_low_conf",
+    "page_78_low_conf",
+    "page_79_low_conf",
+    "page_80_low_conf",
+    "page_81_low_conf",
+    "page_83_low_conf",
+    "page_84_low_conf",
+    "page_85_low_conf",
+    "page_86_low_conf",
+    "page_89_low_conf",
+    "page_90_low_conf",
+    "page_93_low_conf",
+    "page_97_low_conf",
+    "page_98_low_conf",
+    "page_99_low_conf",
+    "page_102_low_conf",
+    "page_103_low_conf",
+    104,
+    "page_110_low_conf",
+    "page_122_low_conf",
+    "page_131_low_conf",
+    "page_134_low_conf",
+    "page_136_low_conf",
+    "page_137_low_conf",
+    "page_138_low_conf",
+    "page_152_low_conf",
+    "page_160_low_conf",
+    "page_161_low_conf",
+    "page_162_low_conf",
+    "page_163_low_conf",
+    "page_164_low_conf",
+    "page_177_low_conf",
+    179,
+    "page_180_low_conf",
+    "page_181_low_conf",
+    "page_183_low_conf",
+    "page_184_low_conf",
+    "page_185_low_conf",
+    "page_186_low_conf",
+    "page_187_low_conf",
+    "page_188_low_conf",
+    "page_189_low_conf",
+    "page_190_low_conf",
+    "page_191_low_conf",
+    "page_192_low_conf",
+    "page_195_low_conf",
+    "page_197_low_conf",
+    "page_198_low_conf",
+    "page_199_low_conf",
+    "page_200_low_conf",
+    "page_201_low_conf",
+    "page_202_low_conf",
+    "page_203_low_conf",
+    "page_204_low_conf",
+    "page_205_low_conf",
+    "page_206_low_conf",
+    "page_207_low_conf",
+    "page_208_low_conf",
+    "page_210_low_conf",
+    "page_211_low_conf",
+    "page_212_low_conf",
+    "page_215_low_conf",
+    "page_220_low_conf",
+    "page_222_low_conf",
+    "page_223_low_conf",
+    "page_224_low_conf",
+    "page_230_low_conf",
+    "page_231_low_conf",
+    232,
+    250,
+    "page_252_low_conf",
+    "page_262_low_conf",
+    "page_264_low_conf",
+    "page_279_low_conf",
+    "page_281_low_conf",
+    "page_291_low_conf"
+   ]
+  },
+  "p158-da7cbdfffcffc681": {
+   "symbol": "HLBSL",
+   "document_class": "annual_report",
+   "published_at": "2023-03-14",
+   "payload_sha256": "49128c8116111f3ed92f58f4e06c78229cba853174f0be56e90444d11e68dcd4",
+   "pages": 158,
+   "mean_conf": 61.11473417721519,
+   "suspect_pages": [
+    "page_3_low_conf",
+    4,
+    "page_6_duplicate_image",
+    6,
+    "page_22_low_conf",
+    "page_23_low_conf",
+    "page_24_low_conf",
+    "page_26_low_conf",
+    28,
+    "page_29_low_conf",
+    "page_31_low_conf",
+    34,
+    37,
+    38,
+    46,
+    47,
+    "page_48_low_conf",
+    51,
+    "page_63_low_conf",
+    "page_64_low_conf",
+    "page_65_low_conf",
+    "page_66_low_conf",
+    "page_67_low_conf",
+    "page_70_low_conf",
+    72,
+    73,
+    "page_77_low_conf",
+    "page_79_low_conf",
+    "page_80_low_conf",
+    "page_81_low_conf",
+    "page_82_low_conf",
+    91,
+    92,
+    "page_93_low_conf",
+    "page_94_low_conf",
+    "page_95_low_conf",
+    "page_96_low_conf",
+    "page_97_low_conf",
+    98,
+    "page_99_low_conf",
+    "page_101_low_conf",
+    "page_102_low_conf",
+    104,
+    "page_105_low_conf",
+    "page_106_low_conf",
+    "page_109_low_conf",
+    "page_133_low_conf",
+    "page_135_low_conf",
+    "page_136_low_conf",
+    "page_137_low_conf",
+    "page_140_low_conf",
+    "page_143_low_conf",
+    "page_148_low_conf",
+    "page_150_low_conf",
+    156
+   ]
+  },
+  "p158-bfde8261171510c5": {
+   "symbol": "ICFC",
+   "document_class": "annual_report",
+   "published_at": "2023-01-18",
+   "payload_sha256": "5d7b78056059329113ed1be135e321e81a3a7d254a0eaabab3a2b1713d12d2bf",
+   "pages": 104,
+   "mean_conf": 75.17096078431372,
+   "suspect_pages": [
+    8,
+    "page_10_duplicate_image",
+    10,
+    "page_60_low_conf"
+   ]
+  },
+  "p158-ad50adcc27b812cf": {
+   "symbol": "GBIME",
+   "document_class": "annual_report",
+   "published_at": "2023-01-01",
+   "payload_sha256": "755ee7e9bbc2f9970debc5b902f1fa98272ababfacfa95c88a20f4fab6d9fb1e",
+   "pages": 196,
+   "mean_conf": 84.37351794871795,
+   "suspect_pages": [
+    4,
+    14,
+    "page_97_low_conf",
+    "page_98_low_conf",
+    "page_99_low_conf",
+    "page_105_low_conf",
+    "page_106_low_conf",
+    "page_148_low_conf",
+    195
    ]
   },
   "p158-2a2dc728fc1ce090": {
@@ -443,6 +774,45 @@
     "page_4_low_conf",
     "page_6_low_conf",
     "page_21_low_conf"
+   ]
+  },
+  "p158-ce00bd709f430387": {
+   "symbol": "HLBSL",
+   "document_class": "annual_report",
+   "published_at": "2022-11-17",
+   "payload_sha256": "e60bd65d764bf346204a4bfbe4747011179149950469a86be7dbbd506987236b",
+   "pages": 72,
+   "mean_conf": 79.40705714285714,
+   "suspect_pages": [
+    4,
+    "page_6_duplicate_image",
+    6,
+    "page_61_low_conf",
+    64
+   ]
+  },
+  "p158-7206210c80146fb3": {
+   "symbol": "HDL",
+   "document_class": "annual_report",
+   "published_at": "2022-11-17",
+   "payload_sha256": "ec92fa5e3abe42a85ff69e304ba3da7291c0d8e68021868a04ea317977719118",
+   "pages": 34,
+   "mean_conf": 83.57988235294117,
+   "suspect_pages": [
+    8,
+    9
+   ]
+  },
+  "p158-d51c5d804aa288af": {
+   "symbol": "HLBSL",
+   "document_class": "annual_report",
+   "published_at": "2022-11-17",
+   "payload_sha256": "5fae78636e70d237a90cd4d6d32b49d93c798f92075d93a141996aaf0e861fe9",
+   "pages": 72,
+   "mean_conf": 79.45179166666668,
+   "suspect_pages": [
+    "page_53_low_conf",
+    65
    ]
   },
   "p158-c5346dc50cbdb588": {

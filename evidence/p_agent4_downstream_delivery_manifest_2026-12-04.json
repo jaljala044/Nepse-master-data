@@ -1,0 +1,112 @@
+{
+ "artifact": "p_agent4_downstream_delivery_manifest",
+ "generated": "2026-12-04",
+ "agent": 4,
+ "task": "T14 incremental downstream delivery manifest",
+ "admitted_records": 0,
+ "semantics": "All artifacts are CANDIDATE/UNVERIFIED unless stated; no CA-free clearance issued; ratios/dates require page-level review.",
+ "deliveries": {
+  "agent1_lifecycle_suspension": [
+   {
+    "path": "p_agent4_suspension_resumption_ledger_2026-12-03.json",
+    "sha256": "ece2dfd01014a2ec4f6ea1c1179c8fd3fd56834d11ecbf612b5d72dd85a0bb85",
+    "bytes": 22494
+   },
+   {
+    "path": "p_agent4_app_ca_event_timeline_2026-12-03.json",
+    "sha256": "c24733fd6b762501dedcf0c994860b4d72f0d75110c01f3f8c991cb58c36ae14",
+    "bytes": 2132336
+   },
+   {
+    "path": "p_agent4_p355_triggering_events_2026-12-03.json",
+    "sha256": "522dd851dab0f6723d34562486b7c057e7d13df417fdcae6b9bd799da793671a",
+    "bytes": 1146002
+   },
+   {
+    "path": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+    "sha256": "09801c37d6bfc9c23dadf6a738b7bb6d950ac85112ea2235711b4dcf7156e5c7",
+    "bytes": 2029453
+   }
+  ],
+  "agent2_fundamentals": [
+   {
+    "path": "captures/p_agent4_agent2_ocr_handoff_2026-12-03",
+    "sha256": "90f19bdff8f3763ded395c5a05a08197e38c787b7c6aec75c9cb28851fba90d5",
+    "bytes": "dir"
+   }
+  ],
+  "agent3_ca_execution": [
+   {
+    "path": "p_agent4_app_ca_conflict_join_2026-12-03.json",
+    "sha256": "7f77c0f863b6faea5c699414e73468782c6d8b6a5e12e0d2b9a91adc1c3deab5",
+    "bytes": 7162940
+   },
+   {
+    "path": "p_agent4_app_ca_event_timeline_2026-12-03.json",
+    "sha256": "c24733fd6b762501dedcf0c994860b4d72f0d75110c01f3f8c991cb58c36ae14",
+    "bytes": 2132336
+   },
+   {
+    "path": "p_agent4_app_ca_candidates_2026-12-03.json",
+    "sha256": "e87df1728c67fdd77aa850e9b6439e69f9eb4ac21e37dba96eaba7183f21b72a",
+    "bytes": 1261817
+   },
+   {
+    "path": "p_agent4_ca_unit_registry_v1_2026-12-03.json",
+    "sha256": "59aaa51337676d906a70cd262f6a32169316fd5efecd35266ba325a8b55dbcf8",
+    "bytes": 3184619
+   }
+  ],
+  "agent8_canonical_clearance": [
+   {
+    "path": "p_agent4_ca_verification_pass_2026-12-03.json",
+    "sha256": "635d68fb85e263d256d6531b849e0ae625d32b9f23fc29093541b7753a513c56",
+    "bytes": 732547
+   },
+   {
+    "path": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "sha256": "7ead83395df2a357a11481a613368b0db45fd3fdbda6135758f7878b3d441c28",
+    "bytes": 1709105
+   },
+   {
+    "path": "p_agent4_unit_verification_2026-12-03.json",
+    "sha256": "155b952c8b7171a6f03d71bad8de0e0ba925530b8233ff44b68683dec355f58e",
+    "bytes": 106178
+   },
+   {
+    "path": "p_agent4_case_verification_notes_2026-12-03.json",
+    "sha256": "34348bbfd2ee5caf8408f40fb653de254cf57ff3037aa81b600c119c1b5d3cd1",
+    "bytes": 4822
+   }
+  ],
+  "agent10_corrections": [
+   {
+    "path": "p_agent4_agent10_date_review_queue_2026-12-03.json",
+    "sha256": "4c6ef896829e5fe5c142258001b20ecc81d2aead653d5f02822ab560e2cca8ab",
+    "bytes": 121264
+   },
+   {
+    "path": "p_agent4_agent10_review_pages_2026-12-03",
+    "sha256": "e6d6bee3fae0168ee68cba4686717e8bcae1836bce619d377c11b21a654e6757",
+    "bytes": "dir"
+   },
+   {
+    "path": "p_agent4_bs_ad_audit_2026-12-03.json",
+    "sha256": "f8fdf8d5a5791ea79031d47b0929470483202eb1b0afb7537f1aac715626c447",
+    "bytes": 72725
+   },
+   {
+    "path": "p_agent4_date_context_resolution_2026-12-03.json",
+    "sha256": "ab778a89b1d76879e927f7a601c1ab9f54da7ef2b4d310853796fa1b416be688",
+    "bytes": 49750
+   }
+  ],
+  "agent11_acceptance": [
+   {
+    "path": "p_agent4_agent11_acceptance_package_2026-12-03.json",
+    "sha256": "bfb638620ef52404c6e87b3c3c8840978cc41ff32655fad2b7d490d4127a7651",
+    "bytes": 8823
+   }
+  ]
+ }
+}
