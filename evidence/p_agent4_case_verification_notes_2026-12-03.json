@@ -42,6 +42,14 @@
      "raw": "नेपाल इन्भेष्टमेण्ट मेगा बैंक लि.को नामबाट मिति २०७९/०९/२७ गते देखि एकीकृत कारोबार थालनी"
     },
     {
+     "doc": "57555",
+     "kind": "regulatory_approval",
+     "field": "acquirer_direction",
+     "value": "NIBL (company no.5) merges Mega Bank Nepal (company no.1229) — NIBL is गाभ्ने/acquirer, Mega is गाभिने/merged entity",
+     "page": 3,
+     "raw": "नेपाल ईन्भेष्टमेन्ट बैंक लि.नं. ५ मा मेगा बैंक लि.नं. १२२९ लाई गाभ्ने निर्णय गरेकोमा"
+    },
+    {
      "doc": "58574",
      "kind": "data_migration_window",
      "bs": "2079-09-24..2079-09-26",
@@ -56,7 +64,7 @@
    ],
    "unresolved": [
     "trading suspension/resumption dates: no notice held (NEPSE circulars not in corpus) — intervals UNKNOWN",
-    "swap-ratio direction (which entity gets 0.10) needs scheme-document confirmation",
+    "swap-ratio DIRECTION within १:०.१० unresolved: acquirer =NIBL verified, but whether 1 NIBL↔0.10 Mega or 1 Mega→0.10 NIMB requires the merger scheme document (not held) — do NOT use for adjustment factors",
     "ISINs of predecessor securities not extracted"
    ],
    "relevance": "MEGA is one of the BLOCKED_EXTERNAL dispute symbols — this chain is partial lifecycle evidence for Agent 1/3."
