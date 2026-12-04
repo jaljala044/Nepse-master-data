@@ -39,14 +39,27 @@ def resolve_path(doc, path):
     return node
 
 
-def find_date_node(doc, bs):
-    """Locate a date-candidate dict containing this bs value."""
+def find_date_node(doc, bs, fuzzy=False):
+    """Locate a date-candidate dict containing this bs value.
+    fuzzy=True also matches digit-normalized equivalents (Devanagari
+    digits, separator variants) for invalid OCR strings."""
     hits = []
+    want = digits(bs) if fuzzy else None
+
+    def match(n):
+        for k in ("bs", "date", "bs_date", "raw", "raw_date",
+                  "original_bs_string"):
+            v = n.get(k)
+            if v == bs:
+                return True
+            if fuzzy and isinstance(v, str) and want and \
+                    digits(v) == want:
+                return True
+        return False
 
     def walk(n, trail):
         if isinstance(n, dict):
-            if n.get("bs") == bs or n.get("date") == bs or \
-                    n.get("bs_date") == bs:
+            if match(n):
                 hits.append((trail, n))
             for k, v in n.items():
                 walk(v, trail + "/" + str(k))
@@ -95,7 +108,32 @@ def main():
             "review_status": "PENDING_AGENT10_PAGE_REVIEW",
             "evidence_bindings": [],
         }
-        for ev in res.get("evidence", []):
+        evs = res.get("evidence", [])
+        if not evs:
+            # upstream recorded no path; fall back to a content search
+            # across the named source artifacts for this bs value
+            for sname in res.get("sources", []):
+                fp = EV / sname
+                if not fp.exists():
+                    continue
+                if sname not in cache:
+                    cache[sname] = json.loads(fp.read_text())
+                for trail, nd in find_date_node(cache[sname],
+                                                res.get("bs"),
+                                                fuzzy=True)[:3]:
+                    b = {"source": sname, "path": trail,
+                         "resolved_path": trail}
+                    for k in ("page", "line", "raw_text", "kind",
+                              "doc_sha256", "symbol", "capture_id",
+                              "news_id", "document_title", "ad",
+                              "original_bs_string", "raw_date"):
+                        if k in nd:
+                            b[k] = nd[k]
+                    entry["evidence_bindings"].append(b)
+            if entry["evidence_bindings"]:
+                queue.append(entry)
+                continue
+        for ev in evs:
             sname = ev.get("source")
             path = ev.get("path", "")
             if sname not in cache:
@@ -162,6 +200,10 @@ def main():
                     entry["evidence_bindings"].append(binding)
             else:
                 entry["evidence_bindings"].append(binding)
+        if not entry["evidence_bindings"]:
+            entry["binding_status"] = ("NO_UPSTREAM_PATH — invalid OCR "
+                                       "string preserved; source artifact "
+                                       "named but no page binding recoverable")
         queue.append(entry)
 
     out = {

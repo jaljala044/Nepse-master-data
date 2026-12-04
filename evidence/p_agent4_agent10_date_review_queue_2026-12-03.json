@@ -2995,7 +2995,8 @@
    "ad_if_bs": null,
    "audit_flag": "INVALID_BS_DATE",
    "review_status": "PENDING_AGENT10_PAGE_REVIEW",
-   "evidence_bindings": []
+   "evidence_bindings": [],
+   "binding_status": "NO_UPSTREAM_PATH — invalid OCR string preserved; source artifact named but no page binding recoverable"
   },
   {
    "bs_raw": "2080-81-20",
@@ -3003,7 +3004,20 @@
    "ad_if_bs": null,
    "audit_flag": "INVALID_BS_DATE",
    "review_status": "PENDING_AGENT10_PAGE_REVIEW",
-   "evidence_bindings": []
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/entries[764]/context_dates[0]",
+     "resolved_path": "/entries[764]/context_dates[0]",
+     "kind": "announcement"
+    },
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/entries[764]/announcement_date",
+     "resolved_path": "/entries[764]/announcement_date",
+     "kind": "announcement"
+    }
+   ]
   },
   {
    "bs_raw": "2081-02-97",
@@ -3011,7 +3025,8 @@
    "ad_if_bs": null,
    "audit_flag": "INVALID_BS_DATE",
    "review_status": "PENDING_AGENT10_PAGE_REVIEW",
-   "evidence_bindings": []
+   "evidence_bindings": [],
+   "binding_status": "NO_UPSTREAM_PATH — invalid OCR string preserved; source artifact named but no page binding recoverable"
   },
   {
    "bs_raw": "2083-48-41",
@@ -3019,7 +3034,8 @@
    "ad_if_bs": null,
    "audit_flag": "INVALID_BS_DATE",
    "review_status": "PENDING_AGENT10_PAGE_REVIEW",
-   "evidence_bindings": []
+   "evidence_bindings": [],
+   "binding_status": "NO_UPSTREAM_PATH — invalid OCR string preserved; source artifact named but no page binding recoverable"
   },
   {
    "bs_raw": "2083-84-53",
@@ -3027,7 +3043,13 @@
    "ad_if_bs": null,
    "audit_flag": "INVALID_BS_DATE",
    "review_status": "PENDING_AGENT10_PAGE_REVIEW",
-   "evidence_bindings": []
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/entries[905]/ratio_candidates[0]",
+     "resolved_path": "/entries[905]/ratio_candidates[0]"
+    }
+   ]
   },
   {
    "bs_raw": "2085-03-38",
@@ -3035,7 +3057,8 @@
    "ad_if_bs": null,
    "audit_flag": "INVALID_BS_DATE",
    "review_status": "PENDING_AGENT10_PAGE_REVIEW",
-   "evidence_bindings": []
+   "evidence_bindings": [],
+   "binding_status": "NO_UPSTREAM_PATH — invalid OCR string preserved; source artifact named but no page binding recoverable"
   },
   {
    "bs_raw": "2085-90-34",
