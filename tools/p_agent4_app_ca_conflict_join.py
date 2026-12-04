@@ -76,8 +76,23 @@ def parse_record(r):
     m = FY_RE.search(body)
     if m:
         out["fiscal_year"] = f"{m.group(1)}-{m.group(2)}"
+    # structured notice sub-objects carry ISO dates + ratios directly
+    an = r.get("agm_notice") or {}
+    if isinstance(an, dict):
+        for k, label in (("agmDate", "agm_date"),
+                         ("bookCloseDate", "book_close_date")):
+            v = an.get(k)
+            if v:
+                out["dates"][label] = {"iso": str(v)[:10],
+                                       "raw": str(v),
+                                       "parse": "structured_field"}
+        out["agm_notice"] = {k: an.get(k) for k in
+                             ("agmType", "agmNo", "venue", "remarks",
+                              "activeStatus") if an.get(k) is not None}
     for label, a, b, y in BODY_DATE.findall(body):
         key = label.strip().lower().replace(" ", "_")
+        if key in out["dates"]:
+            continue  # structured field wins over body text
         parsed = parse_body_date(a, b, y)
         out["dates"][key] = {"raw": f"{a}/{b}/{y}", **parsed}
     dn = r.get("dividends_notice") or {}
@@ -90,6 +105,14 @@ def parse_record(r):
             "rightShare": dn.get("rightShare"),
             "activeStatus": dn.get("activeStatus"),
         }
+    # AGM notices carry their own distribution amounts
+    if isinstance(an, dict) and an:
+        ar = {"source": "agm_notice",
+              "cashDividend": an.get("cashDividend"),
+              "bonusShare": an.get("bonusShare"),
+              "rightShare": an.get("rightShare")}
+        if ar["cashDividend"] or ar["bonusShare"] or ar["rightShare"]:
+            out.setdefault("ratio_sources", []).append(ar)
     return out
 
 
@@ -109,7 +132,8 @@ def main():
         sym = r["symbol"]
         app = by_sym.get(sym, [])
         has_bc = any("book_close_date" in a["dates"] for a in app)
-        has_ratio = any(a["ratios"] for a in app)
+        has_ratio = any(a["ratios"] or a.get("ratio_sources")
+                        for a in app)
         if not app:
             cls = "NO_APP_RECORD"
         elif has_bc and has_ratio:

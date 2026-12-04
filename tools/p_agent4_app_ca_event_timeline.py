@@ -52,8 +52,22 @@ def norm_record(r):
     m = FY_RE.search(body)
     if m:
         ev["fiscal_year"] = f"{m.group(1)}-{m.group(2)}"
+    an = r.get("agm_notice") or {}
+    if isinstance(an, dict):
+        for k, label in (("agmDate", "agm_date"),
+                         ("bookCloseDate", "book_close_date")):
+            v = an.get(k)
+            if v:
+                ev["dates"][label] = {"iso": str(v)[:10],
+                                      "raw": str(v),
+                                      "parse": "structured_field"}
+        ev["agm_notice"] = {k: an.get(k) for k in
+                            ("agmType", "agmNo", "venue", "remarks",
+                             "activeStatus") if an.get(k) is not None}
     for label, a, b, y in BODY_DATE.findall(body):
         key = label.strip().lower().replace(" ", "_")
+        if key in ev["dates"]:
+            continue
         ev["dates"][key] = {"raw": f"{a}/{b}/{y}",
                             **parse_body_date(a, b, y)}
     dn = r.get("dividends_notice") or {}
@@ -66,6 +80,13 @@ def norm_record(r):
             "rightShare": dn.get("rightShare"),
             "activeStatus": dn.get("activeStatus"),
         }
+    if isinstance(an, dict) and an:
+        ar = {"source": "agm_notice",
+              "cashDividend": an.get("cashDividend"),
+              "bonusShare": an.get("bonusShare"),
+              "rightShare": an.get("rightShare")}
+        if ar["cashDividend"] or ar["bonusShare"] or ar["rightShare"]:
+            ev.setdefault("ratio_sources", []).append(ar)
     return ev
 
 

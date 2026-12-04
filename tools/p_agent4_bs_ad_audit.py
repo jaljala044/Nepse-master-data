@@ -59,6 +59,9 @@ def walk(obj, hits):
 def collect():
     # hits: (y,m,d) -> {"artifacts": set, "explicit_bs_field": bool}
     pairs = {}
+    ad_seen = set()   # dates under explicit "ad"/"ad_date" keys
+    bs_seen = set()   # dates under explicit "bs"/"bs_date" keys
+    ISO = re.compile(r"(\d{4})-(\d{2})-(\d{2})")
 
     def add(h, name, explicit):
         rec = pairs.setdefault(h, {"artifacts": set(),
@@ -66,11 +69,28 @@ def collect():
         rec["artifacts"].add(name)
         rec["explicit_bs_field"] |= explicit
 
+    def walk_keys(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k in ("ad", "ad_date") and isinstance(v, str):
+                    m = ISO.match(v)
+                    if m:
+                        ad_seen.add(tuple(int(g) for g in m.groups()))
+                if k in ("bs", "bs_date") and isinstance(v, str):
+                    m = ISO.match(v)
+                    if m:
+                        bs_seen.add(tuple(int(g) for g in m.groups()))
+                walk_keys(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk_keys(v)
+
     for name in SOURCES:
         p = EV / name
         if not p.exists():
             continue
         data = json.loads(p.read_text())
+        walk_keys(data)
         hits = set()
         walk(data, hits)
         for h in hits:
@@ -90,21 +110,27 @@ def collect():
                 for v in o:
                     walk2(v)
         walk2(data)
-    return pairs
+    return pairs, ad_seen, bs_seen
 
 
 def main():
-    pairs = collect()
+    pairs, ad_seen, bs_seen = collect()
     rows = []
     anomalies = []
     for (y, m, d), rec in sorted(pairs.items()):
         srcs = rec["artifacts"]
         ad = conv(y, m, d)
+        tup = (y, m, d)
         if not rec["explicit_bs_field"] and 1900 <= y <= 2035:
-            # BS and AD year ranges overlap here; a bare "2002-03-30"
-            # in free text is genuinely ambiguous — never silently
-            # treated as BS.
-            kind = "AMBIGUOUS_BS_VS_AD"
+            # year overlaps AD range; a bare "2002-03-30" in free text
+            # is ambiguous UNLESS the same ISO date appears under an
+            # explicit "ad" key elsewhere (then it is AD, not BS).
+            if tup in ad_seen:
+                kind = "AD_CONFIRMED_NOT_BS"
+            elif tup in bs_seen:
+                kind = "BS_CONFIRMED_VIA_EXPLICIT_FIELD"
+            else:
+                kind = "AMBIGUOUS_BS_VS_AD"
         elif ad is None:
             kind = "INVALID_BS_DATE"
         elif int(ad[:4]) < 1900:
@@ -119,7 +145,8 @@ def main():
                "flag": kind}
         rows.append(row)
         if kind in ("INVALID_BS_DATE", "OUT_OF_EXPECTED_RANGE",
-                    "AMBIGUOUS_BS_VS_AD"):
+                    "AMBIGUOUS_BS_VS_AD", "AD_CONFIRMED_NOT_BS",
+                    "BS_CONFIRMED_VIA_EXPLICIT_FIELD"):
             anomalies.append(row)
     # anchors verified against external Nepali calendar sources
     anchors = [
