@@ -100,5 +100,31 @@
    "g08_handoff": "4547b01532c83d7506400207f0d1a99d7664808792e97b38a2413176715b2574"
   },
   "preserved": "suspension/CA/owner gates unchanged; 667 CA-restricted; 11-29 uncertified; admitted_records=0"
+ },
+ "t01_t06_final_instrument_closure": {
+  "t01_unclassified": "RESOLVED \u2014 all 276 UNCLASSIFIED instruments classified PROMOTER_SHARE via official all-statuses securityName variants (Promoter/Promotor/Promoer/Prmoter); 0 symbol-pattern classification; UNCLASSIFIED count now 0; 121 active-status promoter shares -> PROMOTER_SHARE_INSTRUMENT lifecycle, 155 D/S/I keep snapshot classes; no survivorship back-projection",
+  "t02_benh": "VERIFIED \u2014 raw payload sha256 d8d4b732\u2026 shows previousDayClosePrice=0.0 for newly-listed BENH (listing 2026-10-13); NONPOSITIVE_PRICE quarantine correct; candidate row QUARANTINED (never TRADED); g13 symbols_still_unverified=[BENH]; 8,013/8,014 verified; no estimated prices",
+  "t03_consumers": "evidence/t03_consumer_integration_notice_2026-12-04.json \u2014 master sha256 df85e1d6\u2026; deltas enumerated for agents 3/6/7/8/9; agent6 re-consume recommended (hash changed, labels only)",
+  "t04_daily": "run --incremental executed 2026-12-04: all sources OK through 2026-12-03; 12-04 not yet published/not in verified calendar (correctly not missing); 11-29 retried -> INVALID_PAYLOAD + HTTP404, remains uncertified",
+  "t05_agent10": "evidence/t05_agent10_ca_clearance_consumption_2026-12-04.json \u2014 27 VERIFIED_DISTRIBUTION_EVENT records reviewed (BARUN,FMDBL,GBBL,KBL,LLBS,LSL); NO promotion; MATRI/KLBSL discrepancy resolved as filing mis-attribution (KLBSL absent from master; JALPA DELISTED); GMFIL proposals + NIMB 1:0.90 ratio logged as DECLARED_UNATTESTED; 667 restricted preserved",
+  "t06_qualification": "this artifact + 4 new regression tests; full suite + exact-head CI",
+  "hashes": {
+   "master_csv": "df85e1d60e35498972621062d3dcb733ab3922db2f19f78cd055206c02246fb9",
+   "master_json": "8ad0c5ea29a2219a6a8577f27a721652b6f48f4c032ab1ed6239460441fa55fb",
+   "g13": "a8a3e58a85e8f01f64f2e3dab5645a88f16b46eb5713123f0122f59f8adaf50e",
+   "g08": "b4f096f59b5a6f4f47de9deec14642e088a1a91237f1a8f64921a9b4426aa1a7",
+   "t03": "cded5b58969e1237b8e9ca32d2e6a509b20c36617c174a8da3036e32afd09b59",
+   "t05": "8240023cc9a81ada125429256affd73cf76325ba2791ea5c9d8bd3f7c676037f"
+  },
+  "class_counts": {
+   "EQUITY": 490,
+   "PROMOTER_SHARE": 276,
+   "DEBENTURE": 86,
+   "MUTUAL_FUND": 40,
+   "PREFERENCE_SHARE": 8,
+   "OTHER_NON_EQUITY": 42,
+   "UNCLASSIFIED": 0
+  },
+  "preserved": "suspension/CA/owner gates; 667 restricted; 11-29 uncertified; admitted_records=0; production AI DISABLED"
  }
 }

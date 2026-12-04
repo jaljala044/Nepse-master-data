@@ -1188,6 +1188,80 @@ class TestG06G12KeyHandling(unittest.TestCase):
         self.assertEqual(len(rows), len(master_sids))
 
 
+class TestPromoterShareClassification(unittest.TestCase):
+    """T01: the 276 former UNCLASSIFIED instruments are all promoter
+    shares per the official all-statuses securityName — never
+    classified by symbol pattern, unknowns stay UNCLASSIFIED."""
+
+    def test_no_unclassified_rows_remain(self):
+        import csv as _csv
+        rows = list(_csv.DictReader(open(
+            "evidence/g12_effective_dated_security_master_2026-12-04.csv")))
+        un = [r["symbol"] for r in rows
+              if r["instrument_class"] == "UNCLASSIFIED"]
+        self.assertEqual(un, [])
+
+    def test_promoter_shares_bind_official_security_name(self):
+        import csv as _csv
+        import json as _j
+        allst = {s["symbol"]: s for s in _j.loads(open(
+            "evidence/captures/p349_2026-12-03/"
+            "security_list_all_statuses.json").read())}
+        rows = list(_csv.DictReader(open(
+            "evidence/g12_effective_dated_security_master_2026-12-04.csv")))
+        ps = [r for r in rows
+              if r["instrument_class"] == "PROMOTER_SHARE"]
+        self.assertEqual(len(ps), 276)
+        variants = ("promoter", "promotor", "promoer", "prmoter")
+        for r in ps:
+            name = (allst.get(r["symbol"], {})
+                    .get("securityName") or "").lower()
+            self.assertTrue(
+                any(v in name for v in variants),
+                f"{r['symbol']} classified PROMOTER_SHARE without "
+                f"official promoter securityName: {name!r}")
+            # promoter shares are never ordinary equity / never in
+            # the EQ certification scope
+            self.assertNotEqual(r["lifecycle_class"],
+                                "LISTED_ACTIVE_EVIDENCED")
+
+
+class TestBenhQuarantineBinding(unittest.TestCase):
+    """T02: BENH 2026-10-15 stays restricted — official payload reports
+    previousDayClosePrice=0.0 -> NONPOSITIVE_PRICE quarantine; the
+    record is UNVERIFIED in g13 and cannot be TRADED."""
+
+    def test_benh_raw_payload_nonpositive_prev_close(self):
+        import json as _j
+        from pathlib import Path as _P
+        stg = _P(os.environ.get(
+            "NEPSE_STAGING_ROOT",
+            "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/"
+            "staging/continuous_ingest"))
+        raw = _j.loads((stg / "raw/nepse_official_today_price/"
+                        "2026-10-15.json").read_text())
+        benh = [c for c in raw.get("content", [])
+                if c.get("symbol") == "BENH"]
+        self.assertEqual(len(benh), 1)
+        self.assertEqual(float(benh[0]["previousDayClosePrice"]), 0.0)
+
+    def test_benh_candidate_quarantined_and_g13_unverified(self):
+        import json as _j
+        import os as _os
+        stg = Path(_os.environ.get(
+            "NEPSE_STAGING_ROOT",
+            "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/"
+            "staging/continuous_ingest"))
+        cand = _j.loads((stg / "candidates/2026-10-15.json").read_text())
+        row = [r for r in cand["rows"] if r.get("symbol") == "BENH"]
+        self.assertEqual(len(row), 1)
+        self.assertEqual(row[0]["trading_status"], "QUARANTINED")
+        self.assertIn("NONPOSITIVE_PRICE", row[0]["flags"])
+        g13 = _j.loads(open(
+            "evidence/g13_lifecycle_reassessment_2026-12-04.json").read())
+        self.assertIn("BENH", g13["symbols_still_unverified"])
+
+
 def tearDownModule():
     socket.socket.connect = _real_socket_connect
 

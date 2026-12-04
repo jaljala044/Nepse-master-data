@@ -68,6 +68,12 @@ def instrument_class(name, eq_flag, lc_type=""):
         return "PREFERENCE_SHARE"
     if "right" in n:
         return "RIGHT"
+    # official securityName "Promoter Share" variants (Promoter /
+    # Promotor / Promoer / Prmoter) — authoritative payload text, not a
+    # symbol pattern. Promoter shares are a distinct NEPSE instrument
+    # type, absent from the EQ feed and listed_companies register.
+    if any(v in n for v in ("promoter", "promotor", "promoer", "prmoter")):
+        return "PROMOTER_SHARE"
     # no positive non-equity evidence — unknown, not NON_EQUITY
     return "UNCLASSIFIED"
 
@@ -243,6 +249,8 @@ def main():
             lifecycle_cls = "INACTIVE_SNAPSHOT"
         elif icls == "UNCLASSIFIED":
             lifecycle_cls = "CLASS_UNRESOLVED"
+        elif icls == "PROMOTER_SHARE":
+            lifecycle_cls = "PROMOTER_SHARE_INSTRUMENT"
         elif icls != "EQUITY":
             lifecycle_cls = "NON_EQUITY_INSTRUMENT"
         elif listing:
