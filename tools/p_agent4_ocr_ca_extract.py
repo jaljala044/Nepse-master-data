@@ -15,6 +15,7 @@ admitted_records=0.
 """
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,6 +57,13 @@ NUM_RX = re.compile(r"\d")
 
 
 def main():
+    global IDX, OCRDIR, OUT
+    if "--index" in sys.argv:
+        IDX = Path(sys.argv[sys.argv.index("--index") + 1])
+    if "--ocrdir" in sys.argv:
+        OCRDIR = Path(sys.argv[sys.argv.index("--ocrdir") + 1])
+    if "--out" in sys.argv:
+        OUT = Path(sys.argv[sys.argv.index("--out") + 1])
     idx = json.loads(IDX.read_text())
     docs = idx["documents"]
     candidates = []
