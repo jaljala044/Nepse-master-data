@@ -4,8 +4,8 @@
  "baseline_pr": 79,
  "frozen_baseline": "0f583a65e846b2274ccd48b26c1181bcecf9fba0",
  "methodologies": {
-  "t13_ledger": "t13-strict-timestamp-2.6.0",
-  "t17_candles": "t17-t13-candles-1.2.0"
+  "t13_ledger": "t13-strict-timestamp-2.6.1",
+  "t17_candles": "t17-t13-candles-1.3.0"
  },
  "requirement_matrix": {
   "F01_reproducible_t25": {
@@ -36,24 +36,26 @@
   "F06_intraday_consumers": {
    "status": "PARTIAL",
    "evidence": "t18+t23+t24",
-   "result": "agent2 INTEGRATION_PASS; scanner eval 8/10 PARTIAL; PWA rendering BLOCKED_EXTERNAL(agent9); 1m UNAVAILABLE"
+   "result": "agent2 INTEGRATION_PASS; scanner eval 8/10 PARTIAL; PWA rendering BLOCKED_EXTERNAL(agent9); 1m UNAVAILABLE | final rerun on 1.3.0: rejection 841/841, t23 8/10 PARTIAL, t24 207/207"
   },
   "F07_acceptance": {
    "status": "READY_FOR_INDEPENDENT_REVIEW",
    "evidence": "this file"
-  }
+  },
+  "patch_addendum": "identity patch 2.6.1/1.3.0 delivered: RESTRICTED_INSTRUMENT_TYPE_UNKNOWN=996, default-Equity removed, promoter-share substitution prevented"
  },
  "final_counts": {
-  "VERIFIED_OC": 54425,
+  "VERIFIED_OC": 53429,
   "RESTRICTED_NON_EQUITY_INSTRUMENT": 13509,
+  "RESTRICTED_INSTRUMENT_TYPE_UNKNOWN": 996,
   "RESTRICTED_OC_MISMATCH": 2148,
   "RESTRICTED_PARTIAL_COVERAGE": 766,
   "RESTRICTED_NO_REFERENCE": 30,
   "RESTRICTED_NO_VALID_TRANSACTIONS": 8,
   "RESTRICTED_PAIR_INTEGRITY": 3
  },
- "tests": "84/84 T-suite unittest OK (incl. 3 new chronology regressions)",
- "rejection_verification": "641/641, 0 leaks",
+ "tests": "89/89 T-suite unittest OK",
+ "rejection_verification": "841/841, 0 leaks",
  "producer_commits": {
   "t13_ledger": "tools/t13_security_ledger.py @ HEAD",
   "t17_candles": "tools/t17_t13_candles.py @ HEAD",
@@ -70,15 +72,19 @@
  "artifact_hashes": {
   "t25_hf_chukul_txn_equivalence": "387e259d33429b60e52d681b2a200bce28f28cea354d22a435ee3db234cbf401",
   "t26_truncation_audit": "57511f377ad2c54eb7e609b527fbf5638af3f1b56d46e91aa41f3449bb709b15",
-  "t27_pit_identity_validation": "b495f17b603b46e59c6b5c8db60ad2dcc7b4a543cee38960c1285da3899f50c3",
+  "t27_pit_identity_validation": "d4258a36d8e26f1af1b20ba571339f79015a3aed1074f63dd8b80edaec93f7ee",
   "t28_p313_failure_disposition": "ce540a19568d31c79f7cedd55a54a8adb07bcc8f9de932ff5af9ae483738bb12",
-  "t29_l5_qualification_matrix": "2616c64005273ef5b4bbb5a7636585234d298db1b30c83a9b778f6f49e13886a",
+  "t29_l5_qualification_matrix": "ceaaab0cad372cb21766db237c5a91c0ba36200143e744006352282e82ba5bf3",
   "t30_candle_impact": "7d8ab844d340c69ab0a8ec1b26f6ed1bd485e6fec21d90269cc0dc60930a7652",
-  "final_identity_acceptance_r85_r89": "7738210f2bbd98023fae482a8e75c309352a60d38522bbe0851d29ea200e9c78"
+  "final_identity_acceptance_r85_r89": "7738210f2bbd98023fae482a8e75c309352a60d38522bbe0851d29ea200e9c78",
+  "t31_agent5_truncation_coordination": "ca0cdc1d0d2492b293d461c9e723c4d64ae445957aeb48736eb538c9cb2fc4d2",
+  "t24_independent_candle_ref": "ea06637120db68bf7be013a3b33e637dba80751d58bdfe2241775a820a3ed918",
+  "t18_integration_evidence": "525b782aa160c117658e7d4b03717b804873313654be872da6b8d55163fd90e3",
+  "t19_admission_inventory": "1bbe9da09f337e9b0bb33162e37d9b53873899085ce2fa747c9206da6f78395f"
  },
  "hashes_extra": {
-  "ledger": "33ac91da963b0f52a2e90fa1d4e736db27cfc9816726eb0639f0fad8380cf528",
-  "t17_manifest": "e2214f69ac0703bf10bf4069d8fa21c981c8e3cf0dee4212919ede2be520e909",
+  "ledger": "c31cfbacf54e5d2a9bc28791458f44e4b96f2266779535491d2ecbea8ac9f7d6",
+  "t17_manifest": "19b0ed7e1959215621b5aa62d492eba48e766c9d463c2a1647778f360591a455",
   "missing_tx_input": "cb08dca4475ddae7e7510d8470c3f42e3704dc5f9728e78b24d967dd1eada913"
  },
  "p313_disposition": "2 pre-existing failures owner-blocked; regression coverage added; assertions not weakened",

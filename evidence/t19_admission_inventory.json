@@ -2,14 +2,15 @@
  "task": "T05_admission_inventory",
  "generated": "2026-12-02",
  "inventories": {
-  "REVIEW_READY": 54425,
-  "INCOMPLETE_EVIDENCE": 16453,
+  "REVIEW_READY": 53429,
+  "INCOMPLETE_EVIDENCE": 17449,
   "QUARANTINED": 8,
   "RESTRICTED_CHRONOLOGY": 3
  },
  "decision_counts": {
-  "VERIFIED_OC": 54425,
+  "VERIFIED_OC": 53429,
   "RESTRICTED_NON_EQUITY_INSTRUMENT": 13509,
+  "RESTRICTED_INSTRUMENT_TYPE_UNKNOWN": 996,
   "RESTRICTED_OC_MISMATCH": 2148,
   "RESTRICTED_NO_REFERENCE": 30,
   "RESTRICTED_PARTIAL_COVERAGE": 766,
@@ -76,9 +77,9 @@
    },
    {
     "date": "2025-11-27",
-    "symbol": "CYCL",
+    "symbol": "SWMFPO",
     "source": "hf",
-    "decision": "RESTRICTED_OC_MISMATCH"
+    "decision": "RESTRICTED_INSTRUMENT_TYPE_UNKNOWN"
    }
   ],
   "QUARANTINED": [
@@ -136,8 +137,8 @@
  },
  "t17_candle_files": 207,
  "artifact_hashes": {
-  "ledger": "33ac91da963b0f52a2e90fa1d4e736db27cfc9816726eb0639f0fad8380cf528",
-  "t17_manifest": "e2214f69ac0703bf10bf4069d8fa21c981c8e3cf0dee4212919ede2be520e909"
+  "ledger": "c31cfbacf54e5d2a9bc28791458f44e4b96f2266779535491d2ecbea8ac9f7d6",
+  "t17_manifest": "19b0ed7e1959215621b5aa62d492eba48e766c9d463c2a1647778f360591a455"
  },
  "agent8_canonical": "PARTIAL \u2014 PR#45 head 3167343cdc; canonical release engine not executed against T13/T17 partitions in this run",
  "restrictions": "REVIEW_READY != admitted; all classes remain research evidence pending independent acceptance",

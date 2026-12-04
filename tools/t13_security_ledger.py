@@ -26,7 +26,7 @@ CLS=EV/"t05_chronology_classification_v2.csv"
 CAND=EV/"t05_oc_promotion_candidates.csv.gz"
 OUT=EV/"t13_security_eligibility_ledger.csv.gz"
 CKPT=EV/"t13_ledger_checkpoint.json"
-METHODOLOGY_VERSION="t13-strict-timestamp-2.6.0"
+METHODOLOGY_VERSION="t13-strict-timestamp-2.6.1"
 SRC_SHA={"hf":lambda d: sha(ROOT/"data/staging/hf_floorsheet"/f"{d}.csv.gz"),
          "yonepse_tail":lambda d: sha(ROOT/"data/staging/yonepse_floorsheet_tail"/f"{d}.json"),
          "mazinod13":lambda d: sha(ROOT/"data/staging/mazinod13_floorsheet"/f"{d}.csv")}
@@ -58,7 +58,8 @@ def identity_for(sym):
     naive 'Equity' label would misclassify (F04)."""
     e=LCMAP.get(sym)
     if sym in SYM2ID:
-        it=(e["instrument_type"] if e and e["instrument_type"] else "") or "Equity"
+        # no default: missing instrument-type evidence stays "" (unknown)
+        it=(e["instrument_type"] if e and e["instrument_type"] else "")
         return SYM2ID[sym],it,"security_directory"
     if e and e["id"]:
         return e["id"],e["instrument_type"] or "","listed_companies"
@@ -177,9 +178,15 @@ def process_pair(date,source):
             # R80-R82: unresolved security identity cannot bind to canonical
             # security master -> restricted even when OC verifies
             rec["decision"]="RESTRICTED_IDENTITY_UNRESOLVED";rec["restrictions"]="no_security_master_mapping"
-        elif rec.get("instrument_type") and rec["instrument_type"]!="Equity":
-            # resolved non-equity instrument (mutual fund / NCD) — identity
-            # known via listed_companies but outside equity eligibility scope
+        elif not rec.get("instrument_type"):
+            # identity resolved but instrument class unverifiable -> cannot
+            # certify equity eligibility (covers promoter-share classes and
+            # any future symbols lacking listing-register classification)
+            rec["decision"]="RESTRICTED_INSTRUMENT_TYPE_UNKNOWN"
+            rec["restrictions"]="instrument_type_evidence_missing"
+        elif rec["instrument_type"]!="Equity":
+            # resolved non-equity instrument (mutual fund / NCD / preference)
+            # — identity known but outside equity eligibility scope
             rec["decision"]="RESTRICTED_NON_EQUITY_INSTRUMENT"
             rec["restrictions"]=f"instrument_type:{rec['instrument_type']}"
         else: rec["decision"]="VERIFIED_OC"

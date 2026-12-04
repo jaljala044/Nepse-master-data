@@ -1,0 +1,13 @@
+{
+ "artifact": "p334_source_completeness",
+ "generated_utc": "2026-12-03T19:29:01+00:00",
+ "methodology_version": "p333-p340-v1",
+ "classification_counts": {
+  "RECOVERABLE": 421,
+  "PARTIAL": 278,
+  "VERIFIED_COMPLETE": 16
+ },
+ "criteria": "VERIFIED_COMPLETE: kaggle is max and all other sources subsets; RECOVERABLE: a strictly-larger non-kaggle source exists with no bidirectional conflict; PARTIAL/CONFLICT where overlap is bidirectional; SINGLE_SOURCE_UNVERIFIABLE for one-source dates; tuple-level equivalence upgrade pending per-date verification",
+ "admitted_records": 0,
+ "production_activation": false
+}

@@ -145,5 +145,20 @@
   "preference_shares": "6 perpetual pref shares active in security_directory (KSBBLPNP,MBLPNP,NABILPNP,NMBPNP,SANIMAPNP,SBLPNP) + EBLCP/TRHPR delisted; ZERO appear in ledger candidates -> no actual misclassification, latent bug fixed proactively",
   "retrospective_vs_eligibility": "identity annotation (security_id, instrument_type, identity_source) is metadata only; eligibility decisions use date-local evidence (timestamps, reference bars, conflict index). Non-equity restriction is instrument-scope, not chronology",
   "historical_identity_limits": "listed_companies is 2026-11-23 snapshot without valid_from/to; historical symbol->id continuity assumed, not proven; unsupported identities remain restricted (SFCLP)"
+ },
+ "f04_patch_addendum": {
+  "patch": "t13-strict-timestamp-2.6.1",
+  "changes": [
+   "removed default Equity classification when instrument-type evidence missing",
+   "new decision RESTRICTED_INSTRUMENT_TYPE_UNKNOWN",
+   "promoter-share classes (62 symbols, 996 VERIFIED_OC obs) now restricted - promoter vs ordinary substitution prevented",
+   "listed_companies.instrumentType remains authoritative for both registers"
+  ],
+  "tests": "tests/test_t29_identity_patch.py - 5 tests covering missing classification, conflicting ids, unresolved symbols, ledger enforcement",
+  "counts": {
+   "VERIFIED_OC": 53429,
+   "RESTRICTED_INSTRUMENT_TYPE_UNKNOWN": 996,
+   "RESTRICTED_NON_EQUITY_INSTRUMENT": 13509
+  }
  }
 }

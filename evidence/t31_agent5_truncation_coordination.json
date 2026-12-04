@@ -1,0 +1,24 @@
+{
+ "task": "t31_agent5_wider_truncation_coordination",
+ "agent5_pr": 83,
+ "agent5_head": "2c2e6441",
+ "scope": "P333-P340 715-date truncation inventory + broker recovery",
+ "cross_check": {
+  "my_t26_truncated_96": "ALL 96 \u2282 agent5 715-date affected inventory - independent methodologies agree",
+  "my_corrupt_chukul_9": "8/9 in agent5 inventory; 2025-09-03 verified OK via kaggle-vs-hf (68,594==68,594)",
+  "agent5_verdicts_on_my_truncated": "SUBSET_TRUNCATED 26 pure; PARTIAL_OVERLAP|SUBSET_TRUNCATED 30; ID_SET_EQUAL_DESPITE_COUNT_DIFF variants 29; PARTIAL_OVERLAP 11 - count-based flags include duplicate/multiplicity differences, not all pure truncation",
+  "agent5_classes": {
+   "RECOVERABLE": 421,
+   "PARTIAL": 278,
+   "VERIFIED_COMPLETE": 16
+  },
+  "agent5_caveat": "recovery_population = max-source minus selected; does NOT prove max source complete - consistent with our SINGLE_SOURCE_UNVERIFIABLE treatment of 1,785 pre-2023 dates",
+  "impact_on_t17": "NONE - T17 pairs all hf-based; hf proven row-count-equal to chukul on every verifiable date; Agent5 recovery concerns broker aggregates (their domain)"
+ },
+ "conclusion": "32-date T25 audit + 753-date T26 audit are subsets of Agent5's 715-date recovery scope; no contradiction; truncation is a kaggle-population defect, hf/chukul populations complete where verifiable",
+ "hashes": {
+  "p333_inventory": "edc02228c12dceca0b3d7f9cf3b3a0b3a5fabd8e554a9d858a5b4522856af092",
+  "p334_completeness": "c3eff518b2c8581302f28d9719439a16a3570028df6bd97e78171f7c7a884aa7"
+ },
+ "admitted_records": 0
+}
