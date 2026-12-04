@@ -1,8 +1,10 @@
 """P319 continuous ingestion — fixture tests (no network)."""
+import hashlib
 import json
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import pathlib
 from pathlib import Path
 
@@ -517,10 +519,33 @@ class TestP322Dispositions(unittest.TestCase):
         ci.STG = Path(tmp.name); ci.RAW = ci.STG / "raw"
         ci.CAND = ci.STG / "candidates"
         try:
-            before = set(ci.STG.rglob("*")) if ci.STG.exists() else set()
-            ci.run_incremental(target="2026-12-01", cal=CAL,
-                               dry_run=True, max_days=2)
-            after = set(ci.STG.rglob("*")) if ci.STG.exists() else set()
+            (ci.STG / "checkpoint.json").write_text(json.dumps({"sources": {
+                "nepse_official_today_price": {"last_completed_date": "2026-11-30"},
+            }}))
+            before = {p.relative_to(ci.STG): p.read_bytes() if p.is_file() else None
+                      for p in ci.STG.rglob("*")}
+            body = b"fixture"
+            digest = hashlib.sha256(body).hexdigest()
+            record = {"raw_bytes": body, "records": [row("TST")]}
+            meta = {"status": "OK", "sha256": digest, "bytes": len(body)}
+            official = {**record, "raw_rows": 1, "sha256": digest, "bytes": len(body)}
+            with (
+                patch.object(ci, "fetch_nepse_today_price",
+                             return_value=(official, meta)) as price,
+                patch.object(ci, "fetch_sharesansar_day",
+                             return_value={"fetched": 1}) as history,
+                patch.object(ci, "fetch_yonepse_floorsheet",
+                             return_value=(record, meta)) as floorsheet,
+            ):
+                result = ci.run_incremental(target="2026-12-01", cal=CAL,
+                                            dry_run=True, max_days=2)
+            self.assertEqual(result["window"]["sessions"], ["2026-12-01"])
+            price.assert_called_once_with("2026-12-01")
+            floorsheet.assert_called_once_with("2026-12-01")
+            self.assertTrue(history.call_args.kwargs["dry_run"])
+            self.assertEqual(result["reports"][0]["sources"]["nepse_official_today_price"]["rows"], 1)
+            after = {p.relative_to(ci.STG): p.read_bytes() if p.is_file() else None
+                     for p in ci.STG.rglob("*")}
             self.assertEqual(before, after)
         finally:
             ci.STG, ci.RAW, ci.CAND = old
