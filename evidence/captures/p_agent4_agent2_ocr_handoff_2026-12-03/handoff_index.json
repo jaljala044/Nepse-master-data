@@ -17,9 +17,9 @@
   "langs": "nep+eng",
   "script_sha256": "a653ec36ad1e6d2da03d64d8461b6ac85649a45267902ed9d39e51a1e435255c"
  },
- "worklist_docs": 636,
+ "worklist_docs": 641,
  "class_counts": {
-  "annual_report": 17,
+  "annual_report": 22,
   "quarterly_statement": 619
  },
  "documents": {
@@ -83,6 +83,51 @@
     "page_115_low_conf",
     "page_117_low_conf",
     "page_118_low_conf"
+   ]
+  },
+  "p158-36b12300d652ca86": {
+   "symbol": "HLBSL",
+   "document_class": "annual_report",
+   "published_at": "2026-01-14",
+   "payload_sha256": "5fefeafbc3dd34411d89caccb0a590a796971c6cc4f9f06b3036b676ac1a5a31",
+   "pages": 150,
+   "mean_conf": 63.55602666666667,
+   "suspect_pages": [
+    "page_26_low_conf",
+    "page_27_low_conf",
+    "page_28_low_conf",
+    "page_29_low_conf",
+    "page_30_low_conf",
+    "page_31_low_conf",
+    "page_32_low_conf",
+    "page_33_low_conf",
+    "page_35_low_conf",
+    "page_36_low_conf",
+    "page_38_low_conf",
+    "page_39_low_conf",
+    "page_40_low_conf",
+    "page_44_low_conf",
+    "page_45_low_conf",
+    "page_46_low_conf",
+    "page_47_low_conf",
+    "page_49_low_conf",
+    "page_50_low_conf",
+    "page_51_low_conf",
+    "page_52_low_conf",
+    "page_53_low_conf",
+    "page_54_low_conf",
+    "page_55_low_conf",
+    "page_56_low_conf",
+    "page_57_low_conf",
+    "page_81_low_conf",
+    101,
+    "page_133_low_conf",
+    134,
+    "page_136_low_conf",
+    "page_142_low_conf",
+    "page_143_low_conf",
+    "page_144_low_conf",
+    149
    ]
   },
   "p158-39b9d20ca86ee5c3": {
@@ -241,6 +286,19 @@
     70
    ]
   },
+  "p158-f0925743d2ea1482": {
+   "symbol": "GMFIL",
+   "document_class": "annual_report",
+   "published_at": "2024-12-02",
+   "payload_sha256": "10f6214814c35b7c820c3514297e840d9071ca805f7368dfba64349f4741727d",
+   "pages": 100,
+   "mean_conf": 80.35,
+   "suspect_pages": [
+    6,
+    "page_55_low_conf",
+    "page_91_low_conf"
+   ]
+  },
   "p158-b436a9edf8b7b016": {
    "symbol": "BBC",
    "document_class": "annual_report",
@@ -327,6 +385,28 @@
     207
    ]
   },
+  "p158-780cdbfa9d77d562": {
+   "symbol": "GFCL",
+   "document_class": "annual_report",
+   "published_at": "2024-01-08",
+   "payload_sha256": "64084464cc05254250870b3e866544a4579f63628236947ac0ff32305d6d59d6",
+   "pages": 86,
+   "mean_conf": 64.04353488372092,
+   "suspect_pages": [
+    "page_6_low_conf",
+    "page_7_low_conf",
+    "page_8_low_conf",
+    9,
+    "page_10_low_conf",
+    48,
+    "page_55_low_conf",
+    "page_82_low_conf",
+    83,
+    84,
+    85,
+    86
+   ]
+  },
   "p158-2a2dc728fc1ce090": {
    "symbol": "EDBL",
    "document_class": "annual_report",
@@ -337,6 +417,32 @@
    "suspect_pages": [
     "page_28_low_conf",
     "page_90_low_conf"
+   ]
+  },
+  "p158-1ccbc5ea44c8acb0": {
+   "symbol": "HDL",
+   "document_class": "annual_report",
+   "published_at": "2022-11-17",
+   "payload_sha256": "cb10f5dfb098eb66b5a393cda1b2eeb32497d824aaffa7bfc1b2fd1dc29003c1",
+   "pages": 37,
+   "mean_conf": 84.6104864864865,
+   "suspect_pages": [
+    8,
+    9
+   ]
+  },
+  "p158-fbdd26b19dd4e196": {
+   "symbol": "HDL",
+   "document_class": "annual_report",
+   "published_at": "2022-11-17",
+   "payload_sha256": "fdc688dd9a2d9e816767c904ba350cb3b300b9f8e83df178ccb74c4199f14f5d",
+   "pages": 33,
+   "mean_conf": 70.02218181818182,
+   "suspect_pages": [
+    "page_3_low_conf",
+    "page_4_low_conf",
+    "page_6_low_conf",
+    "page_21_low_conf"
    ]
   },
   "p158-c5346dc50cbdb588": {
