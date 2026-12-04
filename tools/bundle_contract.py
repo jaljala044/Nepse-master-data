@@ -102,7 +102,8 @@ def _dec(v):
 def _rows(path: Path):
     with open(path, newline="", encoding="utf-8-sig",
               errors="replace") as f:
-        return list(csv.DictReader(f))
+        reader = csv.DictReader(f)
+        return set(reader.fieldnames or []), list(reader)
 
 
 def validate_bundle(manifest_path, payload_dir) -> dict:
@@ -168,7 +169,7 @@ def validate_bundle(manifest_path, payload_dir) -> dict:
                                              "path": rel})
         if rel.endswith(".csv"):
             try:
-                data = _rows(fp)
+                header, data = _rows(fp)
             except Exception as e:
                 errors.append(f"csv_unreadable:{rel}:{e}")
                 continue
@@ -319,10 +320,15 @@ def validate_bundle(manifest_path, payload_dir) -> dict:
                             break
             elif "turnover" in rel and rel.endswith(".csv"):
                 missing = [c for c in TURNOVER_REQUIRED
-                           if c not in cols]
+                           if c not in header]
                 if missing:
                     errors.append(
                         f"turnover_missing_columns:{rel}:{missing}")
+                if not data:
+                    eligibility = m.get("record_eligibility")
+                    eligible = eligibility.get("eligible_records") if isinstance(eligibility, dict) else None
+                    if type(eligible) is not int or eligible != 0:
+                        errors.append(f"turnover_empty_with_eligible_records:{rel}")
                 seen = set()
                 for r in data:
                     k = (r.get("symbol"), r.get("security_id"),
