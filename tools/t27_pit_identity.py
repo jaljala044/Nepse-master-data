@@ -42,11 +42,11 @@ for s in sorted(targets):
     e=lc.get(s)
     resolved[s]={"register":"listed_companies" if s not in sd else "security_directory",
         "security_id":e["id"] if e else (sd.get(s) or ""),
-        "instrument_type":e["instrument_type"] if e else "Equity",
+        "instrument_type":e["instrument_type"] if e else "",
         "listing_status":e["status"] if e else "",
         "observed_first":win[s][0],"observed_last":win[s][1],"observations":win[s][2],
         "disposition":"VERIFIED_OC" if s=="SFCL" else ("RESTRICTED_NON_EQUITY_INSTRUMENT" if e and e["instrument_type"]!="Equity" else "RESTRICTED_IDENTITY_UNRESOLVED")}
-doc={"task":"t27_pit_identity_validation","methodology":"t13-strict-timestamp-2.5.0 identity layer",
+doc={"task":"t27_pit_identity_validation","methodology":"t13-strict-timestamp-2.6.1 identity layer",
  "register_snapshot":"data/staging/nepsepy_2026-11-23 (knowledge date 2026-11-23)",
  "hashes":{"security_directory":sha(ROOT/"data/staging/nepsepy_2026-11-23/security_directory.csv"),
            "listed_companies":sha(ROOT/"data/staging/nepsepy_2026-11-23/listed_companies.csv"),

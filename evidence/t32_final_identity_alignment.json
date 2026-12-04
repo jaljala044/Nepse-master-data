@@ -1,0 +1,27 @@
+{
+ "task": "t32_final_identity_evidence_alignment",
+ "qa_closure": {
+  "QA-A7-01": "t20_disposition_ledger.json annotated superseded -> authoritative ledger t13-strict-timestamp-2.6.1; consumers directed to t13_ledger_parts",
+  "QA-A7-02": "evidence/t13_ledger_hash_recipe.json documents canonical recipe: sorted part files, sorted field union, DictWriter; gzip mtime makes csv.gz bytes non-reproducible -> per-part hashes in checkpoint are canonical"
+ },
+ "agent6_pr86_coordination": {
+  "pr": 86,
+  "head": "bc730738",
+  "scope": "112 missing daily OHLCV sessions (2024-03-07..2025-11-27) + 4 turnover gaps",
+  "chronology": "Agent6 applied p306 classes: 81 REVERSE dates swapped, MIXED/UNCLASSIFIED -> open/close NaN never guessed - consistent with our chronology restrictions",
+  "close_definition": "their close=last-trade vs official close residual 79.4% agreement documented - SAME caveat as our T13 first/last-executed semantics; no conflict, mutual confirmation",
+  "t17_overlap": "112 dates end 2025-11-27; T17 hf pairs begin 2025-11-27 - at most 1 boundary date; intraday candles unaffected (different artifact class)",
+  "status": "PARTIAL - Agent6 owns daily OHLCV; Agent7 intraday unaffected"
+ },
+ "agent1_g12_security_master": {
+  "pr": 85,
+  "head": "268d134d",
+  "status": "READY_FOR_REVIEW (not yet qualified - not adopted into ledger)",
+  "conflict_found": "SFCL: listed_companies instrumentType=Equity vs G12 instrument_class=NON_EQUITY_OTHER (id 256 both). G12 evidence=p349_security_list_all_statuses only (no official_payload_observed). 131 VERIFIED_OC obs depend on Equity class -> CONFLICT PRESERVED, adjudication pending",
+  "sfclp": "G12 maps SFCLP->id 298 NON_EQUITY_OTHER; not adopted (master unqualified) -> SFCLP remains RESTRICTED unresolved",
+  "promoter_shares": "G12 confirms HIDCLP/NIMBPO/HEIP/GBIMEP etc = OTHER_NON_EQUITY -> validates 2.6.1 RESTRICTED_INSTRUMENT_TYPE_UNKNOWN decision",
+  "non_equity": "G12 DEBENTURE/MUTUAL_FUND/PREFERENCE_SHARE classes corroborate 2.6.0 restrictions"
+ },
+ "agent9_pwa": "no agent9 branch/PR found in remote - intraday endpoint rendering remains BLOCKED_EXTERNAL",
+ "admitted_records": 0
+}

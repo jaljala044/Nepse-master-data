@@ -1,0 +1,16 @@
+{
+ "task": "t13_ledger_hash_recipe",
+ "qa_ref": "QA-A7-02",
+ "artifact": "evidence/t13_security_eligibility_ledger.csv.gz",
+ "canonical_recipe": {
+  "parts": "evidence/t13_ledger_parts/*.jsonl processed in sorted(filename) order",
+  "fields": "sorted union of all record keys; csv.DictWriter header=fields, extrasaction=ignore",
+  "compression": "gzip.open(...,'wt',newline='') default mtime -> artifact bytes NOT reproducible across runs; sha256 binds the produced artifact only",
+  "canonical_hash_basis": "per-part output_sha256 values are pinned in t13_ledger_checkpoint.json pair_hashes; the merged .csv.gz hash is recorded in evidence manifests (t19/f07) at generation time"
+ },
+ "recommendation": "consumers verify per-part hashes from checkpoint; treat csv.gz hash as artifact-instance hash, not content hash",
+ "current_ledger_sha256": "c31cfbacf54e5d2a9bc28791458f44e4b96f2266779535491d2ecbea8ac9f7d6",
+ "checkpoint_methodology": "t13-strict-timestamp-2.6.1",
+ "pairs": 207,
+ "admitted_records": 0
+}

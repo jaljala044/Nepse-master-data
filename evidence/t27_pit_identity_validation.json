@@ -1,11 +1,11 @@
 {
  "task": "t27_pit_identity_validation",
- "methodology": "t13-strict-timestamp-2.5.0 identity layer",
+ "methodology": "t13-strict-timestamp-2.6.1 identity layer",
  "register_snapshot": "data/staging/nepsepy_2026-11-23 (knowledge date 2026-11-23)",
  "hashes": {
   "security_directory": "e7c9d518779a136b3ca63c19e56580b42da33db9e69d180cef6c8f9f7f2d8d40",
   "listed_companies": "a3e4eb92cf145e56d1b00942eda016f44f3b6051b5d6dfebb5970f4d467fd05d",
-  "ledger": "6ece364f694c41a29b176033f336f64f1cbc7b23e0c9b6180bac3eeb7678978b"
+  "ledger": "c31cfbacf54e5d2a9bc28791458f44e4b96f2266779535491d2ecbea8ac9f7d6"
  },
  "checks": {
   "symbols_in_both_registers": 436,
@@ -126,7 +126,7 @@
   "SFCLP": {
    "register": "listed_companies",
    "security_id": "",
-   "instrument_type": "Equity",
+   "instrument_type": "",
    "listing_status": "",
    "observed_first": "2026-01-18",
    "observed_last": "2026-01-18",
@@ -137,28 +137,5 @@
  "unresolved_preserved": {
   "SFCLP": "single 2026-01-18 block trade (15,394 @ 92.00); absent from both registers -> remains restricted"
  },
- "admitted_records": 0,
- "f04_closure_addendum": {
-  "defect_found": "identity_for() hardcoded instrument_type='Equity' for all security_directory symbols; listed_companies shows ~140 ledger symbols (123 with VERIFIED_OC, 13,680 obs) are actually Mutual Funds/NCDs - mislabeled as equity",
-  "fix": "t13-security-ledger 2.6.0: listed_companies.instrumentType is now authoritative for instrument class even when security_id comes from security_directory; non-Equity -> RESTRICTED_NON_EQUITY_INSTRUMENT",
-  "symbol_reuse_merger_check": "47 companyNames map to multiple symbols = instrument families (equity+NCD+MF+pref) each with DISTINCT security_id; 0 symbols with >1 id; no substitution path",
-  "preference_shares": "6 perpetual pref shares active in security_directory (KSBBLPNP,MBLPNP,NABILPNP,NMBPNP,SANIMAPNP,SBLPNP) + EBLCP/TRHPR delisted; ZERO appear in ledger candidates -> no actual misclassification, latent bug fixed proactively",
-  "retrospective_vs_eligibility": "identity annotation (security_id, instrument_type, identity_source) is metadata only; eligibility decisions use date-local evidence (timestamps, reference bars, conflict index). Non-equity restriction is instrument-scope, not chronology",
-  "historical_identity_limits": "listed_companies is 2026-11-23 snapshot without valid_from/to; historical symbol->id continuity assumed, not proven; unsupported identities remain restricted (SFCLP)"
- },
- "f04_patch_addendum": {
-  "patch": "t13-strict-timestamp-2.6.1",
-  "changes": [
-   "removed default Equity classification when instrument-type evidence missing",
-   "new decision RESTRICTED_INSTRUMENT_TYPE_UNKNOWN",
-   "promoter-share classes (62 symbols, 996 VERIFIED_OC obs) now restricted - promoter vs ordinary substitution prevented",
-   "listed_companies.instrumentType remains authoritative for both registers"
-  ],
-  "tests": "tests/test_t29_identity_patch.py - 5 tests covering missing classification, conflicting ids, unresolved symbols, ledger enforcement",
-  "counts": {
-   "VERIFIED_OC": 53429,
-   "RESTRICTED_INSTRUMENT_TYPE_UNKNOWN": 996,
-   "RESTRICTED_NON_EQUITY_INSTRUMENT": 13509
-  }
- }
+ "admitted_records": 0
 }
