@@ -68,9 +68,21 @@ def main():
     docs = idx["documents"]
     candidates = []
     docs_scanned = 0
+    seen_payloads = set()
+    payload_dupes_skipped = 0
     for cid, v in sorted(docs.items()):
         if v.get("status") != "done":
             continue
+        # raced-duplicate guard: multiple capture_ids can share one
+        # payload sha256 when shards overlapped; emit candidates only
+        # for the first capture_id per payload so downstream observers
+        # never see the same document twice
+        ps = v.get("payload_sha256")
+        if ps:
+            if ps in seen_payloads:
+                payload_dupes_skipped += 1
+                continue
+            seen_payloads.add(ps)
         docs_scanned += 1
         od = OCRDIR / cid
         for txt in sorted(od.glob("page-*.txt")):
@@ -112,6 +124,9 @@ def main():
         "generated": "2026-12-03", "agent": 4,
         "task": "OCR integrity round T05: CA candidate extraction",
         "docs_scanned": docs_scanned,
+        "payload_dupes_skipped": payload_dupes_skipped,
+        "dedup_rule": "first capture_id per payload_sha256; raced "
+                      "duplicate capture_ids suppressed",
         "total_candidates": len(candidates),
         "admitted_records": 0,
         "note": "Candidates only — declaration is not ex-date proof; "
