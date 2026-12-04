@@ -154,6 +154,28 @@ class TestBundleContract(unittest.TestCase):
             r = bc.validate_bundle(m, p)
             self.assertTrue(r["ok"], r["errors"])
 
+    def test_empty_turnover_sidecar_preserves_schema_without_eligible_rows(self):
+        rel = "certification/canonical_record_turnover_t.csv"
+        for eligible, columns, expected in (
+            (0, bc.TURNOVER_REQUIRED, []),
+            (1, bc.TURNOVER_REQUIRED, ["turnover_empty_with_eligible_records"]),
+            (0, ["symbol"], ["turnover_missing_columns"]),
+        ):
+            with self.subTest(eligible=eligible, columns=columns), tempfile.TemporaryDirectory() as td:
+                def mutate(man, payload, root):
+                    fp = payload / rel
+                    _write_csv(fp, columns, [])
+                    digest = sha(fp)
+                    item = next(x for x in man["files"] if x["path"] == rel)
+                    item.update(sha256=digest, bytes=fp.stat().st_size, rows=0)
+                    man["payload_sha256"][rel] = digest
+                    man["record_eligibility"].update(
+                        eligible_records=eligible, turnover_sidecar_sha256=digest,
+                    )
+                manifest, payload = make_bundle(td, mutate)
+                result = bc.validate_bundle(manifest, payload)
+                self.assertEqual([e.split(":", 1)[0] for e in result["errors"]], expected)
+
     def test_unsupported_schema_rejected(self):
         with tempfile.TemporaryDirectory() as td:
             def m(man, p, root):
