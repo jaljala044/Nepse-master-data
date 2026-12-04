@@ -1,0 +1,95 @@
+{
+ "artifact": "agent10_ca_clearance_manifest_2026-12-03",
+ "generated": "2026-12-03",
+ "agent": 10,
+ "files": {
+  "tool": {
+   "path": "tools/agent10_ca_clearance.py",
+   "sha256": "bbab49bd131cad1c094de1c3c3323d731c91e27007a708b80fe594988f7ce9f8"
+  },
+  "test": {
+   "path": "test_agent10_ca_clearance.py",
+   "sha256": "2d2f91115e72f28c9b24ec57d2080300640bea179273a3bcb888150a3ab9a070"
+  },
+  "out_json": {
+   "path": "evidence/agent10_ca_clearance_2026-12-03.json",
+   "sha256": "a872fc0d8dc587a1974de16b61ff51be26f34fda18007165c9ab617103d5f660"
+  },
+  "out_csv": {
+   "path": "evidence/agent10_ca_clearance_2026-12-03.csv",
+   "sha256": "1d886e188df56ab1437fd9375e79e39b7ae8a41952c5632b64f0935a431dfb6e"
+  },
+  "input:p_agent4_app_ca_docs_index_2026-12-03.json": {
+   "path": "evidence/agent10_ca_workspace/p_agent4_app_ca_docs_index_2026-12-03.json",
+   "sha256": "38c80369a78e53c10b268bfbe522b9def075a3477ea32ae7f24a0ba651fabfc5"
+  },
+  "input:p_agent4_app_ca_event_timeline_2026-12-03.json": {
+   "path": "evidence/agent10_ca_workspace/p_agent4_app_ca_event_timeline_2026-12-03.json",
+   "sha256": "c24733fd6b762501dedcf0c994860b4d72f0d75110c01f3f8c991cb58c36ae14"
+  },
+  "input:p_agent4_app_ca_ocr_register_2026-12-03.json": {
+   "path": "evidence/agent10_ca_workspace/p_agent4_app_ca_ocr_register_2026-12-03.json",
+   "sha256": "93c4d52830aec8fe2d09571c3c3ce02e248914d3465e1ad54e9bade894003c68"
+  },
+  "input:p_agent4_bs_ad_audit_2026-12-03.json": {
+   "path": "evidence/agent10_ca_workspace/p_agent4_bs_ad_audit_2026-12-03.json",
+   "sha256": "f8fdf8d5a5791ea79031d47b0929470483202eb1b0afb7537f1aac715626c447"
+  },
+  "input:p_agent4_ca_evidence_ledger_2026-12-03.json": {
+   "path": "evidence/agent10_ca_workspace/p_agent4_ca_evidence_ledger_2026-12-03.json",
+   "sha256": "7ead83395df2a357a11481a613368b0db45fd3fdbda6135758f7878b3d441c28"
+  },
+  "input:p_agent4_ca_notice_ocr_register_2026-12-03.json": {
+   "path": "evidence/agent10_ca_workspace/p_agent4_ca_notice_ocr_register_2026-12-03.json",
+   "sha256": "549956513cf4bc4a17d754ed1634c499670043fc335d71e3bff48eac378dac62"
+  },
+  "input:p_agent4_ca_verification_pass_2026-12-03.json": {
+   "path": "evidence/agent10_ca_workspace/p_agent4_ca_verification_pass_2026-12-03.json",
+   "sha256": "635d68fb85e263d256d6531b849e0ae625d32b9f23fc29093541b7753a513c56"
+  },
+  "input:p_agent4_case_verification_notes_2026-12-03.json": {
+   "path": "evidence/agent10_ca_workspace/p_agent4_case_verification_notes_2026-12-03.json",
+   "sha256": "dbc30ddb114993559b7ad2dac32a530fcd3522929c541c06d8237565cb59f9fc"
+  },
+  "input:p_agent4_merger_structured_evidence_2026-12-03.json": {
+   "path": "evidence/agent10_ca_workspace/p_agent4_merger_structured_evidence_2026-12-03.json",
+   "sha256": "ab7601f6a2851b043b8bf189ed84fc548c772de0566d824732e765e4835c9fb7"
+  },
+  "input:p_agent4_ocr_738_index_2026-12-03.json": {
+   "path": "evidence/agent10_ca_workspace/p_agent4_ocr_738_index_2026-12-03.json",
+   "sha256": "97af4d31c3b7c0ff418ad35ee8f08989c3f49eac1e155c43a17b0923ff0f84cb"
+  },
+  "input:p_agent4_ocr_app_ca_index_2026-12-03.json": {
+   "path": "evidence/agent10_ca_workspace/p_agent4_ocr_app_ca_index_2026-12-03.json",
+   "sha256": "0f86a65ba93d4ff43c53ffe063b932005ccf8fbcdcb86b1a30ed6dadc484e56c"
+  },
+  "input:p_agent4_ocr_ca_notices_index_2026-12-03.json": {
+   "path": "evidence/agent10_ca_workspace/p_agent4_ocr_ca_notices_index_2026-12-03.json",
+   "sha256": "7632b886cd07f9b95f7d8fb3e519f6643bc6b9e5ce825561c666f36f23339066"
+  },
+  "input:p_agent4_ocr_progress_register_2026-12-03.json": {
+   "path": "evidence/agent10_ca_workspace/p_agent4_ocr_progress_register_2026-12-03.json",
+   "sha256": "4e0766b5be07126955a47cc17d26914ff9b022a4da444e77a97a89d1e667b525"
+  },
+  "input:p_agent4_p355_resolution_evidence_2026-12-03.json": {
+   "path": "evidence/agent10_ca_workspace/p_agent4_p355_resolution_evidence_2026-12-03.json",
+   "sha256": "09801c37d6bfc9c23dadf6a738b7bb6d950ac85112ea2235711b4dcf7156e5c7"
+  },
+  "input:p_agent4_p355_triggering_events_2026-12-03.json": {
+   "path": "evidence/agent10_ca_workspace/p_agent4_p355_triggering_events_2026-12-03.json",
+   "sha256": "522dd851dab0f6723d34562486b7c057e7d13df417fdcae6b9bd799da793671a"
+  },
+  "input:p_agent4_ratio_review_notes_2026-12-03.json": {
+   "path": "evidence/agent10_ca_workspace/p_agent4_ratio_review_notes_2026-12-03.json",
+   "sha256": "02afbe4d9fdf26d076d9013fff131357a1550e60ba134044c316a233d8077ffb"
+  },
+  "input:p_agent4_unit_verification_2026-12-03.json": {
+   "path": "evidence/agent10_ca_workspace/p_agent4_unit_verification_2026-12-03.json",
+   "sha256": "155b952c8b7171a6f03d71bad8de0e0ba925530b8233ff44b68683dec355f58e"
+  },
+  "doc": {
+   "path": "docs/AGENT10_CA_FACTUAL_CLEARANCE_2026-12-03.md",
+   "sha256": "868eb0638461220efdc02a6fd11a2f9ae0a0b5b21ad53e32546b34bd52ac2410"
+  }
+ }
+}
