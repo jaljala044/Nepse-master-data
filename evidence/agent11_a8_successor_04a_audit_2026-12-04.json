@@ -1,0 +1,18 @@
+{
+ "artifact": "agent11_a8_successor_04a_audit_2026-12-04",
+ "auditor": "agent11",
+ "producer_head": "8889ca95",
+ "branch": "agent8/l4-canonical-release-integration",
+ "admitted_records": 0,
+ "bundle_contract": {
+  "manifest": "evidence/staging_bundle_rel-2026-12-04a_2026-12-04a.json",
+  "result": "ok=true errors=[] files=27 rows=650601",
+  "new_partitions": {
+   "daily_ohlcv_extension": 7370,
+   "turnover_gap_fill": 1426,
+   "lifecycle_unverified_history": 8467,
+   "corporate_actions": 3
+  }
+ },
+ "note": "releases/ is gitignored \u2014 generation payload is local artifact; bundle+certification committed. Contract run on local generation rel-2026-12-04a via merged read-only payload view."
+}
