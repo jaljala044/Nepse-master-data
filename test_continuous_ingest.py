@@ -1231,14 +1231,25 @@ class TestBenhQuarantineBinding(unittest.TestCase):
     previousDayClosePrice=0.0 -> NONPOSITIVE_PRICE quarantine; the
     record is UNVERIFIED in g13 and cannot be TRADED."""
 
-    def test_benh_raw_payload_nonpositive_prev_close(self):
-        import json as _j
-        from pathlib import Path as _P
-        stg = _P(os.environ.get(
+    def _staging(self):
+        import os as _os
+        return Path(_os.environ.get(
             "NEPSE_STAGING_ROOT",
             "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/"
             "staging/continuous_ingest"))
-        raw = _j.loads((stg / "raw/nepse_official_today_price/"
+
+    @unittest.skipUnless(
+        Path(os.environ.get(
+            "NEPSE_STAGING_ROOT",
+            "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/"
+            "staging/continuous_ingest"))
+        .joinpath("raw/nepse_official_today_price/2026-10-15.json")
+        .exists(),
+        "staging raw payload not present in this environment")
+    def test_benh_raw_payload_nonpositive_prev_close(self):
+        import json as _j
+        raw = _j.loads((self._staging()
+                        / "raw/nepse_official_today_price/"
                         "2026-10-15.json").read_text())
         benh = [c for c in raw.get("content", [])
                 if c.get("symbol") == "BENH"]
@@ -1247,19 +1258,19 @@ class TestBenhQuarantineBinding(unittest.TestCase):
 
     def test_benh_candidate_quarantined_and_g13_unverified(self):
         import json as _j
-        import os as _os
-        stg = Path(_os.environ.get(
-            "NEPSE_STAGING_ROOT",
-            "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/"
-            "staging/continuous_ingest"))
-        cand = _j.loads((stg / "candidates/2026-10-15.json").read_text())
+        g13 = _j.loads(open(
+            "evidence/g13_lifecycle_reassessment_2026-12-04.json").read())
+        self.assertIn("BENH", g13["symbols_still_unverified"])
+        cand_path = (self._staging()
+                     / "candidates/2026-10-15.json")
+        if not cand_path.exists():
+            self.skipTest("staging candidates not present in this "
+                          "environment")
+        cand = _j.loads(cand_path.read_text())
         row = [r for r in cand["rows"] if r.get("symbol") == "BENH"]
         self.assertEqual(len(row), 1)
         self.assertEqual(row[0]["trading_status"], "QUARANTINED")
         self.assertIn("NONPOSITIVE_PRICE", row[0]["flags"])
-        g13 = _j.loads(open(
-            "evidence/g13_lifecycle_reassessment_2026-12-04.json").read())
-        self.assertIn("BENH", g13["symbols_still_unverified"])
 
 
 def tearDownModule():
