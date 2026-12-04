@@ -1144,6 +1144,50 @@ class TestSharesansarCoverage(unittest.TestCase):
         self.assertTrue((d / "NBL.r1.json").exists())
 
 
+class TestG06G12KeyHandling(unittest.TestCase):
+    """Security-master integrity: g06 resolved map is keyed by
+    security_id, NOT symbol — keys must never become fake symbols."""
+
+    def test_g06_resolved_keys_are_ids_not_symbols(self):
+        import json as _j
+        from pathlib import Path as _P
+        p = _P("evidence/g06_sid_pseudo_key_resolution_2026-12-04.json")
+        d = _j.loads(p.read_text())
+        for sid, info in d["resolved"].items():
+            self.assertTrue(sid.isdigit(), f"key {sid} not an id")
+            self.assertFalse(info["symbol"].isdigit()
+                             and len(info["symbol"]) <= 6
+                             and info["symbol"] == sid,
+                             f"symbol==id phantom row for {sid}")
+
+    def test_master_has_no_phantom_numeric_rows(self):
+        import csv as _csv
+        import json as _j
+        rows = list(_csv.DictReader(open(
+            "evidence/g12_effective_dated_security_master_2026-12-04.csv")))
+        master_sids = {r["security_id"] for r in rows}
+        for r in rows:
+            self.assertTrue(r["security_id"],
+                            f"empty security_id for {r['symbol']}")
+            # a numeric 'symbol' is only legitimate if it is a real
+            # all-statuses symbol with a distinct security_id
+            if r["symbol"].isdigit():
+                self.assertNotEqual(r["symbol"], r["security_id"])
+                self.assertIn(r["symbol"],
+                              {x["symbol"] for x in _j.loads(open(
+                                  "evidence/captures/p349_2026-12-03/"
+                                  "security_list_all_statuses.json")
+                                  .read())})
+        # symbol<->id bijection
+        s2i, i2s = {}, {}
+        for r in rows:
+            self.assertNotIn(r["symbol"], s2i)
+            self.assertNotIn(r["security_id"], i2s)
+            s2i[r["symbol"]] = r["security_id"]
+            i2s[r["security_id"]] = r["symbol"]
+        self.assertEqual(len(rows), len(master_sids))
+
+
 def tearDownModule():
     socket.socket.connect = _real_socket_connect
 

@@ -27,8 +27,13 @@ def main():
     upgraded = {(r["date"], r["symbol"])
                 for r in p355["records"]
                 if r["resolution_class"] == "ZERO_DIST_NO_CA_MENTION"}
-    master = {r["symbol"]: r
+    # identity join on (symbol, security_id) — a symbol match with a
+    # different security_id is an identity conflict, not a match
+    master = {(r["symbol"], r["security_id"]): r
               for r in csv.DictReader(open(MASTER))}
+    master_by_sym = {}
+    for r in csv.DictReader(open(MASTER)):
+        master_by_sym.setdefault(r["symbol"], []).append(r)
     rows = list(csv.DictReader(open(XW)))
     eligible = [r for r in rows
                 if r["final_disposition"] ==
@@ -37,8 +42,18 @@ def main():
     before = Counter(r["lifecycle_history"] for r in eligible)
     after = Counter()
     per_symbol = Counter()
+    identity_conflicts = []
     for r in eligible:
-        m = master.get(r["symbol"])
+        key = (r["symbol"], r["security_id"])
+        m = master.get(key)
+        if m is None:
+            cands = master_by_sym.get(r["symbol"], [])
+            if cands:
+                identity_conflicts.append(
+                    {"date": r["trade_date"], "symbol": r["symbol"],
+                     "record_sid": r["security_id"],
+                     "master_sids": [c["security_id"] for c in cands]})
+            m = None
         ok = bool(m) and m["instrument_class"] == "EQUITY" \
             and m["listing_date"] \
             and m["listing_date"] <= r["trade_date"] \
@@ -65,6 +80,8 @@ def main():
             "production_admission": "BLOCKED"},
         "non_equity_or_unlisted_records": sum(after.values())
         - after.get("VERIFIED_LISTED_OBSERVED", 0),
+        "identity_conflicts": identity_conflicts,
+        "identity_conflict_count": len(identity_conflicts),
         "symbols_still_unverified": sorted(
             s for s, n in per_symbol.items() if n > 0),
         "financial": {"budget_usd": 0},

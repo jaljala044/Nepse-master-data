@@ -18,16 +18,22 @@ import csv
 import glob
 import hashlib
 import json
+import os
 import sys
 from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CAP = ROOT / "evidence/captures/p349_2026-12-03"
-STG = Path("/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/"
-           "staging/continuous_ingest")
-SS_LIVE = Path("/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/"
-               "data/staging/sharesansar_history_live")
+import os
+STG = Path(os.environ.get(
+    "NEPSE_STAGING_ROOT",
+    "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/"
+    "staging/continuous_ingest"))
+SS_LIVE = Path(os.environ.get(
+    "NEPSE_SS_DIR",
+    "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/"
+    "staging/sharesansar_history_live"))
 OUT_CSV = ROOT / "evidence/g12_effective_dated_security_master_2026-12-04.csv"
 OUT_JSON = ROOT / "evidence/g12_effective_dated_security_master_2026-12-04.json"
 
@@ -78,7 +84,10 @@ def main():
     # security_id -> symbol, per-date presence
     sym_sids = defaultdict(set)
     sid_sym = {}
-    for f in glob.glob(str(STG / "raw/nepse_official_today_price/*.json")):
+    payload_files = sorted(glob.glob(
+        str(STG / "raw/nepse_official_today_price/*.json")))
+    payload_digests = {Path(f).name: sha(f) for f in payload_files}
+    for f in payload_files:
         try:
             d = json.loads(Path(f).read_text())
         except Exception:
@@ -89,12 +98,26 @@ def main():
                 sym_sids[s].add(str(sid))
                 sid_sym.setdefault(str(sid), s)
 
-    # g06 non-equity resolution for pseudo-keyed instruments
+    # g06 non-equity resolution: maps security_id -> {symbol, class}.
+    # Keys are IDs, NOT symbols — resolve symbol->sid via the values.
     g06_path = ROOT / "evidence/g06_sid_pseudo_key_resolution_2026-12-04.json"
     g06 = json.loads(g06_path.read_text()) if g06_path.exists() else {}
+    g06_sid_to_sym = {k: v["symbol"]
+                      for k, v in g06.get("resolved", {}).items()}
+    g06_sym_to_sid = {v["symbol"]: k
+                      for k, v in g06.get("resolved", {}).items()}
+
+    ss_files = sorted(SS_LIVE.glob("*.json")) \
+        if SS_LIVE.is_dir() else []
+    ss_count = len(ss_files)
+    ss_h = hashlib.sha256()
+    for sf in ss_files:
+        ss_h.update(sf.name.encode())
+        ss_h.update(sha(sf).encode())
+    ss_combined = ss_h.hexdigest()
 
     symbols = sorted(set(eq) | set(status_by_sym) | set(sym_sids)
-                     | set(g06.get("resolved", {})))
+                     | set(g06_sid_to_sym.values()))
     rows = []
     for sym in symbols:
         e = eq.get(sym)
@@ -105,9 +128,12 @@ def main():
         elif st:
             sid = str(st.get("id"))
         else:
-            # resolve via payload/g06
+            # resolve via payload/g06 symbol->sid maps
             cands = sym_sids.get(sym, set())
-            sid = sorted(cands)[0] if len(cands) == 1 else None
+            if len(cands) == 1:
+                sid = sorted(cands)[0]
+            elif sym in g06_sym_to_sid:
+                sid = g06_sym_to_sid[sym]
         name = (e or {}).get("issuerName") or (st or {}).get(
             "securityName") or ""
         icls = instrument_class(name, bool(e))
@@ -178,6 +204,13 @@ def main():
             "p349_classification": sha(CAP / "security_classification_all.json"),
             "p349_all_statuses": sha(CAP / "security_list_all_statuses.json"),
             "g06_resolution": sha(g06_path) if g06_path.exists() else None},
+        "input_manifest": {
+            "official_payload_files": len(payload_files),
+            "official_payloads_sha256": payload_digests,
+            "ss_history_files": ss_count,
+            "ss_history_combined_sha256": ss_combined,
+            "staging_root_env": "NEPSE_STAGING_ROOT",
+            "ss_dir_env": "NEPSE_SS_DIR"},
         "semantics": "listing_date=official; effective_from=listing or "
                      "first observed trade; effective_to empty = open "
                      "(no fabricated delist); snapshot status never "

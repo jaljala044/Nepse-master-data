@@ -73,5 +73,15 @@
   "paid_services": "NONE",
   "production_ai": "DISABLED"
  },
- "status": "READY_FOR_INDEPENDENT_REVIEW"
+ "status": "READY_FOR_INDEPENDENT_REVIEW",
+ "corrections_2026-12-04": {
+  "g06_key_bug": "g12 previously treated g06 resolved KEYS (security_ids) as symbols -> 120 phantom numeric-symbol rows with empty security_id; fixed: universe now 942 = all_statuses exactly; symbol<->id bijection verified",
+  "g13_identity_join": "now joins on (symbol,security_id) pair; 0 identity conflicts across 8,014 records",
+  "master_rows": "1,062 -> 942 (phantom rows removed; true g06 symbols already present via all_statuses)",
+  "hash_binding": "g12 records per-file sha256 for all 44 official payloads + combined digest of 279 SS histories; NEPSE_STAGING_ROOT/NEPSE_SS_DIR env-configurable",
+  "regression_tests": "TestG06G12KeyHandling (2 tests) \u2014 phantom-key and bijection guards",
+  "agent8_coordination": "evidence/g08_agent8_historical_price_handoff_2026-12-04.json \u2014 281 EQ with listing/observed windows; NABIL prioritized; agent6 independently produced identical 1,426-row Dec turnover fill (bc730738) corroborating g04",
+  "agent4_incremental": "p_agent4_p355_triggering_events @f899c878 reproduces 619+48 classes with per-record DECLARED_UNATTESTED detail \u2014 no promotion; 667 remain restricted",
+  "generated": "2026-12-04"
+ }
 }
