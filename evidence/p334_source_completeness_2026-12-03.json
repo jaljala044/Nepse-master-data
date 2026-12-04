@@ -1,0 +1,14 @@
+{
+ "artifact": "p334_source_completeness",
+ "generated_utc": "2026-12-04T06:55:00+00:00",
+ "methodology_version": "p333-p340-v1",
+ "classification_counts": {
+  "RECOVERABLE": 221,
+  "PARTIAL": 15,
+  "VERIFIED_COMPLETE": 477,
+  "CONFLICT": 2
+ },
+ "upgrade": "p341 dual-source adjudication: EXACT/ROUNDING_EQUIVALENT -> VERIFIED_COMPLETE; massive bidirectional PARTIAL_DIFF -> CONFLICT",
+ "admitted_records": 0,
+ "production_activation": false
+}

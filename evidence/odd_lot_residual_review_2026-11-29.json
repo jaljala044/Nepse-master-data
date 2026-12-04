@@ -1,0 +1,19 @@
+{
+  "kind": "odd_lot_residual_review",
+  "stamp": "2026-11-29",
+  "input": "evidence/odd_lot_low_reconciliation_2026-11-29.csv",
+  "residuals": 8,
+  "finding": "All 8 STILL_MISMATCHED/NO_REGULAR_TRADES rows are single-contract outliers far below the session range (e.g. EBL 2024-01-16: one 3,436-share contract @480.00 vs session low 521.60; CKHL 2024-01-02: one 645-share contract @320.83 vs session low 492.70). Large quantities rule out the odd-lot explanation; pattern is consistent with off-order-book/special prints captured in floorsheet but excluded from archive session OHLC, or floorsheet rate errors. Either way the archive OHLC is unaffected.",
+  "rows": [
+    "CKHL 2024-01-02",
+    "BBC 2024-01-03",
+    "EBL 2024-01-16",
+    "RSDC 2024-01-16",
+    "SJLIC 2024-01-30",
+    "API 2024-02-05",
+    "NLO 2024-02-15",
+    "NLO 2024-02-20"
+  ],
+  "admitted_records": 0,
+  "upstream_review": "recommended: flag floorsheet special-trade segment vs session-segment distinction in HF floorsheet schema"
+}

@@ -1,0 +1,19 @@
+{
+ "kind": "ledger_only_sharehub_ltp_check",
+ "stamp": "2026-11-29",
+ "input": "exception_triple_source_divergence LEDGER_ONLY+ALL_DIFFER+ARCHIVE_DIVERGENCE (191 keys)",
+ "sharehub_cache": "data/staging/sharehub_ltp_cache monthly LTP+volume series 2007-01\u21922026-11",
+ "status_counts": {
+  "HAS_BAR": 176,
+  "DATE_NOT_IN_MONTH": 8,
+  "NO_BAR": 7
+ },
+ "close_match_on_bars": {
+  "true": 171,
+  "false": 5
+ },
+ "note": "ShareHub LTP corroborates ledger CLOSE (not full OHLC) on keys with bars; 171/176 bars match. Close-level agreement only \u2014 does not resolve open/high/low. Review-only.",
+ "csv": "evidence/ledger_only_sharehub_ltp_check_2026-11-29.csv",
+ "csv_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "admitted_records": 0
+}

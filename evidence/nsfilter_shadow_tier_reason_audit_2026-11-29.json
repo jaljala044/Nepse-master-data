@@ -1,0 +1,40 @@
+{
+ "kind": "nsfilter_shadow_tier_reason_audit",
+ "stamp": "2026-11-29",
+ "tiers": {
+  "A_VERIFIED_PENDING_RELEASE": {
+   "total": 213051,
+   "per_set": {
+    "chukul_history": 129132,
+    "sharesansar_history": 46220,
+    "nepse_official": 37699
+   },
+   "reason_combos": {
+    "CLEAN": 213051
+   }
+  },
+  "B_CROSS_SOURCE_VALIDATED_RESEARCH": {
+   "total": 35400,
+   "per_set": {
+    "sharesansar_history": 21059,
+    "nepse_official": 14341
+   },
+   "reason_combos": {
+    "lifecycle_missing_conflicting_or_ineligible": 35400
+   }
+  },
+  "C_PARTIALLY_VERIFIED_DEVELOPMENT": {
+   "total": 123393,
+   "per_set": {
+    "chukul_history": 123223,
+    "nepse_official": 170
+   },
+   "reason_combos": {
+    "lifecycle_missing_conflicting_or_ineligible": 123272,
+    "lifecycle_missing_conflicting_or_ineligible|session_not_verified_open": 64,
+    "session_not_verified_open": 57
+   }
+  }
+ },
+ "admitted_records": 0
+}

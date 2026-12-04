@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-11-29",
+  "source": "data/staging/zeuton/nepse_prices.csv",
+  "symbols_with_adjustments": 1148,
+  "unique_action_clauses": 6418,
+  "unparsed_other": 34,
+  "type_counts": {
+    "BONUS_ISSUE": 5784,
+    "RIGHT_ISSUE": 600,
+    "OTHER": 34
+  },
+  "output": "verified/corporate_actions/corporate_actions_zeuton.csv",
+  "note": "bs_year_label is the raw '(YYYY/YYYY)' Nepali-FY label from zeuton; no Gregorian conversion applied. zeuton-derived only -> UNVERIFIED_SOURCE_ONLY."
+}

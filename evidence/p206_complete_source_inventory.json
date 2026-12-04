@@ -1,0 +1,243 @@
+{
+ "task": "P206",
+ "generated": "2026-12-01",
+ "sources": [
+  {
+   "source": "chukul_floorsheet/bydate",
+   "kind": "floorsheet",
+   "classification": "INDEPENDENT_SECONDARY",
+   "lineage": "chukul_independent",
+   "file_count": 400,
+   "bytes": 3820426019,
+   "distinct_dates": 400,
+   "dates_2015_2026": 400,
+   "earliest": "2023-01-01",
+   "latest": "2024-09-23",
+   "sha256_manifest_sample": [
+    "f3b8e434b65f27533a39daa177f6c4c852d02aebe9eba3dc707fac7884d99c40",
+    "cdd90a2739bb11452000382726ffcf68a6be32c3fa35be8466ce2ecaaea6465f",
+    "70c9cb0edc9453ddc95194a810dc6ab0786d1c50e77a1c22663a787a87c76602"
+   ]
+  },
+  {
+   "source": "kaggle_floorsheet",
+   "kind": "floorsheet",
+   "classification": "SECONDARY_MIRROR",
+   "lineage": "merolagani_csv",
+   "file_count": 2678,
+   "bytes": 5736728970,
+   "distinct_dates": 2678,
+   "dates_2015_2026": 2538,
+   "earliest": "2015-01-01",
+   "latest": "2026-04-29",
+   "sha256_manifest_sample": [
+    "487d5469292c16a590c997a34377898c862f6850d18c46607e96f0732e7b6b15",
+    "a91b806f2ddbf6a9e4be04b85ee318d60aa565e396fde80c5518b80de16252a3",
+    "5b63e87b47c4fd62732d9c6262c1c503f8c509aac3a28cfa3895b1b6bdb1a8ed"
+   ]
+  },
+  {
+   "source": "rajeevpaudel_floorsheet_raw",
+   "kind": "floorsheet",
+   "classification": "SECONDARY_MIRROR",
+   "lineage": "merolagani_csv",
+   "file_count": 2401,
+   "bytes": 4479215735,
+   "distinct_dates": 2401,
+   "dates_2015_2026": 2401,
+   "earliest": "2015-01-01",
+   "latest": "2025-11-19",
+   "sha256_manifest_sample": [
+    "8475c8a3d5c0c2b6f6aceae95aa038d601b782227a1bc3c91f0192abf6ebcbdf",
+    "a576f04c73b42a31c16622b24a8cc264b289e95acbaae08e7465e4ec38ed1779",
+    "fcaf246545bad1a1a2919aba4c5a5ed2f66604fdd05d8fafcdc1044d835f6cbe"
+   ]
+  },
+  {
+   "source": "hf_floorsheet",
+   "kind": "floorsheet",
+   "classification": "INDEPENDENT_SECONDARY",
+   "lineage": "urekmazino_hf",
+   "file_count": 603,
+   "bytes": 758924600,
+   "distinct_dates": 603,
+   "dates_2015_2026": 603,
+   "earliest": "2024-01-02",
+   "latest": "2026-08-26",
+   "sha256_manifest_sample": [
+    "df781fb212a9fc433970fdfa1aae9da835d1aae01da869f8c92db93c457b4898",
+    "a54e4f0c49d502bd29c48e82a47a335c49c1b059924fb34359a1ef33a5f5d0dc",
+    "cce634fd283d498f4911ce29be0051eb775ca718fffa9ceae5d51165b6ce561c"
+   ]
+  },
+  {
+   "source": "yonepse_floorsheet_tail",
+   "kind": "floorsheet",
+   "classification": "INDEPENDENT_SECONDARY",
+   "lineage": "yonepse_shubhamnpk",
+   "file_count": 58,
+   "bytes": 154520501,
+   "distinct_dates": 58,
+   "dates_2015_2026": 58,
+   "earliest": "2026-04-29",
+   "latest": "2026-11-27",
+   "sha256_manifest_sample": [
+    "1c64409cf22a060cf7ebfd27e803b8e12415a4013617ed660826d3bfdc341e00",
+    "426e21a780337298d23e8a462a0ed5464c785cdf989dfca6c6a3463e7ae731b0",
+    "695433cbe1fd02e5e7e92a936d41f4db37f45fd5143d6a6ee8cfb3eff5ff290b"
+   ]
+  },
+  {
+   "source": "yonepse_floorsheet_gaps",
+   "kind": "floorsheet",
+   "classification": "INDEPENDENT_SECONDARY",
+   "lineage": "yonepse_shubhamnpk",
+   "file_count": 10,
+   "bytes": 70156820,
+   "distinct_dates": 9,
+   "dates_2015_2026": 9,
+   "earliest": "2024-01-01",
+   "latest": "2026-07-24",
+   "sha256_manifest_sample": [
+    "e635cb95924e464fa61bc8446226a7e775c295616127c7e1caf2d92731460371",
+    "f6047cfdb64c583e62d7112a70b2837e72472742d22940672c18eadbb7816a56",
+    "4d22e8edcf01d92cd0f89a0b33358f0399c6f3c7f47b28681d0455786acdc6e5"
+   ]
+  },
+  {
+   "source": "mazinod13_floorsheet",
+   "kind": "floorsheet",
+   "classification": "INDEPENDENT_SECONDARY",
+   "lineage": "mazinod13",
+   "file_count": 6,
+   "bytes": 59871733,
+   "distinct_dates": 6,
+   "dates_2015_2026": 6,
+   "earliest": "2026-09-10",
+   "latest": "2026-11-04",
+   "sha256_manifest_sample": [
+    "d1ac6c07aa4e81c494074280451812cf1e9773e4e870ebcffcaf7cb3aa984f6a",
+    "26d321804a8996374edb9578fd45053dadc9f8ce4d7d1b3bb277e8e425f9a642",
+    "65288a58baabf90d7f7a9c6b068bbd68b5556eb131b45dc2538a8cc1e57eb424"
+   ]
+  },
+  {
+   "source": "samir_repo_floorsheet",
+   "kind": "floorsheet",
+   "classification": "INDEPENDENT_SECONDARY",
+   "lineage": "samirwagle",
+   "file_count": 2,
+   "bytes": 6168443,
+   "distinct_dates": 2,
+   "dates_2015_2026": 2,
+   "earliest": "2026-10-07",
+   "latest": "2026-10-09",
+   "sha256_manifest_sample": [
+    "64e63fef2aafbffdd82238102c4022b5038f7879e0c111e5faf4762f8d56c79e",
+    "8439352d84282ec507d4a27f8c7ed10904fd012b0d57e39f1fd3f84f3af74314"
+   ]
+  },
+  {
+   "source": "samir_floorsheet_2026-04",
+   "kind": "floorsheet",
+   "classification": "INDEPENDENT_SECONDARY",
+   "lineage": "samirwagle",
+   "file_count": 4,
+   "bytes": 19398238,
+   "distinct_dates": 4,
+   "dates_2015_2026": 4,
+   "earliest": "2026-04-24",
+   "latest": "2026-04-29",
+   "sha256_manifest_sample": [
+    "4baef7c29c4373ecd74e6bca708135798b8da57dfa108aeea70a2dfcf9eb32be",
+    "01bfd03ca9c4a9b4499531b04e2c406a91ee3a7d8cc0769ed18607c602db9e09",
+    "9b8f3e67266644bf7d7a894d7df420d9d407456fd14cfadfc5cb6db3901e1cd6"
+   ]
+  },
+  {
+   "source": "zeuton",
+   "kind": "ohlcv",
+   "classification": "SECONDARY_MIRROR",
+   "lineage": "nepse_history_api",
+   "file_count": 2,
+   "bytes": 106177469,
+   "distinct_dates": 0,
+   "dates_2015_2026": 0,
+   "earliest": null,
+   "latest": null,
+   "sha256_manifest_sample": [
+    "077f3dca8bba13694f29cfe04ac390808a14b33dbe4ec93d2458045720a59460",
+    "811f31317f334d2e6c9ab602913f1ab8c01ed5ebb9b36b1934c0c30f5d2730ed"
+   ]
+  },
+  {
+   "source": "chukul_historydata",
+   "kind": "ohlcv",
+   "classification": "INDEPENDENT_SECONDARY",
+   "lineage": "chukul_independent",
+   "file_count": 281,
+   "bytes": 19403550,
+   "distinct_dates": 0,
+   "dates_2015_2026": 0,
+   "earliest": null,
+   "latest": null,
+   "sha256_manifest_sample": [
+    "4408239bad615d3e58b56fd2664aefd7d93157a628f4f5f1586d81a7a4e9b910",
+    "6cf778bd3941a1040d0134fc8be6791ac09eb8949bfc78128c96840d9bec06cd",
+    "d3dd19080a9e79807d35ed1bda901ddba392f10f2447bd53db6b0191a2557b0e"
+   ]
+  },
+  {
+   "source": "srijan_nepse_data",
+   "kind": "ohlcv",
+   "classification": "SECONDARY_MIRROR",
+   "lineage": "nepse_history_api",
+   "file_count": 3630,
+   "bytes": 33248821,
+   "distinct_dates": 3630,
+   "dates_2015_2026": 2720,
+   "earliest": "2015-01-01",
+   "latest": "2026-11-27",
+   "sha256_manifest_sample": [
+    "48fd11a806fb5851fc85903492d102da6ba89da06f3eabb17fccad20bee007ef",
+    "1a0ef2e65ff6740408915e52c6c8d1144465068765e996345dc746eebe4df2e0",
+    "003ca7fed0ca0436dca7d9f0d9a0138a7b40d01d77bfd60c8d67fc660af6c431"
+   ]
+  },
+  {
+   "source": "menace_full",
+   "kind": "ohlcv",
+   "classification": "UNKNOWN_LINEAGE",
+   "lineage": "menace_unverified",
+   "file_count": 1077,
+   "bytes": 62922825,
+   "distinct_dates": 0,
+   "dates_2015_2026": 0,
+   "earliest": null,
+   "latest": null,
+   "sha256_manifest_sample": [
+    "eb4c1413132e52f5530294b394d0c33357eeb3930ef62524606cc08f063ba421",
+    "71a7d51e739eb2967bc1936810f4be2b159bd976f635bf60f0874754e8d0a66e",
+    "756c270af76308afc635a2b8a0033cf9dbc9d83efd61e484067cbfb56d3c323c"
+   ]
+  },
+  {
+   "source": "sharesansar_history",
+   "kind": "ohlcv",
+   "classification": "SECONDARY_MIRROR",
+   "lineage": "nepse_history_api",
+   "file_count": 281,
+   "bytes": 16060067,
+   "distinct_dates": 0,
+   "dates_2015_2026": 0,
+   "earliest": null,
+   "latest": null,
+   "sha256_manifest_sample": [
+    "fff1c92e6bd3c7eaafdae2cab9a67b6da145157080be24592ac89169e1b38221",
+    "565a9bf215b2d0755db38f29f4c5f21479aa16e17f4bf7ed640207a96ef18984",
+    "4f517cbecf65f8c4b38ea2889bc73aca32757329586616975c90be5cf07e0b88"
+   ]
+  }
+ ],
+ "admitted_records": 0
+}

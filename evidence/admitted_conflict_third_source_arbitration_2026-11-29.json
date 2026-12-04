@@ -1,0 +1,23 @@
+{
+  "kind": "admitted_conflict_third_source_arbitration",
+  "stamp": "2026-11-29",
+  "conflict_keys": 366,
+  "keys_with_differing_fields": 366,
+  "key_verdicts": {
+    "ARCHIVE_CHALLENGES_OFFICIAL": 366
+  },
+  "field_verdicts": {
+    "open": {
+      "ARCHIVE_CORROBORATED_AGAINST_OFFICIAL": 362
+    },
+    "close": {
+      "ARCHIVE_CORROBORATED_AGAINST_OFFICIAL": 4
+    }
+  },
+  "witness_sources": {
+    "srijan_rows": 672401,
+    "zeuton_rows": 531245
+  },
+  "admitted_records_changed": 0,
+  "note": "Review-only arbitration of admitted Tier-A cross-source conflicts using srijan + zeuton as secondary witnesses; does not alter admitted values."
+}
