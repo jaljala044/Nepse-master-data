@@ -26,6 +26,7 @@ Usage:
 import argparse
 import csv
 import hashlib
+import io
 import json
 import re
 import shutil
@@ -50,7 +51,8 @@ def _sha256_file(p: Path) -> str:
 
 def _dec(v):
     try:
-        return Decimal(str(v).strip())
+        value = Decimal(str(v).strip())
+        return value if value.is_finite() and value >= 0 else None
     except (InvalidOperation, TypeError, ValueError):
         return None
 
@@ -61,11 +63,13 @@ def validate_corroboration(csv_path: Path, handoff_path: Path) -> dict:
     hand = json.loads(handoff_path.read_text())
     sec = (hand.get("agent8_turnover_present_not_carried") or {})
     declared = sec.get("corroboration_csv_sha256")
-    if declared and declared != sha:
+    if not isinstance(declared, str) or not re.fullmatch(r"[0-9a-f]{64}", declared):
+        raise SystemExit("corroboration_handoff_sha256_missing_or_invalid")
+    if declared != sha:
         raise SystemExit(
             f"corroboration_sha256_mismatch:{sha}!={declared}")
-    with open(csv_path, newline="", encoding="utf-8-sig") as f:
-        rows = list(csv.DictReader(f))
+    with io.StringIO(raw.decode("utf-8-sig"), newline="") as stream:
+        rows = list(csv.DictReader(stream))
     if not rows:
         raise SystemExit("corroboration_empty")
     cols = set(rows[0].keys())
