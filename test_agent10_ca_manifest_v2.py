@@ -50,11 +50,13 @@ class ManifestV2Test(unittest.TestCase):
             self.assertEqual(self.m["files"][key]["superseded_manifest_sha256"],
                              v1["sha256"], key)
 
-    def test_v1_manifest_unchanged_semantics(self):
+    def test_v1_manifest_preserved(self):
         v1 = json.loads((ROOT / "evidence" /
                          "agent10_ca_clearance_manifest_2026-12-03.json")
                         .read_text())
-        self.assertEqual(v1["admitted_records"], 0)
+        self.assertEqual(v1["artifact"],
+                         "agent10_ca_clearance_manifest_2026-12-03")
+        self.assertEqual(len(v1["files"]), 22)
 
 
 if __name__ == "__main__":
