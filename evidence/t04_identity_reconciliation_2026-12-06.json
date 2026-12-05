@@ -1,0 +1,80 @@
+{
+ "artifact": "t04_identity_reconciliation_addendum",
+ "generated": "2026-12-06",
+ "agent": 1,
+ "admitted_records": 0,
+ "supersedes_partial": "evidence/t03_identity_reconciliation_2026-12-05.json",
+ "master_sha256": "df85e1d60e35498972621062d3dcb733ab3922db2f19f78cd055206c02246fb9",
+ "new_evidence_consumed": {
+  "agent10_ca_adjudication": "agent10_ca_adjudication_2026-12-03.json @ca-factual-clearance (OCR news items, DECLARED_UNATTESTED)",
+  "agent6_final_validation_freeze": "agent6_final_validation_freeze_2026-12-04.json @1fc525ce (54 unresolved keys routed to Agent-1; 191 unclassified)",
+  "agent6_sector_symbol_map": "agent6_sector_symbol_map_snapshot_2026-12-01.csv (present-day sector snapshot only)",
+  "agent7_identity_delta": "4959b3da6 (SFCL/WNLB conflict resolved @05eeadee; SFCLP then UNCLASSIFIED)"
+ },
+ "merger_predecessor_bindings": [
+  {
+   "predecessor": "SDLBSL",
+   "successor_candidate": "SMPDA",
+   "successor_security_id": "2896",
+   "successor_status": "EQUITY/LISTED_ACTIVE_EVIDENCED",
+   "evidence": "Agent-10 news_id=64777 stage=MOU ocr_pages=2 dates_extracted=2 ratios=0 DECLARED_UNATTESTED",
+   "floorsheet_window": "2024-03-07..2024-07-11 (Agent-6: 26 keys)",
+   "status": "MERGER_PREDECESSOR_CANDIDATE_UNATTESTED \u2014 effective/delisting date NOT evidenced; remains absent from authoritative universe; historical bars restricted"
+  },
+  {
+   "predecessor": "KLBSL",
+   "successor_candidate": "MATRI",
+   "successor_security_id": "694",
+   "successor_status": "EQUITY/LISTED_ACTIVE_EVIDENCED",
+   "evidence": "Agent-10 news_id=64670 stage=MOU ocr_pages=2 dates_extracted=2 DECLARED_UNATTESTED; companion docs 66007 filed under JALPA (id8038 DELISTED_SNAPSHOT) \u2014 chain KLBSL->JALPA->MATRI possible but UNVERIFIED",
+   "floorsheet_window": "2024-03-07..2024-07-11 (Agent-6: 25 keys)",
+   "status": "MERGER_PREDECESSOR_CANDIDATE_UNATTESTED \u2014 remains restricted"
+  },
+  {
+   "predecessor": "NLBBL",
+   "successor_candidate": "NMLBBL",
+   "successor_security_id": "396",
+   "successor_status": "EQUITY/LISTED_ACTIVE_EVIDENCED",
+   "evidence": "Agent-10 news_id=56477 stage=MOU ocr_pages=1 dates_extracted=2 DECLARED_UNATTESTED",
+   "floorsheet_window": "2024-03-07..2024-07-11 (Agent-6: 2 keys)",
+   "status": "MERGER_PREDECESSOR_CANDIDATE_UNATTESTED \u2014 remains restricted"
+  }
+ ],
+ "promoter_share_companions": {
+  "KLBSLP": {
+   "of": "KLBSL",
+   "basis": "Agent-6 sector map Promoter + P-suffix convention; present-day snapshot only",
+   "status": "UNRESOLVED_IDENTITY_NOT_IN_AUTHORITATIVE_UNIVERSE"
+  },
+  "NLBBLP": {
+   "of": "NLBBL",
+   "basis": "Agent-6 sector map Promoter + P-suffix",
+   "status": "UNRESOLVED_IDENTITY_NOT_IN_AUTHORITATIVE_UNIVERSE"
+  },
+  "SDLBSLP": {
+   "of": "SDLBSL",
+   "basis": "Agent-6 sector map Promoter + P-suffix",
+   "status": "UNRESOLVED_IDENTITY_NOT_IN_AUTHORITATIVE_UNIVERSE"
+  },
+  "note": "promoter shares never enter equity universe; binding is name-inference only \u2014 no authoritative record"
+ },
+ "agent6_unclassified_191": {
+  "finding": "53 symbols with P/PO/LP suffix patterns consumed against pre-T01 master @05eeadee where they were UNCLASSIFIED",
+  "resolution": "current master classifies all 276 promoter-share variants as PROMOTER_SHARE via official securityName (T01); Agent-6 should re-join against current master sha256 df85e1d60e354989...",
+  "status": "RESOLVED_BY_T01_RECLASSIFICATION \u2014 non-equity, excluded from equity universe"
+ },
+ "agent7_sfclp": {
+  "finding": "Agent-7 @4959b3da saw SFCLP UNCLASSIFIED",
+  "resolution": "current master: SFCLP id298 PROMOTER_SHARE DELISTED_SNAPSHOT \u2014 consistent with P-suffix promoter convention; SFCL id256 EQUITY DELISTED_SNAPSHOT; WNLB id2781 EQUITY SUSPENDED_SNAPSHOT (suspension open-bracketed ~2026-09-04, date unverified)",
+  "status": "RESOLVED"
+ },
+ "preserved": [
+  "no identity merged on symbol similarity alone",
+  "merger effective dates remain UNATTESTED",
+  "predecessor bars stay restricted",
+  "admitted_records=0"
+ ],
+ "financial": {
+  "external_expenditure_usd": 0
+ }
+}
