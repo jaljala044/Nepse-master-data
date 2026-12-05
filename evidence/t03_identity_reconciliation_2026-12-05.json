@@ -1,0 +1,168 @@
+{
+ "artifact": "t03_outstanding_identity_reconciliation",
+ "generated": "2026-12-05",
+ "agent": 1,
+ "admitted_records": 0,
+ "named_items": {
+  "WNLB": {
+   "security_id": "2781",
+   "class": "EQUITY",
+   "lifecycle": "SUSPENDED_SNAPSHOT",
+   "detail": "official status S; last executed trade 2026-09-03 -> suspension open-bracketed ~2026-09-04; exact suspension date unverified (no dated notice); per-session tradability only",
+   "source": "p356_lifecycle_suspension_package_2026-12-03.json"
+  },
+  "MATRI_KLBSL": {
+   "MATRI": {
+    "security_id": "694",
+    "class": "EQUITY",
+    "lifecycle": "LISTED_ACTIVE_EVIDENCED",
+    "listing": "2015-10-25"
+   },
+   "KLBSL": "absent from authoritative universe; Agent-10 merger recon: KLBSL<->Jalpa docs (64670/66007) mis-filed under MATRI symbol; JALPA id8038 DELISTED_SNAPSHOT \u2014 merger identity unresolved, restriction preserved"
+  },
+  "SDLBSL": "unresolved \u2014 symbol_not_in_identity_universe (p170 resolver); no authoritative record anywhere",
+  "NLBBL": "unresolved \u2014 predecessor identity in NMLBBL merger chain (Agent-10 recon); NMLBBL id396 LISTED_ACTIVE_EVIDENCED",
+  "KLBSLP": "unresolved \u2014 presumed KLBSL promoter share; no authoritative record"
+ },
+ "unresolved_identity_register": [
+  {
+   "symbol": "SDLBSL",
+   "master_row": null,
+   "status": "UNRESOLVED_IDENTITY_NOT_IN_AUTHORITATIVE_UNIVERSE",
+   "note": "observed in floorsheet/history data; absent from all-statuses snapshot, EQ feed, listed_companies, official payloads and g06 \u2014 predecessor/delisted identity without authoritative record; restrictions preserved"
+  },
+  {
+   "symbol": "KLBSLP",
+   "master_row": null,
+   "status": "UNRESOLVED_IDENTITY_NOT_IN_AUTHORITATIVE_UNIVERSE",
+   "note": "observed in floorsheet/history data; absent from all-statuses snapshot, EQ feed, listed_companies, official payloads and g06 \u2014 predecessor/delisted identity without authoritative record; restrictions preserved"
+  },
+  {
+   "symbol": "KLBSL",
+   "master_row": null,
+   "status": "UNRESOLVED_IDENTITY_NOT_IN_AUTHORITATIVE_UNIVERSE",
+   "note": "observed in floorsheet/history data; absent from all-statuses snapshot, EQ feed, listed_companies, official payloads and g06 \u2014 predecessor/delisted identity without authoritative record; restrictions preserved"
+  },
+  {
+   "symbol": "NLBBL",
+   "master_row": null,
+   "status": "UNRESOLVED_IDENTITY_NOT_IN_AUTHORITATIVE_UNIVERSE",
+   "note": "observed in floorsheet/history data; absent from all-statuses snapshot, EQ feed, listed_companies, official payloads and g06 \u2014 predecessor/delisted identity without authoritative record; restrictions preserved"
+  },
+  {
+   "symbol": "NIB",
+   "master_row": null,
+   "status": "UNRESOLVED_IDENTITY_NOT_IN_AUTHORITATIVE_UNIVERSE",
+   "note": "observed in floorsheet/history data; absent from all-statuses snapshot, EQ feed, listed_companies, official payloads and g06 \u2014 predecessor/delisted identity without authoritative record; restrictions preserved"
+  },
+  {
+   "symbol": "LBL",
+   "master_row": null,
+   "status": "UNRESOLVED_IDENTITY_NOT_IN_AUTHORITATIVE_UNIVERSE",
+   "note": "observed in floorsheet/history data; absent from all-statuses snapshot, EQ feed, listed_companies, official payloads and g06 \u2014 predecessor/delisted identity without authoritative record; restrictions preserved"
+  },
+  {
+   "symbol": "PIC",
+   "master_row": null,
+   "status": "UNRESOLVED_IDENTITY_NOT_IN_AUTHORITATIVE_UNIVERSE",
+   "note": "observed in floorsheet/history data; absent from all-statuses snapshot, EQ feed, listed_companies, official payloads and g06 \u2014 predecessor/delisted identity without authoritative record; restrictions preserved"
+  },
+  {
+   "symbol": "SIC",
+   "master_row": null,
+   "status": "UNRESOLVED_IDENTITY_NOT_IN_AUTHORITATIVE_UNIVERSE",
+   "note": "observed in floorsheet/history data; absent from all-statuses snapshot, EQ feed, listed_companies, official payloads and g06 \u2014 predecessor/delisted identity without authoritative record; restrictions preserved"
+  },
+  {
+   "symbol": "WOMI",
+   "master_row": null,
+   "status": "UNRESOLVED_IDENTITY_NOT_IN_AUTHORITATIVE_UNIVERSE",
+   "note": "observed in floorsheet/history data; absent from all-statuses snapshot, EQ feed, listed_companies, official payloads and g06 \u2014 predecessor/delisted identity without authoritative record; restrictions preserved"
+  },
+  {
+   "symbol": "NIBL",
+   "master_row": null,
+   "status": "UNRESOLVED_IDENTITY_NOT_IN_AUTHORITATIVE_UNIVERSE",
+   "note": "observed in floorsheet/history data; absent from all-statuses snapshot, EQ feed, listed_companies, official payloads and g06 \u2014 predecessor/delisted identity without authoritative record; restrictions preserved"
+  },
+  {
+   "symbol": "NNLB",
+   "master_row": null,
+   "status": "UNRESOLVED_IDENTITY_NOT_IN_AUTHORITATIVE_UNIVERSE",
+   "note": "observed in floorsheet/history data; absent from all-statuses snapshot, EQ feed, listed_companies, official payloads and g06 \u2014 predecessor/delisted identity without authoritative record; restrictions preserved"
+  },
+  {
+   "symbol": "NSEWA",
+   "master_row": null,
+   "status": "UNRESOLVED_IDENTITY_NOT_IN_AUTHORITATIVE_UNIVERSE",
+   "note": "observed in floorsheet/history data; absent from all-statuses snapshot, EQ feed, listed_companies, official payloads and g06 \u2014 predecessor/delisted identity without authoritative record; restrictions preserved"
+  },
+  {
+   "symbol": "SLICL",
+   "master_row": null,
+   "status": "UNRESOLVED_IDENTITY_NOT_IN_AUTHORITATIVE_UNIVERSE",
+   "note": "observed in floorsheet/history data; absent from all-statuses snapshot, EQ feed, listed_companies, official payloads and g06 \u2014 predecessor/delisted identity without authoritative record; restrictions preserved"
+  },
+  {
+   "symbol": "SGI",
+   "master_row": null,
+   "status": "UNRESOLVED_IDENTITY_NOT_IN_AUTHORITATIVE_UNIVERSE",
+   "note": "observed in floorsheet/history data; absent from all-statuses snapshot, EQ feed, listed_companies, official payloads and g06 \u2014 predecessor/delisted identity without authoritative record; restrictions preserved"
+  },
+  {
+   "symbol": "KMFL",
+   "master_row": null,
+   "status": "UNRESOLVED_IDENTITY_NOT_IN_AUTHORITATIVE_UNIVERSE",
+   "note": "observed in floorsheet/history data; absent from all-statuses snapshot, EQ feed, listed_companies, official payloads and g06 \u2014 predecessor/delisted identity without authoritative record; restrictions preserved"
+  },
+  {
+   "symbol": "HGI",
+   "master_row": null,
+   "status": "UNRESOLVED_IDENTITY_NOT_IN_AUTHORITATIVE_UNIVERSE",
+   "note": "observed in floorsheet/history data; absent from all-statuses snapshot, EQ feed, listed_companies, official payloads and g06 \u2014 predecessor/delisted identity without authoritative record; restrictions preserved"
+  },
+  {
+   "symbol": "RHPC",
+   "master_row": null,
+   "status": "UNRESOLVED_IDENTITY_NOT_IN_AUTHORITATIVE_UNIVERSE",
+   "note": "observed in floorsheet/history data; absent from all-statuses snapshot, EQ feed, listed_companies, official payloads and g06 \u2014 predecessor/delisted identity without authoritative record; restrictions preserved"
+  }
+ ],
+ "merger_identities": {
+  "successors_active": [
+   "NIMB(132)",
+   "SALICO(185)",
+   "SPIL(182)",
+   "SWMF(706)",
+   "NMLBBL(396)",
+   "MATRI(694)"
+  ],
+  "predecessors_delisted_or_absent": {
+   "MEGA": "id562 DELISTED_SNAPSHOT",
+   "JALPA": "id8038 DELISTED_SNAPSHOT",
+   "PICL": "id189 DELISTED_SNAPSHOT",
+   "LGIL": "id190 DELISTED_SNAPSHOT",
+   "NIBL": "absent (only NIBL* mutual funds)",
+   "WOMI": "absent",
+   "LBL": "unresolved register",
+   "SIC": "unresolved register (SICL id192 is a distinct active company)"
+  },
+  "note": "successor listing evidenced by official classification; predecessor delist/swap dates NOT fabricated \u2014 effective_to empty"
+ },
+ "symbol_reuse": "NIMB ticker reuse documented P137 (pre-2023-01-10 Chukul bars = predecessor contamination, successor begins 2023-02-23); 0 payload-level symbol->multi-sid conflicts in g12",
+ "name_changes": "no authoritative symbol-change evidence recovered \u2014 none asserted",
+ "unclassified_remaining": "0 UNCLASSIFIED; 276 PROMOTER_SHARE resolved via official securityName",
+ "coordination": {
+  "agents": [
+   6,
+   7,
+   10
+  ],
+  "consumed": "agent10 ca-factual-clearance b4f47a1b->caf43aae; agent6 pr86 1fc525ce; agent7 l5 4deac474"
+ },
+ "master_sha256": "df85e1d60e35498972621062d3dcb733ab3922db2f19f78cd055206c02246fb9",
+ "preserved": "all unresolved restrictions; no fabricated identities/dates; admitted_records=0",
+ "financial": {
+  "budget_usd": 0
+ }
+}

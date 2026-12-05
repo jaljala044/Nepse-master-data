@@ -1,0 +1,94 @@
+{
+ "artifact": "t05_agent10_ca_clearance_consumption",
+ "generated": "2026-12-04",
+ "agent": 1,
+ "admitted_records": 0,
+ "upstream": {
+  "agent10_pr89": "b4f47a1b (agent10/ca-factual-clearance)",
+  "agent10_pr88": "bab4c5bf (agent10/ca-final-adjudication)",
+  "chatgpt_pr93": "77302891 (AI-assisted page review \u2014 not independent attestation)",
+  "clearance_csv_git_blob": "ece84f2fce73f99392e4e459905eaa52cf1b1dfc"
+ },
+ "unit_verified_distribution_records": 27,
+ "verified_symbols": [
+  "BARUN",
+  "FMDBL",
+  "GBBL",
+  "KBL",
+  "LLBS",
+  "LSL"
+ ],
+ "verified_records_sample": [
+  {
+   "date": "2026-08-27",
+   "symbol": "GBBL",
+   "security_id": "417",
+   "p355_class": "NONZERO_DISTRIBUTION_EVENT_IN_WINDOW",
+   "match_class": "NONZERO_DISTRIBUTION_EVENT_IN_WINDOW",
+   "n_events": "1",
+   "record_decision": "VERIFIED_DISTRIBUTION_EVENT",
+   "admitted_records": "0"
+  },
+  {
+   "date": "2026-09-01",
+   "symbol": "GBBL",
+   "security_id": "417",
+   "p355_class": "NONZERO_DISTRIBUTION_EVENT_IN_WINDOW",
+   "match_class": "NONZERO_DISTRIBUTION_EVENT_IN_WINDOW",
+   "n_events": "1",
+   "record_decision": "VERIFIED_DISTRIBUTION_EVENT",
+   "admitted_records": "0"
+  },
+  {
+   "date": "2026-09-14",
+   "symbol": "GBBL",
+   "security_id": "417",
+   "p355_class": "NONZERO_DISTRIBUTION_EVENT_IN_WINDOW",
+   "match_class": "NONZERO_DISTRIBUTION_EVENT_IN_WINDOW",
+   "n_events": "1",
+   "record_decision": "VERIFIED_DISTRIBUTION_EVENT",
+   "admitted_records": "0"
+  },
+  {
+   "date": "2026-09-15",
+   "symbol": "KBL",
+   "security_id": "142",
+   "p355_class": "NONZERO_DISTRIBUTION_EVENT_IN_WINDOW",
+   "match_class": "NONZERO_DISTRIBUTION_EVENT_IN_WINDOW",
+   "n_events": "1",
+   "record_decision": "VERIFIED_DISTRIBUTION_EVENT",
+   "admitted_records": "0"
+  },
+  {
+   "date": "2026-09-23",
+   "symbol": "KBL",
+   "security_id": "142",
+   "p355_class": "NONZERO_DISTRIBUTION_EVENT_IN_WINDOW",
+   "match_class": "NONZERO_DISTRIBUTION_EVENT_IN_WINDOW",
+   "n_events": "1",
+   "record_decision": "VERIFIED_DISTRIBUTION_EVENT",
+   "admitted_records": "0"
+  }
+ ],
+ "record_tier_counts": {
+  "PARTIALLY_CORROBORATED_EVENT": 148,
+  "VERIFIED_DISTRIBUTION_EVENT": 27,
+  "PENDING_OCR_EVENT": 437,
+  "ZERO_DISTRIBUTION_EVENT": 55
+ },
+ "disposition": "NO PROMOTION \u2014 VERIFIED_DISTRIBUTION_EVENT is factual event corroboration only; suspension_clearance/CA_window/owner_authorization gates unchanged; all 667 CA-restricted records remain restricted",
+ "matri_klbsl_identity": {
+  "finding": "Agent-10 merger reconciliation files KLBSL<->Jalpa Samudayik docs (64670 MOU BS 2080-04-09; 66007 final agreement BS 2080-12-18, letter BS 2080-12-19 per PR#93 visual review) under symbol MATRI with predecessor KLBSL \u2014 KLBSL doc attributed to MATRI symbol field",
+  "master_check": "KLBSL absent from g12 master entirely (not in all-statuses/EQ feed/payloads/listed_companies); JALPA id8038 DELISTED_SNAPSHOT; MATRI id694 EQUITY LISTED_ACTIVE_EVIDENCED",
+  "cohort_impact": "KLBSL has 0 records in certification crosswalk; MATRI cohort records carry CA gate NO_DECLARED_EVENT_WINDOW_UNATTESTED -> disposition unchanged",
+  "resolution": "identity discrepancy logged; MATRI CA coverage remains UNATTESTED; no date/ratio admitted (effective_date/ratio unknown per PR#93)"
+ },
+ "gmfil_nimb_review": {
+  "gmfil": "PR#93: app19790 7.00% bonus+0.37% cash proposal; app19936 6.50%+0.34% revised proposal supersedes; x100 OCR rejected; DECLARED_UNATTESTED, no effective date, not actionable",
+  "nimb": "PR#93: doc56523 swap ratio visually 1:0.90 NOT OCR 1:0.10; doc58574 integrated ops BS2079-09-27 is ops start not trading resumption; suspension/resumption intervals UNKNOWN"
+ },
+ "restrictions_preserved": "667 CA-restricted + all suspension/owner gates; admitted_records=0",
+ "financial": {
+  "budget_usd": 0
+ }
+}

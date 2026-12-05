@@ -1,0 +1,82 @@
+{
+ "artifact": "dv_defect_verification_register",
+ "generated": "2026-12-06",
+ "agent": 1,
+ "admitted_records": 0,
+ "note": "DV01-DV10 derived from outstanding defects/gaps in Agent-1 domain at resume; no prior DV register existed in repo/PRs/branches \u2014 definitions recorded here for Agent-11 traceability",
+ "tasks": [
+  {
+   "id": "DV01",
+   "defect": "calendar missing exceptional Friday session 2026-12-04",
+   "resolution": "COMPLETED \u2014 verified_open row added (official 361 rows sha 7d263540 + yonepse floorsheet corroboration); session acquired CONFIRMED_TRADING/HISTORICAL_COMPLETE",
+   "evidence": "calendar/trading_calendar.csv; evidence/t02_calendar_completion_2026-12-06.json"
+  },
+  {
+   "id": "DV02",
+   "defect": "2018-11-11 market-wide void \u2014 weakest evidence date",
+   "resolution": "ADJUDICATED \u2014 TRADING_CONFIRMED_INDEX_ONLY; floorsheet_recon=0, no p296 file, 124 candidates all UNRESOLVED_SINGLE_SOURCE G_SRIJAN; phantom-bar risk not excludable; kaggle scrape gap suspected; remains restricted",
+   "evidence": "evidence/t03_market_wide_void_adjudication_2026-12-06.json"
+  },
+  {
+   "id": "DV03",
+   "defect": "Agent-6 54 unresolved instrument keys (SDLBSL/KLBSL/NLBBL/KLBSLP) absent from master",
+   "resolution": "COMPLETED \u2014 merger predecessor bindings DECLARED_UNATTESTED (SDLBSL->SMPDA 64777, KLBSL->MATRI 64670/JALPA 66007, NLBBL->NMLBBL 56477); promoter companions preserved unresolved; effective dates unattested",
+   "evidence": "evidence/t04_identity_reconciliation_2026-12-06.json"
+  },
+  {
+   "id": "DV04",
+   "defect": "Agent-6 191 unclassified P/PO/LP instruments vs stale master",
+   "resolution": "COMPLETED \u2014 all are PROMOTER_SHARE under T01 master (official securityName); re-consume notice issued with master sha df85e1d6",
+   "evidence": "evidence/t04_identity_reconciliation_2026-12-06.json"
+  },
+  {
+   "id": "DV05",
+   "defect": "SFCLP UNCLASSIFIED in Agent-7 delta @4959b3da",
+   "resolution": "COMPLETED \u2014 SFCLP id298 PROMOTER_SHARE DELISTED_SNAPSHOT in current master",
+   "evidence": "evidence/t04_identity_reconciliation_2026-12-06.json"
+  },
+  {
+   "id": "DV06",
+   "defect": "lifecycle register lacked available-at timestamps and event binding",
+   "resolution": "COMPLETED \u2014 t05 register: 942 securities, listing/initial-trade/suspension/delisting/merger/type events each bound to source+available_at; zero fabricated dates",
+   "evidence": "evidence/t05_lifecycle_register_2026-12-06.json"
+  },
+  {
+   "id": "DV07",
+   "defect": "2026-12-05/2026-12-06 sessions unpublished",
+   "resolution": "IN_PROGRESS \u2014 retried 2026-12-06 NPT: 12-05 API 'Searched Date is not valid' (Saturday non-session, consistent); 12-06 ConnectTimeout intraday; both PENDING_PUBLICATION_RETRY in retry_queue, never classified missing",
+   "evidence": "evidence/t02_calendar_completion_2026-12-06.json; staging state.json"
+  },
+  {
+   "id": "DV08",
+   "defect": "runtime calendar artifact changed (new sha) \u2014 generation binding",
+   "resolution": "COMPLETED \u2014 service verified live: calendar API returns 12-04 verified_open with raw_evidence_sha256 binding; artifact_set_sha256 covers master+calendar+g13",
+   "evidence": "security_master_runtime/service.py; live smoke test"
+  },
+  {
+   "id": "DV09",
+   "defect": "no regression coverage for new calendar/identity/lifecycle artifacts",
+   "resolution": "COMPLETED \u2014 test_t02_t05_artifacts.py: 17 tests covering denominators, BS dates, hash bindings, unattested mergers, zero resumption, no fabricated delist dates",
+   "evidence": "test_t02_t05_artifacts.py"
+  },
+  {
+   "id": "DV10",
+   "defect": "integration delivery stale (t07 manifest pre-calendar-extension)",
+   "resolution": "COMPLETED \u2014 t09_integration_manifest_2026-12-06.json with fresh sha256 for all artifacts+runtime files; Agent-11 submission with exact head+CI",
+   "evidence": "evidence/t09_integration_manifest_2026-12-06.json"
+  }
+ ],
+ "preserved": [
+  "admitted_records=0",
+  "BENH quarantine",
+  "667 CA-restricted",
+  "suspension/owner gates",
+  "unresolved identities",
+  "no merges",
+  "production AI/BUY DISABLED",
+  "$0 spend"
+ ],
+ "financial": {
+  "external_expenditure_usd": 0
+ }
+}

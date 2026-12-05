@@ -1,0 +1,46 @@
+{
+ "artifact": "t09_integration_manifest",
+ "generated": "2026-12-06",
+ "agent": 1,
+ "admitted_records": 0,
+ "supersedes": "t07_integration_manifest_2026-12-05.json",
+ "calendar_extension": "2026-12-04 verified_open added (exceptional Friday session; official 361 rows + floorsheet corroboration); 2026-12-05 non-session Saturday; 2026-12-06 pending publication",
+ "artifact_sha256": {
+  "master_csv": "df85e1d60e35498972621062d3dcb733ab3922db2f19f78cd055206c02246fb9",
+  "master_json": "8ad0c5ea29a2219a6a8577f27a721652b6f48f4c032ab1ed6239460441fa55fb",
+  "calendar_csv": "0baf058b6f02059457d9fb214e352a14f67d43e4edaa29d692e25b6a4ffec8cd",
+  "g13_json": "a8a3e58a85e8f01f64f2e3dab5645a88f16b46eb5713123f0122f59f8adaf50e"
+ },
+ "runtime_package_sha256": {
+  "security_master_runtime/__init__.py": "9cdaddda3777f384f576d67a8e50fc4ecd0544d66606da160a7e2487bb538124",
+  "security_master_runtime/service.py": "ea5a9e1981aed7741e74485b78c4f3e2f646cf45d605ee3da73dda2bbb0ab1b9",
+  "security_master_runtime/router.py": "614f6a3bb2bb7741e32b1e2cbd40b123c7aed11e6e962a4137ad808f6783670f",
+  "security_master_runtime/contracts.py": "f53d7da3d0fe6fd973007dfe850f131b445d89fee361e8755d9aff197ba4065e",
+  "test_security_master_runtime.py": "95ee8ce420553c7cc7c7e6238607bae7cd55b0edae12a09b5c5c664399da95b8"
+ },
+ "evidence_sha256": {
+  "t02_completion": "6721812aaf388753c7d9d6d96d723aaba625959776c1c8659d943cea1fb2073c",
+  "t03_voids": "ab89462c798d340101c352eb08c61aa6a605e0f3abf68846724588849719d6b2",
+  "t04_identity": "2e4a708a84a4761105a871b24654fde2f1fc4cfd8ebe5926b506c835ad012893",
+  "t05_lifecycle": "6c0fb86bfd5ac07be44395b5925e22e0cdb32e2649c4c032f440243afc527d56",
+  "t13_reconciliation": "ce75e8c4a1fddb7910720da034db4d79839d8abf0af43eed3019d3720178b62e"
+ },
+ "deliverables": {
+  "agent8": "immutable master+calendar+g13 artifacts above; generation binds master+calendar+g13 via artifact_set_sha256",
+  "agent3": "GET /v1/universe PIT membership (dimensions: pit_member/current_snapshot_status/factual_eligibility/g13_restricted/admission=BLOCKED_NOT_AUTHORIZED; tier CERTIFIED_CANDIDATE|RESEARCH_ONLY)",
+  "agent6_agent7": "identity contracts via contracts.py CONTRACTS + openapi_fragment(); unresolved register + t04 merger predecessor bindings (SDLBSL->SMPDA, KLBSL->MATRI/JALPA, NLBBL->NMLBBL, DECLARED_UNATTESTED)",
+  "agent9_agent91": "router.py dispatch()/asgi_app()/wsgi_app(); contracts.py v1.1.0 openapi_fragment(); 29 regression tests"
+ },
+ "new_since_t07": [
+  "calendar +1 row (2026-12-04)",
+  "t02 completion artifact w/ BS dates",
+  "t03 void adjudication (12 dates)",
+  "t04 identity addendum",
+  "t05 lifecycle register (942 securities)"
+ ],
+ "restrictions_preserved": "BENH quarantine,667 CA-restricted,suspension/owner gates,unresolved identities,admitted_records=0",
+ "financial": {
+  "budget_usd": 0,
+  "external_expenditure_usd": 0
+ }
+}

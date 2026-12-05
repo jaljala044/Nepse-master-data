@@ -1144,6 +1144,135 @@ class TestSharesansarCoverage(unittest.TestCase):
         self.assertTrue((d / "NBL.r1.json").exists())
 
 
+class TestG06G12KeyHandling(unittest.TestCase):
+    """Security-master integrity: g06 resolved map is keyed by
+    security_id, NOT symbol — keys must never become fake symbols."""
+
+    def test_g06_resolved_keys_are_ids_not_symbols(self):
+        import json as _j
+        from pathlib import Path as _P
+        p = _P("evidence/g06_sid_pseudo_key_resolution_2026-12-04.json")
+        d = _j.loads(p.read_text())
+        for sid, info in d["resolved"].items():
+            self.assertTrue(sid.isdigit(), f"key {sid} not an id")
+            self.assertFalse(info["symbol"].isdigit()
+                             and len(info["symbol"]) <= 6
+                             and info["symbol"] == sid,
+                             f"symbol==id phantom row for {sid}")
+
+    def test_master_has_no_phantom_numeric_rows(self):
+        import csv as _csv
+        import json as _j
+        rows = list(_csv.DictReader(open(
+            "evidence/g12_effective_dated_security_master_2026-12-04.csv")))
+        master_sids = {r["security_id"] for r in rows}
+        for r in rows:
+            self.assertTrue(r["security_id"],
+                            f"empty security_id for {r['symbol']}")
+            # a numeric 'symbol' is only legitimate if it is a real
+            # all-statuses symbol with a distinct security_id
+            if r["symbol"].isdigit():
+                self.assertNotEqual(r["symbol"], r["security_id"])
+                self.assertIn(r["symbol"],
+                              {x["symbol"] for x in _j.loads(open(
+                                  "evidence/captures/p349_2026-12-03/"
+                                  "security_list_all_statuses.json")
+                                  .read())})
+        # symbol<->id bijection
+        s2i, i2s = {}, {}
+        for r in rows:
+            self.assertNotIn(r["symbol"], s2i)
+            self.assertNotIn(r["security_id"], i2s)
+            s2i[r["symbol"]] = r["security_id"]
+            i2s[r["security_id"]] = r["symbol"]
+        self.assertEqual(len(rows), len(master_sids))
+
+
+class TestPromoterShareClassification(unittest.TestCase):
+    """T01: the 276 former UNCLASSIFIED instruments are all promoter
+    shares per the official all-statuses securityName — never
+    classified by symbol pattern, unknowns stay UNCLASSIFIED."""
+
+    def test_no_unclassified_rows_remain(self):
+        import csv as _csv
+        rows = list(_csv.DictReader(open(
+            "evidence/g12_effective_dated_security_master_2026-12-04.csv")))
+        un = [r["symbol"] for r in rows
+              if r["instrument_class"] == "UNCLASSIFIED"]
+        self.assertEqual(un, [])
+
+    def test_promoter_shares_bind_official_security_name(self):
+        import csv as _csv
+        import json as _j
+        allst = {s["symbol"]: s for s in _j.loads(open(
+            "evidence/captures/p349_2026-12-03/"
+            "security_list_all_statuses.json").read())}
+        rows = list(_csv.DictReader(open(
+            "evidence/g12_effective_dated_security_master_2026-12-04.csv")))
+        ps = [r for r in rows
+              if r["instrument_class"] == "PROMOTER_SHARE"]
+        self.assertEqual(len(ps), 276)
+        variants = ("promoter", "promotor", "promoer", "prmoter")
+        for r in ps:
+            name = (allst.get(r["symbol"], {})
+                    .get("securityName") or "").lower()
+            self.assertTrue(
+                any(v in name for v in variants),
+                f"{r['symbol']} classified PROMOTER_SHARE without "
+                f"official promoter securityName: {name!r}")
+            # promoter shares are never ordinary equity / never in
+            # the EQ certification scope
+            self.assertNotEqual(r["lifecycle_class"],
+                                "LISTED_ACTIVE_EVIDENCED")
+
+
+class TestBenhQuarantineBinding(unittest.TestCase):
+    """T02: BENH 2026-10-15 stays restricted — official payload reports
+    previousDayClosePrice=0.0 -> NONPOSITIVE_PRICE quarantine; the
+    record is UNVERIFIED in g13 and cannot be TRADED."""
+
+    def _staging(self):
+        import os as _os
+        return Path(_os.environ.get(
+            "NEPSE_STAGING_ROOT",
+            "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/"
+            "staging/continuous_ingest"))
+
+    @unittest.skipUnless(
+        Path(os.environ.get(
+            "NEPSE_STAGING_ROOT",
+            "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/"
+            "staging/continuous_ingest"))
+        .joinpath("raw/nepse_official_today_price/2026-10-15.json")
+        .exists(),
+        "staging raw payload not present in this environment")
+    def test_benh_raw_payload_nonpositive_prev_close(self):
+        import json as _j
+        raw = _j.loads((self._staging()
+                        / "raw/nepse_official_today_price/"
+                        "2026-10-15.json").read_text())
+        benh = [c for c in raw.get("content", [])
+                if c.get("symbol") == "BENH"]
+        self.assertEqual(len(benh), 1)
+        self.assertEqual(float(benh[0]["previousDayClosePrice"]), 0.0)
+
+    def test_benh_candidate_quarantined_and_g13_unverified(self):
+        import json as _j
+        g13 = _j.loads(open(
+            "evidence/g13_lifecycle_reassessment_2026-12-04.json").read())
+        self.assertIn("BENH", g13["symbols_still_unverified"])
+        cand_path = (self._staging()
+                     / "candidates/2026-10-15.json")
+        if not cand_path.exists():
+            self.skipTest("staging candidates not present in this "
+                          "environment")
+        cand = _j.loads(cand_path.read_text())
+        row = [r for r in cand["rows"] if r.get("symbol") == "BENH"]
+        self.assertEqual(len(row), 1)
+        self.assertEqual(row[0]["trading_status"], "QUARANTINED")
+        self.assertIn("NONPOSITIVE_PRICE", row[0]["flags"])
+
+
 def tearDownModule():
     socket.socket.connect = _real_socket_connect
 
