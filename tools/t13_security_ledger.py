@@ -26,7 +26,7 @@ CLS=EV/"t05_chronology_classification_v2.csv"
 CAND=EV/"t05_oc_promotion_candidates.csv.gz"
 OUT=EV/"t13_security_eligibility_ledger.csv.gz"
 CKPT=EV/"t13_ledger_checkpoint.json"
-METHODOLOGY_VERSION="t13-strict-timestamp-2.5.0"
+METHODOLOGY_VERSION="t13-strict-timestamp-2.6.3"
 SRC_SHA={"hf":lambda d: sha(ROOT/"data/staging/hf_floorsheet"/f"{d}.csv.gz"),
          "yonepse_tail":lambda d: sha(ROOT/"data/staging/yonepse_floorsheet_tail"/f"{d}.json"),
          "mazinod13":lambda d: sha(ROOT/"data/staging/mazinod13_floorsheet"/f"{d}.csv")}
@@ -51,11 +51,37 @@ if _lc.exists():
             "instrument_type":(r.get("instrumentType") or "").strip(),
             "status":(r.get("status") or "").strip()}
 
-def identity_for(sym):
-    """Return (security_id, instrument_type, identity_source)."""
-    if sym in SYM2ID:
-        return SYM2ID[sym],"Equity","security_directory"
+# Agent1 G12 effective-dated security master (PR#85) — used ONLY as
+# conflict evidence: where it contradicts a positive Equity classification
+# from the listing registers, the observation is restricted pending
+# adjudication. Never used to promote.
+G12MAP={}
+_g12=ROOT/"evidence/agent1_g12_security_master_2026-12-04.csv"
+if _g12.exists():
+    for r in csv.DictReader(open(_g12)):
+        sym=(r.get("symbol") or "").strip()
+        if sym: G12MAP[sym]=(r.get("instrument_class") or "").strip()
+G12_EQUITY_CLASSES={"EQUITY"}
+
+def identity_conflict(sym):
+    """Positive Equity claim in listing registers contradicted by G12
+    non-equity class -> conflict requiring adjudication."""
     e=LCMAP.get(sym)
+    lc_type=e["instrument_type"] if e else ""
+    if lc_type=="Equity" and sym in G12MAP and G12MAP[sym] not in G12_EQUITY_CLASSES:
+        return f"g12:{G12MAP[sym]}"
+    return ""
+
+def identity_for(sym):
+    """Return (security_id, instrument_type, identity_source).
+    listed_companies.instrumentType is authoritative for instrument class:
+    security_directory contains mutual funds/NCDs/preference shares that a
+    naive 'Equity' label would misclassify (F04)."""
+    e=LCMAP.get(sym)
+    if sym in SYM2ID:
+        # no default: missing instrument-type evidence stays "" (unknown)
+        it=(e["instrument_type"] if e and e["instrument_type"] else "")
+        return SYM2ID[sym],it,"security_directory"
     if e and e["id"]:
         return e["id"],e["instrument_type"] or "","listed_companies"
     return "","","unresolved"
@@ -173,9 +199,21 @@ def process_pair(date,source):
             # R80-R82: unresolved security identity cannot bind to canonical
             # security master -> restricted even when OC verifies
             rec["decision"]="RESTRICTED_IDENTITY_UNRESOLVED";rec["restrictions"]="no_security_master_mapping"
-        elif rec.get("instrument_type") and rec["instrument_type"]!="Equity":
-            # resolved non-equity instrument (mutual fund / NCD) — identity
-            # known via listed_companies but outside equity eligibility scope
+        elif identity_conflict(sym):
+            # authorized sources disagree on instrument class (listing
+            # register says Equity, G12 master says non-equity) ->
+            # fail-closed restriction pending adjudication
+            rec["decision"]="RESTRICTED_INSTRUMENT_TYPE_CONFLICT"
+            rec["restrictions"]=f"identity_conflict:{identity_conflict(sym)}"
+        elif not rec.get("instrument_type"):
+            # identity resolved but instrument class unverifiable -> cannot
+            # certify equity eligibility (covers promoter-share classes and
+            # any future symbols lacking listing-register classification)
+            rec["decision"]="RESTRICTED_INSTRUMENT_TYPE_UNKNOWN"
+            rec["restrictions"]="instrument_type_evidence_missing"
+        elif rec["instrument_type"]!="Equity":
+            # resolved non-equity instrument (mutual fund / NCD / preference)
+            # — identity known but outside equity eligibility scope
             rec["decision"]="RESTRICTED_NON_EQUITY_INSTRUMENT"
             rec["restrictions"]=f"instrument_type:{rec['instrument_type']}"
         else: rec["decision"]="VERIFIED_OC"

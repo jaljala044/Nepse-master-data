@@ -35,5 +35,10 @@
   }
  },
  "note": "contract-number order never treated as chronology; only timestamp+contract validated pairs eligible",
- "admitted_records": 0
+ "admitted_records": 0,
+ "superseded": {
+  "by": "t13_security_eligibility_ledger.csv.gz (t13-strict-timestamp-2.6.1)",
+  "note": "QA-A7-01: this artifact reflects methodology 2.1.0 (VERIFIED_OC=68,683). Authoritative ledger is evidence/t13_security_eligibility_ledger.csv.gz + t13_ledger_parts/. Downstream consumers MUST read the ledger parts/CSV, not this summary.",
+  "qa_ref": "agent11_a7_identity_audit_2026-12-03"
+ }
 }

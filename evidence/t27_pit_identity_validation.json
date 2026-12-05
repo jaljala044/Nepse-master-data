@@ -1,0 +1,141 @@
+{
+ "task": "t27_pit_identity_validation",
+ "methodology": "t13-strict-timestamp-2.6.1 identity layer",
+ "register_snapshot": "data/staging/nepsepy_2026-11-23 (knowledge date 2026-11-23)",
+ "hashes": {
+  "security_directory": "e7c9d518779a136b3ca63c19e56580b42da33db9e69d180cef6c8f9f7f2d8d40",
+  "listed_companies": "a3e4eb92cf145e56d1b00942eda016f44f3b6051b5d6dfebb5970f4d467fd05d",
+  "ledger": "c31cfbacf54e5d2a9bc28791458f44e4b96f2266779535491d2ecbea8ac9f7d6"
+ },
+ "checks": {
+  "symbols_in_both_registers": 436,
+  "id_conflicts": {},
+  "shared_security_ids": {},
+  "injective_symbol_to_id": true,
+  "instrument_types_observed": [
+   "Equity",
+   "Mutual Funds",
+   "Non-Convertible Debentures"
+  ],
+  "preferred_vs_ordinary": "no dual-class evidence; each symbol binds exactly one id; promoter-vs-ordinary substitution not possible with single-id mapping",
+  "symbol_reuse": "no evidence of symbol reuse in register snapshot; observed windows all within snapshot coverage",
+  "effective_dating_caveat": "listed_companies has no valid_from/valid_to; identity binding assumed time-invariant. Residual risk: unobserved historical remapping cannot be excluded, but VERIFIED_OC already binds each date's prices to official reference bars independently of the id",
+  "knowledge_date_leak": "register snapshot post-dates all observed trades; using it to label historical identities is retrospective knowledge. Mitigation: security_id is an identifier, not a tradable attribute; eligibility decisions use only date-local evidence (timestamps, reference bars). No backtest feature consumes identity labels."
+ },
+ "symbols": {
+  "CMF2": {
+   "register": "listed_companies",
+   "security_id": "2862",
+   "instrument_type": "Mutual Funds",
+   "listing_status": "D",
+   "observed_first": "2025-11-27",
+   "observed_last": "2026-07-02",
+   "observations": 116,
+   "disposition": "RESTRICTED_NON_EQUITY_INSTRUMENT"
+  },
+  "HBLD83": {
+   "register": "listed_companies",
+   "security_id": "2873",
+   "instrument_type": "Non-Convertible Debentures",
+   "listing_status": "D",
+   "observed_first": "2025-11-30",
+   "observed_last": "2026-08-04",
+   "observations": 37,
+   "disposition": "RESTRICTED_NON_EQUITY_INSTRUMENT"
+  },
+  "NIBD2082": {
+   "register": "listed_companies",
+   "security_id": "2851",
+   "instrument_type": "Non-Convertible Debentures",
+   "listing_status": "D",
+   "observed_first": "2025-11-30",
+   "observed_last": "2026-06-16",
+   "observations": 32,
+   "disposition": "RESTRICTED_NON_EQUITY_INSTRUMENT"
+  },
+  "NICD83/84": {
+   "register": "listed_companies",
+   "security_id": "2868",
+   "instrument_type": "Non-Convertible Debentures",
+   "listing_status": "D",
+   "observed_first": "2025-12-08",
+   "observed_last": "2026-08-24",
+   "observations": 27,
+   "disposition": "RESTRICTED_NON_EQUITY_INSTRUMENT"
+  },
+  "NIFRAUR85/86": {
+   "register": "security_directory",
+   "security_id": "9141",
+   "instrument_type": "Non-Convertible Debentures",
+   "listing_status": "A",
+   "observed_first": "2025-11-27",
+   "observed_last": "2026-11-25",
+   "observations": 36,
+   "disposition": "RESTRICTED_NON_EQUITY_INSTRUMENT"
+  },
+  "NMB50": {
+   "register": "listed_companies",
+   "security_id": "2867",
+   "instrument_type": "Mutual Funds",
+   "listing_status": "D",
+   "observed_first": "2025-11-27",
+   "observed_last": "2026-08-26",
+   "observations": 149,
+   "disposition": "RESTRICTED_NON_EQUITY_INSTRUMENT"
+  },
+  "RLEL": {
+   "register": "security_directory",
+   "security_id": "9324",
+   "instrument_type": "Equity",
+   "listing_status": "A",
+   "observed_first": "2026-03-26",
+   "observed_last": "2026-11-27",
+   "observations": 138,
+   "disposition": "RESTRICTED_IDENTITY_UNRESOLVED"
+  },
+  "SBLD2082": {
+   "register": "listed_companies",
+   "security_id": "2872",
+   "instrument_type": "Non-Convertible Debentures",
+   "listing_status": "D",
+   "observed_first": "2025-12-09",
+   "observed_last": "2026-01-06",
+   "observations": 3,
+   "disposition": "RESTRICTED_NON_EQUITY_INSTRUMENT"
+  },
+  "SBLD83": {
+   "register": "listed_companies",
+   "security_id": "2864",
+   "instrument_type": "Non-Convertible Debentures",
+   "listing_status": "D",
+   "observed_first": "2025-11-30",
+   "observed_last": "2026-08-14",
+   "observations": 15,
+   "disposition": "RESTRICTED_NON_EQUITY_INSTRUMENT"
+  },
+  "SFCL": {
+   "register": "listed_companies",
+   "security_id": "256",
+   "instrument_type": "Equity",
+   "listing_status": "D",
+   "observed_first": "2025-11-27",
+   "observed_last": "2026-07-09",
+   "observations": 136,
+   "disposition": "VERIFIED_OC"
+  },
+  "SFCLP": {
+   "register": "listed_companies",
+   "security_id": "",
+   "instrument_type": "",
+   "listing_status": "",
+   "observed_first": "2026-01-18",
+   "observed_last": "2026-01-18",
+   "observations": 1,
+   "disposition": "RESTRICTED_IDENTITY_UNRESOLVED"
+  }
+ },
+ "unresolved_preserved": {
+  "SFCLP": "single 2026-01-18 block trade (15,394 @ 92.00); absent from both registers -> remains restricted"
+ },
+ "admitted_records": 0
+}
