@@ -1,6 +1,6 @@
 {
  "artifact": "p_agent4_downstream_delivery_manifest",
- "generated": "2026-12-04",
+ "generated": "2026-12-05",
  "agent": 4,
  "task": "T14 incremental downstream delivery manifest",
  "admitted_records": 0,
@@ -48,13 +48,19 @@
    },
    {
     "path": "p_agent4_app_ca_candidates_2026-12-03.json",
-    "sha256": "e87df1728c67fdd77aa850e9b6439e69f9eb4ac21e37dba96eaba7183f21b72a",
-    "bytes": 1261817
+    "sha256": "e17ca4b24a9f9349dc6867d319dda7efc1e9fe359079f0c773b50105117e00aa",
+    "bytes": 1737242
    },
    {
     "path": "p_agent4_ca_unit_registry_v1_2026-12-03.json",
     "sha256": "59aaa51337676d906a70cd262f6a32169316fd5efecd35266ba325a8b55dbcf8",
     "bytes": 3184619
+   },
+   {
+    "path": "p_agent4_app_ca_candidates_2026-12-03.json",
+    "sha256": "e17ca4b24a9f9349dc6867d319dda7efc1e9fe359079f0c773b50105117e00aa",
+    "bytes": 1737242,
+    "note": "FINAL: 2848 candidates over 701 unique payloads (702 refs incl 1 dup); multi-label overlaps preserved"
    }
   ],
   "agent8_canonical_clearance": [
@@ -77,6 +83,11 @@
     "path": "p_agent4_case_verification_notes_2026-12-03.json",
     "sha256": "34348bbfd2ee5caf8408f40fb653de254cf57ff3037aa81b600c119c1b5d3cd1",
     "bytes": 4822
+   },
+   {
+    "path": "p_agent4_ocr_reconciliation_2026-12-04.json",
+    "sha256": "b599628525822735d1465f652933bcba6ba9b641c8a8953f300bc0dc2e9a762e",
+    "bytes": 2510
    }
   ],
   "agent10_corrections": [
