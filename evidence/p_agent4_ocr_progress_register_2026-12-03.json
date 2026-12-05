@@ -1,0 +1,90 @@
+{
+ "artifact": "p_agent4_ocr_progress_register",
+ "generated": "2026-12-03",
+ "agent": 4,
+ "inventory": {
+  "register_documents": 738,
+  "unique_payload_sha256": 720,
+  "duplicate_payload_groups": 18
+ },
+ "index_documents": 639,
+ "pending_documents": 99,
+ "status_counts": {
+  "done": 636,
+  "duplicate_of": 3
+ },
+ "done_by_class": {
+  "quarterly_statement": 619,
+  "annual_report": 17
+ },
+ "unique_payloads_completed": 626,
+ "suspect_documents": 51,
+ "page_count_mismatch_documents": 0,
+ "inaccessible_documents": 0,
+ "failed_documents": 0,
+ "engine": {
+  "tesseract": "tesseract 5.3.4",
+  "poppler": "pdftoppm version 26.08.0",
+  "traineddata_sha256": {
+   "nep": "54907633d05bb9fae7dbfb3d8a61ddf2f579127375aa53b8afc657efb34a79f0",
+   "eng": "8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba",
+   "hin": "bd2e65a2184af08a167b0be2439e91fa5edbc4394399ca2f692b843ae26e78d6"
+  },
+  "dpi": "200",
+  "psm": "4",
+  "langs": "nep+eng",
+  "script_sha256": "a653ec36ad1e6d2da03d64d8461b6ac85649a45267902ed9d39e51a1e435255c"
+ },
+ "engine_sig": "f2c9d816094242a6",
+ "reconcile_note": "738 register docs dedup to 720 unique payloads; duplicate_of entries preserve all capture_ids via duplicate_capture_ids.",
+ "agent_packages": {
+  "agent_1": [
+   "p_agent4_app_ca_conflict_join_2026-12-03.json",
+   "p_agent4_p355_triggering_events_2026-12-03.json",
+   "p_agent4_app_ca_event_timeline_2026-12-03.json",
+   "p_agent4_p355_resolution_evidence_2026-12-03.json",
+   "p_agent4_ca_evidence_ledger_2026-12-03.json",
+   "p_agent4_suspension_resumption_ledger_2026-12-03.json",
+   "p_agent4_ca_verification_pass_2026-12-03.json",
+   "p_agent4_ocr_ca_candidates_2026-12-03.json",
+   "p_agent4_merger_structured_evidence_2026-12-03.json"
+  ],
+  "agent_2": [
+   "captures/p_agent4_agent2_ocr_handoff_2026-12-03/"
+  ],
+  "agent_3": [
+   "p_agent4_app_ca_event_timeline_2026-12-03.json",
+   "p_agent4_ca_evidence_ledger_2026-12-03.json",
+   "p_agent4_suspension_resumption_ledger_2026-12-03.json",
+   "p_agent4_ocr_ca_candidates_2026-12-03.json",
+   "p_agent4_merger_structured_evidence_2026-12-03.json"
+  ],
+  "agent_8": [
+   "p_agent4_app_ca_event_timeline_2026-12-03.json",
+   "p_agent4_app_ca_conflict_join_2026-12-03.json",
+   "p_agent4_ca_verification_pass_2026-12-03.json",
+   "p_agent4_ca_evidence_ledger_2026-12-03.json",
+   "p_agent4_ocr_ca_candidates_2026-12-03.json",
+   "p_agent4_coverage_zeuton_join_2026-12-02.json"
+  ],
+  "agent_10": [
+   "p_agent4_ocr_738_index_2026-12-03.json (suspect_pages)",
+   "p_agent4_bs_ad_audit_2026-12-03.json",
+   "p_agent4_ratio_review_notes_2026-12-03.json",
+   "p_agent4_p355_triggering_events_2026-12-03.json"
+  ],
+  "agent_11": [
+   "test_p_agent4_ocr_integrity.py",
+   "p_agent4_ocr_738_index_2026-12-03.json",
+   "p_agent4_merger_structured_evidence_2026-12-03.json",
+   "p_agent4_ca_verification_pass_2026-12-03.json",
+   "p_agent4_bs_ad_audit_2026-12-03.json",
+   "p_agent4_p355_resolution_evidence_2026-12-03.json",
+   "p_agent4_app_ca_conflict_join_2026-12-03.json",
+   "p_agent4_app_ca_event_timeline_2026-12-03.json",
+   "p_agent4_p355_triggering_events_2026-12-03.json",
+   "p_agent4_ratio_review_notes_2026-12-03.json"
+  ]
+ },
+ "admitted_records": 0
+}

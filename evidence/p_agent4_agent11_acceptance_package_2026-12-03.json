@@ -1,0 +1,251 @@
+{
+ "artifact": "p_agent4_agent11_acceptance_package",
+ "generated": "2026-12-04T09:50:50.964897+00:00",
+ "agent": 4,
+ "branch": "agent4/local-ocr-evidence-recovery",
+ "head": "c27f02ab0ce65a179583a6a5ed03307feda67ee2",
+ "task": "T15 final acceptance package for Agent 11",
+ "artifacts": [
+  {
+   "file": "evidence/p_agent4_ocr_738_index_2026-12-03.json",
+   "sha256": "8b4dd13e848974c2e40294e509b60d5f9bc24c8ddbc692a58370a6333ab7547e",
+   "bytes": 1455799,
+   "artifact": "p_agent4_ocr_738_index",
+   "generated": "2026-12-03",
+   "agent": 4,
+   "admitted_records": 0
+  },
+  {
+   "file": "evidence/p_agent4_ocr_ca_notices_index_2026-12-03.json",
+   "sha256": "7632b886cd07f9b95f7d8fb3e519f6643bc6b9e5ce825561c666f36f23339066",
+   "bytes": 236105,
+   "artifact": "p_agent4_ocr_738_index",
+   "generated": "2026-12-03",
+   "agent": 4,
+   "admitted_records": 0
+  },
+  {
+   "file": "evidence/p_agent4_ca_notice_ocr_register_2026-12-03.json",
+   "sha256": "549956513cf4bc4a17d754ed1634c499670043fc335d71e3bff48eac378dac62",
+   "bytes": 219987,
+   "artifact": "p_agent4_ca_notice_ocr_register",
+   "generated": "2026-12-03",
+   "agent": 4,
+   "admitted_records": 0
+  },
+  {
+   "file": "evidence/p_agent4_ca_evidence_ledger_2026-12-03.json",
+   "sha256": "7ead83395df2a357a11481a613368b0db45fd3fdbda6135758f7878b3d441c28",
+   "bytes": 1709105,
+   "artifact": "p_agent4_ca_evidence_ledger",
+   "generated": "2026-12-03",
+   "agent": 4,
+   "admitted_records": 0
+  },
+  {
+   "file": "evidence/p_agent4_ca_verification_pass_2026-12-03.json",
+   "sha256": "635d68fb85e263d256d6531b849e0ae625d32b9f23fc29093541b7753a513c56",
+   "bytes": 732547,
+   "artifact": "p_agent4_ca_verification_pass",
+   "generated": "2026-12-03",
+   "agent": 4,
+   "admitted_records": 0
+  },
+  {
+   "file": "evidence/p_agent4_ca_candidate_reconciliation_2026-12-03.json",
+   "sha256": null,
+   "bytes": null,
+   "artifact": "p_agent4_ca_candidate_reconciliation_2026-12-03.json",
+   "status": "MISSING"
+  },
+  {
+   "file": "evidence/p_agent4_suspension_resumption_ledger_2026-12-03.json",
+   "sha256": "ece2dfd01014a2ec4f6ea1c1179c8fd3fd56834d11ecbf612b5d72dd85a0bb85",
+   "bytes": 22494,
+   "artifact": "p_agent4_suspension_resumption_ledger",
+   "generated": "2026-12-03",
+   "agent": 4,
+   "admitted_records": 0
+  },
+  {
+   "file": "evidence/p_agent4_p350_conflict_overlap_2026-12-03.json",
+   "sha256": "fbbf71f6040b2929d1ab52bae11ea30c788f1dd552ed1c7e66ffad6cd18e8ca6",
+   "bytes": 22133,
+   "artifact": "p_agent4_p350_conflict_overlap_2026-12-03",
+   "generated": "2026-12-03",
+   "agent": 4,
+   "admitted_records": 0
+  },
+  {
+   "file": "evidence/p_agent4_p355_resolution_evidence_2026-12-03.json",
+   "sha256": "09801c37d6bfc9c23dadf6a738b7bb6d950ac85112ea2235711b4dcf7156e5c7",
+   "bytes": 2029453,
+   "artifact": "p_agent4_p355_resolution_evidence",
+   "generated": "2026-12-03",
+   "agent": 4,
+   "admitted_records": 0
+  },
+  {
+   "file": "evidence/p_agent4_app_ca_conflict_join_2026-12-03.json",
+   "sha256": "7f77c0f863b6faea5c699414e73468782c6d8b6a5e12e0d2b9a91adc1c3deab5",
+   "bytes": 7162940,
+   "artifact": "p_agent4_app_ca_conflict_join",
+   "generated": "2026-12-03",
+   "agent": 4,
+   "admitted_records": 0
+  },
+  {
+   "file": "evidence/p_agent4_app_ca_event_timeline_2026-12-03.json",
+   "sha256": "c24733fd6b762501dedcf0c994860b4d72f0d75110c01f3f8c991cb58c36ae14",
+   "bytes": 2132336,
+   "artifact": "p_agent4_app_ca_event_timeline",
+   "generated": "2026-12-03",
+   "agent": 4,
+   "admitted_records": 0
+  },
+  {
+   "file": "evidence/p_agent4_app_ca_docs_index_2026-12-03.json",
+   "sha256": "38c80369a78e53c10b268bfbe522b9def075a3477ea32ae7f24a0ba651fabfc5",
+   "bytes": 606692,
+   "artifact": "p_agent4_app_ca_docs_index",
+   "generated": "2026-12-03",
+   "agent": 4,
+   "admitted_records": 0
+  },
+  {
+   "file": "evidence/p_agent4_app_ca_ocr_register_2026-12-03.json",
+   "sha256": "93c4d52830aec8fe2d09571c3c3ce02e248914d3465e1ad54e9bade894003c68",
+   "bytes": 685269,
+   "artifact": "p_agent4_app_ca_ocr_register",
+   "generated": "2026-12-03",
+   "agent": 4,
+   "admitted_records": 0
+  },
+  {
+   "file": "evidence/p_agent4_merger_structured_evidence_2026-12-03.json",
+   "sha256": "ab7601f6a2851b043b8bf189ed84fc548c772de0566d824732e765e4835c9fb7",
+   "bytes": 46524,
+   "artifact": "p_agent4_merger_structured_evidence",
+   "generated": "2026-12-03",
+   "agent": 4,
+   "admitted_records": 0
+  },
+  {
+   "file": "evidence/p_agent4_merger_review_package_v3_2026-12-03.json",
+   "sha256": "e377732810aeffe50a04e107dadf832cd7b5f762fb2822a07b4ecad2e14b71c0",
+   "bytes": 51320,
+   "artifact": "p_agent4_merger_review_package_v3",
+   "generated": "2026-12-03",
+   "agent": 4,
+   "admitted_records": 0
+  },
+  {
+   "file": "evidence/p_agent4_bs_ad_audit_2026-12-03.json",
+   "sha256": "f8fdf8d5a5791ea79031d47b0929470483202eb1b0afb7537f1aac715626c447",
+   "bytes": 72725,
+   "artifact": "p_agent4_bs_ad_audit",
+   "generated": "2026-12-03",
+   "agent": 4,
+   "admitted_records": 0
+  },
+  {
+   "file": "evidence/p_agent4_ocr_progress_register_2026-12-03.json",
+   "sha256": "4e0766b5be07126955a47cc17d26914ff9b022a4da444e77a97a89d1e667b525",
+   "bytes": 3203,
+   "artifact": "p_agent4_ocr_progress_register",
+   "generated": "2026-12-03",
+   "agent": 4,
+   "admitted_records": 0
+  },
+  {
+   "file": "evidence/p_agent4_no_text_layer_review_register_2026-12-02.json",
+   "sha256": "f4ac67c727f1a25b0a1afea03733d5b36c8bbb0fba69e20fdb706a25fefcbff7",
+   "bytes": 659611,
+   "artifact": "p_agent4_no_text_layer_review_register",
+   "generated": "2026-12-02",
+   "agent": 4,
+   "admitted_records": 0
+  },
+  {
+   "file": "evidence/p_agent4_nepse_app_ca_records_2026-12-02.jsonl",
+   "sha256": "e42ea0a3bfa59e5832e6efd7267279d9f5ba9c758b065f8dfde60647368d7670",
+   "bytes": 3018026,
+   "artifact": "p_agent4_nepse_app_ca_records_2026-12-02.jsonl"
+  },
+  {
+   "file": "evidence/p158_acquisition_ledger.json",
+   "sha256": "0b033e3d2763c5a4269f6e76a40d86fd05244d9ca26dcec055bf2b60e2fc5ceb",
+   "bytes": 1223422,
+   "artifact": "p158_acquisition_ledger",
+   "admitted_records": 0
+  }
+ ],
+ "tools": [
+  {
+   "file": "tools/p_agent4_ocr_batch_generic.py",
+   "sha256": "a653ec36ad1e6d2da03d64d8461b6ac85649a45267902ed9d39e51a1e435255c"
+  },
+  {
+   "file": "tools/p_agent4_ca_verification.py",
+   "sha256": "3b9141ed37cc3be23b60f491fcb0cd455d1896763aa69ebd0bca4efca78d85cb"
+  },
+  {
+   "file": "tools/p_agent4_bs_ad_audit.py",
+   "sha256": "a701176d3bab97445b99db42150d372f5ec0352640679a88371e500cc39c93a1"
+  },
+  {
+   "file": "tools/p_agent4_p355_resolution_evidence.py",
+   "sha256": "770a74ea977f4163097cb941eec132be58017537a2cdfddf263b67e5dcc12c38"
+  },
+  {
+   "file": "tools/p_agent4_app_ca_conflict_join.py",
+   "sha256": "8ad66fe5b1f3fca366f4270823e17509969fc440d1781e87298de6ea5b5d7000"
+  },
+  {
+   "file": "tools/p_agent4_app_ca_event_timeline.py",
+   "sha256": "bdf3f0ba650479b09a9d1fcfd81778c590407e516b9243f90a8f0a1d5e35d4e5"
+  },
+  {
+   "file": "tools/p_agent4_app_ca_doc_acquire.py",
+   "sha256": "882098a42009452f69f9987c6258e905940a3ce379040606b48aac29d8babb88"
+  },
+  {
+   "file": "tools/p_agent4_app_ca_ocr_register.py",
+   "sha256": "a121cbef26019579c6800e967ea9985901a8343c65c9d488a1ef51bfb31fb382"
+  },
+  {
+   "file": "tools/p_agent4_ocr_progress_register.py",
+   "sha256": "62df662ccf2d531ee1d41fec5b93cc81917afc26e38ebf59f9c876fcdd0c5006"
+  }
+ ],
+ "verification_commands": [
+  "python3 -m unittest test_p_agent4_ocr_integrity -v",
+  "python3 -m unittest discover",
+  "python3 tools/p_agent4_ca_verification.py",
+  "python3 tools/p_agent4_bs_ad_audit.py",
+  "python3 tools/p_agent4_app_ca_event_timeline.py"
+ ],
+ "statuses": {
+  "ocr_738_batch": "IN_PROGRESS (~500/720 unique payloads; resumable, sha-bound checkpoints)",
+  "ocr_ca_notices": "VERIFIED_COMPLETE (252/252)",
+  "app_ca_pdf_fetch": "IN_PROGRESS (~377/724 filePaths; resumable ledger)",
+  "app_ca_ocr": "NOT_STARTED (register builder ready; queued behind financial batch)",
+  "ca_evidence_ledger": "READY_FOR_INDEPENDENT_REVIEW (443 entries, all UNVERIFIED tiers)",
+  "p355_conflict_resolution": "READY_FOR_INDEPENDENT_REVIEW (667 records joined to app filings; 156 OCR-candidate events)",
+  "suspension_ledger": "READY_FOR_INDEPENDENT_REVIEW (qualified events only; intervals UNKNOWN where unevidenced)",
+  "merger_review": "READY_FOR_INDEPENDENT_REVIEW (38 docs, UNVERIFIED_OCR_REVIEW)"
+ },
+ "blockers": [
+  "merger ratios/effective dates: human review required",
+  "MEGA/RSDC/SIFC/SMH/PICL/BHPL: BLOCKED_EXTERNAL",
+  "hosted CI: no gh/token locally; verified via push",
+  "app-CA ratio units unverified pending notice PDFs"
+ ],
+ "admitted_records": 0,
+ "financial_declaration": {
+  "additional_development_expenditure": "$0",
+  "additional_monthly_operating_expenditure": "$0",
+  "paid_services_activated": "NONE",
+  "production_ai_recommendations": "DISABLED"
+ }
+}
