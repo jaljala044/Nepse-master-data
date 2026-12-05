@@ -2,7 +2,7 @@
  "artifact": "p_agent4_downstream_delivery_manifest",
  "generated": "2026-12-05",
  "agent": 4,
- "task": "T14 incremental downstream delivery manifest",
+ "task": "T14 final downstream delivery manifest — both OCR batches COMPLETE",
  "admitted_records": 0,
  "semantics": "All artifacts are CANDIDATE/UNVERIFIED unless stated; no CA-free clearance issued; ratios/dates require page-level review.",
  "deliveries": {
@@ -31,8 +31,9 @@
   "agent2_fundamentals": [
    {
     "path": "captures/p_agent4_agent2_ocr_handoff_2026-12-03",
-    "sha256": "90f19bdff8f3763ded395c5a05a08197e38c787b7c6aec75c9cb28851fba90d5",
-    "bytes": "dir"
+    "sha256": "c1e9fd9f6b7c2c53c8f82d7e535a1c95214e18ec28a9f6287f1a362682ca15e2",
+    "bytes": "dir",
+    "note": "FINAL: 733 docs (114 annual + 619 quarterly)"
    }
   ],
   "agent3_ca_execution": [
@@ -47,20 +48,21 @@
     "bytes": 2132336
    },
    {
-    "path": "p_agent4_app_ca_candidates_2026-12-03.json",
-    "sha256": "e17ca4b24a9f9349dc6867d319dda7efc1e9fe359079f0c773b50105117e00aa",
-    "bytes": 1737242
-   },
-   {
     "path": "p_agent4_ca_unit_registry_v1_2026-12-03.json",
     "sha256": "59aaa51337676d906a70cd262f6a32169316fd5efecd35266ba325a8b55dbcf8",
     "bytes": 3184619
    },
    {
+    "path": "p_agent4_ocr_ca_candidates_2026-12-03.json",
+    "sha256": "557fc4861302ab682c8eb767b702bc836841bc5851435b9810719cb5046bfe33",
+    "bytes": 2124974,
+    "note": "FINAL financial-batch extraction: 3920 records/4074 assignments, 13 raced dups suppressed"
+   },
+   {
     "path": "p_agent4_app_ca_candidates_2026-12-03.json",
     "sha256": "e17ca4b24a9f9349dc6867d319dda7efc1e9fe359079f0c773b50105117e00aa",
     "bytes": 1737242,
-    "note": "FINAL: 2848 candidates over 701 unique payloads (702 refs incl 1 dup); multi-label overlaps preserved"
+    "note": "2848 records/3057 assignments"
    }
   ],
   "agent8_canonical_clearance": [
@@ -88,6 +90,11 @@
     "path": "p_agent4_ocr_reconciliation_2026-12-04.json",
     "sha256": "b599628525822735d1465f652933bcba6ba9b641c8a8953f300bc0dc2e9a762e",
     "bytes": 2510
+   },
+   {
+    "path": "p_agent4_agent11_acceptance_package_2026-12-03.json",
+    "sha256": "8fdfe214b2cc1280c404c53b5adf95c8498ea808dd97aa425b2fe722fff1d3c8",
+    "bytes": 8823
    }
   ],
   "agent10_corrections": [
@@ -110,6 +117,12 @@
     "path": "p_agent4_date_context_resolution_2026-12-03.json",
     "sha256": "ab778a89b1d76879e927f7a601c1ab9f54da7ef2b4d310853796fa1b416be688",
     "bytes": 49750
+   },
+   {
+    "path": "p_agent4_p355_appca_supplemental_evidence_2026-12-05.json",
+    "sha256": "9a4e68500cb1f78f3b80e99f9042a1956ad1c00bbe97708a7f73ea7adbc48d48",
+    "bytes": 2267675,
+    "note": "511 restricted records now carry app-CA OCR candidate events"
    }
   ],
   "agent11_acceptance": [
