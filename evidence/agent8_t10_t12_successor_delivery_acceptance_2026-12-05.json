@@ -54,7 +54,8 @@
   "p335_recovered_broker_symbol_daily (225MB) bound by hash as external_release_asset, not in bundle",
   "security_identities REFERENCE_BOUND - not row-admitted",
   "idempotent reimport of an already-recorded generation does not re-activate it; re-activation is via --rollback toggle only",
-  "interrupted-import recovery relies on transactional rollback (BEGIN/COMMIT); covered by unit test test_G_failed_import_preserves_previous_generation"
+  "interrupted-import recovery relies on transactional rollback (BEGIN/COMMIT); covered by unit test test_G_failed_import_preserves_previous_generation",
+  "backend persist_generation() placeholder is non-release-qualified; typed ingestion evidence uses the Agent-9 staging_release_refresh path only"
  ],
  "membership_reconciliation": {
   "admitted_records": 0,
@@ -195,6 +196,21 @@
   "duplicate resolution PENDING_AUTHENTICATED_POLICY"
  ],
  "research_only": true,
+ "runtime_wiring_findings": {
+  "non_release_qualified_placeholder": {
+   "defects": [
+    "records key never populated by inspect_release_bundle (returns status/reasons only) so records_count=0",
+    "gen_* schema uses DECIMAL(18,2) NOT NULL for OHLC \u2014 loses source precision vs DECIMAL(38,9) and rejects legitimate null open/close (T08 violation)",
+    "endpoint requires result.status==VERIFIED but inspector returns ADMITTED_FOR_RESEARCH/BLOCKED \u2014 persist path unreachable in practice",
+    "audit row hardcodes PROVISIONAL/PENDING_REVIEW regardless of source certification state"
+   ],
+   "location": "nepse-elite-ai-scanner-pro backend/app/storage.py persist_generation() + POST /v1/research/consumer/import (main.py:326-353)",
+   "owner": "Agent 9 (storage orchestration) / ChatGPT (API import-contract correction); not duplicated per assignment rules",
+   "recommendation": "either delegate persist_generation to the staging_release_refresh typed path or implement adapters against the gen_* schema after DECIMAL/nullability correction coordinated with Agent 9",
+   "status": "NON-RELEASE-QUALIFIED \u2014 writes schema tables but inserts only one audit row per batch; no typed record adapters"
+  },
+  "verified_typed_path": "scripts/staging_release_refresh.py @ 6b2f305a (Agent-9 owned) \u2014 real typed ingestion, hash-bound, transactional, generation-scoped; fully exercised against rel-2026-12-05a"
+ },
  "staging_only": true,
  "typed_import_readback": {
   "commands": {
