@@ -1,0 +1,3108 @@
+{
+ "artifact": "p_agent4_agent10_date_review_queue",
+ "generated": "2026-12-03",
+ "agent": 4,
+ "task": "Task 4: page-level review evidence for unresolved dates",
+ "input": "p_agent4_date_context_resolution_2026-12-03.json",
+ "unresolved_count": 61,
+ "semantics": "BS dates unresolved by context; ad_if_bs is the converter output only, NOT a certified AD date. Invalid OCR strings preserved in raw fields. Agent 10 must verify against page images.",
+ "queue": [
+  {
+   "bs_raw": "2000-01-19",
+   "bs_normalized": "2000-01-19",
+   "ad_if_bs": "1943-05-02",
+   "audit_flag": "OUT_OF_EXPECTED_RANGE",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_merger_structured_evidence_2026-12-03.json",
+     "path": "/documents/64320/date_candidates[1]/bs",
+     "context": "2000-01-19",
+     "resolved_path": "/documents/64320/date_candidates[1]",
+     "page": 1,
+     "line": 11,
+     "raw_text": "मिति २०६०।०१।१३ गते र नेपाल धितोपत्र बोर्डबाट मिति २०००।०१।१९ गतेको पत्रानुसार अन्तिम स्वीकृती प्राप्त",
+     "kind": "announcement",
+     "ad": "1943-05-02"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2002-03-30",
+   "bs_normalized": "2002-03-30",
+   "ad_if_bs": "1945-07-13",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/entries[299]/context_dates[0]/ad",
+     "context": "2002/03/30"
+    },
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/entries[299]/context_dates[0]/raw",
+     "context": "Total Equity 11,463,714.67|  11,631,859.54] 11,171.905.56 || (ख) मिति 2002/03/30 गतेको २९औं वार्षिक साधारण सभाले पारित गरे बमोजिम साधारण"
+    },
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/entries[299]/ratio_candidates[1]/raw",
+     "context": "Total Equity 11,463,714.67|  11,631,859.54] 11,171.905.56 || (ख) मिति 2002/03/30 गतेको २९औं वार्षिक साधारण सभाले पारित गरे बमोजिम साधारण"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2002-99-30",
+   "bs_normalized": "2002-99-30",
+   "ad_if_bs": null,
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/entries[357]/context_dates[0]/ad",
+     "context": "2002/99/30"
+    },
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/entries[357]/context_dates[0]/raw",
+     "context": "यस कम्पनीको मिति 2002/99/30 गते बिहान ९:३० बजे बसेको संचालक समितिको १७९ औं"
+    },
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/entries[357]/ratio_candidates[0]/raw",
+     "context": "यस कम्पनीको मिति 2002/99/30 गते बिहान ९:३० बजे बसेको संचालक समितिको १७९ औं"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-08-27",
+   "bs_normalized": "2026-08-27",
+   "ad_if_bs": "1969-12-12",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[0]/date",
+     "context": "2026-08-27",
+     "resolved_path": "/resolutions[0]/date",
+     "capture_id": "ca-1d9b60d8394febc9",
+     "symbol": "EBL",
+     "security_id": "137",
+     "document_sha256": "1d9b60d8394febc9137280b19aa5464539833febcfffe655bf4e2a1df06b3bf8",
+     "page": 1,
+     "line": 10,
+     "raw_text": "बिषय: नगद लाभांश तथा बोनस शेयर घोषणा गर्न संचालक समितिले समितिले सिफारिश जिल गरेको नमा",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue",
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[0]/date",
+     "context": "2026-08-27",
+     "resolved_path": "/resolutions[0]/date",
+     "capture_id": "ca-1d9b60d8394febc9",
+     "symbol": "EBL",
+     "security_id": "137",
+     "document_sha256": "1d9b60d8394febc9137280b19aa5464539833febcfffe655bf4e2a1df06b3bf8",
+     "page": 1,
+     "line": 15,
+     "raw_text": "बैंकका शेयरधनीलाई निम्न बमोजिम नगद लाभांश तथा बोनस शेयर जारी गर्नका तागि नेपाल",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue",
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[0]/date",
+     "context": "2026-08-27",
+     "resolved_path": "/resolutions[0]/date",
+     "capture_id": "ca-1d9b60d8394febc9",
+     "symbol": "EBL",
+     "security_id": "137",
+     "document_sha256": "1d9b60d8394febc9137280b19aa5464539833febcfffe655bf4e2a1df06b3bf8",
+     "page": 1,
+     "line": 19,
+     "raw_text": "प्रस्तावित नगद लाभांश: छ ,",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[2]/date",
+     "context": "2026-08-27",
+     "resolved_path": "/resolutions[2]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 16,
+     "raw_text": "एघार हजार पौच सय बीस मात्र) लाभांश मध्ये तपसिल बमोजिमको बोनस शेयर तथा नगद लाभांश",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue",
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[2]/date",
+     "context": "2026-08-27",
+     "resolved_path": "/resolutions[2]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 17,
+     "raw_text": "(लाभांशको कर प्रयोजनको लागि समेत) वितरण गर्ने निर्णय गरिएको व्यहोरा तहाँको जानकारीको",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[2]/date",
+     "context": "2026-08-27",
+     "resolved_path": "/resolutions[2]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 21,
+     "raw_text": "१.बोनस शैयर:- चुक्ता पूँजीको ५% ले हुन आउने रु ५,६३,४५४५,७६०/-(अक्षरुपी पाच करोड त्रिसठी",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-08-31",
+   "bs_normalized": "2026-08-31",
+   "ad_if_bs": null,
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[9]/date",
+     "context": "2026-08-31",
+     "resolved_path": "/resolutions[9]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 16,
+     "raw_text": "एघार हजार पौच सय बीस मात्र) लाभांश मध्ये तपसिल बमोजिमको बोनस शेयर तथा नगद लाभांश",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue",
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[9]/date",
+     "context": "2026-08-31",
+     "resolved_path": "/resolutions[9]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 17,
+     "raw_text": "(लाभांशको कर प्रयोजनको लागि समेत) वितरण गर्ने निर्णय गरिएको व्यहोरा तहाँको जानकारीको",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[9]/date",
+     "context": "2026-08-31",
+     "resolved_path": "/resolutions[9]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 21,
+     "raw_text": "१.बोनस शैयर:- चुक्ता पूँजीको ५% ले हुन आउने रु ५,६३,४५४५,७६०/-(अक्षरुपी पाच करोड त्रिसठी",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-09-01",
+   "bs_normalized": "2026-09-01",
+   "ad_if_bs": "1969-12-16",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[14]/date",
+     "context": "2026-09-01"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-09-02",
+   "bs_normalized": "2026-09-02",
+   "ad_if_bs": "1969-12-17",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[23]/date",
+     "context": "2026-09-02",
+     "resolved_path": "/resolutions[23]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 16,
+     "raw_text": "एघार हजार पौच सय बीस मात्र) लाभांश मध्ये तपसिल बमोजिमको बोनस शेयर तथा नगद लाभांश",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue",
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[23]/date",
+     "context": "2026-09-02",
+     "resolved_path": "/resolutions[23]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 17,
+     "raw_text": "(लाभांशको कर प्रयोजनको लागि समेत) वितरण गर्ने निर्णय गरिएको व्यहोरा तहाँको जानकारीको",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[23]/date",
+     "context": "2026-09-02",
+     "resolved_path": "/resolutions[23]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 21,
+     "raw_text": "१.बोनस शैयर:- चुक्ता पूँजीको ५% ले हुन आउने रु ५,६३,४५४५,७६०/-(अक्षरुपी पाच करोड त्रिसठी",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-09-03",
+   "bs_normalized": "2026-09-03",
+   "ad_if_bs": "1969-12-18",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[27]/date",
+     "context": "2026-09-03"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[29]/date",
+     "context": "2026-09-03",
+     "resolved_path": "/resolutions[29]/date",
+     "capture_id": "ca-3c2d7b7c8a5626e3",
+     "symbol": "MBL",
+     "security_id": "140",
+     "document_sha256": "3c2d7b7c8a5626e3cbb36332c64c58dc294fb201d139872e77b67b234be11113",
+     "page": 1,
+     "line": 9,
+     "raw_text": "विषय : लाभांश प्रस्ताव बारे ।",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[29]/date",
+     "context": "2026-09-03",
+     "resolved_path": "/resolutions[29]/date",
+     "capture_id": "ca-3c2d7b7c8a5626e3",
+     "symbol": "MBL",
+     "security_id": "140",
+     "document_sha256": "3c2d7b7c8a5626e3cbb36332c64c58dc294fb201d139872e77b67b234be11113",
+     "page": 1,
+     "line": 14,
+     "raw_text": "१४ प्रतिशत (१,४३,६०,०१,७८१) लाभांश (कर सहित) वितरण गर्न प्रस्ताव गर्ने निर्णय गरेको छ | उक्त लाभांश",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[29]/date",
+     "context": "2026-09-03",
+     "resolved_path": "/resolutions[29]/date",
+     "capture_id": "ca-3c2d7b7c8a5626e3",
+     "symbol": "MBL",
+     "security_id": "140",
+     "document_sha256": "3c2d7b7c8a5626e3cbb36332c64c58dc294fb201d139872e77b67b234be11113",
+     "page": 1,
+     "line": 15,
+     "raw_text": "अन्तर्गत बैंकले १३.३० प्रतिशत बोनस शेयर र बोनस शेयरको कर प्रयोजनको लागी ०.७० प्रतिशत नगद",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-09-07",
+   "bs_normalized": "2026-09-07",
+   "ad_if_bs": "1969-12-22",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[34]/date",
+     "context": "2026-09-07"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[35]/date",
+     "context": "2026-09-07",
+     "resolved_path": "/resolutions[35]/date",
+     "capture_id": "ca-165612749543830b",
+     "symbol": "CZBIL",
+     "security_id": "348",
+     "document_sha256": "165612749543830b3c7be82f46bfc28a05ae51786805199a8d1bc6b5f14a6ef1",
+     "page": 1,
+     "line": 18,
+     "raw_text": "विषय: बोनस शेयर तथा नगद लाभांश सम्बन्धमा ।",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue",
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[35]/date",
+     "context": "2026-09-07",
+     "resolved_path": "/resolutions[35]/date",
+     "capture_id": "ca-165612749543830b",
+     "symbol": "CZBIL",
+     "security_id": "348",
+     "document_sha256": "165612749543830b3c7be82f46bfc28a05ae51786805199a8d1bc6b5f14a6ef1",
+     "page": 1,
+     "line": 23,
+     "raw_text": "प्रतिशतले हुने रु. ५८,९२,८३,६१७.३४ बोनस शेयर र कर प्रयोजनार्थ 0.30 प्रतिशतले हुने रु. ३१०१४.९२७.२३ नगद",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[35]/date",
+     "context": "2026-09-07",
+     "resolved_path": "/resolutions[35]/date",
+     "capture_id": "ca-165612749543830b",
+     "symbol": "CZBIL",
+     "security_id": "348",
+     "document_sha256": "165612749543830b3c7be82f46bfc28a05ae51786805199a8d1bc6b5f14a6ef1",
+     "page": 1,
+     "line": 24,
+     "raw_text": "लाभांश दिने प्रस्ताव गरिएको व्यहोरा अनुरोध गर्दछु । साथै, उपरोक्त प्रस्तावित लाभांश नेपाल राष्ट बैंक र यस बैंकको",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[36]/date",
+     "context": "2026-09-07",
+     "resolved_path": "/resolutions[36]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 16,
+     "raw_text": "एघार हजार पौच सय बीस मात्र) लाभांश मध्ये तपसिल बमोजिमको बोनस शेयर तथा नगद लाभांश",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue",
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[36]/date",
+     "context": "2026-09-07",
+     "resolved_path": "/resolutions[36]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 17,
+     "raw_text": "(लाभांशको कर प्रयोजनको लागि समेत) वितरण गर्ने निर्णय गरिएको व्यहोरा तहाँको जानकारीको",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[36]/date",
+     "context": "2026-09-07",
+     "resolved_path": "/resolutions[36]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 21,
+     "raw_text": "१.बोनस शैयर:- चुक्ता पूँजीको ५% ले हुन आउने रु ५,६३,४५४५,७६०/-(अक्षरुपी पाच करोड त्रिसठी",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-09-09",
+   "bs_normalized": "2026-09-09",
+   "ad_if_bs": "1969-12-24",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[44]/date",
+     "context": "2026-09-09"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[46]/date",
+     "context": "2026-09-09",
+     "resolved_path": "/resolutions[46]/date",
+     "capture_id": "ca-165612749543830b",
+     "symbol": "CZBIL",
+     "security_id": "348",
+     "document_sha256": "165612749543830b3c7be82f46bfc28a05ae51786805199a8d1bc6b5f14a6ef1",
+     "page": 1,
+     "line": 18,
+     "raw_text": "विषय: बोनस शेयर तथा नगद लाभांश सम्बन्धमा ।",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue",
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[46]/date",
+     "context": "2026-09-09",
+     "resolved_path": "/resolutions[46]/date",
+     "capture_id": "ca-165612749543830b",
+     "symbol": "CZBIL",
+     "security_id": "348",
+     "document_sha256": "165612749543830b3c7be82f46bfc28a05ae51786805199a8d1bc6b5f14a6ef1",
+     "page": 1,
+     "line": 23,
+     "raw_text": "प्रतिशतले हुने रु. ५८,९२,८३,६१७.३४ बोनस शेयर र कर प्रयोजनार्थ 0.30 प्रतिशतले हुने रु. ३१०१४.९२७.२३ नगद",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[46]/date",
+     "context": "2026-09-09",
+     "resolved_path": "/resolutions[46]/date",
+     "capture_id": "ca-165612749543830b",
+     "symbol": "CZBIL",
+     "security_id": "348",
+     "document_sha256": "165612749543830b3c7be82f46bfc28a05ae51786805199a8d1bc6b5f14a6ef1",
+     "page": 1,
+     "line": 24,
+     "raw_text": "लाभांश दिने प्रस्ताव गरिएको व्यहोरा अनुरोध गर्दछु । साथै, उपरोक्त प्रस्तावित लाभांश नेपाल राष्ट बैंक र यस बैंकको",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-09-14",
+   "bs_normalized": "2026-09-14",
+   "ad_if_bs": "1969-12-29",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[60]/date",
+     "context": "2026-09-14"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[62]/date",
+     "context": "2026-09-14",
+     "resolved_path": "/resolutions[62]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 16,
+     "raw_text": "एघार हजार पौच सय बीस मात्र) लाभांश मध्ये तपसिल बमोजिमको बोनस शेयर तथा नगद लाभांश",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue",
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[62]/date",
+     "context": "2026-09-14",
+     "resolved_path": "/resolutions[62]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 17,
+     "raw_text": "(लाभांशको कर प्रयोजनको लागि समेत) वितरण गर्ने निर्णय गरिएको व्यहोरा तहाँको जानकारीको",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[62]/date",
+     "context": "2026-09-14",
+     "resolved_path": "/resolutions[62]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 21,
+     "raw_text": "१.बोनस शैयर:- चुक्ता पूँजीको ५% ले हुन आउने रु ५,६३,४५४५,७६०/-(अक्षरुपी पाच करोड त्रिसठी",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-09-15",
+   "bs_normalized": "2026-09-15",
+   "ad_if_bs": "1969-12-30",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[72]/date",
+     "context": "2026-09-15"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[73]/date",
+     "context": "2026-09-15",
+     "resolved_path": "/resolutions[73]/date",
+     "capture_id": "ca-165612749543830b",
+     "symbol": "CZBIL",
+     "security_id": "348",
+     "document_sha256": "165612749543830b3c7be82f46bfc28a05ae51786805199a8d1bc6b5f14a6ef1",
+     "page": 1,
+     "line": 18,
+     "raw_text": "विषय: बोनस शेयर तथा नगद लाभांश सम्बन्धमा ।",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue",
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[73]/date",
+     "context": "2026-09-15",
+     "resolved_path": "/resolutions[73]/date",
+     "capture_id": "ca-165612749543830b",
+     "symbol": "CZBIL",
+     "security_id": "348",
+     "document_sha256": "165612749543830b3c7be82f46bfc28a05ae51786805199a8d1bc6b5f14a6ef1",
+     "page": 1,
+     "line": 23,
+     "raw_text": "प्रतिशतले हुने रु. ५८,९२,८३,६१७.३४ बोनस शेयर र कर प्रयोजनार्थ 0.30 प्रतिशतले हुने रु. ३१०१४.९२७.२३ नगद",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[73]/date",
+     "context": "2026-09-15",
+     "resolved_path": "/resolutions[73]/date",
+     "capture_id": "ca-165612749543830b",
+     "symbol": "CZBIL",
+     "security_id": "348",
+     "document_sha256": "165612749543830b3c7be82f46bfc28a05ae51786805199a8d1bc6b5f14a6ef1",
+     "page": 1,
+     "line": 24,
+     "raw_text": "लाभांश दिने प्रस्ताव गरिएको व्यहोरा अनुरोध गर्दछु । साथै, उपरोक्त प्रस्तावित लाभांश नेपाल राष्ट बैंक र यस बैंकको",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-09-16",
+   "bs_normalized": "2026-09-16",
+   "ad_if_bs": "1969-12-31",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[88]/date",
+     "context": "2026-09-16"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[89]/date",
+     "context": "2026-09-16",
+     "resolved_path": "/resolutions[89]/date",
+     "capture_id": "ca-12c459119cd7715f",
+     "symbol": "GBIME",
+     "security_id": "341",
+     "document_sha256": "12c459119cd7715fff1223fb8d23d69e8aaaace946c9a83607c0574dd15a8251",
+     "page": 1,
+     "line": 18,
+     "raw_text": "प्रतिशत लाभांस (बोनस शेयर १० प्रतिशत र नगद लाभांश ३.४ प्रतिशत) वितरण",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue",
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[89]/date",
+     "context": "2026-09-16",
+     "resolved_path": "/resolutions[89]/date",
+     "capture_id": "ca-857eea33f5fce5c5",
+     "symbol": "GBIME",
+     "security_id": "341",
+     "document_sha256": "857eea33f5fce5c545888d2dfc42890d6f768f17d9adae641d0a2f4e1374821a",
+     "page": 1,
+     "line": 15,
+     "raw_text": "शेयरधनीहरुलाई चुक्ता पुँजीको १० प्रतिशत लाभांश ।सोमध्ये ६ प्रतिशत नगद र ४ प्रतिशत बोनस",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue",
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[89]/date",
+     "context": "2026-09-16",
+     "resolved_path": "/resolutions[89]/date",
+     "capture_id": "ca-8c833ba5a3bf4b5d",
+     "symbol": "GBIME",
+     "security_id": "341",
+     "document_sha256": "8c833ba5a3bf4b5d29ddf7078722546cdb087df5b2e36577e863e3043a334006",
+     "page": 1,
+     "line": 19,
+     "raw_text": "लाभांश छ प्रतिशत) वितरण गर्नको लागि नेपाल राष्ट्र बैंकको स्वीकृति लिई आगामि १७औं वार्षिक",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[90]/date",
+     "context": "2026-09-16",
+     "resolved_path": "/resolutions[90]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 16,
+     "raw_text": "एघार हजार पौच सय बीस मात्र) लाभांश मध्ये तपसिल बमोजिमको बोनस शेयर तथा नगद लाभांश",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue",
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[90]/date",
+     "context": "2026-09-16",
+     "resolved_path": "/resolutions[90]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 17,
+     "raw_text": "(लाभांशको कर प्रयोजनको लागि समेत) वितरण गर्ने निर्णय गरिएको व्यहोरा तहाँको जानकारीको",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[90]/date",
+     "context": "2026-09-16",
+     "resolved_path": "/resolutions[90]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 21,
+     "raw_text": "१.बोनस शैयर:- चुक्ता पूँजीको ५% ले हुन आउने रु ५,६३,४५४५,७६०/-(अक्षरुपी पाच करोड त्रिसठी",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-09-22",
+   "bs_normalized": "2026-09-22",
+   "ad_if_bs": "1970-01-06",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[104]/date",
+     "context": "2026-09-22"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[106]/date",
+     "context": "2026-09-22",
+     "resolved_path": "/resolutions[106]/date",
+     "capture_id": "ca-165612749543830b",
+     "symbol": "CZBIL",
+     "security_id": "348",
+     "document_sha256": "165612749543830b3c7be82f46bfc28a05ae51786805199a8d1bc6b5f14a6ef1",
+     "page": 1,
+     "line": 18,
+     "raw_text": "विषय: बोनस शेयर तथा नगद लाभांश सम्बन्धमा ।",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue",
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[106]/date",
+     "context": "2026-09-22",
+     "resolved_path": "/resolutions[106]/date",
+     "capture_id": "ca-165612749543830b",
+     "symbol": "CZBIL",
+     "security_id": "348",
+     "document_sha256": "165612749543830b3c7be82f46bfc28a05ae51786805199a8d1bc6b5f14a6ef1",
+     "page": 1,
+     "line": 23,
+     "raw_text": "प्रतिशतले हुने रु. ५८,९२,८३,६१७.३४ बोनस शेयर र कर प्रयोजनार्थ 0.30 प्रतिशतले हुने रु. ३१०१४.९२७.२३ नगद",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[106]/date",
+     "context": "2026-09-22",
+     "resolved_path": "/resolutions[106]/date",
+     "capture_id": "ca-165612749543830b",
+     "symbol": "CZBIL",
+     "security_id": "348",
+     "document_sha256": "165612749543830b3c7be82f46bfc28a05ae51786805199a8d1bc6b5f14a6ef1",
+     "page": 1,
+     "line": 24,
+     "raw_text": "लाभांश दिने प्रस्ताव गरिएको व्यहोरा अनुरोध गर्दछु । साथै, उपरोक्त प्रस्तावित लाभांश नेपाल राष्ट बैंक र यस बैंकको",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-09-23",
+   "bs_normalized": "2026-09-23",
+   "ad_if_bs": "1970-01-07",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[121]/date",
+     "context": "2026-09-23"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[123]/date",
+     "context": "2026-09-23",
+     "resolved_path": "/resolutions[123]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 16,
+     "raw_text": "एघार हजार पौच सय बीस मात्र) लाभांश मध्ये तपसिल बमोजिमको बोनस शेयर तथा नगद लाभांश",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue",
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[123]/date",
+     "context": "2026-09-23",
+     "resolved_path": "/resolutions[123]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 17,
+     "raw_text": "(लाभांशको कर प्रयोजनको लागि समेत) वितरण गर्ने निर्णय गरिएको व्यहोरा तहाँको जानकारीको",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[123]/date",
+     "context": "2026-09-23",
+     "resolved_path": "/resolutions[123]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 21,
+     "raw_text": "१.बोनस शैयर:- चुक्ता पूँजीको ५% ले हुन आउने रु ५,६३,४५४५,७६०/-(अक्षरुपी पाच करोड त्रिसठी",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-09-24",
+   "bs_normalized": "2026-09-24",
+   "ad_if_bs": "1970-01-08",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[137]/date",
+     "context": "2026-09-24"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[138]/date",
+     "context": "2026-09-24",
+     "resolved_path": "/resolutions[138]/date",
+     "capture_id": "ca-165612749543830b",
+     "symbol": "CZBIL",
+     "security_id": "348",
+     "document_sha256": "165612749543830b3c7be82f46bfc28a05ae51786805199a8d1bc6b5f14a6ef1",
+     "page": 1,
+     "line": 18,
+     "raw_text": "विषय: बोनस शेयर तथा नगद लाभांश सम्बन्धमा ।",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue",
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[138]/date",
+     "context": "2026-09-24",
+     "resolved_path": "/resolutions[138]/date",
+     "capture_id": "ca-165612749543830b",
+     "symbol": "CZBIL",
+     "security_id": "348",
+     "document_sha256": "165612749543830b3c7be82f46bfc28a05ae51786805199a8d1bc6b5f14a6ef1",
+     "page": 1,
+     "line": 23,
+     "raw_text": "प्रतिशतले हुने रु. ५८,९२,८३,६१७.३४ बोनस शेयर र कर प्रयोजनार्थ 0.30 प्रतिशतले हुने रु. ३१०१४.९२७.२३ नगद",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[138]/date",
+     "context": "2026-09-24",
+     "resolved_path": "/resolutions[138]/date",
+     "capture_id": "ca-165612749543830b",
+     "symbol": "CZBIL",
+     "security_id": "348",
+     "document_sha256": "165612749543830b3c7be82f46bfc28a05ae51786805199a8d1bc6b5f14a6ef1",
+     "page": 1,
+     "line": 24,
+     "raw_text": "लाभांश दिने प्रस्ताव गरिएको व्यहोरा अनुरोध गर्दछु । साथै, उपरोक्त प्रस्तावित लाभांश नेपाल राष्ट बैंक र यस बैंकको",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[139]/date",
+     "context": "2026-09-24",
+     "resolved_path": "/resolutions[139]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 16,
+     "raw_text": "एघार हजार पौच सय बीस मात्र) लाभांश मध्ये तपसिल बमोजिमको बोनस शेयर तथा नगद लाभांश",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue",
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[139]/date",
+     "context": "2026-09-24",
+     "resolved_path": "/resolutions[139]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 17,
+     "raw_text": "(लाभांशको कर प्रयोजनको लागि समेत) वितरण गर्ने निर्णय गरिएको व्यहोरा तहाँको जानकारीको",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[139]/date",
+     "context": "2026-09-24",
+     "resolved_path": "/resolutions[139]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 21,
+     "raw_text": "१.बोनस शैयर:- चुक्ता पूँजीको ५% ले हुन आउने रु ५,६३,४५४५,७६०/-(अक्षरुपी पाच करोड त्रिसठी",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-09-28",
+   "bs_normalized": "2026-09-28",
+   "ad_if_bs": "1970-01-12",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[146]/date",
+     "context": "2026-09-28"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[147]/date",
+     "context": "2026-09-28",
+     "resolved_path": "/resolutions[147]/date",
+     "capture_id": "ca-165612749543830b",
+     "symbol": "CZBIL",
+     "security_id": "348",
+     "document_sha256": "165612749543830b3c7be82f46bfc28a05ae51786805199a8d1bc6b5f14a6ef1",
+     "page": 1,
+     "line": 18,
+     "raw_text": "विषय: बोनस शेयर तथा नगद लाभांश सम्बन्धमा ।",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue",
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[147]/date",
+     "context": "2026-09-28",
+     "resolved_path": "/resolutions[147]/date",
+     "capture_id": "ca-165612749543830b",
+     "symbol": "CZBIL",
+     "security_id": "348",
+     "document_sha256": "165612749543830b3c7be82f46bfc28a05ae51786805199a8d1bc6b5f14a6ef1",
+     "page": 1,
+     "line": 23,
+     "raw_text": "प्रतिशतले हुने रु. ५८,९२,८३,६१७.३४ बोनस शेयर र कर प्रयोजनार्थ 0.30 प्रतिशतले हुने रु. ३१०१४.९२७.२३ नगद",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[147]/date",
+     "context": "2026-09-28",
+     "resolved_path": "/resolutions[147]/date",
+     "capture_id": "ca-165612749543830b",
+     "symbol": "CZBIL",
+     "security_id": "348",
+     "document_sha256": "165612749543830b3c7be82f46bfc28a05ae51786805199a8d1bc6b5f14a6ef1",
+     "page": 1,
+     "line": 24,
+     "raw_text": "लाभांश दिने प्रस्ताव गरिएको व्यहोरा अनुरोध गर्दछु । साथै, उपरोक्त प्रस्तावित लाभांश नेपाल राष्ट बैंक र यस बैंकको",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[148]/date",
+     "context": "2026-09-28",
+     "resolved_path": "/resolutions[148]/date",
+     "capture_id": "ca-0f50cf58cddaff30",
+     "symbol": "GILB",
+     "security_id": "705",
+     "document_sha256": "0f50cf58cddaff3062855bde9b0c5cbf13ab9bf5c44c11475750e810f8ba7a6a",
+     "page": 1,
+     "line": 13,
+     "raw_text": "बिषय : लाभांश प्रस्ताव गरिएको जानकारी सम्बन्धमा ।",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[148]/date",
+     "context": "2026-09-28",
+     "resolved_path": "/resolutions[148]/date",
+     "capture_id": "ca-0f50cf58cddaff30",
+     "symbol": "GILB",
+     "security_id": "705",
+     "document_sha256": "0f50cf58cddaff3062855bde9b0c5cbf13ab9bf5c44c11475750e810f8ba7a6a",
+     "page": 1,
+     "line": 18,
+     "raw_text": "मसान्तसम्मको कुल चुक्ता पूँजी रु.६१,८९,००,०४५/- को तपशिल बमोजिमको लाभांश नेपाल राष्ट्र बैंकको स्वीकृति",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[148]/date",
+     "context": "2026-09-28",
+     "resolved_path": "/resolutions[148]/date",
+     "capture_id": "ca-0f50cf58cddaff30",
+     "symbol": "GILB",
+     "security_id": "705",
+     "document_sha256": "0f50cf58cddaff3062855bde9b0c5cbf13ab9bf5c44c11475750e810f8ba7a6a",
+     "page": 1,
+     "line": 24,
+     "raw_text": "नगद लाभांश : 0.34 प्रतिशतले हुने नगद लाभांश (कर प्रयोजनका लागि मात्र) रु.१५,४७,२५०११ (अक्षरेपि पन्ध्र लाख",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-09-29",
+   "bs_normalized": "2026-09-29",
+   "ad_if_bs": "1970-01-13",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[161]/date",
+     "context": "2026-09-29"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[163]/date",
+     "context": "2026-09-29",
+     "resolved_path": "/resolutions[163]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 16,
+     "raw_text": "एघार हजार पौच सय बीस मात्र) लाभांश मध्ये तपसिल बमोजिमको बोनस शेयर तथा नगद लाभांश",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue",
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[163]/date",
+     "context": "2026-09-29",
+     "resolved_path": "/resolutions[163]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 17,
+     "raw_text": "(लाभांशको कर प्रयोजनको लागि समेत) वितरण गर्ने निर्णय गरिएको व्यहोरा तहाँको जानकारीको",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[163]/date",
+     "context": "2026-09-29",
+     "resolved_path": "/resolutions[163]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 21,
+     "raw_text": "१.बोनस शैयर:- चुक्ता पूँजीको ५% ले हुन आउने रु ५,६३,४५४५,७६०/-(अक्षरुपी पाच करोड त्रिसठी",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-09-30",
+   "bs_normalized": "2026-09-30",
+   "ad_if_bs": null,
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[178]/date",
+     "context": "2026-09-30"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[179]/date",
+     "context": "2026-09-30",
+     "resolved_path": "/resolutions[179]/date",
+     "capture_id": "ca-12c459119cd7715f",
+     "symbol": "GBIME",
+     "security_id": "341",
+     "document_sha256": "12c459119cd7715fff1223fb8d23d69e8aaaace946c9a83607c0574dd15a8251",
+     "page": 1,
+     "line": 18,
+     "raw_text": "प्रतिशत लाभांस (बोनस शेयर १० प्रतिशत र नगद लाभांश ३.४ प्रतिशत) वितरण",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue",
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[179]/date",
+     "context": "2026-09-30",
+     "resolved_path": "/resolutions[179]/date",
+     "capture_id": "ca-857eea33f5fce5c5",
+     "symbol": "GBIME",
+     "security_id": "341",
+     "document_sha256": "857eea33f5fce5c545888d2dfc42890d6f768f17d9adae641d0a2f4e1374821a",
+     "page": 1,
+     "line": 15,
+     "raw_text": "शेयरधनीहरुलाई चुक्ता पुँजीको १० प्रतिशत लाभांश ।सोमध्ये ६ प्रतिशत नगद र ४ प्रतिशत बोनस",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue",
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[179]/date",
+     "context": "2026-09-30",
+     "resolved_path": "/resolutions[179]/date",
+     "capture_id": "ca-8c833ba5a3bf4b5d",
+     "symbol": "GBIME",
+     "security_id": "341",
+     "document_sha256": "8c833ba5a3bf4b5d29ddf7078722546cdb087df5b2e36577e863e3043a334006",
+     "page": 1,
+     "line": 19,
+     "raw_text": "लाभांश छ प्रतिशत) वितरण गर्नको लागि नेपाल राष्ट्र बैंकको स्वीकृति लिई आगामि १७औं वार्षिक",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-10-01",
+   "bs_normalized": "2026-10-01",
+   "ad_if_bs": "1970-01-14",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[193]/date",
+     "context": "2026-10-01"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[194]/date",
+     "context": "2026-10-01",
+     "resolved_path": "/resolutions[194]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 16,
+     "raw_text": "एघार हजार पौच सय बीस मात्र) लाभांश मध्ये तपसिल बमोजिमको बोनस शेयर तथा नगद लाभांश",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue",
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[194]/date",
+     "context": "2026-10-01",
+     "resolved_path": "/resolutions[194]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 17,
+     "raw_text": "(लाभांशको कर प्रयोजनको लागि समेत) वितरण गर्ने निर्णय गरिएको व्यहोरा तहाँको जानकारीको",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[194]/date",
+     "context": "2026-10-01",
+     "resolved_path": "/resolutions[194]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 21,
+     "raw_text": "१.बोनस शैयर:- चुक्ता पूँजीको ५% ले हुन आउने रु ५,६३,४५४५,७६०/-(अक्षरुपी पाच करोड त्रिसठी",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[195]/date",
+     "context": "2026-10-01",
+     "resolved_path": "/resolutions[195]/date",
+     "capture_id": "ca-402a4179bb6f47e6",
+     "symbol": "KBL",
+     "security_id": "142",
+     "document_sha256": "402a4179bb6f47e6a71f3150fa6d0a0a9cf6edf2b272acf55b9a44e29ea4e28c",
+     "page": 1,
+     "line": 12,
+     "raw_text": "विषय : लाभांश वितरणको प्रस्ताव सम्बन्धमा ।",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[195]/date",
+     "context": "2026-10-01",
+     "resolved_path": "/resolutions[195]/date",
+     "capture_id": "ca-402a4179bb6f47e6",
+     "symbol": "KBL",
+     "security_id": "142",
+     "document_sha256": "402a4179bb6f47e6a71f3150fa6d0a0a9cf6edf2b272acf55b9a44e29ea4e28c",
+     "page": 1,
+     "line": 19,
+     "raw_text": "पूँजीको २.१०५३% (दुई दशमलव एक शुन्य पाँच तीन प्रतिशत) नगद लाभांश (लाभांश कर सहित)",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[195]/date",
+     "context": "2026-10-01",
+     "resolved_path": "/resolutions[195]/date",
+     "capture_id": "ca-402a4179bb6f47e6",
+     "symbol": "KBL",
+     "security_id": "142",
+     "document_sha256": "402a4179bb6f47e6a71f3150fa6d0a0a9cf6edf2b272acf55b9a44e29ea4e28c",
+     "page": 1,
+     "line": 26,
+     "raw_text": "नगद लाभांश प्रतिशत : २.१०५३% (दुई दशमलव एक शुन्य पाँच तीन प्रतिशत) नगद लाभांश (लाभांश",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-10-02",
+   "bs_normalized": "2026-10-02",
+   "ad_if_bs": "1970-01-15",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[207]/date",
+     "context": "2026-10-02"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[209]/date",
+     "context": "2026-10-02",
+     "resolved_path": "/resolutions[209]/date",
+     "capture_id": "ca-0f50cf58cddaff30",
+     "symbol": "GILB",
+     "security_id": "705",
+     "document_sha256": "0f50cf58cddaff3062855bde9b0c5cbf13ab9bf5c44c11475750e810f8ba7a6a",
+     "page": 1,
+     "line": 13,
+     "raw_text": "बिषय : लाभांश प्रस्ताव गरिएको जानकारी सम्बन्धमा ।",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[209]/date",
+     "context": "2026-10-02",
+     "resolved_path": "/resolutions[209]/date",
+     "capture_id": "ca-0f50cf58cddaff30",
+     "symbol": "GILB",
+     "security_id": "705",
+     "document_sha256": "0f50cf58cddaff3062855bde9b0c5cbf13ab9bf5c44c11475750e810f8ba7a6a",
+     "page": 1,
+     "line": 18,
+     "raw_text": "मसान्तसम्मको कुल चुक्ता पूँजी रु.६१,८९,००,०४५/- को तपशिल बमोजिमको लाभांश नेपाल राष्ट्र बैंकको स्वीकृति",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[209]/date",
+     "context": "2026-10-02",
+     "resolved_path": "/resolutions[209]/date",
+     "capture_id": "ca-0f50cf58cddaff30",
+     "symbol": "GILB",
+     "security_id": "705",
+     "document_sha256": "0f50cf58cddaff3062855bde9b0c5cbf13ab9bf5c44c11475750e810f8ba7a6a",
+     "page": 1,
+     "line": 24,
+     "raw_text": "नगद लाभांश : 0.34 प्रतिशतले हुने नगद लाभांश (कर प्रयोजनका लागि मात्र) रु.१५,४७,२५०११ (अक्षरेपि पन्ध्र लाख",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-10-05",
+   "bs_normalized": "2026-10-05",
+   "ad_if_bs": "1970-01-18",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[223]/date",
+     "context": "2026-10-05"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[224]/date",
+     "context": "2026-10-05",
+     "resolved_path": "/resolutions[224]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 16,
+     "raw_text": "एघार हजार पौच सय बीस मात्र) लाभांश मध्ये तपसिल बमोजिमको बोनस शेयर तथा नगद लाभांश",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue",
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[224]/date",
+     "context": "2026-10-05",
+     "resolved_path": "/resolutions[224]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 17,
+     "raw_text": "(लाभांशको कर प्रयोजनको लागि समेत) वितरण गर्ने निर्णय गरिएको व्यहोरा तहाँको जानकारीको",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[224]/date",
+     "context": "2026-10-05",
+     "resolved_path": "/resolutions[224]/date",
+     "capture_id": "ca-48d9a79244134fe3",
+     "symbol": "ICFC",
+     "security_id": "273",
+     "document_sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279",
+     "page": 1,
+     "line": 21,
+     "raw_text": "१.बोनस शैयर:- चुक्ता पूँजीको ५% ले हुन आउने रु ५,६३,४५४५,७६०/-(अक्षरुपी पाच करोड त्रिसठी",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[225]/date",
+     "context": "2026-10-05",
+     "resolved_path": "/resolutions[225]/date",
+     "capture_id": "ca-402a4179bb6f47e6",
+     "symbol": "KBL",
+     "security_id": "142",
+     "document_sha256": "402a4179bb6f47e6a71f3150fa6d0a0a9cf6edf2b272acf55b9a44e29ea4e28c",
+     "page": 1,
+     "line": 12,
+     "raw_text": "विषय : लाभांश वितरणको प्रस्ताव सम्बन्धमा ।",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[225]/date",
+     "context": "2026-10-05",
+     "resolved_path": "/resolutions[225]/date",
+     "capture_id": "ca-402a4179bb6f47e6",
+     "symbol": "KBL",
+     "security_id": "142",
+     "document_sha256": "402a4179bb6f47e6a71f3150fa6d0a0a9cf6edf2b272acf55b9a44e29ea4e28c",
+     "page": 1,
+     "line": 19,
+     "raw_text": "पूँजीको २.१०५३% (दुई दशमलव एक शुन्य पाँच तीन प्रतिशत) नगद लाभांश (लाभांश कर सहित)",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[225]/date",
+     "context": "2026-10-05",
+     "resolved_path": "/resolutions[225]/date",
+     "capture_id": "ca-402a4179bb6f47e6",
+     "symbol": "KBL",
+     "security_id": "142",
+     "document_sha256": "402a4179bb6f47e6a71f3150fa6d0a0a9cf6edf2b272acf55b9a44e29ea4e28c",
+     "page": 1,
+     "line": 26,
+     "raw_text": "नगद लाभांश प्रतिशत : २.१०५३% (दुई दशमलव एक शुन्य पाँच तीन प्रतिशत) नगद लाभांश (लाभांश",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-10-06",
+   "bs_normalized": "2026-10-06",
+   "ad_if_bs": "1970-01-19",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[237]/date",
+     "context": "2026-10-06"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-10-12",
+   "bs_normalized": "2026-10-12",
+   "ad_if_bs": "1970-01-25",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[257]/date",
+     "context": "2026-10-12"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-10-13",
+   "bs_normalized": "2026-10-13",
+   "ad_if_bs": "1970-01-26",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[274]/date",
+     "context": "2026-10-13"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-10-14",
+   "bs_normalized": "2026-10-14",
+   "ad_if_bs": "1970-01-27",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[287]/date",
+     "context": "2026-10-14"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-10-15",
+   "bs_normalized": "2026-10-15",
+   "ad_if_bs": "1970-01-28",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[299]/date",
+     "context": "2026-10-15"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-10-16",
+   "bs_normalized": "2026-10-16",
+   "ad_if_bs": "1970-01-29",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[316]/date",
+     "context": "2026-10-16"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[318]/date",
+     "context": "2026-10-16",
+     "resolved_path": "/resolutions[318]/date",
+     "capture_id": "ca-165612749543830b",
+     "symbol": "CZBIL",
+     "security_id": "348",
+     "document_sha256": "165612749543830b3c7be82f46bfc28a05ae51786805199a8d1bc6b5f14a6ef1",
+     "page": 1,
+     "line": 18,
+     "raw_text": "विषय: बोनस शेयर तथा नगद लाभांश सम्बन्धमा ।",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue",
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[318]/date",
+     "context": "2026-10-16",
+     "resolved_path": "/resolutions[318]/date",
+     "capture_id": "ca-165612749543830b",
+     "symbol": "CZBIL",
+     "security_id": "348",
+     "document_sha256": "165612749543830b3c7be82f46bfc28a05ae51786805199a8d1bc6b5f14a6ef1",
+     "page": 1,
+     "line": 23,
+     "raw_text": "प्रतिशतले हुने रु. ५८,९२,८३,६१७.३४ बोनस शेयर र कर प्रयोजनार्थ 0.30 प्रतिशतले हुने रु. ३१०१४.९२७.२३ नगद",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[318]/date",
+     "context": "2026-10-16",
+     "resolved_path": "/resolutions[318]/date",
+     "capture_id": "ca-165612749543830b",
+     "symbol": "CZBIL",
+     "security_id": "348",
+     "document_sha256": "165612749543830b3c7be82f46bfc28a05ae51786805199a8d1bc6b5f14a6ef1",
+     "page": 1,
+     "line": 24,
+     "raw_text": "लाभांश दिने प्रस्ताव गरिएको व्यहोरा अनुरोध गर्दछु । साथै, उपरोक्त प्रस्तावित लाभांश नेपाल राष्ट बैंक र यस बैंकको",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-10-26",
+   "bs_normalized": "2026-10-26",
+   "ad_if_bs": "1970-02-08",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[336]/date",
+     "context": "2026-10-26",
+     "resolved_path": "/resolutions[336]/date",
+     "capture_id": "ca-0084071e6a7ecb94",
+     "symbol": "ACLBSL",
+     "security_id": "2790",
+     "document_sha256": "0084071e6a7ecb946905abdd5e992b0fa327c0ec8f7df674ca52ff2d2e23daeb",
+     "page": 1,
+     "line": 19,
+     "raw_text": "साथै सोहि बैठकको निर्णय अनुसार संस्थाले आ.व.२०७९/०८० मा कुनै पनि लाभांश वितरण नगर्ने",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[336]/date",
+     "context": "2026-10-26",
+     "resolved_path": "/resolutions[336]/date",
+     "capture_id": "ca-01a84108206cbdfe",
+     "symbol": "ACLBSL",
+     "security_id": "2790",
+     "document_sha256": "01a84108206cbdfe14e0ca25730ee56a03cb8d056e7d8c3e1a9b8d26cb02bc8e",
+     "page": 1,
+     "line": 20,
+     "raw_text": "साथै सोहि बैठकको निर्णक अनुसार संस्थाले आ.व.२०६२/०८३ मा कुनै पनि लाभांश वितरण नगर्ने",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[336]/date",
+     "context": "2026-10-26",
+     "resolved_path": "/resolutions[336]/date",
+     "capture_id": "ca-7a450f213af4134c",
+     "symbol": "ACLBSL",
+     "security_id": "2790",
+     "document_sha256": "7a450f213af4134ca0e08ce56765555fa443f4b947b1442e640adbf88bed9a0a",
+     "page": 1,
+     "line": 18,
+     "raw_text": "साथै सोहि बैठकको निर्णय अनुसार संस्थाले आ.व.२०६०/०८१ मा कुनै पनि लाभांश वितरण नगर्ने",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-10-27",
+   "bs_normalized": "2026-10-27",
+   "ad_if_bs": "1970-02-09",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[349]/date",
+     "context": "2026-10-27"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-10-28",
+   "bs_normalized": "2026-10-28",
+   "ad_if_bs": "1970-02-10",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[361]/date",
+     "context": "2026-10-28",
+     "resolved_path": "/resolutions[361]/date",
+     "capture_id": "ca-0084071e6a7ecb94",
+     "symbol": "ACLBSL",
+     "security_id": "2790",
+     "document_sha256": "0084071e6a7ecb946905abdd5e992b0fa327c0ec8f7df674ca52ff2d2e23daeb",
+     "page": 1,
+     "line": 19,
+     "raw_text": "साथै सोहि बैठकको निर्णय अनुसार संस्थाले आ.व.२०७९/०८० मा कुनै पनि लाभांश वितरण नगर्ने",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[361]/date",
+     "context": "2026-10-28",
+     "resolved_path": "/resolutions[361]/date",
+     "capture_id": "ca-01a84108206cbdfe",
+     "symbol": "ACLBSL",
+     "security_id": "2790",
+     "document_sha256": "01a84108206cbdfe14e0ca25730ee56a03cb8d056e7d8c3e1a9b8d26cb02bc8e",
+     "page": 1,
+     "line": 20,
+     "raw_text": "साथै सोहि बैठकको निर्णक अनुसार संस्थाले आ.व.२०६२/०८३ मा कुनै पनि लाभांश वितरण नगर्ने",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[361]/date",
+     "context": "2026-10-28",
+     "resolved_path": "/resolutions[361]/date",
+     "capture_id": "ca-7a450f213af4134c",
+     "symbol": "ACLBSL",
+     "security_id": "2790",
+     "document_sha256": "7a450f213af4134ca0e08ce56765555fa443f4b947b1442e640adbf88bed9a0a",
+     "page": 1,
+     "line": 18,
+     "raw_text": "साथै सोहि बैठकको निर्णय अनुसार संस्थाले आ.व.२०६०/०८१ मा कुनै पनि लाभांश वितरण नगर्ने",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-10-29",
+   "bs_normalized": "2026-10-29",
+   "ad_if_bs": "1970-02-11",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[375]/date",
+     "context": "2026-10-29"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-10-30",
+   "bs_normalized": "2026-10-30",
+   "ad_if_bs": null,
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[386]/date",
+     "context": "2026-10-30",
+     "resolved_path": "/resolutions[386]/date",
+     "capture_id": "ca-0084071e6a7ecb94",
+     "symbol": "ACLBSL",
+     "security_id": "2790",
+     "document_sha256": "0084071e6a7ecb946905abdd5e992b0fa327c0ec8f7df674ca52ff2d2e23daeb",
+     "page": 1,
+     "line": 19,
+     "raw_text": "साथै सोहि बैठकको निर्णय अनुसार संस्थाले आ.व.२०७९/०८० मा कुनै पनि लाभांश वितरण नगर्ने",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[386]/date",
+     "context": "2026-10-30",
+     "resolved_path": "/resolutions[386]/date",
+     "capture_id": "ca-01a84108206cbdfe",
+     "symbol": "ACLBSL",
+     "security_id": "2790",
+     "document_sha256": "01a84108206cbdfe14e0ca25730ee56a03cb8d056e7d8c3e1a9b8d26cb02bc8e",
+     "page": 1,
+     "line": 20,
+     "raw_text": "साथै सोहि बैठकको निर्णक अनुसार संस्थाले आ.व.२०६२/०८३ मा कुनै पनि लाभांश वितरण नगर्ने",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[386]/date",
+     "context": "2026-10-30",
+     "resolved_path": "/resolutions[386]/date",
+     "capture_id": "ca-7a450f213af4134c",
+     "symbol": "ACLBSL",
+     "security_id": "2790",
+     "document_sha256": "7a450f213af4134ca0e08ce56765555fa443f4b947b1442e640adbf88bed9a0a",
+     "page": 1,
+     "line": 18,
+     "raw_text": "साथै सोहि बैठकको निर्णय अनुसार संस्थाले आ.व.२०६०/०८१ मा कुनै पनि लाभांश वितरण नगर्ने",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-11-02",
+   "bs_normalized": "2026-11-02",
+   "ad_if_bs": "1970-02-13",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[398]/date",
+     "context": "2026-11-02",
+     "resolved_path": "/resolutions[398]/date",
+     "capture_id": "ca-0084071e6a7ecb94",
+     "symbol": "ACLBSL",
+     "security_id": "2790",
+     "document_sha256": "0084071e6a7ecb946905abdd5e992b0fa327c0ec8f7df674ca52ff2d2e23daeb",
+     "page": 1,
+     "line": 19,
+     "raw_text": "साथै सोहि बैठकको निर्णय अनुसार संस्थाले आ.व.२०७९/०८० मा कुनै पनि लाभांश वितरण नगर्ने",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[398]/date",
+     "context": "2026-11-02",
+     "resolved_path": "/resolutions[398]/date",
+     "capture_id": "ca-01a84108206cbdfe",
+     "symbol": "ACLBSL",
+     "security_id": "2790",
+     "document_sha256": "01a84108206cbdfe14e0ca25730ee56a03cb8d056e7d8c3e1a9b8d26cb02bc8e",
+     "page": 1,
+     "line": 20,
+     "raw_text": "साथै सोहि बैठकको निर्णक अनुसार संस्थाले आ.व.२०६२/०८३ मा कुनै पनि लाभांश वितरण नगर्ने",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[398]/date",
+     "context": "2026-11-02",
+     "resolved_path": "/resolutions[398]/date",
+     "capture_id": "ca-7a450f213af4134c",
+     "symbol": "ACLBSL",
+     "security_id": "2790",
+     "document_sha256": "7a450f213af4134ca0e08ce56765555fa443f4b947b1442e640adbf88bed9a0a",
+     "page": 1,
+     "line": 18,
+     "raw_text": "साथै सोहि बैठकको निर्णय अनुसार संस्थाले आ.व.२०६०/०८१ मा कुनै पनि लाभांश वितरण नगर्ने",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-11-03",
+   "bs_normalized": "2026-11-03",
+   "ad_if_bs": "1970-02-14",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[413]/date",
+     "context": "2026-11-03",
+     "resolved_path": "/resolutions[413]/date",
+     "capture_id": "ca-0084071e6a7ecb94",
+     "symbol": "ACLBSL",
+     "security_id": "2790",
+     "document_sha256": "0084071e6a7ecb946905abdd5e992b0fa327c0ec8f7df674ca52ff2d2e23daeb",
+     "page": 1,
+     "line": 19,
+     "raw_text": "साथै सोहि बैठकको निर्णय अनुसार संस्थाले आ.व.२०७९/०८० मा कुनै पनि लाभांश वितरण नगर्ने",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[413]/date",
+     "context": "2026-11-03",
+     "resolved_path": "/resolutions[413]/date",
+     "capture_id": "ca-01a84108206cbdfe",
+     "symbol": "ACLBSL",
+     "security_id": "2790",
+     "document_sha256": "01a84108206cbdfe14e0ca25730ee56a03cb8d056e7d8c3e1a9b8d26cb02bc8e",
+     "page": 1,
+     "line": 20,
+     "raw_text": "साथै सोहि बैठकको निर्णक अनुसार संस्थाले आ.व.२०६२/०८३ मा कुनै पनि लाभांश वितरण नगर्ने",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[413]/date",
+     "context": "2026-11-03",
+     "resolved_path": "/resolutions[413]/date",
+     "capture_id": "ca-7a450f213af4134c",
+     "symbol": "ACLBSL",
+     "security_id": "2790",
+     "document_sha256": "7a450f213af4134ca0e08ce56765555fa443f4b947b1442e640adbf88bed9a0a",
+     "page": 1,
+     "line": 18,
+     "raw_text": "साथै सोहि बैठकको निर्णय अनुसार संस्थाले आ.व.२०६०/०८१ मा कुनै पनि लाभांश वितरण नगर्ने",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-11-05",
+   "bs_normalized": "2026-11-05",
+   "ad_if_bs": "1970-02-16",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[426]/date",
+     "context": "2026-11-05"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-11-06",
+   "bs_normalized": "2026-11-06",
+   "ad_if_bs": "1970-02-17",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[444]/date",
+     "context": "2026-11-06",
+     "resolved_path": "/resolutions[444]/date",
+     "capture_id": "ca-0084071e6a7ecb94",
+     "symbol": "ACLBSL",
+     "security_id": "2790",
+     "document_sha256": "0084071e6a7ecb946905abdd5e992b0fa327c0ec8f7df674ca52ff2d2e23daeb",
+     "page": 1,
+     "line": 19,
+     "raw_text": "साथै सोहि बैठकको निर्णय अनुसार संस्थाले आ.व.२०७९/०८० मा कुनै पनि लाभांश वितरण नगर्ने",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[444]/date",
+     "context": "2026-11-06",
+     "resolved_path": "/resolutions[444]/date",
+     "capture_id": "ca-01a84108206cbdfe",
+     "symbol": "ACLBSL",
+     "security_id": "2790",
+     "document_sha256": "01a84108206cbdfe14e0ca25730ee56a03cb8d056e7d8c3e1a9b8d26cb02bc8e",
+     "page": 1,
+     "line": 20,
+     "raw_text": "साथै सोहि बैठकको निर्णक अनुसार संस्थाले आ.व.२०६२/०८३ मा कुनै पनि लाभांश वितरण नगर्ने",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[444]/date",
+     "context": "2026-11-06",
+     "resolved_path": "/resolutions[444]/date",
+     "capture_id": "ca-7a450f213af4134c",
+     "symbol": "ACLBSL",
+     "security_id": "2790",
+     "document_sha256": "7a450f213af4134ca0e08ce56765555fa443f4b947b1442e640adbf88bed9a0a",
+     "page": 1,
+     "line": 18,
+     "raw_text": "साथै सोहि बैठकको निर्णय अनुसार संस्थाले आ.व.२०६०/०८१ मा कुनै पनि लाभांश वितरण नगर्ने",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-11-13",
+   "bs_normalized": "2026-11-13",
+   "ad_if_bs": "1970-02-24",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[461]/date",
+     "context": "2026-11-13",
+     "resolved_path": "/resolutions[461]/date",
+     "capture_id": "ca-0084071e6a7ecb94",
+     "symbol": "ACLBSL",
+     "security_id": "2790",
+     "document_sha256": "0084071e6a7ecb946905abdd5e992b0fa327c0ec8f7df674ca52ff2d2e23daeb",
+     "page": 1,
+     "line": 19,
+     "raw_text": "साथै सोहि बैठकको निर्णय अनुसार संस्थाले आ.व.२०७९/०८० मा कुनै पनि लाभांश वितरण नगर्ने",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[461]/date",
+     "context": "2026-11-13",
+     "resolved_path": "/resolutions[461]/date",
+     "capture_id": "ca-01a84108206cbdfe",
+     "symbol": "ACLBSL",
+     "security_id": "2790",
+     "document_sha256": "01a84108206cbdfe14e0ca25730ee56a03cb8d056e7d8c3e1a9b8d26cb02bc8e",
+     "page": 1,
+     "line": 20,
+     "raw_text": "साथै सोहि बैठकको निर्णक अनुसार संस्थाले आ.व.२०६२/०८३ मा कुनै पनि लाभांश वितरण नगर्ने",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[461]/date",
+     "context": "2026-11-13",
+     "resolved_path": "/resolutions[461]/date",
+     "capture_id": "ca-7a450f213af4134c",
+     "symbol": "ACLBSL",
+     "security_id": "2790",
+     "document_sha256": "7a450f213af4134ca0e08ce56765555fa443f4b947b1442e640adbf88bed9a0a",
+     "page": 1,
+     "line": 18,
+     "raw_text": "साथै सोहि बैठकको निर्णय अनुसार संस्थाले आ.व.२०६०/०८१ मा कुनै पनि लाभांश वितरण नगर्ने",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-11-17",
+   "bs_normalized": "2026-11-17",
+   "ad_if_bs": "1970-02-28",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[490]/date",
+     "context": "2026-11-17"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-11-18",
+   "bs_normalized": "2026-11-18",
+   "ad_if_bs": "1970-03-01",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[507]/date",
+     "context": "2026-11-18",
+     "resolved_path": "/resolutions[507]/date",
+     "capture_id": "ca-002c6ade7a265102",
+     "symbol": "DDBL",
+     "security_id": "166",
+     "document_sha256": "002c6ade7a2651020a40d0d754e2aea6419e6050e2c06905d1cdf9ab3f70b8b5",
+     "page": 1,
+     "line": 19,
+     "raw_text": "विषयः आ.व. २०८०/०८१ को प्रस्तावित लाभांशको जानकारी सम्बन्धमा |",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[507]/date",
+     "context": "2026-11-18",
+     "resolved_path": "/resolutions[507]/date",
+     "capture_id": "ca-002c6ade7a265102",
+     "symbol": "DDBL",
+     "security_id": "166",
+     "document_sha256": "002c6ade7a2651020a40d0d754e2aea6419e6050e2c06905d1cdf9ab3f70b8b5",
+     "page": 1,
+     "line": 25,
+     "raw_text": "एकसह्ी लाख छयानब्बे हजार नौ सय बयासी रूपैया र पैसा बहत्तर मात्र) मा देहाय बमोजिम लाभांश वितरण गर्ने",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[507]/date",
+     "context": "2026-11-18",
+     "resolved_path": "/resolutions[507]/date",
+     "capture_id": "ca-002c6ade7a265102",
+     "symbol": "DDBL",
+     "security_id": "166",
+     "document_sha256": "002c6ade7a2651020a40d0d754e2aea6419e6050e2c06905d1cdf9ab3f70b8b5",
+     "page": 1,
+     "line": 37,
+     "raw_text": "बोनस शेयर ९५० ( रू. १६,२०,.८८,७१२३/२६ | BRUT Hig करोड बीस लाख",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[509]/date",
+     "context": "2026-11-18",
+     "resolved_path": "/resolutions[509]/date",
+     "capture_id": "ca-0f50cf58cddaff30",
+     "symbol": "GILB",
+     "security_id": "705",
+     "document_sha256": "0f50cf58cddaff3062855bde9b0c5cbf13ab9bf5c44c11475750e810f8ba7a6a",
+     "page": 1,
+     "line": 13,
+     "raw_text": "बिषय : लाभांश प्रस्ताव गरिएको जानकारी सम्बन्धमा ।",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[509]/date",
+     "context": "2026-11-18",
+     "resolved_path": "/resolutions[509]/date",
+     "capture_id": "ca-0f50cf58cddaff30",
+     "symbol": "GILB",
+     "security_id": "705",
+     "document_sha256": "0f50cf58cddaff3062855bde9b0c5cbf13ab9bf5c44c11475750e810f8ba7a6a",
+     "page": 1,
+     "line": 18,
+     "raw_text": "मसान्तसम्मको कुल चुक्ता पूँजी रु.६१,८९,००,०४५/- को तपशिल बमोजिमको लाभांश नेपाल राष्ट्र बैंकको स्वीकृति",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[509]/date",
+     "context": "2026-11-18",
+     "resolved_path": "/resolutions[509]/date",
+     "capture_id": "ca-0f50cf58cddaff30",
+     "symbol": "GILB",
+     "security_id": "705",
+     "document_sha256": "0f50cf58cddaff3062855bde9b0c5cbf13ab9bf5c44c11475750e810f8ba7a6a",
+     "page": 1,
+     "line": 24,
+     "raw_text": "नगद लाभांश : 0.34 प्रतिशतले हुने नगद लाभांश (कर प्रयोजनका लागि मात्र) रु.१५,४७,२५०११ (अक्षरेपि पन्ध्र लाख",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-11-19",
+   "bs_normalized": "2026-11-19",
+   "ad_if_bs": "1970-03-02",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[526]/date",
+     "context": "2026-11-19"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-11-20",
+   "bs_normalized": "2026-11-20",
+   "ad_if_bs": "1970-03-03",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[546]/date",
+     "context": "2026-11-20"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[548]/date",
+     "context": "2026-11-20",
+     "resolved_path": "/resolutions[548]/date",
+     "capture_id": "ca-0f50cf58cddaff30",
+     "symbol": "GILB",
+     "security_id": "705",
+     "document_sha256": "0f50cf58cddaff3062855bde9b0c5cbf13ab9bf5c44c11475750e810f8ba7a6a",
+     "page": 1,
+     "line": 13,
+     "raw_text": "बिषय : लाभांश प्रस्ताव गरिएको जानकारी सम्बन्धमा ।",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[548]/date",
+     "context": "2026-11-20",
+     "resolved_path": "/resolutions[548]/date",
+     "capture_id": "ca-0f50cf58cddaff30",
+     "symbol": "GILB",
+     "security_id": "705",
+     "document_sha256": "0f50cf58cddaff3062855bde9b0c5cbf13ab9bf5c44c11475750e810f8ba7a6a",
+     "page": 1,
+     "line": 18,
+     "raw_text": "मसान्तसम्मको कुल चुक्ता पूँजी रु.६१,८९,००,०४५/- को तपशिल बमोजिमको लाभांश नेपाल राष्ट्र बैंकको स्वीकृति",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[548]/date",
+     "context": "2026-11-20",
+     "resolved_path": "/resolutions[548]/date",
+     "capture_id": "ca-0f50cf58cddaff30",
+     "symbol": "GILB",
+     "security_id": "705",
+     "document_sha256": "0f50cf58cddaff3062855bde9b0c5cbf13ab9bf5c44c11475750e810f8ba7a6a",
+     "page": 1,
+     "line": 24,
+     "raw_text": "नगद लाभांश : 0.34 प्रतिशतले हुने नगद लाभांश (कर प्रयोजनका लागि मात्र) रु.१५,४७,२५०११ (अक्षरेपि पन्ध्र लाख",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-11-23",
+   "bs_normalized": "2026-11-23",
+   "ad_if_bs": "1970-03-06",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[564]/date",
+     "context": "2026-11-23"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[565]/date",
+     "context": "2026-11-23",
+     "resolved_path": "/resolutions[565]/date",
+     "capture_id": "ca-002c6ade7a265102",
+     "symbol": "DDBL",
+     "security_id": "166",
+     "document_sha256": "002c6ade7a2651020a40d0d754e2aea6419e6050e2c06905d1cdf9ab3f70b8b5",
+     "page": 1,
+     "line": 19,
+     "raw_text": "विषयः आ.व. २०८०/०८१ को प्रस्तावित लाभांशको जानकारी सम्बन्धमा |",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[565]/date",
+     "context": "2026-11-23",
+     "resolved_path": "/resolutions[565]/date",
+     "capture_id": "ca-002c6ade7a265102",
+     "symbol": "DDBL",
+     "security_id": "166",
+     "document_sha256": "002c6ade7a2651020a40d0d754e2aea6419e6050e2c06905d1cdf9ab3f70b8b5",
+     "page": 1,
+     "line": 25,
+     "raw_text": "एकसह्ी लाख छयानब्बे हजार नौ सय बयासी रूपैया र पैसा बहत्तर मात्र) मा देहाय बमोजिम लाभांश वितरण गर्ने",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[565]/date",
+     "context": "2026-11-23",
+     "resolved_path": "/resolutions[565]/date",
+     "capture_id": "ca-002c6ade7a265102",
+     "symbol": "DDBL",
+     "security_id": "166",
+     "document_sha256": "002c6ade7a2651020a40d0d754e2aea6419e6050e2c06905d1cdf9ab3f70b8b5",
+     "page": 1,
+     "line": 37,
+     "raw_text": "बोनस शेयर ९५० ( रू. १६,२०,.८८,७१२३/२६ | BRUT Hig करोड बीस लाख",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "bonus_issue"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[566]/date",
+     "context": "2026-11-23",
+     "resolved_path": "/resolutions[566]/date",
+     "capture_id": "ca-0f50cf58cddaff30",
+     "symbol": "GILB",
+     "security_id": "705",
+     "document_sha256": "0f50cf58cddaff3062855bde9b0c5cbf13ab9bf5c44c11475750e810f8ba7a6a",
+     "page": 1,
+     "line": 13,
+     "raw_text": "बिषय : लाभांश प्रस्ताव गरिएको जानकारी सम्बन्धमा ।",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[566]/date",
+     "context": "2026-11-23",
+     "resolved_path": "/resolutions[566]/date",
+     "capture_id": "ca-0f50cf58cddaff30",
+     "symbol": "GILB",
+     "security_id": "705",
+     "document_sha256": "0f50cf58cddaff3062855bde9b0c5cbf13ab9bf5c44c11475750e810f8ba7a6a",
+     "page": 1,
+     "line": 18,
+     "raw_text": "मसान्तसम्मको कुल चुक्ता पूँजी रु.६१,८९,००,०४५/- को तपशिल बमोजिमको लाभांश नेपाल राष्ट्र बैंकको स्वीकृति",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[566]/date",
+     "context": "2026-11-23",
+     "resolved_path": "/resolutions[566]/date",
+     "capture_id": "ca-0f50cf58cddaff30",
+     "symbol": "GILB",
+     "security_id": "705",
+     "document_sha256": "0f50cf58cddaff3062855bde9b0c5cbf13ab9bf5c44c11475750e810f8ba7a6a",
+     "page": 1,
+     "line": 24,
+     "raw_text": "नगद लाभांश : 0.34 प्रतिशतले हुने नगद लाभांश (कर प्रयोजनका लागि मात्र) रु.१५,४७,२५०११ (अक्षरेपि पन्ध्र लाख",
+     "date_kind": null,
+     "date_raw": null,
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-11-24",
+   "bs_normalized": "2026-11-24",
+   "ad_if_bs": "1970-03-07",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[590]/date",
+     "context": "2026-11-24"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-11-25",
+   "bs_normalized": "2026-11-25",
+   "ad_if_bs": "1970-03-08",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[608]/date",
+     "context": "2026-11-25"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-11-26",
+   "bs_normalized": "2026-11-26",
+   "ad_if_bs": "1970-03-09",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[626]/date",
+     "context": "2026-11-26"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-11-27",
+   "bs_normalized": "2026-11-27",
+   "ad_if_bs": "1970-03-10",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[644]/date",
+     "context": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2026-12-03",
+   "bs_normalized": "2026-12-03",
+   "ad_if_bs": "1970-03-16",
+   "audit_flag": "AMBIGUOUS_BS_VS_AD",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/generated",
+     "context": "2026-12-03"
+    },
+    {
+     "source": "p_agent4_ca_verification_pass_2026-12-03.json",
+     "path": "/generated",
+     "context": "2026-12-03"
+    },
+    {
+     "source": "p_agent4_merger_structured_evidence_2026-12-03.json",
+     "path": "/generated",
+     "context": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2050-90-93",
+   "bs_normalized": "2050-90-93",
+   "ad_if_bs": null,
+   "audit_flag": "INVALID_BS_DATE",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/entries[341]/context_dates[0]/ad",
+     "context": "2050/90/93"
+    },
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/entries[341]/context_dates[0]/raw",
+     "context": "यस कम्पनीको मिति 2050/90/93 गते TAH ५:०० बजे बसेको संचालक समितिको १८८औँ"
+    },
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/entries[341]/ratio_candidates[0]/raw",
+     "context": "यस कम्पनीको मिति 2050/90/93 गते TAH ५:०० बजे बसेको संचालक समितिको १८८औँ"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2050-93-95",
+   "bs_normalized": "2050-93-95",
+   "ad_if_bs": null,
+   "audit_flag": "INVALID_BS_DATE",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_merger_structured_evidence_2026-12-03.json",
+     "path": "/documents/66007/date_candidates[0]/ad",
+     "context": "2050-93-95"
+    },
+    {
+     "source": "p_agent4_merger_structured_evidence_2026-12-03.json",
+     "path": "/documents/66007/date_candidates[0]/raw_text",
+     "context": "2050/93/95 गते आईतबार साझ ४५:०० बजे गाभ्ने गाभिने (मर्जर) सम्बन्धी अन्तिम सम्झौतापत्रमा"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2053-05-90",
+   "bs_normalized": "2053-05-90",
+   "ad_if_bs": null,
+   "audit_flag": "INVALID_BS_DATE",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/entries[621]/context_dates[1]/ad",
+     "context": "2053/05/90"
+    },
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/entries[621]/context_dates[1]/raw",
+     "context": "उपरोक्त सम्बन्धमा यस विकास बैंकको मिति 2053/05/90 गते बिहीबार बेलुका Loo बजे बसेको"
+    },
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/entries[621]/ratio_candidates[2]/raw",
+     "context": "उपरोक्त सम्बन्धमा यस विकास बैंकको मिति 2053/05/90 गते बिहीबार बेलुका Loo बजे बसेको"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2053-99-99",
+   "bs_normalized": "2053-99-99",
+   "ad_if_bs": null,
+   "audit_flag": "INVALID_BS_DATE",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/entries[812]/context_dates[1]/ad",
+     "context": "2053/99/99"
+    },
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/entries[812]/context_dates[1]/raw",
+     "context": "उपरोक्त सम्वन्धमा यस कम्पनीको मिति 2053/99/99 गते साँझ ४५:१५ बजे बसेको सञ्चालक"
+    },
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/entries[812]/ratio_candidates[0]/raw",
+     "context": "उपरोक्त सम्वन्धमा यस कम्पनीको मिति 2053/99/99 गते साँझ ४५:१५ बजे बसेको सञ्चालक"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2059-05-00",
+   "bs_normalized": "2059-05-00",
+   "ad_if_bs": null,
+   "audit_flag": "INVALID_BS_DATE",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/entries[602]/context_dates[0]/ad",
+     "context": "2059/05/00"
+    },
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/entries[602]/context_dates[0]/raw",
+     "context": "उपरोक्त सम्बन्धमा यस बैकको मिति 2059/05/00 गते शुक्रबार दिउँसो ३:०० बजे बसेको"
+    },
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/entries[602]/ratio_candidates[0]/raw",
+     "context": "उपरोक्त सम्बन्धमा यस बैकको मिति 2059/05/00 गते शुक्रबार दिउँसो ३:०० बजे बसेको"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2059-05-39",
+   "bs_normalized": "2059-05-39",
+   "ad_if_bs": null,
+   "audit_flag": "INVALID_BS_DATE",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/entries[574]/context_dates[0]/ad",
+     "context": "2059/05/39"
+    },
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/entries[574]/context_dates[0]/raw",
+     "context": "च.नं. : 46-JBBL-OCS-081/82 मिति: 2059/05/39"
+    },
+    {
+     "source": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+     "path": "/entries[574]/ratio_candidates[0]/raw",
+     "context": "च.नं. : 46-JBBL-OCS-081/82 मिति: 2059/05/39"
+    }
+   ]
+  },
+  {
+   "bs_raw": "2079-28-76",
+   "bs_normalized": "2079-28-76",
+   "ad_if_bs": null,
+   "audit_flag": "INVALID_BS_DATE",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": []
+  },
+  {
+   "bs_raw": "2080-81-20",
+   "bs_normalized": "2080-81-20",
+   "ad_if_bs": null,
+   "audit_flag": "INVALID_BS_DATE",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": []
+  },
+  {
+   "bs_raw": "2081-02-97",
+   "bs_normalized": "2081-02-97",
+   "ad_if_bs": null,
+   "audit_flag": "INVALID_BS_DATE",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": []
+  },
+  {
+   "bs_raw": "2083-48-41",
+   "bs_normalized": "2083-48-41",
+   "ad_if_bs": null,
+   "audit_flag": "INVALID_BS_DATE",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": []
+  },
+  {
+   "bs_raw": "2083-84-53",
+   "bs_normalized": "2083-84-53",
+   "ad_if_bs": null,
+   "audit_flag": "INVALID_BS_DATE",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": []
+  },
+  {
+   "bs_raw": "2085-03-38",
+   "bs_normalized": "2085-03-38",
+   "ad_if_bs": null,
+   "audit_flag": "INVALID_BS_DATE",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": []
+  },
+  {
+   "bs_raw": "2085-90-34",
+   "bs_normalized": "2085-90-34",
+   "ad_if_bs": null,
+   "audit_flag": "INVALID_BS_DATE",
+   "review_status": "PENDING_AGENT10_PAGE_REVIEW",
+   "evidence_bindings": [
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[336]/candidate_events[3]/dates[0]/ad",
+     "context": "2085-90-34",
+     "resolved_path": "/resolutions[336]/candidate_events[3]/dates[0]/ad",
+     "capture_id": "ca-a3be75cb6f156620",
+     "symbol": "ACLBSL",
+     "security_id": "2790",
+     "document_sha256": "a3be75cb6f15662089403d3a1169df0788528fc3cd351cc5afdc452695abe720",
+     "page": 1,
+     "line": 19,
+     "raw_text": "लाभांश नेपाल राष्ट्र बैंकबाट स्विकृती भइ आगामी साधारण सभाबाट पारित भए पश्चात वितरण",
+     "date_kind": "unclassified",
+     "date_raw": "उपरोक्त सम्वन्धमा यस वित्तीय संस्थाको सञ्चालक समितिको मिति 2085/90/34 गते का दिन",
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[361]/candidate_events[3]/dates[0]/ad",
+     "context": "2085-90-34",
+     "resolved_path": "/resolutions[361]/candidate_events[3]/dates[0]/ad",
+     "capture_id": "ca-a3be75cb6f156620",
+     "symbol": "ACLBSL",
+     "security_id": "2790",
+     "document_sha256": "a3be75cb6f15662089403d3a1169df0788528fc3cd351cc5afdc452695abe720",
+     "page": 1,
+     "line": 19,
+     "raw_text": "लाभांश नेपाल राष्ट्र बैंकबाट स्विकृती भइ आगामी साधारण सभाबाट पारित भए पश्चात वितरण",
+     "date_kind": "unclassified",
+     "date_raw": "उपरोक्त सम्वन्धमा यस वित्तीय संस्थाको सञ्चालक समितिको मिति 2085/90/34 गते का दिन",
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    },
+    {
+     "source": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+     "path": "/resolutions[386]/candidate_events[3]/dates[0]/ad",
+     "context": "2085-90-34",
+     "resolved_path": "/resolutions[386]/candidate_events[3]/dates[0]/ad",
+     "capture_id": "ca-a3be75cb6f156620",
+     "symbol": "ACLBSL",
+     "security_id": "2790",
+     "document_sha256": "a3be75cb6f15662089403d3a1169df0788528fc3cd351cc5afdc452695abe720",
+     "page": 1,
+     "line": 19,
+     "raw_text": "लाभांश नेपाल राष्ट्र बैंकबाट स्विकृती भइ आगामी साधारण सभाबाट पारित भए पश्चात वितरण",
+     "date_kind": "unclassified",
+     "date_raw": "उपरोक्त सम्वन्धमा यस वित्तीय संस्थाको सञ्चालक समितिको मिति 2085/90/34 गते का दिन",
+     "event_kinds": [
+      "dividend"
+     ],
+     "verification_status": "UNVERIFIED_OCR_REVIEW"
+    }
+   ]
+  }
+ ],
+ "admitted_records": 0
+}

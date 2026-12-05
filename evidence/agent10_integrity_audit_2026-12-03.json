@@ -1,0 +1,37 @@
+{
+ "artifact": "agent10_integrity_audit_2026-12-03",
+ "ledger": "agent10_correction_request_ledger_v3_2026-12-02.csv",
+ "requests": 1489,
+ "original_binding": {
+  "verified_raw": 1488,
+  "hash_or_value_mismatches": [],
+  "unresolved": 1
+ },
+ "replacement_binding": {
+  "verified_bytes": 1489,
+  "failures": [],
+  "value_extraction": {
+   "VALUE_MATCH": 1394,
+   "VALUE_IN_SUPPORTING_SOURCE": 94,
+   "VALUE_NOT_EXTRACTABLE": 1
+  },
+  "value_mismatches": []
+ },
+ "ledger_completeness": {
+  "REVIEW_READY": 1418,
+  "INCOMPLETE_EVIDENCE": 65,
+  "REFERENCE_ONLY_PRE2015": 6
+ },
+ "consumer_v3_dispositions": {
+  "STAGED_PENDING_APPROVAL": 1397,
+  "REJECT_INVALID_GEOMETRY": 21,
+  "INCOMPLETE_EVIDENCE": 65,
+  "REFERENCE_ONLY": 6
+ },
+ "disposition_reconciliation": {
+  "match": true,
+  "note": "REVIEW_READY is a superset of staged: geometry/value/session rejections are REVIEW_READY evidence-wise but gated downstream"
+ },
+ "admitted_records": 0,
+ "research_only": true
+}

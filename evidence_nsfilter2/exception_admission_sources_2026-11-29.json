@@ -1,0 +1,23 @@
+{
+  "exception_ledger_2026-11-28": {
+    "local_path": "evidence_nsfilter2/admission_source_exception_ledger_2026-11-29.csv",
+    "sha256": "66a11a91e8656eecc3b75e1269ec0da339ad3f9d5a9cf90111fa4f1843367019",
+    "commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1",
+    "repository": "jaljala044/nepse-elite-ai-scanner-pro",
+    "source_path": "derived:evidence/ohlcv_exception_recovery_ledger_2026-11-28.csv"
+  },
+  "sharesansar_history_2026-11-29": {
+    "local_path": "evidence_nsfilter2/admission_source_sharesansar_2026-11-29.csv",
+    "sha256": "1ad583a843309f72fa31d8de76a24c8d7c144c170c4792270e8ff34da909c9e4",
+    "commit": "e627168ffb4a9dfd1a56651030140d94baf75422",
+    "repository": "OmitNomis/ShareSansarScraper",
+    "source_path": "derived:data/staging/sharesansar_history/*.json"
+  },
+  "chukul_historydata_2026-11-29": {
+    "local_path": "evidence_nsfilter2/admission_source_chukul_2026-11-29.csv",
+    "sha256": "9b65f7c254e4e625a897b81750416bcfe9ee302aa1686db0f33f180d7e770bf2",
+    "commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1",
+    "repository": "jaljala044/nepse-elite-ai-scanner-pro",
+    "source_path": "derived:data/evidence/raw/chukul/historydata/2026-11-29/symbols/*.json"
+  }
+}

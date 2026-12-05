@@ -1,0 +1,88 @@
+{
+ "artifact": "agent10_canonical_consumer_execution_2026-12-02",
+ "consumer": {
+  "repository": "jaljala044/nepse-elite-ai-scanner-pro",
+  "branch": "agent8/canonical-release",
+  "file": "tools/canonical_release.py",
+  "local_copy": "/tmp/agent8-consumer/tools/canonical_release.py (git show origin/agent8/canonical-release)"
+ },
+ "executions": [
+  {
+   "command": "python3 canonical_release.py --root /tmp/agent10-wt rehearsal",
+   "expected": "fail-closed without release admission",
+   "actual": {
+    "ok": false,
+    "steps": [
+     [
+      "build",
+      false,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "command": "canonical_release.build --admission evidence/exception_admission_tiers_2026-11-29.json --stamp 2026-12-02",
+   "expected": "reject non-release_admission artifact + missing approval",
+   "actual": {
+    "ok": false,
+    "errors": [
+     "admission_kind_mismatch",
+     "approval_unreadable:[Errno 2] No such file or directory: '.../evidence/release_gate_approval.json'"
+    ]
+   }
+  },
+  {
+   "command": "verify_admission_chain(forged approval request_sha256=0*64)",
+   "expected": "cryptographic binding rejection",
+   "actual": {
+    "errors": [
+     "approval_request_mismatch"
+    ]
+   }
+  },
+  {
+   "command": "verify_admission_chain(bound synthetic pair in /tmp/fake-root)",
+   "expected": "chain verifies; admitted_keys derives from hash-bound assignments",
+   "actual": {
+    "errors": [],
+    "admitted_keys": 37699,
+    "note": "SYNTHETIC scratch-root test only; no repo evidence written; proves sha256 binding is enforced per assignment artifact"
+   }
+  },
+  {
+   "command": "agent10_downstream_consumer_v2 on ledger_v2",
+   "expected": "per-request dispositions; zero promotion without approval",
+   "actual": {
+    "requests": 1489,
+    "STAGED_PENDING_APPROVAL": 1401,
+    "REJECT_INVALID_GEOMETRY": 17,
+    "INCOMPLETE_EVIDENCE": 65,
+    "REFERENCE_ONLY": 6,
+    "promotion": "REJECTED_NO_APPROVAL"
+   }
+  }
+ ],
+ "record_specific_rejection": "verified: approval_request_mismatch on forged sha; approval_artifact_hash_mismatch + decision_not_approved + missing_reviewer + decided_at_in_future checks exist in verify_admission_chain",
+ "dependency_drift_469_476": {
+  "pr469_pin": "855013e76408596bf0a38cb4e7ef5490fa00d2a7",
+  "pr469_head": "e86b94de5bdd0a3cc699914a9525faeabbd773cc",
+  "pin_is_ancestor": true,
+  "admission_evidence_files_changed": 0,
+  "content_comparison": "derived admission feeds byte-identical between pin and head; drift is additive calendar/market-summary evidence + session_calendar_evidence.py + review docs only",
+  "approval_artifacts_on_head": [
+   "evidence/release_gate_approval.json (PENDING template, approved=false)",
+   "evidence/tier_a_admission_approval.json (submitted decision PENDING_VALIDATION, request hash unmatched, explicitly not approval)"
+  ],
+  "conclusion": "pin remains content-valid for all consumed feeds; no re-pin required for feed correctness, but sessions calendar review docs may inform future calendar refresh",
+  "pr476": "24 files, zero path overlap with #469, mergeable=true, research-only admitted_records=0"
+ },
+ "authorization_state": "NO valid approval exists in either repo: master-data has no release_gate_approval.json; scanner #469 head has PENDING template + unvalidated submission. admitted_records=0 everywhere.",
+ "artifact_hashes": {
+  "ledger_v2_csv": "f777ed9365577347ac36f51281c1cdeef09804986a175172717b25e96862e3e5",
+  "consumer_v2": "d01cb5909a464cc317eb20ce033c4d18a92949ea05b12541664fee166b545367",
+  "ledger_builder_v2": "33b99ac1dbc4e0afc1321ef1797e13d5c9861187b4cbb8cdc0b9a86a10ea7ac7"
+ },
+ "admitted_records": 0,
+ "research_only": true
+}

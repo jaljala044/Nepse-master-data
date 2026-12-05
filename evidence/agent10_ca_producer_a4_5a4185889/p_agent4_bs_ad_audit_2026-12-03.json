@@ -1,0 +1,3383 @@
+{
+ "artifact": "p_agent4_bs_ad_audit",
+ "generated": "2026-12-03",
+ "agent": 4,
+ "task": "audit all BS->AD conversions in Agent-4 evidence",
+ "converter": "tools/nepali_date_converter.py (nepali-date-converter 0.0.1)",
+ "distinct_bs_dates": 267,
+ "flag_counts": {
+  "OUT_OF_EXPECTED_RANGE": 1,
+  "AMBIGUOUS_BS_VS_AD": 75,
+  "AD_CONFIRMED_NOT_BS": 6,
+  "INVALID_BS_DATE": 13
+ },
+ "conversions": [
+  {
+   "bs": "2000-01-19",
+   "ad": "1943-05-02",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": "OUT_OF_EXPECTED_RANGE"
+  },
+  {
+   "bs": "2002-03-30",
+   "ad": "1945-07-13",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2002-99-30",
+   "ad": null,
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2020-07-16",
+   "ad": "1963-11-02",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2020-99-33",
+   "ad": null,
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AD_CONFIRMED_NOT_BS"
+  },
+  {
+   "bs": "2022-03-15",
+   "ad": "1965-06-29",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2022-03-20",
+   "ad": "1965-07-04",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json",
+    "p_agent4_suspension_resumption_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AD_CONFIRMED_NOT_BS"
+  },
+  {
+   "bs": "2022-04-03",
+   "ad": "1965-07-18",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AD_CONFIRMED_NOT_BS"
+  },
+  {
+   "bs": "2022-12-27",
+   "ad": "1966-04-09",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-01-02",
+   "ad": "1966-04-14",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-01-03",
+   "ad": "1966-04-15",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AD_CONFIRMED_NOT_BS"
+  },
+  {
+   "bs": "2023-01-06",
+   "ad": "1966-04-18",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-01-08",
+   "ad": "1966-04-20",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-01-10",
+   "ad": "1966-04-22",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-01-17",
+   "ad": "1966-04-29",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-01-31",
+   "ad": "1966-05-13",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AD_CONFIRMED_NOT_BS"
+  },
+  {
+   "bs": "2023-02-01",
+   "ad": "1966-05-14",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-03-12",
+   "ad": "1966-06-26",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-03-23",
+   "ad": "1966-07-07",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-04-02",
+   "ad": "1966-07-17",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-05-05",
+   "ad": "1966-08-21",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-05-08",
+   "ad": "1966-08-24",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AD_CONFIRMED_NOT_BS"
+  },
+  {
+   "bs": "2023-05-23",
+   "ad": "1966-09-08",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-05-24",
+   "ad": "1966-09-09",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-07-11",
+   "ad": "1966-10-27",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-07-13",
+   "ad": "1966-10-29",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-07-17",
+   "ad": "1966-11-02",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-07-26",
+   "ad": "1966-11-11",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-09-03",
+   "ad": "1966-12-18",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-10-29",
+   "ad": "1967-02-11",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2024-03-06",
+   "ad": "1967-06-20",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2024-03-15",
+   "ad": "1967-06-29",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2024-04-02",
+   "ad": "1967-07-17",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2024-04-25",
+   "ad": "1967-08-09",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2024-06-13",
+   "ad": "1967-09-29",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2024-06-28",
+   "ad": "1967-10-14",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2024-07-08",
+   "ad": "1967-10-25",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-08-27",
+   "ad": "1969-12-12",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-08-31",
+   "ad": null,
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-01",
+   "ad": "1969-12-16",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-02",
+   "ad": "1969-12-17",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-03",
+   "ad": "1969-12-18",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-07",
+   "ad": "1969-12-22",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-09",
+   "ad": "1969-12-24",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-14",
+   "ad": "1969-12-29",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-15",
+   "ad": "1969-12-30",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-16",
+   "ad": "1969-12-31",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-22",
+   "ad": "1970-01-06",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-23",
+   "ad": "1970-01-07",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-24",
+   "ad": "1970-01-08",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-28",
+   "ad": "1970-01-12",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-29",
+   "ad": "1970-01-13",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-30",
+   "ad": null,
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-01",
+   "ad": "1970-01-14",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-02",
+   "ad": "1970-01-15",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-05",
+   "ad": "1970-01-18",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-06",
+   "ad": "1970-01-19",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-12",
+   "ad": "1970-01-25",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-13",
+   "ad": "1970-01-26",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-14",
+   "ad": "1970-01-27",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-15",
+   "ad": "1970-01-28",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-16",
+   "ad": "1970-01-29",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-26",
+   "ad": "1970-02-08",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-27",
+   "ad": "1970-02-09",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-28",
+   "ad": "1970-02-10",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-29",
+   "ad": "1970-02-11",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-30",
+   "ad": null,
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-02",
+   "ad": "1970-02-13",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-03",
+   "ad": "1970-02-14",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-05",
+   "ad": "1970-02-16",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-06",
+   "ad": "1970-02-17",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-13",
+   "ad": "1970-02-24",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-17",
+   "ad": "1970-02-28",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-18",
+   "ad": "1970-03-01",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-19",
+   "ad": "1970-03-02",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-20",
+   "ad": "1970-03-03",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-23",
+   "ad": "1970-03-06",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-24",
+   "ad": "1970-03-07",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-25",
+   "ad": "1970-03-08",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-26",
+   "ad": "1970-03-09",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-27",
+   "ad": "1970-03-10",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-12-03",
+   "ad": "1970-03-16",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_ca_verification_pass_2026-12-03.json",
+    "p_agent4_merger_structured_evidence_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json",
+    "p_agent4_suspension_resumption_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2050-90-93",
+   "ad": null,
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  },
+  {
+   "bs": "2050-93-95",
+   "ad": null,
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  },
+  {
+   "bs": "2053-04-30",
+   "ad": "1996-08-14",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2053-05-90",
+   "ad": null,
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  },
+  {
+   "bs": "2053-99-99",
+   "ad": null,
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  },
+  {
+   "bs": "2059-05-00",
+   "ad": null,
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  },
+  {
+   "bs": "2059-05-39",
+   "ad": null,
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  },
+  {
+   "bs": "2060-01-13",
+   "ad": "2003-04-26",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2061-03-27",
+   "ad": "2004-07-11",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2061-09-07",
+   "ad": "2004-12-22",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2061-09-20",
+   "ad": "2005-01-04",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2062-05-19",
+   "ad": "2005-09-04",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2062-07-26",
+   "ad": "2005-11-12",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2070-11-01",
+   "ad": "2014-02-13",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2074-01-20",
+   "ad": "2017-05-03",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2075-05-25",
+   "ad": "2018-09-10",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_ca_verification_pass_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2076-04-01",
+   "ad": "2019-07-17",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2077-03-31",
+   "ad": "2020-07-15",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2077-04-01",
+   "ad": "2020-07-16",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2078-05-17",
+   "ad": "2021-09-02",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2078-06-19",
+   "ad": "2021-10-05",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2078-06-21",
+   "ad": "2021-10-07",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2078-07-08",
+   "ad": "2021-10-25",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2078-07-12",
+   "ad": "2021-10-29",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2078-07-16",
+   "ad": "2021-11-02",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2078-07-30",
+   "ad": "2021-11-16",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2078-08-07",
+   "ad": "2021-11-23",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2078-08-14",
+   "ad": "2021-11-30",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2078-08-24",
+   "ad": "2021-12-10",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2078-08-26",
+   "ad": "2021-12-12",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2078-09-01",
+   "ad": "2021-12-16",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2078-09-02",
+   "ad": "2021-12-17",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2078-09-03",
+   "ad": "2021-12-18",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_ca_verification_pass_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2078-09-08",
+   "ad": "2021-12-23",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2078-09-15",
+   "ad": "2021-12-30",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2078-09-16",
+   "ad": "2021-12-31",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2078-09-23",
+   "ad": "2022-01-07",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2078-10-03",
+   "ad": "2022-01-17",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2078-10-12",
+   "ad": "2022-01-26",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2078-10-21",
+   "ad": "2022-02-04",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2078-11-29",
+   "ad": "2022-03-13",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2078-12-01",
+   "ad": "2022-03-15",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2078-12-06",
+   "ad": "2022-03-20",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json",
+    "p_agent4_suspension_resumption_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2078-12-19",
+   "ad": "2022-04-02",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2078-12-20",
+   "ad": "2022-04-03",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2079-03-02",
+   "ad": "2022-06-16",
+   "sources": [
+    "p_agent4_suspension_resumption_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2079-03-11",
+   "ad": "2022-06-25",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2079-04-01",
+   "ad": "2022-07-17",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2079-04-20",
+   "ad": "2022-08-05",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2079-05-27",
+   "ad": "2022-09-12",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2079-05-30",
+   "ad": "2022-09-15",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2079-06-06",
+   "ad": "2022-09-22",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2079-07-04",
+   "ad": "2022-10-21",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2079-07-18",
+   "ad": "2022-11-04",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2079-08-12",
+   "ad": "2022-11-28",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2079-08-14",
+   "ad": "2022-11-30",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2079-08-18",
+   "ad": "2022-12-04",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2079-08-20",
+   "ad": "2022-12-06",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2079-08-24",
+   "ad": "2022-12-10",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2079-08-29",
+   "ad": "2022-12-15",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2079-09-01",
+   "ad": "2022-12-16",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2079-09-03",
+   "ad": "2022-12-18",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_ca_verification_pass_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2079-09-04",
+   "ad": "2022-12-19",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2079-09-05",
+   "ad": "2022-12-20",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2079-09-06",
+   "ad": "2022-12-21",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2079-09-07",
+   "ad": "2022-12-22",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2079-09-11",
+   "ad": "2022-12-26",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2079-09-19",
+   "ad": "2023-01-03",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2079-09-22",
+   "ad": "2023-01-06",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2079-09-24",
+   "ad": "2023-01-08",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2079-09-25",
+   "ad": "2023-01-09",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2079-09-26",
+   "ad": "2023-01-10",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2079-09-27",
+   "ad": "2023-01-11",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2079-09-29",
+   "ad": "2023-01-13",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2079-10-04",
+   "ad": "2023-01-18",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2079-10-17",
+   "ad": "2023-01-31",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2079-12-15",
+   "ad": "2023-03-29",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2079-12-16",
+   "ad": "2023-03-30",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2079-28-76",
+   "ad": null,
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  },
+  {
+   "bs": "2080-01-10",
+   "ad": "2023-04-23",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2080-01-12",
+   "ad": "2023-04-25",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2080-01-20",
+   "ad": "2023-05-03",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2080-01-23",
+   "ad": "2023-05-06",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2080-01-25",
+   "ad": "2023-05-08",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2080-01-26",
+   "ad": "2023-05-09",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_ca_verification_pass_2026-12-03.json",
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2080-02-16",
+   "ad": "2023-05-30",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2080-02-26",
+   "ad": "2023-06-09",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2080-04-01",
+   "ad": "2023-07-17",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2080-04-30",
+   "ad": "2023-08-15",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2080-05-13",
+   "ad": "2023-08-30",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2080-05-25",
+   "ad": "2023-09-11",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2080-05-27",
+   "ad": "2023-09-13",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2080-05-28",
+   "ad": "2023-09-14",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2080-05-29",
+   "ad": "2023-09-15",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2080-05-31",
+   "ad": "2023-09-17",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2080-06-07",
+   "ad": "2023-09-24",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2080-06-25",
+   "ad": "2023-10-12",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2080-06-30",
+   "ad": "2023-10-17",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2080-08-09",
+   "ad": "2023-11-25",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2080-08-18",
+   "ad": "2023-12-04",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2080-08-24",
+   "ad": "2023-12-10",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2080-08-28",
+   "ad": "2023-12-14",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2080-08-29",
+   "ad": "2023-12-15",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2080-09-01",
+   "ad": "2023-12-17",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2080-09-04",
+   "ad": "2023-12-20",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2080-09-05",
+   "ad": "2023-12-21",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2080-09-06",
+   "ad": "2023-12-22",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2080-09-16",
+   "ad": "2024-01-01",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2080-09-17",
+   "ad": "2024-01-02",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2080-09-20",
+   "ad": "2024-01-05",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2080-09-22",
+   "ad": "2024-01-07",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2080-09-29",
+   "ad": "2024-01-14",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2080-10-19",
+   "ad": "2024-02-02",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2080-10-25",
+   "ad": "2024-02-08",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2080-11-03",
+   "ad": "2024-02-15",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2080-11-20",
+   "ad": "2024-03-03",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2080-11-28",
+   "ad": "2024-03-11",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2080-81-20",
+   "ad": null,
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_ca_verification_pass_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  },
+  {
+   "bs": "2081-01-17",
+   "ad": "2024-04-29",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2081-02-20",
+   "ad": "2024-06-02",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2081-02-32",
+   "ad": "2024-06-14",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2081-02-97",
+   "ad": null,
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  },
+  {
+   "bs": "2081-05-21",
+   "ad": "2024-09-06",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2081-06-07",
+   "ad": "2024-09-23",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2081-06-12",
+   "ad": "2024-09-28",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2081-06-22",
+   "ad": "2024-10-08",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2081-07-13",
+   "ad": "2024-10-29",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2081-08-19",
+   "ad": "2024-12-04",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2081-08-24",
+   "ad": "2024-12-09",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2081-08-25",
+   "ad": "2024-12-10",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2081-08-27",
+   "ad": "2024-12-12",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2081-08-28",
+   "ad": "2024-12-13",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2081-09-01",
+   "ad": "2024-12-16",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2081-09-02",
+   "ad": "2024-12-17",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2081-09-03",
+   "ad": "2024-12-18",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2081-09-04",
+   "ad": "2024-12-19",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2081-09-18",
+   "ad": "2025-01-02",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2081-09-25",
+   "ad": "2025-01-09",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_ca_verification_pass_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2081-09-26",
+   "ad": "2025-01-10",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2081-09-28",
+   "ad": "2025-01-12",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_ca_verification_pass_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2081-11-24",
+   "ad": "2025-03-08",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2082-01-31",
+   "ad": "2025-05-14",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2082-02-25",
+   "ad": "2025-06-08",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2082-05-13",
+   "ad": "2025-08-29",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2082-05-19",
+   "ad": "2025-09-04",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2082-06-01",
+   "ad": "2025-09-17",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2082-06-03",
+   "ad": "2025-09-19",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2082-06-10",
+   "ad": "2025-09-26",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2082-06-29",
+   "ad": "2025-10-15",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2082-07-19",
+   "ad": "2025-11-05",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2082-07-23",
+   "ad": "2025-11-09",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2082-07-26",
+   "ad": "2025-11-12",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2082-08-03",
+   "ad": "2025-11-19",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2082-08-12",
+   "ad": "2025-11-28",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2082-08-19",
+   "ad": "2025-12-05",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2082-08-22",
+   "ad": "2025-12-08",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2082-08-24",
+   "ad": "2025-12-10",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2082-08-27",
+   "ad": "2025-12-13",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2082-08-28",
+   "ad": "2025-12-14",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2082-09-01",
+   "ad": "2025-12-16",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2082-09-02",
+   "ad": "2025-12-17",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2082-09-03",
+   "ad": "2025-12-18",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2082-09-04",
+   "ad": "2025-12-19",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2082-09-06",
+   "ad": "2025-12-21",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2082-09-07",
+   "ad": "2025-12-22",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2082-09-08",
+   "ad": "2025-12-23",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2082-09-23",
+   "ad": "2026-01-07",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2082-09-28",
+   "ad": "2026-01-12",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2082-09-30",
+   "ad": "2026-01-14",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2082-11-17",
+   "ad": "2026-03-01",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": null
+  },
+  {
+   "bs": "2083-04-16",
+   "ad": "2026-08-01",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2083-04-30",
+   "ad": "2026-08-15",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2083-05-11",
+   "ad": "2026-08-27",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2083-05-21",
+   "ad": "2026-09-06",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2083-05-31",
+   "ad": "2026-09-16",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2083-06-12",
+   "ad": "2026-09-28",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2083-07-15",
+   "ad": "2026-11-01",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2083-07-27",
+   "ad": "2026-11-13",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2083-08-04",
+   "ad": "2026-11-20",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2083-08-10",
+   "ad": "2026-11-26",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2083-08-11",
+   "ad": "2026-11-27",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": null
+  },
+  {
+   "bs": "2083-48-41",
+   "ad": null,
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  },
+  {
+   "bs": "2083-84-53",
+   "ad": null,
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  },
+  {
+   "bs": "2085-03-38",
+   "ad": null,
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  },
+  {
+   "bs": "2085-90-34",
+   "ad": null,
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  }
+ ],
+ "anchors": [
+  {
+   "bs": "2081-01-01",
+   "ad_expected": "2024-04-13",
+   "ad_actual": "2024-04-13",
+   "source": "myRepublica/embassy holiday lists; BS2081 = 2024-04-13..2025-04-13 (366 days)"
+  },
+  {
+   "bs": "2080-01-01",
+   "ad_expected": "2023-04-14",
+   "ad_actual": "2023-04-14",
+   "source": "BS2080 new year = 2023-04-14"
+  },
+  {
+   "bs": "2082-04-01",
+   "ad_expected": "2025-07-17",
+   "ad_actual": "2025-07-17",
+   "source": "FY2082/83 start = BS 2082-04-01"
+  },
+  {
+   "bs": "2079-03-02",
+   "ad_expected": "2022-06-16",
+   "ad_actual": "2022-06-16",
+   "source": "converter output; replaces earlier ~2022-05-17 approximation in GBIME suspension note"
+  }
+ ],
+ "anchor_failures": [],
+ "anomalies": [
+  {
+   "bs": "2000-01-19",
+   "ad": "1943-05-02",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": true,
+   "flag": "OUT_OF_EXPECTED_RANGE"
+  },
+  {
+   "bs": "2002-03-30",
+   "ad": "1945-07-13",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2002-99-30",
+   "ad": null,
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2020-07-16",
+   "ad": "1963-11-02",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2020-99-33",
+   "ad": null,
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AD_CONFIRMED_NOT_BS"
+  },
+  {
+   "bs": "2022-03-15",
+   "ad": "1965-06-29",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2022-03-20",
+   "ad": "1965-07-04",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json",
+    "p_agent4_suspension_resumption_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AD_CONFIRMED_NOT_BS"
+  },
+  {
+   "bs": "2022-04-03",
+   "ad": "1965-07-18",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AD_CONFIRMED_NOT_BS"
+  },
+  {
+   "bs": "2022-12-27",
+   "ad": "1966-04-09",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-01-02",
+   "ad": "1966-04-14",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-01-03",
+   "ad": "1966-04-15",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AD_CONFIRMED_NOT_BS"
+  },
+  {
+   "bs": "2023-01-06",
+   "ad": "1966-04-18",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-01-08",
+   "ad": "1966-04-20",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-01-10",
+   "ad": "1966-04-22",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-01-17",
+   "ad": "1966-04-29",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-01-31",
+   "ad": "1966-05-13",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AD_CONFIRMED_NOT_BS"
+  },
+  {
+   "bs": "2023-02-01",
+   "ad": "1966-05-14",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-03-12",
+   "ad": "1966-06-26",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-03-23",
+   "ad": "1966-07-07",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-04-02",
+   "ad": "1966-07-17",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-05-05",
+   "ad": "1966-08-21",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-05-08",
+   "ad": "1966-08-24",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AD_CONFIRMED_NOT_BS"
+  },
+  {
+   "bs": "2023-05-23",
+   "ad": "1966-09-08",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-05-24",
+   "ad": "1966-09-09",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-07-11",
+   "ad": "1966-10-27",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-07-13",
+   "ad": "1966-10-29",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-07-17",
+   "ad": "1966-11-02",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-07-26",
+   "ad": "1966-11-11",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-09-03",
+   "ad": "1966-12-18",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2023-10-29",
+   "ad": "1967-02-11",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2024-03-06",
+   "ad": "1967-06-20",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2024-03-15",
+   "ad": "1967-06-29",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2024-04-02",
+   "ad": "1967-07-17",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2024-04-25",
+   "ad": "1967-08-09",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2024-06-13",
+   "ad": "1967-09-29",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2024-06-28",
+   "ad": "1967-10-14",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2024-07-08",
+   "ad": "1967-10-25",
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-08-27",
+   "ad": "1969-12-12",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-08-31",
+   "ad": null,
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-01",
+   "ad": "1969-12-16",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-02",
+   "ad": "1969-12-17",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-03",
+   "ad": "1969-12-18",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-07",
+   "ad": "1969-12-22",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-09",
+   "ad": "1969-12-24",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-14",
+   "ad": "1969-12-29",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-15",
+   "ad": "1969-12-30",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-16",
+   "ad": "1969-12-31",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-22",
+   "ad": "1970-01-06",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-23",
+   "ad": "1970-01-07",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-24",
+   "ad": "1970-01-08",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-28",
+   "ad": "1970-01-12",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-29",
+   "ad": "1970-01-13",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-09-30",
+   "ad": null,
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-01",
+   "ad": "1970-01-14",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-02",
+   "ad": "1970-01-15",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-05",
+   "ad": "1970-01-18",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-06",
+   "ad": "1970-01-19",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-12",
+   "ad": "1970-01-25",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-13",
+   "ad": "1970-01-26",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-14",
+   "ad": "1970-01-27",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-15",
+   "ad": "1970-01-28",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-16",
+   "ad": "1970-01-29",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-26",
+   "ad": "1970-02-08",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-27",
+   "ad": "1970-02-09",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-28",
+   "ad": "1970-02-10",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-29",
+   "ad": "1970-02-11",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-10-30",
+   "ad": null,
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-02",
+   "ad": "1970-02-13",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-03",
+   "ad": "1970-02-14",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-05",
+   "ad": "1970-02-16",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-06",
+   "ad": "1970-02-17",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-13",
+   "ad": "1970-02-24",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-17",
+   "ad": "1970-02-28",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-18",
+   "ad": "1970-03-01",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-19",
+   "ad": "1970-03-02",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-20",
+   "ad": "1970-03-03",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-23",
+   "ad": "1970-03-06",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-24",
+   "ad": "1970-03-07",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-25",
+   "ad": "1970-03-08",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-26",
+   "ad": "1970-03-09",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-11-27",
+   "ad": "1970-03-10",
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2026-12-03",
+   "ad": "1970-03-16",
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_ca_verification_pass_2026-12-03.json",
+    "p_agent4_merger_structured_evidence_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json",
+    "p_agent4_suspension_resumption_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "AMBIGUOUS_BS_VS_AD"
+  },
+  {
+   "bs": "2050-90-93",
+   "ad": null,
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  },
+  {
+   "bs": "2050-93-95",
+   "ad": null,
+   "sources": [
+    "p_agent4_merger_structured_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  },
+  {
+   "bs": "2053-05-90",
+   "ad": null,
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  },
+  {
+   "bs": "2053-99-99",
+   "ad": null,
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  },
+  {
+   "bs": "2059-05-00",
+   "ad": null,
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  },
+  {
+   "bs": "2059-05-39",
+   "ad": null,
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  },
+  {
+   "bs": "2079-28-76",
+   "ad": null,
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  },
+  {
+   "bs": "2080-81-20",
+   "ad": null,
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "p_agent4_ca_verification_pass_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  },
+  {
+   "bs": "2081-02-97",
+   "ad": null,
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  },
+  {
+   "bs": "2083-48-41",
+   "ad": null,
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  },
+  {
+   "bs": "2083-84-53",
+   "ad": null,
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  },
+  {
+   "bs": "2085-03-38",
+   "ad": null,
+   "sources": [
+    "p_agent4_ca_evidence_ledger_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  },
+  {
+   "bs": "2085-90-34",
+   "ad": null,
+   "sources": [
+    "p_agent4_p355_resolution_evidence_2026-12-03.json"
+   ],
+   "explicit_bs_field": false,
+   "flag": "INVALID_BS_DATE"
+  }
+ ],
+ "semantics": "AD dates are converter output, not independently re-derived per date; anchors + range checks bound the error surface. OCR-extracted BS dates remain UNVERIFIED until page-image review.",
+ "admitted_records": 0
+}

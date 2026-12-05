@@ -1,0 +1,53 @@
+{
+ "artifact": "agent10_l5_agent3_consumer_2026-12-03",
+ "producer": "Agent8 canonical_release vendor_agent8_ed9ef0c5 (vendored byte-identical)",
+ "consumer": "Agent3 canonical_history_consumer vendor_agent3_c2695417 (vendored byte-identical)",
+ "bundle": "staging_bundle_rel-2026-01-05a_2026-01-05d.json",
+ "bundle_sha256": "574a671889fd4bf3698e109d9dad45ebd7033a276e81ce44c54f012eb3a44c42",
+ "consumer_root": "/var/folders/pr/6nq4yg0j4w7fbjwx8lr1g5d00000gn/T/a10l5c_8xou64s_/consumer",
+ "inspect": {
+  "status": "ADMITTED_FOR_RESEARCH",
+  "admission_allowed": true,
+  "production_promotion_allowed": false,
+  "bundle_id": "staging_bundle_rel-2026-01-05a_2026-01-05d",
+  "release_id": "rel-2026-01-05a",
+  "generation_id": "rel-2026-01-05a",
+  "eligible_records": 1,
+  "verified_payload_files": 15,
+  "gate_approval_authenticated": true,
+  "summary_gate_authenticated": true,
+  "reasons": [],
+  "policy": "release_bundle_fail_closed_no_self_activation_no_production_promotion"
+ },
+ "bars": {
+  "status": "LOADED",
+  "bar_count": 1,
+  "quarantined_rows": 1,
+  "production_promotion_allowed": false
+ },
+ "pit_cutoff_before_available_at": {
+  "status": "LOADED",
+  "bar_count": 0,
+  "quarantined_rows": 2
+ },
+ "tamper": {
+  "status": "BLOCKED",
+  "reasons": [
+   "payload_sha256_mismatch:canonical/ohlcv_2015.csv"
+  ]
+ },
+ "checks": {
+  "bundle_admitted_for_research": true,
+  "payload_files_verified": true,
+  "gate_authenticated": true,
+  "eligible_bar_emitted": true,
+  "noneligible_quarantined": true,
+  "no_production_promotion": true,
+  "pit_cutoff_excludes": true,
+  "tamper_rejected": true
+ },
+ "admitted_records_real_repo": 0,
+ "research_only": true,
+ "note": "synthetic rehearsal fixtures only; no real production data activated",
+ "all_checks_pass": true
+}
