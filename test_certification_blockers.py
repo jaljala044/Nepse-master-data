@@ -24,7 +24,7 @@ class CertificationBlockerAuditTests(unittest.TestCase):
         self.file = self.root / PAYLOAD
         self.file.parent.mkdir(parents=True)
         self.manifest_path = Path("evidence/generation.json")
-        (self.root / self.manifest_path).parent.mkdir(parents=True)
+        (self.root / self.manifest_path).parent.mkdir(parents=True, exist_ok=True)
         self.record = dict.fromkeys(REQUIRED, "VERIFIED")
         self.record.update({
             "symbol": "AAA", "security_id": "1",
