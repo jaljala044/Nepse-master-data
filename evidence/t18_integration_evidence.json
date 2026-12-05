@@ -4,12 +4,12 @@
  "producer": {
   "repo": "jaljala044/Nepse-master-data",
   "branch": "t04_t08-incremental-acquisition",
-  "ledger_sha256": "100d523ee0a0470481a9a88d3134accde4ef8ec148444d369d61d186650d569a",
-  "t17_manifest": "714d5136e3e0789cab9c4ac2c061c31b704a76fababb0896989dd1ea89f513af"
+  "ledger_sha256": "e758b9bb57a7e1d4dde7683519a50ae50486acfe35dfd64a871cb87631ee4ba7",
+  "t17_manifest": "48132d054874b2dd7402b909768eddcc7e2bca7bb6c27ad3d32961ee2439a0f1"
  },
  "rejection_verification": {
-  "total_checks": 1041,
-  "rejected": 1041,
+  "total_checks": 841,
+  "rejected": 841,
   "leaks": [],
   "pair_integrity_dates": 3,
   "detail": {
@@ -36,10 +36,6 @@
    "restricted_no_reference": {
     "tested": 30,
     "rejected": 30
-   },
-   "restricted_instrument_type_conflict": {
-    "tested": 200,
-    "rejected": 200
    },
    "restricted_partial_coverage": {
     "tested": 200,

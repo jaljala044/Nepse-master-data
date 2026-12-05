@@ -4,14 +4,15 @@
  "producer": {
   "repo": "jaljala044/Nepse-master-data",
   "branch": "agent7/l5-historical-intraday-qualification",
-  "candle_methodology": "t17-t13-candles-1.3.0",
-  "ledger_methodology": "t13-strict-timestamp-2.6.2"
+  "candle_methodology": "t17-t13-candles-1.3.2",
+  "ledger_methodology": "t13-strict-timestamp-2.6.3",
+  "pr85_head": "05eeadee"
  },
  "consumer": {
   "repo": "jaljala044/nepse-elite-ai-scanner-pro",
   "pr": 566,
   "head": "ca541ca6",
-  "assessment": "no T17 intraday-candle consumer found on PR#566 head; PWA renders daily/live layers only -> BLOCKED_EXTERNAL on consumer wiring"
+  "assessment": "PR#566 @ca541ca6: no T17 intraday-candle consumer wired; PWA renders daily/live layers only -> Agent9 owns runtime integration per contract below"
  },
  "artifact": {
   "dir": "evidence/t17_intraday/",
@@ -54,5 +55,6 @@
   "turnover=sum(qty*rate) exact Decimal; amount field never used",
   "ambiguous_ties>0 intervals flagged; do not silently interpolate",
   "no missing-interval fill; gaps render as absent buckets"
- ]
+ ],
+ "agent8_handoff": "latest qualified artifacts: ledger 2.6.3 (VERIFIED_OC 53,429), candles 1.3.2 (207 pairs); eligibility = decision==VERIFIED_OC only"
 }

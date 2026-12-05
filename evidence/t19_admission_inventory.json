@@ -2,18 +2,17 @@
  "task": "T05_admission_inventory",
  "generated": "2026-12-02",
  "inventories": {
-  "REVIEW_READY": 53143,
-  "INCOMPLETE_EVIDENCE": 17735,
+  "REVIEW_READY": 53429,
+  "INCOMPLETE_EVIDENCE": 17449,
   "QUARANTINED": 8,
   "RESTRICTED_CHRONOLOGY": 3
  },
  "decision_counts": {
-  "VERIFIED_OC": 53143,
+  "VERIFIED_OC": 53429,
   "RESTRICTED_NON_EQUITY_INSTRUMENT": 13509,
   "RESTRICTED_INSTRUMENT_TYPE_UNKNOWN": 996,
   "RESTRICTED_OC_MISMATCH": 2148,
   "RESTRICTED_NO_REFERENCE": 30,
-  "RESTRICTED_INSTRUMENT_TYPE_CONFLICT": 286,
   "RESTRICTED_PARTIAL_COVERAGE": 766,
   "RESTRICTED_NO_VALID_TRANSACTIONS": 8,
   "RESTRICTED_PAIR_INTEGRITY": 3
@@ -138,8 +137,8 @@
  },
  "t17_candle_files": 207,
  "artifact_hashes": {
-  "ledger": "100d523ee0a0470481a9a88d3134accde4ef8ec148444d369d61d186650d569a",
-  "t17_manifest": "714d5136e3e0789cab9c4ac2c061c31b704a76fababb0896989dd1ea89f513af"
+  "ledger": "e758b9bb57a7e1d4dde7683519a50ae50486acfe35dfd64a871cb87631ee4ba7",
+  "t17_manifest": "48132d054874b2dd7402b909768eddcc7e2bca7bb6c27ad3d32961ee2439a0f1"
  },
  "agent8_canonical": "PARTIAL \u2014 PR#45 head 3167343cdc; canonical release engine not executed against T13/T17 partitions in this run",
  "restrictions": "REVIEW_READY != admitted; all classes remain research evidence pending independent acceptance",
