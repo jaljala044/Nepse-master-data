@@ -1,0 +1,57 @@
+{
+ "artifact": "p_agent4_ocr_ca_candidate_reconciliation",
+ "generated": "2026-12-03",
+ "agent": 4,
+ "task": "T08 candidate-count reconciliation",
+ "source_artifact": "p_agent4_ocr_ca_candidates_2026-12-03.json",
+ "counts": {
+  "candidate_records": 223,
+  "unique_by_capture_page_line": 223,
+  "kind_assignments_total": 226,
+  "multi_label_records": 3,
+  "unique_symbols": 19,
+  "unresolved_identities": 0,
+  "verified_events": 0,
+  "unverified_events": 223
+ },
+ "kind_counts": {
+  "dividend": 84,
+  "merger_acquisition": 44,
+  "bonus_issue": 68,
+  "trading_suspension": 14,
+  "stock_split": 13,
+  "trading_resumption": 3
+ },
+ "multi_label_examples": [
+  {
+   "capture_id": "p158-465273960f9f775e",
+   "page": 2,
+   "line": 34,
+   "kinds": [
+    "trading_suspension",
+    "trading_resumption"
+   ]
+  },
+  {
+   "capture_id": "p158-4a85ce364d41ccb3",
+   "page": 7,
+   "line": 7,
+   "kinds": [
+    "merger_acquisition",
+    "trading_suspension"
+   ]
+  },
+  {
+   "capture_id": "p158-4bbdf51ca8e8460f",
+   "page": 2,
+   "line": 49,
+   "kinds": [
+    "trading_suspension",
+    "trading_resumption"
+   ]
+  }
+ ],
+ "discrepancy_resolution": "226 = sum of per-kind label assignments; 223 = unique candidate records. 3 records carry two labels (e.g., suspension+resumption on one line). No records dropped; totals intentionally differ.",
+ "duplicate_notices": "payload-level dedup is enforced upstream by payload_sha256 in the OCR index; candidate records are per capture_id page-line and do not dedup further.",
+ "admitted_records": 0
+}

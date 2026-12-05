@@ -1,0 +1,1240 @@
+{
+ "artifact": "p_agent4_merger_structured_evidence",
+ "generated": "2026-12-03",
+ "agent": 4,
+ "task": "Corporate-action evidence closure T02",
+ "conversion": "nepali-date-converter==0.0.1 (spot-verified BS2077/04/01->2020-07-16, 2078/12/01->2022-03-15, 2080/04/01->2023-07-17)",
+ "verification_status": "UNVERIFIED_OCR_REVIEW",
+ "admitted_records": 0,
+ "document_count": 38,
+ "documents": {
+  "55655": {
+   "news_id": 55655,
+   "document_title": "Unified Transaction after Merger with Suryodaya Laghubitta-(WOMI)",
+   "symbol_field": "SWMF",
+   "matched_predecessors": [
+    "WOMI"
+   ],
+   "published": "2022-03-20T11:11:03.097",
+   "doc_sha256": "63e8fc4c5c508f21c2c892421a3acbe2771e580a30bc0a85f6e85d7b91a4a747",
+   "pages_ocr": 2,
+   "predecessor_candidates": [
+    "WOMI"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [
+    {
+     "kind": "integrated_operation",
+     "bs": "2078-12-06",
+     "ad": "2022-03-20",
+     "page": 1,
+     "line": 15,
+     "raw_text": "मिति : २०७८।१२।०६"
+    },
+    {
+     "kind": "regulatory_approval",
+     "bs": "2070-11-01",
+     "ad": "2014-02-13",
+     "page": 1,
+     "line": 20,
+     "raw_text": "२०७०।११।०१ गते तथा कम्पनी रजिष्ट्रारको कार्यालयबाट मिति २०७८०।१२।०१ गतेको पत्र मार्फत स्वीकृति प्रदान"
+    },
+    {
+     "kind": "regulatory_approval",
+     "bs": "2078-12-19",
+     "ad": "2022-04-02",
+     "page": 1,
+     "line": 21,
+     "raw_text": "गरिए पश्चात्‌ संयुक्त मर्जर समितिको निर्णयानुसार आगामी मिति २०७८।१२।१९ गते देखि “सूर्योदय वोमी लघुवित्त"
+    },
+    {
+     "kind": "unclassified",
+     "bs": "2078-09-16",
+     "ad": "2021-12-31",
+     "page": 2,
+     "line": 10,
+     "raw_text": "पारित गरेको तथा सूर्योदय लघुवित्त विर मिति २०७८।०९।१६ गते सम्पन्न नवौँ"
+    }
+   ],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/55655/page-001.txt",
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/55655/page-002.txt"
+   ],
+   "admitted_records": 0
+  },
+  "55680": {
+   "news_id": 55680,
+   "document_title": "Joint Transaction in the name of Suryodaya WOMI Laghubitta-(WOMI)",
+   "symbol_field": "SWMF",
+   "matched_predecessors": [
+    "WOMI"
+   ],
+   "published": "2022-04-03T10:44:33.313",
+   "doc_sha256": "c75bb581f2f3fbdf07713999940cfbeefbd2bf245fa86b7e4f29116109f1537f",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "WOMI"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/55680/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "55681": {
+   "news_id": 55681,
+   "document_title": "Appointment of Chairman & Director-(WOMI)",
+   "symbol_field": "SWMF",
+   "matched_predecessors": [
+    "WOMI"
+   ],
+   "published": "2022-04-03T11:05:19.307",
+   "doc_sha256": "3e1c1c52fe0f4b1b4024b3191afc2f8565a07979920273f08dac1eeb5b162b0d",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "WOMI"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [
+    {
+     "kind": "unclassified",
+     "bs": "2078-12-20",
+     "ad": "2022-04-03",
+     "page": 1,
+     "line": 13,
+     "raw_text": "श्री नेपाल स्टक एक्सचेञ्ज लिमिटेड मिति : २०७८।१२।२०"
+    }
+   ],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/55681/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "55682": {
+   "news_id": 55682,
+   "document_title": "Appointment of CEO & DCEO-(WOMI)",
+   "symbol_field": "SWMF",
+   "matched_predecessors": [
+    "WOMI"
+   ],
+   "published": "2022-04-03T11:06:52.853",
+   "doc_sha256": "e9e67d4d1c13fd9297eb224797679842adb89b60feb83639cb6bb55ebf7734e8",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "WOMI"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/55682/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "56477": {
+   "news_id": 56477,
+   "document_title": "Information regarding merger MOU  [NLBBL] ",
+   "symbol_field": "NMLBBL",
+   "matched_predecessors": [
+    "NLBBL"
+   ],
+   "published": "2022-12-27T09:22:42.527",
+   "doc_sha256": "44def80ce3c74491457bb571514a73435dd761b4fe280f634daedc601bbbddb9",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "NLBBL"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/56477/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "56523": {
+   "news_id": 56523,
+   "document_title": "NIBL-Mega merger final approval from NRB [NIB] ",
+   "symbol_field": "NIMB",
+   "matched_predecessors": [
+    "NIB"
+   ],
+   "published": "2023-01-02T09:44:31.923",
+   "doc_sha256": "788eae525be447f1168aa2e0f89b1bdbf79841880174276e0a01f739e170f2b6",
+   "pages_ocr": 4,
+   "predecessor_candidates": [
+    "NIB"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [
+    {
+     "page": 2,
+     "line": 31,
+     "raw_text": "बैंक लिमिटेड र मेगा बैंक नेपाल लिमिटेडको कायम हुने शेयर स्वाप अनुपात १:०.१० अनुसार"
+    },
+    {
+     "page": 3,
+     "line": 27,
+     "raw_text": "(5) गाभ्ने/गाभिने (मर्जर) क्रममा दुवै संस्थाबीच निर्धारित शेयर स्वाप अनुपात अनुसार पुँजी"
+    }
+   ],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/56523/page-001.txt",
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/56523/page-002.txt",
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/56523/page-003.txt",
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/56523/page-004.txt"
+   ],
+   "admitted_records": 0
+  },
+  "56538": {
+   "news_id": 56538,
+   "document_title": "SEBON Final Approval NIBL-Mega Merger [NIB] ",
+   "symbol_field": "NIMB",
+   "matched_predecessors": [
+    "NIB"
+   ],
+   "published": "2023-01-03T15:25:33.253",
+   "doc_sha256": "65f70d22dcffd7f62e4731f3f02d4055b794f3fae210a3989c478a7bd19b6275",
+   "pages_ocr": 2,
+   "predecessor_candidates": [
+    "NIB"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [
+    {
+     "kind": "announcement",
+     "bs": "2079-09-19",
+     "ad": "2023-01-03",
+     "page": 2,
+     "line": 5,
+     "raw_text": "पत्र संख्या :- नि.वि. २०७९)८० मिति :- २०७९।०९।१९"
+    }
+   ],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/56538/page-001.txt",
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/56538/page-002.txt"
+   ],
+   "admitted_records": 0
+  },
+  "57555": {
+   "news_id": 57555,
+   "document_title": "Approval from OCR for NIBL and Mega merger [NIB] ",
+   "symbol_field": "NIMB",
+   "matched_predecessors": [
+    "NIB"
+   ],
+   "published": "2023-01-06T09:46:15.187",
+   "doc_sha256": "321fbf5e65a88a85d05ba1493db4821a087e5fd7f447d7a4b89a56682c10d7c4",
+   "pages_ocr": 7,
+   "predecessor_candidates": [
+    "NIB"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/57555/page-001.txt",
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/57555/page-002.txt",
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/57555/page-003.txt",
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/57555/page-004.txt",
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/57555/page-005.txt",
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/57555/page-006.txt",
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/57555/page-007.txt"
+   ],
+   "admitted_records": 0
+  },
+  "58574": {
+   "news_id": 58574,
+   "document_title": "NIBL-Mega Joint Operation Notice [NIB] ",
+   "symbol_field": "NIMB",
+   "matched_predecessors": [
+    "NIB"
+   ],
+   "published": "2023-01-08T10:33:19.647",
+   "doc_sha256": "e4d208c8f5789613ec2fe0f7c3178a203300630e98baab43e7d7af4a5292b4a3",
+   "pages_ocr": 3,
+   "predecessor_candidates": [
+    "NIB"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [
+    {
+     "page": 2,
+     "line": 25,
+     "raw_text": "Migration) प्रयोजनको लागि मिति २०७९/०९/२४ गते र मिति २०७९/०९/२६ गते दुई दिनको लागि दुबै संस्थाहरु"
+    },
+    {
+     "page": 3,
+     "line": 26,
+     "raw_text": "Migration) लगायतको प्रयोजनको लागि मिति २०७९/०९/२४५ गते र मिति २०७९/०९/२६ गते दुई दिनको लागि"
+    }
+   ],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/58574/page-001.txt",
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/58574/page-002.txt",
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/58574/page-003.txt"
+   ],
+   "admitted_records": 0
+  },
+  "58595": {
+   "news_id": 58595,
+   "document_title": "Merger MOU [LBL] ",
+   "symbol_field": "LSL",
+   "matched_predecessors": [
+    "LBL"
+   ],
+   "published": "2023-01-10T10:37:24.97",
+   "doc_sha256": "a2ada37494fad32bd893bdb7b1fc143ed7e0f0ad39db1469ae7fbf53fd5a22af",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "LBL"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/58595/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "59721": {
+   "news_id": 59721,
+   "document_title": "AGM approved merger  with Siddhartha Insurance  [PIC] ",
+   "symbol_field": "SPIL",
+   "matched_predecessors": [
+    "PIC"
+   ],
+   "published": "2023-01-17T13:49:47.133",
+   "doc_sha256": "f86541e66aba51678b2ee8d5b7bc1711384f4f080624631a5133cd8c15350bfb",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "PIC"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [
+    {
+     "page": 1,
+     "line": 16,
+     "raw_text": "कम्पनीले आ.व.२०७८।०७९ मा चक्ता पूजीको १४.२५ प्रतिशतले बोनस शेयर र ०.५५"
+    }
+   ],
+   "date_candidates": [
+    {
+     "kind": "announcement",
+     "bs": "2079-09-29",
+     "ad": "2023-01-13",
+     "page": 1,
+     "line": 5,
+     "raw_text": "पत्र संख्या: 0७९।८० TA. २९५१ | मिति: २०७९।०९।२९"
+    },
+    {
+     "kind": "announcement",
+     "bs": "2079-09-29",
+     "ad": "2023-01-13",
+     "page": 1,
+     "line": 12,
+     "raw_text": "उपरोक्त सम्बन्धमा आज मिति २०७९।०९।२९ गतेका दिन प्रिमियर इन्स्योरेन्स कम्पनी (नेपाल) लि."
+    }
+   ],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/59721/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "59818": {
+   "news_id": 59818,
+   "document_title": "Press Release about Final Merger Agreement between LGIL & SIC [LGIL] ",
+   "symbol_field": "LGIL",
+   "matched_predecessors": [
+    "SIC"
+   ],
+   "published": "2023-01-31T16:34:56.33",
+   "doc_sha256": "a690a5164f11480050db39da8f412b15a910bc006e384aa493e7a392316bcf45",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "SIC"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/59818/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "59822": {
+   "news_id": 59822,
+   "document_title": "Press Release about Final Merger Agreement between SIC & LGIL [SIC] ",
+   "symbol_field": "SALICO",
+   "matched_predecessors": [
+    "SIC"
+   ],
+   "published": "2023-02-01T09:44:38.55",
+   "doc_sha256": "f1dbe709d218577265917f6ff0589f5ee04d833e6d4a44f40dd17e66c1c59903",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "SIC"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [
+    {
+     "page_line": 9,
+     "raw": "सम्झौतामा सगरमाथा इन्स्योरेन्स कम्पनी",
+     "kind": "counterparty_candidate",
+     "page": 1
+    }
+   ],
+   "security_identifiers": [],
+   "ratio_candidates": [
+    {
+     "page": 1,
+     "line": 17,
+     "raw_text": "शेयर आदान प्रदान अनुपात (Swap Ratio) क्रमश १०० : ८० कायम रहनेछ |"
+    },
+    {
+     "page": 1,
+     "line": 19,
+     "raw_text": "Swap Ratio गणना गरी मर्जर पश्चात कायम हुने कम्पनीको चुक्ता पुजी रु.२,६२,२६,३८,१९५/- रहनेछ |"
+    }
+   ],
+   "date_candidates": [
+    {
+     "kind": "unclassified",
+     "bs": "2079-10-17",
+     "ad": "2023-01-31",
+     "page": 1,
+     "line": 8,
+     "raw_text": "२०७९।१०।१७ गते मंगलवार होटल च्याडिसनमा एक कार्यक्रम आयोजना गरी दुबै कम्पनीहरु एक आपसमा"
+    }
+   ],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/59822/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "61048": {
+   "news_id": 61048,
+   "document_title": "due to Commencement of Joint Operation between  Sagarmatha Insurance Co. Ltd and Lumbini General Insurance Co. Ltd  [SIC] ",
+   "symbol_field": "SALICO",
+   "matched_predecessors": [
+    "SIC"
+   ],
+   "published": "2023-03-12T10:07:04.167",
+   "doc_sha256": "82c67cd400df90957003dec51b32436a54557a4e0ee719350ce92f24bd2fce96",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "SIC"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/61048/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "61116": {
+   "news_id": 61116,
+   "document_title": "Joint Operation Through Same Software [SIC] ",
+   "symbol_field": "SALICO",
+   "matched_predecessors": [
+    "SIC"
+   ],
+   "published": "2023-03-23T13:19:47.39",
+   "doc_sha256": "ac6e65669ae19a31b210780eb19a4d3ef609f62f39d45e309e3830a8fa19c17c",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "SIC"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/61116/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "62157": {
+   "news_id": 62157,
+   "document_title": "Information about Final Merger Agreement  [UIC] ",
+   "symbol_field": "UAIL",
+   "matched_predecessors": [
+    "UIC"
+   ],
+   "published": "2023-04-02T09:19:55.647",
+   "doc_sha256": "7fb9fc9b483593235f7ca183a7d390ce31456b999b253b76bb1e270d643106d9",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "UIC"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/62157/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "62166": {
+   "news_id": 62166,
+   "document_title": "Information about Final Merger Agreement [NLBBL] ",
+   "symbol_field": "NMLBBL",
+   "matched_predecessors": [
+    "NLBBL"
+   ],
+   "published": "2023-04-02T10:41:33.82",
+   "doc_sha256": "9387e8e8d7335ec21e4b7394885a2068392b07a6fb70facd51bc053e9be975a2",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "NLBBL"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/62166/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "62170": {
+   "news_id": 62170,
+   "document_title": "Merger with UIC [AIL] ",
+   "symbol_field": "AIL",
+   "matched_predecessors": [
+    "UIC"
+   ],
+   "published": "2023-04-02T12:30:12.52",
+   "doc_sha256": "a9dddde5bbbb5b57b578a4b93cf58697738b0db21560ed24247815c07964c3de",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "UIC"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [
+    {
+     "kind": "unclassified",
+     "bs": "2079-12-16",
+     "ad": "2023-03-30",
+     "page": 1,
+     "line": 16,
+     "raw_text": "उपरोक्त सम्वन्धमा मिति २०७९।१२।१६ गते बसेको यस कम्पनीको संचालक समितिको १२० औं"
+    },
+    {
+     "kind": "unclassified",
+     "bs": "2079-12-15",
+     "ad": "2023-03-29",
+     "page": 1,
+     "line": 18,
+     "raw_text": "गाभ्ने, गाभिने सम्वन्धमा गठित संयुक्त मर्जर समितिको मिति २०७९।१२।१५ गते बसेको छैठौं बैठकको"
+    },
+    {
+     "kind": "announcement",
+     "bs": "2079-12-16",
+     "ad": "2023-03-30",
+     "page": 1,
+     "line": 22,
+     "raw_text": "अनुरोध गर्दछौं | साथै मिति २०७९।१२।१६ गते साँझ ६९ बजे दुबै कम्पनीका संचालक समितिका"
+    }
+   ],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/62170/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "64320": {
+   "news_id": 64320,
+   "document_title": "Information of Joint Operation (Merger) [PLIC] ",
+   "symbol_field": "HLI",
+   "matched_predecessors": [
+    "PLI",
+    "PLIC"
+   ],
+   "published": "2023-05-05T18:01:48.223",
+   "doc_sha256": "f5d340b63783966dd650617d449396d55d7a9a0f2fd86ae012a08b8b0f05a9ad",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "PLI",
+    "PLIC"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [
+    {
+     "page": 1,
+     "line": 21,
+     "raw_text": "साथै मिति २०८०।०१।२६ गते देखि तिनवटै कम्पनीको एकिकृत कारोवार शुरु गरिने भएको हुँदा Data Migration"
+    }
+   ],
+   "date_candidates": [
+    {
+     "kind": "announcement",
+     "bs": "2060-01-13",
+     "ad": "2003-04-26",
+     "page": 1,
+     "line": 11,
+     "raw_text": "मिति २०६०।०१।१३ गते र नेपाल धितोपत्र बोर्डबाट मिति २०००।०१।१९ गतेको पत्रानुसार अन्तिम स्वीकृती प्राप्त"
+    },
+    {
+     "kind": "announcement",
+     "bs": "2000-01-19",
+     "ad": "1943-05-02",
+     "page": 1,
+     "line": 11,
+     "raw_text": "मिति २०६०।०१।१३ गते र नेपाल धितोपत्र बोर्डबाट मिति २०००।०१।१९ गतेको पत्रानुसार अन्तिम स्वीकृती प्राप्त"
+    },
+    {
+     "kind": "announcement",
+     "bs": "2080-01-20",
+     "ad": "2023-05-03",
+     "page": 1,
+     "line": 12,
+     "raw_text": "भएको साथै कम्पनी रजिष्ट्रारको कार्यालयबाट मिति २०८०।०१।२० गतेको पत्रानुसार प्राइम लाइफ इन्स्योरेन्स कम्पनी"
+    },
+    {
+     "kind": "regulatory_approval",
+     "bs": "2080-01-26",
+     "ad": "2023-05-09",
+     "page": 1,
+     "line": 17,
+     "raw_text": "Life Insurance Limited” कायम भई सो नामबाट मिति २०८०।०१।२६ गते मंगलबार (तदनुसार ९ मे २०२३)"
+    },
+    {
+     "kind": "announcement",
+     "bs": "2080-01-26",
+     "ad": "2023-05-09",
+     "page": 1,
+     "line": 21,
+     "raw_text": "साथै मिति २०८०।०१।२६ गते देखि तिनवटै कम्पनीको एकिकृत कारोवार शुरु गरिने भएको हुँदा Data Migration"
+    },
+    {
+     "kind": "announcement",
+     "bs": "2080-01-23",
+     "ad": "2023-05-06",
+     "page": 1,
+     "line": 22,
+     "raw_text": "प्रयोजनको लागि मिति २०८०।०१।२३, २४ र २५ गते तिन दिनको लागि यस प्राइम लाइफ इन्स्योरेन्स कम्पनी"
+    }
+   ],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/64320/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "64335": {
+   "news_id": 64335,
+   "document_title": "Approval for Merger from Special General Meeting  [UIC] ",
+   "symbol_field": "UAIL",
+   "matched_predecessors": [
+    "UIC"
+   ],
+   "published": "2023-05-08T16:12:45.53",
+   "doc_sha256": "5a8a100fe496603379a425f8b289ed60f3a5c0a8d80429f21d5366356c8bf94f",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "UIC"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [
+    {
+     "kind": "unclassified",
+     "bs": "2080-01-25",
+     "ad": "2023-05-08",
+     "page": 1,
+     "line": 6,
+     "raw_text": "मिति: २०८०।०१।२५"
+    }
+   ],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/64335/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "64392": {
+   "news_id": 64392,
+   "document_title": "LBL SRBL Merger MOA [LBL] ",
+   "symbol_field": "LSL",
+   "matched_predecessors": [
+    "LBL"
+   ],
+   "published": "2023-05-23T10:49:00.377",
+   "doc_sha256": "bfa634e762d775f983be08ee176527acf52ad95f44737ff2e89363acce3925c4",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "LBL"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [
+    {
+     "page": 1,
+     "line": 14,
+     "raw_text": "यस बैंक र श्री सन्राइज बैंक लिमिटेडबीच १:१ को शेयर स्वाप अनुपातमा गाभ्ने/गाभिने सम्बन्धी अन्तिम"
+    }
+   ],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/64392/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "64393": {
+   "news_id": 64393,
+   "document_title": "SRBL & LBL FINAL MERGER AGREEMENT (SOA) [SRBL] ",
+   "symbol_field": "SRBL",
+   "matched_predecessors": [
+    "LBL"
+   ],
+   "published": "2023-05-23T17:26:48.767",
+   "doc_sha256": "af3102ac5595b4efe47a3709735eead3c2cb52d36df9f746e0368dd410b020d8",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "LBL"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [
+    {
+     "page": 1,
+     "line": 15,
+     "raw_text": "बमोजिम यस बैंक र लक्ष्मी बैंक लिमिटेड बिच १:१ को शेयर स्वाप अनुपातमा गाभ्ने/ गाभिने"
+    }
+   ],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/64393/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "64398": {
+   "news_id": 64398,
+   "document_title": "Information about Joint Operation [UIC] ",
+   "symbol_field": "UAIL",
+   "matched_predecessors": [
+    "UIC"
+   ],
+   "published": "2023-05-24T15:14:38.627",
+   "doc_sha256": "8c48c580e11476ac9ccaee3c9413a2b41dd309a2c7f49cfc126e2c0ef2989592",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "UIC"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/64398/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "64614": {
+   "news_id": 64614,
+   "document_title": "Joint Operation of LBL and SRBL [LBL] ",
+   "symbol_field": "LSL",
+   "matched_predecessors": [
+    "LBL"
+   ],
+   "published": "2023-07-11T11:37:08.52",
+   "doc_sha256": "9b7c4b99e8c7e061008d4395d3a032f65fc2390048f7da5cc2699913c6f05a7d",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "LBL"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/64614/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "64617": {
+   "news_id": 64617,
+   "document_title": "Joint Operation of SRBL & LBL [SRBL] ",
+   "symbol_field": "SRBL",
+   "matched_predecessors": [
+    "LBL"
+   ],
+   "published": "2023-07-11T16:49:27.263",
+   "doc_sha256": "063f8f328fccd3b6bd54176c73a4bb5c722ae7d10dd3cc42ee35cef96a65ebe2",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "LBL"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/64617/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "64628": {
+   "news_id": 64628,
+   "document_title": "Regarding Merger [PLI] ",
+   "symbol_field": "PMLI",
+   "matched_predecessors": [
+    "PLI"
+   ],
+   "published": "2023-07-13T10:35:02.457",
+   "doc_sha256": "f6af7895e2aaa7940706cf13169b4cce1e3c0c37cd1be866e937b8b53ce14c73",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "PLI"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [
+    {
+     "page_line": 10,
+     "raw": "ी र श्री महालक्ष्मी लाइफ इन्स्योरेन्स लि. एक आपसमा गाभ्ने/गाभिने सम्बन्धमा श्री कम्पनी",
+     "kind": "counterparty_candidate",
+     "page": 1
+    }
+   ],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/64628/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "64670": {
+   "news_id": 64670,
+   "document_title": "Regarding Merger MOU  [KLBSL] ",
+   "symbol_field": "MATRI",
+   "matched_predecessors": [
+    "KLBSL"
+   ],
+   "published": "2023-07-26T10:24:42.673",
+   "doc_sha256": "a6315b418bdf12139c08acf47b680ee5000a1d88bfa2ef1f640275b42878a76e",
+   "pages_ocr": 2,
+   "predecessor_candidates": [
+    "KLBSL"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/64670/page-001.txt",
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/64670/page-002.txt"
+   ],
+   "admitted_records": 0
+  },
+  "64777": {
+   "news_id": 64777,
+   "document_title": "MOU agreement between Sadhana MFI and Sabaiko MFI for Merger [SDLBSL] ",
+   "symbol_field": "SMPDA",
+   "matched_predecessors": [
+    "SDLBSL"
+   ],
+   "published": "2023-09-03T08:13:56.853",
+   "doc_sha256": "855f98b923ac2f522b00c359a6706fa4bf964e4910714fef8fa7ec8856105584",
+   "pages_ocr": 2,
+   "predecessor_candidates": [
+    "SDLBSL"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/64777/page-001.txt",
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/64777/page-002.txt"
+   ],
+   "admitted_records": 0
+  },
+  "64916": {
+   "news_id": 64916,
+   "document_title": "Final approval of Merger [NLBBL] ",
+   "symbol_field": "NMLBBL",
+   "matched_predecessors": [
+    "NLBBL"
+   ],
+   "published": "2023-10-29T15:41:38.62",
+   "doc_sha256": "102565e06c51b999285339fe8669077b9e17ce7e08e70953aa6a6c2f0aece067",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "NLBBL"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/64916/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "65892": {
+   "news_id": 65892,
+   "document_title": "Notice of Integration Transaction of Nerude and Mirmire   Mirmire  [NLBBL] ",
+   "symbol_field": "NMLBBL",
+   "matched_predecessors": [
+    "NLBBL"
+   ],
+   "published": "2024-03-06T10:36:08.773",
+   "doc_sha256": "e21d7e655c74248b81f2cb81488f82d0abba095c1548ff4b4d656fe25baf8749",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "NLBBL"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [
+    {
+     "kind": "regulatory_approval",
+     "ad": "2020-99-33",
+     "bs": null,
+     "page": 1,
+     "line": 17,
+     "raw_text": "2020/99/33 गते गाभ्ने/गाभिने कार्य सम्पन्न गरि Awe मिर्मिरे लघुवित्त वित्तीय संस्था लिमिटेडको नामबाट"
+    }
+   ],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/65892/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "65937": {
+   "news_id": 65937,
+   "document_title": "Appointment Of Board Of Director after merger. [NLBBL] ",
+   "symbol_field": "NMLBBL",
+   "matched_predecessors": [
+    "NLBBL"
+   ],
+   "published": "2024-03-15T14:18:19.863",
+   "doc_sha256": "67d55307fd61d2b8d3d0306bd451c10d7a805f7c2ff6b7d4fa76e5a248de12f6",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "NLBBL"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/65937/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "65938": {
+   "news_id": 65938,
+   "document_title": "Appointment OF CEO After Merger. [NLBBL] ",
+   "symbol_field": "NMLBBL",
+   "matched_predecessors": [
+    "NLBBL"
+   ],
+   "published": "2024-03-15T14:19:14.493",
+   "doc_sha256": "f11cb8cf0db4ad7b9aee8cea00fd466248c1e2e8d53e3f89594d8f9b1369e03b",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "NLBBL"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/65938/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "65939": {
+   "news_id": 65939,
+   "document_title": "Appointment Of Company Secretary After Merge [NLBBL] ",
+   "symbol_field": "NMLBBL",
+   "matched_predecessors": [
+    "NLBBL"
+   ],
+   "published": "2024-03-15T14:20:32.457",
+   "doc_sha256": "6d1e2170aa7aa5c9f831a62b94531c6ea40a55261746b0433b9e9350939d1930",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "NLBBL"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/65939/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "66007": {
+   "news_id": 66007,
+   "document_title": "Merger Final MOU with Jalpa MF [KLBSL] ",
+   "symbol_field": "MATRI",
+   "matched_predecessors": [
+    "KLBSL"
+   ],
+   "published": "2024-04-02T09:50:09.373",
+   "doc_sha256": "8ca56cd7235f46bd7f7c3e9b1f0c63ecaf1190f8846bd7e0cb484a8c747465c7",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "KLBSL"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [
+    {
+     "kind": "announcement",
+     "ad": "2050-93-95",
+     "bs": null,
+     "page": 1,
+     "line": 26,
+     "raw_text": "2050/93/95 गते आईतबार साझ ४५:०० बजे गाभ्ने गाभिने (मर्जर) सम्बन्धी अन्तिम सम्झौतापत्रमा"
+    }
+   ],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/66007/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "66101": {
+   "news_id": 66101,
+   "document_title": "Information about Final Merger Agreement [SDLBSL] ",
+   "symbol_field": "SMPDA",
+   "matched_predecessors": [
+    "SDLBSL"
+   ],
+   "published": "2024-04-25T10:02:09.86",
+   "doc_sha256": "b2cab44dc6268a8c2c19a1fa54c085971f32a5fcbb5ec84aabb775c85d2a9154",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "SDLBSL"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/66101/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "66249": {
+   "news_id": 66249,
+   "document_title": "Final Approval Of Merger [SDLBSL] ",
+   "symbol_field": "SMPDA",
+   "matched_predecessors": [
+    "SDLBSL"
+   ],
+   "published": "2024-06-13T09:17:24.17",
+   "doc_sha256": "c0b8a790bad43dcaf35bff699e7c7b9994f19b92a013371d70a22bdee8a8c5a5",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "SDLBSL"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/66249/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "66316": {
+   "news_id": 66316,
+   "document_title": "Institution's name after merger. [SDLBSL] ",
+   "symbol_field": "SMPDA",
+   "matched_predecessors": [
+    "SDLBSL"
+   ],
+   "published": "2024-06-28T18:23:14.857",
+   "doc_sha256": "b2694bff69e0294eb25a1e229af83b8825ce12a318c5975a93f6b546e03f98d7",
+   "pages_ocr": 1,
+   "predecessor_candidates": [
+    "SDLBSL"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/66316/page-001.txt"
+   ],
+   "admitted_records": 0
+  },
+  "66346": {
+   "news_id": 66346,
+   "document_title": "Joint Operation and Transaction Close [SDLBSL] ",
+   "symbol_field": "SMPDA",
+   "matched_predecessors": [
+    "SDLBSL"
+   ],
+   "published": "2024-07-08T11:04:45.85",
+   "doc_sha256": "a68d4f71da0bab758bb7312002664647fcd9a16653ee8e0cd0e6a28f384bda85",
+   "pages_ocr": 2,
+   "predecessor_candidates": [
+    "SDLBSL"
+   ],
+   "successor_candidates": [],
+   "counterparty_lines": [],
+   "security_identifiers": [],
+   "ratio_candidates": [
+    {
+     "page": 2,
+     "line": 22,
+     "raw_text": "साथै, २०८१ साल आषाढ २० गतेदेखि दुबै संस्थाको एकीकृत कारोबार शुरु गरिने भएको हुँदा Data Migration"
+    }
+   ],
+   "date_candidates": [],
+   "verification_status": "UNVERIFIED_OCR_REVIEW",
+   "review_notes": "OCR-derived candidates only; swap ratios, effective dates and resumption dates require human verification. Integrated-operation dates are not trading resumption.",
+   "page_files": [
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/66346/page-001.txt",
+    "evidence/captures/p_agent4_merger_ocr_2026-12-03/66346/page-002.txt"
+   ],
+   "admitted_records": 0
+  }
+ },
+ "coordination": {
+  "agent_3": "effective-dated lifecycle mapping consumer",
+  "agent_8": "canonical certification consumer",
+  "note": "No factor may be computed until announcement, book-closure, effective and resumption dates are human-verified per doc."
+ }
+}

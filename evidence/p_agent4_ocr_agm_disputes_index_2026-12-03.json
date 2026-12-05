@@ -1,0 +1,46 @@
+{
+ "artifact": "p_agent4_ocr_agm_disputes",
+ "generated": "2026-12-03",
+ "agent": 4,
+ "task": "T03-AGM",
+ "note": "MLBBL AGM/dividend docs OCR'd from clean P158 payloads; resolves prior 'mojibake' blocker for these 3 docs; MEGA/RSDC/SIFC/SMH/PICL/BHPL still have zero acquired docs",
+ "admitted_records": 0,
+ "documents": [
+  {
+   "capture_id": "p158-c0bd0ec0f58a1460",
+   "symbol": "MLBBL",
+   "doc": "Cover Letter 78_1703221755663.PDF",
+   "class": "agm_document",
+   "published": "2023-12-22",
+   "page": 1,
+   "chars": 1261,
+   "mean_conf": 88.538,
+   "text_file": "evidence/captures/p_agent4_ocr_agm_disputes_2026-12-03/p158-c0bd0ec0f58a1460/page-001.txt",
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-52e5f09eda130114",
+   "symbol": "MLBBL",
+   "doc": "Dividend Declare letter_1795755120949.pdf",
+   "class": "corporate_action_notice",
+   "published": "2026-11-27",
+   "page": 1,
+   "chars": 1849,
+   "mean_conf": 85.326,
+   "text_file": "evidence/captures/p_agent4_ocr_agm_disputes_2026-12-03/p158-52e5f09eda130114/page-001.txt",
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  },
+  {
+   "capture_id": "p158-e67f17b161759af7",
+   "symbol": "MLBBL",
+   "doc": "Mithila Annual General Meeting Notice_1675571619591.pdf",
+   "class": "agm_document",
+   "published": "2023-02-05",
+   "page": 1,
+   "chars": 7871,
+   "mean_conf": 93.011,
+   "text_file": "evidence/captures/p_agent4_ocr_agm_disputes_2026-12-03/p158-e67f17b161759af7/page-001.txt",
+   "verification_status": "UNVERIFIED_OCR_REVIEW"
+  }
+ ]
+}
