@@ -126,5 +126,21 @@
    "UNCLASSIFIED": 0
   },
   "preserved": "suspension/CA/owner gates; 667 restricted; 11-29 uncertified; admitted_records=0; production AI DISABLED"
+ },
+ "t09_t14_final_corrections": {
+  "t09_universe_integrity": "service.universe() now returns separated dimensions {pit_member,current_snapshot_status,factual_eligibility,g13_restricted,admission=BLOCKED_NOT_AUTHORIZED} + tier CERTIFIED_CANDIDATE|RESEARCH_ONLY; certified_only excludes g13-restricted (BENH cannot pass while restricted) and temporal_bounds_unknown; no back-projection",
+  "t10_identity_validation": "_resolve_identity gathers matches across ALL supplied keys: conflicting symbol/sid/isin -> 409 IDENTITY_CONFLICT; duplicate mappings detected at load -> 409 AMBIGUOUS_IDENTITY; nothing silently resolved",
+  "t11_artifact_integrity": "expected_sha256 trusted digests verified at construction (ARTIFACT_HASH_MISMATCH/ARTIFACT_MISSING); artifact_set_sha256 binds master+calendar+g13 into one generation; absent g13 -> restriction_evidence_complete=false + RESTRICTION_EVIDENCE_INCOMPLETE codes, never silent",
+  "t12_strict_validation": "strict ISO dates (impossible dates, malformed, reversed ranges -> controlled 400); instrument enum enforced; suspension state UNKNOWN for non-A/D snapshots with interval=null; router catches all exceptions -> controlled 500 INTERNAL_ERROR",
+  "t13_calendar_reconciliation": "evidence/t13_calendar_reconciliation_2026-12-05.json \u2014 CORRECTED denominators 19->30: 12 trading-evidenced calendar defects (quarantine tier-D ~266-274 rows each, Apr12-Jun28) + 17 unresolved + 11-29 missing; 2015-02-18/12-27 are NOT voids (floorsheet rows exist, HOLD_MISSING_EVIDENCE); supersedes t02 sunday section",
+  "t14_delivery": "contracts.py v1.1.0 updated (dimensions, tier, new error codes, artifact integrity); 29 runtime tests incl. adversarial cases; Agent-9/9.1 handoff via t07 manifest + contracts",
+  "hashes": {
+   "service": "ea5a9e1981aed7741e74485b78c4f3e2f646cf45d605ee3da73dda2bbb0ab1b9",
+   "router": "614f6a3bb2bb7741e32b1e2cbd40b123c7aed11e6e962a4137ad808f6783670f",
+   "contracts": "f53d7da3d0fe6fd973007dfe850f131b445d89fee361e8755d9aff197ba4065e",
+   "t13": "ce75e8c4a1fddb7910720da034db4d79839d8abf0af43eed3019d3720178b62e",
+   "tests": "95ee8ce420553c7cc7c7e6238607bae7cd55b0edae12a09b5c5c664399da95b8"
+  },
+  "preserved": "BENH quarantine; 667 CA-restricted; unresolved identities; admitted_records=0; production AI DISABLED"
  }
 }

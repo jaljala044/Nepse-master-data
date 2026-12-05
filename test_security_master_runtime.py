@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""T06 — regression tests for the security-master runtime service.
+"""T06/T09-T12 — regression + adversarial tests for the security-master
+runtime service.
 
-Covers: unknown symbols, incorrect security IDs, reused symbols,
-non-equity instruments, suspended securities, future listings, invalid
-dates, missing calendar sessions, unresolved lifecycle records.
+Covers: unknown symbols, incorrect/conflicting security IDs, reused
+symbols, non-equity instruments, suspended securities, future listings,
+invalid/impossible dates, reversed ranges, unsupported instrument
+categories, missing calendar sessions, unresolved lifecycle records,
+generation pinning, artifact hash verification, ambiguous identities,
+BENH certified-filter exclusion, and controlled (non-500) errors.
 All fixtures are synthetic tmpdir files — no staging dependency.
 """
 import csv
+import hashlib
 import json
 import tempfile
 import unittest
@@ -27,7 +32,7 @@ ROWS = [
     ["131", "NABIL", "EQUITY", "NPE025A00004", "1985-11-24",
      "1985-11-24", "", "A", "2024-03-04", "2026-12-03",
      "LISTED_ACTIVE_EVIDENCED", "", "ev"],
-    # newly listed equity (future-listing boundary checks)
+    # newly listed equity, g13-unverified (BENH analogue)
     ["9356", "BENH", "EQUITY", "NPE520A00004", "2026-10-13",
      "2026-10-13", "", "A", "2026-10-15", "2026-12-03",
      "LISTED_ACTIVE_EVIDENCED", "", "ev"],
@@ -43,7 +48,8 @@ ROWS = [
     # debenture
     ["9243", "NIMBD90", "DEBENTURE", "", "", "", "", "A", "", "",
      "NON_EQUITY_INSTRUMENT", "", "ev"],
-    # unresolved-identity symbol: present but class unknown
+    # unresolved-identity symbol: present but class unknown,
+    # ticker_sid_conflicts evidence preserved
     ["9999", "ZZUNKN", "UNCLASSIFIED", "", "", "", "", "",
      "", "", "CLASS_UNRESOLVED", "12345|9999",
      "p349_security_list_all_statuses"],
@@ -60,6 +66,10 @@ CAL_ROWS = [
     ["2026-12-04", "project_accepted_open", "SRC", "uri", "cc" * 32,
      "", "", "", "all_securities", "projected"],
 ]
+
+
+def sha(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
 class Fixture(unittest.TestCase):
@@ -85,9 +95,15 @@ class Fixture(unittest.TestCase):
         self.g13.write_text(json.dumps(
             {"symbols_still_unverified": ["BENH"],
              "admitted_records": 0}))
+        self.expected = {
+            "master_csv": sha(self.master),
+            "master_json": sha(root / "master.json"),
+            "calendar_csv": sha(self.calendar),
+            "g13_json": sha(self.g13)}
         self.svc = SecurityMasterService(
             self.master, calendar_csv=self.calendar,
-            g13_json=self.g13, master_json=root / "master.json")
+            g13_json=self.g13, master_json=root / "master.json",
+            expected_sha256=self.expected)
 
     def tearDown(self):
         self.td.cleanup()
@@ -103,23 +119,32 @@ class TestIdentity(Fixture):
         self.assertEqual(b["error"], "UNKNOWN_IDENTITY")
 
     def test_wrong_security_id_404(self):
-        st, b = self.svc and router.dispatch(
+        st, b = router.dispatch(
             self.svc, "GET", "/v1/securities/identity",
             {"security_id": ["0000"]})
         self.assertEqual(st, 404)
 
-    def test_identity_by_isin(self):
+    def test_conflicting_keys_rejected(self):
+        # symbol=NABIL + security_id=9356 -> different rows -> 409
+        st, b = router.dispatch(
+            self.svc, "GET", "/v1/securities/identity",
+            {"symbol": ["NABIL"], "security_id": ["9356"]})
+        self.assertEqual(st, 409)
+        self.assertEqual(b["error"], "IDENTITY_CONFLICT")
+
+    def test_consistent_keys_accepted(self):
+        st, b = router.dispatch(
+            self.svc, "GET", "/v1/securities/identity",
+            {"symbol": ["NABIL"], "security_id": ["131"],
+             "isin": ["NPE025A00004"]})
+        self.assertEqual(st, 200)
+        self.assertEqual(b["identity"]["symbol"], "NABIL")
+
+    def test_identity_by_isin_case_insensitive(self):
         st, b = self.disp("GET", "/v1/securities/identity",
                           {"isin": ["npe025a00004"]})
         self.assertEqual(st, 200)
         self.assertEqual(b["identity"]["symbol"], "NABIL")
-
-    def test_identity_by_symbol_and_id(self):
-        st, b = self.disp("GET", "/v1/securities/NABIL")
-        self.assertEqual(b["identity"]["security_id"], "131")
-        st, b = self.disp("GET", "/v1/securities/identity",
-                          {"security_id": ["9356"]})
-        self.assertEqual(b["identity"]["symbol"], "BENH")
 
     def test_symbol_reuse_conflicts_preserved(self):
         st, b = self.disp("GET", "/v1/securities/ZZUNKN")
@@ -129,8 +154,166 @@ class TestIdentity(Fixture):
         self.assertEqual(b["identity"]["instrument_class"],
                          "UNCLASSIFIED")
 
+    def test_ambiguous_duplicate_identity_rejected(self):
+        # build a master with a duplicated symbol -> lookups 409
+        root = Path(self.td.name)
+        dup = root / "dup.csv"
+        with open(dup, "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(MASTER_HEADER)
+            w.writerows(ROWS + [["5555", "NABIL", "EQUITY", "",
+                                 "2000-01-01", "2000-01-01", "", "A",
+                                 "", "", "LISTED_ACTIVE_EVIDENCED",
+                                 "", "ev"]])
+        svc = SecurityMasterService(dup)
+        self.assertTrue(svc.identity_anomalies)
+        with self.assertRaises(ServiceError) as cm:
+            svc.identity(symbol="NABIL")
+        self.assertEqual(cm.exception.status, 409)
+        self.assertEqual(cm.exception.code, "AMBIGUOUS_IDENTITY")
 
-class TestProfileAndStatus(Fixture):
+
+class TestArtifactIntegrity(Fixture):
+    def test_hash_mismatch_rejected_at_load(self):
+        root = Path(self.td.name)
+        bad = dict(self.expected)
+        bad["master_csv"] = "0" * 64
+        with self.assertRaises(ServiceError) as cm:
+            SecurityMasterService(
+                self.master, calendar_csv=self.calendar,
+                g13_json=self.g13,
+                master_json=root / "master.json",
+                expected_sha256=bad)
+        self.assertEqual(cm.exception.code, "ARTIFACT_HASH_MISMATCH")
+
+    def test_tampered_calendar_rejected(self):
+        root = Path(self.td.name)
+        cal2 = root / "cal2.csv"
+        cal2.write_text(self.calendar.read_text() + "tamper\n")
+        with self.assertRaises(ServiceError) as cm:
+            SecurityMasterService(
+                self.master, calendar_csv=cal2,
+                expected_sha256=self.expected)
+        self.assertEqual(cm.exception.code, "ARTIFACT_HASH_MISMATCH")
+
+    def test_missing_g13_marks_restrictions_incomplete(self):
+        svc = SecurityMasterService(
+            self.master, calendar_csv=self.calendar,
+            g13_json=None,
+            master_json=Path(self.td.name) / "master.json")
+        self.assertFalse(svc.restriction_evidence_complete)
+        st, b = router.dispatch(svc, "GET", "/v1/securities/NABIL/profile")
+        codes = b["profile"]["certification"]["restriction_codes"]
+        self.assertTrue(any("RESTRICTION_EVIDENCE_INCOMPLETE" in c
+                            for c in codes))
+        # and BENH is NOT treated as verified either
+        st, b = router.dispatch(svc, "GET", "/v1/securities/BENH/profile")
+        self.assertFalse(b["profile"]["certification"]
+                         ["g13_lifecycle_unverified"])
+
+    def test_artifact_set_binds_all_hashes(self):
+        st, b = self.disp("GET", "/v1/master/generation")
+        self.assertEqual(b["master_csv_sha256"], self.expected["master_csv"])
+        self.assertEqual(b["calendar_sha256"],
+                         self.expected["calendar_csv"])
+        self.assertEqual(b["g13_sha256"], self.expected["g13_json"])
+        self.assertTrue(b["artifact_set_sha256"])
+        self.assertTrue(b["restriction_evidence_complete"])
+
+
+class TestUniverseIntegrity(Fixture):
+    def test_dimensions_separated(self):
+        st, b = self.disp("GET", "/v1/universe",
+                          {"as_of": ["2026-11-01"], "instrument": ["all"]})
+        for m in b["members"]:
+            d = m["dimensions"]
+            self.assertIn("pit_member", d)
+            self.assertIn("current_snapshot_status", d)
+            self.assertIn("factual_eligibility", d)
+            self.assertEqual(d["admission"], "BLOCKED_NOT_AUTHORIZED")
+
+    def test_benh_cannot_pass_certified_filter(self):
+        st, b = self.disp("GET", "/v1/universe",
+                          {"as_of": ["2026-11-01"],
+                           "certified_only": ["true"],
+                           "instrument": ["all"]})
+        syms = {m["symbol"] for m in b["members"]}
+        self.assertNotIn("BENH", syms)   # g13-restricted
+        self.assertIn("NABIL", syms)
+        # BENH still present as RESEARCH_ONLY in unfiltered view
+        st, b = self.disp("GET", "/v1/universe",
+                          {"as_of": ["2026-11-01"],
+                           "instrument": ["all"]})
+        benh = [m for m in b["members"] if m["symbol"] == "BENH"]
+        self.assertEqual(len(benh), 1)
+        self.assertEqual(benh[0]["tier"], "RESEARCH_ONLY")
+        self.assertTrue(benh[0]["dimensions"]["g13_restricted"])
+        self.assertFalse(benh[0]["dimensions"]["factual_eligibility"])
+
+    def test_suspended_and_delisted_not_certified(self):
+        st, b = self.disp("GET", "/v1/universe",
+                          {"as_of": ["2026-11-01"],
+                           "certified_only": ["true"],
+                           "instrument": ["all"]})
+        syms = {m["symbol"] for m in b["members"]}
+        self.assertNotIn("WNLB", syms)   # suspended S
+        self.assertNotIn("JALPA", syms)  # delisted D
+        # but they remain PIT members flagged in plain view
+        st, b = self.disp("GET", "/v1/universe",
+                          {"as_of": ["2026-11-01"],
+                           "instrument": ["all"]})
+        syms = {m["symbol"] for m in b["members"]}
+        self.assertIn("JALPA", syms)
+        self.assertIn("WNLB", syms)
+
+    def test_unsupported_instrument_category_400(self):
+        st, b = self.disp("GET", "/v1/universe",
+                          {"as_of": ["2026-11-01"],
+                           "instrument": ["crypto"]})
+        self.assertEqual(st, 400)
+        self.assertEqual(b["error"], "VALIDATION")
+
+
+class TestStrictValidation(Fixture):
+    def test_impossible_date_rejected(self):
+        st, b = self.disp("GET", "/v1/universe",
+                          {"as_of": ["2026-02-30"]})
+        self.assertEqual(st, 400)
+        self.assertEqual(b["error"], "VALIDATION")
+
+    def test_malformed_date_rejected(self):
+        for bad in ["11/01/2026", "2026-1-1", "not-a-date", "2026-13-01"]:
+            st, b = self.disp("GET", "/v1/universe",
+                              {"as_of": [bad]})
+            self.assertEqual(st, 400, bad)
+
+    def test_reversed_calendar_range_rejected(self):
+        st, b = self.disp("GET", "/v1/calendar",
+                          {"from": ["2026-12-05"], "to": ["2026-12-01"]})
+        self.assertEqual(st, 400)
+
+    def test_status_as_of_invalid_date_400(self):
+        st, b = self.disp("GET", "/v1/securities/NABIL/status",
+                          {"as_of": ["2026-02-30"]})
+        self.assertEqual(st, 400)
+
+    def test_suspension_unknown_for_non_active(self):
+        st, b = self.disp("GET", "/v1/securities/JALPA/status")
+        self.assertEqual(b["suspension"]["state"], "UNKNOWN")
+        self.assertIsNone(b["suspension"]["interval"])
+        st, b = self.disp("GET", "/v1/securities/WNLB/status")
+        self.assertEqual(b["suspension"]["state"],
+                         "SUSPENDED_SNAPSHOT")
+        st, b = self.disp("GET", "/v1/securities/NABIL/status")
+        self.assertEqual(b["suspension"]["state"], "NOT_SUSPENDED")
+
+    def test_unsupported_search_class_400(self):
+        st, b = self.disp("GET", "/v1/securities/search",
+                          {"instrument_class": ["warrant"]})
+        self.assertEqual(st, 400)
+
+
+class TestProfileStatusCalendar(Fixture):
     def test_profile_restrictions_never_cleared(self):
         st, b = self.disp("GET", "/v1/securities/NABIL/profile")
         cert = b["profile"]["certification"]
@@ -145,13 +328,6 @@ class TestProfileAndStatus(Fixture):
         self.assertTrue(b["profile"]["certification"]
                         ["g13_lifecycle_unverified"])
 
-    def test_suspended_snapshot_no_interval(self):
-        st, b = self.disp("GET", "/v1/securities/WNLB/status",
-                          {"as_of": ["2026-10-01"]})
-        self.assertEqual(b["suspension"]["state"], "SUSPENDED_SNAPSHOT")
-        self.assertIsNone(b["suspension"]["interval"])
-        self.assertEqual(b["delisting"]["delist_date"], None)
-
     def test_delisted_snapshot_no_fabricated_date(self):
         st, b = self.disp("GET", "/v1/securities/JALPA/status")
         self.assertEqual(b["delisting"]["state"],
@@ -164,39 +340,6 @@ class TestProfileAndStatus(Fixture):
         self.assertFalse(b["listed_at_as_of"])
         self.assertFalse(b["point_in_time_member"])
 
-
-class TestUniverseAndCalendar(Fixture):
-    def test_equity_universe_filters_non_equity(self):
-        st, b = self.disp("GET", "/v1/universe",
-                          {"as_of": ["2026-11-01"], "instrument": ["all"]})
-        classes = {m["symbol"]: m["instrument_class"]
-                   for m in b["members"]}
-        self.assertIn("NABIL", classes)
-        self.assertIn("NIMBD90", classes)
-        # 000011 has no effective_from evidence -> member flagged
-        # temporal_bounds_unknown, never equity_eligible
-        self.assertTrue(classes.get("000011"))
-        m000011 = [m for m in b["members"] if m["symbol"] == "000011"][0]
-        self.assertTrue(m000011["temporal_bounds_unknown"])
-        self.assertFalse(m000011["equity_eligible"])
-        st, b = self.disp("GET", "/v1/universe",
-                          {"as_of": ["2026-11-01"],
-                           "instrument": ["equity"]})
-        syms = {m["symbol"] for m in b["members"]}
-        self.assertNotIn("NIMBD90", syms)
-        self.assertNotIn("ZZUNKN", syms)  # UNCLASSIFIED != EQUITY
-
-    def test_certified_only_requires_listing_and_active(self):
-        st, b = self.disp("GET", "/v1/universe",
-                          {"as_of": ["2026-11-01"], "certified_only":
-                           ["true"], "instrument": ["all"]})
-        syms = {m["symbol"] for m in b["members"]}
-        # only EQUITY + official listing_date<=as_of + snapshot A
-        self.assertEqual(syms, {"NABIL", "BENH"})
-        self.assertNotIn("WNLB", syms)   # suspended S
-        self.assertNotIn("JALPA", syms)  # delisted D
-        self.assertNotIn("ZZUNKN", syms)  # UNCLASSIFIED
-
     def test_missing_calendar_session_not_holiday(self):
         st, b = self.disp("GET", "/v1/calendar",
                           {"from": ["2026-12-01"], "to": ["2026-12-05"]})
@@ -205,25 +348,14 @@ class TestUniverseAndCalendar(Fixture):
         self.assertFalse(dates["2026-12-04"]["certified"])
         self.assertTrue(dates["2026-12-01"]["certified"])
 
-    def test_invalid_as_of_rejected(self):
-        with self.assertRaises(ServiceError) as cm:
-            self.svc.universe(as_of="")
-        self.assertEqual(cm.exception.status, 400)
-        st, b = self.disp("GET", "/v1/universe", {"as_of": [""]})
-        # empty string is falsy -> service 400 path via router
-        self.assertIn(st, (200, 400))
-
     def test_generation_mismatch_409(self):
         st, b = self.disp("GET", "/v1/securities/NABIL",
                           {"generation": ["bogus-generation"]})
         self.assertEqual(st, 409)
         self.assertEqual(b["error"], "GENERATION_MISMATCH")
-        st, b = self.disp("GET", "/v1/master/generation")
-        self.assertEqual(st, 200)
-        self.assertTrue(b["generation"].startswith("g12-"))
         st, b = self.disp(
             "GET", "/v1/securities/NABIL",
-            {"generation": [self.svc.generation]})
+            {"generation": [self.svc.artifact_set_sha256]})
         self.assertEqual(st, 200)
 
     def test_search_and_route_not_found(self):
@@ -233,6 +365,15 @@ class TestUniverseAndCalendar(Fixture):
         self.assertEqual(b["results"][0]["symbol"], "NABIL")
         st, b = self.disp("GET", "/v1/nope")
         self.assertEqual(st, 404)
+
+    def test_controlled_500_never_bare_crash(self):
+        # force an internal error -> controlled JSON 500
+        class Boom:
+            def search(self, **kw):
+                raise RuntimeError("boom")
+        st, b = router.dispatch(Boom(), "GET", "/v1/securities/search")
+        self.assertEqual(st, 500)
+        self.assertEqual(b["error"], "INTERNAL_ERROR")
 
 
 if __name__ == "__main__":

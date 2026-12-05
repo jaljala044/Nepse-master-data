@@ -122,6 +122,10 @@ def dispatch(service, method, path, query=None, headers=None):
         except ServiceError as e:
             return e.status, {"error": e.code, "message": e.message,
                               **e.extra}
+        except Exception as e:  # controlled 500 — never a bare crash
+            return 500, {"error": "INTERNAL_ERROR",
+                         "message": "unexpected service error",
+                         "detail": str(e)[:200]}
     return 404, {"error": "NOT_FOUND",
                  "message": "no route matches {} {}".format(method, path)}
 
