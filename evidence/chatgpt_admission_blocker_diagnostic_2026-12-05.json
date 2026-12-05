@@ -1,0 +1,51 @@
+{
+  "generation_id": "rel-2026-12-05a",
+  "source_commit": "2cddfcfb3a43c6bc0baaf76f6485fe0bc99d6622",
+  "ledger_sha256": "cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31",
+  "summary_sha256": "052a38ab33451d0e556ca799164d10a2debcee3775b8340e3a5cb973956b4fc3",
+  "rows": 211311,
+  "unique_keys": 211311,
+  "unique_symbols": 204,
+  "duplicates": 0,
+  "ledger_eligible": 0,
+  "ledger_blocked": 211311,
+  "raw_price_valid_reported": 211311,
+  "turnover_compatible_reported": 83534,
+  "raw_and_turnover_recovery_cohort": 83534,
+  "recovery_cohort_blocker_combinations": {
+    "ca_clearance|point_in_time|adjusted_series_eligible": 83534
+  },
+  "blockers": {
+    "identity": 0,
+    "lifecycle": 0,
+    "session": 0,
+    "source_bytes": 0,
+    "source_provenance": 0,
+    "price_basis": 0,
+    "ca_clearance": 211311,
+    "point_in_time": 211311,
+    "admission_authority": 0,
+    "raw_price_eligible": 0,
+    "raw_price_authenticated": 0,
+    "adjusted_series_eligible": 211311,
+    "turnover_evidence": 127777
+  },
+  "exact_blocker_combinations": {
+    "ca_clearance|point_in_time|adjusted_series_eligible|turnover_evidence": 127777,
+    "ca_clearance|point_in_time|adjusted_series_eligible": 83534
+  },
+  "ledger_vs_strict_dimension_mismatches": 0,
+  "legacy_plaintext_approval_reported": true,
+  "authorization_verified_by_this_tool": false,
+  "source_evidence_reverified_by_this_tool": false,
+  "admission_performed": false,
+  "admitted_records": 0,
+  "production_activation": false,
+  "method": "Independent full traversal of pinned GitHub CSV and summary; ASCII SHA-256 implementation validated against abc known vector and both manifest pins. JavaScript cross-check, not Python CLI execution.",
+  "limitations": [
+    "Ledger labels are not independent source re-verification.",
+    "Legacy plaintext hash binding is not signed owner authorization.",
+    "Recovery cohort is not eligible or admitted.",
+    "No physical source files were inspected."
+  ]
+}
