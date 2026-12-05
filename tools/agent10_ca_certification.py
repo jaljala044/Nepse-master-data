@@ -268,9 +268,10 @@ def main() -> int:
                 clr["event_tiers"],
             "clearance_record_tiers":
                 clr["record_tiers"],
-            "note": ("Agent 4 app-CA OCR index grew 211->256 "
-                     "docs; VERIFIED records rose 27->86, "
-                     "PENDING fell 437->200 records."),
+            "note": ("Agent 4 @eaefd03a: app-CA OCR complete "
+                     "(701 unique payloads, PENDING_OCR tier "
+                     "eliminated); VERIFIED records rose 86->155, "
+                     "PARTIAL 333->464 records."),
         },
         "t01_certification": {
             "records": len(cert),
@@ -307,12 +308,14 @@ def main() -> int:
                 if r["zero_class"] == "EXPLICIT_ZERO_DECLARED"),
         },
         "t04_merger": {
-            "nimb": ("SINGLE_SOURCE_UNVERIFIED — condition (2) of "
+            "nimb": ("SINGLE_SOURCE_UNVERIFIED — acquirer "
+                     "direction verified (NIBL company no.5 "
+                     "absorbs Mega company no.1229, doc 57555 p3); "
                      "NRB letter 56523 states ratio १:०.१० in "
-                     "order 'नइब र मेगा' (NIBL first); acquirer "
-                     "NIBL verified (doc 57555) but direction of "
-                     "1:0.10 and scheme-document terms remain "
-                     "unresolved. Do NOT use for adjustment."),
+                     "order 'नइब र मेगा' (NIBL first) but whether "
+                     "1 NIBL↔0.10 Mega or 1 Mega→0.10 NIMB and "
+                     "scheme-document terms remain unresolved. "
+                     "Do NOT use for adjustment."),
             "klbsl_66007": ("NEEDS_IMAGE_REVIEW — dual-engine "
                             "OCR (tesseract + Apple Vision) both "
                             "fail on all dates; scan degradation "
