@@ -394,6 +394,11 @@
   "repo": "/Users/mac/Desktop/Nepse Elite V3.01/md-agent8-release"
  },
  "purpose": "Files that MUST NOT be deleted/renamed/moved by storage optimization; all are bound by sha256 in generation rel-2026-12-05a manifest or bundle staging_bundle_rel-2026-12-05a_2026-12-05a",
+ "raw_staging_roots": {
+  "authorized_raw_location": "/Volumes/Untitled 2/NEPSE RAW DATA/",
+  "note": "pre-existing raw evidence store referenced by producer pipelines; DO NOT delete/move during storage optimization; gitignored by design",
+  "primary": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging (27 GB; chukul_ohlcv_2015_2026, chukul_historydata, chukul_floorsheet, hf_floorsheet, kaggle_floorsheet, menace, aabishkar2, mazinod13_floorsheet, nepse_floorsheet_monthly, nepal variants etc.)"
+ },
  "release": {
   "bundle_id": "staging_bundle_rel-2026-12-05a_2026-12-05a",
   "dataset_sha256": "c0ba3fcc57d5d7765c20e8b0ed4f46da24931511c5df3b2dc3617ff205db85d9",
