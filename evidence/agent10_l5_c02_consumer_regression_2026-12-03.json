@@ -1,0 +1,184 @@
+{
+ "admitted_records": 0,
+ "agent3_consumer_regression": {
+  "all_pass": true,
+  "inspect_status": "ADMITTED_FOR_RESEARCH",
+  "ok": true
+ },
+ "all_checks_pass": true,
+ "artifact": "agent10_l5_c02_consumer_regression_2026-12-03",
+ "bundle_contract": {
+  "bundle": "staging_bundle_rel-2026-01-05b_2026-01-05c.json",
+  "ok": true,
+  "positive_errors": [],
+  "positive_ok": true,
+  "tamper_errors": [
+   "sha256_mismatch:archive_pre2011/ohlcv_pre2011.csv"
+  ],
+  "tamper_rejected": true
+ },
+ "byte_identity": {
+  "all_identical": true,
+  "files": [
+   {
+    "identical": true,
+    "local": "tests/vendor_agent8_ed9ef0c5/tools/bundle_contract.py",
+    "local_sha256": "417df8e545befba64d3fcdbfc8392a01c7d784af33c17d16a814afe8ba69d05a",
+    "path": "tools/bundle_contract.py",
+    "remote_sha256": "417df8e545befba64d3fcdbfc8392a01c7d784af33c17d16a814afe8ba69d05a",
+    "repo": "jaljala044/Nepse-master-data",
+    "sha": "ed9ef0c5983f4e41793c38fd4da330a6e99997e4"
+   },
+   {
+    "identical": true,
+    "local": "tests/vendor_agent8_ed9ef0c5/tools/canonical_release.py",
+    "local_sha256": "5af70d60065598d290db29e099a544ff23f3346af8ce1919615b1341f0307fe4",
+    "path": "tools/canonical_release.py",
+    "remote_sha256": "5af70d60065598d290db29e099a544ff23f3346af8ce1919615b1341f0307fe4",
+    "repo": "jaljala044/Nepse-master-data",
+    "sha": "ed9ef0c5983f4e41793c38fd4da330a6e99997e4"
+   },
+   {
+    "identical": true,
+    "local": "tests/vendor_agent8_ed9ef0c5/tools/operator_sign.py",
+    "local_sha256": "fb161bef5c12e01032afefea2d72428539485bfc2c3f4b4b57a3977c0ea1fece",
+    "path": "tools/operator_sign.py",
+    "remote_sha256": "fb161bef5c12e01032afefea2d72428539485bfc2c3f4b4b57a3977c0ea1fece",
+    "repo": "jaljala044/Nepse-master-data",
+    "sha": "ed9ef0c5983f4e41793c38fd4da330a6e99997e4"
+   },
+   {
+    "identical": true,
+    "local": "tests/vendor_agent8_ed9ef0c5/tools/owner_decision_package.py",
+    "local_sha256": "ddd65a952a171670f3c42d64c2c31a2e5902714065e506c4ca1b5c8e3f3a54c5",
+    "path": "tools/owner_decision_package.py",
+    "remote_sha256": "ddd65a952a171670f3c42d64c2c31a2e5902714065e506c4ca1b5c8e3f3a54c5",
+    "repo": "jaljala044/Nepse-master-data",
+    "sha": "ed9ef0c5983f4e41793c38fd4da330a6e99997e4"
+   },
+   {
+    "identical": true,
+    "local": "tests/vendor_agent8_ed9ef0c5/tools/p150_public_source_capture.py",
+    "local_sha256": "64dbd42a6357bfda1a49f54c6303f530357023460f3778d7b7efc42822f31a7c",
+    "path": "tools/p150_public_source_capture.py",
+    "remote_sha256": "64dbd42a6357bfda1a49f54c6303f530357023460f3778d7b7efc42822f31a7c",
+    "repo": "jaljala044/Nepse-master-data",
+    "sha": "ed9ef0c5983f4e41793c38fd4da330a6e99997e4"
+   },
+   {
+    "identical": true,
+    "local": "tests/vendor_agent8_ed9ef0c5/tools/p154_capture_attestation.py",
+    "local_sha256": "6148a8605d808fb6605aeab1240cd4b53cdb264a8a5e1670c3989f81948c75cb",
+    "path": "tools/p154_capture_attestation.py",
+    "remote_sha256": "6148a8605d808fb6605aeab1240cd4b53cdb264a8a5e1670c3989f81948c75cb",
+    "repo": "jaljala044/Nepse-master-data",
+    "sha": "ed9ef0c5983f4e41793c38fd4da330a6e99997e4"
+   },
+   {
+    "identical": true,
+    "local": "tests/vendor_agent8_ed9ef0c5/tools/p156_admission_verification.py",
+    "local_sha256": "f5159f17cedf2ac0f11220492903dbd42426dc72c517d8d528c5fc50443305c4",
+    "path": "tools/p156_admission_verification.py",
+    "remote_sha256": "f5159f17cedf2ac0f11220492903dbd42426dc72c517d8d528c5fc50443305c4",
+    "repo": "jaljala044/Nepse-master-data",
+    "sha": "ed9ef0c5983f4e41793c38fd4da330a6e99997e4"
+   },
+   {
+    "identical": true,
+    "local": "tests/vendor_agent8_ed9ef0c5/tools/p166_admission_integration.py",
+    "local_sha256": "8cfc28bc99c89ee18028f68810447e21660198d4fdbe58d7edfe77bf936a1a7e",
+    "path": "tools/p166_admission_integration.py",
+    "remote_sha256": "8cfc28bc99c89ee18028f68810447e21660198d4fdbe58d7edfe77bf936a1a7e",
+    "repo": "jaljala044/Nepse-master-data",
+    "sha": "ed9ef0c5983f4e41793c38fd4da330a6e99997e4"
+   },
+   {
+    "identical": true,
+    "local": "tests/vendor_agent8_ed9ef0c5/tools/release_gate.py",
+    "local_sha256": "4df91e03a42a9ce25c3e0ca3413c0d99f864db995da9af2b914099544722def6",
+    "path": "tools/release_gate.py",
+    "remote_sha256": "4df91e03a42a9ce25c3e0ca3413c0d99f864db995da9af2b914099544722def6",
+    "repo": "jaljala044/Nepse-master-data",
+    "sha": "ed9ef0c5983f4e41793c38fd4da330a6e99997e4"
+   },
+   {
+    "identical": true,
+    "local": "tests/vendor_agent8_ed9ef0c5/tools/verified_turnover.py",
+    "local_sha256": "5963c3dbe2596a8e5de98b83688a6a2853dee10df9c5c92c1547d2814369788b",
+    "path": "tools/verified_turnover.py",
+    "remote_sha256": "5963c3dbe2596a8e5de98b83688a6a2853dee10df9c5c92c1547d2814369788b",
+    "repo": "jaljala044/Nepse-master-data",
+    "sha": "ed9ef0c5983f4e41793c38fd4da330a6e99997e4"
+   },
+   {
+    "identical": true,
+    "local": "tests/vendor_agent8_ed9ef0c5/tools/verify_turnover_corroboration.py",
+    "local_sha256": "a313620675c4cd0608e0b777e3faed786120f6dc1d2ad78c6ac2b6963cbcc9c0",
+    "path": "tools/verify_turnover_corroboration.py",
+    "remote_sha256": "a313620675c4cd0608e0b777e3faed786120f6dc1d2ad78c6ac2b6963cbcc9c0",
+    "repo": "jaljala044/Nepse-master-data",
+    "sha": "ed9ef0c5983f4e41793c38fd4da330a6e99997e4"
+   },
+   {
+    "identical": true,
+    "local": "tests/vendor_agent8_ed9ef0c5/tools/verify_turnover_sidecar.py",
+    "local_sha256": "cfba4d315c34de2e101c33d66d74fe6d7a87287aed2a7c1453efeaa86fea560f",
+    "path": "tools/verify_turnover_sidecar.py",
+    "remote_sha256": "cfba4d315c34de2e101c33d66d74fe6d7a87287aed2a7c1453efeaa86fea560f",
+    "repo": "jaljala044/Nepse-master-data",
+    "sha": "ed9ef0c5983f4e41793c38fd4da330a6e99997e4"
+   },
+   {
+    "identical": true,
+    "local": "tests/vendor_agent3_c2695417/canonical_history_consumer.py",
+    "local_sha256": "e1775c1603e9241f5753df6ef4975feb6145e744c997e796388779b8ab5eb856",
+    "path": "backend/app/canonical_history_consumer.py",
+    "remote_sha256": "e1775c1603e9241f5753df6ef4975feb6145e744c997e796388779b8ab5eb856",
+    "repo": "jaljala044/nepse-elite-ai-scanner-pro",
+    "sha": "34a8eab8b880e16e2faf843a7a17bda004490899"
+   }
+  ]
+ },
+ "notes": {
+  "agent1": "evidence/certification producer branch \u2014 factual certification handoff C05",
+  "agent3": "PR #564 head advanced c2695417 -> 34a8eab8; canonical_history_consumer.py git blob sha UNCHANGED (6deec032a0ad) \u2014 vendored copy still byte-identical to current head",
+  "agent7": "chronology/identity evidence branch \u2014 handoff C05",
+  "agent9": "scanner/PWA integration branch; no correction-bundle consumer contract \u2014 handoff artifact delivered under C05"
+ },
+ "pipeline_regression_ed9ef0c5": {
+  "all_checks_pass": true,
+  "checks": {
+   "build_ok": true,
+   "bundle_ok": true,
+   "certify_ran": true,
+   "corrected_expected": 5,
+   "corrected_values_in_canonical": 5,
+   "excluded_window_not_canonical": true,
+   "not_admitted_excluded": true,
+   "pre2011_in_archive": true,
+   "real_repo_build_blocked": true,
+   "rollback_current_is_gen_a": true,
+   "rollback_restored_previous": true,
+   "session_date_alias": true,
+   "tamper_rejected": true,
+   "tier_b_not_admitted": true,
+   "unchanged_control_present": true,
+   "verify_ok": true
+  },
+  "ok": true
+ },
+ "research_only": true,
+ "turnover_sidecar": {
+  "ok": true,
+  "positive_rc": 0,
+  "sidecar_sha256": "ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1",
+  "wrong_sha_rejected": true
+ },
+ "upstream_heads": {
+  "agent1_pr75": "95f25dee6ace89c27c72efdf56b0e5ebc57a32d6",
+  "agent3_pr564": "34a8eab8b880e16e2faf843a7a17bda004490899",
+  "agent7_pr70": "adbea8433c520f52560f4cbb0941e2942d008eee",
+  "agent8_pr76": "ed9ef0c5983f4e41793c38fd4da330a6e99997e4",
+  "agent9_pr563": "c73ef4bcf496fe492d345b6ba004d6d073c3cf16"
+ }
+}

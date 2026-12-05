@@ -1,0 +1,29 @@
+{
+ "artifact": "agent10_l5_owner_review_package_2026-12-03",
+ "records": 1397,
+ "default_decision": "DEFER",
+ "decision_options": [
+  "APPROVE",
+  "REJECT",
+  "DEFER"
+ ],
+ "unsigned": true,
+ "note": "staged correction records only \u2014 distinct from Agent 8's human-review cohort; no signature or approval is created by this package",
+ "csv_sha256": "c305fab11b1626f918e64356f3fa67698799d3033e980ad316bce35d1e0f9bab",
+ "field_counts": {
+  "open": 1141,
+  "close": 56,
+  "high": 73,
+  "low": 73,
+  "volume": 54
+ },
+ "symbol_count": 247,
+ "consumer_dispositions": {
+  "STAGED_PENDING_APPROVAL": 1397,
+  "REJECT_INVALID_GEOMETRY": 21,
+  "INCOMPLETE_EVIDENCE": 65,
+  "REFERENCE_ONLY": 6
+ },
+ "admitted_records": 0,
+ "research_only": true
+}
