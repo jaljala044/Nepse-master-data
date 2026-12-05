@@ -1,0 +1,136 @@
+{
+ "artifact": "p_agent4_downstream_delivery_manifest",
+ "generated": "2026-12-05",
+ "agent": 4,
+ "task": "T14 final downstream delivery manifest — both OCR batches COMPLETE; head 6af0e30e",
+ "admitted_records": 0,
+ "semantics": "All artifacts are CANDIDATE/UNVERIFIED unless stated; no CA-free clearance issued; ratios/dates require page-level review.",
+ "deliveries": {
+  "agent1_lifecycle_suspension": [
+   {
+    "path": "p_agent4_suspension_resumption_ledger_2026-12-03.json",
+    "sha256": "ece2dfd01014a2ec4f6ea1c1179c8fd3fd56834d11ecbf612b5d72dd85a0bb85",
+    "bytes": 22494
+   },
+   {
+    "path": "p_agent4_app_ca_event_timeline_2026-12-03.json",
+    "sha256": "c24733fd6b762501dedcf0c994860b4d72f0d75110c01f3f8c991cb58c36ae14",
+    "bytes": 2132336
+   },
+   {
+    "path": "p_agent4_p355_triggering_events_2026-12-03.json",
+    "sha256": "522dd851dab0f6723d34562486b7c057e7d13df417fdcae6b9bd799da793671a",
+    "bytes": 1146002
+   },
+   {
+    "path": "p_agent4_p355_resolution_evidence_2026-12-03.json",
+    "sha256": "09801c37d6bfc9c23dadf6a738b7bb6d950ac85112ea2235711b4dcf7156e5c7",
+    "bytes": 2029453
+   }
+  ],
+  "agent2_fundamentals": [
+   {
+    "path": "captures/p_agent4_agent2_ocr_handoff_2026-12-03",
+    "sha256": "c1e9fd9f6b7c2c53c8f82d7e535a1c95214e18ec28a9f6287f1a362682ca15e2",
+    "bytes": "dir",
+    "note": "FINAL: 733 docs (114 annual + 619 quarterly)"
+   }
+  ],
+  "agent3_ca_execution": [
+   {
+    "path": "p_agent4_app_ca_conflict_join_2026-12-03.json",
+    "sha256": "7f77c0f863b6faea5c699414e73468782c6d8b6a5e12e0d2b9a91adc1c3deab5",
+    "bytes": 7162940
+   },
+   {
+    "path": "p_agent4_app_ca_event_timeline_2026-12-03.json",
+    "sha256": "c24733fd6b762501dedcf0c994860b4d72f0d75110c01f3f8c991cb58c36ae14",
+    "bytes": 2132336
+   },
+   {
+    "path": "p_agent4_ca_unit_registry_v1_2026-12-03.json",
+    "sha256": "59aaa51337676d906a70cd262f6a32169316fd5efecd35266ba325a8b55dbcf8",
+    "bytes": 3184619
+   },
+   {
+    "path": "p_agent4_ocr_ca_candidates_2026-12-03.json",
+    "sha256": "557fc4861302ab682c8eb767b702bc836841bc5851435b9810719cb5046bfe33",
+    "bytes": 2124974,
+    "note": "FINAL financial-batch extraction: 3920 records/4074 assignments, 13 raced dups suppressed"
+   },
+   {
+    "path": "p_agent4_app_ca_candidates_2026-12-03.json",
+    "sha256": "e17ca4b24a9f9349dc6867d319dda7efc1e9fe359079f0c773b50105117e00aa",
+    "bytes": 1737242,
+    "note": "2848 records/3057 assignments"
+   }
+  ],
+  "agent8_canonical_clearance": [
+   {
+    "path": "p_agent4_ca_verification_pass_2026-12-03.json",
+    "sha256": "635d68fb85e263d256d6531b849e0ae625d32b9f23fc29093541b7753a513c56",
+    "bytes": 732547
+   },
+   {
+    "path": "p_agent4_ca_evidence_ledger_2026-12-03.json",
+    "sha256": "7ead83395df2a357a11481a613368b0db45fd3fdbda6135758f7878b3d441c28",
+    "bytes": 1709105
+   },
+   {
+    "path": "p_agent4_unit_verification_2026-12-03.json",
+    "sha256": "155b952c8b7171a6f03d71bad8de0e0ba925530b8233ff44b68683dec355f58e",
+    "bytes": 106178
+   },
+   {
+    "path": "p_agent4_case_verification_notes_2026-12-03.json",
+    "sha256": "34348bbfd2ee5caf8408f40fb653de254cf57ff3037aa81b600c119c1b5d3cd1",
+    "bytes": 4822
+   },
+   {
+    "path": "p_agent4_ocr_reconciliation_2026-12-04.json",
+    "sha256": "1c05646439d74e9ec669e35a3d5a4a55086f518e16c88a9db6439534bd90e526",
+    "bytes": 3232
+   },
+   {
+    "path": "p_agent4_agent11_acceptance_package_2026-12-03.json",
+    "sha256": "cac550df038c7d6c141a11dc27481c0f1490f74ec863051bba852ab9180d2c9a",
+    "bytes": 8823
+   }
+  ],
+  "agent10_corrections": [
+   {
+    "path": "p_agent4_agent10_date_review_queue_2026-12-03.json",
+    "sha256": "4c6ef896829e5fe5c142258001b20ecc81d2aead653d5f02822ab560e2cca8ab",
+    "bytes": 121264
+   },
+   {
+    "path": "p_agent4_agent10_review_pages_2026-12-03",
+    "sha256": "e6d6bee3fae0168ee68cba4686717e8bcae1836bce619d377c11b21a654e6757",
+    "bytes": "dir"
+   },
+   {
+    "path": "p_agent4_bs_ad_audit_2026-12-03.json",
+    "sha256": "f8fdf8d5a5791ea79031d47b0929470483202eb1b0afb7537f1aac715626c447",
+    "bytes": 72725
+   },
+   {
+    "path": "p_agent4_date_context_resolution_2026-12-03.json",
+    "sha256": "ab778a89b1d76879e927f7a601c1ab9f54da7ef2b4d310853796fa1b416be688",
+    "bytes": 49750
+   },
+   {
+    "path": "p_agent4_p355_appca_supplemental_evidence_2026-12-05.json",
+    "sha256": "9a4e68500cb1f78f3b80e99f9042a1956ad1c00bbe97708a7f73ea7adbc48d48",
+    "bytes": 2267675,
+    "note": "511 restricted records now carry app-CA OCR candidate events"
+   }
+  ],
+  "agent11_acceptance": [
+   {
+    "path": "p_agent4_agent11_acceptance_package_2026-12-03.json",
+    "sha256": "cac550df038c7d6c141a11dc27481c0f1490f74ec863051bba852ab9180d2c9a",
+    "bytes": 8823
+   }
+  ]
+ }
+}
