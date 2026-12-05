@@ -1,0 +1,18 @@
+{
+ "artifact": "p343_ohlcv_coordination",
+ "generated_utc": "2026-12-04T00:00:00+00:00",
+ "methodology_version": "p333-p340-v1",
+ "floorsheet_present_ohlcv_missing_gaps": 3121,
+ "distinct_gap_dates": 1677,
+ "gap_dates_in_affected_inventory": 463,
+ "gap_date_classes": {
+  "NOT_AFFECTED": 1214,
+  "RECOVERABLE": 189,
+  "PARTIAL": 259,
+  "VERIFIED_COMPLETE": 15
+ },
+ "finding": "broker transaction populations for these symbol-dates exist in floorsheet sources independent of OHLCV bars; p335 recovered broker-symbol aggregates cover them where the date was RECOVERABLE. OHLCV open/close reconstruction still requires effective-dated security identity + verified chronology (Agents 1/6/7 lane) \u2014 broker data does not substitute.",
+ "action": "no competing reconstruction; broker-side inputs delivered hash-bound; coordinate via Agents 1/6/7",
+ "admitted_records": 0,
+ "production_activation": false
+}

@@ -40,6 +40,7 @@ this engine never creates approvals, only consumes them.
 """
 import argparse
 import csv
+import gzip
 import hashlib
 import hmac
 import io
@@ -636,6 +637,95 @@ RESEARCH_EXTENSION_PRODUCERS = {
         "scope": "lifecycle_unverified_research_history",
         "status": "available",
     },
+    "effective_dated_security_master": {
+        "path": "evidence/g12_effective_dated_security_master_2026-12-04.csv",
+        "date_col": None,
+        "scope": "agent1_g12_effective_dated_security_master",
+        "status": "available",
+    },
+    "agent6_deduplicated_history": {
+        "path": "evidence/agent8_deduplicated_research_history_2026-12-04.csv",
+        "date_col": "trade_date",
+        "scope": "agent6_deduplicated_research_history",
+        "status": "available",
+    },
+    "agent6_floorsheet_reconstructed_ohlcv": {
+        "path": "evidence/agent6_ohlcv_v2_reconstructed_2026-12-03.csv",
+        "date_col": "trade_date",
+        "scope": "floorsheet_reconstructed_research_ohlcv",
+        "status": "available",
+    },
+    "broker_daily_p346": {
+        "path": "evidence/p335_recovered_broker_daily_2026-12-03.csv.gz",
+        "date_col": "trade_date",
+        "scope": "p346_qualified_broker_daily_research",
+        "status": "available",
+    },
+    "broker_window_p346": {
+        "path": "evidence/p346_broker_window_exact_2026-12-04.csv",
+        "date_col": "anchor_date",
+        "scope": "p346_seven_window_broker_exact",
+        "status": "available",
+    },
+    "ca_clearance_records": {
+        "path": "evidence/agent10_ca_clearance_2026-12-03.csv",
+        "date_col": "date",
+        "scope": "agent10_ca_clearance_record_ledger",
+        "status": "available",
+    },
+    "ca_clearance_events": {
+        "path": "evidence/agent10_ca_clearance_events_2026-12-03.csv",
+        "date_col": "date",
+        "scope": "agent10_ca_clearance_event_ledger",
+        "status": "available",
+    },
+    "agent7_intraday_session": {
+        "path": "evidence/t17_intraday/*.csv.gz",
+        "date_col": "date",
+        "scope": "agent7_t17_session_candles",
+        "status": "available",
+        "match": {"interval": "SESSION"},
+        "manifest": "evidence/t17_intraday_manifest.json",
+    },
+    "agent7_intraday_5m": {
+        "path": "evidence/t17_intraday/*.csv.gz",
+        "date_col": "date",
+        "scope": "agent7_t17_5m_candles",
+        "status": "available",
+        "match": {"interval": "5m"},
+        "manifest": "evidence/t17_intraday_manifest.json",
+    },
+    "agent7_intraday_15m": {
+        "path": "evidence/t17_intraday/*.csv.gz",
+        "date_col": "date",
+        "scope": "agent7_t17_15m_candles",
+        "status": "available",
+        "match": {"interval": "15m"},
+        "manifest": "evidence/t17_intraday_manifest.json",
+    },
+    "agent7_intraday_30m": {
+        "path": "evidence/t17_intraday/*.csv.gz",
+        "date_col": "date",
+        "scope": "agent7_t17_30m_candles",
+        "status": "available",
+        "match": {"interval": "30m"},
+        "manifest": "evidence/t17_intraday_manifest.json",
+    },
+    "agent7_intraday_60m": {
+        "path": "evidence/t17_intraday/*.csv.gz",
+        "date_col": "date",
+        "scope": "agent7_t17_60m_candles",
+        "status": "available",
+        "match": {"interval": "60m"},
+        "manifest": "evidence/t17_intraday_manifest.json",
+    },
+    "agent7_intraday_1m": {
+        "path": "evidence/t17_intraday/1m/*.csv.gz",
+        "date_col": "date",
+        "scope": "agent7_t17_1m_candles",
+        "status": "available",
+        "manifest": "evidence/t17_intraday_manifest.json",
+    },
 }
 
 
@@ -662,45 +752,70 @@ def emit_dataset_partition(root: Path, stage: Path, name: str,
             rel["reason"] = ("producer_absent_or_empty; contract "
                              "defined, no records fabricated")
         return rel
-    # year-glob producers
-    candidates = []
-    if "YYYY" in spec["path"]:
+    pattern = spec["path"]
+    if "YYYY" in pattern:
         import glob as _g
         candidates = sorted(Path(root).glob(
-            spec["path"].replace("YYYY", "*")))
+            pattern.replace("YYYY", "*")))
+    elif any(ch in pattern for ch in "*?["):
+        candidates = sorted(Path(root).glob(pattern))
     elif src.exists():
         candidates = [src]
-    rows_out = []
+    else:
+        candidates = []
+    match = spec.get("match") or {}
     fields = None
-    for p in candidates:
-        with open(p, newline="", encoding="utf-8-sig",
-                  errors="replace") as f:
-            rdr = csv.DictReader(f)
-            if fields is None:
-                fields = rdr.fieldnames
-            dc = spec.get("date_col")
-            for row in rdr:
-                if dc:
-                    d = parse_date(row.get(dc))
-                    if d is None:
+    out_fh = None
+    writer = None
+    out = None
+    accepted = 0
+    try:
+        for p in candidates:
+            opener = gzip.open if str(p).endswith(".gz") else open
+            with opener(p, "rt", newline="", encoding="utf-8-sig",
+                        errors="replace") as f:
+                rdr = csv.DictReader(f)
+                if fields is None:
+                    fields = rdr.fieldnames
+                dc = spec.get("date_col")
+                for row in rdr:
+                    if match and any(str(row.get(k, "")) != str(v)
+                                     for k, v in match.items()):
                         continue
-                    if d < date(2011, 1, 1):
-                        rel["pre2011"] += 1
-                        continue
-                    if date(2011, 1, 1) <= d <= date(2014, 12, 31):
-                        rel["excluded_window"] += 1
-                        continue
-                rows_out.append(row)
-    if rows_out and fields:
-        outdir = stage / "datasets" / name
-        outdir.mkdir(parents=True, exist_ok=True)
-        out = outdir / f"{name}.csv"
-        with open(out, "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=fields)
-            w.writeheader()
-            w.writerows(rows_out)
+                    if dc:
+                        d = parse_date(row.get(dc))
+                        if d is None:
+                            continue
+                        if d < date(2011, 1, 1):
+                            rel["pre2011"] += 1
+                            continue
+                        if date(2011, 1, 1) <= d <= date(2014, 12, 31):
+                            rel["excluded_window"] += 1
+                            continue
+                    if writer is None:
+                        outdir = stage / "datasets" / name
+                        outdir.mkdir(parents=True, exist_ok=True)
+                        out = outdir / f"{name}.csv"
+                        out_fh = open(out, "w", newline="")
+                        writer = csv.DictWriter(out_fh, fieldnames=fields)
+                        writer.writeheader()
+                    writer.writerow(row)
+                    accepted += 1
+    finally:
+        if out_fh is not None:
+            out_fh.close()
+    if len(candidates) == 1:
+        rel["source_path"] = str(candidates[0].relative_to(root))
+        rel["source_sha256"] = sha256_file(candidates[0])
+    if candidates:
+        rel["source_files"] = len(candidates)
+    manifest = spec.get("manifest")
+    if manifest and (root / manifest).exists():
+        rel["source_manifest"] = {"path": manifest,
+                                  "sha256": sha256_file(root / manifest)}
+    if accepted and fields:
         rel["file"] = str(out.relative_to(stage))
-        rel["records"] = len(rows_out)
+        rel["records"] = accepted
         # T03: "released" is reserved for authenticated-admission
         # partitions; verified producers are research-only candidates.
         rel["admission_state"] = ("APPROVED" if name == "ohlcv"
@@ -1055,6 +1170,54 @@ def cmd_build(root: Path, admission: Path, out_root: Path,
                                          "error": str(e),
                                          "admission_state": "BLOCKED"}
 
+    # Final unified research generation: bind the exact producer heads
+    # and input/output hashes consumed by the new research partitions.
+    successor_research_evidence = None
+    finput = root / "evidence/final_unified_generation_inputs_2026-12-04.json"
+    if finput.exists():
+        try:
+            fdoc = load_json(finput)
+            successor_research_evidence = {
+                "artifact": finput.name,
+                "sha256": sha256_file(finput),
+                "producer_heads": fdoc.get("producer_heads"),
+                "inputs": fdoc.get("inputs"),
+                "generated_artifacts": fdoc.get("generated_artifacts"),
+                "external_payloads": fdoc.get("external_payloads"),
+                "admitted_records": 0,
+            }
+        except Exception as e:
+            successor_research_evidence = {"artifact": finput.name,
+                                           "error": str(e),
+                                           "admission_state": "BLOCKED"}
+
+    # P0 closure: bind the verified dedup/floorsheet/lifecycle
+    # membership reconciliation (159,442 + 26,999 - 8,467 = 177,974
+    # distinct price keys; 636 restricted floorsheet rows preserved)
+    # into the immutable manifest by artifact hash.
+    membership_reconciliation = None
+    mrec = root / ("evidence/agent8_research_membership_"
+                   "reconciliation_2026-12-05.json")
+    if mrec.exists():
+        try:
+            mdoc = load_json(mrec)
+            membership_reconciliation = {
+                "artifact": mrec.name,
+                "sha256": sha256_file(mrec),
+                "status": mdoc.get("status"),
+                "admitted_records": 0,
+                "price_key_universe": mdoc.get("price_key_universe"),
+                "floorsheet_restricted_membership":
+                    mdoc.get("floorsheet_restricted_membership"),
+                "membership_policy": mdoc.get("membership_policy"),
+                "artifact_availability":
+                    mdoc.get("artifact_availability"),
+            }
+        except Exception as e:
+            membership_reconciliation = {"artifact": mrec.name,
+                                         "error": str(e),
+                                         "admission_state": "BLOCKED"}
+
     # T10: versioned scanner-facing manifest (feature eligibility,
     # provenance, missing-data restrictions, coverage)
     scanner_manifest = {
@@ -1071,7 +1234,7 @@ def cmd_build(root: Path, admission: Path, out_root: Path,
             "ohlcv_fields": "eligible_canonical_only",
             "chronology_status": "verified_open_sessions_only",
             "ca_adjustment": "UNADJUSTED_raw_only_no_inference",
-            "broker_coverage": "unavailable_until_producer_approved",
+            "broker_coverage": "p346_research_only_not_certified",
             "source_provenance": "per_record_provenance_ref",
             "dataset_scope": "trade_date>=2015-01-01; "
                              "2011-2014 excluded; pre-2011 archive only",
@@ -1137,6 +1300,8 @@ def cmd_build(root: Path, admission: Path, out_root: Path,
         "identity_admission": identity_admission,
         "extended_reference_universe": extended_reference,
         "instrument_classification": instrument_classification,
+        "successor_research_evidence": successor_research_evidence,
+        "research_membership_reconciliation": membership_reconciliation,
         "duplicate_reconciliation": {
             "groups": dup_report["groups"],
             "identical": dup_report["identical"],
@@ -3364,7 +3529,8 @@ def cmd_bundle(root: Path, gen_dir: Path, stamp: str):
             "no BUY signals from uncertified records",
             "research_only/reference_bound partitions are not admitted "
             "data",
-            "broker_aggregates producer unavailable",
+            "legacy broker_aggregates producer unavailable; P346 broker "
+            "payloads are RESEARCH_ONLY partitions, not admitted data",
             "identity corrections BLOCKED_APPROVAL pending signed P166 "
             "approvals",
             "duplicate resolution PENDING_AUTHENTICATED_POLICY"],
