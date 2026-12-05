@@ -28,6 +28,7 @@
  },
  "external_expenditure_usd": 0,
  "full_scale_import_measurements": {
+  "benchmark_host": "Intel Core i7-4870HQ x86_64 MacBook Pro (2015 15-inch), macOS 12.7.6 (21H1320), Python 3.15.2, duckdb 2.0.1; payload on exFAT volume /Volumes/Untitled 2",
   "database_file": "/Volumes/Untitled 2/NEPSE/Temp/a8_staging_fresh.duckdb",
   "database_size_bytes": 184549376,
   "fresh_import_sys_seconds": 6.07,
@@ -36,7 +37,7 @@
   "idempotent_reverify_seconds": 145.07,
   "imported_rows": "3,986,869 payload rows -> typed tables (see typed_readback_counts)",
   "imported_tables": 36,
-  "note": "measurements on Apple Silicon MacBook Pro, USB external drive payload, DuckDB via scripts/staging_release_refresh.py @ 6b2f305a; not production performance claims",
+  "note": "measurements on Intel x86_64 MacBook Pro (corrected from earlier Apple Silicon description), USB external drive payload, DuckDB via scripts/staging_release_refresh.py @ 6b2f305a; not production performance claims",
   "payload_bytes": 540917801,
   "payload_files": 39,
   "peak_memory": "not instrumented; DuckDB streaming insert, observed RSS within normal desktop envelope",

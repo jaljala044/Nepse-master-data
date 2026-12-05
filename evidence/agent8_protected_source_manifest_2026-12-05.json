@@ -17,6 +17,22 @@
    "sha256": "c0982a4ddf2e6d9084def22d4d952aece65f7ad9c2d28c94c6336b0c7fb89844"
   }
  },
+ "external_staged_copies": {
+  "generations": {
+   "note": "SAME PHYSICAL DISK as source worktrees \u2014 NOT independent disaster recovery",
+   "rel-2026-12-04a": "/Volumes/Untitled 2/NEPSE/release-assets/generations/rel-2026-12-04a (62/62 files byte-verified vs Desktop source)",
+   "rel-2026-12-05a": "/Volumes/Untitled 2/NEPSE/release-assets/generations/rel-2026-12-05a",
+   "verification": "file-by-file sha256 comparison, 62 files ok / 0 bad, 2026-12-05"
+  },
+  "p335_symbol_daily": {
+   "bytes": 225700478,
+   "independent_copy": "GitHub release asset (offsite) + local staged copy",
+   "path": "/Volumes/Untitled 2/NEPSE/release-assets/p335_recovered_broker_symbol_daily_2026-12-03.csv.gz",
+   "sha256": "c0982a4ddf2e6d9084def22d4d952aece65f7ad9c2d28c94c6336b0c7fb89844",
+   "verified": "EXACT MATCH to declared hash; recovered from GitHub release asset p335-symbol-daily-archive"
+  },
+  "p335_symbol_daily_manifest": "/Volumes/Untitled 2/NEPSE/release-assets/p335_symbol_daily_manifest.json"
+ },
  "generated_at_utc": "2026-12-05",
  "input_evidence_files": [
   {
@@ -388,6 +404,13 @@
    "sha256": "a686a29c6860a9b74995208e30e49b406fe0b65eea13cce4d91146ce6c116c5e"
   }
  ],
+ "l5_addendum_2026-12-05": {
+  "t01_physical_verification": "89/89 manifest-bound files verified present with matching sha256 (52 inputs + 37 payload files); 4 generated artifacts verified; 04a merged payload 27/27 files hash-verified; both DuckDB staging DBs and all worktrees present",
+  "t02_migrations": "generation payload trees copied to /Volumes/Untitled 2/NEPSE/release-assets/generations/ and byte-verified; originals preserved on Desktop pending owner authorization; 27GB data/staging remains Desktop-resident (producer raw evidence, migration candidate, not yet copied)",
+  "t05_asset_recovery": "p335 symbol_daily 225MB recovered+hash-verified; agent7_intraday_1m BLOCKED_EXTERNAL (producer methodology emits no 1m); legacy broker_aggregates BLOCKED (producer unavailable); security_identities present REFERENCE_BOUND (942 rows effective_dated_security_master)",
+  "t07_benchmark_correction": "benchmark host corrected to Intel x86_64 i7-4870HQ MacBook Pro, macOS 12.7.6, Python 3.15.2, duckdb 2.0.1, exFAT volume",
+  "t08_backup": "independent offsite backup exists ONLY for git-committed evidence/manifests (GitHub) and p335 release asset; generation payload trees and 27GB staging have NO independent backup \u2014 same-disk copies are not DR"
+ },
  "physical_roots": {
   "consumer_db": "/Volumes/Untitled 2/NEPSE/Temp/a8_staging_import.duckdb",
   "merged_consumer_payload": "/Volumes/Untitled 2/NEPSE/Temp/bundle_payload_rel-2026-12-05a",

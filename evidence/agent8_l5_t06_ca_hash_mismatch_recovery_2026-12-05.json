@@ -1,0 +1,57 @@
+{
+ "admitted_records": 0,
+ "artifact": "agent8_l5_t06_ca_hash_mismatch_physical_recovery",
+ "cases": [
+  {
+   "alternate_copy_git": "agent10/ca-factual-clearance @ caf43aae3 (current) / b4f47a1b5 (superseded)",
+   "current_bytes": 1775219,
+   "current_location": "/Volumes/Untitled 2/NEPSE/md-a10-ca-wt/evidence/agent10_ca_clearance_2026-12-03.json",
+   "current_sha256": "83e7db07df8c6a03566e1fae6f4b6d5a93deae9f9e7afb2805cb656c5dc89250",
+   "declared_v1_sha256": "a872fc0d8dc587a1974de16b61ff51be26f34fda18007165c9ab617103d5f660",
+   "document": "evidence/agent10_ca_clearance_2026-12-03.json",
+   "id": "out_json",
+   "physical_status": "BOTH_VERSIONS_PRESENT_VERIFIED",
+   "provenance": "clearance tool regenerated at 6feafccd after Agent-4 OCR-complete inputs; tier counts legitimately changed (VERIFIED 86\u2192155)",
+   "superseded_bytes_preserved": "md-agent8-release committed evidence (verified sha a872fc0d\u2026)"
+  },
+  {
+   "alternate_copy_git": "agent10/ca-factual-clearance @ caf43aae3 / b4f47a1b5",
+   "current_bytes": 85643,
+   "current_location": "/Volumes/Untitled 2/NEPSE/md-a10-ca-wt/evidence/agent10_ca_clearance_2026-12-03.csv",
+   "current_sha256": "5d87088a71259d8133dad2d40bdcf48c77ed1a255c8856ad4aa6cb1c74a52f24",
+   "declared_v1_sha256": "1d886e188df56ab1437fd9375e79e39b7ae8a41952c5632b64f0935a431dfb6e",
+   "document": "evidence/agent10_ca_clearance_2026-12-03.csv",
+   "id": "out_csv",
+   "physical_status": "BOTH_VERSIONS_PRESENT_VERIFIED",
+   "provenance": "same regeneration event as out_json",
+   "superseded_bytes_preserved": "md-agent8-release committed evidence (verified sha 1d886e18\u2026)"
+  },
+  {
+   "alternate_copy_git": "git show b4f47a1b5:evidence/agent10_ca_workspace/<file> reproduces superseded dbc30ddb bytes exactly",
+   "current_bytes": 4822,
+   "current_location": "/Volumes/Untitled 2/NEPSE/md-a10-ca-wt/evidence/agent10_ca_workspace/p_agent4_case_verification_notes_2026-12-03.json",
+   "current_matches_producer_manifest": true,
+   "current_sha256": "34348bbfd2ee5caf8408f40fb653de254cf57ff3037aa81b600c119c1b5d3cd1",
+   "declared_v1_sha256": "dbc30ddb114993559b7ad2dac32a530fcd3522929c541c06d8237565cb59f9fc",
+   "document": "evidence/agent10_ca_workspace/p_agent4_case_verification_notes_2026-12-03.json",
+   "id": "input:p_agent4_case_verification_notes_2026-12-03.json",
+   "physical_status": "BOTH_VERSIONS_PRESENT_VERIFIED",
+   "provenance": "re-vendored from producer head agent4/local-ocr-evidence-recovery @ 5a418588; new bytes match Agent-4 delivery-manifest declared sha256"
+  },
+  {
+   "alternate_copy_git": "git show b4f47a1b5:evidence/agent10_ca_workspace/<file> reproduces superseded 0f86a65b bytes exactly",
+   "current_bytes": 464954,
+   "current_location": "/Volumes/Untitled 2/NEPSE/md-a10-ca-wt/evidence/agent10_ca_workspace/p_agent4_ocr_app_ca_index_2026-12-03.json",
+   "current_sha256": "f3fade403255661bdaf57b4b728af060902baa1d69e9a6a18deac901cd093a4f",
+   "declared_v1_sha256": "0f86a65ba93d4ff43c53ffe063b932005ccf8fbcdcb86b1a30ed6dadc484e56c",
+   "document": "evidence/agent10_ca_workspace/p_agent4_ocr_app_ca_index_2026-12-03.json",
+   "id": "input:p_agent4_ocr_app_ca_index_2026-12-03.json",
+   "physical_status": "BOTH_VERSIONS_PRESENT_VERIFIED",
+   "provenance": "re-vendored at eaefd03a; producer head advanced to 5a418588; vendored bytes remain verified ancestor snapshot; consumed inputs unchanged"
+  }
+ ],
+ "generated_at_utc": "2026-12-05",
+ "resolution_summary": "All four v1-manifest SHA-256 mismatches resolved as ACCEPTED_SUCCESSOR_BYTES \u2014 legitimate producer byte evolution, not corruption. No declared hash was rewritten to force acceptance; v1 manifest preserved.",
+ "restrictions_preserved": "NIMB ratio direction SINGLE_SOURCE_UNVERIFIED, KLBSL doc 66007 NEEDS_IMAGE_REVIEW, MATRI/KLBSL identity, GMFIL, missing effective dates/approvals \u2014 all unchanged; no CA adjustment approved; admitted_records=0",
+ "source": "agent10/ca-factual-clearance docs/AGENT10_CA_CLEARANCE_MANIFEST_RECONCILIATION_2026-12-05.md + evidence/agent10_ca_clearance_manifest_v2_2026-12-05.json @ agent10 head (worktree /Volumes/Untitled 2/NEPSE/md-a10-ca-wt @ 282051e9b)"
+}
