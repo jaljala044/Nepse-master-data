@@ -1,0 +1,432 @@
+{
+ "artifact": "t13_calendar_reconciliation",
+ "generated": "2026-12-05",
+ "agent": 1,
+ "admitted_records": 0,
+ "supersedes": "t02_certified_calendar_extension_2026-12-05.json sunday_session_evidence_gaps_2026 (denominators corrected: 19->30)",
+ "correction": "prior artifact undercounted: quarantine partition DOES carry ~266-274 tier-D sharesansar rows for ALL 12 Sundays 2026-04-12..06-28 (column-3 trade_date recount), and omitted 2026-10-25/2026-11-01 from the unresolved list. Exact denominator now 30 absent Sun-Thu dates = 12 trading-evidenced + 17 unresolved + 1 missing",
+ "denominators": {
+  "absent_sun_thu_2026": 30,
+  "trading_evidenced_calendar_defects": 12,
+  "unresolved_session_evidence": 17,
+  "missing_evidence": 1,
+  "verified_closed_holidays_unaffected": [
+   "2026-10-11",
+   "2026-10-18",
+   "2026-11-08",
+   "2026-11-15"
+  ]
+ },
+ "per_date_validation": [
+  {
+   "date": "2026-04-12",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 268,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "TRADING_EVIDENCED_CALENDAR_DEFECT",
+   "note": "sharesansar_history tier-D rows prove secondary-source trading; official API coverage hole; session uncertified pending calendar-owner authorization"
+  },
+  {
+   "date": "2026-04-19",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 268,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "TRADING_EVIDENCED_CALENDAR_DEFECT",
+   "note": "sharesansar_history tier-D rows prove secondary-source trading; official API coverage hole; session uncertified pending calendar-owner authorization"
+  },
+  {
+   "date": "2026-04-26",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 267,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "TRADING_EVIDENCED_CALENDAR_DEFECT",
+   "note": "sharesansar_history tier-D rows prove secondary-source trading; official API coverage hole; session uncertified pending calendar-owner authorization"
+  },
+  {
+   "date": "2026-05-03",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 267,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "TRADING_EVIDENCED_CALENDAR_DEFECT",
+   "note": "sharesansar_history tier-D rows prove secondary-source trading; official API coverage hole; session uncertified pending calendar-owner authorization"
+  },
+  {
+   "date": "2026-05-10",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 267,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "TRADING_EVIDENCED_CALENDAR_DEFECT",
+   "note": "sharesansar_history tier-D rows prove secondary-source trading; official API coverage hole; session uncertified pending calendar-owner authorization"
+  },
+  {
+   "date": "2026-05-17",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 267,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "TRADING_EVIDENCED_CALENDAR_DEFECT",
+   "note": "sharesansar_history tier-D rows prove secondary-source trading; official API coverage hole; session uncertified pending calendar-owner authorization"
+  },
+  {
+   "date": "2026-05-24",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 266,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "TRADING_EVIDENCED_CALENDAR_DEFECT",
+   "note": "sharesansar_history tier-D rows prove secondary-source trading; official API coverage hole; session uncertified pending calendar-owner authorization"
+  },
+  {
+   "date": "2026-05-31",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 268,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "TRADING_EVIDENCED_CALENDAR_DEFECT",
+   "note": "sharesansar_history tier-D rows prove secondary-source trading; official API coverage hole; session uncertified pending calendar-owner authorization"
+  },
+  {
+   "date": "2026-06-07",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 267,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "TRADING_EVIDENCED_CALENDAR_DEFECT",
+   "note": "sharesansar_history tier-D rows prove secondary-source trading; official API coverage hole; session uncertified pending calendar-owner authorization"
+  },
+  {
+   "date": "2026-06-14",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 269,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "TRADING_EVIDENCED_CALENDAR_DEFECT",
+   "note": "sharesansar_history tier-D rows prove secondary-source trading; official API coverage hole; session uncertified pending calendar-owner authorization"
+  },
+  {
+   "date": "2026-06-21",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 271,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "TRADING_EVIDENCED_CALENDAR_DEFECT",
+   "note": "sharesansar_history tier-D rows prove secondary-source trading; official API coverage hole; session uncertified pending calendar-owner authorization"
+  },
+  {
+   "date": "2026-06-28",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 274,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "TRADING_EVIDENCED_CALENDAR_DEFECT",
+   "note": "sharesansar_history tier-D rows prove secondary-source trading; official API coverage hole; session uncertified pending calendar-owner authorization"
+  },
+  {
+   "date": "2026-07-05",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 0,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "UNRESOLVED_SESSION_EVIDENCE",
+   "note": "zero rows in every partition + official API empty; Sun-Thu are trading weekdays \u2014 NOT a holiday; pending exchange/secondary evidence"
+  },
+  {
+   "date": "2026-07-12",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 0,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "UNRESOLVED_SESSION_EVIDENCE",
+   "note": "zero rows in every partition + official API empty; Sun-Thu are trading weekdays \u2014 NOT a holiday; pending exchange/secondary evidence"
+  },
+  {
+   "date": "2026-07-19",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 0,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "UNRESOLVED_SESSION_EVIDENCE",
+   "note": "zero rows in every partition + official API empty; Sun-Thu are trading weekdays \u2014 NOT a holiday; pending exchange/secondary evidence"
+  },
+  {
+   "date": "2026-07-26",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 0,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "UNRESOLVED_SESSION_EVIDENCE",
+   "note": "zero rows in every partition + official API empty; Sun-Thu are trading weekdays \u2014 NOT a holiday; pending exchange/secondary evidence"
+  },
+  {
+   "date": "2026-08-02",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 0,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "UNRESOLVED_SESSION_EVIDENCE",
+   "note": "zero rows in every partition + official API empty; Sun-Thu are trading weekdays \u2014 NOT a holiday; pending exchange/secondary evidence"
+  },
+  {
+   "date": "2026-08-09",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 0,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "UNRESOLVED_SESSION_EVIDENCE",
+   "note": "zero rows in every partition + official API empty; Sun-Thu are trading weekdays \u2014 NOT a holiday; pending exchange/secondary evidence"
+  },
+  {
+   "date": "2026-08-16",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 0,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "UNRESOLVED_SESSION_EVIDENCE",
+   "note": "zero rows in every partition + official API empty; Sun-Thu are trading weekdays \u2014 NOT a holiday; pending exchange/secondary evidence"
+  },
+  {
+   "date": "2026-08-23",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 0,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "UNRESOLVED_SESSION_EVIDENCE",
+   "note": "zero rows in every partition + official API empty; Sun-Thu are trading weekdays \u2014 NOT a holiday; pending exchange/secondary evidence"
+  },
+  {
+   "date": "2026-08-30",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 0,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "UNRESOLVED_SESSION_EVIDENCE",
+   "note": "zero rows in every partition + official API empty; Sun-Thu are trading weekdays \u2014 NOT a holiday; pending exchange/secondary evidence"
+  },
+  {
+   "date": "2026-09-06",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 0,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "UNRESOLVED_SESSION_EVIDENCE",
+   "note": "zero rows in every partition + official API empty; Sun-Thu are trading weekdays \u2014 NOT a holiday; pending exchange/secondary evidence"
+  },
+  {
+   "date": "2026-09-13",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 0,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "UNRESOLVED_SESSION_EVIDENCE",
+   "note": "zero rows in every partition + official API empty; Sun-Thu are trading weekdays \u2014 NOT a holiday; pending exchange/secondary evidence"
+  },
+  {
+   "date": "2026-09-20",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 0,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "UNRESOLVED_SESSION_EVIDENCE",
+   "note": "zero rows in every partition + official API empty; Sun-Thu are trading weekdays \u2014 NOT a holiday; pending exchange/secondary evidence"
+  },
+  {
+   "date": "2026-09-27",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 0,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "UNRESOLVED_SESSION_EVIDENCE",
+   "note": "zero rows in every partition + official API empty; Sun-Thu are trading weekdays \u2014 NOT a holiday; pending exchange/secondary evidence"
+  },
+  {
+   "date": "2026-10-04",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 0,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "UNRESOLVED_SESSION_EVIDENCE",
+   "note": "zero rows in every partition + official API empty; Sun-Thu are trading weekdays \u2014 NOT a holiday; pending exchange/secondary evidence"
+  },
+  {
+   "date": "2026-10-25",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 0,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "UNRESOLVED_SESSION_EVIDENCE",
+   "note": "zero rows in every partition + official API empty; Sun-Thu are trading weekdays \u2014 NOT a holiday; pending exchange/secondary evidence"
+  },
+  {
+   "date": "2026-11-01",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 0,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "UNRESOLVED_SESSION_EVIDENCE",
+   "note": "zero rows in every partition + official API empty; Sun-Thu are trading weekdays \u2014 NOT a holiday; pending exchange/secondary evidence"
+  },
+  {
+   "date": "2026-11-22",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[] (probed 2026-12-05)",
+   "partition_rows": {
+    "quarantine_tier_D": 0,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "UNRESOLVED_SESSION_EVIDENCE",
+   "note": "zero rows in every partition + official API empty; Sun-Thu are trading weekdays \u2014 NOT a holiday; pending exchange/secondary evidence"
+  },
+  {
+   "date": "2026-11-29",
+   "weekday": "Sun",
+   "official_api": "INVALID_PAYLOAD empty content[]; yonepse HTTP404; sharesansar 0 rows (retried 3x)",
+   "partition_rows": {
+    "quarantine_tier_D": 0,
+    "verified": 0,
+    "partial": 0
+   },
+   "calendar_status": "ABSENT",
+   "disposition": "MISSING_EVIDENCE",
+   "note": "continuous_ingest retry_queue; never classified holiday"
+  }
+ ],
+ "void_candidates_2015": {
+  "2015-02-18": "NOT a void \u2014 p296 floorsheet chronology rows exist (150 symbol rows, FILE_ORDER_ONLY/HOLD_UNRESOLVED_ORDER); calendar-verified open via HF index; 2015-02-19 is the chukul phantom duplicating it; disposition HOLD_MISSING_EVIDENCE (p266_gap_inventory)",
+  "2015-12-27": "NOT a void \u2014 p296 floorsheet rows exist (123 symbol rows); calendar-verified open; HOLD_MISSING_EVIDENCE",
+  "floorsheet_reuse": "existing p296/p213 reconstructed evidence reused \u2014 no new downloads attempted"
+ },
+ "market_wide_voids": {
+  "confirmed_2017plus": [
+   "2018-11-11",
+   "2018-11-12",
+   "2018-11-13",
+   "2018-12-05",
+   "2021-03-07"
+  ],
+  "note": "index traded (verified_open) + zero security bars all partitions; Agent-5/6 coordination: agent6 pr86 1fc525ce chukul_historydata recovery + agent5 p333-p340 broker archive may hold bars for these dates \u2014 void status pending their partition-level check"
+ },
+ "calendar_csv_sha256": "3d9f7a1200d7e3e963b9aeea5315433ea3e69fec14833294e1be156ed4b3880d",
+ "preserved": "no holiday assumption; no calendar mutation without owner authorization; admitted_records=0",
+ "financial": {
+  "budget_usd": 0
+ }
+}

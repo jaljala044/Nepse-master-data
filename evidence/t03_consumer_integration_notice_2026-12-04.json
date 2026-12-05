@@ -1,0 +1,38 @@
+{
+ "artifact": "t03_consumer_integration_notice",
+ "generated": "2026-12-04",
+ "agent": 1,
+ "admitted_records": 0,
+ "authoritative_master": {
+  "csv": "evidence/g12_effective_dated_security_master_2026-12-04.csv",
+  "csv_sha256": "df85e1d60e35498972621062d3dcb733ab3922db2f19f78cd055206c02246fb9",
+  "json": "evidence/g12_effective_dated_security_master_2026-12-04.json",
+  "json_sha256": "8ad0c5ea29a2219a6a8577f27a721652b6f48f4c032ab1ed6239460441fa55fb",
+  "rows": 942,
+  "revision": "T01 promoter-share resolution"
+ },
+ "deltas_since_agent6_consumption_756f4b80": {
+  "instrument_class_UNCLASSIFIED": 0,
+  "new_class_PROMOTER_SHARE": 276,
+  "note": "rows still 942; only instrument_class/lifecycle_class labels changed for the 276 promoter-share instruments (official all-statuses securityName); EQUITY 490 / DEBENTURE 86 / MF 40 / PREF 8 / OTHER 42 unchanged; identity bindings (security_id/ISIN/listing) unchanged",
+  "sfcl": "EQUITY/DELISTED_SNAPSHOT confirmed (listed_companies instrumentType authoritative)",
+  "bhpl_ghl_hppl": "observed windows present via RAW revisions (281 equities with first/last observed trade)",
+  "nabil_adbl": "identity bounds in g08 handoff (NABIL id131 listing 1985-11-24; ADBL id397 2010-08-16)",
+  "traded_evidence": "g13 requires TRADED row + evidence sha256 per record date; BENH 2026-10-15 QUARANTINED -> 8,013 verified / 1 unverified",
+  "restrictions": "suspension/delisting/CA/owner gates preserved; 667 CA-restricted; snapshot status never back-projected"
+ },
+ "consumers": {
+  "agent3": "identity master consumer",
+  "agent6": "floorsheet instrument-class join (re-consume recommended: hash changed)",
+  "agent7": "listed_companies cross-check",
+  "agent8": "canonical generation input",
+  "agent9": "release rehearsal consumer"
+ },
+ "verification_requests": [
+  "confirm no consumer cached pre-T01 master hash",
+  "re-run instrument-class joins against new sha256"
+ ],
+ "financial": {
+  "budget_usd": 0
+ }
+}

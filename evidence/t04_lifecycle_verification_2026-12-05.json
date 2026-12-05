@@ -1,0 +1,18 @@
+{
+ "artifact": "t04_lifecycle_verification_status",
+ "generated": "2026-12-05",
+ "agent": 1,
+ "admitted_records": 0,
+ "listing_dates": "official security_classification_all for 281 EQ; non-EQ instruments have no listing dates (not fabricated)",
+ "delisting": "365 DELISTED_SNAPSHOT \u2014 snapshot status only, delist_date=null everywhere; no back-projection",
+ "suspension": "27 SUSPENDED_SNAPSHOT; WNLB open-bracketed from last trade 2026-09-03 (P356); NIFRA 2021 notice predates cohort; no intervals fabricated",
+ "resumption": "no resumption evidence recovered for any snapshot-S security \u2014 none asserted",
+ "merger_migration": "successor/predecessor pairs bound by official universe presence + Agent-10/4 CA evidence; swap dates unknown -> effective_to empty",
+ "security_type": "EQUITY 490 / PROMOTER_SHARE 276 / DEBENTURE 86 / MF 40 / PREF 8 / OTHER 42 / UNCLASSIFIED 0",
+ "pit_membership": "service universe() requires effective_from<=as_of; rows lacking effective_from flagged temporal_bounds_unknown and excluded from certified_only; equity_eligible requires EQ+listing<=as_of+snapshot A",
+ "runtime_enforcement": "security_master_runtime/service.py implements all of the above; BENH quarantine + CA/owner gates preserved in profile.certification",
+ "unresolved_preserved": "17-symbol unresolved register (t03); KLBSL/MATRI discrepancy; SDLBSL/NLBBL/KLBSLP",
+ "financial": {
+  "budget_usd": 0
+ }
+}

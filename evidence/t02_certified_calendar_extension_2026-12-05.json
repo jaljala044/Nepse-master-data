@@ -1,0 +1,78 @@
+{
+ "artifact": "t02_certified_calendar_extension",
+ "generated": "2026-12-05",
+ "agent": 1,
+ "admitted_records": 0,
+ "calendar_state": {
+  "verified_open_total": 6474,
+  "verified_closed": 490,
+  "verified_exceptional_open": 2,
+  "project_accepted_open": 1,
+  "last_certified_session": "2026-12-03",
+  "calendar_csv_sha256": "3d9f7a1200d7e3e963b9aeea5315433ea3e69fec14833294e1be156ed4b3880d",
+  "coverage": "certified through latest exchange session with official evidence (2026-12-03); 2026-12-04 unpublished today-session, correctly absent; 2026-11-29 remains ABSENT = missing evidence, never classified holiday"
+ },
+ "sessions_after_nov27_anchor": {
+  "2026-11-30": "verified_open (official today-price, ingest VERIFIED_POST_CLOSE)",
+  "2026-12-01": "verified_open",
+  "2026-12-02": "verified_open",
+  "2026-12-03": "verified_open",
+  "source": "NEPSE_OFFICIAL_PRICE_VOLUME_HISTORY + continuous_ingest staging raw revisions"
+ },
+ "sunday_session_evidence_gaps_2026": {
+  "finding": "14 Sun-Thu dates ABSENT from calendar Apr12-Oct4 + Nov22/Nov29 2026; official today-price API returns empty content[] for ALL of them (INVALID_PAYLOAD) \u2014 API coverage hole, not exchange closure",
+  "proven_trading_via_quarantine": [
+   "2026-04-12 (268 rows)",
+   "2026-05-03 (267)",
+   "2026-06-07 (267)"
+  ],
+  "unresolved_zero_rows_everywhere": [
+   "2026-07-05",
+   "2026-07-12",
+   "2026-07-19",
+   "2026-07-26",
+   "2026-08-02",
+   "2026-08-09",
+   "2026-08-16",
+   "2026-08-23",
+   "2026-08-30",
+   "2026-09-06",
+   "2026-09-13",
+   "2026-09-20",
+   "2026-09-27",
+   "2026-10-04",
+   "2026-11-22"
+  ],
+  "disposition": "3 dates = calendar defect (trading proven, sessions uncertified); 15 dates = UNRESOLVED_SESSION_EVIDENCE \u2014 NOT holidays, pending official/secondary evidence; 2026-11-29 separately MISSING_EVIDENCE",
+  "owner": "calendar-owner authorization required to add sessions"
+ },
+ "market_wide_void_candidates": {
+  "confirmed_2017plus_scope": [
+   "2018-11-11",
+   "2018-11-12",
+   "2018-11-13",
+   "2018-12-05",
+   "2021-03-07"
+  ],
+  "note": "verified_open via HF index feed (index traded) but ZERO security bars in all partitions \u2014 index-vs-security data void, not exchange closure",
+  "additional_pre2017_candidates": [
+   "2015-02-18",
+   "2015-12-27"
+  ],
+  "recent_covered": [
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03"
+  ],
+  "recent_note": "zero partition rows but fully covered by continuous_ingest staging (verified post-close) \u2014 not voids, pending partition promotion",
+  "count_note": "5 confirmed + 2 pre-2017 candidates; 'ten' target not reached \u2014 pre-2015 era has 2,907 index-only sessions (coverage absence, not voids); Agent-5/6 floorsheet-level check needed for final count",
+  "source": "evidence/p317_inventory_reconciliation_2026-12-02.json + full-partition rescan 2026-12-05"
+ },
+ "unexpected_trading_activity": "none new \u2014 chukul phantom dates remain filtered; ShareSansar non-session fabrication already Tier D",
+ "holiday_discrepancies": "2026-10-11/18, 11-08/15 verified_closed consistent with Dashain/Tihar window; no discrepancy found",
+ "preserved": "11-29 uncertified; no holiday assumption; admitted_records=0",
+ "financial": {
+  "budget_usd": 0
+ }
+}
