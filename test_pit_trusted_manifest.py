@@ -1,4 +1,6 @@
 import unittest
+from datetime import datetime, timezone
+from unittest.mock import patch
 from tools.pit_evidence_candidates import canonical, digest
 from tools.pit_trusted_manifest import authenticate
 
@@ -24,7 +26,9 @@ class TrustedManifestTests(unittest.TestCase):
                  producer=self.m["producer"], reviewer=self.review["reviewer"], source_identity=self.m["source_identity"], valid_from="2024-01-01T00:00:00Z", valid_until="2025-01-01T00:00:00Z")]))
         self.pin = digest(self.registry)
     def check(self, cutoff="2024-01-02T09:18:00Z"):
-        return authenticate(self.mb,self.rb,self.doc,self.row,self.registry,self.pin,cutoff,authorization_at="2024-01-04T00:00:00Z")
+        with patch("tools.pit_trusted_manifest.datetime") as clock:
+            clock.now.return_value = datetime(2024, 1, 4, tzinfo=timezone.utc)
+            return authenticate(self.mb,self.rb,self.doc,self.row,self.registry,self.pin,cutoff)
     def test_valid_review_only(self):
         result=self.check()
         self.assertEqual(result["status"],"AUTHENTICATED_REVIEW_ONLY")
@@ -92,3 +96,11 @@ class TrustedManifestTests(unittest.TestCase):
         self.m["extracted_fields"] = dict(self.row)
         self.bind()
         self.assertEqual(self.check()["reason"], "chronology")
+
+    def test_caller_clock_override_rejected(self):
+        with self.assertRaises(TypeError):
+            authenticate(self.mb,self.rb,self.doc,self.row,self.registry,self.pin,
+                         "2024-01-02T09:18:00Z", authorization_at="2024-01-04T00:00:00Z")
+
+    def test_future_cutoff_relative_to_server(self):
+        self.assertEqual(self.check("2024-01-05T00:00:00Z")["reason"], "future_cutoff")
