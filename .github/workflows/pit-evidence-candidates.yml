@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'tools/pit_evidence_candidates.py'
+      - 'evidence/bundle_payload_staging_bundle_rel-2026-12-05a_2026-12-05a/certification/canonical_record_certification_2026-12-05a.csv'
       - 'test_pit_evidence_candidates.py'
       - 'tools/pit_revision_chain.py'
       - 'tools/p278_pit_gate.py'
