@@ -86,10 +86,13 @@ def _attested_json(ref, manifest, root, *, role):
 
 
 def _attestation_matches(att, event, expected_status):
+    source = event.get("evidence")
+    if not isinstance(source, dict):
+        source = {}
     return (att.get("verification_status") == expected_status
             and att.get("event_id") == event.get("event_id")
             and str(att.get("security_id")) == str(event.get("security_id"))
-            and att.get("source_sha256") == (event.get("evidence") or {}).get("sha256"))
+            and att.get("source_sha256") == source.get("sha256"))
 
 
 def validate_event(event, manifest, evidence_root, identities, applied_keys=()):
@@ -115,6 +118,7 @@ def validate_event(event, manifest, evidence_root, identities, applied_keys=()):
     for code in _source_errors(evidence, manifest, evidence_root):
         fail(code)
     sid, sym = event.get("security_id"), event.get("symbol")
+    identity_att = None
     identity = identities.get(str(sid)) if isinstance(identities, dict) else None
     if (not isinstance(identity, dict) or identity.get("verified") is not True
             or identity.get("symbol") != sym or not sid or not sym):
