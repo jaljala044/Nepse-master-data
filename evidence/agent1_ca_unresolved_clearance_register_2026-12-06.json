@@ -1,0 +1,52 @@
+{
+  "schema": "nepse-agent1-ca-hold-review/1",
+  "observation_date_utc": "2026-12-06",
+  "source_repo": "jaljala044/Nepse-master-data",
+  "source_pr": 89,
+  "source_commit": "282051e9b80cbfd921d9811ed455e81edd3f95d2",
+  "source_path": "evidence/agent10_ca_clearance_2026-12-03.json",
+  "source_sha256": "83e7db07df8c6a03566e1fae6f4b6d5a93deae9f9e7afb2805cb656c5dc89250",
+  "source_rows": 667,
+  "record_tiers": {
+    "verified_distribution_terms": 155,
+    "partial": 464,
+    "zero_tier": 48
+  },
+  "verified_distribution_details": {
+    "record_count": 155,
+    "event_count": 155,
+    "approval_status": {
+      "DECLARED_UNATTESTED": 155
+    },
+    "effective_date_verified": 0,
+    "effective_mentions": 0,
+    "ex_dates_verified": 0,
+    "admitted_records": 0
+  },
+  "distinctions": {
+    "distribution_terms": "Verified distribution unit terms only, not verified effective dates, final approval, price adjustment or admission",
+    "zero_tier": "Missing distribution amount fields; not verified zero action",
+    "date_classes": "announcement, AGM, book closure, ex-date and effective date cannot substitute for one another",
+    "unreported_actions": "No event recorded is not proof of no action"
+  },
+  "crosswalk": {
+    "ledger_pr": 96,
+    "source_rows": 211311,
+    "observed_ca_unverified": 211311,
+    "record_level_clearance_candidates": 0,
+    "reason": "No independently certified effective-date and approval attestations for any verified term record; no 211,311-row audit repeated"
+  },
+  "outstanding": [
+    "Produce source-byte-bound verified ex/effective-date attestation",
+    "Produce approval attestation",
+    "Bind predecessor/successor identities for mergers",
+    "Prove raw-vs-adjusted adjustment basis",
+    "Independently attest complete action inventory per affected security-date cohort",
+    "Obtain owner/Agent11 acceptance"
+  ],
+  "admitted_records": 0,
+  "production": "HOLD",
+  "production_ai": "DISABLED",
+  "production_buy": "DISABLED",
+  "additional_expenditure_usd": 0
+}
