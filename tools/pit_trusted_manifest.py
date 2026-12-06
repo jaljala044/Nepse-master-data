@@ -5,6 +5,7 @@ bundle. A caller deriving it from candidate bytes defeats authentication.
 No production admission is performed here.
 """
 import re
+from datetime import datetime, timezone
 from tools.pit_evidence_candidates import canonical, digest, load_bound, aware, SHA, KEYS
 
 COMMIT = re.compile(r"[0-9a-f]{40}")
@@ -16,7 +17,7 @@ def identity(value):
     return value
 
 def authenticate(manifest_bytes, review_bytes, document_bytes, record,
-                 registry_bytes, trusted_registry_sha, cutoff, *, authorization_at=None):
+                 registry_bytes, trusted_registry_sha, cutoff):
     """Verify exact externally approved bytes, not self-declared digests."""
     try:
         if not registry_bytes or not trusted_registry_sha:
@@ -39,9 +40,9 @@ def authenticate(manifest_bytes, review_bytes, document_bytes, record,
         for name, value in (("producer", producer), ("reviewer", reviewer), ("source_identity", source)):
             if pin[name] != value:
                 raise ValueError("unauthorized_identity")
-        if authorization_at is None:
-            raise ValueError("missing_authorization_time")
-        auth_time = aware(authorization_at)
+        auth_time = datetime.now(timezone.utc)
+        if aware(cutoff) > auth_time:
+            raise ValueError("future_cutoff")
         reviewed = aware(review["reviewed_at"])
         valid_from, valid_until = aware(pin["valid_from"]), aware(pin["valid_until"])
         if not valid_from <= reviewed <= auth_time < valid_until:
@@ -78,7 +79,7 @@ def authenticate(manifest_bytes, review_bytes, document_bytes, record,
 
 def certification_review(record, source_bytes, candidate_manifest, candidate_pin,
                          producer_manifest, independent_review, registry_bytes,
-                         registry_pin, cutoff, release_id, generation_id, *, authorization_at=None):
+                         registry_pin, cutoff, release_id, generation_id):
     """Compose legacy PIT and independently pinned source checks; never admit."""
     from tools.pit_evidence_candidates import validate
     result = validate(record, source_bytes, candidate_manifest, candidate_pin,
@@ -86,7 +87,7 @@ def certification_review(record, source_bytes, candidate_manifest, candidate_pin
     if result["status"] != "PIT_REVIEW_CANDIDATE":
         return {"status":"RESTRICTED","reason":"candidate_gate_failed","admitted_records":0}
     auth = authenticate(producer_manifest, independent_review, source_bytes,
-                        record, registry_bytes, registry_pin, cutoff, authorization_at=authorization_at)
+                        record, registry_bytes, registry_pin, cutoff)
     if auth["status"] != "AUTHENTICATED_REVIEW_ONLY":
         return auth
     return {**auth, "certification_eligible":False, "backtest_eligible":False,
