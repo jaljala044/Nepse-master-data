@@ -14,7 +14,7 @@ import re
 
 SHA = re.compile(r"^[0-9a-f]{64}$")
 COMMIT = re.compile(r"^[0-9a-f]{40}$")
-DAY = re.compile(r"^\\d{4}-\\d{2}-\\d{2}$")
+DAY = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 RATIO_ACTIONS = {"rights", "merger", "stock_split"}
 ACTIONS = RATIO_ACTIONS | {"bonus"}
 
