@@ -208,3 +208,48 @@ class PITCandidatesTests(unittest.TestCase):
         self.row["published_at"] = "2024-01-02T15:16:00+05:60"
         self.row["revision_published_at"] = self.row["published_at"]
         self.denied()
+
+
+    def test_documented_bash_continuations_execute(self):
+        root = Path(__file__).resolve().parent
+        doc = (root / "docs/CHATGPT2_P0_PIT_EVIDENCE.md").read_text()
+        command = next(block.split("\n```", 1)[0] for block in doc.split("```bash\n")[1:]
+                       if "--verify-existing" in block)
+        # Exercise real Bash tokenization without touching the production ledger.
+        script = "python() { printf '%s\\n' \"$@\"; };\n" + command
+        result = subprocess.run(["bash", "-e", "-c", script], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        args = result.stdout.splitlines()
+        self.assertEqual(args[0:2], ["tools/p278_pit_gate.py", "--authenticated-register"])
+        self.assertEqual(args[2::2], ["--ledger", "--expected-sha", "--expected-rows", "--output", "--verify-existing"])
+
+    def test_parent_directory_synced_after_cleanup(self):
+        import stat
+        with tempfile.TemporaryDirectory() as directory:
+            dest = Path(directory) / "pit.csv"
+            real_fsync = os.fsync
+            observed = []
+            def inspect(fd):
+                is_dir = stat.S_ISDIR(os.fstat(fd).st_mode)
+                observed.append(is_dir)
+                if is_dir:
+                    self.assertEqual(list(Path(directory).iterdir()), [dest])
+                    self.assertEqual(dest.read_bytes(), b"complete")
+                return real_fsync(fd)
+            with mock.patch("tools.pit_evidence_candidates.os.fsync", side_effect=inspect):
+                publish_register(b"complete", dest)
+            self.assertEqual(observed, [False, True])
+
+    def test_directory_sync_failure_not_acknowledged(self):
+        import stat
+        with tempfile.TemporaryDirectory() as directory:
+            dest = Path(directory) / "pit.csv"
+            real_fsync = os.fsync
+            def fail_directory(fd):
+                if stat.S_ISDIR(os.fstat(fd).st_mode):
+                    raise OSError("directory sync failed")
+                return real_fsync(fd)
+            with mock.patch("tools.pit_evidence_candidates.os.fsync", side_effect=fail_directory):
+                with self.assertRaisesRegex(OSError, "directory sync failed"):
+                    publish_register(b"complete", dest)
+            self.assertTrue(verify_existing_register(b"complete", dest))
