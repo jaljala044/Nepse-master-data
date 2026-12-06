@@ -1,0 +1,99 @@
+{
+  "admitted_records": 0,
+  "aphl": {
+    "excluded_transaction": "2026072901000236",
+    "excluded_tx_detail": {
+      "amount": "59430.0",
+      "buyer_broker": "34",
+      "present_in": [
+        "chukul",
+        "hf"
+      ],
+      "qty": 70,
+      "rate": "849.0",
+      "seller_broker": "37"
+    },
+    "excluded_tx_in_official": false,
+    "ledger_turnover": "14950505.7",
+    "note": "official NEPSE monthly floorsheet excludes the transaction present in chukul/hf captures; capture-side extra is an out-of-scope segment trade; ledger value authoritatively confirmed",
+    "official_aphl_rows": 301,
+    "official_aphl_turnover_sum": "14950505.70",
+    "official_file": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/nepse_floorsheet_monthly/2026_07_29_floorsheet_monthly.csv",
+    "official_file_bytes": 3246270,
+    "official_file_sha256": "33ff2b69cf430f2f5216d3f77f66eb265392b77bb2c463d3db82ef87f5c78bff",
+    "symbol": "APHL",
+    "trade_date": "2026-07-29",
+    "verdict": "PASS_LEDGER_CORROBORATED"
+  },
+  "blocker_stats": {
+    "HOLD|FLOORSHEET_CONFLICT": 1,
+    "HOLD|MISSING": 127777,
+    "PASS|CORROBORATED_FLOORSHEET": 74577,
+    "PASS|CORROBORATED_OFFICIAL": 8947,
+    "PASS|FLOORSHEET_CONFLICT": 1,
+    "PASS|ROUNDING_VARIANCE": 8
+  },
+  "corroborated_201": 201,
+  "dedup_overlaps": 0,
+  "diff_stats_278": {
+    "amount_mismatch_total": 3,
+    "chukul_hf_not_in_kaggle_total": 9547,
+    "kaggle_only_txn_ids_total": 0,
+    "keys": 278,
+    "keys_with_amount_mismatch": 3,
+    "keys_with_kaggle_only": 0
+  },
+  "lineage_matrix": [
+    {
+      "basis": "NEPSE official API daily summaries (totalTradedValue)",
+      "class": "ORIGINAL_EXCHANGE_EVIDENCE",
+      "source": "nepse_official_daily / l4_official_today_price"
+    },
+    {
+      "basis": "official NEPSE monthly floorsheet dumps; resolved APHL",
+      "class": "ORIGINAL_EXCHANGE_EVIDENCE",
+      "source": "nepse_floorsheet_monthly"
+    },
+    {
+      "basis": "contract IDs identical to chukul (99.8% sample); same NEPSE feed; documented HLBSL omission + defect dates",
+      "class": "SHARED_UPSTREAM_CAPTURE",
+      "source": "kaggle (nepse_historical_floorsheet)"
+    },
+    {
+      "basis": "transaction floorsheet rows share NEPSE contract feed with kaggle/hf; bars are single-lineage OHLCV",
+      "class": "SHARED_UPSTREAM_CAPTURE",
+      "source": "chukul_floorsheet"
+    },
+    {
+      "basis": "same contract_no namespace; observed systematic contiguous-range omissions",
+      "class": "SHARED_UPSTREAM_CAPTURE",
+      "source": "hf_floorsheet"
+    },
+    {
+      "basis": "identical schema to nepse monthly dumps (contract_no/stock_symbol) \u2014 same NEPSE scrape lineage",
+      "class": "SHARED_UPSTREAM_CAPTURE",
+      "source": "samir_floorsheet"
+    },
+    {
+      "basis": "NEPSE contractId namespace with broker names \u2014 same official feed",
+      "class": "SHARED_UPSTREAM_CAPTURE",
+      "source": "mazinod13_floorsheet"
+    },
+    {
+      "basis": "stockId numeric ids not mappable to security_id locally; contractId namespace shared",
+      "class": "SHARED_UPSTREAM_CAPTURE_UNMAPPED",
+      "source": "yonepse_floorsheet"
+    },
+    {
+      "basis": "same schema/lineage as kaggle nepse_historical (upstream of it)",
+      "class": "SHARED_UPSTREAM_CAPTURE",
+      "source": "rajeevpaudel_floorsheet_raw / kaggle_floorsheet"
+    },
+    {
+      "basis": "OHLCV/LTP caches, not transaction floorsheets",
+      "class": "NOT_TURNOVER_EVIDENCE",
+      "source": "ibliss / sharehub_ltp / others"
+    }
+  ],
+  "out_dir": "/Volumes/Untitled 2/NEPSE/release-assets/generations/rel-2026-12-06c-turnover-evidence"
+}

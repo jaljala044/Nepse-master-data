@@ -1,0 +1,406 @@
+{
+ "admitted_records": 0,
+ "dependencies": {
+  "agent10_anomaly_filter": {
+   "acceptance_status": "informational",
+   "artifact_path": "evidence/agent3_pr545_gate_files_manifest.json",
+   "artifact_sha256": "eb236249964c80f9d3b833b545a52fe8de9285f20c9376e547c42b97fba523cc",
+   "head_sha": "5ad5c2f75cbed4d16b9c92031e546b3f61be8567",
+   "note": "agent10/anomaly-session-filter-acceptance latest head observed; no release-blocking artifact",
+   "pull_request": null,
+   "required": false
+  },
+  "agent7_pr79_t17_intraday_manifest": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/t17_intraday_manifest.json",
+   "artifact_sha256": "714d5136e3e0789cab9c4ac2c061c31b704a76fababb0896989dd1ea89f513af",
+   "head_sha": "4deac4741e2447fba74decd3d2e541c2653879fc",
+   "note": "T17 candle manifest pin refreshed by Agent7 PR79 @4deac474 (t17-t13-candles-1.3.1); candle bytes live in Agent-7 repo, not vendored",
+   "pull_request": 79,
+   "required": false
+  },
+  "agent7_pr79_t24_independent_candle_ref": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/t24_independent_candle_ref.json",
+   "artifact_sha256": "89e364128caea1d4c8edd5e23f566f4bbde9bbdb21566ebe85b85fcfa6534401",
+   "head_sha": "4deac4741e2447fba74decd3d2e541c2653879fc",
+   "note": "Agent7 T24 independent candle reference consumed by final unified research generation",
+   "pull_request": 79,
+   "required": false
+  },
+  "pr35_purge_2011_2014": {
+   "acceptance_status": "delivered",
+   "artifact_path": "tools/pre2015_window_gate.py",
+   "artifact_sha256": "6e8da1845b98eda7ab60e49b76f3a7489160766eb3e4d1b247317474696bb09c",
+   "head_sha": "502ac9117b07ee018d970ea10b77ce80a3473865",
+   "note": "window gate; engine enforces scope independently - required for purge lineage",
+   "pull_request": 35,
+   "required": true
+  },
+  "pr36_reconstruction_integrity": {
+   "acceptance_status": "delivered",
+   "artifact_path": "tools/p296_chronology_ohlcv.py",
+   "artifact_sha256": "83df0c8b2fe379bc85f36eb823efacc264707923cf44a22def5aa1275abb68fe",
+   "head_sha": "64df8c6f5dc46e1542509661175e93cbd574ea3e",
+   "note": "chronology/PIT reconstruction artifacts (head refreshed 2026-12-02; artifact bytes unchanged)",
+   "pull_request": 36,
+   "required": false
+  },
+  "pr37_correction_staging_hardening": {
+   "acceptance_status": "delivered",
+   "artifact_path": "tools/p309_p308_hardening.py",
+   "artifact_sha256": "f1ad4727ecbfead73f974334e40ee8308d73cd5316e810faeb0b021d66aac926",
+   "head_sha": "88722d399026c23996e3a3c8ff42d3a0296e9f8a",
+   "note": "correction staging",
+   "pull_request": 37,
+   "required": false
+  },
+  "pr38_p164_listing_isin_review": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p164_listing_isin_review_2026-12-01.json",
+   "artifact_sha256": "31a93aa67483922905111e9e803a1546be34e5854b0cd367a2b8420863a14d24",
+   "head_sha": "dec0762b8690bb4db75fa33a2e6e172fbd2b08b3",
+   "note": "Agent3 P164 primary-source listing/ISIN review; artifact not vendored (reference only)",
+   "pull_request": 38,
+   "required": false
+  },
+  "pr39_correction_pipeline_integrity": {
+   "acceptance_status": "delivered",
+   "artifact_path": "tools/p312_correction_integrity.py",
+   "artifact_sha256": "9d47530b5ed3d087b8e3c28cbf527a5f6704ab101355a1c271584bd84ace7867",
+   "head_sha": "6fe7fa0c22f20ee0cec0a689dbfc7141f25ccdad",
+   "note": "correction pipeline integrity",
+   "pull_request": 39,
+   "required": false
+  },
+  "pr40_consolidated_correction": {
+   "acceptance_status": "delivered",
+   "artifact_path": "tools/agent6_unresolved_field_recovery.py",
+   "artifact_sha256": "0bab8e21e3a4fce511e6fa95251151976c68bea0889bd01a72508a89cdcab008",
+   "head_sha": "44d23a147b6020308fb6b487deadb901cfa3c5bb",
+   "note": "consolidated corrections",
+   "pull_request": 40,
+   "required": false
+  },
+  "pr41_floorsheet_broker_readiness": {
+   "acceptance_status": "delivered",
+   "artifact_path": "tools/p321_floorsheet_broker_intelligence.py",
+   "artifact_sha256": "88ae356f796a19e61b1112014546b20010fdd23abb827c5c0e4492a06037b138",
+   "head_sha": "1c8b76d1835fbf1c291746d097e875e261c589f2",
+   "note": "floorsheet/broker readiness",
+   "pull_request": 41,
+   "required": false
+  },
+  "pr42_market_certification": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/agent6_market_certification_2026-12-01.json",
+   "artifact_sha256": "d1bbe71088909e0901374e45fafea8b5574f1e1872ce05673df32227d41030a5",
+   "head_sha": "6d466cd250cf08f00bada61a17da8e0bae7cd6c9",
+   "note": "Agent-6 market certification artifact",
+   "pull_request": 42,
+   "required": false
+  },
+  "pr42_regime_engine_v2": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/agent6_market_regime_engine_summary_v3_2026-12-01.json",
+   "artifact_sha256": "aacd40a2dbbfd3b970195050663fda98c1c2e50078f24ec7e6b1edf81961fe93",
+   "head_sha": "96265d39e1b5f0f2638eab070183739697d2b453",
+   "note": "v3 intelligence suite + calendar_decision_proposals; index-level only, no stock-level promotion",
+   "pull_request": 54,
+   "required": false
+  },
+  "pr42_unresolved_field_recovery": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/agent6_final_integration_2026-12-01.json",
+   "artifact_sha256": "e67f69f3d94abde8ea65c7ee7a897f3191a5c6f523819f29291c30d380d05d36",
+   "head_sha": "79cdc59e328e13e14459ce72877075fbc771a7c0",
+   "note": "head refreshed 2026-12-02r: market regime & risk intelligence engine + math acceptance M45-M58",
+   "pull_request": 42,
+   "required": false
+  },
+  "pr43_p165_identity_recovery": {
+   "acceptance_status": "delivered",
+   "artifact_path": "tools/p165_identity_recovery.py",
+   "artifact_sha256": "55b98b35d51b299e188c022af742878d7f08024f0702706ac7025a932aee0f5a",
+   "head_sha": "25b0f6bc28b34fb2665f7bcde2cd1887c8f82be4",
+   "note": "identity recovery - required for security_identity dataset",
+   "pull_request": 43,
+   "required": true
+  },
+  "pr44_p166_admission_integration": {
+   "acceptance_status": "delivered_unmerged",
+   "artifact_path": "tools/p166_admission_integration.py",
+   "artifact_sha256": "8cfc28bc99c89ee18028f68810447e21660198d4fdbe58d7edfe77bf936a1a7e",
+   "head_sha": "3f0a0f58d9a54ac74ca8c87196ea64e4afad45ac",
+   "note": "identity admission contract - required for authenticated identity release",
+   "pull_request": 44,
+   "required": true
+  },
+  "pr46_agent1_ohlcv_acquisition": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p318_june26_decisions_2026-12-02.json",
+   "artifact_sha256": "83fec82b2df3cb6c9478536a629c1a228085569f50bc789a89b61abeeabc5b5d",
+   "head_sha": "673045ad06d972a1477800cbd074d83b510c3ad0",
+   "note": "P315-P318 acquisition+quarantine resolution; P318 adjudicates June-26 (267 admission candidates) + root-causes 38,205 repeats; p315 csv unchanged",
+   "pull_request": 46,
+   "required": false
+  },
+  "pr46_p318_record_decisions": {
+   "acceptance_status": "blocked",
+   "head_sha": "673045ad06d972a1477800cbd074d83b510c3ad0",
+   "note": "BLOCKED: p318_june26_record_decisions_2026-12-02.json and certified/rejected field-request detail artifacts referenced but NOT committed at PR #46 head 673045ad; only aggregate p318_june26_decisions + staging_manifest delivered",
+   "pull_request": 46,
+   "required": false
+  },
+  "pr47_agent3_security_master_acquisition": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p167_security_reference_handoffs_2026-12-02.json",
+   "artifact_sha256": "6967f458a4bab7c59eb04e4809bcd1a6083cb7caf75850ffd542f9ee9db03f29",
+   "head_sha": "89b225577a74297f8308fb2fc8eecae00624ee28",
+   "note": "P167 952-symbol reference universe handoffs - restricted reference evidence only, not tradable universe",
+   "pull_request": 47,
+   "required": false
+  },
+  "pr48_c16_c58_matrix": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p_agent4_c16_c58_matrix_2026-12-02.json",
+   "artifact_sha256": "15ed5a51a2a4e0b255d6a325619f2ae7302b547d99e8a26b334801b50463f684",
+   "head_sha": "52e02cb6f680455f2512b960ed0b0c29536b148f",
+   "note": "",
+   "pull_request": 48,
+   "required": false
+  },
+  "pr48_ca_backward_adjustment": {
+   "acceptance_status": "delivered",
+   "artifact_path": "tools/p_agent4_backward_adjustment.py",
+   "artifact_sha256": "f613a888b5d1100855be8d2544d002db7290e80152cf5ebcbd2793490d969732",
+   "head_sha": "24547cd5b8e58f5f77897dffe3c678d8ec8cd890",
+   "note": "Agent-4 backward-adjustment engine; research overlay only \u2014 adjusted series never overwrite raw canonical bars",
+   "pull_request": 48,
+   "required": false
+  },
+  "pr48_clearance_v4": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p_agent4_field_correction_clearance_v4_2026-12-02.json",
+   "artifact_sha256": "9cfe37b804757fab9824c0223ec4aa53f7a20f075f0f0d9a64f86307b6e99584",
+   "head_sha": "52e02cb6f680455f2512b960ed0b0c29536b148f",
+   "note": "latest dispositions; input hashes enforced; supersedes v1/v2/v3",
+   "pull_request": 48,
+   "required": false
+  },
+  "pr48_field_clearance_v2": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p_agent4_field_correction_clearance_v4_2026-12-02.json",
+   "artifact_sha256": "9cfe37b804757fab9824c0223ec4aa53f7a20f075f0f0d9a64f86307b6e99584",
+   "head_sha": "52e02cb6f680455f2512b960ed0b0c29536b148f",
+   "note": "SUPERSEDED by v4 @52e02cb6: 8,141 = 6,589 NO_CA_COVERAGE + 1,540 CA_EVENT_WINDOW_UNVERIFIED + 12 RAW_COMPARABLE; v2's 21 RAW_COMPARABLE not auto-cleared; 222 restrictions preserved; 0 authenticated CA events",
+   "pull_request": 48,
+   "required": false
+  },
+  "pr48_june26_p318_decisions": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p_agent4_june26_inputs/p318_june26_record_decisions_a1_673045ad.json",
+   "artifact_sha256": "7cc259d333ce1bd0f1ee0d0de154d457f2972b1114e0f27f001325688b8a65aa",
+   "head_sha": "52e02cb6f680455f2512b960ed0b0c29536b148f",
+   "note": "Agent-1 P318 June-26 record decisions vendored via Agent-4; sha256 verified = 7cc259d3...65aa",
+   "pull_request": 48,
+   "required": false
+  },
+  "pr48_p158_archive": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p_agent4_p158_archive_handoff_2026-12-02.json",
+   "artifact_sha256": "a5028b01b264be9b302df55aafb2f63ebd78fa99d1075e8294f38da382983350",
+   "head_sha": "52e02cb6f680455f2512b960ed0b0c29536b148f",
+   "note": "P158 financial-document archive handoff + pilot + index",
+   "pull_request": 48,
+   "required": false
+  },
+  "pr48_p163_quarantine": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p_agent4_field_correction_clearance_v2_2026-12-02.json",
+   "artifact_sha256": "eaa55a1fa664195fc5201b5917a5a15d3855be7c847e5d06d09319bae0b32ffd",
+   "head_sha": "361e23a0f163f8c42905c202de2673a93e47412f",
+   "note": "head refreshed 2026-12-02r: v2 dispositions 8,141 = 7,749 NO_CA_COVERAGE + 371 CA_EVENT_WINDOW_UNVERIFIED + 21 RAW_COMPARABLE; supersedes 6,517 clearance; 222 restrictions preserved; p318 detail artifacts vendored",
+   "pull_request": 48,
+   "required": false
+  },
+  "pr48_price_basis_reassessment": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p_agent4_price_basis_reassessment_2026-12-02.json",
+   "artifact_sha256": "972df0f7baa9ce3ee8f5df0b8dff58f896c928c83360b3d049374e7a4c8ac4fb",
+   "head_sha": "24547cd5b8e58f5f77897dffe3c678d8ec8cd890",
+   "note": "all 291 price-basis verdicts unchanged; 222 CA_FY overlaps remain HOLD \u2014 zero verified ex-dates for 21 pending-correction symbols",
+   "pull_request": 48,
+   "required": false
+  },
+  "pr49_p168_admission_requests": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p168_admission_requests_2026-12-02.json",
+   "artifact_sha256": "a01df338409077c71212fca311d6e049728c6c6071ef81e3fb2192958f9fd18d",
+   "head_sha": "6ea551a289460552162a918f2b740c260204378b",
+   "note": "118 security_identity_admission_request records (p168.v1) - evaluated by p166 verifier, all BLOCKED pending signed approvals",
+   "pull_request": 49,
+   "required": true
+  },
+  "pr49_p168_identity_classification": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p168_instrument_classification_2026-12-02.json",
+   "artifact_sha256": "603b64232aede443204449400d197974beacf598c75210ddd2cb63acfad1fb8c",
+   "head_sha": "6ea551a289460552162a918f2b740c260204378b",
+   "note": "P168 instrument classification (490 ordinary equity / 124 promoter / 3 pref / 90 debenture / 74 MF / 171 unclassified) + 118 restricted admission requests routed through P166 workflow; artifacts vendored byte-identical",
+   "pull_request": 49,
+   "required": true
+  },
+  "pr50_agent7_chronology_reconstruction": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/t13_security_eligibility_ledger.csv.gz",
+   "artifact_sha256": "75f6fb78521fdd5185591655680ea6e782ef2250f630d05170636387ad90cb36",
+   "head_sha": "ac8283913e8411487f7606f1cc3431bbdb199a99",
+   "note": "head refreshed: strict per-security ledger + T17 candles (176 files, manifest-pinned, outside this repo); 70,886 dispositions reconciled: 58,779 VERIFIED_OC + 1,813 OC_MISMATCH + 24 NO_REFERENCE + 10,270 pair-restricted; 31 pair-integrity dates explained (pair-level vs security-level rows); final_acceptance_r52_r61 READY_FOR_INDEPENDENT_REVIEW",
+   "pull_request": 50,
+   "required": false
+  },
+  "pr50_backtest_contract": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/t11_backtest_contract.json",
+   "artifact_sha256": "2cd7a99c8cbc30c1695cde0ecba9ef067813b11e32f85cecd2f857280b1db26c",
+   "head_sha": "323b7ddebcd5d5e9ee29bfc4a4b16624f6923629",
+   "note": "Agent-7 backtest integration contract for Agent-3 consumption",
+   "pull_request": 50,
+   "required": false
+  },
+  "pr50_chronology_classification": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/t05_chronology_classification_v2.csv",
+   "artifact_sha256": "7f45fe084ef34962bdf6bd0d12ae7872a67075fabcd26b94b65d6db6e61ce4e4",
+   "head_sha": "323b7ddebcd5d5e9ee29bfc4a4b16624f6923629",
+   "note": "per-date chronology classification v2 (208 rows); VERIFIED_TIMESTAMP pairs await independent review",
+   "pull_request": 50,
+   "required": false
+  },
+  "pr50_final_acceptance_r52_r61": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/final_acceptance_r52_r61.json",
+   "artifact_sha256": "fadd5c8612cfb3847f81356c88c0e19bb4c691fdb75df2e9dc7792a1ae9a80ae",
+   "head_sha": "ac8283913e8411487f7606f1cc3431bbdb199a99",
+   "note": "resolution matrix R52-R61 + SMC A-F; 255/255 rejection checks; consumers INTEGRATION_PASS/PARTIAL",
+   "pull_request": 50,
+   "required": false
+  },
+  "pr51_p169_lifecycle_recovery": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p169_admission_requests_v2_2026-12-02.json",
+   "artifact_sha256": "0ae001fbc5ae966acf4f0d3cf1043dab99da0da86ab3faffb3f8271f77836ddc",
+   "head_sha": "5dd83d47f2a9e8eb03de9aedc8e17a8694950c9a",
+   "note": "P169 lifecycle recovery; supersedes p168 request contract (same 118 ids, p169.v1 + evidence_sha256)",
+   "pull_request": 51,
+   "required": false
+  },
+  "pr52_p170_identity_certification": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p170_instrument_classification_2026-12-02.json",
+   "artifact_sha256": "24c97d688e9d67fcb05fbeb6e1728425a5c087b01243c19d8b6a2682ac86ebaa",
+   "head_sha": "ca3ea601cb18c28f8a53e3558ce43fce2ab5e45e",
+   "note": "P170 hardened identity certification; supersedes p169/p168 classification (0 unclassified); agent8 integration cases all BLOCKED_APPROVAL",
+   "pull_request": 52,
+   "required": false
+  },
+  "pr53_p171_identity_integration": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p171_integration_summary_2026-12-02.json",
+   "artifact_sha256": "4330135f72a1611a2d26c8a6df68f168adba6842bbe9da24843483a2cfa6e378",
+   "head_sha": "140eea51a8d01b1a696dca672f07dcbfef29792c",
+   "note": "P171 row-level 577k scan, unresolved register (42 unknown+2 malformed+21 predecessor), consumer tests pass, frozen review manifest; eligibility_verified_rows=0",
+   "pull_request": 53,
+   "required": false
+  },
+  "pr55_agent1_continuous_ingest": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p322_reproducibility_handoff_2026-12-02.json",
+   "artifact_sha256": "3bb9ad943dd248fd482690a11de6a17ecea3c10b75dc31edd28cc01e25aa847e",
+   "head_sha": "6e3ec5ea96b02b2adf6819bc025ea23af5e89267",
+   "note": "head refreshed: P322 handoff + calendar certification; Nov29-Dec2 NOT_IN_CALENDAR/MISSING_EVIDENCE restrictions preserved pending calendar-owner certification",
+   "pull_request": 55,
+   "required": false
+  },
+  "pr55_p322_calendar": {
+   "acceptance_status": "delivered",
+   "artifact_path": "evidence/p322_calendar_certification_2026-12-02.json",
+   "artifact_sha256": "e7a0d3f9a7a4e45d152bd7a72c3b99b2e27e5bef060e596b8f03acb88fa9ae33",
+   "head_sha": "6e3ec5ea96b02b2adf6819bc025ea23af5e89267",
+   "note": "per-date calendar evidence; observed activity != certified session; AWAITING_CALENDAR_OWNER_CERTIFICATION",
+   "pull_request": 55,
+   "required": false
+  },
+  "scanner_contract": {
+   "acceptance_status": "accepted_local",
+   "artifact_path": "evidence/p254_scanner_data_contract.json",
+   "artifact_sha256": "b43f555d11d7ab0d8aa0219068f0e78751bd5550a26d061d1adc6521882006de",
+   "head_sha": null,
+   "note": "local scanner data contract - must exist and hash-match",
+   "pull_request": null,
+   "required": true
+  },
+  "scanner_pro_pr542_agent2": {
+   "acceptance_status": "informational",
+   "artifact_path": "evidence/agent3_pr545_gate_files_manifest.json",
+   "artifact_sha256": "eb236249964c80f9d3b833b545a52fe8de9285f20c9376e547c42b97fba523cc",
+   "head_sha": "336fcff47f3a0abed3f53fa0269b39cf11f5e983",
+   "note": "Agent-2 V31-V43 acceptance progress; valuation producer auth",
+   "pull_request": 542,
+   "required": false
+  },
+  "scanner_pro_pr545_agent3": {
+   "acceptance_status": "delivered_unmerged",
+   "artifact_path": "evidence/agent3_pr545_gate_files_manifest.json",
+   "artifact_sha256": "eb236249964c80f9d3b833b545a52fe8de9285f20c9376e547c42b97fba523cc",
+   "head_sha": "b9c93a73bdfedf47cc2743327fe01d1f0be1aecd",
+   "note": "backtest v3 reconciled order-level ledger @b9c93a73",
+   "pull_request": 545,
+   "required": false
+  },
+  "scanner_pro_pr545_backtest_engine": {
+   "acceptance_status": "delivered_unmerged",
+   "artifact_path": "evidence/agent3_pr545_gate_files_manifest.json",
+   "artifact_sha256": "eb236249964c80f9d3b833b545a52fe8de9285f20c9376e547c42b97fba523cc",
+   "head_sha": "74cc692c9f7b8887ee6640a7479e5639d89d8595",
+   "note": "v3 @74cc692c: reconciled order-level ledger, verified-calendar settlement; gate contract unchanged",
+   "pull_request": 545,
+   "required": false
+  },
+  "scanner_pro_pr546_agent9_consumer": {
+   "acceptance_status": "delivered_unmerged",
+   "artifact_path": "evidence/agent3_pr545_gate_files_manifest.json",
+   "artifact_sha256": "eb236249964c80f9d3b833b545a52fe8de9285f20c9376e547c42b97fba523cc",
+   "head_sha": "73dbba6eea1ef41ebf81394e62dbb984a73cc31a",
+   "note": "v3 @73dbba6e: producer-digest recompute, typed schema, view/state integrity, digest-bound idempotency, readback gate, atomic checkpoints; executed INTEGRATION_PASS on rel-2026-12-02n bundle r/s",
+   "pull_request": 546,
+   "required": false
+  },
+  "scanner_pro_pr547_agent2": {
+   "acceptance_status": "informational",
+   "artifact_path": "evidence/agent3_pr545_gate_files_manifest.json",
+   "artifact_sha256": "eb236249964c80f9d3b833b545a52fe8de9285f20c9376e547c42b97fba523cc",
+   "head_sha": "b6b6e5d7519792008d227d5edf4e7eab5f2c7f7a",
+   "note": "Agent-2 timing/identity/tamper authentication V44-V51,V53",
+   "pull_request": 547,
+   "required": false
+  },
+  "scanner_pro_pr549_agent11": {
+   "acceptance_status": "informational",
+   "artifact_path": "evidence/agent3_pr545_gate_files_manifest.json",
+   "artifact_sha256": "eb236249964c80f9d3b833b545a52fe8de9285f20c9376e547c42b97fba523cc",
+   "head_sha": "9885fcdd0638c9741d55040372708d754d8f04fb",
+   "note": "Agent-11 QA acceptance tracking; exact-head CI recorded",
+   "pull_request": 549,
+   "required": false
+  }
+ },
+ "generated_at_utc": "2026-12-04T17:54:07.180286+00:00",
+ "kind": "release_dependency_registry",
+ "note": "Exact-SHA dependency bindings for canonical release engine. status: delivered=open PR artifact verified by hash; accepted=independently merged/reviewed (none yet); blocked=required but unavailable. Delivered != accepted. artifact_path present in tree => bytes hash-verified at build; absent => remote-pinned SHA only (delivered, not accepted).",
+ "production_activation": false,
+ "registry_note": "supersedes release_dependency_registry_2026-12-02.json for rel-2026-12-04b: Agent7 T17/T24 pins refreshed to PR79 @4deac474; all other dependency bindings carried forward unchanged",
+ "research_only": true,
+ "schema_version": 1
+}

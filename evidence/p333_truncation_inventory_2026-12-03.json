@@ -1,0 +1,12 @@
+{
+ "artifact": "p333_truncation_inventory",
+ "generated_utc": "2026-12-03T19:29:01+00:00",
+ "methodology_version": "p333-p340-v1",
+ "affected_dates": 715,
+ "equal_count_dates_compared": 138,
+ "equal_count_id_diffs": 33,
+ "recovery_population_txn_rows": 3185739,
+ "note": "parsed txn-id multisets used for diffs; line counts only for inventory; recovery population = max-source rows minus selected-source rows per affected date; does NOT prove max source complete",
+ "admitted_records": 0,
+ "production_activation": false
+}

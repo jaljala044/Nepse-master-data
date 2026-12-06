@@ -1,0 +1,108 @@
+{
+ "artifact": "p346_restricted_window_matrix",
+ "generated_utc": "2026-12-04T08:24:15+00:00",
+ "methodology_version": "p346-v1",
+ "anchor_date": "2026-11-27",
+ "unresolved_restricted_dates": [
+  "2023-02-16",
+  "2023-05-28",
+  "2023-06-25",
+  "2023-11-29",
+  "2023-12-13",
+  "2023-12-18",
+  "2024-03-10",
+  "2024-07-29",
+  "2024-08-01",
+  "2024-09-15",
+  "2025-02-11",
+  "2025-06-24"
+ ],
+ "partial_rebuilt_dates": [
+  "2025-07-29",
+  "2025-07-30",
+  "2026-01-25",
+  "2026-01-26",
+  "2026-04-29"
+ ],
+ "note": "unresolved dates are excluded from BOTH broker and market series so they surface as missing_source_dates in every window whose expected-session span covers them; PARTIAL-class rebuilt dates (chukul-superset adjudicated) are present but flagged \u2014 dual-source agreement is not exchange-certified completeness",
+ "windows": {
+  "1D": {
+   "window_span_days": 1,
+   "expected_sessions": 1,
+   "unresolved_missing_dates_in_window": [],
+   "unresolved_missing_count": 0,
+   "partial_rebuilt_dates_in_window": [],
+   "partial_rebuilt_count": 0,
+   "propagates_as": "missing_source_dates -> MISSING_SOURCE_SESSIONS/PARTIAL completeness, never zero"
+  },
+  "1W": {
+   "window_span_days": 7,
+   "expected_sessions": 5,
+   "unresolved_missing_dates_in_window": [],
+   "unresolved_missing_count": 0,
+   "partial_rebuilt_dates_in_window": [],
+   "partial_rebuilt_count": 0,
+   "propagates_as": "missing_source_dates -> MISSING_SOURCE_SESSIONS/PARTIAL completeness, never zero"
+  },
+  "1M": {
+   "window_span_days": 31,
+   "expected_sessions": 18,
+   "unresolved_missing_dates_in_window": [],
+   "unresolved_missing_count": 0,
+   "partial_rebuilt_dates_in_window": [],
+   "partial_rebuilt_count": 0,
+   "propagates_as": "missing_source_dates -> MISSING_SOURCE_SESSIONS/PARTIAL completeness, never zero"
+  },
+  "3M": {
+   "window_span_days": 92,
+   "expected_sessions": 51,
+   "unresolved_missing_dates_in_window": [],
+   "unresolved_missing_count": 0,
+   "partial_rebuilt_dates_in_window": [],
+   "partial_rebuilt_count": 0,
+   "propagates_as": "missing_source_dates -> MISSING_SOURCE_SESSIONS/PARTIAL completeness, never zero"
+  },
+  "6M": {
+   "window_span_days": 183,
+   "expected_sessions": 115,
+   "unresolved_missing_dates_in_window": [],
+   "unresolved_missing_count": 0,
+   "partial_rebuilt_dates_in_window": [],
+   "partial_rebuilt_count": 0,
+   "propagates_as": "missing_source_dates -> MISSING_SOURCE_SESSIONS/PARTIAL completeness, never zero"
+  },
+  "1Y": {
+   "window_span_days": 365,
+   "expected_sessions": 228,
+   "unresolved_missing_dates_in_window": [],
+   "unresolved_missing_count": 0,
+   "partial_rebuilt_dates_in_window": [
+    "2026-01-25",
+    "2026-01-26",
+    "2026-04-29"
+   ],
+   "partial_rebuilt_count": 3,
+   "propagates_as": "missing_source_dates -> MISSING_SOURCE_SESSIONS/PARTIAL completeness, never zero"
+  },
+  "2Y": {
+   "window_span_days": 731,
+   "expected_sessions": 454,
+   "unresolved_missing_dates_in_window": [
+    "2025-02-11",
+    "2025-06-24"
+   ],
+   "unresolved_missing_count": 2,
+   "partial_rebuilt_dates_in_window": [
+    "2025-07-29",
+    "2025-07-30",
+    "2026-01-25",
+    "2026-01-26",
+    "2026-04-29"
+   ],
+   "partial_rebuilt_count": 5,
+   "propagates_as": "missing_source_dates -> MISSING_SOURCE_SESSIONS/PARTIAL completeness, never zero"
+  }
+ },
+ "admitted_records": 0,
+ "production_activation": false
+}
