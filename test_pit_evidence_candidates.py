@@ -198,3 +198,13 @@ class PITCandidatesTests(unittest.TestCase):
             [sys.executable, "-c", script], capture_output=True, text=True,
             cwd=str(Path(__file__).resolve().parent), check=False)
         self.assertEqual(completed.returncode, 0, completed.stderr)
+
+    def test_malformed_offset_minutes(self):
+        from tools.pit_evidence_candidates import aware
+        for offset in ("+05:60", "-05:99"):
+            with self.subTest(offset=offset):
+                with self.assertRaisesRegex(ValueError, "ambiguous_timestamp"):
+                    aware("2024-01-02T15:16:00" + offset)
+        self.row["published_at"] = "2024-01-02T15:16:00+05:60"
+        self.row["revision_published_at"] = self.row["published_at"]
+        self.denied()
