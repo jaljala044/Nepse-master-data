@@ -143,3 +143,31 @@ class ActiveTrustTests(unittest.TestCase):
         pin = self.policy["active_sha256"]
         (self.path.parent / ("registry-"+pin+".json")).write_bytes(b"tampered")
         self.assertEqual(self.check()["reason"], "manifest_digest_mismatch")
+
+    def test_malformed_revocation_lists(self):
+        for field, invalid in (("revoked_reviewers","synthetic-reviewer"),
+                               ("revoked_versions",[True]),
+                               ("revoked_digests",["not-a-digest"]),
+                               ("revoked_review_digests",{})):
+            with self.subTest(field=field):
+                previous = self.policy[field]
+                self.policy[field] = invalid
+                self.publish()
+                self.assertEqual(self.check()["reason"],"invalid_"+field)
+                self.policy[field] = previous
+
+    def test_exact_noncanonical_policy_digest(self):
+        raw = json.dumps(self.policy, indent=2).encode()
+        self.path.write_bytes(raw)
+        anchor = json.loads(self.anchor.read_bytes())
+        anchor["policy_sha256"] = digest(raw)
+        self.anchor.write_bytes(canonical(anchor))
+        result = self.check()
+        self.assertEqual(result["status"],"AUTHENTICATED_REVIEW_ONLY")
+        self.assertEqual(result["active_policy_sha256"],digest(raw))
+
+    def test_excessively_nested_review(self):
+        self.review = b"["*5000+b"0"+b"]"*5000
+        result=self.check()
+        self.assertEqual(result["status"],"RESTRICTED")
+        self.assertEqual(result["reason"],"excessive_json_nesting")
