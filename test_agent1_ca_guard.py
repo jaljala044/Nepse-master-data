@@ -37,7 +37,7 @@ class CorporateActionGateTests(unittest.TestCase):
         }
         self.identities = {
             "137": {"symbol": "GBBL", "verified": True,
-                    "evidence": self.ref("proof/identity.json")}}
+                    "evidence": None}}
         self._put_attestation("proof/identity.json", {
             "verification_status": "VERIFIED_CANONICAL_IDENTITY",
             "security_id": "137", "symbol": "GBBL"})
