@@ -65,3 +65,20 @@ def authenticate(manifest_bytes, review_bytes, document_bytes, record,
         return {"status":"AUTHENTICATED_REVIEW_ONLY","manifest_sha256":mh,"review_sha256":rh,"record_sha256":m["record_sha256"],"admitted_records":0}
     except (ValueError, KeyError, TypeError, AttributeError, OverflowError) as exc:
         return {"status":"RESTRICTED","reason":str(exc),"admitted_records":0}
+
+
+def certification_review(record, source_bytes, candidate_manifest, candidate_pin,
+                         producer_manifest, independent_review, registry_bytes,
+                         registry_pin, cutoff, release_id, generation_id):
+    """Compose legacy PIT and independently pinned source checks; never admit."""
+    from tools.pit_evidence_candidates import validate
+    result = validate(record, source_bytes, candidate_manifest, candidate_pin,
+                      cutoff, release_id, generation_id)
+    if result["status"] != "PIT_REVIEW_CANDIDATE":
+        return {"status":"RESTRICTED","reason":"candidate_gate_failed","admitted_records":0}
+    auth = authenticate(producer_manifest, independent_review, source_bytes,
+                        record, registry_bytes, registry_pin, cutoff)
+    if auth["status"] != "AUTHENTICATED_REVIEW_ONLY":
+        return auth
+    return {**auth, "certification_eligible":False, "backtest_eligible":False,
+            "production_release":"HOLD", "reason":"independent_release_acceptance_required"}
