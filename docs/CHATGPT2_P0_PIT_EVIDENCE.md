@@ -12,3 +12,15 @@ T08: synthetic regression suite and full immutable ledger unresolved register in
 T09: existing chart and research quarantine contracts from #583 reused; no consumer modifications. End-to-end exact integrated-head verification remains Agent 6/9/11 scope.
 T10: register generated from committed ledger, reproducible SHA-256, empty timestamps retained; no source invented. CI outputs register digest and summary; full register can be regenerated. No raw data changes.
 Independent acceptance remains 14/40. Production HOLD; AI/BUY disabled; admitted_records=0; no paid infrastructure authorized.
+
+
+## GitHub-hosted qualification evidence
+
+Original PR #97 head `5db9de8d903f8e43192f05d0a683f4eaeb05be3b`:
+- [PIT evidence candidate checks](https://github.com/jaljala044/Nepse-master-data/actions/runs/47609947248): SUCCESS; 22 synthetic tests, 211311 unresolved rows, 0 candidates, 0 admitted, identical two-pass register output.
+- [Master admission checks](https://github.com/jaljala044/Nepse-master-data/actions/runs/47609947257): SUCCESS.
+- Pinned input ledger SHA-256: `cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31`.
+- Deterministic unresolved-register CSV SHA-256: `bcd9b7632fe3688faae4c4147b1dd33e3f89eeb4a02f65ecbe9defe830139f5a`.
+- CI JSON summary SHA-256: `5e616bbc43ba222fdf2f60bbd3627acebdb2d4e63fa0dff92e834fe8d287a827`.
+
+Later hardening rejects placeholder generation/release identities and adds five adversarial regressions. **The original successful CI is not acceptance of later commits.** Recheck exact-head CI before integrating. The hash equality only establishes reproducible derived bytes, not authenticated historical publication provenance.
