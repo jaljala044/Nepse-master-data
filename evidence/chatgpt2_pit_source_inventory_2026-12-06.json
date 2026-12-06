@@ -1,0 +1,45 @@
+{
+  "schema": "nepse-pit-source-inventory/1",
+  "source_repo": "jaljala044/nepse-elite-ai-scanner-pro",
+  "source_commit": "d2bd1be661c7457a3a9fced1ee3c025e65ef4d7f",
+  "source_path": "data/evidence/raw/nepse/security-history/2026-10-05_to_2026-11-26/capture-report.json",
+  "source_git_blob": "777b5e8136d24fba6386702ac6e3fbcf738cf875",
+  "source_retrieved_at": "2026-11-26T16:22:24.569132Z",
+  "publication_at": null,
+  "source_identity_verified": false,
+  "ledger_sha256": "cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31",
+  "mapping_rows": 8142,
+  "exact_key_matches": 5901,
+  "unmatched_source_keys": 2241,
+  "canonical_keys_without_match": 205410,
+  "same_day_retrieval_matches": 204,
+  "authenticated_publication_timestamps": 0,
+  "admitted_records": 0,
+  "limitations": "Declared response digests are not independently authenticated raw bytes. Exact key joins do not prove historical identity or publication. All rows HOLD.",
+  "other_evidence": [
+    {
+      "path": "manifests/source_manifest.json",
+      "classification": "file provenance only"
+    },
+    {
+      "path": "evidence/p147_capture_manifest_schema.json",
+      "classification": "retrieval and effective date only"
+    },
+    {
+      "path": "evidence/p150_source_capture_manifest_schema.json",
+      "classification": "HTTP retrieval metadata only"
+    },
+    {
+      "path": "reports/ohlcv_2016_2026_source_manifest.json",
+      "classification": "coverage and basis only"
+    },
+    {
+      "path": "evidence/t09_mazinod13_timestamp_verification.json",
+      "classification": "transaction chronology only"
+    },
+    {
+      "path": "evidence/t09_yonepse_timestamp_verification.json",
+      "classification": "transaction chronology only"
+    }
+  ]
+}
