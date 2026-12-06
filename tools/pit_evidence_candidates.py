@@ -51,7 +51,10 @@ def load_bound(raw, expected):
                 raise ValueError("duplicate_json_key")
             obj[k]=v
         return obj
-    return json.loads(raw,object_pairs_hook=unique)
+    try:
+        return json.loads(raw,object_pairs_hook=unique)
+    except RecursionError as exc:
+        raise ValueError("excessive_json_nesting") from exc
 
 def validate(record, source_bytes, manifest_bytes, trusted_digest, cutoff,
              release_id, generation_id):
