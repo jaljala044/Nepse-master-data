@@ -42,7 +42,7 @@ def select(manifest_bytes, trusted_digest, artifacts, cutoff, release_id, genera
             review=load_bound(artifacts[rh],rh)
             if (review["schema"]!="nepse-pit-independent-review/1" or review["record_sha256"]!=h or review["source_sha256"]!=sh or review["decision"]!="VERIFIED_CONTEMPORANEOUS_CAPTURE"):
                 raise ValueError("review_binding")
-            if not all(isinstance(review[k],str) and review[k].strip() and review[k].strip().upper() not in {"UNKNOWN","NONE","UNVERIFIED","N/A"} for k in ("reviewer","source_authority","source_reference","extraction_method")) or review["reviewer"].strip().casefold()==review["source_authority"].strip().casefold():
+            if not all(isinstance(review[k],str) and review[k].strip() and review[k].strip().upper() not in {"UNKNOWN","NONE","NULL","UNVERIFIED","N/A"} for k in ("reviewer","source_authority","source_reference","extraction_method")) or review["reviewer"].strip().casefold()==review["source_authority"].strip().casefold():
                 raise ValueError("independent_review")
             pub,rev,avail,ret=(aware(row[k]) for k in ("published_at","revision_published_at","evidence_available_at","retrieved_at"))
             if not close<=pub<=rev<=avail<=ret or aware(review["reviewed_at"])<ret:
