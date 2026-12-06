@@ -50,6 +50,7 @@ class PITCandidatesTests(unittest.TestCase):
 
     def test_noncanonical_session_day_fails_closed(self):
         self.row["trade_date"] = "20240102"
+        self.manifest["records"][0]["key"][2] = "20240102"
         self.denied()
 
     def test_duplicate_manifest_json_key_fails_closed(self):
