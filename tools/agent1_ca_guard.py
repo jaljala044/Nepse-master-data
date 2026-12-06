@@ -33,7 +33,7 @@ def _decimal(value):
         return None
     try:
         d = Decimal(str(value))
-        return d if d.is_finite() and d > 0 else None
+        return d if d.is_finite() and Decimal("0.000000000001") <= d <= Decimal("1000000") else None
     except (InvalidOperation, ValueError):
         return None
 
@@ -57,7 +57,8 @@ def _source_errors(evidence, manifest, root):
     if rel.is_absolute() or ".." in rel.parts or not rel.parts:
         return ["EVIDENCE_PATH_UNSAFE"]
     actual = base / rel
-    if actual.is_symlink():
+    if actual.is_symlink() or any((base / Path(*rel.parts[:i])).is_symlink()
+                                  for i in range(1, len(rel.parts) + 1)):
         return ["EVIDENCE_SYMLINK_REJECTED"]
     if not actual.resolve().is_relative_to(base) or not actual.is_file():
         return ["EVIDENCE_UNAVAILABLE_OR_OUTSIDE_ROOT"]
@@ -109,6 +110,8 @@ def validate_event(event, manifest, evidence_root, identities, applied_keys=()):
             bad.append(code)
 
     evidence = event.get("evidence")
+    if not isinstance(evidence, dict):
+        evidence = {}
     for code in _source_errors(evidence, manifest, evidence_root):
         fail(code)
     sid, sym = event.get("security_id"), event.get("symbol")
@@ -128,6 +131,30 @@ def validate_event(event, manifest, evidence_root, identities, applied_keys=()):
             fail("IDENTITY_ATTESTATION_UNVERIFIED")
 
     kind = event.get("action_type")
+    if kind == "merger":
+        predecessor = event.get("predecessor_security_id")
+        successor = event.get("successor_security_id")
+        successor_identity = (identities.get(str(successor))
+                              if isinstance(identities, dict) else None)
+        if (str(predecessor) != str(sid) or not successor
+                or str(successor) == str(sid)
+                or not isinstance(successor_identity, dict)
+                or successor_identity.get("verified") is not True
+                or not isinstance(identity, dict)):
+            fail("MERGER_SUCCESSOR_IDENTITY_UNVERIFIED")
+        else:
+            successor_doc, problems = _attested_json(
+                successor_identity.get("evidence"), manifest,
+                evidence_root, role="SUCCESSOR_IDENTITY")
+            for p in problems:
+                fail(p)
+            if (successor_doc is None
+                    or successor_doc.get("verification_status") != "VERIFIED_CANONICAL_IDENTITY"
+                    or str(successor_doc.get("security_id")) != str(successor)
+                    or successor_doc.get("symbol") != successor_identity.get("symbol")
+                    or identity_att is None
+                    or str(identity_att.get("verified_successor_security_id")) != str(successor)):
+                fail("MERGER_SUCCESSOR_IDENTITY_UNVERIFIED")
     if kind not in ACTIONS:
         fail("UNSUPPORTED_ACTION_TYPE")
     if event.get("unit_verified") is not True:
@@ -186,7 +213,7 @@ def validate_event(event, manifest, evidence_root, identities, applied_keys=()):
     if event.get("event_id") in (None, ""):
         fail("EVENT_ID_MISSING")
     key = (str(sid), str(event.get("event_id")))
-    if key in applied_keys:
+    if key in (applied_keys or ()):
         fail("DOUBLE_ADJUSTMENT")
 
     factor, basis = _decimal(event.get("factor")), event.get("factor_basis")
@@ -247,7 +274,7 @@ def record_review(record, events, *, complete_inventory=False,
     if day is None or not record.get("security_id"):
         result["reason"] = "RECORD_IDENTITY_OR_DATE_INVALID"
         return result
-    for event in events:
+    for event in (events if isinstance(events, (list, tuple)) else []):
         if validate_event(event, manifest, evidence_root, identities):
             continue
         if (str(event.get("security_id")) == str(record["security_id"])
