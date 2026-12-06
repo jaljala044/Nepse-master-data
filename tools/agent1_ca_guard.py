@@ -68,6 +68,29 @@ def _source_errors(evidence, manifest, root):
     return [] if digest == declared else ["EVIDENCE_BYTES_TAMPERED"]
 
 
+
+def _attested_json(ref, manifest, root, *, role):
+    """Read immutable, sha-bound JSON attestation rather than trusting a flag."""
+    problems = _source_errors(ref, manifest, root)
+    if problems:
+        return None, [role + "_" + p for p in problems]
+    try:
+        import json
+        data = json.loads((Path(root) / ref["path"]).read_bytes())
+    except (OSError, ValueError, TypeError):
+        return None, [role + "_UNREADABLE"]
+    if not isinstance(data, dict):
+        return None, [role + "_INVALID"]
+    return data, []
+
+
+def _attestation_matches(att, event, expected_status):
+    return (att.get("verification_status") == expected_status
+            and att.get("event_id") == event.get("event_id")
+            and str(att.get("security_id")) == str(event.get("security_id"))
+            and att.get("source_sha256") == (event.get("evidence") or {}).get("sha256"))
+
+
 def validate_event(event, manifest, evidence_root, identities, applied_keys=()):
     """Return distinct blocking codes; no absence-of-event inference.
 
@@ -94,8 +117,15 @@ def validate_event(event, manifest, evidence_root, identities, applied_keys=()):
             or identity.get("symbol") != sym or not sid or not sym):
         fail("CANONICAL_SECURITY_ID_NOT_VERIFIED")
     else:
-        for code in _source_errors(identity.get("evidence"), manifest, evidence_root):
-            fail("IDENTITY_" + code)
+        identity_att, identity_errors = _attested_json(
+            identity.get("evidence"), manifest, evidence_root, role="IDENTITY")
+        for code in identity_errors:
+            fail(code)
+        if (identity_att is None
+                or identity_att.get("verification_status") != "VERIFIED_CANONICAL_IDENTITY"
+                or str(identity_att.get("security_id")) != str(sid)
+                or identity_att.get("symbol") != sym):
+            fail("IDENTITY_ATTESTATION_UNVERIFIED")
 
     kind = event.get("action_type")
     if kind not in ACTIONS:
@@ -104,6 +134,24 @@ def validate_event(event, manifest, evidence_root, identities, applied_keys=()):
         fail("UNVERIFIED_UNITS")
     if event.get("approval_status") != "VERIFIED_APPROVED":
         fail("UNVERIFIED_APPROVAL")
+    approval, problems = _attested_json(
+        event.get("approval_attestation"), manifest, evidence_root,
+        role="APPROVAL")
+    for p in problems:
+        fail(p)
+    if approval is None or not _attestation_matches(approval, event, "VERIFIED_APPROVED"):
+        fail("APPROVAL_ATTESTATION_UNVERIFIED")
+    unit, problems = _attested_json(
+        event.get("unit_attestation"), manifest, evidence_root, role="UNITS")
+    for p in problems:
+        fail(p)
+    if (unit is None or not _attestation_matches(unit, event, "VERIFIED_ACTION_UNITS")
+            or unit.get("action_type") != kind
+            or unit.get("declared_percent") != event.get("declared_percent")
+            or unit.get("ratio_numerator") != event.get("ratio_numerator")
+            or unit.get("ratio_denominator") != event.get("ratio_denominator")
+            or unit.get("ratio_direction") != event.get("ratio_direction")):
+        fail("UNIT_ATTESTATION_UNVERIFIED")
 
     effective = _day(event.get("effective_date"))
     if effective is None:
@@ -116,6 +164,16 @@ def validate_event(event, manifest, evidence_root, identities, applied_keys=()):
             or provenance.get("path") != (evidence or {}).get("path")
             or provenance.get("sha256") != (evidence or {}).get("sha256")):
         fail("EFFECTIVE_DATE_PROVENANCE_UNVERIFIED")
+    date_att, problems = _attested_json(
+        event.get("date_attestation"), manifest, evidence_root, role="DATE")
+    for p in problems:
+        fail(p)
+    if (date_att is None
+            or not _attestation_matches(date_att, event, "VERIFIED_EFFECTIVE_DATE")
+            or date_att.get("date") != event.get("effective_date")
+            or date_att.get("date_type") not in ("ex_date", "effective_date")
+            or date_att.get("date_type") != (provenance or {}).get("date_type")):
+        fail("DATE_ATTESTATION_UNVERIFIED")
     if _day(event.get("published_date")) is None:
         fail("MISSING_VERIFIED_PUBLICATION_DATE")
     elif effective is not None and _day(event.get("published_date")) > effective:
@@ -173,7 +231,8 @@ def validate_event(event, manifest, evidence_root, identities, applied_keys=()):
     return bad
 
 
-def record_review(record, verified_events, *, complete_inventory=False):
+def record_review(record, events, *, complete_inventory=False,
+                  manifest=None, evidence_root=None, identities=None):
     """Conservative mapping only: review consideration NEVER means admission.
 
     This does not rewrite ledger eligibility, perform adjusted-price conversion,
@@ -188,7 +247,9 @@ def record_review(record, verified_events, *, complete_inventory=False):
     if day is None or not record.get("security_id"):
         result["reason"] = "RECORD_IDENTITY_OR_DATE_INVALID"
         return result
-    for event in verified_events:
+    for event in events:
+        if validate_event(event, manifest, evidence_root, identities):
+            continue
         if (str(event.get("security_id")) == str(record["security_id"])
                 and _day(event.get("effective_date")) is not None
                 and day < _day(event["effective_date"])):
