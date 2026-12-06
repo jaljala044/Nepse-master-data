@@ -6,6 +6,8 @@ import csv, json, os, hashlib, re
 from pathlib import Path
 from datetime import datetime, timezone
 from collections import Counter
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 ROOT = Path(".")
 EV = ROOT / "evidence"
@@ -65,9 +67,18 @@ def main():
         "issues": issues[:500],
         "ca_readiness": ca_blocked,
         "coverage_note": "tested = all dates present in recon v2; unavailable = dates with no recon output",
+        "authenticated_pit_status": "NOT_EVALUATED_LEGACY_MODE",
+        "pit_candidates": 0,
         "admitted_records": 0,
     }
     (EV/"p278_pit_gate.json").write_text(json.dumps(report, indent=1))
     print("P278:", total_recon, "dates,", len(issues), "issues")
 
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    if len(sys.argv)>1 and sys.argv[1]=="--authenticated-register":
+        del sys.argv[1]
+        # Avoid new timezone-data requirements in legacy P278 audit mode.
+        from tools.pit_evidence_candidates import main as authenticated_register_main
+        authenticated_register_main()
+    else:
+        main()

@@ -1,0 +1,38 @@
+name: PIT evidence candidate checks
+on:
+  pull_request:
+    paths:
+      - 'tools/pit_evidence_candidates.py'
+      - 'evidence/bundle_payload_staging_bundle_rel-2026-12-05a_2026-12-05a/certification/canonical_record_certification_2026-12-05a.csv'
+      - 'test_pit_evidence_candidates.py'
+      - 'tools/pit_active_trust.py'
+      - 'test_pit_active_trust.py'
+      - 'tools/pit_trusted_manifest.py'
+      - 'test_pit_trusted_manifest.py'
+      - 'tools/pit_revision_chain.py'
+      - 'tools/p278_pit_gate.py'
+      - 'test_pit_revision_chain.py'
+      - '.github/workflows/pit-evidence-candidates.yml'
+permissions:
+  contents: read
+jobs:
+  pit-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m unittest test_pit_evidence_candidates test_pit_revision_chain test_pit_trusted_manifest test_pit_active_trust -v
+      - name: Full ledger unresolved register and deterministic hash
+        run: |
+          for run in a b; do
+            python tools/p278_pit_gate.py --authenticated-register --ledger 'evidence/bundle_payload_staging_bundle_rel-2026-12-05a_2026-12-05a/certification/canonical_record_certification_2026-12-05a.csv' --expected-sha 'cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31' --expected-rows 211311 --output "$RUNNER_TEMP/pit-$run.csv" > "$RUNNER_TEMP/pit-$run.json"
+          done
+          cmp "$RUNNER_TEMP/pit-a.csv" "$RUNNER_TEMP/pit-b.csv"
+          cmp "$RUNNER_TEMP/pit-a.json" "$RUNNER_TEMP/pit-b.json"
+          cat "$RUNNER_TEMP/pit-a.json"
+          sha256sum "$RUNNER_TEMP/pit-a.csv" "$RUNNER_TEMP/pit-a.json"
