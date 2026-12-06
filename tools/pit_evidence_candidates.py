@@ -9,6 +9,8 @@ import argparse
 import csv
 import hashlib
 import io
+import os
+import tempfile
 import json
 import re
 from collections import Counter
@@ -136,17 +138,52 @@ def unresolved_register(ledger_bytes, expected_sha, expected_rows):
                 "pit_candidates":0,"admitted_records":0,"year_counts":dict(sorted(counts.items())),
                 "source_attribution":"UNAVAILABLE_IN_LEDGER","production_release":"HOLD"}
 
+def publish_register(raw, output):
+    """Publish only complete bytes, without replacing any existing evidence.
+
+    An atomic same-directory hard link is the no-clobber commit point. A failed
+    writer may leave a .pending file after SIGKILL, but never a partial final
+    register. Operators must inspect orphan .pending files, not auto-promote them.
+    """
+    output = Path(output)
+    pending = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="wb", dir=output.parent,
+                                         prefix=f".{output.name}.",
+                                         suffix=".pending", delete=False) as f:
+            pending = Path(f.name)
+            f.write(raw)
+            f.flush()
+            os.fsync(f.fileno())
+        os.link(pending, output)  # Atomic no-overwrite publication.
+    finally:
+        if pending is not None:
+            pending.unlink(missing_ok=True)
+
+
+def verify_existing_register(raw, output):
+    """Recover an unacknowledged publish without changing existing evidence."""
+    output = Path(output)
+    if not output.is_file() or digest(output.read_bytes()) != digest(raw):
+        raise ValueError("published_register_digest_mismatch")
+    return True
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--ledger",type=Path,required=True)
     p.add_argument("--expected-sha",required=True)
     p.add_argument("--expected-rows",type=int,required=True)
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--verify-existing",action="store_true",
+                   help="Read-only verification after a lost publish acknowledgement")
     a=p.parse_args()
     raw,summary=unresolved_register(a.ledger.read_bytes(),a.expected_sha,a.expected_rows)
-    # Exclusive create: never overwrite a prior evidence register.
-    with a.output.open("xb") as f:
-        f.write(raw)
+    if a.verify_existing:
+        verify_existing_register(raw, a.output)
+        summary = {**summary, "publication_status": "VERIFIED_EXISTING"}
+    else:
+        publish_register(raw, a.output)
     print(json.dumps(summary,sort_keys=True))
 
 if __name__=="__main__":
