@@ -273,14 +273,24 @@ def record_review(record, events, *, complete_inventory=False,
     """
     result = {"status": "BLOCKED", "eligible": False,
               "admitted_records": 0, "affected_event_ids": []}
-    if not complete_inventory or not isinstance(record, dict):
+    if complete_inventory is not True or not isinstance(record, dict):
         result["reason"] = "EVENT_INVENTORY_NOT_PROVEN_COMPLETE"
         return result
     day = _day(record.get("trade_date"))
     if day is None or not record.get("security_id"):
         result["reason"] = "RECORD_IDENTITY_OR_DATE_INVALID"
         return result
-    for event in (events if isinstance(events, (list, tuple)) else []):
+    candidates = events if isinstance(events, (list, tuple)) else []
+    seen = set()
+    for event in candidates:
+        if not isinstance(event, dict):
+            continue
+        duplicate_key = (str(event.get("security_id")), str(event.get("event_id")))
+        if duplicate_key in seen:
+            result["reason"] = "DUPLICATE_EVENT_IN_COHORT"
+            result["affected_event_ids"] = []
+            return result
+        seen.add(duplicate_key)
         if validate_event(event, manifest, evidence_root, identities):
             continue
         if (str(event.get("security_id")) == str(record["security_id"])
