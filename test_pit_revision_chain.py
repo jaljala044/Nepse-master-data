@@ -52,3 +52,18 @@ class RevisionChainTests(unittest.TestCase):
         self.assertEqual(self.check()["status"],"REJECT")
     def test_no_admission(self):
         self.assertEqual(self.check()["admitted_records"],0)
+
+    def test_null_review_identity_rebound(self):
+        import json
+        version = self.versions[0]
+        original = json.loads(self.artifacts[version["review_sha256"]])
+        for field in ("reviewer", "source_authority", "source_reference", "extraction_method"):
+            with self.subTest(field=field):
+                review = dict(original, **{field: " NULL "})
+                raw = canonical(review)
+                version["review_sha256"] = digest(raw)
+                self.artifacts[digest(raw)] = raw
+                result = self.check()
+                self.assertEqual(result["status"], "REJECT")
+                self.assertEqual(result["reason"], "independent_review")
+                self.assertEqual(result["admitted_records"], 0)
