@@ -21,10 +21,10 @@ class TrustedManifestTests(unittest.TestCase):
         self.rb = canonical(self.review)
         self.registry = canonical(dict(schema="nepse-pit-trust-registry/1", approved_pairs=[
             dict(manifest_sha256=digest(self.mb), review_sha256=digest(self.rb),
-                 producer=self.m["producer"], reviewer=self.review["reviewer"], source_identity=self.m["source_identity"])]))
+                 producer=self.m["producer"], reviewer=self.review["reviewer"], source_identity=self.m["source_identity"], valid_from="2024-01-01T00:00:00Z", valid_until="2025-01-01T00:00:00Z")]))
         self.pin = digest(self.registry)
     def check(self, cutoff="2024-01-02T09:18:00Z"):
-        return authenticate(self.mb,self.rb,self.doc,self.row,self.registry,self.pin,cutoff)
+        return authenticate(self.mb,self.rb,self.doc,self.row,self.registry,self.pin,cutoff,authorization_at="2024-01-04T00:00:00Z")
     def test_valid_review_only(self):
         result=self.check()
         self.assertEqual(result["status"],"AUTHENTICATED_REVIEW_ONLY")
@@ -54,3 +54,41 @@ class TrustedManifestTests(unittest.TestCase):
         self.m["extracted_fields"]=dict(self.row)
         self.bind()
         self.assertEqual(self.check()["reason"],"adjusted_price")
+
+    def test_missing_registry(self):
+        self.registry = None
+        self.assertEqual(self.check()["reason"], "missing_trust_registry")
+
+    def test_unsigned_unpinned_review(self):
+        self.rb = b""
+        self.assertEqual(self.check()["reason"], "untrusted_attestation_pair")
+
+    def test_expired_reviewer(self):
+        import json
+        registry = json.loads(self.registry)
+        registry["approved_pairs"][0]["valid_until"] = "2024-01-04T00:00:00Z"
+        self.registry = canonical(registry)
+        self.pin = digest(self.registry)
+        self.assertEqual(self.check()["reason"], "review_authorization_expired_or_not_yet_valid")
+
+    def test_unauthorized_reviewer(self):
+        import json
+        registry = json.loads(self.registry)
+        registry["approved_pairs"][0]["reviewer"] = "different-authority"
+        self.registry = canonical(registry)
+        self.pin = digest(self.registry)
+        self.assertEqual(self.check()["reason"], "unauthorized_identity")
+
+    def test_generation_substitution(self):
+        self.row["generation_id"] = "other-generation"
+        self.m["record_sha256"] = digest(canonical(self.row))
+        self.m["extracted_fields"] = dict(self.row)
+        self.bind()
+        self.assertEqual(self.check()["reason"], "generation_binding")
+
+    def test_revision_after_availability(self):
+        self.row["revision_published_at"] = "2024-01-02T09:17:30Z"
+        self.m["record_sha256"] = digest(canonical(self.row))
+        self.m["extracted_fields"] = dict(self.row)
+        self.bind()
+        self.assertEqual(self.check()["reason"], "chronology")
