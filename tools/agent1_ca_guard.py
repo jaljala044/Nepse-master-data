@@ -188,6 +188,8 @@ def validate_event(event, manifest, evidence_root, identities, applied_keys=()):
     if effective is None:
         fail("MISSING_OR_INVALID_EFFECTIVE_DATE")
     provenance = event.get("date_evidence")
+    if not isinstance(provenance, dict):
+        provenance = {}
     if (not isinstance(provenance, dict)
             or provenance.get("verified") is not True
             or provenance.get("date_type") not in ("ex_date", "effective_date")
