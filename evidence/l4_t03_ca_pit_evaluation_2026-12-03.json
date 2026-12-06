@@ -1,0 +1,31 @@
+{
+ "artifact": "l4_t03_ca_pit_ledger_evaluation_2026-12-03",
+ "admitted_records": 0,
+ "inspected_heads": {
+  "agent3": "scanner-a3-wt @ 23c1b9bf (Level 4: D-A3-02 closure + CA simulation + robustness)",
+  "agent4": "origin/agent4/local-ocr-evidence-recovery @ e1f0ba61"
+ },
+ "new_deliverables": {
+  "ca_evidence_ledger": "evidence/agent4_ledgers/p_agent4_ca_evidence_ledger_2026-12-03.json \u2014 443 entries / 25 securities, sha256 2cf988a18774470044d3c30e1eaca93b8e511f3369cb4e40f24388acfac4956e",
+  "suspension_resumption_ledger": "evidence/agent4_ledgers/p_agent4_suspension_resumption_ledger_2026-12-03.json \u2014 18 entries / 7 securities, sha256 94d3db1975490b16b9843ff0ae56cb00d8802bd32336e21754e61c5135702572",
+  "p350_conflict_overlap": "evidence/agent4_ledgers/p_agent4_p350_conflict_overlap_2026-12-03.json"
+ },
+ "evaluation": {
+  "ca_ledger": "ALL 443 entries verification_status=UNVERIFIED_OCR_REVIEW; announcement/effective/ex dates null; entitlement_ratio never inferred; declaration!=ex-date \u2014 CANNOT clear ca_clearance",
+  "suspension_ledger": "events carry null suspension_start/resumption_date, unknown_interval=true; integrated-operation dates explicitly NOT resumption \u2014 CANNOT clear suspension_status",
+  "conclusion": "ledgers integrated as EVIDENCE REFERENCES ONLY; every dependent record stays BLOCKED_MISSING_MANDATORY_EVIDENCE; no clearance manufactured"
+ },
+ "agent1_p353_p360": "evidence/agent1_p353_p360/ \u2014 P354 crosswalk (joins p349+p350+p344+agent8 cert CSV), P355 upgraded 440 CA-conflict records (factual eligible 7,574->8,014 per P359), P356 8 suspension notices, P357 latest-session cert (11-29 MISSING_EVIDENCE), P358 turnover reconciliation, P359 release candidate (admitted=0), P360 acceptance",
+ "dims_status": {
+  "ca_clearance": "UNVERIFIED (unverified OCR only)",
+  "point_in_time": "UNVERIFIED",
+  "suspension_status": "UNVERIFIED",
+  "lifecycle_history": "PARTIAL (3,662 VERIFIED per P354)"
+ },
+ "financial": {
+  "development_usd": 0,
+  "operating_usd": 0,
+  "paid_services": "NONE",
+  "production_ai": "DISABLED"
+ }
+}

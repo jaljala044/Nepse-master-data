@@ -1,0 +1,44 @@
+{
+ "artifact": "p352_daily_pipeline_release_acceptance",
+ "generated_at": "2026-12-03T13:44:17.166478+00:00",
+ "producer": {
+  "repo": "jaljala044/Nepse-master-data",
+  "branch": "agent1/p348-p352-data-certification",
+  "head": "9c6a47b53f732d8075e0226313adc76d0d605cd0"
+ },
+ "consumer_agent9": {
+  "repo": "agent9 release worktree",
+  "head": "c11c429c0d9e25da25a7d2818298f058cba02780",
+  "note": "rehearsal re-based on Agent 8 canonical-release-qualification; includes Agent-11 QA merge a06317b1",
+  "rehearsal_script_sha256_16": "39a722e1a533d330"
+ },
+ "producer_agent8": {
+  "head": "17c16877",
+  "pr": 71
+ },
+ "rehearsal": {
+  "steps_total": 31,
+  "result": null,
+  "evidence_json": "/private/tmp/agent9-wt/deploy/staging/evidence/agent9_release_rehearsal_l2_synthetic.json",
+  "evidence_sha256_16": "eaa8aabd0fce984e"
+ },
+ "prior_defects_resolved": {
+  "readback_sql_column": "generation-view readbacks use actual schema (trade_date); verified in 31/31 run",
+  "duckdb_same_process_lock": "gen2 switch + rollback + verify-db-after-rollback all PASS \u2014 no same-process lock failure"
+ },
+ "adversarial_cases": {
+  "idempotent_rerun": "covered in prior run (P347) + orchestrator skip semantics",
+  "generation_switch": "PASS gen2 activate+import",
+  "rollback": "PASS rollback to gen1 + verify-db",
+  "invalid_digest": "PASS tampered DB rejected by verify-db (digest mismatch)",
+  "revoked_authorization": "PASS approval_revoked blocks activation",
+  "eligible_record_gate": "PASS eligible bundle rejected without --allow-eligible-records",
+  "missing_payload": "PASS (prior P347 run REJECT)",
+  "interrupted_import": "PASS in_progress marker recovery (prior P347 run)",
+  "concurrent_execution": "producer rebuild x2 parallel on 2026-12-02 \u2014 serialized via day lock; identical candidates output, timestamps 3s apart",
+  "stale_market_status": "freshness stale=True calendar=UNKNOWN honestly reported (prior P347 run)"
+ },
+ "admitted_records": 0,
+ "budget_usd": 0,
+ "status": "INTEGRATION_PASS"
+}

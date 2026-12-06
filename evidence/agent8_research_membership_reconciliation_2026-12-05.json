@@ -1,0 +1,86 @@
+{
+ "admitted_records": 0,
+ "artifact": "agent8_research_membership_reconciliation",
+ "artifact_availability": {
+  "agent7_intraday_1m": "BLOCKED - no producer payload",
+  "archive_pre2011": "present in generation payload",
+  "broker_aggregates": "BLOCKED - legacy producer unavailable",
+  "p335_recovered_broker_symbol_daily": "external_release_asset github_release_asset:p335-symbol-daily-archive sha256 c0982a4ddf2e6d9084def22d4d952aece65f7ad9c2d28c94c6336b0c7fd89844 - hash-bound, not copied into bundle",
+  "security_identities": "REFERENCE_BOUND - not row-admitted",
+  "turnover_sidecar": "present under certification/ payload"
+ },
+ "errors": [],
+ "floorsheet_reconstructed_membership": {
+  "overlap_equals_historydata_recovered_keys": true,
+  "overlap_with_dedup_price_keys": 26999,
+  "overlap_with_lifecycle_unverified": 8467,
+  "partition_sha256": "aa523aec014f0811bb48ebd2019f85347324c3204bc699eafcac6cbe9be4686a",
+  "rows": 35287,
+  "unique_symbol_date_keys": 35287
+ },
+ "floorsheet_restricted_membership": {
+  "dates": {
+   "2024-03-10": 304,
+   "2024-08-01": 332
+  },
+  "flag": "agent5_broker_adjudication=UNRESOLVED_RESTRICTED",
+  "floorsheet_only_keys": 166,
+  "keys_in_dedup_price_universe": 470,
+  "keys_in_lifecycle_unverified": 149,
+  "partition": "470 keys overlap the dedup price-key universe; 166 keys are floorsheet-only; all 636 rows preserved RESEARCH_ONLY",
+  "policy": "restrictions propagate unchanged; discrepant values are not cleared and totals are not forced to match",
+  "total_rows": 636,
+  "unique_symbol_date_keys": 636
+ },
+ "generated": "2026-12-05",
+ "generation_id": "rel-2026-12-05a",
+ "inputs": {
+  "historydata_recovered_ohlcv": {
+   "path": "evidence/agent6_chukul_historydata_recovered_ohlcv_2026-12-03.csv",
+   "sha256": "c8066bc21652004a7eee4c9ea900c7173ee8a19146ccd050ed8e1eb6258c0bfa"
+  },
+  "nonuniverse_price_histories": {
+   "path": "evidence/agent6_nonuniverse_price_histories_2026-12-03.csv",
+   "sha256": "168fd7661e35becf193eedfde895eecfd015a104129634292dcde47f5f5f7fa8"
+  }
+ },
+ "key_definition": "(symbol, trade_date); symbol join used because floorsheet_reconstructed carries nullable security_id on unresolved rows",
+ "lifecycle_unverified_membership": {
+  "all_keys_subset_of_dedup": true,
+  "all_keys_subset_of_floorsheet_recon": true,
+  "partition_sha256": "f298b40d2fddb0ecbe926ea82cdc93dfcf73abeefd0b367a7c878bbb242025b4",
+  "rows": 8467,
+  "unique_symbol_date_keys": 8467
+ },
+ "membership_policy": [
+  "dedup prefers nonuniverse_price_histories on shared (symbol,trade_date); historydata contributes only symbols outside the 77-symbol nonuniverse set",
+  "floorsheet_reconstructed and lifecycle_unverified_history are separate RESEARCH_ONLY partitions; overlap is reconciled by key membership, never by row deletion",
+  "security_id is nullable on unresolved floorsheet rows; (symbol,trade_date) is the membership key",
+  "no partition promotes another; admitted_records=0"
+ ],
+ "price_key_universe": {
+  "distinct_price_keys": 177974,
+  "emitted_partition": "agent6_deduplicated_history",
+  "emitted_partition_sha256": "142c320fd8ae917e67197900a9399e836b36493626b1b23f56bbef7962badcec",
+  "emitted_population_counts": {
+   "historydata_recovered_nonuniverse_symbols": 18532,
+   "nonuniverse_price_histories": 159442,
+   "note": "emitted historydata population excludes the 8,467 keys already contributed by nonuniverse_price_histories"
+  },
+  "emitted_rows": 177974,
+  "emitted_unique_keys": 177974,
+  "formula": "159442 + 26999 - 8467 = 177974 distinct (symbol,trade_date) price keys",
+  "historydata_recovered_rows": 26999,
+  "historydata_recovered_sha256": "c8066bc21652004a7eee4c9ea900c7173ee8a19146ccd050ed8e1eb6258c0bfa",
+  "nonuniverse_price_histories_rows": 159442,
+  "nonuniverse_price_histories_sha256": "168fd7661e35becf193eedfde895eecfd015a104129634292dcde47f5f5f7fa8",
+  "overlap_keys_nu_vs_historydata": 8467,
+  "overlap_value_diffs": 0
+ },
+ "restrictions": [
+  "research_only; admitted_records=0",
+  "membership arithmetic is descriptive; it does not admit, deduplicate-away or clear any restricted row",
+  "636 UNRESOLVED_RESTRICTED floorsheet rows preserved with agent5_broker_adjudication flags intact"
+ ],
+ "status": "READY_FOR_INDEPENDENT_REVIEW"
+}

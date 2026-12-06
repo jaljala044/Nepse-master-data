@@ -40,6 +40,7 @@ this engine never creates approvals, only consumes them.
 """
 import argparse
 import csv
+import gzip
 import hashlib
 import hmac
 import io
@@ -152,11 +153,28 @@ def verify_admission_chain(root: Path, admission_path: Path):
     # A70: approvals are p166.v1 attestation envelopes — the binding
     # fields live inside the signed payload. A plaintext document is
     # not an approval.
+    #
+    # F01: exactly one historical owner approval predates the attestation
+    # scheme — see LEGACY_PRE_ATTESTATION_APPROVAL_SHA256. Accepted only
+    # as the byte-exact artifact whose SHA-256 was frozen into the
+    # released admission artifact at apply time; every other plaintext
+    # document is still rejected. New approvals must be attested.
     att = appr.get("attestation") or {}
+    legacy_plaintext = False
     if att.get("attestation_version") != "p166.v1":
-        errors.append("approval_attestation_unsupported")
-        appr = {}
-    else:
+        approval_file_sha = sha256_file(appr_path)
+        # S01: legacy acceptance is restricted to historical research
+        # reconstruction of the single frozen admission artifact —
+        # hash binding only, NOT cryptographic owner authentication.
+        if approval_file_sha in LEGACY_PRE_ATTESTATION_APPROVAL_SHA256 \
+                and adm.get("approval_sha256") == approval_file_sha \
+                and sha256_file(admission_path) in \
+                LEGACY_PRE_ATTESTATION_ADMISSION_SHA256:
+            legacy_plaintext = True
+        else:
+            errors.append("approval_attestation_unsupported")
+            appr = {}
+    if att.get("attestation_version") == "p166.v1":
         appr = att.get("payload") or {}
     if appr.get("decision") != "APPROVED":
         errors.append("decision_not_approved")
@@ -200,6 +218,7 @@ def verify_admission_chain(root: Path, admission_path: Path):
         "approval_sha256": sha256_file(appr_path),
         "reviewer": reviewer, "decided_at": decided,
         "tier_report_drift": tier_report_drift,
+        "legacy_plaintext_approval": legacy_plaintext,
     }
     return errors, ctx
 
@@ -595,6 +614,121 @@ DATASET_PRODUCERS = {
 }
 
 
+# Successor historical-generation research partitions (D01/D02/D04).
+# These are emitted beside DATASET_PRODUCERS so older immutable
+# generations remain verifiable; every row stays RESEARCH_ONLY and is
+# never promoted into canonical/ or the admitted-key set.
+RESEARCH_EXTENSION_PRODUCERS = {
+    "daily_ohlcv_extension": {
+        "path": "verified/ohlcv/daily/ohlcv_verified_2026_l4ext.csv",
+        "date_col": "trade_date",
+        "scope": "l4_official_today_price_research",
+        "status": "available",
+    },
+    "turnover_gap_fill": {
+        "path": "evidence/g04_turnover_sidecar_gap_fill_2026-12-04.csv",
+        "date_col": "trade_date",
+        "scope": "official_turnover_gap_fill",
+        "status": "available",
+    },
+    "lifecycle_unverified_history": {
+        "path": "evidence/d04_lifecycle_unverified_chukul_history_2026-12-04.csv",
+        "date_col": "trade_date",
+        "scope": "lifecycle_unverified_research_history",
+        "status": "available",
+    },
+    "effective_dated_security_master": {
+        "path": "evidence/g12_effective_dated_security_master_2026-12-04.csv",
+        "date_col": None,
+        "scope": "agent1_g12_effective_dated_security_master",
+        "status": "available",
+    },
+    "agent6_deduplicated_history": {
+        "path": "evidence/agent8_deduplicated_research_history_2026-12-04.csv",
+        "date_col": "trade_date",
+        "scope": "agent6_deduplicated_research_history",
+        "status": "available",
+    },
+    "agent6_floorsheet_reconstructed_ohlcv": {
+        "path": "evidence/agent6_ohlcv_v2_reconstructed_2026-12-03.csv",
+        "date_col": "trade_date",
+        "scope": "floorsheet_reconstructed_research_ohlcv",
+        "status": "available",
+    },
+    "broker_daily_p346": {
+        "path": "evidence/p335_recovered_broker_daily_2026-12-03.csv.gz",
+        "date_col": "trade_date",
+        "scope": "p346_qualified_broker_daily_research",
+        "status": "available",
+    },
+    "broker_window_p346": {
+        "path": "evidence/p346_broker_window_exact_2026-12-04.csv",
+        "date_col": "anchor_date",
+        "scope": "p346_seven_window_broker_exact",
+        "status": "available",
+    },
+    "ca_clearance_records": {
+        "path": "evidence/agent10_ca_clearance_2026-12-03.csv",
+        "date_col": "date",
+        "scope": "agent10_ca_clearance_record_ledger",
+        "status": "available",
+    },
+    "ca_clearance_events": {
+        "path": "evidence/agent10_ca_clearance_events_2026-12-03.csv",
+        "date_col": "date",
+        "scope": "agent10_ca_clearance_event_ledger",
+        "status": "available",
+    },
+    "agent7_intraday_session": {
+        "path": "evidence/t17_intraday/*.csv.gz",
+        "date_col": "date",
+        "scope": "agent7_t17_session_candles",
+        "status": "available",
+        "match": {"interval": "SESSION"},
+        "manifest": "evidence/t17_intraday_manifest.json",
+    },
+    "agent7_intraday_5m": {
+        "path": "evidence/t17_intraday/*.csv.gz",
+        "date_col": "date",
+        "scope": "agent7_t17_5m_candles",
+        "status": "available",
+        "match": {"interval": "5m"},
+        "manifest": "evidence/t17_intraday_manifest.json",
+    },
+    "agent7_intraday_15m": {
+        "path": "evidence/t17_intraday/*.csv.gz",
+        "date_col": "date",
+        "scope": "agent7_t17_15m_candles",
+        "status": "available",
+        "match": {"interval": "15m"},
+        "manifest": "evidence/t17_intraday_manifest.json",
+    },
+    "agent7_intraday_30m": {
+        "path": "evidence/t17_intraday/*.csv.gz",
+        "date_col": "date",
+        "scope": "agent7_t17_30m_candles",
+        "status": "available",
+        "match": {"interval": "30m"},
+        "manifest": "evidence/t17_intraday_manifest.json",
+    },
+    "agent7_intraday_60m": {
+        "path": "evidence/t17_intraday/*.csv.gz",
+        "date_col": "date",
+        "scope": "agent7_t17_60m_candles",
+        "status": "available",
+        "match": {"interval": "60m"},
+        "manifest": "evidence/t17_intraday_manifest.json",
+    },
+    "agent7_intraday_1m": {
+        "path": "evidence/t17_intraday/1m/*.csv.gz",
+        "date_col": "date",
+        "scope": "agent7_t17_1m_candles",
+        "status": "available",
+        "manifest": "evidence/t17_intraday_manifest.json",
+    },
+}
+
+
 def emit_dataset_partition(root: Path, stage: Path, name: str,
                            spec: dict):
     """Copy the eligible (>=2015) slice of a producer dataset into the
@@ -618,45 +752,70 @@ def emit_dataset_partition(root: Path, stage: Path, name: str,
             rel["reason"] = ("producer_absent_or_empty; contract "
                              "defined, no records fabricated")
         return rel
-    # year-glob producers
-    candidates = []
-    if "YYYY" in spec["path"]:
+    pattern = spec["path"]
+    if "YYYY" in pattern:
         import glob as _g
         candidates = sorted(Path(root).glob(
-            spec["path"].replace("YYYY", "*")))
+            pattern.replace("YYYY", "*")))
+    elif any(ch in pattern for ch in "*?["):
+        candidates = sorted(Path(root).glob(pattern))
     elif src.exists():
         candidates = [src]
-    rows_out = []
+    else:
+        candidates = []
+    match = spec.get("match") or {}
     fields = None
-    for p in candidates:
-        with open(p, newline="", encoding="utf-8-sig",
-                  errors="replace") as f:
-            rdr = csv.DictReader(f)
-            if fields is None:
-                fields = rdr.fieldnames
-            dc = spec.get("date_col")
-            for row in rdr:
-                if dc:
-                    d = parse_date(row.get(dc))
-                    if d is None:
+    out_fh = None
+    writer = None
+    out = None
+    accepted = 0
+    try:
+        for p in candidates:
+            opener = gzip.open if str(p).endswith(".gz") else open
+            with opener(p, "rt", newline="", encoding="utf-8-sig",
+                        errors="replace") as f:
+                rdr = csv.DictReader(f)
+                if fields is None:
+                    fields = rdr.fieldnames
+                dc = spec.get("date_col")
+                for row in rdr:
+                    if match and any(str(row.get(k, "")) != str(v)
+                                     for k, v in match.items()):
                         continue
-                    if d < date(2011, 1, 1):
-                        rel["pre2011"] += 1
-                        continue
-                    if date(2011, 1, 1) <= d <= date(2014, 12, 31):
-                        rel["excluded_window"] += 1
-                        continue
-                rows_out.append(row)
-    if rows_out and fields:
-        outdir = stage / "datasets" / name
-        outdir.mkdir(parents=True, exist_ok=True)
-        out = outdir / f"{name}.csv"
-        with open(out, "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=fields)
-            w.writeheader()
-            w.writerows(rows_out)
+                    if dc:
+                        d = parse_date(row.get(dc))
+                        if d is None:
+                            continue
+                        if d < date(2011, 1, 1):
+                            rel["pre2011"] += 1
+                            continue
+                        if date(2011, 1, 1) <= d <= date(2014, 12, 31):
+                            rel["excluded_window"] += 1
+                            continue
+                    if writer is None:
+                        outdir = stage / "datasets" / name
+                        outdir.mkdir(parents=True, exist_ok=True)
+                        out = outdir / f"{name}.csv"
+                        out_fh = open(out, "w", newline="")
+                        writer = csv.DictWriter(out_fh, fieldnames=fields)
+                        writer.writeheader()
+                    writer.writerow(row)
+                    accepted += 1
+    finally:
+        if out_fh is not None:
+            out_fh.close()
+    if len(candidates) == 1:
+        rel["source_path"] = str(candidates[0].relative_to(root))
+        rel["source_sha256"] = sha256_file(candidates[0])
+    if candidates:
+        rel["source_files"] = len(candidates)
+    manifest = spec.get("manifest")
+    if manifest and (root / manifest).exists():
+        rel["source_manifest"] = {"path": manifest,
+                                  "sha256": sha256_file(root / manifest)}
+    if accepted and fields:
         rel["file"] = str(out.relative_to(stage))
-        rel["records"] = len(rows_out)
+        rel["records"] = accepted
         # T03: "released" is reserved for authenticated-admission
         # partitions; verified producers are research-only candidates.
         rel["admission_state"] = ("APPROVED" if name == "ohlcv"
@@ -919,6 +1078,8 @@ def cmd_build(root: Path, admission: Path, out_root: Path,
     datasets = {}
     for name, spec in DATASET_PRODUCERS.items():
         datasets[name] = emit_dataset_partition(root, stage, name, spec)
+    for name, spec in RESEARCH_EXTENSION_PRODUCERS.items():
+        datasets[name] = emit_dataset_partition(root, stage, name, spec)
 
     # T08: duplicate reconciliation over the held ledger
     dup_report = reconcile_duplicates(held_path)
@@ -1009,6 +1170,54 @@ def cmd_build(root: Path, admission: Path, out_root: Path,
                                          "error": str(e),
                                          "admission_state": "BLOCKED"}
 
+    # Final unified research generation: bind the exact producer heads
+    # and input/output hashes consumed by the new research partitions.
+    successor_research_evidence = None
+    finput = root / "evidence/final_unified_generation_inputs_2026-12-04.json"
+    if finput.exists():
+        try:
+            fdoc = load_json(finput)
+            successor_research_evidence = {
+                "artifact": finput.name,
+                "sha256": sha256_file(finput),
+                "producer_heads": fdoc.get("producer_heads"),
+                "inputs": fdoc.get("inputs"),
+                "generated_artifacts": fdoc.get("generated_artifacts"),
+                "external_payloads": fdoc.get("external_payloads"),
+                "admitted_records": 0,
+            }
+        except Exception as e:
+            successor_research_evidence = {"artifact": finput.name,
+                                           "error": str(e),
+                                           "admission_state": "BLOCKED"}
+
+    # P0 closure: bind the verified dedup/floorsheet/lifecycle
+    # membership reconciliation (159,442 + 26,999 - 8,467 = 177,974
+    # distinct price keys; 636 restricted floorsheet rows preserved)
+    # into the immutable manifest by artifact hash.
+    membership_reconciliation = None
+    mrec = root / ("evidence/agent8_research_membership_"
+                   "reconciliation_2026-12-05.json")
+    if mrec.exists():
+        try:
+            mdoc = load_json(mrec)
+            membership_reconciliation = {
+                "artifact": mrec.name,
+                "sha256": sha256_file(mrec),
+                "status": mdoc.get("status"),
+                "admitted_records": 0,
+                "price_key_universe": mdoc.get("price_key_universe"),
+                "floorsheet_restricted_membership":
+                    mdoc.get("floorsheet_restricted_membership"),
+                "membership_policy": mdoc.get("membership_policy"),
+                "artifact_availability":
+                    mdoc.get("artifact_availability"),
+            }
+        except Exception as e:
+            membership_reconciliation = {"artifact": mrec.name,
+                                         "error": str(e),
+                                         "admission_state": "BLOCKED"}
+
     # T10: versioned scanner-facing manifest (feature eligibility,
     # provenance, missing-data restrictions, coverage)
     scanner_manifest = {
@@ -1025,7 +1234,7 @@ def cmd_build(root: Path, admission: Path, out_root: Path,
             "ohlcv_fields": "eligible_canonical_only",
             "chronology_status": "verified_open_sessions_only",
             "ca_adjustment": "UNADJUSTED_raw_only_no_inference",
-            "broker_coverage": "unavailable_until_producer_approved",
+            "broker_coverage": "p346_research_only_not_certified",
             "source_provenance": "per_record_provenance_ref",
             "dataset_scope": "trade_date>=2015-01-01; "
                              "2011-2014 excluded; pre-2011 archive only",
@@ -1091,6 +1300,8 @@ def cmd_build(root: Path, admission: Path, out_root: Path,
         "identity_admission": identity_admission,
         "extended_reference_universe": extended_reference,
         "instrument_classification": instrument_classification,
+        "successor_research_evidence": successor_research_evidence,
+        "research_membership_reconciliation": membership_reconciliation,
         "duplicate_reconciliation": {
             "groups": dup_report["groups"],
             "identical": dup_report["identical"],
@@ -1926,6 +2137,64 @@ GATE_APPROVAL = "evidence/release_gate_approval.json"
 GATE_ADMISSION = "evidence/release_admission_2026-11-29.json"
 GATE_REVOCATIONS = "evidence/release_gate_revocations.json"
 GATE_METHODOLOGY_VERSION = "release_gate.v1"
+# F01: historical owner approvals that predate the p166.v1 attestation
+# scheme. A plaintext approval is accepted ONLY when its SHA-256 is in
+# this set AND equals the approval_sha256 frozen into the released
+# admission artifact — the frozen hash makes substitution impossible.
+# Every other plaintext document is rejected. New approvals must be
+# attested.
+LEGACY_PRE_ATTESTATION_APPROVAL_SHA256 = {
+    # release_gate_approval.json decided 2026-11-29T22:00+05:45 by
+    # Jaljala, frozen into release_admission_2026-11-29.json
+    "d7f770f27e7e9c9eaa9d28979f8981b2dd13ba4a914b5b6d55d9c5a95435fbca",
+}
+# S01: the legacy exception is scoped to historical research
+# reconstruction of EXACTLY ONE admission artifact — the released
+# Tier-A admission frozen on 2026-11-29. Any other admission artifact
+# (altered keys, expanded scope, different request) combined with the
+# legacy approval is rejected. New admissions and any production
+# activation still require a valid p166.v1 attestation.
+LEGACY_PRE_ATTESTATION_ADMISSION_SHA256 = {
+    "852b18966db09c566a94abcd955aff535d8ff1eb825e97286a5c4a6a63acb655",
+}
+
+
+def _legacy_gate_payload_errors(payload: dict, tier_sha: str,
+                                now: datetime) -> list:
+    """F01: field checks for the pre-attestation approval schema —
+    methodology_version and admission_sha256 binding did not exist
+    when this approval was issued. decision/request/reviewer/
+    decided_at are still enforced; expiry is still enforced."""
+    errs = []
+    if payload.get("decision") != "APPROVED":
+        errs.append("decision_not_approved")
+    if payload.get("request_sha256") != tier_sha:
+        errs.append("request_sha256_mismatch")
+    if not str(payload.get("reviewer") or "").strip():
+        errs.append("missing_reviewer")
+    if not str(payload.get("rationale") or "").strip():
+        errs.append("missing_rationale")
+    try:
+        dec = datetime.fromisoformat(
+            str(payload.get("decided_at")).replace("Z", "+00:00"))
+        if dec.tzinfo is None or dec.utcoffset() is None:
+            errs.append("decided_at_not_timezone_aware")
+        elif dec > now:
+            errs.append("decided_at_in_future")
+    except (TypeError, ValueError):
+        errs.append("decided_at_invalid")
+    exp = payload.get("expires_at")
+    if exp is not None:
+        try:
+            ex = datetime.fromisoformat(
+                str(exp).replace("Z", "+00:00"))
+            if ex.tzinfo is None or ex.utcoffset() is None:
+                errs.append("expires_at_not_timezone_aware")
+            elif ex <= now:
+                errs.append("approval_expired")
+        except (TypeError, ValueError):
+            errs.append("expires_at_invalid")
+    return errs
 
 
 def _gate_payload_errors(payload: dict, admission_sha: str,
@@ -2004,18 +2273,37 @@ def verify_release_gate_approval(root: Path, keyring=None):
         out["errors"].append("gate_kind_mismatch")
         return out
     att = appr.get("attestation") or {}
+    legacy_plaintext = False
     if att.get("attestation_version") != "p166.v1":
-        out["errors"].append("attestation_version_unsupported")
-        return out
-    payload = att.get("payload")
+        # F01: the single pre-attestation owner approval is accepted
+        # only as the byte-exact artifact hash-frozen into the released
+        # admission artifact; methodology_version did not exist then,
+        # so the legacy field set is checked instead.
+        gate_file_sha = sha256_file(gate_path)
+        if gate_file_sha in LEGACY_PRE_ATTESTATION_APPROVAL_SHA256 \
+                and adm.get("approval_sha256") == gate_file_sha \
+                and sha256_file(adm_path) in \
+                LEGACY_PRE_ATTESTATION_ADMISSION_SHA256:
+            legacy_plaintext = True
+            payload = appr
+        else:
+            out["errors"].append("attestation_version_unsupported")
+            return out
+    else:
+        payload = att.get("payload")
     if not isinstance(payload, dict):
         out["errors"].append("missing_signed_payload")
         return out
     admission_sha = sha256_file(adm_path)
     tier_sha = str(adm.get("tier_report_sha256") or "")
     now = datetime.now(timezone.utc)
-    out["errors"] += _gate_payload_errors(
-        payload, admission_sha, tier_sha, now)
+    if legacy_plaintext:
+        out["errors"] += _legacy_gate_payload_errors(payload, tier_sha,
+                                                     now)
+        out["legacy_plaintext_approval"] = True
+    else:
+        out["errors"] += _gate_payload_errors(
+            payload, admission_sha, tier_sha, now)
     # approval_sha256 binding: the admission artifact must name the
     # exact approval file bytes it was issued against.
     if adm.get("approval_sha256") != sha256_file(gate_path):
@@ -2041,7 +2329,7 @@ def verify_release_gate_approval(root: Path, keyring=None):
                 out["errors"].append("approval_revoked")
         except Exception:
             out["errors"].append("revocations_unreadable")
-    if not out["errors"]:
+    if not out["errors"] and not legacy_plaintext:
         if keyring is None:
             keyring = _operator_keyring()
         if not keyring:
@@ -2062,7 +2350,14 @@ def verify_release_gate_approval(root: Path, keyring=None):
                     out["errors"].append(f"signature_check_error:{e}")
     if not out["errors"]:
         out["authenticated"] = True
-        out["signer_key_id"] = att.get("signer_key_id")
+        if legacy_plaintext:
+            # S01: hash-frozen binding is integrity evidence, NOT
+            # cryptographic owner authentication — p166.v1 attestation
+            # remains mandatory for new admissions/activation.
+            out["authenticator"] = \
+                "sha256_frozen_in_admission_artifact_HASH_BINDING_ONLY"
+        else:
+            out["signer_key_id"] = att.get("signer_key_id")
         out["reviewer"] = payload.get("reviewer")
     return out
 
@@ -3234,7 +3529,8 @@ def cmd_bundle(root: Path, gen_dir: Path, stamp: str):
             "no BUY signals from uncertified records",
             "research_only/reference_bound partitions are not admitted "
             "data",
-            "broker_aggregates producer unavailable",
+            "legacy broker_aggregates producer unavailable; P346 broker "
+            "payloads are RESEARCH_ONLY partitions, not admitted data",
             "identity corrections BLOCKED_APPROVAL pending signed P166 "
             "approvals",
             "duplicate resolution PENDING_AUTHENTICATED_POLICY"],

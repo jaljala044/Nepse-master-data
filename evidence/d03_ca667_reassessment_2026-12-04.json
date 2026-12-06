@@ -1,0 +1,79 @@
+{
+ "admitted_records": 0,
+ "artifact": "d03_ca667_reassessment",
+ "counts": {
+  "adjudication": {
+   "PRIMARY_DOC_HELD_OCR_NO_CORROBORATION": 70,
+   "PRIMARY_DOC_HELD_PENDING_OCR": 506,
+   "PRIMARY_DOC_VERIFIED": 91
+  },
+  "evidence_status": {
+   "CANDIDATE_EVENTS_EXTRACTED": 156,
+   "DECLARED_UNATTESTED": 511
+  },
+  "records": 667,
+  "resolution_class": {
+   "NONZERO_DISTRIBUTION_EVENT_IN_WINDOW": 619,
+   "ZERO_STRUCTURED_BODY_MENTIONS_UNCERTAIN": 48
+  },
+  "restriction_status": {
+   "REMAINS_RESTRICTED": 667
+  }
+ },
+ "disposition": "All 667 records reassessed individually against Agent-10 relevance map + adjudication and Agent-4 fed2ba11 evidence; every row remains RESTRICTED. Filing associations are candidate/declared evidence only and are NOT promoted to certified effective corporate-action events.",
+ "financial": {
+  "budget_usd": 0,
+  "paid_services": "NONE",
+  "production_ai": "DISABLED"
+ },
+ "generated": "2026-12-04",
+ "inputs": {
+  "agent10_adjudication_manifest": {
+   "commit": "bab4c5bf19ec15f9dfb44395c7080b6fbac9e39d",
+   "path": "evidence/agent10_ca_adjudication_manifest_2026-12-03.json",
+   "sha256": "43dcc7744fa151e94e40522f1fdc5701febec759df860ccc3f2b350ebfef7cbe"
+  },
+  "agent10_ca667_relevance_map_v2": {
+   "commit": "bab4c5bf19ec15f9dfb44395c7080b6fbac9e39d",
+   "path": "evidence/agent10_ca667_relevance_map_v2_2026-12-03.csv",
+   "sha256": "75733a36b06202d3138b75fdf7b3ce972ec09f777b2574da0f3418667d36b957"
+  },
+  "agent10_ca_adjudication": {
+   "commit": "bab4c5bf19ec15f9dfb44395c7080b6fbac9e39d",
+   "path": "evidence/agent10_ca_adjudication_2026-12-03.csv",
+   "sha256": "151491e9ee314efe9e420f65634526212e835e2540c3b1aa1e2acac1adec1fc5"
+  },
+  "agent4_fed2ba11": {
+   "evidence/p_agent4_ca_evidence_ledger_2026-12-03.json": {
+    "commit": "fed2ba1183ae2c50e34b6c8e0d45194009bad1b6",
+    "sha256": "7ead83395df2a357a11481a613368b0db45fd3fdbda6135758f7878b3d441c28"
+   },
+   "evidence/p_agent4_ca_group_reassessment_2026-12-03.json": {
+    "commit": "fed2ba1183ae2c50e34b6c8e0d45194009bad1b6",
+    "sha256": "3bf04858c7a920033e644c92271fcb53e2b5d61dd8e4131918cdd100df3749ed"
+   },
+   "evidence/p_agent4_ca_verification_pass_2026-12-03.json": {
+    "commit": "fed2ba1183ae2c50e34b6c8e0d45194009bad1b6",
+    "sha256": "635d68fb85e263d256d6531b849e0ae625d32b9f23fc29093541b7753a513c56"
+   },
+   "evidence/p_agent4_p350_conflict_overlap_2026-12-03.json": {
+    "commit": "fed2ba1183ae2c50e34b6c8e0d45194009bad1b6",
+    "sha256": "fbbf71f6040b2929d1ab52bae11ea30c788f1dd552ed1c7e66ffad6cd18e8ca6"
+   },
+   "evidence/p_agent4_p355_resolution_evidence_2026-12-03.json": {
+    "commit": "fed2ba1183ae2c50e34b6c8e0d45194009bad1b6",
+    "sha256": "09801c37d6bfc9c23dadf6a738b7bb6d950ac85112ea2235711b4dcf7156e5c7"
+   },
+   "evidence/p_agent4_suspension_resumption_ledger_2026-12-03.json": {
+    "commit": "fed2ba1183ae2c50e34b6c8e0d45194009bad1b6",
+    "sha256": "ece2dfd01014a2ec4f6ea1c1179c8fd3fd56834d11ecbf612b5d72dd85a0bb85"
+   }
+  }
+ },
+ "output": {
+  "path": "evidence/d03_ca667_reassessment_2026-12-04.csv",
+  "rows": 667,
+  "sha256": "8537db2e55209b1d6bb56daf825956bf817debcc6670ba66ee9aa6831ded17c6"
+ },
+ "status": "READY_FOR_INDEPENDENT_REVIEW"
+}

@@ -1,0 +1,479 @@
+{
+ "admitted_records": 0,
+ "artifact": "final_unified_generation_inputs",
+ "budget_usd": 0,
+ "external_payloads": {
+  "p335_recovered_broker_symbol_daily": {
+   "committed": false,
+   "distribution": "github_release_asset:p335-symbol-daily-archive",
+   "note": "225MB producer payload bound by hash; not row-copied into the release bundle",
+   "path": "evidence/p335_recovered_broker_symbol_daily_2026-12-03.csv.gz",
+   "payload_in_bundle": false,
+   "sha256": "c0982a4ddf2e6d9084def22d4d952aece65f7ad9c2d28c94c6336b0c7fb89844"
+  }
+ },
+ "generated": "2026-12-04",
+ "generated_artifacts": {
+  "ca_clearance_events": {
+   "path": "evidence/agent10_ca_clearance_events_2026-12-03.csv",
+   "rows": 901,
+   "sha256": "176bbc056bc589e1a0eebf33a8d5fd35506372c605fac3b376e80dd46ea079a1"
+  },
+  "ca_clearance_events_manifest": {
+   "path": "evidence/agent10_ca_clearance_events_2026-12-03.json",
+   "sha256": "ac653834a8ec58b94aad709fc6d6f47584d6a0950349b8bc86a177e63731df28"
+  },
+  "deduplicated_history": {
+   "path": "evidence/agent8_deduplicated_research_history_2026-12-04.csv",
+   "rows": 177974,
+   "sha256": "142c320fd8ae917e67197900a9399e836b36493626b1b23f56bbef7962badcec"
+  },
+  "deduplicated_history_manifest": {
+   "path": "evidence/agent8_deduplicated_research_history_2026-12-04.json",
+   "sha256": "a686a29c6860a9b74995208e30e49b406fe0b65eea13cce4d91146ce6c116c5e"
+  }
+ },
+ "inputs": {
+  "evidence/agent10_ca_clearance_2026-12-03.csv": {
+   "sha256": "1d886e188df56ab1437fd9375e79e39b7ae8a41952c5632b64f0935a431dfb6e"
+  },
+  "evidence/agent10_ca_clearance_2026-12-03.json": {
+   "sha256": "a872fc0d8dc587a1974de16b61ff51be26f34fda18007165c9ab617103d5f660"
+  },
+  "evidence/agent10_ca_clearance_manifest_2026-12-03.json": {
+   "sha256": "e7c565febc5d5b2a444ee1bbbafe8747a74dd47e2004255d93d79d5e048bc960"
+  },
+  "evidence/agent6_chukul_historydata_recovered_ohlcv_2026-12-03.csv": {
+   "sha256": "c8066bc21652004a7eee4c9ea900c7173ee8a19146ccd050ed8e1eb6258c0bfa"
+  },
+  "evidence/agent6_chukul_historydata_recovery_manifest_2026-12-03.json": {
+   "sha256": "3ec94fb398e8fe9a1d578997e733ca458be5c20c5b2b1e17c14a5c449d671a94"
+  },
+  "evidence/agent6_nonuniverse_chart_coverage_2026-12-04.json": {
+   "sha256": "405aee3be3aafb7abf5d340d2dcab076faa88783bd07b62ac81c40c9cc047204"
+  },
+  "evidence/agent6_nonuniverse_history_provenance_2026-12-03.json": {
+   "sha256": "70080b51de3ed6a0e5a3d72d309f94b1691499bbcfb036d67849e4c4f41e3355"
+  },
+  "evidence/agent6_nonuniverse_price_histories_2026-12-03.csv": {
+   "sha256": "168fd7661e35becf193eedfde895eecfd015a104129634292dcde47f5f5f7fa8"
+  },
+  "evidence/agent6_oddlot_investigation_2026-12-03.json": {
+   "sha256": "42afd44f0818330a7cb28df92646e1b9f83682635311215d1f06cb75123b0eab"
+  },
+  "evidence/agent6_ohlcv_v2_decimal_categories_2026-12-03.csv": {
+   "sha256": "59753680436073aebe3e57c44c680029fbbae08f7446e67be0f506932d43e9c0"
+  },
+  "evidence/agent6_ohlcv_v2_reconstruct_qualify_2026-12-03.json": {
+   "sha256": "548d3895e7e7ac0bf80456f686d48b5d928b48fdc08e7e172ab2654726bea2af"
+  },
+  "evidence/agent6_ohlcv_v2_reconstructed_2026-12-03.csv": {
+   "sha256": "fdc656747a357e4d221ec9927c7735a3b8be312e7d891ada0585c5167f415a85"
+  },
+  "evidence/agent6_ohlcv_v2_source_bindings_2026-12-03.json": {
+   "sha256": "d16156dbd1e45aa106205d88d7d3da90914a86c5b524e422b16a36bdd024b8d8"
+  },
+  "evidence/agent6_qualified_populations_agent8_2026-12-03.json": {
+   "sha256": "210375875f71e5eb43d9fc8fab5c242958a2fb55f161acafb3c0fe34d38b9973"
+  },
+  "evidence/captures/p_agent4_agent2_ocr_handoff_2026-12-03/handoff_index.json": {
+   "sha256": "49297ba33ab34f305e116ab2df1f124d67ee95702effeb53c1a7a78272edc797"
+  },
+  "evidence/f07_final_acceptance_package.json": {
+   "sha256": "c2898e47efbe0e66e76b5f08b49b9da71bc6dfd489d937df9682dc5451a457c5"
+  },
+  "evidence/g08_agent8_historical_price_handoff_2026-12-04.json": {
+   "sha256": "4547b01532c83d7506400207f0d1a99d7664808792e97b38a2413176715b2574"
+  },
+  "evidence/g11_g15_security_master_acceptance_2026-12-04.json": {
+   "sha256": "be24fbcb5f01ea86b190434f00229d7eb5de0b0e1c5ee30e3092b34088f5d9eb"
+  },
+  "evidence/g12_effective_dated_security_master_2026-12-04.csv": {
+   "sha256": "b494ce2795bec026a3922b0d4099c6ccb7b786be8ea7c82d4fe439efaa329daa"
+  },
+  "evidence/g12_effective_dated_security_master_2026-12-04.json": {
+   "sha256": "240087dd3108ed1ed5c3cd5e4b8f2318af2470ec0efef706a7ae6f53ef2135d5"
+  },
+  "evidence/g13_lifecycle_reassessment_2026-12-04.json": {
+   "sha256": "a8a3e58a85e8f01f64f2e3dab5645a88f16b46eb5713123f0122f59f8adaf50e"
+  },
+  "evidence/p324_canonical_handoff_2026-12-03.json": {
+   "sha256": "882b0210d31a2adba48b2f5aea5d745f9d70c428dee977226b2edb2ee90eb6e8"
+  },
+  "evidence/p324_t22_corrected_broker_daily_2026-12-03.csv": {
+   "sha256": "6d5c8c6e02172a2ddc898e31fb06ac83473dfc1fa5830f26b476c6c0f8872224"
+  },
+  "evidence/p333_truncation_inventory_2026-12-03.csv": {
+   "sha256": "edc02228c12dceca0b3d7f9cf3b3a0b3a5fabd8e554a9d858a5b4522856af092"
+  },
+  "evidence/p333_truncation_inventory_2026-12-03.json": {
+   "sha256": "9b4246cdcce7a1d783f05bf519db266ef52a8ac598d95d9a3102814fd0e8bd9a"
+  },
+  "evidence/p334_source_completeness_2026-12-03.csv": {
+   "sha256": "3567c93d08cbf7d2ce61c1c6fa428715fb16ab57b36c6114b00c9c0ffbfb9e94"
+  },
+  "evidence/p334_source_completeness_2026-12-03.json": {
+   "sha256": "e6f2364aff09bbb33751fc3084e32fbe2f3597b0a25be3c6ce9d1a978300d382"
+  },
+  "evidence/p335_rebuild_checkpoint_2026-12-03.json": {
+   "sha256": "315eda4784d267d65a8027786287f6990c4fe33474d36a05bfcdb485a36687f1"
+  },
+  "evidence/p335_rebuild_summary_2026-12-03.json": {
+   "sha256": "9221073aa83d2495dd1bc4bccd2bdf8db7e692406edafad77864fe48bb1e627d"
+  },
+  "evidence/p335_recovered_broker_daily_2026-12-03.csv.gz": {
+   "sha256": "81a1cac55b64fd01ff735c35d1b4f59bc071d7d6438ddded8b6a31b0deb93c1b"
+  },
+  "evidence/p336_sidecar_exact_reconciliation_2026-12-03.csv": {
+   "sha256": "e0aafc6c5d63d3b560ca587a76e4d3aed79fed0c342ad8ec301b9e229897f811"
+  },
+  "evidence/p336_sidecar_exact_reconciliation_2026-12-03.json": {
+   "sha256": "a2995dac87b87c192f96667e6eec83746586f06676e75f21cef4ae141a0b81e8"
+  },
+  "evidence/p337_window_restrictions_2026-12-03.json": {
+   "sha256": "754c8f55a9f1fdb6a7669ba575b747c4aa3d24478eb014ab5dc5f577c719bced"
+  },
+  "evidence/p341_dual_source_adjudication_2026-12-03.csv": {
+   "sha256": "ed0ab914ae4b5788335a1c359c2fd6cfeb370622aa0ae7b3fd2b91f6c7536045"
+  },
+  "evidence/p341_dual_source_adjudication_2026-12-03.json": {
+   "sha256": "3c5e8d967ae7dc614d76d1e277dc54794534d81c5f077d93d85b2c55dd041c24"
+  },
+  "evidence/p342_residual_investigation_2026-12-03.json": {
+   "sha256": "488ccc180de1e8b038e20027db3e09a62472440079c5fe100f461e924aa2474a"
+  },
+  "evidence/p343_ohlcv_coordination_2026-12-03.json": {
+   "sha256": "bd9ae00bbd6146c0b48e981f26764012102912cad7fb715d1dc043ab8d37acf3"
+  },
+  "evidence/p344_final_footprint_2026-12-03.json": {
+   "sha256": "989920e942d0616e2c21eb51115e64772dfce5faaa8249c5da400273865d2bbf"
+  },
+  "evidence/p346_agent8_bundle_handoff_2026-12-04.json": {
+   "sha256": "9724d9eb83acc1045f4d0e92295c3f05c93bee7da0253e29695237980279ef64"
+  },
+  "evidence/p346_agent9_integration_handoff_2026-12-04.json": {
+   "sha256": "dfc46d082408190709f12eace8cbf47927a96e63ffa2751956332785c944d3f2"
+  },
+  "evidence/p346_broker_window_exact_2026-12-04.csv": {
+   "sha256": "9213d5849c4924c111fec675fe2b16bd3e0040dfaf2a4b57455999997ea728dc"
+  },
+  "evidence/p346_reproducibility_2026-12-04.json": {
+   "sha256": "8af75d3b266cb9f35ef648e500e14b62306f6f7c769848b6f72b3b7679a0af25"
+  },
+  "evidence/p346_restricted_window_matrix_2026-12-04.json": {
+   "sha256": "e65602757bd42f396cec65ea6439f2481e1112a2f6d64114a3e95b3fa1a33c16"
+  },
+  "evidence/p346_tolerance_only_reconciliation_2026-12-04.json": {
+   "sha256": "dbf00791aca8d321904b3a04b7f3a96a0f7e72a120e9c164dc4dd24097bbab6c"
+  },
+  "evidence/p346_window_validation_2026-12-04.json": {
+   "sha256": "a8cf2f738f457401be444ec24ace624f5aaa09a0eae775ba23e2e2453c1b22cf"
+  },
+  "evidence/t17_candles_checkpoint.json": {
+   "sha256": "223356fa0290106eec7edc866c7eecd665956a396bf5f7825116cef4ea902cf4"
+  },
+  "evidence/t17_intraday_manifest.json": {
+   "sha256": "714d5136e3e0789cab9c4ac2c061c31b704a76fababb0896989dd1ea89f513af"
+  },
+  "evidence/t24_independent_candle_ref.json": {
+   "sha256": "89e364128caea1d4c8edd5e23f566f4bbde9bbdb21566ebe85b85fcfa6534401"
+  }
+ },
+ "p346_payload_candidates": {
+  "p324_canonical_handoff": {
+   "dataset_partition": null,
+   "handoff_sha256": "882b0210d31a2adba48b2f5aea5d745f9d70c428dee977226b2edb2ee90eb6e8",
+   "hash_verified": true,
+   "integration": "bound_evidence_input",
+   "path": "evidence/p324_canonical_handoff_2026-12-03.json",
+   "present": true,
+   "producer_committed": true,
+   "sha256": "882b0210d31a2adba48b2f5aea5d745f9d70c428dee977226b2edb2ee90eb6e8"
+  },
+  "p324_t22_corrected_broker_daily": {
+   "dataset_partition": null,
+   "handoff_sha256": "6d5c8c6e02172a2ddc898e31fb06ac83473dfc1fa5830f26b476c6c0f8872224",
+   "hash_verified": true,
+   "integration": "bound_evidence_input",
+   "path": "evidence/p324_t22_corrected_broker_daily_2026-12-03.csv",
+   "present": true,
+   "producer_committed": true,
+   "sha256": "6d5c8c6e02172a2ddc898e31fb06ac83473dfc1fa5830f26b476c6c0f8872224"
+  },
+  "p333_truncation_inventory_csv": {
+   "dataset_partition": null,
+   "handoff_sha256": "edc02228c12dceca0b3d7f9cf3b3a0b3a5fabd8e554a9d858a5b4522856af092",
+   "hash_verified": true,
+   "integration": "bound_evidence_input",
+   "path": "evidence/p333_truncation_inventory_2026-12-03.csv",
+   "present": true,
+   "producer_committed": true,
+   "sha256": "edc02228c12dceca0b3d7f9cf3b3a0b3a5fabd8e554a9d858a5b4522856af092"
+  },
+  "p333_truncation_inventory_json": {
+   "dataset_partition": null,
+   "handoff_sha256": "9b4246cdcce7a1d783f05bf519db266ef52a8ac598d95d9a3102814fd0e8bd9a",
+   "hash_verified": true,
+   "integration": "bound_evidence_input",
+   "path": "evidence/p333_truncation_inventory_2026-12-03.json",
+   "present": true,
+   "producer_committed": true,
+   "sha256": "9b4246cdcce7a1d783f05bf519db266ef52a8ac598d95d9a3102814fd0e8bd9a"
+  },
+  "p334_source_completeness_csv": {
+   "dataset_partition": null,
+   "handoff_sha256": "3567c93d08cbf7d2ce61c1c6fa428715fb16ab57b36c6114b00c9c0ffbfb9e94",
+   "hash_verified": true,
+   "integration": "bound_evidence_input",
+   "path": "evidence/p334_source_completeness_2026-12-03.csv",
+   "present": true,
+   "producer_committed": true,
+   "sha256": "3567c93d08cbf7d2ce61c1c6fa428715fb16ab57b36c6114b00c9c0ffbfb9e94"
+  },
+  "p334_source_completeness_json": {
+   "dataset_partition": null,
+   "handoff_sha256": "e6f2364aff09bbb33751fc3084e32fbe2f3597b0a25be3c6ce9d1a978300d382",
+   "hash_verified": true,
+   "integration": "bound_evidence_input",
+   "path": "evidence/p334_source_completeness_2026-12-03.json",
+   "present": true,
+   "producer_committed": true,
+   "sha256": "e6f2364aff09bbb33751fc3084e32fbe2f3597b0a25be3c6ce9d1a978300d382"
+  },
+  "p335_rebuild_checkpoint": {
+   "dataset_partition": null,
+   "handoff_sha256": "315eda4784d267d65a8027786287f6990c4fe33474d36a05bfcdb485a36687f1",
+   "hash_verified": true,
+   "integration": "bound_evidence_input",
+   "path": "evidence/p335_rebuild_checkpoint_2026-12-03.json",
+   "present": true,
+   "producer_committed": true,
+   "sha256": "315eda4784d267d65a8027786287f6990c4fe33474d36a05bfcdb485a36687f1"
+  },
+  "p335_rebuild_summary": {
+   "dataset_partition": null,
+   "handoff_sha256": "9221073aa83d2495dd1bc4bccd2bdf8db7e692406edafad77864fe48bb1e627d",
+   "hash_verified": true,
+   "integration": "bound_evidence_input",
+   "path": "evidence/p335_rebuild_summary_2026-12-03.json",
+   "present": true,
+   "producer_committed": true,
+   "sha256": "9221073aa83d2495dd1bc4bccd2bdf8db7e692406edafad77864fe48bb1e627d"
+  },
+  "p335_recovered_broker_daily": {
+   "dataset_partition": "broker_daily_p346",
+   "handoff_sha256": "81a1cac55b64fd01ff735c35d1b4f59bc071d7d6438ddded8b6a31b0deb93c1b",
+   "hash_verified": true,
+   "integration": "emitted_dataset_partition",
+   "path": "evidence/p335_recovered_broker_daily_2026-12-03.csv.gz",
+   "present": true,
+   "producer_committed": true,
+   "sha256": "81a1cac55b64fd01ff735c35d1b4f59bc071d7d6438ddded8b6a31b0deb93c1b"
+  },
+  "p335_recovered_broker_symbol_daily": {
+   "dataset_partition": null,
+   "handoff_sha256": "c0982a4ddf2e6d9084def22d4d952aece65f7ad9c2d28c94c6336b0c7fb89844",
+   "hash_verified": false,
+   "integration": "external_release_asset",
+   "path": "evidence/p335_recovered_broker_symbol_daily_2026-12-03.csv.gz",
+   "present": false,
+   "producer_committed": false,
+   "sha256": "c0982a4ddf2e6d9084def22d4d952aece65f7ad9c2d28c94c6336b0c7fb89844"
+  },
+  "p336_sidecar_exact_reconciliation_csv": {
+   "dataset_partition": null,
+   "handoff_sha256": "e0aafc6c5d63d3b560ca587a76e4d3aed79fed0c342ad8ec301b9e229897f811",
+   "hash_verified": true,
+   "integration": "bound_evidence_input",
+   "path": "evidence/p336_sidecar_exact_reconciliation_2026-12-03.csv",
+   "present": true,
+   "producer_committed": true,
+   "sha256": "e0aafc6c5d63d3b560ca587a76e4d3aed79fed0c342ad8ec301b9e229897f811"
+  },
+  "p336_sidecar_exact_reconciliation_json": {
+   "dataset_partition": null,
+   "handoff_sha256": "a2995dac87b87c192f96667e6eec83746586f06676e75f21cef4ae141a0b81e8",
+   "hash_verified": true,
+   "integration": "bound_evidence_input",
+   "path": "evidence/p336_sidecar_exact_reconciliation_2026-12-03.json",
+   "present": true,
+   "producer_committed": true,
+   "sha256": "a2995dac87b87c192f96667e6eec83746586f06676e75f21cef4ae141a0b81e8"
+  },
+  "p337_window_restrictions": {
+   "dataset_partition": null,
+   "handoff_sha256": "754c8f55a9f1fdb6a7669ba575b747c4aa3d24478eb014ab5dc5f577c719bced",
+   "hash_verified": true,
+   "integration": "bound_evidence_input",
+   "path": "evidence/p337_window_restrictions_2026-12-03.json",
+   "present": true,
+   "producer_committed": true,
+   "sha256": "754c8f55a9f1fdb6a7669ba575b747c4aa3d24478eb014ab5dc5f577c719bced"
+  },
+  "p341_dual_source_adjudication_csv": {
+   "dataset_partition": null,
+   "handoff_sha256": "ed0ab914ae4b5788335a1c359c2fd6cfeb370622aa0ae7b3fd2b91f6c7536045",
+   "hash_verified": true,
+   "integration": "bound_evidence_input",
+   "path": "evidence/p341_dual_source_adjudication_2026-12-03.csv",
+   "present": true,
+   "producer_committed": false,
+   "sha256": "ed0ab914ae4b5788335a1c359c2fd6cfeb370622aa0ae7b3fd2b91f6c7536045"
+  },
+  "p341_dual_source_adjudication_json": {
+   "dataset_partition": null,
+   "handoff_sha256": "3c5e8d967ae7dc614d76d1e277dc54794534d81c5f077d93d85b2c55dd041c24",
+   "hash_verified": true,
+   "integration": "bound_evidence_input",
+   "path": "evidence/p341_dual_source_adjudication_2026-12-03.json",
+   "present": true,
+   "producer_committed": false,
+   "sha256": "3c5e8d967ae7dc614d76d1e277dc54794534d81c5f077d93d85b2c55dd041c24"
+  },
+  "p342_residual_investigation": {
+   "dataset_partition": null,
+   "handoff_sha256": "488ccc180de1e8b038e20027db3e09a62472440079c5fe100f461e924aa2474a",
+   "hash_verified": true,
+   "integration": "bound_evidence_input",
+   "path": "evidence/p342_residual_investigation_2026-12-03.json",
+   "present": true,
+   "producer_committed": true,
+   "sha256": "488ccc180de1e8b038e20027db3e09a62472440079c5fe100f461e924aa2474a"
+  },
+  "p343_ohlcv_coordination": {
+   "dataset_partition": null,
+   "handoff_sha256": "bd9ae00bbd6146c0b48e981f26764012102912cad7fb715d1dc043ab8d37acf3",
+   "hash_verified": true,
+   "integration": "bound_evidence_input",
+   "path": "evidence/p343_ohlcv_coordination_2026-12-03.json",
+   "present": true,
+   "producer_committed": true,
+   "sha256": "bd9ae00bbd6146c0b48e981f26764012102912cad7fb715d1dc043ab8d37acf3"
+  },
+  "p344_final_footprint": {
+   "dataset_partition": null,
+   "handoff_sha256": "989920e942d0616e2c21eb51115e64772dfce5faaa8249c5da400273865d2bbf",
+   "hash_verified": true,
+   "integration": "bound_evidence_input",
+   "path": "evidence/p344_final_footprint_2026-12-03.json",
+   "present": true,
+   "producer_committed": true,
+   "sha256": "989920e942d0616e2c21eb51115e64772dfce5faaa8249c5da400273865d2bbf"
+  },
+  "p346_broker_window_exact": {
+   "dataset_partition": "broker_window_p346",
+   "handoff_sha256": "9213d5849c4924c111fec675fe2b16bd3e0040dfaf2a4b57455999997ea728dc",
+   "hash_verified": true,
+   "integration": "emitted_dataset_partition",
+   "path": "evidence/p346_broker_window_exact_2026-12-04.csv",
+   "present": true,
+   "producer_committed": false,
+   "sha256": "9213d5849c4924c111fec675fe2b16bd3e0040dfaf2a4b57455999997ea728dc"
+  },
+  "p346_reproducibility": {
+   "dataset_partition": null,
+   "handoff_sha256": null,
+   "hash_verified": true,
+   "integration": "bound_evidence_input",
+   "path": "evidence/p346_reproducibility_2026-12-04.json",
+   "present": true,
+   "producer_committed": false,
+   "sha256": "8af75d3b266cb9f35ef648e500e14b62306f6f7c769848b6f72b3b7679a0af25"
+  },
+  "p346_restricted_window_matrix": {
+   "dataset_partition": null,
+   "handoff_sha256": "e65602757bd42f396cec65ea6439f2481e1112a2f6d64114a3e95b3fa1a33c16",
+   "hash_verified": true,
+   "integration": "bound_evidence_input",
+   "path": "evidence/p346_restricted_window_matrix_2026-12-04.json",
+   "present": true,
+   "producer_committed": false,
+   "sha256": "e65602757bd42f396cec65ea6439f2481e1112a2f6d64114a3e95b3fa1a33c16"
+  },
+  "p346_tolerance_only_reconciliation": {
+   "dataset_partition": null,
+   "handoff_sha256": "dbf00791aca8d321904b3a04b7f3a96a0f7e72a120e9c164dc4dd24097bbab6c",
+   "hash_verified": true,
+   "integration": "bound_evidence_input",
+   "path": "evidence/p346_tolerance_only_reconciliation_2026-12-04.json",
+   "present": true,
+   "producer_committed": false,
+   "sha256": "dbf00791aca8d321904b3a04b7f3a96a0f7e72a120e9c164dc4dd24097bbab6c"
+  },
+  "p346_window_validation": {
+   "dataset_partition": null,
+   "handoff_sha256": "a8cf2f738f457401be444ec24ace624f5aaa09a0eae775ba23e2e2453c1b22cf",
+   "hash_verified": true,
+   "integration": "bound_evidence_input",
+   "path": "evidence/p346_window_validation_2026-12-04.json",
+   "present": true,
+   "producer_committed": false,
+   "sha256": "a8cf2f738f457401be444ec24ace624f5aaa09a0eae775ba23e2e2453c1b22cf"
+  }
+ },
+ "producer_heads": {
+  "agent1": {
+   "branch": "agent1/g11-g15-security-master",
+   "branch_head": "53eb0dad",
+   "commit": "05eeadee",
+   "pr": 85
+  },
+  "agent10": {
+   "branch": "agent10/ca-factual-clearance",
+   "branch_head": "caf43aae",
+   "commit": "b4f47a1b",
+   "pr": 89
+  },
+  "agent2": {
+   "commit": "77d06701",
+   "consumed": false,
+   "note": "OCR/financial evidence index bound via Agent-4 handoff; no release partition requires Agent-2 financial runtime rows",
+   "pr": 558,
+   "repo": "nepse-elite-ai-scanner-pro"
+  },
+  "agent3": {
+   "branch": "agent3/l5-historical-portfolio-validation",
+   "commit": "203717ff",
+   "pr": 564
+  },
+  "agent4": {
+   "branch": "agent4/local-ocr-evidence-recovery",
+   "commit": "5ee68cc8",
+   "consumed": true,
+   "note": "p_agent4_agent2_ocr_handoff index bound as CA/financial evidence; OCR text payloads remain producer-side"
+  },
+  "agent5": {
+   "branch": "agent5/p333-p340-broker-history-recovery",
+   "commit": "f3ef4208",
+   "pr": 83
+  },
+  "agent6": {
+   "branch": "agent6/historical-data-recovery",
+   "branch_head": "1fc525ce",
+   "commit": "756f4b80",
+   "pr": 86
+  },
+  "agent7": {
+   "branch": "agent7/l5-historical-intraday-qualification",
+   "commit": "4deac474",
+   "note": "verified successor of 035db3c1",
+   "pr": 79
+  },
+  "agent9": {
+   "commit": "1aad9ca0",
+   "note": "current-UTC PIT cutoff correction",
+   "verified_successor": "8156ef95"
+  }
+ },
+ "production_ai": "DISABLED",
+ "production_buy": "DISABLED",
+ "restrictions": [
+  "rel-2026-12-04a remains frozen; this input set builds a new generation",
+  "all new partitions are RESEARCH_ONLY; admitted_records=0",
+  "no December 4 market data included unless separately validated",
+  "SFCL/WNLB instrument-type conflicts, BENH quarantine, CA and suspension restrictions preserved",
+  "p346 unresolved restricted dates propagate as missing_source_dates",
+  "agent7 t17 SESSION/5m/15m/30m/60m candles emitted RESEARCH_ONLY; 1m remains unavailable",
+  "agent4/agent2 OCR handoff bound as evidence index only; no financial rows promoted"
+ ]
+}

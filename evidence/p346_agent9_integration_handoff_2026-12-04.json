@@ -1,0 +1,135 @@
+{
+ "artifact": "p346_agent9_integration_handoff",
+ "generated_utc": "2026-12-04T08:24:43+00:00",
+ "methodology_version": "p346-v1",
+ "target_repo": "jaljala044/nepse-elite-ai-scanner-pro",
+ "target_branch": "agent9/l3-final-application-qualification",
+ "purpose": "automatic broker-intelligence integration inputs: qualified broker daily/symbol daily aggregates + exact seven-window analytics + identity register (code-only, UNVERIFIED_CODE_ONLY)",
+ "consumer_contract": {
+  "broker_daily_csv": "p335_recovered_broker_daily_2026-12-03.csv.gz \u2014 one row per (trade_date, broker_code); Decimal turnover strings; verified_* columns equal raw columns on eligible rows",
+  "symbol_daily_csv": "p335_recovered_broker_symbol_daily_2026-12-03.csv.gz \u2014 one row per (trade_date, symbol, broker_code)",
+  "window_csv": "p346_broker_window_exact_2026-12-04.csv \u2014 p323 schema + methodology p346-v1; anchor_date single latest qualified session; missing_source_dates lists unresolved restricted sessions",
+  "identity": "broker codes remain code-only; no effective-dated mapping -> footprint features must return insufficient_identity_coverage, score null (weight-10 excluded, never neutral)",
+  "restrictions": "dates in p346_restricted_window_matrix unresolved list are absent from qualified population; PARTIAL rebuilt dates present-but-flagged"
+ },
+ "payload_candidates": {
+  "p335_recovered_broker_daily": {
+   "path": "evidence/p335_recovered_broker_daily_2026-12-03.csv.gz",
+   "sha256": "81a1cac55b64fd01ff735c35d1b4f59bc071d7d6438ddded8b6a31b0deb93c1b",
+   "committed": true
+  },
+  "p335_recovered_broker_symbol_daily": {
+   "path": "evidence/p335_recovered_broker_symbol_daily_2026-12-03.csv.gz",
+   "sha256": "c0982a4ddf2e6d9084def22d4d952aece65f7ad9c2d28c94c6336b0c7fb89844",
+   "committed": false
+  },
+  "p335_rebuild_checkpoint": {
+   "path": "evidence/p335_rebuild_checkpoint_2026-12-03.json",
+   "sha256": "315eda4784d267d65a8027786287f6990c4fe33474d36a05bfcdb485a36687f1",
+   "committed": true
+  },
+  "p335_rebuild_summary": {
+   "path": "evidence/p335_rebuild_summary_2026-12-03.json",
+   "sha256": "9221073aa83d2495dd1bc4bccd2bdf8db7e692406edafad77864fe48bb1e627d",
+   "committed": true
+  },
+  "p334_source_completeness_csv": {
+   "path": "evidence/p334_source_completeness_2026-12-03.csv",
+   "sha256": "3567c93d08cbf7d2ce61c1c6fa428715fb16ab57b36c6114b00c9c0ffbfb9e94",
+   "committed": true
+  },
+  "p334_source_completeness_json": {
+   "path": "evidence/p334_source_completeness_2026-12-03.json",
+   "sha256": "e6f2364aff09bbb33751fc3084e32fbe2f3597b0a25be3c6ce9d1a978300d382",
+   "committed": true
+  },
+  "p333_truncation_inventory_csv": {
+   "path": "evidence/p333_truncation_inventory_2026-12-03.csv",
+   "sha256": "edc02228c12dceca0b3d7f9cf3b3a0b3a5fabd8e554a9d858a5b4522856af092",
+   "committed": true
+  },
+  "p333_truncation_inventory_json": {
+   "path": "evidence/p333_truncation_inventory_2026-12-03.json",
+   "sha256": "9b4246cdcce7a1d783f05bf519db266ef52a8ac598d95d9a3102814fd0e8bd9a",
+   "committed": true
+  },
+  "p336_sidecar_exact_reconciliation_csv": {
+   "path": "evidence/p336_sidecar_exact_reconciliation_2026-12-03.csv",
+   "sha256": "e0aafc6c5d63d3b560ca587a76e4d3aed79fed0c342ad8ec301b9e229897f811",
+   "committed": true
+  },
+  "p336_sidecar_exact_reconciliation_json": {
+   "path": "evidence/p336_sidecar_exact_reconciliation_2026-12-03.json",
+   "sha256": "a2995dac87b87c192f96667e6eec83746586f06676e75f21cef4ae141a0b81e8",
+   "committed": true
+  },
+  "p337_window_restrictions": {
+   "path": "evidence/p337_window_restrictions_2026-12-03.json",
+   "sha256": "754c8f55a9f1fdb6a7669ba575b747c4aa3d24478eb014ab5dc5f577c719bced",
+   "committed": true
+  },
+  "p341_dual_source_adjudication_csv": {
+   "path": "evidence/p341_dual_source_adjudication_2026-12-03.csv",
+   "sha256": "ed0ab914ae4b5788335a1c359c2fd6cfeb370622aa0ae7b3fd2b91f6c7536045",
+   "committed": false
+  },
+  "p341_dual_source_adjudication_json": {
+   "path": "evidence/p341_dual_source_adjudication_2026-12-03.json",
+   "sha256": "3c5e8d967ae7dc614d76d1e277dc54794534d81c5f077d93d85b2c55dd041c24",
+   "committed": false
+  },
+  "p342_residual_investigation": {
+   "path": "evidence/p342_residual_investigation_2026-12-03.json",
+   "sha256": "488ccc180de1e8b038e20027db3e09a62472440079c5fe100f461e924aa2474a",
+   "committed": true
+  },
+  "p343_ohlcv_coordination": {
+   "path": "evidence/p343_ohlcv_coordination_2026-12-03.json",
+   "sha256": "bd9ae00bbd6146c0b48e981f26764012102912cad7fb715d1dc043ab8d37acf3",
+   "committed": true
+  },
+  "p344_final_footprint": {
+   "path": "evidence/p344_final_footprint_2026-12-03.json",
+   "sha256": "989920e942d0616e2c21eb51115e64772dfce5faaa8249c5da400273865d2bbf",
+   "committed": true
+  },
+  "p346_broker_window_exact": {
+   "path": "evidence/p346_broker_window_exact_2026-12-04.csv",
+   "sha256": "9213d5849c4924c111fec675fe2b16bd3e0040dfaf2a4b57455999997ea728dc",
+   "committed": false
+  },
+  "p346_window_validation": {
+   "path": "evidence/p346_window_validation_2026-12-04.json",
+   "sha256": "a8cf2f738f457401be444ec24ace624f5aaa09a0eae775ba23e2e2453c1b22cf",
+   "committed": false
+  },
+  "p346_restricted_window_matrix": {
+   "path": "evidence/p346_restricted_window_matrix_2026-12-04.json",
+   "sha256": "e65602757bd42f396cec65ea6439f2481e1112a2f6d64114a3e95b3fa1a33c16",
+   "committed": false
+  },
+  "p346_tolerance_only_reconciliation": {
+   "path": "evidence/p346_tolerance_only_reconciliation_2026-12-04.json",
+   "sha256": "dbf00791aca8d321904b3a04b7f3a96a0f7e72a120e9c164dc4dd24097bbab6c",
+   "committed": false
+  },
+  "p346_reproducibility": {
+   "path": "evidence/p346_reproducibility_2026-12-04.json",
+   "sha256": null,
+   "committed": false
+  },
+  "p324_t22_corrected_broker_daily": {
+   "path": "evidence/p324_t22_corrected_broker_daily_2026-12-03.csv",
+   "sha256": "6d5c8c6e02172a2ddc898e31fb06ac83473dfc1fa5830f26b476c6c0f8872224",
+   "committed": true
+  },
+  "p324_canonical_handoff": {
+   "path": "evidence/p324_canonical_handoff_2026-12-03.json",
+   "sha256": "882b0210d31a2adba48b2f5aea5d745f9d70c428dee977226b2edb2ee90eb6e8",
+   "committed": true
+  }
+ },
+ "scanner_evidence_prior": "p324_scanner_integration_evidence + p330_scanner_api_execution (401-gated API, honest insufficient_evidence responses)",
+ "admitted_records": 0,
+ "production_activation": false
+}
