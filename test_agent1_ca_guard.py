@@ -262,5 +262,67 @@ class CorporateActionGateTests(unittest.TestCase):
         self.assertEqual(result["status"], "BLOCKED")
 
 
+    def test_merger_without_verified_successor_stays_blocked(self):
+        self.event.update(action_type="merger", ratio_numerator="1",
+                          ratio_denominator="10",
+                          ratio_direction="predecessor_to_successor",
+                          factor="0.1", predecessor_security_id="137",
+                          successor_security_id="999")
+        self.refresh_attestations()
+        self.assertIn("MERGER_SUCCESSOR_IDENTITY_UNVERIFIED", self.errors())
+
+    def test_merger_with_both_pinned_identities_can_pass_synthetic_gate(self):
+        self.event.update(action_type="merger", ratio_numerator="1",
+                          ratio_denominator="10",
+                          ratio_direction="predecessor_to_successor",
+                          factor="0.1", predecessor_security_id="137",
+                          successor_security_id="999")
+        self._put_attestation("proof/identity.json", {
+            "verification_status": "VERIFIED_CANONICAL_IDENTITY",
+            "security_id": "137", "symbol": "GBBL",
+            "verified_successor_security_id": "999"})
+        self.identities["137"]["evidence"] = self.ref("proof/identity.json")
+        self._put_attestation("proof/successor.json", {
+            "verification_status": "VERIFIED_CANONICAL_IDENTITY",
+            "security_id": "999", "symbol": "GBBL2"})
+        self.identities["999"] = {
+            "symbol": "GBBL2", "verified": True,
+            "evidence": self.ref("proof/successor.json")}
+        self.refresh_attestations()
+        self.assertEqual([], self.errors())
+
+    def test_malformed_date_provenance_returns_errors_not_exception(self):
+        self.event["date_evidence"] = "claimed effective date"
+        codes = self.errors()
+        self.assertIn("EFFECTIVE_DATE_PROVENANCE_UNVERIFIED", codes)
+
+    def test_malformed_evidence_reference_returns_errors_not_exception(self):
+        self.event["evidence"] = ["this", "is", "not", "evidence"]
+        codes = self.errors()
+        self.assertIn("MISSING_IMMUTABLE_EVIDENCE", codes)
+
+    def test_malformed_event_returns_reason(self):
+        self.assertEqual(self.errors(event=None), self.errors())
+        self.assertEqual(["MALFORMED_EVENT"], self.errors(event="malformed"))
+
+    def test_directory_symlink_chain_is_rejected(self):
+        (self.root / "evidence/link").symlink_to(self.root / "evidence",
+                                                  target_is_directory=True)
+        self.manifest["evidence/link/notice.pdf"] = self.docsha
+        self.event["evidence"]["path"] = "evidence/link/notice.pdf"
+        self.event["date_evidence"]["path"] = "evidence/link/notice.pdf"
+        self.assertIn("EVIDENCE_SYMLINK_REJECTED", self.errors())
+
+    def test_unreasonable_but_finite_factor_is_rejected(self):
+        self.event["factor"] = "1e100"
+        self.assertIn("INVALID_ADJUSTMENT_FACTOR", self.errors())
+
+    def test_malformed_event_collection_cannot_clear_records(self):
+        result = record_review({"security_id": "137", "trade_date": "2026-12-01"},
+                               None, complete_inventory=True,
+                               manifest=self.manifest, evidence_root=self.root,
+                               identities=self.identities)
+        self.assertEqual(result["status"], "BLOCKED")
+
 if __name__ == "__main__":
     unittest.main()
