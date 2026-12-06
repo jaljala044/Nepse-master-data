@@ -79,8 +79,10 @@ class PITCandidatesTests(unittest.TestCase):
         self.cut="2024-01-02T09:17:59Z"
         self.denied()
     def test_future_trade(self):
-        self.cut="2024-01-01T23:00:00Z"
-        self.denied()
+        self.cut="2024-01-01T18:14:59Z"
+        result=self.run_check()
+        self.assertEqual(result["status"],"RESTRICTED")
+        self.assertEqual(result["reasons"],["future_trade_date"])
     def test_naive(self):
         self.row["published_at"]="2024-01-02T15:01:00"
         self.denied()
