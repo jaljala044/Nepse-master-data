@@ -24,3 +24,25 @@ Original PR #97 head `5db9de8d903f8e43192f05d0a683f4eaeb05be3b`:
 - CI JSON summary SHA-256: `5e616bbc43ba222fdf2f60bbd3627acebdb2d4e63fa0dff92e834fe8d287a827`.
 
 Later hardening rejects placeholder generation/release identities and adds five adversarial regressions. **The original successful CI is not acceptance of later commits.** Recheck exact-head CI before integrating. The hash equality only establishes reproducible derived bytes, not authenticated historical publication provenance.
+
+
+## CodeRabbit follow-up: fail-closed publication and legacy compatibility (2026-12-06)
+
+The pinned certification ledger CSV is now an explicit path trigger for the PIT evidence workflow. A ledger-only PR runs the full 211,311-key qualification; a changed ledger that does not match its pinned SHA-256 is intentionally blocked. Do not silently update the trust anchor or promote records.
+
+The legacy `tools/p278_pit_gate.py` imports the candidate validator only when `--authenticated-register` is selected. Legacy mode retains its original startup dependencies; the candidate mode still requires IANA `Asia/Kathmandu` timezone data.
+
+Unresolved registers are assembled in memory and written to a private `.pending` file in the output directory. After `fsync`, `os.link` atomically publishes the complete CSV at an unused destination without replacing existing evidence. The temporary link is removed afterwards. A killed writer can leave an orphan `.pending` temporary file, but cannot expose a partial CSV at the final pathname. Preserve unknown temporary files for forensic review rather than automatically promoting or deleting them.
+
+If the writer successfully published but stdout or the process acknowledgement was lost, check the original ledger hash and row count, then verify without modifying the published CSV:
+
+```bash
+python tools/p278_pit_gate.py --authenticated-register \\
+  --ledger 'evidence/bundle_payload_staging_bundle_rel-2026-12-05a_2026-12-05a/certification/canonical_record_certification_2026-12-05a.csv' \\
+  --expected-sha cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31 \\
+  --expected-rows 211311 --output '/path/to/existing/pit.csv' --verify-existing
+```
+
+`--verify-existing` emits `publication_status=VERIFIED_EXISTING` only when the existing complete CSV byte digest matches the independently rederived ledger register; missing or mismatched files fail closed. It does not create, overwrite, rename or promote evidence. A mismatch requires operator investigation, not deletion or repair. To generate a separate replacement, use a new unused output path after preserving the previous artifacts. The normal two-run CI output and hashes remain deterministic and unchanged.
+
+Publication integrity does not establish authenticated publication chronology or source-to-record attestation. All ledger keys stay RESTRICTED, eligible=0, admitted_records=0, production HOLD, AI/BUY disabled, $0 extra spending.
