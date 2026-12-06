@@ -159,6 +159,11 @@ def publish_register(raw, output):
     finally:
         if pending is not None:
             pending.unlink(missing_ok=True)
+    fd = os.open(output.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
 
 
 def verify_existing_register(raw, output):
