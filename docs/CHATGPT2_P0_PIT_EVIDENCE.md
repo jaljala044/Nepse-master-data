@@ -37,9 +37,9 @@ Unresolved registers are assembled in memory and written to a private `.pending`
 If the writer successfully published but stdout or the process acknowledgement was lost, check the original ledger hash and row count, then verify without modifying the published CSV:
 
 ```bash
-python tools/p278_pit_gate.py --authenticated-register \\
-  --ledger 'evidence/bundle_payload_staging_bundle_rel-2026-12-05a_2026-12-05a/certification/canonical_record_certification_2026-12-05a.csv' \\
-  --expected-sha cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31 \\
+python tools/p278_pit_gate.py --authenticated-register \
+  --ledger 'evidence/bundle_payload_staging_bundle_rel-2026-12-05a_2026-12-05a/certification/canonical_record_certification_2026-12-05a.csv' \
+  --expected-sha cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31 \
   --expected-rows 211311 --output '/path/to/existing/pit.csv' --verify-existing
 ```
 
