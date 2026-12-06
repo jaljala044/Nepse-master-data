@@ -1,4 +1,5 @@
 """Reviewed immutable version-chain selection; never admits records."""
+from datetime import datetime, timezone
 from tools.pit_evidence_candidates import aware, canonical, day, digest, load_bound, NEPAL, KEYS, SHA
 
 def select(manifest_bytes, trusted_digest, artifacts, cutoff, release_id, generation_id, key):
@@ -14,6 +15,9 @@ def select(manifest_bytes, trusted_digest, artifacts, cutoff, release_id, genera
             raise ValueError("key")
         trade=day(key[2])
         cut=aware(cutoff)
+        now=datetime.now(timezone.utc)
+        if cut>now:
+            raise ValueError("future_cutoff")
         if trade>cut.astimezone(NEPAL).date():
             raise ValueError("future_trade")
         session=m["sessions"][key[2]]
@@ -45,7 +49,7 @@ def select(manifest_bytes, trusted_digest, artifacts, cutoff, release_id, genera
             if not all(isinstance(review[k],str) and review[k].strip() and review[k].strip().upper() not in {"UNKNOWN","NONE","NULL","UNVERIFIED","N/A"} for k in ("reviewer","source_authority","source_reference","extraction_method")) or review["reviewer"].strip().casefold()==review["source_authority"].strip().casefold():
                 raise ValueError("independent_review")
             pub,rev,avail,ret=(aware(row[k]) for k in ("published_at","revision_published_at","evidence_available_at","retrieved_at"))
-            if not close<=pub<=rev<=avail<=ret or aware(review["reviewed_at"])<ret:
+            if not close<=pub<=rev<=avail<=ret<=aware(review["reviewed_at"])<=now:
                 raise ValueError("chronology")
             if index==0:
                 if row["revision_kind"]!="ORIGINAL" or pub!=rev:
