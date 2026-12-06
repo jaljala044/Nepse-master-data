@@ -20,7 +20,7 @@ from zoneinfo import ZoneInfo
 
 NEPAL = ZoneInfo("Asia/Kathmandu")
 SHA = re.compile(r"[0-9a-f]{64}")
-STAMP = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-]\d{2}:\d{2})")
+STAMP = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-]\d{2}:[0-5]\d)")
 KEYS = ("symbol", "security_id", "trade_date")
 TIMES = ("published_at", "retrieved_at", "evidence_available_at", "revision_published_at")
 
