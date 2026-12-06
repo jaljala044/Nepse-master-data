@@ -1,6 +1,15 @@
 import copy
+import os
+import subprocess
+import sys
+import tempfile
 import unittest
-from tools.pit_evidence_candidates import canonical,digest,validate,unresolved_register
+from pathlib import Path
+from unittest import mock
+from tools.pit_evidence_candidates import (
+    canonical, digest, validate, unresolved_register,
+    publish_register, verify_existing_register,
+)
 
 class PITCandidatesTests(unittest.TestCase):
     def setUp(self):
@@ -130,3 +139,62 @@ class PITCandidatesTests(unittest.TestCase):
     def test_register_rejects_eligible(self):
         raw=b"symbol,security_id,trade_date,point_in_time,eligible\nTEST,1,2024-01-02,VERIFIED,ELIGIBLE\n"
         with self.assertRaises(ValueError): unresolved_register(raw,digest(raw),1)
+
+    def test_atomic_register_publication_no_partial_final_path(self):
+        with tempfile.TemporaryDirectory() as directory:
+            dest = Path(directory) / "pit.csv"
+            content = b"complete restricted register\n"
+            actual_link = os.link
+            observed = []
+
+            def inspect_link(src, dst):
+                observed.append(not Path(dst).exists())
+                self.assertEqual(Path(src).read_bytes(), content)
+                return actual_link(src, dst)
+
+            with mock.patch("tools.pit_evidence_candidates.os.link",
+                            side_effect=inspect_link):
+                publish_register(content, dest)
+            self.assertEqual(observed, [True])
+            self.assertEqual(dest.read_bytes(), content)
+            self.assertEqual(sorted(x.name for x in Path(directory).iterdir()),
+                             ["pit.csv"])
+            with self.assertRaises(FileExistsError):
+                publish_register(b"replacement rejected", dest)
+            self.assertEqual(dest.read_bytes(), content)
+            self.assertEqual(sorted(x.name for x in Path(directory).iterdir()),
+                             ["pit.csv"])
+
+    def test_failed_persist_does_not_publish_or_leave_temp(self):
+        with tempfile.TemporaryDirectory() as directory:
+            dest = Path(directory) / "pit.csv"
+            with mock.patch("tools.pit_evidence_candidates.os.fsync",
+                            side_effect=OSError("synthetic disk failure")):
+                with self.assertRaises(OSError):
+                    publish_register(b"unfinished register", dest)
+            self.assertFalse(dest.exists())
+            self.assertEqual(list(Path(directory).iterdir()), [])
+
+    def test_recover_acknowledged_or_unacknowledged_register_read_only(self):
+        with tempfile.TemporaryDirectory() as directory:
+            dest = Path(directory) / "pit.csv"
+            content = b"verified restricted register\n"
+            with self.assertRaisesRegex(ValueError, "published_register_digest_mismatch"):
+                verify_existing_register(content, dest)
+            publish_register(content, dest)
+            before = dest.stat().st_mtime_ns
+            self.assertTrue(verify_existing_register(content, dest))
+            self.assertEqual(dest.stat().st_mtime_ns, before)
+            with self.assertRaisesRegex(ValueError, "published_register_digest_mismatch"):
+                verify_existing_register(b"wrong", dest)
+            self.assertEqual(dest.read_bytes(), content)
+
+    def test_legacy_gate_import_has_no_candidate_timezone_dependency(self):
+        script = (
+            "import tools.p278_pit_gate, sys; "
+            "assert 'tools.pit_evidence_candidates' not in sys.modules"
+        )
+        completed = subprocess.run(
+            [sys.executable, "-c", script], capture_output=True, text=True,
+            cwd=str(Path(__file__).resolve().parent), check=False)
+        self.assertEqual(completed.returncode, 0, completed.stderr)
