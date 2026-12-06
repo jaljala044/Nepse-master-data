@@ -28,7 +28,7 @@ class CorporateActionGateTests(unittest.TestCase):
                 "date": "2026-12-04", "path": "evidence/notice.pdf",
                 "sha256": self.docsha},
             "input_price_basis": "RAW_UNADJUSTED",
-            "target_price_basis": "ADJUSTED",
+            "target_price_basis": "SHARE_COUNT_ONLY",
             "factor_basis": "share_count_multiplier",
             "factor": "1.10",
             "declared_percent": "10",
@@ -92,6 +92,7 @@ class CorporateActionGateTests(unittest.TestCase):
 
     def test_valid_price_multiplier_inverts_share_factor(self):
         self.event["factor_basis"] = "price_multiplier"
+        self.event["target_price_basis"] = "ADJUSTED"
         self.event["factor"] = str(1 / 1.1)
         self.assertEqual([], self.errors())
 
@@ -339,6 +340,16 @@ class CorporateActionGateTests(unittest.TestCase):
                                manifest=self.manifest, evidence_root=self.root,
                                identities=self.identities)
         self.assertEqual(result["status"], "BLOCKED")
+
+
+    def test_price_cannot_use_share_count_multiplier(self):
+        self.event["target_price_basis"] = "ADJUSTED"
+        self.assertIn("PRICE_SHARE_BASIS_MISMATCH", self.errors())
+
+    def test_share_count_cannot_claim_price_multiplier(self):
+        self.event["factor_basis"] = "price_multiplier"
+        self.event["factor"] = str(1 / 1.1)
+        self.assertIn("PRICE_SHARE_BASIS_MISMATCH", self.errors())
 
 if __name__ == "__main__":
     unittest.main()
