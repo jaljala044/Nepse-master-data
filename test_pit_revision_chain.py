@@ -67,3 +67,18 @@ class RevisionChainTests(unittest.TestCase):
                 self.assertEqual(result["status"], "REJECT")
                 self.assertEqual(result["reason"], "independent_review")
                 self.assertEqual(result["admitted_records"], 0)
+
+    def test_future_review_rebound(self):
+        import json
+        v=self.versions[0]
+        review=json.loads(self.artifacts[v["review_sha256"]])
+        review["reviewed_at"]="2099-01-01T00:00:00Z"
+        raw=canonical(review)
+        v["review_sha256"]=digest(raw)
+        self.artifacts[digest(raw)]=raw
+        result=self.check()
+        self.assertEqual(result["status"],"REJECT")
+        self.assertEqual(result["reason"],"chronology")
+
+    def test_future_cutoff(self):
+        self.assertEqual(self.check("2099-01-01T00:00:00Z")["reason"],"future_cutoff")
