@@ -284,11 +284,18 @@ class CorporateActionGateTests(unittest.TestCase):
                 self.assertEqual(result["affected_event_ids"], [])
 
     def test_unrelated_invalid_event_does_not_generate_candidate(self):
-        record = {"security_id": "999", "trade_date": "2026-12-01"}
-        result = record_review(record, [self.event],
+        record = {"security_id": "137", "trade_date": "2026-12-01"}
+        other = copy.deepcopy(self.event)
+        other["event_id"] = "BONUS-UNRELATED-PENDING"
+        other["security_id"] = "999"
+        other["approval_status"] = "PENDING"
+        result = record_review(record, [self.event, other],
                                complete_inventory=True, manifest=self.manifest,
                                evidence_root=self.root, identities=self.identities)
-        self.assertEqual(result["status"], "BLOCKED")
+        self.assertEqual(result["status"], "FACTUAL_CLEARANCE_REVIEW_ONLY")
+        self.assertEqual(result["affected_event_ids"], ["BONUS-001"])
+        self.assertEqual(result["admitted_records"], 0)
+        self.assertFalse(result["eligible"])
 
     def test_event_for_unrelated_security_never_applies(self):
         result = record_review({"security_id": "999", "trade_date": "2026-12-01"},
