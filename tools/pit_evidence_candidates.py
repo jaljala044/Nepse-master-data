@@ -58,7 +58,9 @@ def validate(record, source_bytes, manifest_bytes, trusted_digest, cutoff,
         manifest=load_bound(manifest_bytes,trusted_digest)
         if manifest["schema"]!="nepse-pit-evidence/1":
             raise ValueError("unsupported_manifest_schema")
-        if not all(isinstance(v,str) and v.strip() for v in (release_id,generation_id)):
+        invalid_id = {"UNKNOWN", "UNVERIFIED", "NONE", "NULL", "N/A"}
+        if not all(isinstance(v, str) and v.strip() and v.strip().upper() not in invalid_id
+                   for v in (release_id, generation_id)):
             raise ValueError("missing_generation_identity")
         for obj in (manifest,record):
             if (obj["release_id"],obj["generation_id"])!=(release_id,generation_id):
