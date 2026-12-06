@@ -324,5 +324,21 @@ class CorporateActionGateTests(unittest.TestCase):
                                identities=self.identities)
         self.assertEqual(result["status"], "BLOCKED")
 
+
+    def test_duplicate_event_in_cohort_does_not_duplicate_clearance(self):
+        record = {"security_id": "137", "trade_date": "2026-12-01"}
+        result = record_review(record, [self.event, copy.deepcopy(self.event)],
+                               complete_inventory=True, manifest=self.manifest,
+                               evidence_root=self.root, identities=self.identities)
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertEqual(result["reason"], "DUPLICATE_EVENT_IN_COHORT")
+
+    def test_inventory_flag_cannot_be_truthy_string(self):
+        result = record_review({"security_id": "137", "trade_date": "2026-12-01"},
+                               [self.event], complete_inventory="true",
+                               manifest=self.manifest, evidence_root=self.root,
+                               identities=self.identities)
+        self.assertEqual(result["status"], "BLOCKED")
+
 if __name__ == "__main__":
     unittest.main()
