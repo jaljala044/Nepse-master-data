@@ -1,0 +1,201 @@
+"""Fail-closed, read-only corporate-action FACTUAL REVIEW gate.
+
+No automatic certification, adjustment or production admission is performed.
+The caller must supply source files, a pinned manifest, and an independently
+verified identity mapping. Missing actions never imply clearance.
+"""
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal, InvalidOperation
+from hashlib import sha256
+from pathlib import Path
+import re
+
+SHA = re.compile(r"^[0-9a-f]{64}$")
+COMMIT = re.compile(r"^[0-9a-f]{40}$")
+DAY = re.compile(r"^\\d{4}-\\d{2}-\\d{2}$")
+RATIO_ACTIONS = {"rights", "merger", "stock_split"}
+ACTIONS = RATIO_ACTIONS | {"bonus"}
+
+
+def _day(value):
+    if not isinstance(value, str) or not DAY.fullmatch(value):
+        return None
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+def _decimal(value):
+    if isinstance(value, bool) or value is None:
+        return None
+    try:
+        d = Decimal(str(value))
+        return d if d.is_finite() and d > 0 else None
+    except (InvalidOperation, ValueError):
+        return None
+
+
+def _source_errors(evidence, manifest, root):
+    """Verify actual bytes and signed/pinned manifest expectations, no writes."""
+    if not isinstance(evidence, dict) or not evidence.get("path"):
+        return ["MISSING_IMMUTABLE_EVIDENCE"]
+    path, declared, commit = (evidence.get(k) for k in
+                              ("path", "sha256", "source_commit"))
+    if not isinstance(path, str) or not isinstance(declared, str) or not SHA.fullmatch(declared):
+        return ["MALFORMED_EVIDENCE_REFERENCE"]
+    if not isinstance(commit, str) or not COMMIT.fullmatch(commit):
+        return ["UNPINNED_SOURCE_COMMIT"]
+    if not isinstance(manifest, dict) or manifest.get(path) != declared:
+        return ["SOURCE_MANIFEST_MISMATCH"]
+    if root is None:
+        return ["PHYSICAL_SOURCE_NOT_VERIFIED"]
+    base = Path(root).resolve()
+    rel = Path(path)
+    if rel.is_absolute() or ".." in rel.parts or not rel.parts:
+        return ["EVIDENCE_PATH_UNSAFE"]
+    actual = base / rel
+    if actual.is_symlink():
+        return ["EVIDENCE_SYMLINK_REJECTED"]
+    if not actual.resolve().is_relative_to(base) or not actual.is_file():
+        return ["EVIDENCE_UNAVAILABLE_OR_OUTSIDE_ROOT"]
+    try:
+        digest = sha256(actual.read_bytes()).hexdigest()
+    except OSError:
+        return ["EVIDENCE_UNREADABLE"]
+    return [] if digest == declared else ["EVIDENCE_BYTES_TAMPERED"]
+
+
+def validate_event(event, manifest, evidence_root, identities, applied_keys=()):
+    """Return distinct blocking codes; no absence-of-event inference.
+
+    Expected event:
+      event_id, security_id, symbol, action_type, evidence, identity_evidence,
+      effective_date, date_evidence, unit_verified, approval_status,
+      input_price_basis, factor_basis, factor, and verified action units.
+    Date evidence must explicitly attest an ex/effective date, not an AGM,
+    announcement, book-closure, application timestamp or an OCR candidate.
+    """
+    if not isinstance(event, dict):
+        return ["MALFORMED_EVENT"]
+    bad = []
+    def fail(code):
+        if code not in bad:
+            bad.append(code)
+
+    evidence = event.get("evidence")
+    for code in _source_errors(evidence, manifest, evidence_root):
+        fail(code)
+    sid, sym = event.get("security_id"), event.get("symbol")
+    identity = identities.get(str(sid)) if isinstance(identities, dict) else None
+    if (not isinstance(identity, dict) or identity.get("verified") is not True
+            or identity.get("symbol") != sym or not sid or not sym):
+        fail("CANONICAL_SECURITY_ID_NOT_VERIFIED")
+    else:
+        for code in _source_errors(identity.get("evidence"), manifest, evidence_root):
+            fail("IDENTITY_" + code)
+
+    kind = event.get("action_type")
+    if kind not in ACTIONS:
+        fail("UNSUPPORTED_ACTION_TYPE")
+    if event.get("unit_verified") is not True:
+        fail("UNVERIFIED_UNITS")
+    if event.get("approval_status") != "VERIFIED_APPROVED":
+        fail("UNVERIFIED_APPROVAL")
+
+    effective = _day(event.get("effective_date"))
+    if effective is None:
+        fail("MISSING_OR_INVALID_EFFECTIVE_DATE")
+    provenance = event.get("date_evidence")
+    if (not isinstance(provenance, dict)
+            or provenance.get("verified") is not True
+            or provenance.get("date_type") not in ("ex_date", "effective_date")
+            or provenance.get("date") != event.get("effective_date")
+            or provenance.get("path") != (evidence or {}).get("path")
+            or provenance.get("sha256") != (evidence or {}).get("sha256")):
+        fail("EFFECTIVE_DATE_PROVENANCE_UNVERIFIED")
+    if _day(event.get("published_date")) is None:
+        fail("MISSING_VERIFIED_PUBLICATION_DATE")
+    elif effective is not None and _day(event.get("published_date")) > effective:
+        fail("PUBLICATION_AFTER_EFFECTIVE_DATE")
+
+    if event.get("input_price_basis") != "RAW_UNADJUSTED":
+        fail("INPUT_PRICE_BASIS_UNSAFE")
+    if event.get("target_price_basis") != "ADJUSTED":
+        fail("TARGET_PRICE_BASIS_UNDECLARED")
+    if event.get("event_id") in (None, ""):
+        fail("EVENT_ID_MISSING")
+    key = (str(sid), str(event.get("event_id")))
+    if key in applied_keys:
+        fail("DOUBLE_ADJUSTMENT")
+
+    factor, basis = _decimal(event.get("factor")), event.get("factor_basis")
+    if factor is None:
+        fail("INVALID_ADJUSTMENT_FACTOR")
+    if basis not in ("share_count_multiplier", "price_multiplier"):
+        fail("UNKNOWN_FACTOR_BASIS")
+    if kind == "bonus":
+        pct = _decimal(event.get("declared_percent"))
+        if event.get("declared_percent_unit") != "percent" or pct is None:
+            fail("BONUS_PERCENT_UNVERIFIED")
+        elif factor is not None and basis in ("share_count_multiplier", "price_multiplier"):
+            shares = Decimal(1) + pct / Decimal(100)
+            expected = shares if basis == "share_count_multiplier" else Decimal(1) / shares
+            if abs(factor - expected) > Decimal("0.000000001"):
+                fail("FACTOR_UNIT_OR_DIRECTION_MISMATCH")
+    elif kind in RATIO_ACTIONS:
+        numerator, denominator = (_decimal(event.get(k)) for k in
+                                  ("ratio_numerator", "ratio_denominator"))
+        if numerator is None or denominator is None:
+            fail("RATIO_UNVERIFIED")
+        elif kind == "merger" and event.get("ratio_direction") != "predecessor_to_successor":
+            fail("MERGER_RATIO_DIRECTION_UNVERIFIED")
+        elif kind == "rights" and event.get("ratio_direction") != "new_per_existing":
+            fail("RIGHTS_RATIO_DIRECTION_UNVERIFIED")
+        elif kind == "stock_split" and event.get("ratio_direction") != "new_per_old":
+            fail("SPLIT_RATIO_DIRECTION_UNVERIFIED")
+        elif factor is not None:
+            if kind == "rights":
+                shares = Decimal(1) + numerator / denominator
+            else:
+                shares = numerator / denominator
+            # Rights and mergers require external pricing terms for a price
+            # multiplier. A share count alone cannot prove adjusted prices.
+            if basis == "price_multiplier" and kind in ("rights", "merger"):
+                fail("PRICING_TERMS_NOT_VERIFIED")
+            elif basis == "share_count_multiplier" and abs(factor - shares) > Decimal("0.000000001"):
+                fail("FACTOR_UNIT_OR_DIRECTION_MISMATCH")
+            elif basis == "price_multiplier" and abs(factor - Decimal(1) / shares) > Decimal("0.000000001"):
+                fail("FACTOR_UNIT_OR_DIRECTION_MISMATCH")
+
+    return bad
+
+
+def record_review(record, verified_events, *, complete_inventory=False):
+    """Conservative mapping only: review consideration NEVER means admission.
+
+    This does not rewrite ledger eligibility, perform adjusted-price conversion,
+    or silently treat event absence as proof of no corporate action.
+    """
+    result = {"status": "BLOCKED", "eligible": False,
+              "admitted_records": 0, "affected_event_ids": []}
+    if not complete_inventory or not isinstance(record, dict):
+        result["reason"] = "EVENT_INVENTORY_NOT_PROVEN_COMPLETE"
+        return result
+    day = _day(record.get("trade_date"))
+    if day is None or not record.get("security_id"):
+        result["reason"] = "RECORD_IDENTITY_OR_DATE_INVALID"
+        return result
+    for event in verified_events:
+        if (str(event.get("security_id")) == str(record["security_id"])
+                and _day(event.get("effective_date")) is not None
+                and day < _day(event["effective_date"])):
+            result["affected_event_ids"].append(event["event_id"])
+    if not result["affected_event_ids"]:
+        result["reason"] = "NO_PROVEN_APPLICABLE_EVENT_NOT_CLEARANCE"
+    else:
+        result["status"] = "FACTUAL_CLEARANCE_REVIEW_ONLY"
+        result["reason"] = "INDEPENDENT_OWNER_AND_PIT_CERTIFICATION_REQUIRED"
+    return result
