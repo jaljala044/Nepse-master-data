@@ -52,7 +52,18 @@ def load_bound(raw, expected):
             obj[k]=v
         return obj
     try:
-        return json.loads(raw,object_pairs_hook=unique)
+        result = json.loads(raw,object_pairs_hook=unique)
+        # Bound nesting explicitly across Python decoder implementations.
+        stack = [(result, 0)]
+        while stack:
+            node, depth = stack.pop()
+            if depth > 64:
+                raise ValueError("excessive_json_nesting")
+            if isinstance(node, dict):
+                stack.extend((value, depth + 1) for value in node.values())
+            elif isinstance(node, list):
+                stack.extend((value, depth + 1) for value in node)
+        return result
     except RecursionError as exc:
         raise ValueError("excessive_json_nesting") from exc
 
