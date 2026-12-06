@@ -8,7 +8,6 @@ from datetime import datetime, timezone
 from collections import Counter
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from tools.pit_evidence_candidates import main as authenticated_register_main
 
 ROOT = Path(".")
 EV = ROOT / "evidence"
@@ -78,6 +77,8 @@ def main():
 if __name__ == "__main__":
     if len(sys.argv)>1 and sys.argv[1]=="--authenticated-register":
         del sys.argv[1]
+        # Avoid new timezone-data requirements in legacy P278 audit mode.
+        from tools.pit_evidence_candidates import main as authenticated_register_main
         authenticated_register_main()
     else:
         main()
