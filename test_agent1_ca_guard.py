@@ -247,6 +247,49 @@ class CorporateActionGateTests(unittest.TestCase):
         self.assertEqual(result["admitted_records"], 0)
         self.assertFalse(result["eligible"])
 
+    def test_valid_plus_unverified_same_security_stays_blocked(self):
+        record = {"security_id": "137", "trade_date": "2026-12-01"}
+        other = copy.deepcopy(self.event)
+        other["event_id"] = "BONUS-UNVERIFIED"
+        other["effective_date"] = "2026-12-05"
+        # The second event reuses the first event's evidence/attestations;
+        # its record identity and date are therefore not authenticated.
+        result = record_review(record, [self.event, other],
+                               complete_inventory=True, manifest=self.manifest,
+                               evidence_root=self.root, identities=self.identities)
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertEqual(result["reason"], "UNVERIFIED_RELEVANT_EVENT_IN_COHORT")
+        self.assertEqual(result["affected_event_ids"], [])
+        self.assertEqual(result["admitted_records"], 0)
+
+    def test_unverified_event_before_valid_event_stays_blocked(self):
+        record = {"security_id": "137", "trade_date": "2026-12-01"}
+        other = copy.deepcopy(self.event)
+        other["event_id"] = "BONUS-UNVERIFIED"
+        other["approval_status"] = "PENDING"
+        result = record_review(record, [other, self.event],
+                               complete_inventory=True, manifest=self.manifest,
+                               evidence_root=self.root, identities=self.identities)
+        self.assertEqual(result["reason"], "UNVERIFIED_RELEVANT_EVENT_IN_COHORT")
+        self.assertFalse(result["eligible"])
+
+    def test_unattributable_event_cannot_clear_another_valid_event(self):
+        record = {"security_id": "137", "trade_date": "2026-12-01"}
+        for bad in (None, {"event_id": "MISSING-SID"}):
+            with self.subTest(bad=bad):
+                result = record_review(record, [self.event, bad],
+                                       complete_inventory=True, manifest=self.manifest,
+                                       evidence_root=self.root, identities=self.identities)
+                self.assertEqual(result["reason"], "UNATTRIBUTABLE_EVENT_IN_COHORT")
+                self.assertEqual(result["affected_event_ids"], [])
+
+    def test_unrelated_invalid_event_does_not_generate_candidate(self):
+        record = {"security_id": "999", "trade_date": "2026-12-01"}
+        result = record_review(record, [self.event],
+                               complete_inventory=True, manifest=self.manifest,
+                               evidence_root=self.root, identities=self.identities)
+        self.assertEqual(result["status"], "BLOCKED")
+
     def test_event_for_unrelated_security_never_applies(self):
         result = record_review({"security_id": "999", "trade_date": "2026-12-01"},
                                [self.event], complete_inventory=True,
