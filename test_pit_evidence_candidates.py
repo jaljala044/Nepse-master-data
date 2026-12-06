@@ -22,6 +22,45 @@ class PITCandidatesTests(unittest.TestCase):
         return validate(self.row,self.source if source is None else source,raw,digest(raw) if expected is None else expected,self.cut,"synthetic-release",generation)
     def denied(self,**kw):
         self.assertEqual(self.run_check(**kw)["status"],"RESTRICTED")
+    def test_placeholder_identity_fails_closed(self):
+        for placeholder in ("unknown", "UNVERIFIED", "null", "N/A", " "):
+            with self.subTest(value=placeholder):
+                self.row["release_id"] = placeholder
+                self.manifest["release_id"] = placeholder
+                self.manifest["records"][0]["record_sha256"] = digest(canonical(self.row))
+                raw = canonical(self.manifest)
+                verdict = validate(self.row, self.source, raw, digest(raw),
+                                   self.cut, placeholder, "synthetic-generation")
+                self.assertEqual(verdict["status"], "RESTRICTED")
+
+    def test_placeholder_generation_fails_closed(self):
+        for placeholder in ("unknown", "UNVERIFIED", "none", "N/A", " "):
+            with self.subTest(value=placeholder):
+                self.row["generation_id"] = placeholder
+                self.manifest["generation_id"] = placeholder
+                self.manifest["records"][0]["record_sha256"] = digest(canonical(self.row))
+                raw = canonical(self.manifest)
+                verdict = validate(self.row, self.source, raw, digest(raw),
+                                   self.cut, "synthetic-release", placeholder)
+                self.assertEqual(verdict["status"], "RESTRICTED")
+
+    def test_missing_review_attestation_fails_closed(self):
+        self.manifest["records"][0]["review_evidence"] = "   "
+        self.denied()
+
+    def test_noncanonical_session_day_fails_closed(self):
+        self.row["trade_date"] = "20240102"
+        self.denied()
+
+    def test_duplicate_manifest_json_key_fails_closed(self):
+        raw = canonical(self.manifest)
+        self.manifest["records"][0]["record_sha256"] = digest(canonical(self.row))
+        raw = canonical(self.manifest)
+        tampered = raw[:-1] + b',"schema":"nepse-pit-evidence/1"}'
+        verdict = validate(self.row, self.source, tampered, digest(tampered),
+                           self.cut, "synthetic-release", "synthetic-generation")
+        self.assertEqual(verdict["status"], "RESTRICTED")
+
     def test_valid_boundary(self):
         result=self.run_check()
         self.assertEqual(result["status"],"PIT_REVIEW_CANDIDATE")
