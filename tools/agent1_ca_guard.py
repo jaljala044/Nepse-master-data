@@ -214,7 +214,8 @@ def validate_event(event, manifest, evidence_root, identities, applied_keys=()):
 
     if event.get("input_price_basis") != "RAW_UNADJUSTED":
         fail("INPUT_PRICE_BASIS_UNSAFE")
-    if event.get("target_price_basis") != "ADJUSTED":
+    target = event.get("target_price_basis")
+    if target not in ("ADJUSTED", "SHARE_COUNT_ONLY"):
         fail("TARGET_PRICE_BASIS_UNDECLARED")
     if event.get("event_id") in (None, ""):
         fail("EVENT_ID_MISSING")
@@ -227,6 +228,9 @@ def validate_event(event, manifest, evidence_root, identities, applied_keys=()):
         fail("INVALID_ADJUSTMENT_FACTOR")
     if basis not in ("share_count_multiplier", "price_multiplier"):
         fail("UNKNOWN_FACTOR_BASIS")
+    elif ((basis == "share_count_multiplier" and target != "SHARE_COUNT_ONLY")
+            or (basis == "price_multiplier" and target != "ADJUSTED")):
+        fail("PRICE_SHARE_BASIS_MISMATCH")
     if kind == "bonus":
         pct = _decimal(event.get("declared_percent"))
         if event.get("declared_percent_unit") != "percent" or pct is None:
