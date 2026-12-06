@@ -8,7 +8,7 @@ The minimum version and revoked history must survive deployment restarts.
 import os
 from pathlib import Path
 from datetime import datetime, timezone
-from tools.pit_evidence_candidates import digest, load_bound, aware, SHA, canonical
+from tools.pit_evidence_candidates import digest, load_bound, aware, SHA
 from tools.pit_trusted_manifest import certification_review
 
 def _active_registry():
@@ -33,6 +33,19 @@ def _active_registry():
         raise ValueError("policy_epoch_mismatch")
     if policy["schema"] != "nepse-pit-active-policy/1":
         raise ValueError("policy_schema")
+    for field in ("revoked_versions", "revoked_digests", "revoked_reviewers", "revoked_review_digests"):
+        values = policy[field]
+        if not isinstance(values, list):
+            raise ValueError("invalid_" + field)
+        for value in values:
+            if field == "revoked_versions":
+                valid = type(value) is int and value > 0
+            elif field == "revoked_reviewers":
+                valid = isinstance(value, str) and bool(value.strip()) and value == value.strip()
+            else:
+                valid = isinstance(value, str) and bool(SHA.fullmatch(value))
+            if not valid:
+                raise ValueError("invalid_" + field)
     version = policy["active_version"]
     floor = policy["minimum_version"]
     if type(version) is not int or type(floor) is not int or floor < 1 or version < floor:
@@ -50,7 +63,7 @@ def _active_registry():
     if not aware(registry["valid_from"]) <= now < aware(registry["valid_until"]):
         raise ValueError("registry_window")
     # Also bind the independent anchor snapshot for concurrent-change detection.
-    return registry_bytes, pin, version, (policy, digest(anchor_raw))
+    return registry_bytes, pin, version, (policy, digest(anchor_raw), anchor["policy_sha256"])
 
 def _restricted(reason):
     return {"status":"RESTRICTED","reason":reason,"certification_eligible":False,
@@ -62,7 +75,7 @@ def review_for_consumer(record, source_bytes, candidate_manifest, candidate_pin,
     """Consumer adapter: request cannot pass registry, trust anchor or clock."""
     try:
         raw, pin, version, snapshot = _active_registry()
-        policy, anchor_digest = snapshot
+        policy, anchor_digest, policy_digest = snapshot
         reviewer = load_bound(independent_review, digest(independent_review))["reviewer"]
         if not isinstance(reviewer, str):
             raise ValueError("invalid_reviewer")
@@ -78,7 +91,7 @@ def review_for_consumer(record, source_bytes, candidate_manifest, candidate_pin,
         if (pin, version, snapshot) != (pin2, version2, snapshot2):
             raise ValueError("trust_policy_changed")
         return {**result, "active_registry_sha256":pin,"active_registry_version":version,
-                "active_policy_sha256":digest(canonical(policy)),
+                "active_policy_sha256":policy_digest,
                 "active_policy_anchor_sha256":anchor_digest,
                 "certification_eligible":False,"backtest_eligible":False,
                 "admitted_records":0,"production_release":"HOLD"}
