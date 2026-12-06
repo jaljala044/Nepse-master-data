@@ -284,22 +284,33 @@ def record_review(record, events, *, complete_inventory=False,
     if day is None or not record.get("security_id"):
         result["reason"] = "RECORD_IDENTITY_OR_DATE_INVALID"
         return result
-    candidates = events if isinstance(events, (list, tuple)) else []
+    if not isinstance(events, (list, tuple)):
+        result["reason"] = "EVENT_COHORT_MALFORMED"
+        return result
+    candidates = events
     seen = set()
     for event in candidates:
-        if not isinstance(event, dict):
-            continue
+        # An unattributable event may belong to this security. A known-bad
+        # same-security event cannot be ignored merely because another event
+        # in the cohort has sufficient synthetic review evidence.
+        if not isinstance(event, dict) or not event.get("security_id"):
+            result["reason"] = "UNATTRIBUTABLE_EVENT_IN_COHORT"
+            result["affected_event_ids"] = []
+            return result
         duplicate_key = (str(event.get("security_id")), str(event.get("event_id")))
         if duplicate_key in seen:
             result["reason"] = "DUPLICATE_EVENT_IN_COHORT"
             result["affected_event_ids"] = []
             return result
         seen.add(duplicate_key)
-        if validate_event(event, manifest, evidence_root, identities):
+        if str(event["security_id"]) != str(record["security_id"]):
             continue
-        if (str(event.get("security_id")) == str(record["security_id"])
-                and _day(event.get("effective_date")) is not None
-                and day < _day(event["effective_date"])):
+        if validate_event(event, manifest, evidence_root, identities):
+            result["reason"] = "UNVERIFIED_RELEVANT_EVENT_IN_COHORT"
+            result["affected_event_ids"] = []
+            return result
+        effective = _day(event.get("effective_date"))
+        if effective is not None and day < effective:
             result["affected_event_ids"].append(event["event_id"])
     if not result["affected_event_ids"]:
         result["reason"] = "NO_PROVEN_APPLICABLE_EVENT_NOT_CLEARANCE"
