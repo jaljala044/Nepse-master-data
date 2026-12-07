@@ -21,11 +21,32 @@ def read(path):
                 raise ValueError("invalid CSV row width")
             yield row
 
+def trade_date(row):
+    values = {row[k] for k in ("trade_date", "trading_date", "date") if k in row and row[k]}
+    if len(values) != 1:
+        raise ValueError("missing or conflicting date aliases")
+    value = values.pop()
+    if date.fromisoformat(value).isoformat() != value:
+        raise ValueError("noncanonical date")
+    return value
+
+def calendar_state(a, b):
+    if len(a)>1 or len(b)>1 or (a and b and a!=b):
+        return "CONFLICTING"
+    if not a or not b:
+        return "UNKNOWN"
+    status=next(iter(a))
+    if status in {"verified_closed","verified_exceptional_closed"}:
+        return "CLOSED"
+    if status in {"verified_open","verified_exceptional_open","project_accepted_open"}:
+        return "OPEN_REPORTED"
+    return "UNKNOWN"
+
 def defects(row):
     out = []
     values = {}
-    for field in ("open", "high", "low", "close"):
-        raw = row[field]
+    for field in ("open", "high", "low", "close", "volume"):
+        raw = row.get(field, "")
         if not raw.strip():
             out.append((field, "MISSING"))
             continue
@@ -38,7 +59,12 @@ def defects(row):
             out.append((field, "NONFINITE"))
             continue
         values[field] = v
-        if v <= 0:
+        if field == "volume":
+            if v < 0:
+                out.append((field, "NEGATIVE_VOLUME"))
+            elif v == 0:
+                out.append((field, "ZERO_VOLUME"))
+        elif v <= 0:
             out.append((field, "NONPOSITIVE"))
     for a,b in (("low","high"),("low","open"),("low","close"),("open","high"),("close","high")):
         if a in values and b in values and values[a] > values[b]:
@@ -66,6 +92,12 @@ def build(extension, original, master, calendar, baseline, provenance, output, p
         raise ValueError("symbol population mismatch")
     identities=defaultdict(list)
     for r in read(master):
+        start,end=r["effective_from"],r["effective_to"]
+        for value in (start,end):
+            if value and date.fromisoformat(value).isoformat()!=value:
+                raise ValueError("noncanonical identity boundary")
+        if start and end and start>end:
+            raise ValueError("reversed identity interval")
         identities[r["symbol"]].append(r)
     def cal(path):
         d=defaultdict(set)
@@ -74,13 +106,13 @@ def build(extension, original, master, calendar, baseline, provenance, output, p
         return d
     c1,c2=cal(calendar),cal(baseline)
     def key(r):
-        return (r.get("security_id",""),r.get("trading_date",r.get("date","")))
+        return (r.get("security_id",""),trade_date(r))
     old=Counter(key(r) for r in orig if r.get("security_id"))
     oldsym=Counter((r["symbol"],key(r)[1]) for r in orig)
     ledger=[]; exceptions=[]; cross=[]; ids=[]; calendars=[]; overlaps=[]; auth=[]
     keys=Counter()
     for i,r in enumerate(ext,1):
-        symbol=r["symbol"]; day=r.get("trading_date",r.get("date",""))
+        symbol=r["symbol"]; day=trade_date(r)
         date.fromisoformat(day)
         candidates=[m for m in identities[symbol] if m["effective_from"] and m["effective_from"]<=day and (not m["effective_to"] or day<=m["effective_to"])]
         sidset={m["security_id"] for m in candidates if m["security_id"]}
@@ -90,14 +122,14 @@ def build(extension, original, master, calendar, baseline, provenance, output, p
         base=dict(observation_id=rowid,symbol=symbol,trading_date=day)
         ds=defects(r)
         for field,reason in ds:
-            exceptions.append(dict(base,field=field,reason=reason,raw_value=r.get(field,"")))
+            exceptions.append(dict(base,field=field,reason=reason,raw_value=r.get(field.split(":")[0],""),other_raw_value=r.get(field.split(":")[-1],"") if ":" in field else ""))
         numeric=any(reason!="GEOMETRY" for _,reason in ds)
         geometry=any(reason=="GEOMETRY" for _,reason in ds)
         if ds:
             cross.append(dict(base,numeric_domain=str(numeric).lower(),geometry=str(geometry).lower(),historical_classification="UNAVAILABLE"))
         ids.append(dict(base,security_id=sid,identity_status=status,candidate_ids=";".join(sorted(sidset)),lifecycle=";".join(sorted({m.get("lifecycle_class","") for m in candidates})),suspension_status="UNVERIFIED"))
         a,b=sorted(c1[day]),sorted(c2[day])
-        calendars.append(dict(base,calendar_status=";".join(a),baseline_status=";".join(b),agreement="MATCH" if a and a==b else "MISSING_OR_CONFLICT"))
+        calendars.append(dict(base,calendar_status=";".join(a),baseline_status=";".join(b),agreement=calendar_state(a,b)))
         if sid: keys[(sid,day)]+=1
         overlaps.append(dict(base,security_id=sid,original_canonical_matches=str(old[(sid,day)]) if sid else "",original_symbol_matches=oldsym[(symbol,day)]))
         auth.append(dict(base,declared_raw_sha256=prov[symbol]["sha256"],raw_source_status="RAW_SOURCE_UNAVAILABLE",publication_authentication="UNVERIFIED",published_at=""))
@@ -114,7 +146,7 @@ def build(extension, original, master, calendar, baseline, provenance, output, p
         "canonical_overlap_register.csv":overlaps,
         "original_source_authentication_register.csv":auth}
     for name,rows in tables.items():
-        fields=list(rows[0]) if rows else ["observation_id","symbol","trading_date"] + (["field","reason","raw_value"] if name=="extension_exception_register.csv" else ["numeric_domain","geometry","historical_classification"])
+        fields=list(rows[0]) if rows else ["observation_id","symbol","trading_date"] + (["field","reason","raw_value","other_raw_value"] if name=="extension_exception_register.csv" else ["numeric_domain","geometry","historical_classification"])
         write(output/name,rows,fields)
     manifest=dict(input_sha256=hashes,extension_rows=len(ledger),original_rows=len(orig),affected_rows=len(cross),defect_occurrences=len(exceptions),admitted_records=0,production="HOLD",ai_buy="DISABLED",output_sha256={n:sha(output/n) for n in sorted(tables)})
     (output/"extension_manifest.json").write_text(json.dumps(manifest,sort_keys=True,indent=2)+"\n")
