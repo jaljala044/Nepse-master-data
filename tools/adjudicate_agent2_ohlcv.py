@@ -1,5 +1,6 @@
 """Compare pinned floorsheet sources and adjudicate price-range differences without admission."""
 import argparse
+from tools.agent2_price_methodology import classify, missing_contracts
 import csv
 import hashlib
 import io
@@ -83,7 +84,7 @@ def adjudicate(ohlcv,candidates,socrate,samir):
         filtered_match=bool(details) and all(d["quantity_ge_10_range_matches"] for d in details)
         fields=sorted({f for d in details for f,v in d["original"]["checks"].items() if v=="DIFFERENT"})
         source_matches=y is not None and all(x[f]==y[f] for f in ("volume","high","low","turnover"))
-        out.append(dict(symbol=s,security_id=k[1],trade_date=k[2],original_disposition=r["disposition"],discrepancy_class="+".join(fields) or "none",diagnostic="QUANTITY_GE_10_RANGE_MATCH" if filtered_match else "RESIDUAL_RANGE_MISMATCH",socrate=json.dumps(x,default=str,sort_keys=True),samir=json.dumps(y,default=str,sort_keys=True),samir_candidate_aggregate_match=str(source_matches).lower(),missing_samir_contracts=sum(socrate[t][0]==s for t in missing),extra_samir_contracts=sum(samir[t][0]==s for t in extra),conflicting_contracts=sum(socrate[t][0]==s or samir[t][0]==s for t in conflicts),layer_comparisons=json.dumps(details,sort_keys=True),source_independence="UNVERIFIED",session_validity="UNVERIFIED",session_completeness="UNVERIFIED",corporate_action_clearance="UNVERIFIED",open_close_authentication="UNVERIFIED_NO_CHRONOLOGY",action="HOLD",eligible="false"))
+        out.append(dict(symbol=s,security_id=k[1],trade_date=k[2],original_disposition=r["disposition"],discrepancy_class="+".join(fields) or "none",diagnostic="QUANTITY_GE_10_RANGE_MATCH" if filtered_match else "RESIDUAL_RANGE_MISMATCH",socrate=json.dumps(x,default=str,sort_keys=True),samir=json.dumps(y,default=str,sort_keys=True),samir_candidate_aggregate_match=str(source_matches).lower(),missing_samir_contracts=sum(socrate[t][0]==s for t in missing),extra_samir_contracts=sum(samir[t][0]==s for t in extra),conflicting_contracts=sum(socrate[t][0]==s or samir[t][0]==s for t in conflicts),layer_comparisons=json.dumps(details,sort_keys=True),source_independence="UNVERIFIED",session_validity="UNVERIFIED",session_completeness="UNVERIFIED",corporate_action_clearance="UNVERIFIED",methodology_classification=classify(k[2],None,filtered_match),open_close_authentication="UNVERIFIED_NO_CHRONOLOGY",action="HOLD",eligible="false"))
     if seen!=set(cm):
         raise ValueError("Missing OHLCV candidates")
     return out,dict(socrate_contracts=len(socrate),samir_contracts=len(samir),missing_samir=len(missing),extra_samir=len(extra),conflicting=len(conflicts),exact_contract_matches=len(socrate.keys()&samir.keys())-len(conflicts))
@@ -111,7 +112,13 @@ def run(artifact,socrate,samir,candidates,output):
         with (output/name).open("x",newline="",encoding="utf-8") as f:
             w=csv.DictWriter(f,fieldnames=list(data[0]),lineterminator="\n")
             w.writeheader();w.writerows(data)
-    manifest=dict(input_sha256={"artifact":ARCHIVE,"ohlcv":OHLCV,"socrate":SOCRATE,"samir":sha(sw),"candidate":CANDIDATES},contract_comparison=stats,diagnostic_counts=dict(Counter(r["diagnostic"] for r in mismatches)),candidate_aggregate_matches=sum(r["samir_candidate_aggregate_match"]=="true" for r in result),output_sha256={p.name:sha(p.read_bytes()) for p in sorted(output.iterdir())},admitted_records=0,production="HOLD",ai_buy="DISABLED")
+    missing=missing_contracts(a,b)
+    with (output/"missing_samir_contracts.csv").open("x",newline="",encoding="utf-8") as f:
+        w=csv.DictWriter(f,fieldnames=["contract_id","symbol","buyer","seller","quantity","rate","amount","action","eligible"],lineterminator="\n")
+        w.writeheader();w.writerows(missing)
+    totals={name:{"quantity":str(sum(v[3] for v in source.values())),"turnover":str(sum(v[5] for v in source.values())),"contracts":len(source)} for name,source in (("socrate",a),("samir",b))}
+    print(json.dumps({"missing_contracts":missing,"source_totals":totals},sort_keys=True))
+    manifest=dict(source_totals=totals,missing_quantity=str(sum(Decimal(r["quantity"]) for r in missing)),missing_turnover=str(sum(Decimal(r["amount"]) for r in missing)),input_sha256={"artifact":ARCHIVE,"ohlcv":OHLCV,"socrate":SOCRATE,"samir":sha(sw),"candidate":CANDIDATES},contract_comparison=stats,diagnostic_counts=dict(Counter(r["diagnostic"] for r in mismatches)),candidate_aggregate_matches=sum(r["samir_candidate_aggregate_match"]=="true" for r in result),output_sha256={p.name:sha(p.read_bytes()) for p in sorted(output.iterdir())},admitted_records=0,production="HOLD",ai_buy="DISABLED")
     (output/"manifest.json").write_text(json.dumps(manifest,sort_keys=True,indent=2)+"\n")
     print(json.dumps(manifest,sort_keys=True))
 

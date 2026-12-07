@@ -4,6 +4,8 @@ on:
     paths:
       - tools/adjudicate_agent2_ohlcv.py
       - test_agent2_ohlcv_adjudication.py
+      - tools/agent2_price_methodology.py
+      - test_agent2_price_methodology.py
       - .github/workflows/agent2-ohlcv-adjudication.yml
 permissions:
   contents: read
@@ -18,7 +20,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
-      - run: python3 -m unittest test_agent2_ohlcv_adjudication -v
+      - run: python3 -m unittest test_agent2_ohlcv_adjudication test_agent2_price_methodology -v
       - name: Retrieve pinned inputs
         env:
           GH_TOKEN: ${{ github.token }}
