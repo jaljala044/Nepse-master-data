@@ -11,6 +11,13 @@ from collections import Counter
 from pathlib import Path
 
 KEY_FIELDS = ("symbol", "security_id", "trade_date")
+SOURCE_PINS = {
+    "ledger": {"repo": "jaljala044/Nepse-master-data", "ref": "49b9e8bf41611386372569fa4f5df5d51050f506", "path": "evidence/canonical_record_certification_2026-12-05a.csv", "git_blob_sha1": "9797e7f643d1842ab626eaa0c0507c0a797fb94e"},
+    "turnover": {"repo": "jaljala044/Nepse-master-data", "ref": "49b9e8bf41611386372569fa4f5df5d51050f506", "path": "evidence/canonical_record_turnover_2026-12-05a.csv", "git_blob_sha1": "1b598151c07b1a2117024d6fb0f9241086792702"},
+    "overlay": {"repo": "jaljala044/Nepse-master-data", "ref": "d1872f44ce27cd59aab06208ed36cc98404882fe", "path": "evidence/a3_p0_turnover/turnover_evidence_overlay_2026-12-05a.csv", "git_blob_sha1": "24b3b2afb30fbee085eb2728f32b2c5b25684894"},
+    "blockers": {"repo": "jaljala044/Nepse-master-data", "ref": "60dd691b96fbac2fd9de5c7cb486e621977067b5", "path": "evidence/p0ca_ledger_ca_mapping_2026-12-06.csv", "git_blob_sha1": "bd3ae56b93f3644e4f6010cdf098519498434008"},
+}
+
 GATES = ("identity", "lifecycle", "session", "source_bytes", "source_provenance",
          "price_basis", "ca_clearance", "point_in_time", "admission_authority",
          "raw_price_eligible", "raw_price_authenticated", "adjusted_series_eligible")
@@ -57,6 +64,19 @@ def verify_pin(path: Path, expected: str) -> None:
     actual = sha256(path)
     if actual.lower() != expected.lower():
         raise ValueError(f"SHA-256 mismatch for {path}: expected {expected}, got {actual}")
+
+
+def git_blob_sha1(path: Path) -> str:
+    data = path.read_bytes()
+    header = f"blob {len(data)}\\0".encode("ascii")
+    return hashlib.sha1(header + data).hexdigest()
+
+
+def verify_source_blob(name: str, path: Path) -> None:
+    expected = SOURCE_PINS[name]["git_blob_sha1"]
+    actual = git_blob_sha1(path)
+    if actual != expected:
+        raise ValueError(f"Git blob SHA-1 mismatch for {name}: expected {expected}, got {actual}")
 
 
 def index_unique(rows: list[dict[str, str]], label: str) -> dict[tuple[str, str, str], dict[str, str]]:
@@ -246,6 +266,7 @@ def main() -> int:
     paths = {n: getattr(args, n) for n in ("ledger", "turnover", "overlay", "blockers")}
     for n, path in paths.items():
         verify_pin(path, getattr(args, f"{n}_sha256"))
+        verify_source_blob(n, path)
     ledger_rows = read_csv(args.ledger)
     if len(ledger_rows) != args.expected_ledger_rows:
         raise ValueError(f"ledger row count mismatch: expected {args.expected_ledger_rows}, got {len(ledger_rows)}")
@@ -261,6 +282,7 @@ def main() -> int:
         writer.writeheader()
         writer.writerows(rows)
     summary["input_sha256"] = {n: sha256(path) for n, path in paths.items()}
+    summary["input_provenance"] = SOURCE_PINS
     args.summary.parent.mkdir(parents=True, exist_ok=True)
     args.summary.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return 0
