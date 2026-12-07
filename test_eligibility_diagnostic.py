@@ -79,6 +79,12 @@ class EligibilityDiagnosticTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate turnover sidecar key"):
             diagnose(ledger(), side, [], gates())
 
+    def test_orphan_blocker_identity_rejected(self):
+        orphan = [{"symbol": "BBB", "security_id": "2", "trade_date": "2025-01-03",
+                   "gate": "PIT", "status": "BLOCKED", "blocker_code": "PIT_MISSING"}]
+        with self.assertRaisesRegex(ValueError, "keys absent from canonical ledger"):
+            diagnose(ledger(), [], [], orphan)
+
     def test_incomplete_record_identity_rejected(self):
         row = ledger()[0]
         row["security_id"] = ""
