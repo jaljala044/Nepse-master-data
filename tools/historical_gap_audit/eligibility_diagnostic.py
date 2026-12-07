@@ -150,6 +150,8 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
     ca_by_ledger_key: dict[tuple[str, str, str], dict[str, str]] = {}
     ca_unmatched = 0
     ca_ambiguous = 0
+    ca_unmatched_records = []
+    ca_ambiguous_records = []
     ca_rows = ca_evidence or []
     ca_seen = set()
     ca_verdict_counts = Counter()
@@ -169,8 +171,20 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
             ca_by_ledger_key[matches[0]] = ca
         elif not matches:
             ca_unmatched += 1
+            ca_unmatched_records.append({
+                "symbol": symbol, "event_date": event_date, "verdict": verdict,
+                "news_published_date": ca.get("news_published_date", ""),
+                "news_headline": ca.get("news_headline", ""),
+                "news_file": ca.get("news_file", ""),
+                "reason": "NO_EXACT_LEDGER_SYMBOL_DATE",
+            })
         else:
             ca_ambiguous += 1
+            ca_ambiguous_records.append({
+                "symbol": symbol, "event_date": event_date, "verdict": verdict,
+                "candidate_security_ids": sorted({match[1] for match in matches}),
+                "reason": "MULTIPLE_LEDGER_SECURITY_IDS_FOR_SYMBOL_DATE",
+            })
     orphan_blocker_keys = set(blocker_gates) - ledger_key_set
     if orphan_blocker_keys:
         raise ValueError(f"blocker register contains {len(orphan_blocker_keys)} keys absent from canonical ledger")
@@ -346,6 +360,8 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
         "ca_evidence_unmatched": ca_unmatched,
         "ca_evidence_ambiguous": ca_ambiguous,
         "ca_evidence_verdict_counts": dict(sorted(ca_verdict_counts.items())),
+        "ca_evidence_unmatched_records": ca_unmatched_records,
+        "ca_evidence_ambiguous_records": ca_ambiguous_records,
         "diagnostic_clear_candidates": sum(1 for r in output if r["eligibility_result"] == "DIAGNOSTIC_CLEAR_REQUIRES_INDEPENDENT_REVIEW"),
         "blocked_records": sum(1 for r in output if r["eligibility_result"] == "BLOCKED"),
         "admission_status_before_counts": dict(sorted(admission_before_counts.items())),
