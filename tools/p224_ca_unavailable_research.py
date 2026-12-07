@@ -95,7 +95,20 @@ def first_verified_open_after(book_close: str, calendar: dict[str, str]) -> str:
 def load_candidate_events():
     calendar = read_calendar()
     events = []
+    zeuton_actions = []
+    with (ROOT / "verified/corporate_actions/corporate_actions_zeuton.csv").open(
+        newline="", encoding="utf-8-sig"
+    ) as f:
+        for row in csv.DictReader(f):
+            if row.get("symbol") in {"BNHC", "DORDI", "LBBL"}:
+                zeuton_actions.append(row)
+    zeuton_keys = {
+        (r.get("symbol", ""), r.get("bs_year_label", ""), r.get("ratio", ""))
+        for r in zeuton_actions
+    }
     for row in CANDIDATE_BOOK_CLOSES:
+        if (row["symbol"], row["fiscal_year"], row["bonus_pct"]) not in zeuton_keys:
+            raise AssertionError(f"secondary candidate does not match pinned Zeuton row: {row}")
         event = dict(row)
         event["candidate_event_date"] = first_verified_open_after(row["book_close_date"], calendar)
         event["event_date_status"] = "CALENDAR_DERIVED_FROM_SECONDARY_BOOK_CLOSE"
@@ -119,7 +132,7 @@ def load_candidate_events():
                 "source_status": "VERIFIED_REGISTER_ROW",
                 "notes": row.get("notes", ""),
             })
-    return events
+    return events, zeuton_actions
 
 def build_register():
     with (EV / "p224_ca_attribution_register.csv").open(
@@ -127,7 +140,7 @@ def build_register():
     ) as f:
         source_rows = [r for r in csv.DictReader(f)
                        if r["verdict"] == "UNAVAILABLE_SOURCE_EVIDENCE"]
-    events = load_candidate_events()
+    events, zeuton_actions = load_candidate_events()
     out = []
     for row in source_rows:
         d = date.fromisoformat(row["date"])
@@ -165,10 +178,10 @@ def build_register():
             "primary_nepse_notice_authenticated": "false",
             "price_adjustment_allowed": "false", "admitted_records": "0",
         })
-    return out, events
+    return out, events, zeuton_actions
 
 def main():
-    rows, events = build_register()
+    rows, events, zeuton_actions = build_register()
     if len(rows) != 196:
         raise AssertionError(f"expected 196 unavailable rows, got {len(rows)}")
     from collections import Counter
@@ -190,6 +203,13 @@ def main():
         "candidate_match_status_counts": dict(sorted(counts.items())),
         "candidate_event_count": len(events),
         "secondary_LBBL_book_close_candidates": len(CANDIDATE_BOOK_CLOSES),
+        "zeuton_unverified_action_candidates_by_symbol": {
+            sym: sorted({
+                (r.get("event_type", ""), r.get("ratio", ""), r.get("bs_year_label", ""), r.get("detail_raw", ""))
+                for r in zeuton_actions if r.get("symbol") == sym
+            })
+            for sym in ("BNHC", "DORDI", "LBBL")
+        },
         "verified_corporate_action_register_events": sum(
             1 for e in events if e["source_status"] == "VERIFIED_REGISTER_ROW"
         ),
