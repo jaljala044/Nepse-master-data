@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""Build deterministic Agent 2 HOLD-only exception registers from pinned CI artifacts.
+
+Inputs are the immutable GitHub Actions artifacts identified below. The script
+validates ZIP and member hashes before selecting observations. It never promotes
+records, edits source data, or changes production/AI controls.
+"""
+from __future__ import annotations
+import csv, hashlib, io, json, os, urllib.request, zipfile
+from collections import Counter, defaultdict
+from pathlib import Path
+
+REPO = "jaljala044/Nepse-master-data"
+ORIGINAL_ARTIFACT_ID = 16026473973
+EXTENSION_ARTIFACT_ID = 16027706120
+ORIGINAL_ZIP_SHA256 = "2dace52126729886ef6640d833c71a2c6c41ae1fc4a80bd546f664c4cd257a9f"
+EXTENSION_ZIP_SHA256 = "c1a79e565edbd5bc2685b32825f38ea39220a940c786c3bce82a3dec0a3fa343"
+HEAD = "e83899aff014bbc4c4f3cd27e29367eafba54371"
+OUT = Path("evidence/agent2_recovery")
+
+def sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+def download_artifact(artifact_id: int, expected_sha: str) -> bytes:
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if not token:
+        raise RuntimeError("GH_TOKEN/GITHUB_TOKEN is required")
+    url = f"https://api.github.com/repos/{REPO}/actions/artifacts/{artifact_id}/zip"
+    req = urllib.request.Request(url, headers={
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "agent2-exception-register-builder",
+    })
+    with urllib.request.urlopen(req, timeout=90) as response:
+        data = response.read()
+    actual = sha(data)
+    if actual != expected_sha:
+        raise AssertionError(f"artifact {artifact_id} SHA256 mismatch: {actual}")
+    return data
+
+def verify_members(zf: zipfile.ZipFile, prefix: str = "") -> None:
+    sums = zf.read(prefix + "SHA256SUMS.txt").decode("utf-8")
+    for line in sums.splitlines():
+        if not line.strip():
+            continue
+        digest, name = line.split("  ", 1)
+        actual = sha(zf.read(prefix + name))
+        if actual != digest:
+            raise AssertionError(f"member hash mismatch: {prefix + name}: {actual}")
+
+def read_csv_bytes(data: bytes) -> tuple[list[str], list[dict[str, str]]]:
+    text = data.decode("utf-8")
+    reader = csv.DictReader(io.StringIO(text, newline=""))
+    rows = list(reader)
+    if not reader.fieldnames:
+        raise AssertionError("CSV header missing")
+    return list(reader.fieldnames), rows
+
+def write_csv(path: Path, fields: list[str], rows: list[dict[str, str]]) -> None:
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    original_zip = download_artifact(ORIGINAL_ARTIFACT_ID, ORIGINAL_ZIP_SHA256)
+    extension_zip = download_artifact(EXTENSION_ARTIFACT_ID, EXTENSION_ZIP_SHA256)
+    (OUT / f"original_recovery_artifact_{ORIGINAL_ARTIFACT_ID}.zip").write_bytes(original_zip)
+    (OUT / f"calendar_extension_artifact_{EXTENSION_ARTIFACT_ID}.zip").write_bytes(extension_zip)
+
+    with zipfile.ZipFile(io.BytesIO(original_zip)) as zf:
+        verify_members(zf)
+        recovery_manifest = json.loads(zf.read("recovery_manifest.json"))
+        identity_fields, research_rows = read_csv_bytes(zf.read("research_recovery_hold.csv"))
+    identity_rows = [r for r in research_rows if r["identity_review"] == "UNRESOLVED_OR_CONFLICT"]
+    if len(identity_rows) != 3623:
+        raise AssertionError(f"identity exceptions: expected 3623, got {len(identity_rows)}")
+    if any(r["action"] != "HOLD" or r["eligible"].lower() != "false" or
+           r["publication_authentication"] != "UNVERIFIED" for r in identity_rows):
+        raise AssertionError("identity exception control state changed")
+    write_csv(OUT / "identity_exception_register.csv", identity_fields, identity_rows)
+
+    with zipfile.ZipFile(io.BytesIO(extension_zip)) as zf:
+        verify_members(zf, "extension-run-a/")
+        extension_manifest = json.loads(zf.read("extension-run-a/extension_manifest.json"))
+        calendar_fields, calendar_rows = read_csv_bytes(
+            zf.read("extension-run-a/calendar_validation_register.csv"))
+    review_rows = []
+    for source in calendar_rows:
+        r = dict(source)
+        if r["agreement"] == "UNKNOWN":
+            r["review_class"] = "MISSING_CALENDAR_EVIDENCE"
+            r["review_reason"] = (
+                "calendar evidence missing; baseline evidence missing"
+                if not r["calendar_status"] and not r["baseline_status"]
+                else "calendar evidence missing; baseline evidence present"
+            )
+        elif r["calendar_status"] == "verified_exceptional_open":
+            r["review_class"] = "EXCEPTIONAL_OPEN_REVIEW"
+            r["review_reason"] = "exceptional-open observation requires calendar-owner confirmation"
+        else:
+            continue
+        r.update(action="HOLD", eligible="false", publication_authentication="UNVERIFIED")
+        review_rows.append(r)
+    review_fields = calendar_fields + [
+        "review_class", "review_reason", "action", "eligible", "publication_authentication"
+    ]
+    counts = Counter(r["review_class"] for r in review_rows)
+    if len(review_rows) != 320 or counts != {
+        "MISSING_CALENDAR_EVIDENCE": 258, "EXCEPTIONAL_OPEN_REVIEW": 62
+    }:
+        raise AssertionError(f"calendar review population mismatch: {len(review_rows)} {counts}")
+    unresolved_dates = sorted({
+        r["trading_date"] for r in review_rows
+        if r["review_class"] == "MISSING_CALENDAR_EVIDENCE"
+    })
+    if len(unresolved_dates) != 6:
+        raise AssertionError(f"expected six unresolved calendar dates, got {unresolved_dates}")
+    write_csv(OUT / "calendar_review_exception_register.csv", review_fields, review_rows)
+
+    identity_path = OUT / "identity_exception_register.csv"
+    calendar_path = OUT / "calendar_review_exception_register.csv"
+    manifest = {
+        "schema_version": 1,
+        "purpose": "Deterministic HOLD-only derived exception registers; no source row admission or repair.",
+        "producer": {
+            "repository": REPO, "head": HEAD,
+            "identity_method": "tools/historical_recovery_review.py",
+            "calendar_method": "tools/build_extension.py",
+        },
+        "source_artifacts": {
+            "original_recovery": {
+                "artifact_id": ORIGINAL_ARTIFACT_ID,
+                "sha256": ORIGINAL_ZIP_SHA256,
+                "workflow_run_id": 47742772804,
+            },
+            "calendar_extension": {
+                "artifact_id": EXTENSION_ARTIFACT_ID,
+                "sha256": EXTENSION_ZIP_SHA256,
+                "workflow_run_id": 47744304295,
+            },
+        },
+        "input_commits": {
+            "canonical_research_security_master_calendar": "49b9e8bf41611386372569fa4f5df5d51050f506",
+            "turnover_overlay": "d1872f44ce27cd59aab06208ed36cc98404882fe",
+        },
+        "input_sha256": {
+            "identity_recovery": recovery_manifest["input_sha256"],
+            "calendar_extension": extension_manifest["input_sha256"],
+        },
+        "methodology": {
+            "identity": {
+                "rule": "Use the pinned effective-dated security master. A candidate match requires one non-empty security_id valid for the observation trade_date; unresolved or conflicting identity rows are selected without rewriting the source observation.",
+                "source_filter": "research_recovery_hold.csv rows where identity_review == UNRESOLVED_OR_CONFLICT",
+                "source_file_sha256": sha(zf_read_member(original_zip, "research_recovery_hold.csv")),
+                "rows": len(identity_rows),
+            },
+            "calendar": {
+                "rule": "Use the pinned working calendar and independent PR469 baseline. The extension register classifies UNKNOWN where evidence is missing; this derived review selects all UNKNOWN observations plus all verified_exceptional_open observations for owner review.",
+                "source_file_sha256": sha(zf_read_member(extension_zip, "extension-run-a/calendar_validation_register.csv")),
+                "rows": len(review_rows),
+                "class_counts": dict(sorted(counts.items())),
+                "unresolved_dates": unresolved_dates,
+            },
+        },
+        "outputs": {
+            "identity_exception_register.csv": {"rows": len(identity_rows), "sha256": sha(identity_path.read_bytes())},
+            "calendar_review_exception_register.csv": {"rows": len(review_rows), "sha256": sha(calendar_path.read_bytes())},
+        },
+        "controls": {
+            "admitted_records": 0, "production": "HOLD", "ai_buy": "DISABLED",
+            "all_rows_action": "HOLD", "all_rows_eligible": False,
+            "publication_authentication": "UNVERIFIED", "additional_expenditure_usd": 0,
+        },
+    }
+    (OUT / "derived_exception_registers_manifest.json").write_text(
+        json.dumps(manifest, sort_keys=True, indent=2) + "\n", encoding="utf-8"
+    )
+    sums = []
+    for path in sorted(OUT.iterdir()):
+        if path.is_file():
+            sums.append(f"{sha(path.read_bytes())}  {path.name}")
+    (OUT / "SHA256SUMS.txt").write_text("\n".join(sums) + "\n", encoding="utf-8")
+    print(json.dumps({
+        "identity_rows": len(identity_rows),
+        "calendar_rows": len(review_rows),
+        "calendar_class_counts": dict(counts),
+        "unresolved_dates": unresolved_dates,
+        "manifest": manifest,
+    }, sort_keys=True, indent=2))
+
+def zf_read_member(zip_bytes: bytes, member: str) -> bytes:
+    with zipfile.ZipFile(io.BytesIO(zip_bytes)) as zf:
+        return zf.read(member)
+
+if __name__ == "__main__":
+    main()
