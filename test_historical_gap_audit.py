@@ -38,8 +38,6 @@ REGISTER_FILES = [
 
 def read(name):
     p = os.path.join(EVID, name)
-    if not os.path.exists(p):
-        return []
     with open(p, newline="") as f:
         return list(csv.DictReader(f))
 
@@ -64,9 +62,11 @@ class TestRegisterSchema(unittest.TestCase):
 
     def test_register_schema_columns(self):
         for name in REGISTER_FILES:
-            rows = read(name)
-            self.assertTrue(rows, name)
-            self.assertEqual(list(rows[0].keys()), SCHEMA, name)
+            with open(os.path.join(EVID, name), newline="", encoding="utf-8") as f:
+                reader = csv.DictReader(f)
+                self.assertEqual(reader.fieldnames, SCHEMA, name)
+                for row in reader:
+                    self.assertNotIn(None, row, name)
 
     def test_classification_vocabulary(self):
         valid = set(GAP_CLASSES) | {""}
@@ -145,6 +145,10 @@ class TestCalendarAndCoverage(unittest.TestCase):
 
 
 class TestInputIntegrity(unittest.TestCase):
+    def test_missing_register_is_not_empty_evidence(self):
+        with self.assertRaises(FileNotFoundError):
+            read("__nonexistent_register__.csv")
+
     def test_overlay_sha256_pin(self):
         p = INPUT_PINS["turnover_overlay"]["local"]
         h = hashlib.sha256(open(p, "rb").read()).hexdigest()
