@@ -43,16 +43,46 @@ def turnover_class(r):
         return "SOURCE_CONFLICT"
     try:
         value=Decimal(candidate)
-        detail=dict(piece.split("=",1) for piece in r["floorsheet_detail"].split(";") if "=" in piece)
+        pairs=[piece.split("=",1) for piece in r["floorsheet_detail"].split(";") if piece]
+        if any(len(p)!=2 for p in pairs):
+            return "AGREEMENT_DETAIL_UNVERIFIED"
+        labels=[p[0].strip() for p in pairs]
+        if len(labels)!=len(set(labels)):
+            raise ValueError("duplicate turnover detail labels")
+        detail={p[0].strip():p[1] for p in pairs}
+        if set(detail)!=set(sources):
+            return "AGREEMENT_DETAIL_UNVERIFIED"
         if not value.is_finite() or value<=0:
             raise ValueError("invalid turnover candidate")
         if not all(s in detail and Decimal(detail[s].strip())==value for s in sources):
             return "AGREEMENT_DETAIL_UNVERIFIED"
-    except (InvalidOperation, ValueError):
+    except InvalidOperation:
         return "AGREEMENT_DETAIL_UNVERIFIED"
     return "EXACT_AGREEMENT_REVIEW"
 
-def reconcile(original, extension, research, overlay, master, sidecar_sha, output):
+def numeric_equal(a,b):
+    try:
+        x,y=Decimal(a),Decimal(b)
+        if x.is_finite() and y.is_finite():
+            return x==y
+    except InvalidOperation:
+        pass
+    # Preserve invalid observations without treating them as validated numbers.
+    return a==b
+
+def reconcile(original, extension, research, overlay, master, sidecar, output, pins,
+              expected=(211311,159442,177974,18532)):
+    paths=dict(original=original,extension=extension,research=research,overlay=overlay,master=master,sidecar=sidecar)
+    if set(pins)!=set(paths):
+        raise ValueError("incomplete input pins")
+    data={k:bound(v,pins[k]) for k,v in paths.items()}
+    original,extension,research,overlay,master=(data[k] for k in ("original","extension","research","overlay","master"))
+    sidecar_sha=pins["sidecar"]
+    if (len(original),len(extension),len(research),len(research)-len(extension))!=expected:
+        raise ValueError("population mismatch")
+    if any(r["eligible"]!="BLOCKED" for r in original):
+        raise ValueError("original admission state changed")
+    sidecar_index=unique(data["sidecar"],symbol_key)
     old=unique(original,symbol_key)
     old_canonical=unique(original,canonical_key)
     ext=unique(extension,symbol_key)
@@ -73,7 +103,7 @@ def reconcile(original, extension, research, overlay, master, sidecar_sha, outpu
         if r["population"]!=expected_population: raise ValueError("population/key mismatch")
         if key in ext:
             for field in ("open","high","low","close","volume"):
-                if r[field]!=ext[key][field]: raise ValueError("extension value mismatch: "+str(key))
+                if not numeric_equal(r[field],ext[key][field]): raise ValueError("extension value mismatch: "+str(key))
         stats[cohort]+=1
         stats["identity_"+identity]+=1
         stats["original_symbol_overlap"]+=int(key in old)
@@ -89,13 +119,21 @@ def reconcile(original, extension, research, overlay, master, sidecar_sha, outpu
         else:
             cls="PRESENT_"+r["corroboration"]
         stats["turnover_"+cls]+=1
-        turnover.append(dict(r,review_class=cls,raw_source_authentication="UNVERIFIED",action="HOLD",eligible="false"))
+        turnover.append(dict(r,review_class=cls,source_lineage_independence="UNVERIFIED",raw_source_authentication="UNVERIFIED",action="HOLD",eligible="false"))
     output=Path(output); output.mkdir(exist_ok=False)
     for name,records in (("research_recovery_hold.csv",recovery),("turnover_review_hold.csv",turnover)):
         with (output/name).open("x",newline="",encoding="utf-8") as f:
             w=csv.DictWriter(f,fieldnames=list(records[0]),lineterminator="\n")
             w.writeheader();w.writerows(records)
-    result=dict(stats,admitted_records=0,production="HOLD",ai_buy="DISABLED")
+    result=dict(stats,admitted_records=0,production="HOLD",ai_buy="DISABLED",input_sha256=pins)
     result["output_sha256"]={p.name:sha(p) for p in sorted(output.iterdir())}
     (output/"recovery_manifest.json").write_text(json.dumps(result,sort_keys=True,indent=2)+"\n")
     return result
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    for name in ("original","extension","research","overlay","master","sidecar","output","pins"):
+        parser.add_argument("--"+name,required=True,type=Path)
+    args=vars(parser.parse_args())
+    args["pins"]=json.loads(args["pins"].read_text())
+    print(json.dumps(reconcile(**args),sort_keys=True))
