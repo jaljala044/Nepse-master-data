@@ -6,6 +6,8 @@ import argparse
 import csv
 import hashlib
 import json
+import os
+import tempfile
 from datetime import date
 from decimal import Decimal, InvalidOperation
 from collections import Counter
@@ -419,6 +421,56 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
     return output, summary
 
 
+
+def validate_report_targets(input_paths: dict[str, Path], output: Path, summary: Path) -> Path:
+    """Reject report destinations that alias evidence inputs or one another."""
+    ca_report = summary.parent / "ca_event_reconciliation.csv"
+    targets = {"output": output, "summary": summary, "ca_report": ca_report}
+    resolved = {}
+    for name, path in targets.items():
+        resolved[name] = path.resolve(strict=False)
+    if len(set(resolved.values())) != len(resolved):
+        raise ValueError("report output paths must be distinct")
+    for target_name, target in targets.items():
+        for input_name, source in input_paths.items():
+            if target.resolve(strict=False) == source.resolve(strict=False):
+                raise ValueError(f"{target_name} report path aliases {input_name} input")
+            if target.exists() and source.exists():
+                try:
+                    if os.path.samefile(target, source):
+                        raise ValueError(f"{target_name} report path aliases {input_name} input")
+                except OSError:
+                    pass
+    return ca_report
+
+
+def _write_csv_temp(target: Path, rows: list[dict], fieldnames: list[str],
+                    extrasaction: str = "raise") -> Path:
+    with tempfile.NamedTemporaryFile(
+        mode="w", newline="", encoding="utf-8", dir=target.parent,
+        prefix=f".{target.name}.", suffix=".tmp", delete=False,
+    ) as handle:
+        temp_path = Path(handle.name)
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction=extrasaction)
+        writer.writeheader()
+        writer.writerows(rows)
+        handle.flush()
+        os.fsync(handle.fileno())
+    return temp_path
+
+
+def _write_text_temp(target: Path, content: str) -> Path:
+    with tempfile.NamedTemporaryFile(
+        mode="w", encoding="utf-8", dir=target.parent,
+        prefix=f".{target.name}.", suffix=".tmp", delete=False,
+    ) as handle:
+        temp_path = Path(handle.name)
+        handle.write(content)
+        handle.flush()
+        os.fsync(handle.fileno())
+    return temp_path
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("ledger", "turnover", "overlay", "blockers", "ca_evidence"):
@@ -430,6 +482,7 @@ def main() -> int:
     p.add_argument("--summary", required=True, type=Path)
     args = p.parse_args()
     paths = {n: getattr(args, n) for n in ("ledger", "turnover", "overlay", "blockers", "ca_evidence")}
+    ca_report = validate_report_targets(paths, args.output, args.summary)
     for n, path in paths.items():
         verify_pin(path, getattr(args, f"{n}_sha256"))
         verify_source_blob(n, path)
@@ -440,15 +493,14 @@ def main() -> int:
                              read_csv(args.overlay), normalize_blockers(read_csv(args.blockers)),
                              ca_evidence=read_csv(args.ca_evidence),
                              sidecar_sha256=sha256(args.turnover))
+
+    # Create both destination directories before any report is opened.
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    with args.output.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]) if rows else [
-            "ledger_row_ordinal", "ledger_row_sha256", *KEY_FIELDS, "turnover_overlap",
-            "external_blockers", "blocker_count", "blockers", "recovery_cohort",
-            "diagnostic_only", "admission_status_before", "admission_status_after"])
-        writer.writeheader()
-        writer.writerows(rows)
-    ca_report = args.summary.parent / "ca_event_reconciliation.csv"
+    args.summary.parent.mkdir(parents=True, exist_ok=True)
+    csv_fields = list(rows[0]) if rows else [
+        "ledger_row_ordinal", "ledger_row_sha256", *KEY_FIELDS, "turnover_overlap",
+        "external_blockers", "blocker_count", "blockers", "recovery_cohort",
+        "diagnostic_only", "admission_status_before", "admission_status_after"]
     ca_fields = [
         "symbol", "event_date", "verdict", "match_status", "matched_security_id",
         "candidate_security_ids", "nearest_prior_trade_date", "nearest_next_trade_date",
@@ -456,15 +508,40 @@ def main() -> int:
         "days_offset", "news_headline", "bonus_pct_extracted", "right_ratio_extracted",
         "book_close_dates", "news_file",
     ]
-    with ca_report.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=ca_fields, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(summary["ca_evidence_reconciliation_records"])
-    summary["ca_event_reconciliation_csv"] = str(ca_report.name)
+    summary["ca_event_reconciliation_csv"] = ca_report.name
     summary["input_sha256"] = {n: sha256(path) for n, path in paths.items()}
     summary["input_provenance"] = SOURCE_PINS
-    args.summary.parent.mkdir(parents=True, exist_ok=True)
-    args.summary.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+    temporary = []
+    try:
+        output_tmp = _write_csv_temp(args.output, rows, csv_fields)
+        temporary.append((output_tmp, args.output))
+        ca_tmp = _write_csv_temp(ca_report, summary["ca_evidence_reconciliation_records"],
+                                 ca_fields, extrasaction="ignore")
+        temporary.append((ca_tmp, ca_report))
+        summary["output_sha256"] = {
+            "record_level_csv": sha256(output_tmp),
+            "ca_event_reconciliation_csv": sha256(ca_tmp),
+        }
+        run_material = json.dumps({
+            "input_sha256": summary["input_sha256"],
+            "output_sha256": summary["output_sha256"],
+        }, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        summary["diagnostic_run_id"] = hashlib.sha256(run_material).hexdigest()
+        summary_tmp = _write_text_temp(args.summary,
+                                       json.dumps(summary, indent=2, sort_keys=True) + "\\n")
+        temporary.append((summary_tmp, args.summary))
+
+        # Publish the manifest last. Its hashes identify the exact CSV pair;
+        # a crash during publication cannot make an old manifest validate new files.
+        for temp_path, target_path in temporary:
+            os.replace(temp_path, target_path)
+    finally:
+        for temp_path, _ in temporary:
+            try:
+                temp_path.unlink(missing_ok=True)
+            except OSError:
+                pass
     return 0
 
 
