@@ -129,6 +129,7 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
     output = []
     cohort_counts = Counter()
     overlap_counts = Counter()
+    admission_before_counts = Counter()
     for ordinal, row in enumerate(ledger, start=1):
         k = key(row)
         reasons = set()
@@ -199,6 +200,8 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
         else:
             cohort = "MULTIPLE_OR_OTHER_BLOCKERS"
         cohort_counts[cohort] += 1
+        admission_before = row.get("eligible", "")
+        admission_before_counts[admission_before] += 1
         output.append({
             "ledger_row_ordinal": ordinal,
             "ledger_row_sha256": hashlib.sha256(
@@ -211,8 +214,8 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
             "blockers": "|".join(sorted(reasons)),
             "recovery_cohort": cohort,
             "diagnostic_only": "true",
-            "admission_status_before": row.get("eligible", ""),
-            "admission_status_after": row.get("eligible", ""),
+            "admission_status_before": admission_before,
+            "admission_status_after": admission_before,
         })
     summary = {
         "ledger_rows": len(ledger),
@@ -220,6 +223,8 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
         "turnover_sidecar_keys_outside_ledger": len(set(sidecar) - ledger_key_set),
         "turnover_overlay_keys_outside_ledger": len(set(overlay_idx) - ledger_key_set),
         "cohort_counts": dict(sorted(cohort_counts.items())),
+        "admission_status_before_counts": dict(sorted(admission_before_counts.items())),
+        "admission_status_after_counts": dict(sorted(admission_before_counts.items())),
         "turnover_overlap_counts": dict(sorted(overlap_counts.items())),
         "admission_status_mutated": False,
         "admitted_records": 0,
