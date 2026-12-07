@@ -31,7 +31,7 @@ def trade_date(row):
     return value
 
 def calendar_state(a, b):
-    if len(a)>1 or len(b)>1 or (a and b and a!=b):
+    if len(set(a))>1 or len(set(b))>1 or (a and b and set(a)!=set(b)):
         return "CONFLICTING"
     if not a or not b:
         return "UNKNOWN"
@@ -78,9 +78,10 @@ def write(path, rows, fields):
         w.writerows(rows)
 
 def build(extension, original, master, calendar, baseline, provenance, output, pins,
-          expected=159442, original_expected=211311):
+          expected=159442, original_expected=211311, supporting=None):
     inputs = dict(extension=extension, original=original, master=master, calendar=calendar,
                   baseline=baseline, provenance=provenance)
+    inputs.update(supporting or {})
     hashes = {k:sha(v) for k,v in inputs.items()}
     if hashes != pins:
         raise ValueError("input SHA256 mismatch or missing pin")
@@ -111,6 +112,7 @@ def build(extension, original, master, calendar, baseline, provenance, output, p
     oldsym=Counter((r["symbol"],key(r)[1]) for r in orig)
     ledger=[]; exceptions=[]; cross=[]; ids=[]; calendars=[]; overlaps=[]; auth=[]
     keys=Counter()
+    symbol_keys=Counter((r["symbol"],trade_date(r)) for r in ext)
     for i,r in enumerate(ext,1):
         symbol=r["symbol"]; day=trade_date(r)
         date.fromisoformat(day)
@@ -123,15 +125,15 @@ def build(extension, original, master, calendar, baseline, provenance, output, p
         ds=defects(r)
         for field,reason in ds:
             exceptions.append(dict(base,field=field,reason=reason,raw_value=r.get(field.split(":")[0],""),other_raw_value=r.get(field.split(":")[-1],"") if ":" in field else ""))
-        numeric=any(reason!="GEOMETRY" for _,reason in ds)
+        numeric=any(reason not in {"GEOMETRY","ZERO_VOLUME"} and field!="volume" for field,reason in ds)
         geometry=any(reason=="GEOMETRY" for _,reason in ds)
         if ds:
-            cross.append(dict(base,numeric_domain=str(numeric).lower(),geometry=str(geometry).lower(),historical_classification="UNAVAILABLE"))
+            cross.append(dict(base,numeric_domain=str(numeric).lower(),geometry=str(geometry).lower(),volume_issue=str(any(field=="volume" for field,_ in ds)).lower(),historical_classification="UNAVAILABLE"))
         ids.append(dict(base,security_id=sid,identity_status=status,candidate_ids=";".join(sorted(sidset)),lifecycle=";".join(sorted({m.get("lifecycle_class","") for m in candidates})),suspension_status="UNVERIFIED"))
         a,b=sorted(c1[day]),sorted(c2[day])
         calendars.append(dict(base,calendar_status=";".join(a),baseline_status=";".join(b),agreement=calendar_state(a,b)))
         if sid: keys[(sid,day)]+=1
-        overlaps.append(dict(base,security_id=sid,original_canonical_matches=str(old[(sid,day)]) if sid else "",original_symbol_matches=oldsym[(symbol,day)]))
+        overlaps.append(dict(base,security_id=sid,original_canonical_matches=str(old[(sid,day)]) if sid else "",original_symbol_matches=oldsym[(symbol,day)],extension_symbol_matches=symbol_keys[(symbol,day)]))
         auth.append(dict(base,declared_raw_sha256=prov[symbol]["sha256"],raw_source_status="RAW_SOURCE_UNAVAILABLE",publication_authentication="UNVERIFIED",published_at=""))
         ledger.append(dict(base,security_id=sid,identity_status=status,raw_row_json=json.dumps(r,sort_keys=True,ensure_ascii=False,separators=(",",":")),action="HOLD",eligible="false",raw_source_status="RAW_SOURCE_UNAVAILABLE",publication_authentication="UNVERIFIED"))
     for r in overlaps:
@@ -146,7 +148,7 @@ def build(extension, original, master, calendar, baseline, provenance, output, p
         "canonical_overlap_register.csv":overlaps,
         "original_source_authentication_register.csv":auth}
     for name,rows in tables.items():
-        fields=list(rows[0]) if rows else ["observation_id","symbol","trading_date"] + (["field","reason","raw_value","other_raw_value"] if name=="extension_exception_register.csv" else ["numeric_domain","geometry","historical_classification"])
+        fields=list(rows[0]) if rows else ["observation_id","symbol","trading_date"] + (["field","reason","raw_value","other_raw_value"] if name=="extension_exception_register.csv" else ["numeric_domain","geometry","volume_issue","historical_classification"])
         write(output/name,rows,fields)
     manifest=dict(input_sha256=hashes,extension_rows=len(ledger),original_rows=len(orig),affected_rows=len(cross),defect_occurrences=len(exceptions),admitted_records=0,production="HOLD",ai_buy="DISABLED",output_sha256={n:sha(output/n) for n in sorted(tables)})
     (output/"extension_manifest.json").write_text(json.dumps(manifest,sort_keys=True,indent=2)+"\n")
@@ -157,6 +159,9 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     for k in ("extension","original","master","calendar","baseline","provenance","output","pins"):
         p.add_argument("--"+k,required=True)
+    for k in ("identity_acceptance","calendar_certification","calendar_summary"):
+        p.add_argument("--"+k,required=True)
     a=vars(p.parse_args())
+    a["supporting"]={k:a.pop(k) for k in ("identity_acceptance","calendar_certification","calendar_summary")}
     a["pins"]=json.loads(Path(a["pins"]).read_text())
     print(json.dumps(build(**a),sort_keys=True))
