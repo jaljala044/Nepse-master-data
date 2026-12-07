@@ -43,6 +43,15 @@ jobs:
           sparse-checkout: |
             evidence/p0ca_ledger_ca_mapping_2026-12-06.csv
           sparse-checkout-cone-mode: false
+      - name: Checkout pinned P275 official CA reconciliation
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: e9938f9a7d8de1edc79fcadd891466ac9aedc7a3
+          path: .hga-p275-ca
+          persist-credentials: false
+          sparse-checkout: |
+            evidence/p275_ca_official_news_reconciliation_2026-12-01.csv
+          sparse-checkout-cone-mode: false
       - name: Verify physical producer evidence
         shell: bash
         run: |
@@ -64,7 +73,9 @@ jobs:
           turnover=.hga-canonical/evidence/canonical_record_turnover_2026-12-05a.csv
           overlay=.hga-producer/evidence/a3_p0_turnover/turnover_evidence_overlay_2026-12-05a.csv
           blockers=.hga-ca/evidence/p0ca_ledger_ca_mapping_2026-12-06.csv
+          ca_evidence=.hga-p275-ca/evidence/p275_ca_official_news_reconciliation_2026-12-01.csv
           blockers_sha256="$(sha256sum "$blockers" | awk '{print $1}')"
+          ca_evidence_sha256="$(sha256sum "$ca_evidence" | awk '{print $1}')"
           mkdir -p /tmp/historical-eligibility
           python tools/historical_gap_audit/eligibility_diagnostic.py \
             --ledger "$ledger" \
@@ -75,6 +86,8 @@ jobs:
             --overlay-sha256 4c5e84ecf74d097a578f6a1bd2c54c66a1f5eb6e39b7324db486395202809b9a \
             --blockers "$blockers" \
             --blockers-sha256 "$blockers_sha256" \
+            --ca-evidence "$ca_evidence" \
+            --ca-evidence-sha256 "$ca_evidence_sha256" \
             --output /tmp/historical-eligibility/record_level_diagnostic.csv \
             --summary /tmp/historical-eligibility/summary.json
           cat /tmp/historical-eligibility/summary.json | tee -a "$GITHUB_STEP_SUMMARY"
