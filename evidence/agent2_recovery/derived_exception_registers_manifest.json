@@ -1,4 +1,17 @@
 {
+  "calendar_date_investigations": {
+    "admitted_records": 0,
+    "promotion_status": "HOLD_NOT_PROMOTED",
+    "provisional_outcomes": {
+      "2015-02-19": "CLOSED_CONFIRMED_BY_EXCHANGE_SPECIFIC_REPORT",
+      "2015-12-04": "FRIDAY_ODD_LOT_ONLY_SCHEDULE",
+      "2015-12-25": "CHRISTMAS_PUBLIC_HOLIDAY_LIKELY_CLOSED",
+      "2016-09-04": "OPEN_PROVISIONAL",
+      "2019-03-09": "WEEKLY_CLOSED_SATURDAY",
+      "2021-03-08": "UNRESOLVED_WOMENS_DAY_HOLIDAY_EXCHANGE_STATUS_UNCONFIRMED"
+    },
+    "rows": 6
+  },
   "controls": {
     "additional_expenditure_usd": 0,
     "admitted_records": 0,
@@ -59,6 +72,10 @@
     }
   },
   "outputs": {
+    "calendar_date_investigation_register.csv": {
+      "rows": 6,
+      "sha256": "38a6bc41b3163c302ecb6d13e0d2d399089d5057e7b5807e3f69a36e420c4a2d"
+    },
     "calendar_review_exception_register.csv": {
       "rows": 320,
       "sha256": "530b3a0415eb2262a46ba8af548c4a4956079fbe2780cfe732b033adb1c029b2"
