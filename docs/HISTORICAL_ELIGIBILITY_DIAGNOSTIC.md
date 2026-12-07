@@ -1,6 +1,6 @@
 # Read-only historical eligibility diagnostic
 
-This tool creates a record-level *diagnostic* from the canonical certification ledger, turnover sidecar, turnover overlay, and a normalized external blocker register. It does not repair data, change an eligibility field, write to the source files, or admit records.
+This tool creates a record-level *diagnostic* from the canonical certification ledger, turnover sidecar, turnover overlay, the pinned P0-CA per-ledger mapping, and P275 corporate-action review evidence. It does not repair data, change an eligibility field, write to the source files, or admit records.
 
 ## Required inputs
 
@@ -9,7 +9,7 @@ All five inputs are mandatory and must be SHA-256 pinned on the command line:
 - `--ledger`: exact canonical certification CSV with `symbol,security_id,trade_date` identity and the existing gate columns.
 - `--turnover`: canonical turnover sidecar keyed by the same three identity fields.
 - `--overlay`: turnover evidence overlay keyed by the same identity fields; each matched row's `sidecar_sha256` must equal the actual SHA-256 of the supplied sidecar.
-- `--blockers`: either a normalized gate register (`symbol,security_id,trade_date,gate,status,blocker_code`) or the existing P0-CA per-ledger mapping (`symbol,security_id,trade_date,ca_clearance,point_in_time,adjusted_series_eligible`). The mapping is at `evidence/p0ca_ledger_ca_mapping_2026-12-06.csv`, commit `60dd691b96fbac2fd9de5c7cb486e621977067b5` (PR #101). It contains 211,311 rows and preserves `UNVERIFIED` statuses for CA, PIT and adjusted series; `NO_DETECTED_CA_EVENT_IN_WINDOW` is not clearance. Its raw-file SHA-256 is computed from the pinned checkout and validated with the immutable Git blob pin.
+- `--blockers`: the existing P0-CA per-ledger mapping (`symbol,security_id,trade_date,ca_clearance,point_in_time,adjusted_series_eligible`) at `evidence/p0ca_ledger_ca_mapping_2026-12-06.csv`, commit `60dd691b96fbac2fd9de5c7cb486e621977067b5` (PR #101). The CLI accepts only this pinned Git blob. A normalized gate register (`symbol,security_id,trade_date,gate,status,blocker_code`) is not accepted through `--blockers`; `normalize_blockers()` accepts it only when called directly. The mapping contains 211,311 rows and preserves `UNVERIFIED` statuses for CA, PIT and adjusted series; `NO_DETECTED_CA_EVENT_IN_WINDOW` is not clearance. Its raw-file SHA-256 is computed from the pinned checkout and validated with the immutable Git blob pin.
 - `--ca-evidence`: P275 official NEPSE company-news reconciliation (`symbol,event_date,verdict,...`) at `evidence/p275_ca_official_news_reconciliation_2026-12-01.csv`, commit `e9938f9a7d8de1edc79fcadd891466ac9aedc7a3`. It joins exact `symbol + event_date` to ledger `symbol + trade_date`; ambiguous and unmatched events are counted, never forced to a security. This is review evidence only and does not clear CA or authorize adjustment factors. Its raw SHA-256 is computed from the pinned checkout and validated with the immutable Git blob pin. Missing gate coverage is a blocker, never a pass.
 
 External blocker statuses `PASS`, `VERIFIED`, and the narrowly allowed `NOT_APPLICABLE` are non-blocking. Any other status is retained as a blocker. The diagnostic does not infer a pass from absent rows.
@@ -52,6 +52,8 @@ The P0-CA mapping reports CA, PIT and adjusted-series eligibility as UNVERIFIED 
 - Every blocker combination and recovery cohort is preserved.
 - Every P275 event is preserved in a separate `ca_event_reconciliation.csv`; unmatched events are classified without fuzzy joins or inferred ex-dates.
 - Before/after admission values are identical; summary states `admission_status_mutated=false`, `admitted_records=0`, `production=HOLD`, and `ai_buy=DISABLED`.
+- Report destinations are rejected if they resolve to an input or alias one through an existing hard link; all three report paths must be distinct.
+- CSV reports are staged to same-directory temporary files and atomically replaced; the JSON summary is published last and carries a deterministic run ID plus SHA-256 digests for both CSVs, allowing reviewers to detect an interrupted/mixed report set.
 - A clean diagnostic row is only an independent-review candidate, not an approval or admission.
 
 ## Validation
