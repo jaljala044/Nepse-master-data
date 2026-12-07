@@ -30,31 +30,31 @@ def canonical_key(r):
 
 def turnover_class(r):
     sources=[s for s in r["floorsheet_sources"].split(";") if s]
-    if len(sources)!=len(set(sources)):
-        raise ValueError("duplicate source labels")
-    candidate=r["floorsheet_candidate"].strip()
-    if not sources:
-        if candidate: raise ValueError("candidate without source")
-        return "UNCOVERED"
-    if len(sources)==1:
-        if candidate: raise ValueError("single-source candidate")
-        return "SINGLE_SOURCE_RESTRICTED"
-    if not candidate:
-        return "SOURCE_CONFLICT"
+    if len(sources)!=len(set(sources)) or not set(sources)<={"kaggle","hf","chukul"}:
+        raise ValueError("invalid source labels")
+    pairs=[piece.split("=",1) for piece in r["floorsheet_detail"].split(";") if piece]
+    if any(len(p)!=2 for p in pairs):
+        return "AGREEMENT_DETAIL_UNVERIFIED"
+    labels=[p[0].strip() for p in pairs]
+    if len(labels)!=len(set(labels)):
+        raise ValueError("duplicate turnover detail labels")
+    if set(labels)!=set(sources):
+        return "AGREEMENT_DETAIL_UNVERIFIED"
     try:
+        values=[Decimal(p[1]) for p in pairs]
+        if any(not v.is_finite() or v<0 for v in values):
+            return "AGREEMENT_DETAIL_UNVERIFIED"
+        candidate=r["floorsheet_candidate"].strip()
+        if not sources:
+            if candidate: raise ValueError("candidate without source")
+            return "UNCOVERED"
+        if len(sources)==1:
+            if candidate: raise ValueError("single-source candidate")
+            return "SINGLE_SOURCE_RESTRICTED"
+        if not candidate:
+            return "SOURCE_CONFLICT" if len(set(values))>1 else "AGREEMENT_DETAIL_UNVERIFIED"
         value=Decimal(candidate)
-        pairs=[piece.split("=",1) for piece in r["floorsheet_detail"].split(";") if piece]
-        if any(len(p)!=2 for p in pairs):
-            return "AGREEMENT_DETAIL_UNVERIFIED"
-        labels=[p[0].strip() for p in pairs]
-        if len(labels)!=len(set(labels)):
-            raise ValueError("duplicate turnover detail labels")
-        detail={p[0].strip():p[1] for p in pairs}
-        if set(detail)!=set(sources):
-            return "AGREEMENT_DETAIL_UNVERIFIED"
-        if not value.is_finite() or value<=0:
-            raise ValueError("invalid turnover candidate")
-        if not all(s in detail and Decimal(detail[s].strip())==value for s in sources):
+        if not value.is_finite() or value<0 or any(v!=value for v in values):
             return "AGREEMENT_DETAIL_UNVERIFIED"
     except InvalidOperation:
         return "AGREEMENT_DETAIL_UNVERIFIED"
@@ -85,6 +85,8 @@ def reconcile(original, extension, research, overlay, master, sidecar, output, p
     sidecar_index=unique(data["sidecar"],symbol_key)
     old=unique(original,symbol_key)
     old_canonical=unique(original,canonical_key)
+    if set(sidecar_index)!={k for k,r in old.items() if r["turnover_evidence"]=="SOURCE_TURNOVER_PRESENT_NOT_CARRIED"}:
+        raise ValueError("sidecar key coverage mismatch")
     ext=unique(extension,symbol_key)
     dedup=unique(research,symbol_key)
     ov=unique(overlay,symbol_key)
@@ -115,9 +117,14 @@ def reconcile(original, extension, research, overlay, master, sidecar, output, p
         if r["security_id"]!=base["security_id"] or r["sidecar_sha256"]!=sidecar_sha or r["ledger_turnover_evidence"]!=base["turnover_evidence"]:
             raise ValueError("overlay binding mismatch: "+str(key))
         if base["turnover_evidence"]=="SOURCE_TURNOVER_MISSING":
+            if r["turnover_status"]!="MISSING" or r["turnover_value"]:
+                raise ValueError("missing turnover was populated")
             cls=turnover_class(r)
         else:
-            cls="PRESENT_"+r["corroboration"]
+            s=sidecar_index[key]
+            if s["security_id"]!=base["security_id"] or not numeric_equal(s["turnover"],r["turnover_value"]) or not Decimal(s["turnover"]).is_finite():
+                raise ValueError("sidecar value mismatch")
+            cls="PRESENT_"+r["turnover_status"]
         stats["turnover_"+cls]+=1
         turnover.append(dict(r,review_class=cls,source_lineage_independence="UNVERIFIED",raw_source_authentication="UNVERIFIED",action="HOLD",eligible="false"))
     output=Path(output); output.mkdir(exist_ok=False)
@@ -128,6 +135,9 @@ def reconcile(original, extension, research, overlay, master, sidecar, output, p
     result=dict(stats,admitted_records=0,production="HOLD",ai_buy="DISABLED",input_sha256=pins)
     result["output_sha256"]={p.name:sha(p) for p in sorted(output.iterdir())}
     (output/"recovery_manifest.json").write_text(json.dumps(result,sort_keys=True,indent=2)+"\n")
+    (output/"SHA256SUMS.txt").write_text("".join(f"{sha(p)}  {p.name}\n" for p in sorted(output.iterdir())))
+    for k,v in paths.items():
+        if sha(v)!=pins[k]: raise ValueError("input changed during build")
     return result
 
 if __name__=="__main__":
