@@ -1,0 +1,59 @@
+name: Agent 2 historical recovery qualification
+on:
+  pull_request:
+    paths:
+      - tools/historical_recovery_review.py
+      - test_historical_recovery_review.py
+      - .github/workflows/agent2-recovery.yml
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: python3 -m unittest test_historical_recovery_review -v
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 49b9e8bf41611386372569fa4f5df5d51050f506
+          path: pinned-input
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d1872f44ce27cd59aab06208ed36cc98404882fe
+          path: turnover-input
+          persist-credentials: false
+      - name: Physical recovery verification
+        run: |
+          python3 - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          from tools.historical_recovery_review import reconcile
+          from tools.build_extension import sha
+          p=Path("pinned-input/evidence")
+          paths=dict(original=p/"canonical_record_certification_2026-12-05a.csv",extension=p/"agent6_nonuniverse_price_histories_2026-12-03.csv",research=p/"agent8_deduplicated_research_history_2026-12-04.csv",master=p/"g12_effective_dated_security_master_2026-12-04.csv",sidecar=p/"canonical_record_turnover_2026-12-05a.csv",overlay=Path("turnover-input/evidence/a3_p0_turnover/turnover_evidence_overlay_2026-12-05a.csv"))
+          receipt=json.loads(Path("evidence/agent2_extension_execution_receipt_0ea19bcc.json").read_text())
+          pins={k:receipt["manifest"]["input_sha256"][k] for k in ("original","extension","master")}
+          pins.update(overlay="4c5e84ecf74d097a578f6a1bd2c54c66a1f5eb6e39b7324db486395202809b9a",sidecar="ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1")
+          for k,root,blob in (("research","pinned-input","1a79cdc736dd7aaea8026d663b8f19857eb51f15"),("overlay","turnover-input","24b3b2afb30fbee085eb2728f32b2c5b25684894")):
+              assert subprocess.check_output(["git","-C",root,"hash-object",str(paths[k].resolve())],text=True).strip()==blob
+          pins["research"]=sha(paths["research"])
+          print("INPUTS",json.dumps(pins,sort_keys=True),flush=True)
+          a=reconcile(**paths,pins=pins,output="recovery-a")
+          b=reconcile(**paths,pins=pins,output="recovery-b")
+          assert a==b
+          assert Path("recovery-a/SHA256SUMS.txt").read_bytes()==Path("recovery-b/SHA256SUMS.txt").read_bytes()
+          print("RECOVERY",json.dumps(a,sort_keys=True),flush=True)
+          for key,value in {"EXISTING_EXTENSION":159442,"RESIDUAL_RESEARCH":18532,"turnover_EXACT_AGREEMENT_REVIEW":34362,"turnover_SINGLE_SOURCE_RESTRICTED":88560,"turnover_SOURCE_CONFLICT":1712,"turnover_UNCOVERED":3143,"turnover_PRESENT_ROUNDING_VARIANCE":8,"turnover_PRESENT_FLOORSHEET_CONFLICT":2,"admitted_records":0}.items():
+              assert a.get(key)==value,(key,a.get(key),value)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: agent2-recovery-${{ github.event.pull_request.head.sha }}
+          path: recovery-a/
+          retention-days: 1
+          if-no-files-found: error
