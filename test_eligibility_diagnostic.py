@@ -184,6 +184,16 @@ class EligibilityDiagnosticTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "aliases ledger input"):
                 validate_report_targets({"ledger": source}, source, root / "reports" / "summary.json")
 
+    def test_report_targets_reject_symlink_alias(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "ledger.csv"
+            alias = root / "alias.csv"
+            source.write_text("evidence")
+            alias.symlink_to(source)
+            with self.assertRaisesRegex(ValueError, "aliases ledger input"):
+                validate_report_targets({"ledger": source}, alias, root / "reports" / "summary.json")
+
     def test_report_targets_reject_hard_link_alias(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
