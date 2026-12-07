@@ -1,0 +1,19 @@
+name: Agent 2 turnover regression
+on:
+  pull_request:
+    paths:
+      - tools/reconcile_agent2_turnover.py
+      - test_agent2_turnover.py
+      - .github/workflows/agent2-turnover.yml
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: python3 -m unittest test_agent2_turnover -v
