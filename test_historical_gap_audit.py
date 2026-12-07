@@ -168,5 +168,77 @@ class TestInputIntegrity(unittest.TestCase):
         self.assertEqual(d["expenditure_usd"], 0)
 
 
+class TestSuccessorPhysicalEvidence(unittest.TestCase):
+    def test_original_manifest_checksums(self):
+        from pathlib import Path
+        from tools.historical_gap_audit.hga_lib import sha256_file
+        root = Path(EVID).resolve()
+        entries = (root / "SHA256SUMS.txt").read_text().splitlines()
+        self.assertEqual(len(entries), 27)
+        seen = set()
+        for entry in entries:
+            digest, name = entry.split(maxsplit=1)
+            target = (root / name).resolve()
+            self.assertEqual(target.parent, root)
+            self.assertNotIn(target, seen)
+            seen.add(target)
+            self.assertEqual(sha256_file(target), digest, name)
+
+    def test_inventory_data_rows(self):
+        with open(os.path.join(EVID, "historical_source_inventory.csv"),
+                  newline="", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            self.assertTrue(reader.fieldnames)
+            self.assertEqual(sum(1 for _ in reader), 245254)
+
+    def test_date_reconciliation_matches_original_registers(self):
+        from pathlib import Path
+        root = Path(EVID)
+        successor = root.parent / "historical_gap_audit_correction_2026-12-07"
+        with (successor / "date_reconciliation.json").open() as f:
+            corrected = json.load(f)
+        with (root / "ohlcv_turnover_audit_summary.json").open() as f:
+            original = json.load(f)
+        with (root / "supplementary_audit_summary.json").open() as f:
+            supplementary = json.load(f)
+        rows = read("historical_coverage_by_date.csv")
+        dates = {r["trading_date"] for r in rows}
+        self.assertEqual(len(dates), len(rows))
+        self.assertEqual(len(dates), 2719)
+        missing = {r["trading_date"] for r in rows
+                   if r["canonical_ohlcv_present"] == "False"}
+        self.assertEqual(len(missing), 159)
+        self.assertEqual(missing, set(original["open_sessions_missing_canonical_ohlcv"]))
+        self.assertEqual(missing, set(corrected["missing_canonical_dates"]))
+        index = {r["trading_date"] for r in rows
+                 if r["market_index_present"] == "False"}
+        self.assertEqual(len(index), 2524)
+        self.assertEqual(index, set(corrected["missing_index_dates"]))
+        restricted = set(supplementary["restricted_dates_excluded_from_broker_market"])
+        self.assertEqual(len(index & restricted), 12)
+        self.assertEqual(len(index - restricted), 2512)
+
+    def test_date_set_serialization_is_deterministic(self):
+        import tempfile
+        import subprocess
+        from pathlib import Path
+        script = ("from tools.historical_gap_audit.hga_lib import write_json; "
+                  "import sys; write_json(sys.argv[1], "
+                  "{'dates': {'2026-11-27', '2015-01-01', '2024-03-10'}})")
+        with tempfile.TemporaryDirectory() as tmp:
+            outputs = []
+            for seed in ("1", "73", "902"):
+                path = Path(tmp) / (seed + ".json")
+                subprocess.run([sys.executable, "-c", script, str(path)],
+                               env={**os.environ, "PYTHONHASHSEED": seed},
+                               cwd=os.path.dirname(os.path.abspath(__file__)),
+                               check=True)
+                outputs.append(path.read_bytes())
+            self.assertEqual(outputs[0], outputs[1])
+            self.assertEqual(outputs[1], outputs[2])
+            self.assertEqual(json.loads(outputs[0])["dates"],
+                             ["2015-01-01", "2024-03-10", "2026-11-27"])
+
+
 if __name__ == "__main__":
     unittest.main()
