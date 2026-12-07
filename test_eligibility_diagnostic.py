@@ -120,7 +120,7 @@ class EligibilityDiagnosticTests(unittest.TestCase):
             path = Path(tmp) / "input.csv"
             data = b"header\\nvalue\\n"
             path.write_bytes(data)
-            expected = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\\0" + data).hexdigest()
+            expected = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
             self.assertEqual(git_blob_sha1(path), expected)
 
     def test_duplicate_ledger_identity_rejected(self):
