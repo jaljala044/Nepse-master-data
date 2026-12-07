@@ -6,6 +6,7 @@ import argparse
 import csv
 import hashlib
 import json
+from datetime import date
 from decimal import Decimal, InvalidOperation
 from collections import Counter
 from pathlib import Path
@@ -145,13 +146,17 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
 
     ledger_key_set = set(ledger_keys)
     ledger_by_symbol_date: dict[tuple[str, str], list[tuple[str, str, str]]] = {}
+    ledger_by_symbol: dict[str, list[tuple[str, str, str]]] = {}
     for ledger_key in ledger_keys:
         ledger_by_symbol_date.setdefault((ledger_key[0], ledger_key[2]), []).append(ledger_key)
+        ledger_by_symbol.setdefault(ledger_key[0], []).append(ledger_key)
     ca_by_ledger_key: dict[tuple[str, str, str], dict[str, str]] = {}
     ca_unmatched = 0
     ca_ambiguous = 0
     ca_unmatched_records = []
     ca_ambiguous_records = []
+    ca_reconciliation_records = []
+    ca_match_status_counts = Counter()
     ca_rows = ca_evidence or []
     ca_seen = set()
     ca_verdict_counts = Counter()
@@ -167,24 +172,61 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
         matches = ledger_by_symbol_date.get(ca_key, [])
         verdict = (ca.get("verdict") or "").strip().upper()
         ca_verdict_counts[verdict or "MISSING_VERDICT"] += 1
+        base = {
+            "symbol": symbol, "event_date": event_date, "verdict": verdict,
+            "news_published_date": ca.get("news_published_date", ""),
+            "days_offset": ca.get("days_offset", ""),
+            "news_headline": ca.get("news_headline", ""),
+            "bonus_pct_extracted": ca.get("bonus_pct_extracted", ""),
+            "right_ratio_extracted": ca.get("right_ratio_extracted", ""),
+            "book_close_dates": ca.get("book_close_dates", ""),
+            "news_file": ca.get("news_file", ""),
+        }
         if len(matches) == 1:
             ca_by_ledger_key[matches[0]] = ca
+            status = "EXACT_SYMBOL_DATE_MATCH"
+            reconciliation = {**base, "match_status": status,
+                              "matched_security_id": matches[0][1],
+                              "candidate_security_ids": matches[0][1],
+                              "nearest_prior_trade_date": event_date,
+                              "nearest_next_trade_date": event_date,
+                              "prior_calendar_days": 0, "next_calendar_days": 0}
         elif not matches:
             ca_unmatched += 1
-            ca_unmatched_records.append({
-                "symbol": symbol, "event_date": event_date, "verdict": verdict,
-                "news_published_date": ca.get("news_published_date", ""),
-                "news_headline": ca.get("news_headline", ""),
-                "news_file": ca.get("news_file", ""),
-                "reason": "NO_EXACT_LEDGER_SYMBOL_DATE",
-            })
+            symbol_matches = ledger_by_symbol.get(symbol, [])
+            security_ids = sorted({match[1] for match in symbol_matches})
+            try:
+                event_day = date.fromisoformat(event_date)
+                prior_dates = sorted({match[2] for match in symbol_matches if match[2] < event_date})
+                next_dates = sorted({match[2] for match in symbol_matches if match[2] > event_date})
+                prior_date = prior_dates[-1] if prior_dates else ""
+                next_date = next_dates[0] if next_dates else ""
+                prior_days = (event_day - date.fromisoformat(prior_date)).days if prior_date else None
+                next_days = (date.fromisoformat(next_date) - event_day).days if next_date else None
+            except ValueError:
+                prior_date = next_date = ""
+                prior_days = next_days = None
+            status = "SYMBOL_FOUND_DATE_NOT_IN_LEDGER" if symbol_matches else "SYMBOL_NOT_IN_LEDGER"
+            reconciliation = {**base, "match_status": status,
+                              "matched_security_id": "",
+                              "candidate_security_ids": "|".join(security_ids),
+                              "nearest_prior_trade_date": prior_date,
+                              "nearest_next_trade_date": next_date,
+                              "prior_calendar_days": prior_days,
+                              "next_calendar_days": next_days}
+            ca_unmatched_records.append(reconciliation)
         else:
             ca_ambiguous += 1
-            ca_ambiguous_records.append({
-                "symbol": symbol, "event_date": event_date, "verdict": verdict,
-                "candidate_security_ids": sorted({match[1] for match in matches}),
-                "reason": "MULTIPLE_LEDGER_SECURITY_IDS_FOR_SYMBOL_DATE",
-            })
+            status = "MULTIPLE_LEDGER_SECURITY_IDS_FOR_SYMBOL_DATE"
+            reconciliation = {**base, "match_status": status,
+                              "matched_security_id": "",
+                              "candidate_security_ids": "|".join(sorted({match[1] for match in matches})),
+                              "nearest_prior_trade_date": event_date,
+                              "nearest_next_trade_date": event_date,
+                              "prior_calendar_days": 0, "next_calendar_days": 0}
+            ca_ambiguous_records.append(reconciliation)
+        ca_match_status_counts[status] += 1
+        ca_reconciliation_records.append(reconciliation)
     orphan_blocker_keys = set(blocker_gates) - ledger_key_set
     if orphan_blocker_keys:
         raise ValueError(f"blocker register contains {len(orphan_blocker_keys)} keys absent from canonical ledger")
@@ -360,6 +402,8 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
         "ca_evidence_unmatched": ca_unmatched,
         "ca_evidence_ambiguous": ca_ambiguous,
         "ca_evidence_verdict_counts": dict(sorted(ca_verdict_counts.items())),
+        "ca_evidence_match_status_counts": dict(sorted(ca_match_status_counts.items())),
+        "ca_evidence_reconciliation_records": ca_reconciliation_records,
         "ca_evidence_unmatched_records": ca_unmatched_records,
         "ca_evidence_ambiguous_records": ca_ambiguous_records,
         "diagnostic_clear_candidates": sum(1 for r in output if r["eligibility_result"] == "DIAGNOSTIC_CLEAR_REQUIRES_INDEPENDENT_REVIEW"),
@@ -404,6 +448,19 @@ def main() -> int:
             "diagnostic_only", "admission_status_before", "admission_status_after"])
         writer.writeheader()
         writer.writerows(rows)
+    ca_report = args.summary.parent / "ca_event_reconciliation.csv"
+    ca_fields = [
+        "symbol", "event_date", "verdict", "match_status", "matched_security_id",
+        "candidate_security_ids", "nearest_prior_trade_date", "nearest_next_trade_date",
+        "prior_calendar_days", "next_calendar_days", "news_published_date",
+        "days_offset", "news_headline", "bonus_pct_extracted", "right_ratio_extracted",
+        "book_close_dates", "news_file",
+    ]
+    with ca_report.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=ca_fields, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(summary["ca_evidence_reconciliation_records"])
+    summary["ca_event_reconciliation_csv"] = str(ca_report.name)
     summary["input_sha256"] = {n: sha256(path) for n, path in paths.items()}
     summary["input_provenance"] = SOURCE_PINS
     args.summary.parent.mkdir(parents=True, exist_ok=True)
