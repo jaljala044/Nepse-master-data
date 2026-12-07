@@ -69,20 +69,28 @@ def index_unique(rows: list[dict[str, str]], label: str) -> dict[tuple[str, str,
 
 
 def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
-             overlay: list[dict[str, str]], blockers: list[dict[str, str]]) -> tuple[list[dict], dict]:
+             overlay: list[dict[str, str]], blockers: list[dict[str, str]],
+             sidecar_sha256: str | None = None) -> tuple[list[dict], dict]:
     ledger_keys = [key(r) for r in ledger]
     if len(set(ledger_keys)) != len(ledger_keys):
         raise ValueError("duplicate canonical ledger identity; refusing ambiguous row binding")
     sidecar = index_unique(turnover, "turnover sidecar")
     overlay_idx = index_unique(overlay, "turnover overlay")
     blocker_map: dict[tuple[str, str, str], set[str]] = {}
+    blocker_gates: dict[tuple[str, str, str], set[str]] = {}
+    required_external_gates = {"CORPORATE_ACTION", "PIT", "ADJUSTED_SERIES"}
     for b in blockers:
         k = key(b)
         gate = (b.get("gate") or "").strip().upper()
         code = (b.get("blocker_code") or "").strip()
         if gate not in {"CORPORATE_ACTION", "PIT", "ADJUSTED_SERIES", "PROVENANCE", "IDENTITY", "LIFECYCLE", "SESSION"} or not code:
             raise ValueError(f"invalid blocker row for {k!r}: {b!r}")
-        blocker_map.setdefault(k, set()).add(f"{gate}:{code}")
+        blocker_gates.setdefault(k, set()).add(gate)
+        status = (b.get("status") or "").strip().upper()
+        if status not in {"PASS", "VERIFIED", "NOT_APPLICABLE"}:
+            blocker_map.setdefault(k, set()).add(f"{gate}:{code}")
+        elif status == "NOT_APPLICABLE" and gate not in {"CORPORATE_ACTION", "ADJUSTED_SERIES"}:
+            blocker_map.setdefault(k, set()).add(f"{gate}:UNSUPPORTED_NOT_APPLICABLE")
 
     output = []
     cohort_counts = Counter()
@@ -116,9 +124,19 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
         if turnover_status not in {"VERIFIED", "CORROBORATED", "AVAILABLE"}:
             reasons.add(f"TURNOVER:{turnover_status}")
 
-        external = blocker_map.get(k, set())
-        if not external:
-            overlap_counts["no_external_blocker_row"] += 1
+        external = set(blocker_map.get(k, set()))
+        missing_gates = required_external_gates - blocker_gates.get(k, set())
+        external.update(f"{gate}:REGISTER_ROW_MISSING" for gate in missing_gates)
+        reasons.update(external)
+        if missing_gates:
+            overlap_counts["missing_external_gate_rows"] += len(missing_gates)
+        else:
+            overlap_counts["complete_external_gate_coverage"] += 1
+        if o and sidecar_sha256:
+            declared = (o.get("sidecar_sha256") or "").strip().lower()
+            if declared != sidecar_sha256.lower():
+                reasons.add("TURNOVER:SIDECAR_HASH_MISMATCH")
+                turnover_status = "SIDECAR_HASH_MISMATCH"
         # A record is only a diagnostic pass candidate, never an admission.
         if not reasons:
             cohort = "ALL_DIAGNOSTIC_GATES_CLEAR_REQUIRES_INDEPENDENT_REVIEW"
@@ -175,7 +193,8 @@ def main() -> int:
     for n, path in paths.items():
         verify_pin(path, getattr(args, f"{n}_sha256"))
     rows, summary = diagnose(read_csv(args.ledger), read_csv(args.turnover),
-                             read_csv(args.overlay), read_csv(args.blockers))
+                             read_csv(args.overlay), read_csv(args.blockers),
+                             sidecar_sha256=sha256(args.turnover))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]) if rows else [
