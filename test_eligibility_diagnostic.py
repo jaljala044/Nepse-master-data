@@ -24,6 +24,32 @@ def gates():
 
 
 class EligibilityDiagnosticTests(unittest.TestCase):
+    def test_p275_official_ca_evidence_maps_to_exact_ledger_date_without_clearance(self):
+        ca = [{"symbol": "AAA", "event_date": "2025-01-02",
+               "verdict": "OFFICIAL_NEWS_CORROBORATED", "news_published_date": "2024-12-20",
+               "days_offset": "13", "news_headline": "Book close notice",
+               "bonus_pct_extracted": "10", "right_ratio_extracted": "",
+               "book_close_dates": "2025-01-02", "news_file": "official.pdf"}]
+        rows, summary = diagnose(ledger(), [], [], gates(), ca_evidence=ca)
+        self.assertEqual(rows[0]["ca_evidence_verdict"], "OFFICIAL_NEWS_CORROBORATED")
+        self.assertEqual(rows[0]["ca_news_published_date"], "2024-12-20")
+        self.assertIn("CA_EVIDENCE:OFFICIAL_NEWS_CORROBORATED_REVIEW_ONLY", rows[0]["blockers"])
+        self.assertIn("CA_CLEARANCE:UNVERIFIED", rows[0]["blockers"])
+        self.assertEqual(summary["ca_evidence_matched_to_unique_ledger_rows"], 1)
+
+    def test_unmatched_ca_event_does_not_clear_or_attach_to_wrong_security(self):
+        ca = [{"symbol": "ZZZ", "event_date": "2025-01-02",
+               "verdict": "OFFICIAL_NEWS_CORROBORATED"}]
+        rows, summary = diagnose(ledger(), [], [], gates(), ca_evidence=ca)
+        self.assertEqual(rows[0]["ca_evidence_verdict"], "")
+        self.assertEqual(summary["ca_evidence_unmatched"], 1)
+
+    def test_duplicate_ca_symbol_date_rejected(self):
+        ca = [{"symbol": "AAA", "event_date": "2025-01-02", "verdict": "OFFICIAL_NEWS_CORROBORATED"},
+              {"symbol": "AAA", "event_date": "2025-01-02", "verdict": "OFFICIAL_NEWS_CORROBORATED"}]
+        with self.assertRaisesRegex(ValueError, "duplicate CA evidence symbol/date"):
+            diagnose(ledger(), [], [], gates(), ca_evidence=ca)
+
     def test_existing_p0ca_mapping_is_accepted_as_gate_register(self):
         source = [{"symbol": "AAA", "security_id": "1", "trade_date": "2025-01-02",
                    "ca_clearance": "UNVERIFIED", "point_in_time": "UNVERIFIED",
