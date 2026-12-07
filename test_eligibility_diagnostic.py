@@ -2,8 +2,10 @@ import hashlib
 import os
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
-from tools.historical_gap_audit.eligibility_diagnostic import (diagnose, normalize_blockers, git_blob_sha1, validate_report_targets)
+from tools.historical_gap_audit import eligibility_diagnostic as diagnostic
+from tools.historical_gap_audit.eligibility_diagnostic import (diagnose, normalize_blockers, git_blob_sha1, git_blob_sha1_bytes, load_verified_input, validate_report_targets, _write_csv_temp, _write_text_temp)
 
 
 def ledger():
@@ -234,6 +236,47 @@ class EligibilityDiagnosticTests(unittest.TestCase):
                 {"ledger": source}, root / "reports" / "records.csv",
                 root / "reports" / "summary.json")
             self.assertEqual(ca_report, root / "reports" / "ca_event_reconciliation.csv")
+
+    def test_verified_input_parses_the_same_bytes_that_were_hashed(self):
+        data = b"symbol,security_id,trade_date\\nAAA,1,2025-01-02\\n"
+        digest = hashlib.sha256(data).hexdigest()
+        blob = git_blob_sha1_bytes(data)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "input.csv"
+            path.write_bytes(data)
+            with patch.dict(diagnostic.SOURCE_PINS, {"ledger": {"git_blob_sha1": blob}}):
+                with patch.object(Path, "read_bytes", autospec=True, return_value=data) as read_bytes:
+                    rows, actual_digest = load_verified_input("ledger", path, digest)
+            self.assertEqual(read_bytes.call_count, 1)
+        self.assertEqual(actual_digest, digest)
+        self.assertEqual(rows, [{"symbol": "AAA", "security_id": "1", "trade_date": "2025-01-02"}])
+
+    def test_verified_input_rejects_modified_snapshot(self):
+        data = b"symbol,security_id,trade_date\\nAAA,1,2025-01-02\\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "input.csv"
+            path.write_bytes(data)
+            with patch.dict(diagnostic.SOURCE_PINS, {"ledger": {"git_blob_sha1": git_blob_sha1_bytes(data)}}):
+                with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+                    load_verified_input("ledger", path, "0" * 64)
+
+    def test_csv_temp_is_removed_when_fsync_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "records.csv"
+            with patch.object(diagnostic.os, "fsync", side_effect=OSError("disk sync failed")):
+                with self.assertRaisesRegex(OSError, "disk sync failed"):
+                    _write_csv_temp(target, [{"a": "1"}], ["a"])
+            self.assertEqual(list(root.iterdir()), [])
+
+    def test_text_temp_is_removed_when_fsync_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "summary.json"
+            with patch.object(diagnostic.os, "fsync", side_effect=OSError("disk sync failed")):
+                with self.assertRaisesRegex(OSError, "disk sync failed"):
+                    _write_text_temp(target, "{}")
+            self.assertEqual(list(root.iterdir()), [])
 
     def test_git_blob_sha1_uses_git_object_header(self):
         with tempfile.TemporaryDirectory() as tmp:
