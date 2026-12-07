@@ -431,6 +431,16 @@ def validate_report_targets(input_paths: dict[str, Path], output: Path, summary:
         resolved[name] = path.resolve(strict=False)
     if len(set(resolved.values())) != len(resolved):
         raise ValueError("report output paths must be distinct")
+    target_items = list(targets.items())
+    for index, (left_name, left_path) in enumerate(target_items):
+        for right_name, right_path in target_items[index + 1:]:
+            if left_path.exists() and right_path.exists():
+                try:
+                    if os.path.samefile(left_path, right_path):
+                        raise ValueError(
+                            f"{left_name} and {right_name} report paths alias the same file")
+                except OSError:
+                    pass
     for target_name, target in targets.items():
         for input_name, source in input_paths.items():
             if target.resolve(strict=False) == source.resolve(strict=False):
