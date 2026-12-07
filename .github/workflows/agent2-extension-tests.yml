@@ -10,9 +10,53 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - run: python3 -m unittest test_build_extension -v
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 49b9e8bf41611386372569fa4f5df5d51050f506
+          path: pinned-input
+          persist-credentials: false
+      - name: Verify pinned blobs and execute twice
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,subprocess
+          from pathlib import Path
+          from tools.build_extension import build
+          mapping={
+            "extension":("evidence/agent6_nonuniverse_price_histories_2026-12-03.csv","698cfcace0d926177ff098ee47e17b61106ccd48"),
+            "original":("evidence/canonical_record_certification_2026-12-05a.csv","9797e7f643d1842ab626eaa0c0507c0a797fb94e"),
+            "calendar":("calendar/trading_calendar.csv","6919a67fa33856f4687720f655cb4b0a03bfdb00"),
+            "baseline":("evidence/pr469_baseline/nepse_session_calendar.csv","89dc58a204f637951a805870aaa4e3f3cc6b23e0"),
+            "master":("evidence/g12_effective_dated_security_master_2026-12-04.csv","483cafd626927d1f89b5514180244e9088ab0418"),
+            "identity_acceptance":("evidence/g11_g15_security_master_acceptance_2026-12-04.json","096877bc43263c7347f367f8fee47f753e19bd6f"),
+            "calendar_certification":("evidence/p322_calendar_certification_2026-12-02.json","1ddd530d26c8513cacdf568ecef30debb496d8b8"),
+            "calendar_summary":("evidence/p215_verified_trading_calendar_summary.json","0cb9e8d52910102fffeb329416b5c60cefd7dbd3"),
+            "provenance":("evidence/agent6_nonuniverse_history_provenance_2026-12-03.json","d65c5ebba50fcc4928bd4177a6aabe9c80cc6628")}
+          paths={}; pins={}
+          for key,(name,blob) in mapping.items():
+              raw=subprocess.check_output(["git","-C","pinned-input","cat-file","blob",blob])
+              assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==blob
+              assert subprocess.check_output(["git","-C","pinned-input","rev-parse","HEAD:"+name],text=True).strip()==blob
+              path=Path("pinned-input")/name
+              assert path.read_bytes()==raw
+              paths[key]=path
+              pins[key]=hashlib.sha256(raw).hexdigest()
+          assert paths["extension"].stat().st_size==7724498
+          assert paths["original"].stat().st_size==37756231
+          assert pins["extension"]=="168fd7661e35becf193eedfde895eecfd015a104129634292dcde47f5f5f7fa8"
+          print("Verified input SHA256:",json.dumps(pins,sort_keys=True),flush=True)
+          supporting={k:paths.pop(k) for k in ("identity_acceptance","calendar_certification","calendar_summary")}
+          a=build(**paths,supporting=supporting,pins=pins,output="extension-run-a")
+          b=build(**paths,supporting=supporting,pins=pins,output="extension-run-b")
+          assert a==b
+          assert Path("extension-run-a/SHA256SUMS.txt").read_bytes()==Path("extension-run-b/SHA256SUMS.txt").read_bytes()
+          assert hashlib.sha256(paths["original"].read_bytes()).hexdigest()==pins["original"]
+          print(json.dumps(a,sort_keys=True))
+          PY
