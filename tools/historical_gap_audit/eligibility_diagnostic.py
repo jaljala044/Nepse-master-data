@@ -121,6 +121,11 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
         elif status == "NOT_APPLICABLE" and gate not in {"CORPORATE_ACTION", "ADJUSTED_SERIES"}:
             blocker_map.setdefault(k, set()).add(f"{gate}:UNSUPPORTED_NOT_APPLICABLE")
 
+    ledger_key_set = set(ledger_keys)
+    orphan_blocker_keys = set(blocker_gates) - ledger_key_set
+    if orphan_blocker_keys:
+        raise ValueError(f"blocker register contains {len(orphan_blocker_keys)} keys absent from canonical ledger")
+
     output = []
     cohort_counts = Counter()
     overlap_counts = Counter()
@@ -212,6 +217,8 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
     summary = {
         "ledger_rows": len(ledger),
         "unique_ledger_keys": len(set(ledger_keys)),
+        "turnover_sidecar_keys_outside_ledger": len(set(sidecar) - ledger_key_set),
+        "turnover_overlay_keys_outside_ledger": len(set(overlay_idx) - ledger_key_set),
         "cohort_counts": dict(sorted(cohort_counts.items())),
         "turnover_overlap_counts": dict(sorted(overlap_counts.items())),
         "admission_status_mutated": False,
@@ -227,13 +234,17 @@ def main() -> int:
     for name in ("ledger", "turnover", "overlay", "blockers"):
         p.add_argument(f"--{name}", required=True, type=Path)
         p.add_argument(f"--{name}-sha256", required=True)
+    p.add_argument("--expected-ledger-rows", type=int, default=211311)
     p.add_argument("--output", required=True, type=Path)
     p.add_argument("--summary", required=True, type=Path)
     args = p.parse_args()
     paths = {n: getattr(args, n) for n in ("ledger", "turnover", "overlay", "blockers")}
     for n, path in paths.items():
         verify_pin(path, getattr(args, f"{n}_sha256"))
-    rows, summary = diagnose(read_csv(args.ledger), read_csv(args.turnover),
+    ledger_rows = read_csv(args.ledger)
+    if len(ledger_rows) != args.expected_ledger_rows:
+        raise ValueError(f"ledger row count mismatch: expected {args.expected_ledger_rows}, got {len(ledger_rows)}")
+    rows, summary = diagnose(ledger_rows, read_csv(args.turnover),
                              read_csv(args.overlay), normalize_blockers(read_csv(args.blockers)),
                              sidecar_sha256=sha256(args.turnover))
     args.output.parent.mkdir(parents=True, exist_ok=True)
