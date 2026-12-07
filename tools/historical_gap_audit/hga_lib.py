@@ -9,17 +9,21 @@ import os
 import subprocess
 from collections import Counter, defaultdict
 
-NEPSE = "/Volumes/Untitled 2/NEPSE"
-RAW_DATA = "/Volumes/Untitled 2/NEPSE RAW DATA"
-MD_REPO = os.path.join(NEPSE, "Nepse-master-data")
-AUDIT_WT = os.path.join(NEPSE, "md-devin-audit-wt")
-A3_WT = os.path.join(NEPSE, "md-a3-turnover-wt")
-INPUTS = os.path.join(NEPSE, "Temp", "devin_audit_inputs")
-GEN = os.path.join(NEPSE, "release-assets", "generations", "rel-2026-12-05a")
-GEN_06C = os.path.join(NEPSE, "release-assets", "generations", "rel-2026-12-06c-turnover-evidence")
-INVENTORY_SQLITE = os.path.join(NEPSE, "storage-audit", "inventory.sqlite")
-STORAGE_AUDIT = os.path.join(NEPSE, "storage-audit")
-OUT = os.path.join(AUDIT_WT, "evidence", "historical_gap_audit_2026-12-07")
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+def configured_path(name, default):
+    return os.path.abspath(os.path.expanduser(os.environ.get(name, default)))
+
+NEPSE = configured_path("HGA_WORKSPACE", os.path.dirname(REPO_ROOT))
+RAW_DATA = configured_path("HGA_RAW_DATA", os.path.join(NEPSE, "NEPSE RAW DATA"))
+MD_REPO = configured_path("HGA_MASTER_REPO", REPO_ROOT)
+AUDIT_WT = configured_path("HGA_AUDIT_WORKTREE", REPO_ROOT)
+A3_WT = configured_path("HGA_TURNOVER_WORKTREE", os.path.join(NEPSE, "md-a3-turnover-wt"))
+INPUTS = configured_path("HGA_INPUTS", os.path.join(NEPSE, "Temp", "devin_audit_inputs"))
+GEN = configured_path("HGA_GENERATION", os.path.join(NEPSE, "release-assets", "generations", "rel-2026-12-05a"))
+GEN_06C = configured_path("HGA_GENERATION_06C", os.path.join(NEPSE, "release-assets", "generations", "rel-2026-12-06c-turnover-evidence"))
+STORAGE_AUDIT = configured_path("HGA_STORAGE_AUDIT", os.path.join(NEPSE, "storage-audit"))
+INVENTORY_SQLITE = configured_path("HGA_INVENTORY_SQLITE", os.path.join(STORAGE_AUDIT, "inventory.sqlite"))
+OUT = configured_path("HGA_OUTPUT", os.path.join(AUDIT_WT, "evidence", "historical_gap_audit_2026-12-07"))
 
 AUDIT_START = "2015-01-01"
 TODAY = "2026-12-07"
@@ -77,6 +81,9 @@ INPUT_PINS = {
     },
 }
 
+for name, pin in INPUT_PINS.items():
+    pin["local"] = configured_path("HGA_INPUT_" + name.upper(), pin["local"])
+
 GAP_CLASSES = [
     "MISSING_ALL_ACCESSIBLE_SOURCES",
     "AVAILABLE_NOT_IMPORTED",
@@ -112,10 +119,16 @@ def write_csv(path, fieldnames, rows):
             w.writerow(r)
 
 
+def json_default(value):
+    if isinstance(value, (set, frozenset)):
+        return sorted(value)
+    return str(value)
+
+
 def write_json(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
-        json.dump(obj, f, indent=1, sort_keys=True, default=str)
+        json.dump(obj, f, indent=1, sort_keys=True, default=json_default)
         f.write("\n")
 
 
