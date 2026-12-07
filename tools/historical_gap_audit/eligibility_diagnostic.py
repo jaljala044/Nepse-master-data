@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""Read-only, hash-bound eligibility diagnostics. Never changes admission state."""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+from collections import Counter
+from pathlib import Path
+
+KEY_FIELDS = ("symbol", "security_id", "trade_date")
+GATES = ("identity", "lifecycle", "session", "source_bytes", "source_provenance",
+         "price_basis", "ca_clearance", "point_in_time", "admission_authority",
+         "raw_price_eligible", "raw_price_authenticated", "adjusted_series_eligible")
+PASS = {
+    "identity": {"VERIFIED"},
+    "lifecycle": {"VERIFIED"},
+    "session": {"VERIFIED"},
+    "source_bytes": {"VERIFIED"},
+    "source_provenance": {"VERIFIED"},
+    "price_basis": {"RAW_UNADJUSTED", "VERIFIED_ADJUSTED"},
+    "ca_clearance": {"VERIFIED", "NOT_APPLICABLE"},
+    "point_in_time": {"VERIFIED"},
+    "admission_authority": {"VERIFIED"},
+    "raw_price_eligible": {"VERIFIED"},
+    "raw_price_authenticated": {"VERIFIED"},
+    "adjusted_series_eligible": {"VERIFIED", "NOT_APPLICABLE"},
+}
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def read_csv(path: Path) -> list[dict[str, str]]:
+    with path.open(newline="", encoding="utf-8-sig") as f:
+        reader = csv.DictReader(f)
+        if not reader.fieldnames:
+            raise ValueError(f"missing CSV header: {path}")
+        return list(reader)
+
+
+def key(row: dict[str, str]) -> tuple[str, str, str]:
+    values = tuple((row.get(k) or "").strip() for k in KEY_FIELDS)
+    if not all(values):
+        raise ValueError(f"incomplete record identity: {values!r}")
+    return values
+
+
+def verify_pin(path: Path, expected: str) -> None:
+    actual = sha256(path)
+    if actual.lower() != expected.lower():
+        raise ValueError(f"SHA-256 mismatch for {path}: expected {expected}, got {actual}")
+
+
+def index_unique(rows: list[dict[str, str]], label: str) -> dict[tuple[str, str, str], dict[str, str]]:
+    out = {}
+    for row in rows:
+        k = key(row)
+        if k in out:
+            raise ValueError(f"duplicate {label} key: {k!r}")
+        out[k] = row
+    return out
+
+
+def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
+             overlay: list[dict[str, str]], blockers: list[dict[str, str]]) -> tuple[list[dict], dict]:
+    ledger_keys = [key(r) for r in ledger]
+    if len(set(ledger_keys)) != len(ledger_keys):
+        raise ValueError("duplicate canonical ledger identity; refusing ambiguous row binding")
+    sidecar = index_unique(turnover, "turnover sidecar")
+    overlay_idx = index_unique(overlay, "turnover overlay")
+    blocker_map: dict[tuple[str, str, str], set[str]] = {}
+    for b in blockers:
+        k = key(b)
+        gate = (b.get("gate") or "").strip().upper()
+        code = (b.get("blocker_code") or "").strip()
+        if gate not in {"CORPORATE_ACTION", "PIT", "ADJUSTED_SERIES", "PROVENANCE", "IDENTITY", "LIFECYCLE", "SESSION"} or not code:
+            raise ValueError(f"invalid blocker row for {k!r}: {b!r}")
+        blocker_map.setdefault(k, set()).add(f"{gate}:{code}")
+
+    output = []
+    cohort_counts = Counter()
+    overlap_counts = Counter()
+    for ordinal, row in enumerate(ledger, start=1):
+        k = key(row)
+        reasons = set()
+        for gate in GATES:
+            value = (row.get(gate) or "").strip().upper()
+            if value not in PASS[gate]:
+                reasons.add(f"{gate.upper()}:{value or 'MISSING'}")
+        reasons.update(blocker_map.get(k, set()))
+
+        t = sidecar.get(k)
+        o = overlay_idx.get(k)
+        turnover_status = "NO_EXACT_MATCH"
+        if t and o:
+            overlap_counts["sidecar_and_overlay_exact_key"] += 1
+            if (o.get("sidecar_sha256") or "").strip() and (o.get("sidecar_sha256") or "").strip() != "":
+                turnover_status = (o.get("turnover_status") or "UNKNOWN").strip().upper()
+            else:
+                turnover_status = "OVERLAY_WITHOUT_SIDECAR_HASH"
+        elif t:
+            turnover_status = "SIDECAR_ONLY"
+            overlap_counts["sidecar_only"] += 1
+        elif o:
+            turnover_status = "OVERLAY_ONLY"
+            overlap_counts["overlay_only"] += 1
+        else:
+            overlap_counts["no_turnover_overlap"] += 1
+        if turnover_status not in {"VERIFIED", "CORROBORATED", "AVAILABLE"}:
+            reasons.add(f"TURNOVER:{turnover_status}")
+
+        external = blocker_map.get(k, set())
+        if not external:
+            overlap_counts["no_external_blocker_row"] += 1
+        # A record is only a diagnostic pass candidate, never an admission.
+        if not reasons:
+            cohort = "ALL_DIAGNOSTIC_GATES_CLEAR_REQUIRES_INDEPENDENT_REVIEW"
+        elif reasons <= {"TURNOVER:NO_EXACT_MATCH", "TURNOVER:SIDECAR_ONLY", "TURNOVER:OVERLAY_ONLY"}:
+            cohort = "TURNOVER_EVIDENCE_RECOVERY_CANDIDATE"
+        elif any(x.startswith(("CORPORATE_ACTION:", "CA_CLEARANCE:")) for x in reasons):
+            cohort = "CORPORATE_ACTION_REVIEW_REQUIRED"
+        elif any(x.startswith(("PIT:", "POINT_IN_TIME:")) for x in reasons):
+            cohort = "PIT_EVIDENCE_REQUIRED"
+        elif any(x.startswith(("ADJUSTED_SERIES:", "PRICE_BASIS:")) for x in reasons):
+            cohort = "PRICE_BASIS_OR_ADJUSTMENT_REVIEW"
+        elif any(x.startswith(("PROVENANCE:", "SOURCE_PROVENANCE:", "SOURCE_BYTES:")) for x in reasons):
+            cohort = "SOURCE_AUTHENTICATION_REQUIRED"
+        else:
+            cohort = "MULTIPLE_OR_OTHER_BLOCKERS"
+        cohort_counts[cohort] += 1
+        output.append({
+            "ledger_row_ordinal": ordinal,
+            "ledger_row_sha256": hashlib.sha256(
+                ("\x1f".join(k) + "\x1f" + json.dumps(row, sort_keys=True)).encode()
+            ).hexdigest(),
+            "symbol": k[0], "security_id": k[1], "trade_date": k[2],
+            "turnover_overlap": turnover_status,
+            "external_blockers": "|".join(sorted(external)),
+            "blocker_count": len(reasons),
+            "blockers": "|".join(sorted(reasons)),
+            "recovery_cohort": cohort,
+            "diagnostic_only": "true",
+            "admission_status_before": row.get("eligible", ""),
+            "admission_status_after": row.get("eligible", ""),
+        })
+    summary = {
+        "ledger_rows": len(ledger),
+        "unique_ledger_keys": len(set(ledger_keys)),
+        "cohort_counts": dict(sorted(cohort_counts.items())),
+        "turnover_overlap_counts": dict(sorted(overlap_counts.items())),
+        "admission_status_mutated": False,
+        "admitted_records": 0,
+        "production": "HOLD",
+        "ai_buy": "DISABLED",
+    }
+    return output, summary
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ("ledger", "turnover", "overlay", "blockers"):
+        p.add_argument(f"--{name}", required=True, type=Path)
+        p.add_argument(f"--{name}-sha256", required=True)
+    p.add_argument("--output", required=True, type=Path)
+    p.add_argument("--summary", required=True, type=Path)
+    args = p.parse_args()
+    paths = {n: getattr(args, n) for n in ("ledger", "turnover", "overlay", "blockers")}
+    for n, path in paths.items():
+        verify_pin(path, getattr(args, f"{n}_sha256"))
+    rows, summary = diagnose(read_csv(args.ledger), read_csv(args.turnover),
+                             read_csv(args.overlay), read_csv(args.blockers))
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with args.output.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]) if rows else [
+            "ledger_row_ordinal", "ledger_row_sha256", *KEY_FIELDS, "turnover_overlap",
+            "external_blockers", "blocker_count", "blockers", "recovery_cohort",
+            "diagnostic_only", "admission_status_before", "admission_status_after"])
+        writer.writeheader()
+        writer.writerows(rows)
+    summary["input_sha256"] = {n: sha256(path) for n, path in paths.items()}
+    args.summary.parent.mkdir(parents=True, exist_ok=True)
+    args.summary.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
