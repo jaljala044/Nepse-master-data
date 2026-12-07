@@ -1,0 +1,31 @@
+name: Eligibility diagnostic tests
+
+on:
+  pull_request:
+    paths:
+      - "tools/eligibility_diagnostic.py"
+      - "test_eligibility_diagnostic.py"
+      - ".github/workflows/eligibility-diagnostic.yml"
+  push:
+    branches:
+      - "devin/p0-cross-repository-historical-gap-audit"
+    paths:
+      - "tools/eligibility_diagnostic.py"
+      - "test_eligibility_diagnostic.py"
+      - ".github/workflows/eligibility-diagnostic.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Run diagnostic unit tests
+        run: python -m unittest test_eligibility_diagnostic -v
+      - name: Compile diagnostic
+        run: python -m py_compile tools/eligibility_diagnostic.py test_eligibility_diagnostic.py

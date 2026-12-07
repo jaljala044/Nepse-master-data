@@ -1,0 +1,55 @@
+{
+ "admitted_records": 0,
+ "agent6_index_gap_classification_rows": 365,
+ "audit": "D38-D45 broker/index/sector/CA/provenance gaps",
+ "authentication_gaps": {
+  "adjusted_series_unverified": 211311,
+  "broker_master_rows": 0,
+  "ca_clearance_unverified": 211311,
+  "eligible_blocked": 211311,
+  "point_in_time_unverified": 211311
+ },
+ "broker_daily_p346": {
+  "date_max": "2026-04-29",
+  "date_min": "2023-01-01",
+  "distinct_dates": 703,
+  "n_brokers": 92,
+  "open_sessions_without_broker_data": 2016,
+  "rows": 56957,
+  "rows_by_year": {
+   "2023": 11849,
+   "2024": 19521,
+   "2025": 19008,
+   "2026": 6579
+  }
+ },
+ "corporate_actions": {
+  "bundle_rows": 3,
+  "p0ca_cohort_keys": 667,
+  "p0ca_events": 901,
+  "p0ca_unmatched_keys": 196,
+  "p223_normalized_events": 1158,
+  "p223_unverified_source_only": 1155
+ },
+ "market_breadth_dates": 2719,
+ "market_indices_dates": 195,
+ "open_sessions_missing_breadth": 0,
+ "open_sessions_missing_market_index": 2512,
+ "open_sessions_missing_sector_history": 52,
+ "restricted_dates_excluded_from_broker_market": [
+  "2023-02-16",
+  "2023-05-28",
+  "2023-06-25",
+  "2023-11-29",
+  "2023-12-13",
+  "2023-12-18",
+  "2024-03-10",
+  "2024-07-29",
+  "2024-08-01",
+  "2024-09-15",
+  "2025-02-11",
+  "2025-06-24"
+ ],
+ "sector_history_dates": 2671,
+ "sector_indices_dates": 145
+}
