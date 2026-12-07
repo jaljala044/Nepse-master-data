@@ -69,6 +69,34 @@ def index_unique(rows: list[dict[str, str]], label: str) -> dict[tuple[str, str,
     return out
 
 
+
+def normalize_blockers(rows: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Accept either normalized gate rows or the pinned P0-CA ledger mapping."""
+    if not rows:
+        return rows
+    fields = set(rows[0])
+    if {"gate", "status", "blocker_code"} <= fields:
+        return rows
+    required = {"ca_clearance", "point_in_time", "adjusted_series_eligible"}
+    if not required <= fields:
+        raise ValueError("blocker input must be normalized gate rows or P0-CA mapping columns")
+    converted = []
+    for row in rows:
+        for column, gate in (("ca_clearance", "CORPORATE_ACTION"),
+                             ("point_in_time", "PIT"),
+                             ("adjusted_series_eligible", "ADJUSTED_SERIES")):
+            status = (row.get(column) or "").strip().upper()
+            converted.append({
+                "symbol": row.get("symbol", ""),
+                "security_id": row.get("security_id", ""),
+                "trade_date": row.get("trade_date", ""),
+                "gate": gate,
+                "status": status,
+                "blocker_code": status or "MISSING",
+            })
+    return converted
+
+
 def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
              overlay: list[dict[str, str]], blockers: list[dict[str, str]],
              sidecar_sha256: str | None = None) -> tuple[list[dict], dict]:
@@ -206,7 +234,7 @@ def main() -> int:
     for n, path in paths.items():
         verify_pin(path, getattr(args, f"{n}_sha256"))
     rows, summary = diagnose(read_csv(args.ledger), read_csv(args.turnover),
-                             read_csv(args.overlay), read_csv(args.blockers),
+                             read_csv(args.overlay), normalize_blockers(read_csv(args.blockers)),
                              sidecar_sha256=sha256(args.turnover))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w", newline="", encoding="utf-8") as f:
