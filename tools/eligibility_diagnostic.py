@@ -49,9 +49,9 @@ def turnover_disposition(row):
  if len(sources)>=2: return "SOURCE_CONFLICT","Multiple indexed floorsheet sources disagree"
  if len(sources)==1: return "PARTIALLY_AVAILABLE","Only one indexed floorsheet source; corroboration is insufficient"
  return "MISSING_ALL_ACCESSIBLE_SOURCES","No indexed floorsheet source is recorded"
-def build_diagnostic(ledger_rows,overlay_rows,ca_rows,expected_ledger_rows=211311):
+def build_diagnostic(ledger_rows,overlay_rows,ca_rows,expected_ledger_rows=None):
  ledger=index_unique(ledger_rows,"ledger"); overlay=index_unique(overlay_rows,"turnover overlay"); ca=index_unique(ca_rows,"corporate-action mapping")
- if len(ledger)!=expected_ledger_rows: raise ValueError(f"Unexpected ledger population: {len(ledger)} (expected {expected_ledger_rows})")
+ if expected_ledger_rows is not None and len(ledger)!=expected_ledger_rows: raise ValueError(f"Unexpected ledger population: {len(ledger)} (expected {expected_ledger_rows})")
  if set(ca)!=set(ledger):
   raise ValueError(f"Corporate-action mapping is not a one-to-one ledger match: missing={len(set(ledger)-set(ca))}, extra={len(set(ca)-set(ledger))}")
  records=[]; blocker_counts=Counter(); cohorts=Counter(); before=Counter(); after=Counter()
@@ -87,7 +87,7 @@ def build_diagnostic(ledger_rows,overlay_rows,ca_rows,expected_ledger_rows=21131
   "artifact":"read_only_hash_bound_eligibility_diagnostic","schema_version":1,
   "ledger_rows":len(records),"overlay_rows":len(overlay),"corporate_action_mapping_rows":len(ca),
   "ledger_eligibility_before":dict(sorted(before.items())),"ledger_eligibility_after":dict(sorted(after.items())),
-  "admission_status_changed":False,"admitted_records_before":0,"admitted_records_after":0,
+  "admission_status_changed":False,"admitted_records_before":sum(v for k,v in before.items() if k != "BLOCKED"),"admitted_records_after":sum(v for k,v in after.items() if k != "BLOCKED"),
   "production":"HOLD","ai_buy":"DISABLED","blocker_record_counts":dict(sorted(blocker_counts.items())),
   "blocker_cohorts":[{"rank":i,"blocker_combination":name,"records":count} for i,(name,count) in enumerate(sorted(cohorts.items(),key=lambda x:(-x[1],x[0])),1)],
   "interpretation":{"AVAILABLE_NOT_IMPORTED":"evidence candidate only; not admitted",
@@ -114,7 +114,7 @@ def main():
  manifest={}
  for name,path,pin in (("ledger",a.ledger,a.expected_ledger_sha256),("turnover_overlay",a.turnover_overlay,a.expected_overlay_sha256),("corporate_action_mapping",a.ca_mapping,a.expected_ca_mapping_sha256)):
   manifest[name]={"path":str(path),"sha256":verify_pin(path,pin,name),"expected_sha256":pin}
- records,summary=build_diagnostic(read_csv(a.ledger),read_csv(a.turnover_overlay),read_csv(a.ca_mapping))
+ records,summary=build_diagnostic(read_csv(a.ledger),read_csv(a.turnover_overlay),read_csv(a.ca_mapping),expected_ledger_rows=211311)
  outputs=write_outputs(a.out_dir,records,summary,manifest)
  print(json.dumps({"ledger_rows":summary["ledger_rows"],"admitted_records_before":0,"admitted_records_after":0,"admission_status_changed":False,"outputs":[str(x) for x in outputs]},indent=2))
 if __name__=="__main__": main()
