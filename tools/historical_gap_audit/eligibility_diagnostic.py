@@ -120,8 +120,8 @@ def normalize_blockers(rows: list[dict[str, str]]) -> list[dict[str, str]]:
 
 def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
              overlay: list[dict[str, str]], blockers: list[dict[str, str]],
-             ca_evidence: list[dict[str, str]] | None = None,
-             sidecar_sha256: str | None = None) -> tuple[list[dict], dict]:
+             sidecar_sha256: str | None = None,
+             ca_evidence: list[dict[str, str]] | None = None) -> tuple[list[dict], dict]:
     ledger_keys = [key(r) for r in ledger]
     if len(set(ledger_keys)) != len(ledger_keys):
         raise ValueError("duplicate canonical ledger identity; refusing ambiguous row binding")
