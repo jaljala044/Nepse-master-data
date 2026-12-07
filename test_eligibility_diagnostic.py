@@ -238,7 +238,7 @@ class EligibilityDiagnosticTests(unittest.TestCase):
             self.assertEqual(ca_report, root / "reports" / "ca_event_reconciliation.csv")
 
     def test_verified_input_parses_the_same_bytes_that_were_hashed(self):
-        data = b"symbol,security_id,trade_date\\nAAA,1,2025-01-02\\n"
+        data = b"symbol,security_id,trade_date" + bytes([10]) + b"AAA,1,2025-01-02" + bytes([10])
         digest = hashlib.sha256(data).hexdigest()
         blob = git_blob_sha1_bytes(data)
         with tempfile.TemporaryDirectory() as tmp:
@@ -252,7 +252,7 @@ class EligibilityDiagnosticTests(unittest.TestCase):
         self.assertEqual(rows, [{"symbol": "AAA", "security_id": "1", "trade_date": "2025-01-02"}])
 
     def test_verified_input_rejects_modified_snapshot(self):
-        data = b"symbol,security_id,trade_date\\nAAA,1,2025-01-02\\n"
+        data = b"symbol,security_id,trade_date" + bytes([10]) + b"AAA,1,2025-01-02" + bytes([10])
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "input.csv"
             path.write_bytes(data)
