@@ -9,14 +9,14 @@ All five inputs are mandatory and must be SHA-256 pinned on the command line:
 - `--ledger`: exact canonical certification CSV with `symbol,security_id,trade_date` identity and the existing gate columns.
 - `--turnover`: canonical turnover sidecar keyed by the same three identity fields.
 - `--overlay`: turnover evidence overlay keyed by the same identity fields; each matched row's `sidecar_sha256` must equal the actual SHA-256 of the supplied sidecar.
-- `--blockers`: either a normalized gate register (`symbol,security_id,trade_date,gate,status,blocker_code`) or the existing P0-CA per-ledger mapping (`symbol,security_id,trade_date,ca_clearance,point_in_time,adjusted_series_eligible`).
-- `--ca-evidence`: the P275 official NEPSE company-news reconciliation (`symbol,event_date,verdict,...`) from pinned commit `e9938f9a7d8de1edc79fcadd891466ac9aedc7a3`, file `evidence/p275_ca_official_news_reconciliation_2026-12-01.csv`. It is joined by exact `symbol + event_date` to ledger `symbol + trade_date`; ambiguous and unmatched events are counted, never forced to a security. The P0-CA mapping is available at `evidence/p0ca_ledger_ca_mapping_2026-12-06.csv` on producer commit `60dd691b96fbac2fd9de5c7cb486e621977067b5` (PR #101). It contains 211,311 rows and preserves `UNVERIFIED` statuses for CA, PIT and adjusted series; `NO_DETECTED_CA_EVENT_IN_WINDOW` is not treated as clearance. The mapping's raw-file SHA-256 must still be computed and supplied as `--blockers-sha256`. Missing gate coverage is a blocker, never a pass.
+- `--blockers`: either a normalized gate register (`symbol,security_id,trade_date,gate,status,blocker_code`) or the existing P0-CA per-ledger mapping (`symbol,security_id,trade_date,ca_clearance,point_in_time,adjusted_series_eligible`). The mapping is at `evidence/p0ca_ledger_ca_mapping_2026-12-06.csv`, commit `60dd691b96fbac2fd9de5c7cb486e621977067b5` (PR #101). It contains 211,311 rows and preserves `UNVERIFIED` statuses for CA, PIT and adjusted series; `NO_DETECTED_CA_EVENT_IN_WINDOW` is not clearance. Its raw-file SHA-256 is computed from the pinned checkout and validated with the immutable Git blob pin.
+- `--ca-evidence`: P275 official NEPSE company-news reconciliation (`symbol,event_date,verdict,...`) at `evidence/p275_ca_official_news_reconciliation_2026-12-01.csv`, commit `e9938f9a7d8de1edc79fcadd891466ac9aedc7a3`. It joins exact `symbol + event_date` to ledger `symbol + trade_date`; ambiguous and unmatched events are counted, never forced to a security. This is review evidence only and does not clear CA or authorize adjustment factors. Its raw SHA-256 is computed from the pinned checkout and validated with the immutable Git blob pin. Missing gate coverage is a blocker, never a pass.
 
 External blocker statuses `PASS`, `VERIFIED`, and the narrowly allowed `NOT_APPLICABLE` are non-blocking. Any other status is retained as a blocker. The diagnostic does not infer a pass from absent rows.
 
 ## Example invocation
 
-Use independently verified raw-file SHA-256 values. Do not substitute Git blob SHA-1 values. The utility also verifies all four inputs against immutable Git blob SHA-1 pins and records their source repository, commit, and path. Existing published SHA-256 pins: ledger `cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31`; turnover sidecar `ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1` (bound by the overlay); overlay `4c5e84ecf74d097a578f6a1bd2c54c66a1f5eb6e39b7324db486395202809b9a`. Compute the P0-CA mapping SHA-256 from the exact pinned checkout with `shasum -a 256 evidence/p0ca_ledger_ca_mapping_2026-12-06.csv`.
+Use independently verified raw-file SHA-256 values. Do not substitute Git blob SHA-1 values. The utility also verifies all five inputs against immutable Git blob SHA-1 pins and records their source repository, commit, and path. The P275 CA reconciliation is pinned to Git blob SHA-1 `3c1b2597c641bbb6da647272e026edd3a53aa7a7`. Existing published SHA-256 pins: ledger `cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31`; turnover sidecar `ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1` (bound by the overlay); overlay `4c5e84ecf74d097a578f6a1bd2c54c66a1f5eb6e39b7324db486395202809b9a`. Compute the P0-CA mapping SHA-256 from the exact pinned checkout with `shasum -a 256 evidence/p0ca_ledger_ca_mapping_2026-12-06.csv`.
 
 ```bash
 python3 tools/historical_gap_audit/eligibility_diagnostic.py \
@@ -28,6 +28,8 @@ python3 tools/historical_gap_audit/eligibility_diagnostic.py \
   --overlay-sha256 "$OVERLAY_SHA256" \
   --blockers /inputs/p0ca_ledger_ca_mapping_2026-12-06.csv \
   --blockers-sha256 "$BLOCKERS_SHA256" \
+  --ca-evidence /inputs/p275_ca_official_news_reconciliation_2026-12-01.csv \
+  --ca-evidence-sha256 "$CA_EVIDENCE_SHA256" \
   --output /tmp/historical_eligibility_diagnostic.csv \
   --summary /tmp/historical_eligibility_diagnostic.json
 ```
