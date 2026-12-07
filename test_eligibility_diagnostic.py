@@ -1,5 +1,5 @@
 import unittest
-from tools.historical_gap_audit.eligibility_diagnostic import diagnose
+from tools.historical_gap_audit.eligibility_diagnostic import diagnose, normalize_blockers
 
 
 def ledger():
@@ -7,10 +7,10 @@ def ledger():
         "symbol": "AAA", "security_id": "1", "trade_date": "2025-01-02",
         "identity": "VERIFIED", "lifecycle": "VERIFIED", "session": "VERIFIED",
         "source_bytes": "VERIFIED", "source_provenance": "VERIFIED",
-        "price_basis": "RAW_UNADJUSTED", "ca_clearance": "VERIFIED",
-        "point_in_time": "VERIFIED", "admission_authority": "VERIFIED",
+        "price_basis": "RAW_UNADJUSTED", "ca_clearance": "UNVERIFIED",
+        "point_in_time": "UNVERIFIED", "admission_authority": "VERIFIED",
         "raw_price_eligible": "VERIFIED", "raw_price_authenticated": "VERIFIED",
-        "adjusted_series_eligible": "NOT_APPLICABLE", "eligible": "BLOCKED",
+        "adjusted_series_eligible": "UNVERIFIED", "eligible": "BLOCKED",
     }]
 
 
@@ -21,11 +21,23 @@ def gates():
 
 
 class EligibilityDiagnosticTests(unittest.TestCase):
+    def test_existing_p0ca_mapping_is_accepted_as_gate_register(self):
+        source = [{"symbol": "AAA", "security_id": "1", "trade_date": "2025-01-02",
+                   "ca_clearance": "UNVERIFIED", "point_in_time": "UNVERIFIED",
+                   "adjusted_series_eligible": "UNVERIFIED"}]
+        rows, _ = diagnose(ledger(), [], [], normalize_blockers(source))
+        for gate in ("CORPORATE_ACTION:UNVERIFIED", "PIT:UNVERIFIED",
+                     "ADJUSTED_SERIES:UNVERIFIED"):
+            self.assertIn(gate, rows[0]["blockers"])
+
     def test_clear_record_is_not_admitted(self):
+        row = ledger()[0]
+        row.update(ca_clearance="VERIFIED", point_in_time="VERIFIED",
+                   adjusted_series_eligible="NOT_APPLICABLE")
         side = [{"symbol": "AAA", "security_id": "1", "trade_date": "2025-01-02", "turnover": "100"}]
         overlay = [{"symbol": "AAA", "security_id": "1", "trade_date": "2025-01-02",
                     "turnover_status": "VERIFIED", "sidecar_sha256": "abc"}]
-        rows, summary = diagnose(ledger(), side, overlay, gates(), "abc")
+        rows, summary = diagnose([row], side, overlay, gates(), "abc")
         self.assertEqual(rows[0]["recovery_cohort"], "ALL_DIAGNOSTIC_GATES_CLEAR_REQUIRES_INDEPENDENT_REVIEW")
         self.assertEqual(rows[0]["admission_status_before"], "BLOCKED")
         self.assertEqual(rows[0]["admission_status_after"], "BLOCKED")
@@ -49,6 +61,13 @@ class EligibilityDiagnosticTests(unittest.TestCase):
                     "turnover_status": "VERIFIED", "sidecar_sha256": "wrong"}]
         rows, _ = diagnose(ledger(), side, overlay, gates(), "expected")
         self.assertIn("TURNOVER:SIDECAR_HASH_MISMATCH", rows[0]["blockers"])
+
+    def test_unverified_overlay_does_not_pass(self):
+        side = [{"symbol": "AAA", "security_id": "1", "trade_date": "2025-01-02", "turnover": "100"}]
+        overlay = [{"symbol": "AAA", "security_id": "1", "trade_date": "2025-01-02",
+                    "turnover_status": "UNVERIFIED", "sidecar_sha256": "abc"}]
+        rows, _ = diagnose(ledger(), side, overlay, gates(), "abc")
+        self.assertIn("TURNOVER:UNVERIFIED", rows[0]["blockers"])
 
     def test_duplicate_ledger_identity_rejected(self):
         with self.assertRaisesRegex(ValueError, "duplicate canonical ledger identity"):
