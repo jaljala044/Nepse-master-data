@@ -1,8 +1,9 @@
 import hashlib
+import os
 import tempfile
 import unittest
 from pathlib import Path
-from tools.historical_gap_audit.eligibility_diagnostic import diagnose, normalize_blockers, git_blob_sha1
+from tools.historical_gap_audit.eligibility_diagnostic import (diagnose, normalize_blockers, git_blob_sha1, validate_report_targets)
 
 
 def ledger():
@@ -174,6 +175,42 @@ class EligibilityDiagnosticTests(unittest.TestCase):
         rows, _ = diagnose(ledger(), [], overlay, gates())
         self.assertEqual(rows[0]["turnover_recovery_cohort"], "ROUNDING_VARIANCE_REVIEW")
         self.assertIn("TURNOVER:ROUNDING_VARIANCE_REVIEW", rows[0]["blockers"])
+
+    def test_report_targets_reject_input_path_alias(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "ledger.csv"
+            source.write_text("evidence")
+            with self.assertRaisesRegex(ValueError, "aliases ledger input"):
+                validate_report_targets({"ledger": source}, source, root / "reports" / "summary.json")
+
+    def test_report_targets_reject_hard_link_alias(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "ledger.csv"
+            alias = root / "alias.csv"
+            source.write_text("evidence")
+            os.link(source, alias)
+            with self.assertRaisesRegex(ValueError, "aliases ledger input"):
+                validate_report_targets({"ledger": source}, alias, root / "reports" / "summary.json")
+
+    def test_report_targets_reject_duplicate_report_destinations(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            summary = root / "reports" / "summary.json"
+            ca_report = summary.parent / "ca_event_reconciliation.csv"
+            with self.assertRaisesRegex(ValueError, "must be distinct"):
+                validate_report_targets({}, ca_report, summary)
+
+    def test_report_targets_allow_distinct_destinations(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "ledger.csv"
+            source.write_text("evidence")
+            ca_report = validate_report_targets(
+                {"ledger": source}, root / "reports" / "records.csv",
+                root / "reports" / "summary.json")
+            self.assertEqual(ca_report, root / "reports" / "ca_event_reconciliation.csv")
 
     def test_git_blob_sha1_uses_git_object_header(self):
         with tempfile.TemporaryDirectory() as tmp:
