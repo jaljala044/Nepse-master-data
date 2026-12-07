@@ -1,0 +1,34 @@
+name: Agent 2 corporate-action 196 research
+on:
+  push:
+    branches:
+      - agent2/corporate-action-196-research
+permissions:
+  contents: write
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: true
+      - name: Test safe event-date loading and 196-row classification
+        run: |
+          python3 -m unittest discover -s tests -p 'test_p196_corporate_action_research.py' -v
+      - name: Generate corrected P196 and 196-row research evidence
+        run: |
+          python3 tools/p196_ca_attribution.py
+          python3 tools/p224_ca_unavailable_research.py
+      - name: Commit derived evidence without changing source registers
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evidence/p196_corporate_action_attribution_2026-12-07.json evidence/p224_ca_196_research_register_2026-12-07.csv evidence/p224_ca_196_research_summary_2026-12-07.json
+          if git diff --cached --quiet; then
+            echo "Corporate-action research evidence already matches pinned inputs."
+          else
+            git commit -m "agent2: publish 196 corporate-action research evidence"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
