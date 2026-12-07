@@ -129,7 +129,9 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
                 sidecar_value_ok = math.isfinite(value) and value > 0
             except (TypeError, ValueError):
                 sidecar_value_ok = False
-        status_is_supported = any(token in turnover_status for token in ("VERIFIED", "CORROBORATED", "AVAILABLE"))
+        status_is_supported = (turnover_status in {"VERIFIED", "CORROBORATED", "AVAILABLE"}
+                               or turnover_status.startswith(("VERIFIED_", "CORROBORATED_"))
+                               or turnover_status.endswith(("_CORROBORATED", "_AVAILABLE")))
         if not sidecar_value_ok:
             reasons.add("TURNOVER:SIDECAR_VALUE_MISSING_OR_INVALID")
         if not status_is_supported:
