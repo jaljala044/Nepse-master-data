@@ -362,8 +362,9 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("ledger", "turnover", "overlay", "blockers", "ca_evidence"):
-        p.add_argument(f"--{name}", required=True, type=Path)
-        p.add_argument(f"--{name}-sha256", required=True)
+        option_name = name.replace("_", "-")
+        p.add_argument(f"--{option_name}", required=True, type=Path)
+        p.add_argument(f"--{option_name}-sha256", required=True)
     p.add_argument("--expected-ledger-rows", type=int, default=211311)
     p.add_argument("--output", required=True, type=Path)
     p.add_argument("--summary", required=True, type=Path)
