@@ -15,7 +15,7 @@ External blocker statuses `PASS`, `VERIFIED`, and the narrowly allowed `NOT_APPL
 
 ## Example invocation
 
-Use independently verified raw-file SHA-256 values. Do not substitute Git blob SHA-1 values.
+Use independently verified raw-file SHA-256 values. Do not substitute Git blob SHA-1 values. The utility also verifies all four inputs against immutable Git blob SHA-1 pins and records their source repository, commit, and path. Existing published SHA-256 pins: ledger `cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31`; turnover sidecar `ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1` (bound by the overlay); overlay `4c5e84ecf74d097a578f6a1bd2c54c66a1f5eb6e39b7324db486395202809b9a`. Compute the P0-CA mapping SHA-256 from the exact pinned checkout with `shasum -a 256 evidence/p0ca_ledger_ca_mapping_2026-12-06.csv`.
 
 ```bash
 python3 tools/historical_gap_audit/eligibility_diagnostic.py \
@@ -25,13 +25,13 @@ python3 tools/historical_gap_audit/eligibility_diagnostic.py \
   --turnover-sha256 "$TURNOVER_SHA256" \
   --overlay /inputs/turnover_evidence_overlay_2026-12-05a.csv \
   --overlay-sha256 "$OVERLAY_SHA256" \
-  --blockers /inputs/record_level_external_blockers.csv \
+  --blockers /inputs/p0ca_ledger_ca_mapping_2026-12-06.csv \
   --blockers-sha256 "$BLOCKERS_SHA256" \
   --output /tmp/historical_eligibility_diagnostic.csv \
   --summary /tmp/historical_eligibility_diagnostic.json
 ```
 
-The P0-CA mapping is a committed, record-level input; use its exact pinned commit and verify its SHA-256 locally before running. It does not independently clear any CA, PIT or adjusted-series blocker. If a newer mapping is used, pin that exact commit and hash. A missing source or unavailable register is a hard stop; do not create an empty file to make the command pass.
+The P0-CA mapping is a committed, record-level input; use its exact pinned commit and verify its SHA-256 locally before running. The command rejects a different Git blob even if a caller supplies a matching self-computed SHA-256. It does not independently clear any CA, PIT or adjusted-series blocker. If a newer mapping is used, pin that exact commit and hash. A missing source or unavailable register is a hard stop; do not create an empty file to make the command pass.
 
 ## Output guarantees
 
