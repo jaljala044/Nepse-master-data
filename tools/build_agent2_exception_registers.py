@@ -6,7 +6,7 @@ validates ZIP and member hashes before selecting observations. It never promotes
 records, edits source data, or changes production/AI controls.
 """
 from __future__ import annotations
-import csv, hashlib, io, json, os, urllib.request, zipfile
+import csv, hashlib, io, json, os, urllib.parse, urllib.request, zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -32,7 +32,16 @@ def download_artifact(artifact_id: int, expected_sha: str) -> bytes:
         "X-GitHub-Api-Version": "2022-11-28",
         "User-Agent": "agent2-exception-register-builder",
     })
-    with urllib.request.urlopen(req, timeout=90) as response:
+    class StripAuthorizationOnExternalRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, original, fp, code, msg, headers, newurl):
+            redirected = super().redirect_request(original, fp, code, msg, headers, newurl)
+            if redirected and urllib.parse.urlsplit(newurl).netloc != urllib.parse.urlsplit(original.full_url).netloc:
+                for key in list(redirected.headers):
+                    if key.lower() in ("authorization", "x-github-api-version"):
+                        del redirected.headers[key]
+            return redirected
+    opener = urllib.request.build_opener(StripAuthorizationOnExternalRedirect())
+    with opener.open(req, timeout=90) as response:
         data = response.read()
     actual = sha(data)
     if actual != expected_sha:
