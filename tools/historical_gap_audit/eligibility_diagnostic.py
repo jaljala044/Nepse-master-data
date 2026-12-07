@@ -6,7 +6,7 @@ import argparse
 import csv
 import hashlib
 import json
-import math
+from decimal import Decimal, InvalidOperation
 from collections import Counter
 from pathlib import Path
 
@@ -161,35 +161,88 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
 
         t = sidecar.get(k)
         o = overlay_idx.get(k)
-        turnover_status = "NO_EXACT_MATCH"
-        if t and o:
-            overlap_counts["sidecar_and_overlay_exact_key"] += 1
-            if (o.get("sidecar_sha256") or "").strip() and (o.get("sidecar_sha256") or "").strip() != "":
-                turnover_status = (o.get("turnover_status") or "UNKNOWN").strip().upper()
-            else:
-                turnover_status = "OVERLAY_WITHOUT_SIDECAR_HASH"
-        elif t:
-            turnover_status = "SIDECAR_ONLY"
-            overlap_counts["sidecar_only"] += 1
-        elif o:
-            turnover_status = "OVERLAY_ONLY"
-            overlap_counts["overlay_only"] += 1
-        else:
-            overlap_counts["no_turnover_overlap"] += 1
-        sidecar_value_ok = False
-        if t:
+        turnover_status = (o.get("turnover_status") or "UNKNOWN").strip().upper() if o else "NO_EXACT_MATCH"
+        sources = (o.get("floorsheet_sources") or "").strip() if o else ""
+        candidate = (o.get("floorsheet_candidate") or "").strip() if o else ""
+        detail = (o.get("floorsheet_detail") or "").strip() if o else ""
+        sidecar_value = None
+        candidate_value = None
+        overlay_value = None
+        try:
+            sidecar_value = Decimal((t.get("turnover") or "").strip()) if t else None
+            if sidecar_value is not None and not sidecar_value.is_finite():
+                sidecar_value = None
+        except (InvalidOperation, TypeError, ValueError):
+            sidecar_value = None
+        try:
+            candidate_value = Decimal(candidate) if candidate else None
+            if candidate_value is not None and not candidate_value.is_finite():
+                candidate_value = None
+        except (InvalidOperation, TypeError, ValueError):
+            candidate_value = None
+        try:
+            overlay_value = Decimal((o.get("turnover_value") or "").strip()) if o and (o.get("turnover_value") or "").strip() else None
+            if overlay_value is not None and not overlay_value.is_finite():
+                overlay_value = None
+        except (InvalidOperation, TypeError, ValueError):
+            overlay_value = None
+
+        detail_values = []
+        for item in detail.split(";"):
+            if "=" not in item:
+                continue
+            _, raw_value = item.split("=", 1)
             try:
-                value = float((t.get("turnover") or "").strip())
-                sidecar_value_ok = math.isfinite(value) and value > 0
-            except (TypeError, ValueError):
-                sidecar_value_ok = False
-        status_is_supported = (turnover_status in {"VERIFIED", "CORROBORATED", "AVAILABLE"}
-                               or turnover_status.startswith(("VERIFIED_", "CORROBORATED_"))
-                               or turnover_status.endswith(("_CORROBORATED", "_AVAILABLE")))
-        if not sidecar_value_ok:
-            reasons.add("TURNOVER:SIDECAR_VALUE_MISSING_OR_INVALID")
-        if not status_is_supported:
+                parsed = Decimal(raw_value.strip())
+                if parsed.is_finite():
+                    detail_values.append(parsed)
+            except (InvalidOperation, TypeError, ValueError):
+                continue
+        distinct_detail_values = set(detail_values)
+        turnover_recovery_cohort = "UNKNOWN_OR_UNSUPPORTED"
+        if o and sidecar_sha256:
+            declared = (o.get("sidecar_sha256") or "").strip().lower()
+            if declared != sidecar_sha256.lower():
+                reasons.add("TURNOVER:SIDECAR_HASH_MISMATCH")
+                turnover_status = "SIDECAR_HASH_MISMATCH"
+
+        if turnover_status in {"CORROBORATED_OFFICIAL", "CORROBORATED_FLOORSHEET"}:
+            if t is None or sidecar_value is None or sidecar_value <= 0:
+                reasons.add("TURNOVER:CORROBORATED_STATUS_WITHOUT_VALID_SIDECAR")
+                turnover_recovery_cohort = "CORROBORATION_WITHOUT_VALID_SIDECAR"
+            elif overlay_value is None or overlay_value != sidecar_value:
+                reasons.add("TURNOVER:CORROBORATED_VALUE_MISMATCH")
+                turnover_recovery_cohort = "CORROBORATION_VALUE_MISMATCH"
+            elif "TURNOVER:SIDECAR_HASH_MISMATCH" in reasons:
+                turnover_recovery_cohort = "SIDECAR_HASH_MISMATCH"
+            else:
+                turnover_recovery_cohort = "CANONICAL_TURNOVER_CORROBORATED"
+        elif turnover_status == "MISSING":
+            if candidate_value is not None and candidate_value > 0 and len(sources.split(";")) >= 2:
+                reasons.add("TURNOVER:MULTI_SOURCE_CANDIDATE_NOT_IMPORTED")
+                turnover_recovery_cohort = "MULTI_SOURCE_EXACT_CANDIDATE_NOT_IMPORTED"
+            elif len(distinct_detail_values) > 1:
+                reasons.add("TURNOVER:MULTI_SOURCE_CONFLICT")
+                turnover_recovery_cohort = "MULTI_SOURCE_CONFLICT_REVIEW"
+            elif sources:
+                reasons.add("TURNOVER:SINGLE_SOURCE_ONLY")
+                turnover_recovery_cohort = "SINGLE_SOURCE_ONLY"
+            else:
+                reasons.add("TURNOVER:NO_SOURCE_COVERAGE")
+                turnover_recovery_cohort = "NO_SOURCE_COVERAGE"
+        elif turnover_status == "ROUNDING_VARIANCE":
+            reasons.add("TURNOVER:ROUNDING_VARIANCE_REVIEW")
+            turnover_recovery_cohort = "ROUNDING_VARIANCE_REVIEW"
+        elif turnover_status == "FLOORSHEET_CONFLICT":
+            reasons.add("TURNOVER:FLOORSHEET_CONFLICT")
+            turnover_recovery_cohort = "FLOORSHEET_CONFLICT_REVIEW"
+        elif turnover_status == "NO_EXACT_MATCH" and t is not None and sidecar_value is not None and sidecar_value > 0:
+            reasons.add("TURNOVER:OVERLAY_ROW_MISSING")
+            turnover_recovery_cohort = "SIDECAR_PRESENT_OVERLAY_MISSING"
+        else:
             reasons.add(f"TURNOVER:{turnover_status}")
+            turnover_recovery_cohort = "UNKNOWN_OR_UNSUPPORTED"
+
 
         external = set(blocker_map.get(k, set()))
         missing_gates = required_external_gates - blocker_gates.get(k, set())
@@ -204,21 +257,8 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
             if declared != sidecar_sha256.lower():
                 reasons.add("TURNOVER:SIDECAR_HASH_MISMATCH")
                 turnover_status = "SIDECAR_HASH_MISMATCH"
-        # A record is only a diagnostic pass candidate, never an admission.
-        if not reasons:
-            cohort = "ALL_DIAGNOSTIC_GATES_CLEAR_REQUIRES_INDEPENDENT_REVIEW"
-        elif reasons <= {"TURNOVER:NO_EXACT_MATCH", "TURNOVER:SIDECAR_ONLY", "TURNOVER:OVERLAY_ONLY"}:
-            cohort = "TURNOVER_EVIDENCE_RECOVERY_CANDIDATE"
-        elif any(x.startswith(("CORPORATE_ACTION:", "CA_CLEARANCE:")) for x in reasons):
-            cohort = "CORPORATE_ACTION_REVIEW_REQUIRED"
-        elif any(x.startswith(("PIT:", "POINT_IN_TIME:")) for x in reasons):
-            cohort = "PIT_EVIDENCE_REQUIRED"
-        elif any(x.startswith(("ADJUSTED_SERIES:", "PRICE_BASIS:")) for x in reasons):
-            cohort = "PRICE_BASIS_OR_ADJUSTMENT_REVIEW"
-        elif any(x.startswith(("PROVENANCE:", "SOURCE_PROVENANCE:", "SOURCE_BYTES:")) for x in reasons):
-            cohort = "SOURCE_AUTHENTICATION_REQUIRED"
-        else:
-            cohort = "MULTIPLE_OR_OTHER_BLOCKERS"
+        # Recovery cohort ranks turnover evidence; independent eligibility gates remain separate.
+        cohort = turnover_recovery_cohort
         cohort_counts[cohort] += 1
         admission_before = row.get("eligible", "")
         admission_before_counts[admission_before] += 1
@@ -229,6 +269,11 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
             ).hexdigest(),
             "symbol": k[0], "security_id": k[1], "trade_date": k[2],
             "turnover_overlap": turnover_status,
+            "turnover_recovery_cohort": turnover_recovery_cohort,
+            "turnover_candidate_value": candidate,
+            "turnover_sources": sources,
+            "turnover_source_detail": detail,
+            "eligibility_result": "BLOCKED" if reasons else "DIAGNOSTIC_CLEAR_REQUIRES_INDEPENDENT_REVIEW",
             "external_blockers": "|".join(sorted(external)),
             "blocker_count": len(reasons),
             "blockers": "|".join(sorted(reasons)),
