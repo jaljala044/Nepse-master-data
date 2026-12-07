@@ -1,0 +1,33 @@
+name: Agent 2 canonical OHLCV comparison
+on:
+  pull_request:
+    paths:
+      - tools/reconcile_agent2_ohlcv.py
+      - test_agent2_ohlcv.py
+      - evidence/agent2_recovery/turnover_201_dispositions.csv
+      - 'verified/ohlcv/daily/ohlcv_verified_2026*.csv'
+      - partially_verified/ohlcv/ohlcv_partial_2026.csv
+      - quarantine/ohlcv_quarantined_2026.csv
+      - .github/workflows/agent2-ohlcv.yml
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: python3 -m unittest test_agent2_ohlcv -v
+      - run: |
+          python3 -m tools.reconcile_agent2_ohlcv --output /tmp/ohlcv-a
+          python3 -m tools.reconcile_agent2_ohlcv --output /tmp/ohlcv-b
+          diff -r /tmp/ohlcv-a /tmp/ohlcv-b
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: agent2-ohlcv-${{ github.event.pull_request.head.sha }}
+          path: /tmp/ohlcv-a/
+          retention-days: 30
+          if-no-files-found: error
