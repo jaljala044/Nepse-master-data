@@ -43,6 +43,8 @@ class EligibilityDiagnosticTests(unittest.TestCase):
         self.assertEqual(rows[0]["admission_status_after"], "BLOCKED")
         self.assertFalse(summary["admission_status_mutated"])
         self.assertEqual(summary["admitted_records"], 0)
+        self.assertEqual(summary["admission_status_before_counts"], {"BLOCKED": 1})
+        self.assertEqual(summary["admission_status_after_counts"], {"BLOCKED": 1})
 
     def test_missing_external_gate_rows_are_blockers(self):
         rows, _ = diagnose(ledger(), [], [], [], "unused")
