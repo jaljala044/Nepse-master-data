@@ -52,11 +52,73 @@ jobs:
           assert paths["original"].stat().st_size==37756231
           assert pins["extension"]=="168fd7661e35becf193eedfde895eecfd015a104129634292dcde47f5f5f7fa8"
           print("Verified input SHA256:",json.dumps(pins,sort_keys=True),flush=True)
+          receipt=json.loads(Path("evidence/agent2_extension_execution_receipt_0ea19bcc.json").read_text())
+          assert pins==receipt["manifest"]["input_sha256"]
+          identity=json.loads(paths["identity_acceptance"].read_text())
+          assert identity["admitted_records"]==0
+          assert identity["final_coverage_clearance_2026-12-04"]["hashes"]["master_csv"]==pins["master"]
+          assert identity["status"]=="READY_FOR_INDEPENDENT_REVIEW"
+          import csv
+          from collections import Counter
+          def rows(path):
+              with open(path,newline="",encoding="utf-8-sig") as f:
+                  return list(csv.DictReader(f))
+          assert len(rows(paths["master"]))==942
+          summary=json.loads(paths["calendar_summary"].read_text())
+          assert summary["admitted_records"]==0
+          counts=Counter(row["status"] for row in rows(paths["calendar"]))
+          assert counts==summary["status_counts"]
+          assert sum(counts.values())==summary["calendar_rows"]
+          cert=json.loads(paths["calendar_certification"].read_text())
+          assert cert["admitted_records"]==0
+          for day,entry in cert["dates"].items():
+              assert entry["session_class"]=="MISSING_EVIDENCE"
+              assert "AWAITING_CALENDAR_OWNER_CERTIFICATION" in entry["restrictions"]
           supporting={k:paths.pop(k) for k in ("identity_acceptance","calendar_certification","calendar_summary")}
           a=build(**paths,supporting=supporting,pins=pins,output="extension-run-a")
           b=build(**paths,supporting=supporting,pins=pins,output="extension-run-b")
           assert a==b
           assert Path("extension-run-a/SHA256SUMS.txt").read_bytes()==Path("extension-run-b/SHA256SUMS.txt").read_bytes()
           assert hashlib.sha256(paths["original"].read_bytes()).hexdigest()==pins["original"]
+          assert a==receipt["manifest"]
+          out=Path("extension-run-a")
+          ledger=rows(out/"extension_certification_ledger.csv")
+          source=rows(paths["extension"])
+          assert len(ledger)==len(source)==159442
+          for i,(row,raw) in enumerate(zip(ledger,source),1):
+              assert row["observation_id"]==str(i)
+              assert json.loads(row["raw_row_json"])==raw
+              assert row["action"]=="HOLD" and row["eligible"]=="false"
+              assert row["raw_source_status"]=="RAW_SOURCE_UNAVAILABLE"
+              assert row["publication_authentication"]=="UNVERIFIED"
+          ids=rows(out/"security_identity_reconciliation.csv")
+          cal=rows(out/"calendar_validation_register.csv")
+          overlap=rows(out/"canonical_overlap_register.csv")
+          exc=rows(out/"extension_exception_register.csv")
+          cross=rows(out/"exception_classification_crosswalk.csv")
+          auth=rows(out/"original_source_authentication_register.csv")
+          assert all(len(t)==len(ledger) for t in (ids,cal,overlap,auth))
+          assert all(r["publication_authentication"]=="UNVERIFIED" and not r["published_at"] for r in auth)
+          assert len({r["observation_id"] for r in exc})==4490 and len(exc)==4545
+          assert all(r["historical_classification"]=="UNAVAILABLE" for r in cross)
+          report={"identity":dict(Counter(r["identity_status"] for r in ids)),
+                  "calendar":dict(Counter(r["agreement"] for r in cal)),
+                  "overlap_and_duplicate_affected_rows":{k:sum(int(r[k] or 0)>threshold for r in overlap) for k,threshold in (("original_symbol_matches",0),("original_canonical_matches",0),("extension_symbol_matches",1),("extension_canonical_matches",1))},
+                  "volume_reasons":dict(Counter(r["reason"] for r in exc if r["field"]=="volume")),
+                  "defect_reasons":dict(Counter(r["reason"] for r in exc)),
+                  "classification":dict(Counter("|".join(r[k] for k in ("numeric_domain","geometry","volume_issue")) for r in cross)),
+                  "rows":len(ledger),"admitted_records":0}
+          print("RECONCILIATION:",json.dumps(report,sort_keys=True))
           print(json.dumps(a,sort_keys=True))
+          Path("extension-reconciliation.json").write_text(json.dumps(report,sort_keys=True,indent=2)+"\\n")
+          
           PY
+      - name: Publish bounded HOLD evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: agent2-hold-extension-${{ github.event.pull_request.head.sha }}
+          path: |
+            extension-run-a/
+            extension-reconciliation.json
+          retention-days: 1
+          if-no-files-found: error
