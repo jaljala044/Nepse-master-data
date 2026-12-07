@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import io
 import json
 import os
 import tempfile
@@ -42,19 +43,42 @@ PASS = {
 
 
 def sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(1024 * 1024), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def git_blob_sha1_bytes(data: bytes) -> str:
+    header = f"blob {len(data)}\\0".encode("ascii")
+    return hashlib.sha1(header + data).hexdigest()
+
+
+def parse_csv_bytes(data: bytes, source: str) -> list[dict[str, str]]:
+    # Parse the exact immutable byte snapshot whose hashes were checked.
+    with io.TextIOWrapper(io.BytesIO(data), encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle)
+        if not reader.fieldnames:
+            raise ValueError(f"missing CSV header: {source}")
+        return list(reader)
+
+
+def load_verified_input(name: str, path: Path, expected_sha256: str) -> tuple[list[dict[str, str]], str]:
+    data = path.read_bytes()
+    actual_sha256 = sha256_bytes(data)
+    if actual_sha256.lower() != expected_sha256.lower():
+        raise ValueError(f"SHA-256 mismatch for {path}: expected {expected_sha256}, got {actual_sha256}")
+    expected_blob = SOURCE_PINS[name]["git_blob_sha1"]
+    actual_blob = git_blob_sha1_bytes(data)
+    if actual_blob != expected_blob:
+        raise ValueError(f"Git blob SHA-1 mismatch for {name}: expected {expected_blob}, got {actual_blob}")
+    return parse_csv_bytes(data, str(path)), actual_sha256
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
-    with path.open(newline="", encoding="utf-8-sig") as f:
-        reader = csv.DictReader(f)
-        if not reader.fieldnames:
-            raise ValueError(f"missing CSV header: {path}")
-        return list(reader)
+    return parse_csv_bytes(path.read_bytes(), str(path))
+
 
 
 def key(row: dict[str, str]) -> tuple[str, str, str]:
@@ -71,9 +95,7 @@ def verify_pin(path: Path, expected: str) -> None:
 
 
 def git_blob_sha1(path: Path) -> str:
-    data = path.read_bytes()
-    header = f"blob {len(data)}\0".encode("ascii")
-    return hashlib.sha1(header + data).hexdigest()
+    return git_blob_sha1_bytes(path.read_bytes())
 
 
 def verify_source_blob(name: str, path: Path) -> None:
@@ -81,6 +103,7 @@ def verify_source_blob(name: str, path: Path) -> None:
     actual = git_blob_sha1(path)
     if actual != expected:
         raise ValueError(f"Git blob SHA-1 mismatch for {name}: expected {expected}, got {actual}")
+
 
 
 def index_unique(rows: list[dict[str, str]], label: str) -> dict[tuple[str, str, str], dict[str, str]]:
@@ -456,29 +479,41 @@ def validate_report_targets(input_paths: dict[str, Path], output: Path, summary:
 
 def _write_csv_temp(target: Path, rows: list[dict], fieldnames: list[str],
                     extrasaction: str = "raise") -> Path:
-    with tempfile.NamedTemporaryFile(
-        mode="w", newline="", encoding="utf-8", dir=target.parent,
-        prefix=f".{target.name}.", suffix=".tmp", delete=False,
-    ) as handle:
-        temp_path = Path(handle.name)
-        writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction=extrasaction)
-        writer.writeheader()
-        writer.writerows(rows)
-        handle.flush()
-        os.fsync(handle.fileno())
-    return temp_path
+    temp_path = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", newline="", encoding="utf-8", dir=target.parent,
+            prefix=f".{target.name}.", suffix=".tmp", delete=False,
+        ) as handle:
+            temp_path = Path(handle.name)
+            writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction=extrasaction)
+            writer.writeheader()
+            writer.writerows(rows)
+            handle.flush()
+            os.fsync(handle.fileno())
+        return temp_path
+    except BaseException:
+        if temp_path is not None:
+            temp_path.unlink(missing_ok=True)
+        raise
 
 
 def _write_text_temp(target: Path, content: str) -> Path:
-    with tempfile.NamedTemporaryFile(
-        mode="w", encoding="utf-8", dir=target.parent,
-        prefix=f".{target.name}.", suffix=".tmp", delete=False,
-    ) as handle:
-        temp_path = Path(handle.name)
-        handle.write(content)
-        handle.flush()
-        os.fsync(handle.fileno())
-    return temp_path
+    temp_path = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=target.parent,
+            prefix=f".{target.name}.", suffix=".tmp", delete=False,
+        ) as handle:
+            temp_path = Path(handle.name)
+            handle.write(content)
+            handle.flush()
+            os.fsync(handle.fileno())
+        return temp_path
+    except BaseException:
+        if temp_path is not None:
+            temp_path.unlink(missing_ok=True)
+        raise
 
 
 def main() -> int:
@@ -493,16 +528,18 @@ def main() -> int:
     args = p.parse_args()
     paths = {n: getattr(args, n) for n in ("ledger", "turnover", "overlay", "blockers", "ca_evidence")}
     ca_report = validate_report_targets(paths, args.output, args.summary)
+    verified_rows = {}
+    input_sha256 = {}
     for n, path in paths.items():
-        verify_pin(path, getattr(args, f"{n}_sha256"))
-        verify_source_blob(n, path)
-    ledger_rows = read_csv(args.ledger)
+        verified_rows[n], input_sha256[n] = load_verified_input(
+            n, path, getattr(args, f"{n}_sha256"))
+    ledger_rows = verified_rows["ledger"]
     if len(ledger_rows) != args.expected_ledger_rows:
         raise ValueError(f"ledger row count mismatch: expected {args.expected_ledger_rows}, got {len(ledger_rows)}")
-    rows, summary = diagnose(ledger_rows, read_csv(args.turnover),
-                             read_csv(args.overlay), normalize_blockers(read_csv(args.blockers)),
-                             ca_evidence=read_csv(args.ca_evidence),
-                             sidecar_sha256=sha256(args.turnover))
+    rows, summary = diagnose(ledger_rows, verified_rows["turnover"],
+                             verified_rows["overlay"], normalize_blockers(verified_rows["blockers"]),
+                             ca_evidence=verified_rows["ca_evidence"],
+                             sidecar_sha256=input_sha256["turnover"])
 
     # Create both destination directories before any report is opened.
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -519,7 +556,7 @@ def main() -> int:
         "book_close_dates", "news_file",
     ]
     summary["ca_event_reconciliation_csv"] = ca_report.name
-    summary["input_sha256"] = {n: sha256(path) for n, path in paths.items()}
+    summary["input_sha256"] = input_sha256
     summary["input_provenance"] = SOURCE_PINS
 
     temporary = []
