@@ -4,12 +4,13 @@ This tool creates a record-level *diagnostic* from the canonical certification l
 
 ## Required inputs
 
-All four inputs are mandatory and must be SHA-256 pinned on the command line:
+All five inputs are mandatory and must be SHA-256 pinned on the command line:
 
 - `--ledger`: exact canonical certification CSV with `symbol,security_id,trade_date` identity and the existing gate columns.
 - `--turnover`: canonical turnover sidecar keyed by the same three identity fields.
 - `--overlay`: turnover evidence overlay keyed by the same identity fields; each matched row's `sidecar_sha256` must equal the actual SHA-256 of the supplied sidecar.
-- `--blockers`: either a normalized gate register (`symbol,security_id,trade_date,gate,status,blocker_code`) or the existing P0-CA per-ledger mapping (`symbol,security_id,trade_date,ca_clearance,point_in_time,adjusted_series_eligible`). The P0-CA mapping is available at `evidence/p0ca_ledger_ca_mapping_2026-12-06.csv` on producer commit `60dd691b96fbac2fd9de5c7cb486e621977067b5` (PR #101). It contains 211,311 rows and preserves `UNVERIFIED` statuses for CA, PIT and adjusted series; `NO_DETECTED_CA_EVENT_IN_WINDOW` is not treated as clearance. The mapping's raw-file SHA-256 must still be computed and supplied as `--blockers-sha256`. Missing gate coverage is a blocker, never a pass.
+- `--blockers`: either a normalized gate register (`symbol,security_id,trade_date,gate,status,blocker_code`) or the existing P0-CA per-ledger mapping (`symbol,security_id,trade_date,ca_clearance,point_in_time,adjusted_series_eligible`).
+- `--ca-evidence`: the P275 official NEPSE company-news reconciliation (`symbol,event_date,verdict,...`) from pinned commit `e9938f9a7d8de1edc79fcadd891466ac9aedc7a3`, file `evidence/p275_ca_official_news_reconciliation_2026-12-01.csv`. It is joined by exact `symbol + event_date` to ledger `symbol + trade_date`; ambiguous and unmatched events are counted, never forced to a security. The P0-CA mapping is available at `evidence/p0ca_ledger_ca_mapping_2026-12-06.csv` on producer commit `60dd691b96fbac2fd9de5c7cb486e621977067b5` (PR #101). It contains 211,311 rows and preserves `UNVERIFIED` statuses for CA, PIT and adjusted series; `NO_DETECTED_CA_EVENT_IN_WINDOW` is not treated as clearance. The mapping's raw-file SHA-256 must still be computed and supplied as `--blockers-sha256`. Missing gate coverage is a blocker, never a pass.
 
 External blocker statuses `PASS`, `VERIFIED`, and the narrowly allowed `NOT_APPLICABLE` are non-blocking. Any other status is retained as a blocker. The diagnostic does not infer a pass from absent rows.
 
@@ -37,7 +38,7 @@ The P0-CA mapping is a committed, record-level input; use its exact pinned commi
 
 The pinned A3 overlay already reports the following 127,777 missing-turnover breakdown: 34,362 multi-source exact-agreement candidates (not imported), 88,560 single-source-only records, 1,712 multi-source conflicts, and 3,143 with no floorsheet coverage. The 83,534 existing sidecar rows split into 74,577 floorsheet corroborations, 8,947 official corroborations, 8 rounding variances, and 2 floorsheet conflicts. The diagnostic preserves these as separate record-level recovery cohorts; it never converts candidate values into canonical turnover or admission.
 
-The P0-CA mapping reports CA, PIT and adjusted-series eligibility as UNVERIFIED for all 211,311 rows. Consequently, even rows with corroborated canonical turnover remain blocked pending independent resolution of those gates.
+The P0-CA mapping reports CA, PIT and adjusted-series eligibility as UNVERIFIED for all 211,311 rows. The P275 official-news reconciliation is attached to exact ledger symbol/date rows as review evidence only; its 62 corroborated, 2 nearby and 16 pre-feed verdicts do not automatically clear CA or authorize adjustment factors. Consequently, even rows with corroborated canonical turnover remain blocked pending independent resolution of those gates.
 
 ## Output guarantees
 
@@ -57,4 +58,4 @@ python3 -m unittest test_eligibility_diagnostic -v
 python3 -m unittest test_historical_gap_audit -v
 ```
 
-The diagnostic's four exact source files are now available in GitHub and are checked out by the `Master admission checks` workflow using sparse, commit-pinned checkouts. The workflow runs the 211,311-row diagnostic and uploads the record-level CSV plus JSON summary as an immutable Actions artifact. The separate original 28 GB staging audit is not rerun by this utility; its source files and audit artifacts remain untouched.
+The diagnostic's five exact source files are now available in GitHub and are checked out by the `Master admission checks` workflow using sparse, commit-pinned checkouts. The workflow runs the 211,311-row diagnostic and uploads the record-level CSV plus JSON summary as an immutable Actions artifact. The separate original 28 GB staging audit is not rerun by this utility; its source files and audit artifacts remain untouched.
