@@ -12,6 +12,7 @@ from pathlib import Path
 
 KEY_FIELDS = ("symbol", "security_id", "trade_date")
 SOURCE_PINS = {
+    "ca_evidence": {"repo": "jaljala044/Nepse-master-data", "ref": "e9938f9a7d8de1edc79fcadd891466ac9aedc7a3", "path": "evidence/p275_ca_official_news_reconciliation_2026-12-01.csv", "git_blob_sha1": "3c1b2597c641bbb6da647272e026edd3a53aa7a7"},
     "ledger": {"repo": "jaljala044/Nepse-master-data", "ref": "49b9e8bf41611386372569fa4f5df5d51050f506", "path": "evidence/canonical_record_certification_2026-12-05a.csv", "git_blob_sha1": "9797e7f643d1842ab626eaa0c0507c0a797fb94e"},
     "turnover": {"repo": "jaljala044/Nepse-master-data", "ref": "49b9e8bf41611386372569fa4f5df5d51050f506", "path": "evidence/canonical_record_turnover_2026-12-05a.csv", "git_blob_sha1": "1b598151c07b1a2117024d6fb0f9241086792702"},
     "overlay": {"repo": "jaljala044/Nepse-master-data", "ref": "d1872f44ce27cd59aab06208ed36cc98404882fe", "path": "evidence/a3_p0_turnover/turnover_evidence_overlay_2026-12-05a.csv", "git_blob_sha1": "24b3b2afb30fbee085eb2728f32b2c5b25684894"},
@@ -119,6 +120,7 @@ def normalize_blockers(rows: list[dict[str, str]]) -> list[dict[str, str]]:
 
 def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
              overlay: list[dict[str, str]], blockers: list[dict[str, str]],
+             ca_evidence: list[dict[str, str]] | None = None,
              sidecar_sha256: str | None = None) -> tuple[list[dict], dict]:
     ledger_keys = [key(r) for r in ledger]
     if len(set(ledger_keys)) != len(ledger_keys):
@@ -142,6 +144,33 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
             blocker_map.setdefault(k, set()).add(f"{gate}:UNSUPPORTED_NOT_APPLICABLE")
 
     ledger_key_set = set(ledger_keys)
+    ledger_by_symbol_date: dict[tuple[str, str], list[tuple[str, str, str]]] = {}
+    for ledger_key in ledger_keys:
+        ledger_by_symbol_date.setdefault((ledger_key[0], ledger_key[2]), []).append(ledger_key)
+    ca_by_ledger_key: dict[tuple[str, str, str], dict[str, str]] = {}
+    ca_unmatched = 0
+    ca_ambiguous = 0
+    ca_rows = ca_evidence or []
+    ca_seen = set()
+    ca_verdict_counts = Counter()
+    for ca in ca_rows:
+        symbol = (ca.get("symbol") or "").strip()
+        event_date = (ca.get("event_date") or "").strip()
+        if not symbol or not event_date:
+            raise ValueError(f"incomplete CA evidence identity: {ca!r}")
+        ca_key = (symbol, event_date)
+        if ca_key in ca_seen:
+            raise ValueError(f"duplicate CA evidence symbol/date: {ca_key!r}")
+        ca_seen.add(ca_key)
+        matches = ledger_by_symbol_date.get(ca_key, [])
+        verdict = (ca.get("verdict") or "").strip().upper()
+        ca_verdict_counts[verdict or "MISSING_VERDICT"] += 1
+        if len(matches) == 1:
+            ca_by_ledger_key[matches[0]] = ca
+        elif not matches:
+            ca_unmatched += 1
+        else:
+            ca_ambiguous += 1
     orphan_blocker_keys = set(blocker_gates) - ledger_key_set
     if orphan_blocker_keys:
         raise ValueError(f"blocker register contains {len(orphan_blocker_keys)} keys absent from canonical ledger")
@@ -153,6 +182,14 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
     for ordinal, row in enumerate(ledger, start=1):
         k = key(row)
         reasons = set()
+        ca = ca_by_ledger_key.get(k)
+        ca_verdict = (ca.get("verdict") or "").strip().upper() if ca else ""
+        if ca_verdict == "OFFICIAL_NEWS_CORROBORATED":
+            reasons.add("CA_EVIDENCE:OFFICIAL_NEWS_CORROBORATED_REVIEW_ONLY")
+        elif ca_verdict == "OFFICIAL_NEWS_NEARBY_REVIEW":
+            reasons.add("CA_EVIDENCE:OFFICIAL_NEWS_NEARBY_REVIEW")
+        elif ca_verdict == "NO_OFFICIAL_NEWS_IN_FEED_WINDOW":
+            reasons.add("CA_EVIDENCE:PRE_FEED_SOURCE_UNAVAILABLE")
         for gate in GATES:
             value = (row.get(gate) or "").strip().upper()
             if value not in PASS[gate]:
@@ -274,6 +311,15 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
                 ("\x1f".join(k) + "\x1f" + json.dumps(row, sort_keys=True)).encode()
             ).hexdigest(),
             "symbol": k[0], "security_id": k[1], "trade_date": k[2],
+            "ca_evidence_verdict": ca_verdict,
+            "ca_event_date": ca.get("event_date", "") if ca else "",
+            "ca_news_published_date": ca.get("news_published_date", "") if ca else "",
+            "ca_days_offset": ca.get("days_offset", "") if ca else "",
+            "ca_news_headline": ca.get("news_headline", "") if ca else "",
+            "ca_bonus_pct_extracted": ca.get("bonus_pct_extracted", "") if ca else "",
+            "ca_right_ratio_extracted": ca.get("right_ratio_extracted", "") if ca else "",
+            "ca_book_close_dates": ca.get("book_close_dates", "") if ca else "",
+            "ca_news_file": ca.get("news_file", "") if ca else "",
             "turnover_overlap": turnover_status,
             "turnover_recovery_cohort": turnover_recovery_cohort,
             "turnover_candidate_value": candidate,
@@ -295,6 +341,11 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
         "turnover_overlay_keys_outside_ledger": len(set(overlay_idx) - ledger_key_set),
         "cohort_counts": dict(sorted(cohort_counts.items())),
         "recovery_cohort_counts": dict(sorted(cohort_counts.items())),
+        "ca_evidence_rows": len(ca_rows),
+        "ca_evidence_matched_to_unique_ledger_rows": len(ca_by_ledger_key),
+        "ca_evidence_unmatched": ca_unmatched,
+        "ca_evidence_ambiguous": ca_ambiguous,
+        "ca_evidence_verdict_counts": dict(sorted(ca_verdict_counts.items())),
         "diagnostic_clear_candidates": sum(1 for r in output if r["eligibility_result"] == "DIAGNOSTIC_CLEAR_REQUIRES_INDEPENDENT_REVIEW"),
         "blocked_records": sum(1 for r in output if r["eligibility_result"] == "BLOCKED"),
         "admission_status_before_counts": dict(sorted(admission_before_counts.items())),
@@ -310,14 +361,14 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
-    for name in ("ledger", "turnover", "overlay", "blockers"):
+    for name in ("ledger", "turnover", "overlay", "blockers", "ca_evidence"):
         p.add_argument(f"--{name}", required=True, type=Path)
         p.add_argument(f"--{name}-sha256", required=True)
     p.add_argument("--expected-ledger-rows", type=int, default=211311)
     p.add_argument("--output", required=True, type=Path)
     p.add_argument("--summary", required=True, type=Path)
     args = p.parse_args()
-    paths = {n: getattr(args, n) for n in ("ledger", "turnover", "overlay", "blockers")}
+    paths = {n: getattr(args, n) for n in ("ledger", "turnover", "overlay", "blockers", "ca_evidence")}
     for n, path in paths.items():
         verify_pin(path, getattr(args, f"{n}_sha256"))
         verify_source_blob(n, path)
@@ -326,6 +377,7 @@ def main() -> int:
         raise ValueError(f"ledger row count mismatch: expected {args.expected_ledger_rows}, got {len(ledger_rows)}")
     rows, summary = diagnose(ledger_rows, read_csv(args.turnover),
                              read_csv(args.overlay), normalize_blockers(read_csv(args.blockers)),
+                             ca_evidence=read_csv(args.ca_evidence),
                              sidecar_sha256=sha256(args.turnover))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w", newline="", encoding="utf-8") as f:
