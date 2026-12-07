@@ -529,7 +529,7 @@ def main() -> int:
         }, sort_keys=True, separators=(",", ":")).encode("utf-8")
         summary["diagnostic_run_id"] = hashlib.sha256(run_material).hexdigest()
         summary_tmp = _write_text_temp(args.summary,
-                                       json.dumps(summary, indent=2, sort_keys=True) + "\\n")
+                                       json.dumps(summary, indent=2, sort_keys=True) + "\n")
         temporary.append((summary_tmp, args.summary))
 
         # Publish the manifest last. Its hashes identify the exact CSV pair;
