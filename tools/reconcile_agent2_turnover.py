@@ -5,6 +5,8 @@ import hashlib
 import io
 import json
 import zipfile
+import os
+import tempfile
 from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
@@ -41,6 +43,29 @@ def aggregate(records):
         groups[r["symbol"]].append((q,p,a))
     return {s:dict(volume=sum(x[0] for x in v),high=max(x[1] for x in v),low=min(x[1] for x in v),amount=sum(x[2] for x in v),contracts=len(v)) for s,v in groups.items()}
 
+def disposition(r,ch,g):
+    return dict(symbol=r["symbol"],security_id=r["security_id"],trade_date=DAY,chukul_amount=str(ch),socrate_amount=str(g["amount"]),difference="0.0",volume=str(g["volume"]),high=str(g["high"]),low=str(g["low"]),contracts=g["contracts"],source_sha256=MEMBER,urek_status="MISSING_FILE",disposition="AGREEMENT_REVIEW",action="HOLD",eligible="false")
+
+def publish(records,output,expected):
+    """Verify staged bytes before atomic, no-overwrite publication."""
+    if output.exists():
+        raise FileExistsError(output)
+    temp=None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w",newline="",encoding="utf-8",dir=output.parent,prefix=".turnover-",delete=False) as f:
+            temp=Path(f.name)
+            w=csv.DictWriter(f,fieldnames=list(records[0]),lineterminator="\n")
+            w.writeheader()
+            w.writerows(records)
+            f.flush()
+            os.fsync(f.fileno())
+        if sha(temp.read_bytes())!=expected:
+            raise ValueError("Reconstructed output differs from original disposition CSV")
+        os.link(temp,output)
+    finally:
+        if temp is not None:
+            temp.unlink(missing_ok=True)
+
 def build(acquisition,recovery,output):
     for path,pin in ((acquisition,ACQUISITION),(recovery,RECOVERY)):
         if sha(path.read_bytes())!=pin:
@@ -67,12 +92,8 @@ def build(acquisition,recovery,output):
         g=groups[r["symbol"]]
         if ch!=g["amount"]:
             raise ValueError("Candidate turnover mismatch")
-        result.append(dict(symbol=r["symbol"],security_id=r["security_id"],trade_date=DAY,chukul_amount=str(ch),socrate_amount=str(ch),difference="0.0",volume=str(g["volume"]),high=str(g["high"]),low=str(g["low"]),contracts=g["contracts"],source_sha256=MEMBER,urek_status="MISSING_FILE",disposition="AGREEMENT_REVIEW",action="HOLD",eligible="false"))
-    with output.open("x",newline="",encoding="utf-8") as f:
-        w=csv.DictWriter(f,fieldnames=list(result[0]),lineterminator="\n")
-        w.writeheader();w.writerows(result)
-    if sha(output.read_bytes())!=OUTPUT:
-        raise ValueError("Reconstructed output differs from original disposition CSV")
+        result.append(disposition(r,ch,g))
+    publish(result,output,OUTPUT)
     return result
 
 if __name__=="__main__":
