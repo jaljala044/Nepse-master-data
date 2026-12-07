@@ -50,6 +50,38 @@ class EligibilityDiagnosticTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate CA evidence symbol/date"):
             diagnose(ledger(), [], [], gates(), ca_evidence=ca)
 
+    def test_ca_unmatched_event_reports_symbol_and_nearest_date_without_fuzzy_join(self):
+        ca = [{"symbol": "AAA", "event_date": "2025-01-04",
+               "verdict": "OFFICIAL_NEWS_CORROBORATED", "news_published_date": "2024-12-20"}]
+        rows, summary = diagnose(ledger(), [], [], gates(), ca_evidence=ca)
+        self.assertEqual(rows[0]["ca_evidence_verdict"], "")
+        record = summary["ca_evidence_unmatched_records"][0]
+        self.assertEqual(record["match_status"], "SYMBOL_FOUND_DATE_NOT_IN_LEDGER")
+        self.assertEqual(record["candidate_security_ids"], "1")
+        self.assertEqual(record["nearest_prior_trade_date"], "2025-01-02")
+        self.assertEqual(record["prior_calendar_days"], 2)
+        self.assertEqual(record["nearest_next_trade_date"], "")
+
+    def test_ca_symbol_absent_from_ledger_is_classified(self):
+        ca = [{"symbol": "ZZZ", "event_date": "2025-01-02",
+               "verdict": "OFFICIAL_NEWS_CORROBORATED"}]
+        rows, summary = diagnose(ledger(), [], [], gates(), ca_evidence=ca)
+        self.assertEqual(summary["ca_evidence_unmatched_records"][0]["match_status"], "SYMBOL_NOT_IN_LEDGER")
+        self.assertEqual(summary["ca_evidence_unmatched_records"][0]["candidate_security_ids"], "")
+
+    def test_ca_ambiguous_exact_date_lists_all_security_ids(self):
+        records = ledger() + [{**ledger()[0], "security_id": "2"}]
+        ca = [{"symbol": "AAA", "event_date": "2025-01-02",
+               "verdict": "OFFICIAL_NEWS_CORROBORATED"}]
+        rows, summary = diagnose(records, [], [], gates() + [
+            {"symbol": "AAA", "security_id": "2", "trade_date": "2025-01-02",
+             "gate": g, "status": "PASS", "blocker_code": "NONE"}
+            for g in ("CORPORATE_ACTION", "PIT", "ADJUSTED_SERIES")
+        ], ca_evidence=ca)
+        self.assertEqual(summary["ca_evidence_ambiguous_records"][0]["candidate_security_ids"], "1|2")
+        self.assertEqual(summary["ca_evidence_ambiguous_records"][0]["match_status"],
+                         "MULTIPLE_LEDGER_SECURITY_IDS_FOR_SYMBOL_DATE")
+
     def test_existing_p0ca_mapping_is_accepted_as_gate_register(self):
         source = [{"symbol": "AAA", "security_id": "1", "trade_date": "2025-01-02",
                    "ca_clearance": "UNVERIFIED", "point_in_time": "UNVERIFIED",
