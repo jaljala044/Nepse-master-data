@@ -8,6 +8,7 @@ import csv
 import hashlib
 import json
 from datetime import date, timedelta
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -102,12 +103,16 @@ def load_candidate_events():
         for row in csv.DictReader(f):
             if row.get("symbol") in {"BNHC", "DORDI", "LBBL"}:
                 zeuton_actions.append(row)
-    zeuton_keys = {
-        (r.get("symbol", ""), r.get("bs_year_label", ""), r.get("ratio", ""))
-        for r in zeuton_actions
-    }
+    zeuton_keys = set()
+    for r in zeuton_actions:
+        try:
+            ratio = Decimal(r.get("ratio", "")).normalize()
+        except InvalidOperation:
+            continue
+        zeuton_keys.add((r.get("symbol", ""), r.get("bs_year_label", ""), ratio))
     for row in CANDIDATE_BOOK_CLOSES:
-        if (row["symbol"], row["fiscal_year"], row["bonus_pct"]) not in zeuton_keys:
+        key = (row["symbol"], row["fiscal_year"], Decimal(row["bonus_pct"]).normalize())
+        if key not in zeuton_keys:
             raise AssertionError(f"secondary candidate does not match pinned Zeuton row: {row}")
         event = dict(row)
         event["candidate_event_date"] = first_verified_open_after(row["book_close_date"], calendar)
