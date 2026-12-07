@@ -12,6 +12,10 @@ class DiagnosticTests(unittest.TestCase):
   self.assertEqual(turnover_disposition(overlay())[0],"AVAILABLE_NOT_IMPORTED")
   _,s=build_diagnostic([ledger()],[overlay()],[ca()])
   self.assertEqual(s["admitted_records_after"],0)
+ def test_verified_turnover_is_not_downgraded(self):
+  l=ledger(turnover_evidence="VERIFIED",ca_clearance="VERIFIED",point_in_time="VERIFIED",adjusted_series_eligible="VERIFIED")
+  r,_=build_diagnostic([l],[overlay()],[ca(ca_clearance="VERIFIED")])
+  self.assertNotIn("turnover",r[0]["blockers"])
  def test_no_detected_ca_does_not_clear_ca_gate(self):
   r,_=build_diagnostic([ledger()],[overlay()],[ca()])
   self.assertIn("corporate_action",r[0]["blockers"])
