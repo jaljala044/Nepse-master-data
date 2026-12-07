@@ -1,0 +1,168 @@
+"""Regression tests for the historical gap audit tooling.
+
+Validates register schema, classification vocabulary, population
+reconciliation, no-double-counting and input integrity. Read-only:
+does not modify any source file.
+"""
+import csv
+import hashlib
+import json
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tools.historical_gap_audit.hga_lib import (AUDIT_START, GAP_CLASSES,
+                                               LATEST_QUALIFIED_SESSION,
+                                               OUT, INPUT_PINS, INPUTS)
+
+EVID = OUT
+SCHEMA = ["trading_date", "symbol", "security_id", "missing_data_type",
+          "missing_field", "expected_record_count", "actual_record_count",
+          "missing_record_count", "gap_classification", "source_repository",
+          "source_branch", "source_commit_sha", "source_file_path",
+          "source_sha256", "available_recovery_sources", "evidence_reference",
+          "data_quality", "recovery_status", "responsible_agent"]
+
+REGISTER_FILES = [
+    "trading_calendar_gap_report.csv",
+    "missing_floorsheet_dates.csv",
+    "incomplete_floorsheet_transactions.csv",
+    "missing_ohlcv_records.csv",
+    "missing_turnover_records.csv",
+    "missing_broker_records.csv",
+    "missing_index_and_sector_data.csv",
+    "missing_corporate_action_evidence.csv",
+]
+
+
+def read(name):
+    p = os.path.join(EVID, name)
+    if not os.path.exists(p):
+        return []
+    with open(p, newline="") as f:
+        return list(csv.DictReader(f))
+
+
+class TestRegisterSchema(unittest.TestCase):
+    def test_all_required_outputs_exist(self):
+        required = [
+            "historical_source_inventory.csv", "trading_calendar_gap_report.csv",
+            "missing_floorsheet_dates.csv", "incomplete_floorsheet_transactions.csv",
+            "missing_ohlcv_records.csv", "missing_turnover_records.csv",
+            "missing_broker_records.csv", "missing_index_and_sector_data.csv",
+            "missing_corporate_action_evidence.csv",
+            "historical_coverage_by_year.csv", "historical_coverage_by_date.csv",
+            "consolidated_data_recovery_backlog.csv",
+            "historical_data_gap_audit.json", "AUDIT_REPORT.md",
+            "SHA256SUMS.txt", "REPRODUCE.md",
+            "HANDOVER_AGENT8.md", "HANDOVER_AGENT9.md",
+            "AGENT11_QUALIFICATION_EVIDENCE.md",
+        ]
+        for name in required:
+            self.assertTrue(os.path.exists(os.path.join(EVID, name)), name)
+
+    def test_register_schema_columns(self):
+        for name in REGISTER_FILES:
+            rows = read(name)
+            self.assertTrue(rows, name)
+            self.assertEqual(list(rows[0].keys()), SCHEMA, name)
+
+    def test_classification_vocabulary(self):
+        valid = set(GAP_CLASSES) | {""}
+        for name in REGISTER_FILES:
+            for r in read(name):
+                self.assertIn(r["gap_classification"], valid,
+                              f"{name}:{r.get('trading_date')}:{r.get('gap_classification')}")
+
+
+class TestPopulationReconciliation(unittest.TestCase):
+    def test_turnover_missing_population(self):
+        rows = read("missing_turnover_records.csv")
+        self.assertEqual(len(rows), 127777)
+        keys = {(r["symbol"], r["trading_date"]) for r in rows}
+        self.assertEqual(len(keys), 127777)  # no double counting
+
+    def test_turnover_classification_decomposition(self):
+        from collections import Counter
+        c = Counter(r["gap_classification"] for r in read("missing_turnover_records.csv"))
+        self.assertEqual(c["AVAILABLE_NOT_IMPORTED"], 34362)
+        self.assertEqual(c["PARTIALLY_AVAILABLE"], 88560)
+        self.assertEqual(c["SOURCE_CONFLICT"], 1712)
+        self.assertEqual(c["MISSING_ALL_ACCESSIBLE_SOURCES"], 3143)
+        self.assertEqual(sum(c.values()), 127777)
+
+    def test_dedup_rows_in_ohlcv_register(self):
+        rows = [r for r in read("missing_ohlcv_records.csv")
+                if r["missing_field"] == "canonical_admission"]
+        self.assertEqual(len(rows), 177974)
+
+    def test_restricted_636_rows_reconciled(self):
+        rows = [r for r in read("incomplete_floorsheet_transactions.csv")
+                if r["missing_field"] == "broker_adjudication_flag"]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["actual_record_count"], "636")
+
+    def test_reported_populations_in_master_json(self):
+        d = json.load(open(os.path.join(EVID, "historical_data_gap_audit.json")))
+        rp = d["reported_populations_reconciled"]
+        for k in ("211311_blocked_certification_records",
+                  "127777_SOURCE_TURNOVER_MISSING",
+                  "159442_hold_only_extension_observations",
+                  "177974_distinct_price_history_keys",
+                  "636_restricted_floorsheet_rows"):
+            self.assertIn(k, rp)
+
+
+class TestCalendarAndCoverage(unittest.TestCase):
+    def test_open_session_denominators(self):
+        cal = json.load(open(os.path.join(EVID, "calendar_audit_summary.json")))
+        self.assertEqual(cal["verified_open_sessions_2015_2026"], 2719)
+        self.assertEqual(cal["audit_window"], [AUDIT_START, LATEST_QUALIFIED_SESSION])
+
+    def test_no_missing_floorsheet_dates_fully_absent(self):
+        rows = read("missing_floorsheet_dates.csv")
+        fully = [r for r in rows
+                 if r["gap_classification"] == "MISSING_ALL_ACCESSIBLE_SOURCES"]
+        self.assertEqual(fully, [])
+
+    def test_coverage_by_year_rows(self):
+        rows = read("historical_coverage_by_year.csv")
+        self.assertEqual([int(r["year"]) for r in rows], list(range(2015, 2027)))
+        for r in rows:
+            sess = int(r["verified_trading_sessions"])
+            fs_ok = int(r["floorsheet_dates_with_transactions"])
+            fs_inc = int(r["floorsheet_dates_incomplete_or_missing"])
+            self.assertLessEqual(fs_ok + fs_inc, sess + 2)  # +2 exceptional tolerance
+
+    def test_coverage_by_date_rows(self):
+        rows = read("historical_coverage_by_date.csv")
+        self.assertEqual(len(rows), 2719)
+        for r in rows:
+            self.assertIn(r["calendar_status"],
+                          ("verified_open", "verified_exceptional_open",
+                           "project_accepted_open"))
+
+
+class TestInputIntegrity(unittest.TestCase):
+    def test_overlay_sha256_pin(self):
+        p = INPUT_PINS["turnover_overlay"]["local"]
+        h = hashlib.sha256(open(p, "rb").read()).hexdigest()
+        self.assertEqual(h, INPUT_PINS["turnover_overlay"]["sha256"])
+
+    def test_turnover_never_zero_filled(self):
+        # missing turnover register must not fabricate values
+        for r in read("missing_turnover_records.csv")[:5000]:
+            self.assertNotIn(r["data_quality"], ("0", "0.0"))
+            self.assertEqual(r["missing_field"], "turnover")
+
+    def test_admitted_records_zero_everywhere(self):
+        d = json.load(open(os.path.join(EVID, "historical_data_gap_audit.json")))
+        self.assertEqual(d["admitted_records"], 0)
+        self.assertEqual(d["production"], "HOLD")
+        self.assertEqual(d["ai_buy"], "DISABLED")
+        self.assertEqual(d["expenditure_usd"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
