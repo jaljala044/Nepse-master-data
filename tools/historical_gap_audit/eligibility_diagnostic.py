@@ -161,6 +161,14 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
 
         t = sidecar.get(k)
         o = overlay_idx.get(k)
+        if t and o:
+            overlap_counts["sidecar_and_overlay_exact_key"] += 1
+        elif t:
+            overlap_counts["sidecar_only"] += 1
+        elif o:
+            overlap_counts["overlay_only"] += 1
+        else:
+            overlap_counts["no_turnover_overlap"] += 1
         turnover_status = (o.get("turnover_status") or "UNKNOWN").strip().upper() if o else "NO_EXACT_MATCH"
         sources = (o.get("floorsheet_sources") or "").strip() if o else ""
         candidate = (o.get("floorsheet_candidate") or "").strip() if o else ""
@@ -206,7 +214,10 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
                 reasons.add("TURNOVER:SIDECAR_HASH_MISMATCH")
                 turnover_status = "SIDECAR_HASH_MISMATCH"
 
-        if turnover_status in {"CORROBORATED_OFFICIAL", "CORROBORATED_FLOORSHEET"}:
+        if turnover_status == "SIDECAR_HASH_MISMATCH":
+            reasons.add("TURNOVER:SIDECAR_HASH_MISMATCH")
+            turnover_recovery_cohort = "SIDECAR_HASH_MISMATCH"
+        elif turnover_status in {"CORROBORATED_OFFICIAL", "CORROBORATED_FLOORSHEET"}:
             if t is None or sidecar_value is None or sidecar_value <= 0:
                 reasons.add("TURNOVER:CORROBORATED_STATUS_WITHOUT_VALID_SIDECAR")
                 turnover_recovery_cohort = "CORROBORATION_WITHOUT_VALID_SIDECAR"
@@ -252,11 +263,6 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
             overlap_counts["missing_external_gate_rows"] += len(missing_gates)
         else:
             overlap_counts["complete_external_gate_coverage"] += 1
-        if o and sidecar_sha256:
-            declared = (o.get("sidecar_sha256") or "").strip().lower()
-            if declared != sidecar_sha256.lower():
-                reasons.add("TURNOVER:SIDECAR_HASH_MISMATCH")
-                turnover_status = "SIDECAR_HASH_MISMATCH"
         # Recovery cohort ranks turnover evidence; independent eligibility gates remain separate.
         cohort = turnover_recovery_cohort
         cohort_counts[cohort] += 1
