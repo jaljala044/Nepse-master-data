@@ -9,7 +9,7 @@ All four inputs are mandatory and must be SHA-256 pinned on the command line:
 - `--ledger`: exact canonical certification CSV with `symbol,security_id,trade_date` identity and the existing gate columns.
 - `--turnover`: canonical turnover sidecar keyed by the same three identity fields.
 - `--overlay`: turnover evidence overlay keyed by the same identity fields; each matched row's `sidecar_sha256` must equal the actual SHA-256 of the supplied sidecar.
-- `--blockers`: normalized blocker register with `symbol,security_id,trade_date,gate,status,blocker_code`. It must contain one or more rows for each ledger key for each of `CORPORATE_ACTION`, `PIT`, and `ADJUSTED_SERIES`. Missing gate coverage is a blocker, never a pass.
+- `--blockers`: either a normalized gate register (`symbol,security_id,trade_date,gate,status,blocker_code`) or the existing P0-CA per-ledger mapping (`symbol,security_id,trade_date,ca_clearance,point_in_time,adjusted_series_eligible`). The P0-CA mapping is available at `evidence/p0ca_ledger_ca_mapping_2026-12-06.csv` on producer commit `60dd691b96fbac2fd9de5c7cb486e621977067b5` (PR #101). It contains 211,311 rows and preserves `UNVERIFIED` statuses for CA, PIT and adjusted series; `NO_DETECTED_CA_EVENT_IN_WINDOW` is not treated as clearance. The mapping's raw-file SHA-256 must still be computed and supplied as `--blockers-sha256`. Missing gate coverage is a blocker, never a pass.
 
 External blocker statuses `PASS`, `VERIFIED`, and the narrowly allowed `NOT_APPLICABLE` are non-blocking. Any other status is retained as a blocker. The diagnostic does not infer a pass from absent rows.
 
@@ -31,7 +31,7 @@ python3 tools/historical_gap_audit/eligibility_diagnostic.py \
   --summary /tmp/historical_eligibility_diagnostic.json
 ```
 
-The external blocker register must be produced from the independently reviewed corporate-action, PIT, and adjusted-series evidence. A missing source or unavailable register is a hard stop; do not create an empty file to make the command pass.
+The P0-CA mapping is a committed, record-level input; use its exact pinned commit and verify its SHA-256 locally before running. It does not independently clear any CA, PIT or adjusted-series blocker. If a newer mapping is used, pin that exact commit and hash. A missing source or unavailable register is a hard stop; do not create an empty file to make the command pass.
 
 ## Output guarantees
 
