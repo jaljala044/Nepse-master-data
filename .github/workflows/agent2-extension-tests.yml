@@ -110,7 +110,8 @@ jobs:
                   "rows":len(ledger),"admitted_records":0}
           print("RECONCILIATION:",json.dumps(report,sort_keys=True))
           print(json.dumps(a,sort_keys=True))
-          Path("extension-reconciliation.json").write_text(json.dumps(report,sort_keys=True,indent=2)+"\\n")
+          Path("extension-reconciliation.json").write_text(json.dumps(report,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+          assert json.loads(Path("extension-reconciliation.json").read_text(encoding="utf-8"))==report
           
           PY
       - name: Publish bounded HOLD evidence
