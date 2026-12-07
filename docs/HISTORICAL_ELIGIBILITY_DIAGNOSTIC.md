@@ -1,0 +1,54 @@
+# Read-only historical eligibility diagnostic
+
+This tool creates a record-level *diagnostic* from the canonical certification ledger, turnover sidecar, turnover overlay, and a normalized external blocker register. It does not repair data, change an eligibility field, write to the source files, or admit records.
+
+## Required inputs
+
+All four inputs are mandatory and must be SHA-256 pinned on the command line:
+
+- `--ledger`: exact canonical certification CSV with `symbol,security_id,trade_date` identity and the existing gate columns.
+- `--turnover`: canonical turnover sidecar keyed by the same three identity fields.
+- `--overlay`: turnover evidence overlay keyed by the same identity fields; each matched row's `sidecar_sha256` must equal the actual SHA-256 of the supplied sidecar.
+- `--blockers`: normalized blocker register with `symbol,security_id,trade_date,gate,status,blocker_code`. It must contain one or more rows for each ledger key for each of `CORPORATE_ACTION`, `PIT`, and `ADJUSTED_SERIES`. Missing gate coverage is a blocker, never a pass.
+
+External blocker statuses `PASS`, `VERIFIED`, and the narrowly allowed `NOT_APPLICABLE` are non-blocking. Any other status is retained as a blocker. The diagnostic does not infer a pass from absent rows.
+
+## Example invocation
+
+Use independently verified raw-file SHA-256 values. Do not substitute Git blob SHA-1 values.
+
+```bash
+python3 tools/historical_gap_audit/eligibility_diagnostic.py \
+  --ledger /inputs/canonical_record_certification_2026-12-05a.csv \
+  --ledger-sha256 "$LEDGER_SHA256" \
+  --turnover /inputs/canonical_record_turnover_2026-12-05a.csv \
+  --turnover-sha256 "$TURNOVER_SHA256" \
+  --overlay /inputs/turnover_evidence_overlay_2026-12-05a.csv \
+  --overlay-sha256 "$OVERLAY_SHA256" \
+  --blockers /inputs/record_level_external_blockers.csv \
+  --blockers-sha256 "$BLOCKERS_SHA256" \
+  --output /tmp/historical_eligibility_diagnostic.csv \
+  --summary /tmp/historical_eligibility_diagnostic.json
+```
+
+The external blocker register must be produced from the independently reviewed corporate-action, PIT, and adjusted-series evidence. A missing source or unavailable register is a hard stop; do not create an empty file to make the command pass.
+
+## Output guarantees
+
+- One output row per canonical ledger row, in original input order.
+- Composite identity `symbol + security_id + trade_date` is validated and duplicates are rejected.
+- A row-level SHA-256 binds the original ledger row contents and identity.
+- Exact-key turnover overlap is reported separately for sidecar and overlay.
+- Overlay-to-sidecar hash mismatch blocks the record.
+- Every blocker combination and recovery cohort is preserved.
+- Before/after admission values are identical; summary states `admission_status_mutated=false`, `admitted_records=0`, `production=HOLD`, and `ai_buy=DISABLED`.
+- A clean diagnostic row is only an independent-review candidate, not an approval or admission.
+
+## Validation
+
+```bash
+python3 -m unittest test_eligibility_diagnostic -v
+python3 -m unittest test_historical_gap_audit -v
+```
+
+The repository's historical 211,311-row physical audit is not rerun by this utility. Its original source files and audit artifacts remain untouched. A physical run still requires the owner's actual staging inputs and independently pinned blocker registers.
