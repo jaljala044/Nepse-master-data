@@ -39,7 +39,7 @@ class EligibilityDiagnosticTests(unittest.TestCase):
                    adjusted_series_eligible="NOT_APPLICABLE")
         side = [{"symbol": "AAA", "security_id": "1", "trade_date": "2025-01-02", "turnover": "100"}]
         overlay = [{"symbol": "AAA", "security_id": "1", "trade_date": "2025-01-02",
-                    "turnover_status": "VERIFIED", "sidecar_sha256": "abc"}]
+                    "turnover_status": "CORROBORATED_OFFICIAL", "turnover_value": "100", "sidecar_sha256": "abc"}]
         rows, summary = diagnose([row], side, overlay, gates(), "abc")
         self.assertEqual(rows[0]["recovery_cohort"], "ALL_DIAGNOSTIC_GATES_CLEAR_REQUIRES_INDEPENDENT_REVIEW")
         self.assertEqual(rows[0]["admission_status_before"], "BLOCKED")
@@ -63,7 +63,7 @@ class EligibilityDiagnosticTests(unittest.TestCase):
     def test_overlay_sidecar_hash_mismatch_blocks(self):
         side = [{"symbol": "AAA", "security_id": "1", "trade_date": "2025-01-02", "turnover": "100"}]
         overlay = [{"symbol": "AAA", "security_id": "1", "trade_date": "2025-01-02",
-                    "turnover_status": "VERIFIED", "sidecar_sha256": "wrong"}]
+                    "turnover_status": "CORROBORATED_OFFICIAL", "turnover_value": "100", "sidecar_sha256": "wrong"}]
         rows, _ = diagnose(ledger(), side, overlay, gates(), "expected")
         self.assertIn("TURNOVER:SIDECAR_HASH_MISMATCH", rows[0]["blockers"])
 
@@ -73,6 +73,46 @@ class EligibilityDiagnosticTests(unittest.TestCase):
                     "turnover_status": "UNVERIFIED", "sidecar_sha256": "abc"}]
         rows, _ = diagnose(ledger(), side, overlay, gates(), "abc")
         self.assertIn("TURNOVER:UNVERIFIED", rows[0]["blockers"])
+
+    def test_missing_multi_source_candidate_is_not_admitted(self):
+        overlay = [{"symbol": "AAA", "security_id": "1", "trade_date": "2025-01-02",
+                    "turnover_status": "MISSING", "floorsheet_sources": "chukul;hf",
+                    "floorsheet_candidate": "100", "floorsheet_detail": "chukul=100;hf=100",
+                    "sidecar_sha256": "abc"}]
+        rows, _ = diagnose(ledger(), [], overlay, gates())
+        self.assertEqual(rows[0]["turnover_recovery_cohort"], "MULTI_SOURCE_EXACT_CANDIDATE_NOT_IMPORTED")
+        self.assertIn("TURNOVER:MULTI_SOURCE_CANDIDATE_NOT_IMPORTED", rows[0]["blockers"])
+
+    def test_missing_conflicting_sources_are_separated(self):
+        overlay = [{"symbol": "AAA", "security_id": "1", "trade_date": "2025-01-02",
+                    "turnover_status": "MISSING", "floorsheet_sources": "chukul;hf",
+                    "floorsheet_candidate": "", "floorsheet_detail": "chukul=100;hf=200",
+                    "sidecar_sha256": "abc"}]
+        rows, _ = diagnose(ledger(), [], overlay, gates())
+        self.assertEqual(rows[0]["turnover_recovery_cohort"], "MULTI_SOURCE_CONFLICT_REVIEW")
+
+    def test_missing_single_source_is_separated(self):
+        overlay = [{"symbol": "AAA", "security_id": "1", "trade_date": "2025-01-02",
+                    "turnover_status": "MISSING", "floorsheet_sources": "kaggle",
+                    "floorsheet_candidate": "", "floorsheet_detail": "kaggle=100",
+                    "sidecar_sha256": "abc"}]
+        rows, _ = diagnose(ledger(), [], overlay, gates())
+        self.assertEqual(rows[0]["turnover_recovery_cohort"], "SINGLE_SOURCE_ONLY")
+
+    def test_missing_no_source_is_separated(self):
+        overlay = [{"symbol": "AAA", "security_id": "1", "trade_date": "2025-01-02",
+                    "turnover_status": "MISSING", "floorsheet_sources": "",
+                    "floorsheet_candidate": "", "floorsheet_detail": "",
+                    "sidecar_sha256": "abc"}]
+        rows, _ = diagnose(ledger(), [], overlay, gates())
+        self.assertEqual(rows[0]["turnover_recovery_cohort"], "NO_SOURCE_COVERAGE")
+
+    def test_rounding_variance_is_review_only(self):
+        overlay = [{"symbol": "AAA", "security_id": "1", "trade_date": "2025-01-02",
+                    "turnover_status": "ROUNDING_VARIANCE", "sidecar_sha256": "abc"}]
+        rows, _ = diagnose(ledger(), [], overlay, gates())
+        self.assertEqual(rows[0]["turnover_recovery_cohort"], "ROUNDING_VARIANCE_REVIEW")
+        self.assertIn("TURNOVER:ROUNDING_VARIANCE_REVIEW", rows[0]["blockers"])
 
     def test_git_blob_sha1_uses_git_object_header(self):
         with tempfile.TemporaryDirectory() as tmp:
