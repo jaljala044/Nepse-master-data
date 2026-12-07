@@ -1,0 +1,28 @@
+name: Agent 2 exception register publication retry
+on:
+  push:
+    branches:
+      - agent2/exception-register-publication-retry
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: true
+      - name: Rebuild and preserve evidence
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 tools/build_agent2_exception_registers.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evidence/agent2_recovery
+          git commit -m "agent2: preserve original recovery archive and publish exception registers"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
