@@ -40,7 +40,7 @@ The P0-CA mapping is a committed, record-level input; use its exact pinned commi
 
 The pinned A3 overlay already reports the following 127,777 missing-turnover breakdown: 34,362 multi-source exact-agreement candidates (not imported), 88,560 single-source-only records, 1,712 multi-source conflicts, and 3,143 with no floorsheet coverage. The 83,534 existing sidecar rows split into 74,577 floorsheet corroborations, 8,947 official corroborations, 8 rounding variances, and 2 floorsheet conflicts. The diagnostic preserves these as separate record-level recovery cohorts; it never converts candidate values into canonical turnover or admission.
 
-The P0-CA mapping reports CA, PIT and adjusted-series eligibility as UNVERIFIED for all 211,311 rows. The P275 official-news reconciliation is attached to exact ledger symbol/date rows as review evidence only; its 62 corroborated, 2 nearby and 16 pre-feed verdicts do not automatically clear CA or authorize adjustment factors. Consequently, even rows with corroborated canonical turnover remain blocked pending independent resolution of those gates.
+The P0-CA mapping reports CA, PIT and adjusted-series eligibility as UNVERIFIED for all 211,311 rows. The P275 official-news reconciliation has 80 events: 62 corroborated, 2 nearby-review and 16 with no feed-window result. In the current exact-key run, 43 events match a unique canonical ledger symbol/date and 37 do not. The separate `ca_event_reconciliation.csv` classifies every event as exact match, symbol-present/date-absent (with nearest prior/next ledger dates and calendar-day distances), symbol-absent, or ambiguous security identity. Nearest dates are diagnostic context only; they are never fuzzy joins. All P275 verdicts remain review evidence and do not clear CA or authorize adjustment factors. Consequently, even rows with corroborated canonical turnover remain blocked pending independent resolution of those gates.
 
 ## Output guarantees
 
@@ -50,6 +50,7 @@ The P0-CA mapping reports CA, PIT and adjusted-series eligibility as UNVERIFIED 
 - Exact-key turnover overlap is reported separately for sidecar and overlay.
 - Overlay-to-sidecar hash mismatch blocks the record.
 - Every blocker combination and recovery cohort is preserved.
+- Every P275 event is preserved in a separate `ca_event_reconciliation.csv`; unmatched events are classified without fuzzy joins or inferred ex-dates.
 - Before/after admission values are identical; summary states `admission_status_mutated=false`, `admitted_records=0`, `production=HOLD`, and `ai_buy=DISABLED`.
 - A clean diagnostic row is only an independent-review candidate, not an approval or admission.
 
