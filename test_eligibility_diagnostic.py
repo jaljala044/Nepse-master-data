@@ -212,6 +212,19 @@ class EligibilityDiagnosticTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "must be distinct"):
                 validate_report_targets({}, ca_report, summary)
 
+    def test_report_targets_reject_hard_linked_report_destinations(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            reports = root / "reports"
+            reports.mkdir()
+            summary = reports / "summary.json"
+            ca_report = reports / "ca_event_reconciliation.csv"
+            output = root / "records.csv"
+            ca_report.write_text("existing report")
+            os.link(ca_report, output)
+            with self.assertRaisesRegex(ValueError, "report paths alias the same file"):
+                validate_report_targets({}, output, summary)
+
     def test_report_targets_allow_distinct_destinations(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
