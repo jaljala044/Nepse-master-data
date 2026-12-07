@@ -41,7 +41,8 @@ class EligibilityDiagnosticTests(unittest.TestCase):
         overlay = [{"symbol": "AAA", "security_id": "1", "trade_date": "2025-01-02",
                     "turnover_status": "CORROBORATED_OFFICIAL", "turnover_value": "100", "sidecar_sha256": "abc"}]
         rows, summary = diagnose([row], side, overlay, gates(), "abc")
-        self.assertEqual(rows[0]["recovery_cohort"], "ALL_DIAGNOSTIC_GATES_CLEAR_REQUIRES_INDEPENDENT_REVIEW")
+        self.assertEqual(rows[0]["recovery_cohort"], "CANONICAL_TURNOVER_CORROBORATED")
+        self.assertEqual(rows[0]["eligibility_result"], "DIAGNOSTIC_CLEAR_REQUIRES_INDEPENDENT_REVIEW")
         self.assertEqual(rows[0]["admission_status_before"], "BLOCKED")
         self.assertEqual(rows[0]["admission_status_after"], "BLOCKED")
         self.assertFalse(summary["admission_status_mutated"])
