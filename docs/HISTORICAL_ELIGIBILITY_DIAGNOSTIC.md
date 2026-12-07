@@ -53,6 +53,9 @@ The P0-CA mapping reports CA, PIT and adjusted-series eligibility as UNVERIFIED 
 - Every P275 event is preserved in a separate `ca_event_reconciliation.csv`; unmatched events are classified without fuzzy joins or inferred ex-dates.
 - Before/after admission values are identical; summary states `admission_status_mutated=false`, `admitted_records=0`, `production=HOLD`, and `ai_buy=DISABLED`.
 - Report destinations are rejected if they resolve to an input or alias one through an existing hard link; all three report paths must be distinct.
+- Each input file is read once into an immutable in-memory byte snapshot. SHA-256 and Git blob SHA-1 are verified against that same snapshot, CSV parsing consumes those exact bytes, and the turnover sidecar digest used for overlay binding is the snapshot digest. The summary records those verified snapshot hashes; later filesystem changes cannot alter the bytes used by the current diagnostic run.
+- If a staged CSV or summary write/flush/fsync fails, its helper removes the partial temporary file before re-raising the original error.
+
 - CSV reports are staged to same-directory temporary files and atomically replaced; the JSON summary is published last and carries a deterministic run ID plus SHA-256 digests for both CSVs, allowing reviewers to detect an interrupted/mixed report set.
 - A clean diagnostic row is only an independent-review candidate, not an approval or admission.
 
