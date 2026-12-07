@@ -33,6 +33,12 @@ python3 tools/historical_gap_audit/eligibility_diagnostic.py \
 
 The P0-CA mapping is a committed, record-level input; use its exact pinned commit and verify its SHA-256 locally before running. The command rejects a different Git blob even if a caller supplies a matching self-computed SHA-256. It does not independently clear any CA, PIT or adjusted-series blocker. If a newer mapping is used, pin that exact commit and hash. A missing source or unavailable register is a hard stop; do not create an empty file to make the command pass.
 
+## Existing turnover evidence cohorts
+
+The pinned A3 overlay already reports the following 127,777 missing-turnover breakdown: 34,362 multi-source exact-agreement candidates (not imported), 88,560 single-source-only records, 1,712 multi-source conflicts, and 3,143 with no floorsheet coverage. The 83,534 existing sidecar rows split into 74,577 floorsheet corroborations, 8,947 official corroborations, 8 rounding variances, and 2 floorsheet conflicts. The diagnostic preserves these as separate record-level recovery cohorts; it never converts candidate values into canonical turnover or admission.
+
+The P0-CA mapping reports CA, PIT and adjusted-series eligibility as UNVERIFIED for all 211,311 rows. Consequently, even rows with corroborated canonical turnover remain blocked pending independent resolution of those gates.
+
 ## Output guarantees
 
 - One output row per canonical ledger row, in original input order.
@@ -51,4 +57,4 @@ python3 -m unittest test_eligibility_diagnostic -v
 python3 -m unittest test_historical_gap_audit -v
 ```
 
-The repository's historical 211,311-row physical audit is not rerun by this utility. Its original source files and audit artifacts remain untouched. A physical run still requires the owner's actual staging inputs and independently pinned blocker registers.
+The diagnostic's four exact source files are now available in GitHub and are checked out by the `Master admission checks` workflow using sparse, commit-pinned checkouts. The workflow runs the 211,311-row diagnostic and uploads the record-level CSV plus JSON summary as an immutable Actions artifact. The separate original 28 GB staging audit is not rerun by this utility; its source files and audit artifacts remain untouched.
