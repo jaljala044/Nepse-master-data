@@ -1,5 +1,8 @@
+import hashlib
+import tempfile
 import unittest
-from tools.historical_gap_audit.eligibility_diagnostic import diagnose, normalize_blockers
+from pathlib import Path
+from tools.historical_gap_audit.eligibility_diagnostic import diagnose, normalize_blockers, git_blob_sha1
 
 
 def ledger():
@@ -70,6 +73,14 @@ class EligibilityDiagnosticTests(unittest.TestCase):
                     "turnover_status": "UNVERIFIED", "sidecar_sha256": "abc"}]
         rows, _ = diagnose(ledger(), side, overlay, gates(), "abc")
         self.assertIn("TURNOVER:UNVERIFIED", rows[0]["blockers"])
+
+    def test_git_blob_sha1_uses_git_object_header(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "input.csv"
+            data = b"header\\nvalue\\n"
+            path.write_bytes(data)
+            expected = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\\0" + data).hexdigest()
+            self.assertEqual(git_blob_sha1(path), expected)
 
     def test_duplicate_ledger_identity_rejected(self):
         with self.assertRaisesRegex(ValueError, "duplicate canonical ledger identity"):
