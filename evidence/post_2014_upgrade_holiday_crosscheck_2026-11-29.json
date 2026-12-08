@@ -1,0 +1,88 @@
+{
+  "kind": "post_2014_upgrade_holiday_api_crosscheck",
+  "stamp": "2026-11-29",
+  "source": "NEPSE official holiday API parsed responses (upstream pinned captures, years 2015/2018/2019/2021)",
+  "dates": [
+    {
+      "date": "2015-02-18",
+      "hf_weekday": "Wed",
+      "hf_nepse_close": "982.65",
+      "official_holiday": false,
+      "holiday_api_year": "2015"
+    },
+    {
+      "date": "2015-02-26",
+      "hf_weekday": "Thu",
+      "hf_nepse_close": "979.27",
+      "official_holiday": false,
+      "holiday_api_year": "2015"
+    },
+    {
+      "date": "2015-12-06",
+      "hf_weekday": "Sun",
+      "hf_nepse_close": "1102.80",
+      "official_holiday": false,
+      "holiday_api_year": "2015"
+    },
+    {
+      "date": "2015-12-27",
+      "hf_weekday": "Sun",
+      "hf_nepse_close": "1135.47",
+      "official_holiday": false,
+      "holiday_api_year": "2015"
+    },
+    {
+      "date": "2018-11-06",
+      "hf_weekday": "Tue",
+      "hf_nepse_close": "1222.53",
+      "official_holiday": false,
+      "holiday_api_year": "2018"
+    },
+    {
+      "date": "2018-11-11",
+      "hf_weekday": "Sun",
+      "hf_nepse_close": "1205.22",
+      "official_holiday": false,
+      "holiday_api_year": "2018"
+    },
+    {
+      "date": "2018-11-12",
+      "hf_weekday": "Mon",
+      "hf_nepse_close": "1193.34",
+      "official_holiday": false,
+      "holiday_api_year": "2018"
+    },
+    {
+      "date": "2018-11-13",
+      "hf_weekday": "Tue",
+      "hf_nepse_close": "1207.57",
+      "official_holiday": false,
+      "holiday_api_year": "2018"
+    },
+    {
+      "date": "2018-12-05",
+      "hf_weekday": "Wed",
+      "hf_nepse_close": "1118.13",
+      "official_holiday": false,
+      "holiday_api_year": "2018"
+    },
+    {
+      "date": "2019-09-25",
+      "hf_weekday": "Wed",
+      "hf_nepse_close": "1131.53",
+      "official_holiday": false,
+      "holiday_api_year": "2019"
+    },
+    {
+      "date": "2021-03-07",
+      "hf_weekday": "Sun",
+      "hf_nepse_close": "2485.09",
+      "official_holiday": false,
+      "holiday_api_year": "2021"
+    }
+  ],
+  "all_dates_non_holiday": true,
+  "admitted_records": 0,
+  "canonical_promotion_allowed": false,
+  "note": "All 11 post-2014 PROJECT_ACCEPTED_OPEN upgrade dates are non-holidays per official NEPSE holiday API and have HF index publications \u2014 strong upgrade candidates pending upstream adjudication."
+}

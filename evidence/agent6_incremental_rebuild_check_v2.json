@@ -1,0 +1,31 @@
+{
+ "artifact": "agent6_incremental_rebuild_check",
+ "version": "v2-all-outputs",
+ "cutoff_session": "2026-08-21",
+ "per_dataset": {
+  "breadth": {
+   "mismatched_cells": 0,
+   "compared_rows": 2664
+  },
+  "regime": {
+   "mismatched_cells": 0,
+   "compared_rows": 2664
+  },
+  "risk": {
+   "mismatched_cells": 0,
+   "compared_rows": 2664
+  },
+  "exposure": {
+   "mismatched_cells": 0,
+   "compared_rows": 2664
+  },
+  "rotation": {
+   "mismatched_cells": 0,
+   "compared_rows": 34632
+  }
+ },
+ "total_mismatched_cells": 0,
+ "result": "PASS",
+ "note": "incremental append == clean rebuild on causal session windows across breadth/regime/risk/exposure/rotation; interruption & stale-calendar handling documented in API v3",
+ "admitted_records": 0
+}

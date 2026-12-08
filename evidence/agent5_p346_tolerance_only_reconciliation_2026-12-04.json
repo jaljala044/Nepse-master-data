@@ -1,0 +1,33 @@
+{
+ "artifact": "p346_tolerance_only_reconciliation",
+ "generated_utc": "2026-12-04T08:24:06+00:00",
+ "methodology_version": "p346-v1",
+ "population": "p336_sidecar_exact_reconciliation TOLERANCE_ONLY records (sha256-verified Agent-8 sidecar)",
+ "record_count": 347,
+ "band_buckets": {
+  "BAND_EDGE(>50%of_band)": 5,
+  "MID(<=50%of_band)": 3,
+  "NEAR_ZERO(<1%of_band)": 339
+ },
+ "records_by_date": {
+  "2024-09-15": 7,
+  "2025-04-15": 1,
+  "2025-06-03": 1,
+  "2025-06-08": 1,
+  "2025-07-08": 1,
+  "2025-07-23": 1,
+  "2025-07-27": 1,
+  "2025-07-28": 1,
+  "2025-07-30": 1,
+  "2025-08-12": 1,
+  "2025-12-01": 163,
+  "2025-12-02": 167,
+  "2026-09-16": 1
+ },
+ "dates_affected": 13,
+ "max_relative_delta": "0.0009060399604265781011606933157",
+ "buy_eq_sell_all": true,
+ "interpretation": "TOLERANCE_ONLY = broker sell-leg turnover differs from exchange-verified turnover by <= max(1.00, 0.1%) \u2014 consistent with sidecar/broker amount-rounding and odd-lot boundary effects, NOT proven equality. Records remain non-exact; no authoritative rounding policy exists to promote them. Band-edge records (>50% of band) are the residual candidates for future transaction-level adjudication.",
+ "admitted_records": 0,
+ "production_activation": false
+}

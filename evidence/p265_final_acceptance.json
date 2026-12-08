@@ -1,0 +1,27 @@
+{
+ "task": "P265",
+ "generated": "2026-12-01",
+ "completion_matrix": {
+  "P256": "COMPLETE \u2014 20/20 dates independently recomputed, 0 mismatches",
+  "P257": "COMPLETE \u2014 schema adapter+validator; 9,983 records all missing canonical fields (expected)",
+  "P258": "COMPLETE \u2014 10 pre-boundary observations + 77 no-boundary cases flagged HOLD",
+  "P259": "COMPLETE \u2014 all stages verified, all_complete=true",
+  "P245": "COMPLETE \u2014 7/10 chukul files recovered; 3 retry pending",
+  "P246": "COMPLETE \u2014 lineage graph + overlap evidence",
+  "P263": "COMPLETE \u2014 60 stratified dates, 12885 checks, 0 diffs",
+  "P264": "COMPLETE \u2014 1 calendar issues, 0 ts anomalies"
+ },
+ "decision": "PARTIAL_RESEARCH_ONLY",
+ "blockers": [
+  "3 chukul files still truncated (retry pending)",
+  "corporate-action ex-date evidence absent",
+  "broker identity master absent",
+  "release-gate signature absent",
+  "independent floorsheet corroboration unavailable"
+ ],
+ "p259_all_complete": true,
+ "admitted_records": 0,
+ "production_activation": false,
+ "training_eligibility": false,
+ "backtest_eligibility": false
+}

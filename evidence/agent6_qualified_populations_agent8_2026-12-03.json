@@ -1,0 +1,58 @@
+{
+ "artifact": "agent6_qualified_populations_for_agent8",
+ "generated": "2026-12-04",
+ "admitted_records": 0,
+ "status": "STAGED_CANDIDATES_FOR_DEDUPLICATED_RESEARCH_BUNDLE",
+ "populations": {
+  "floorsheet_reconstructed_ohlcv": {
+   "file": "evidence/agent6_ohlcv_v2_reconstructed_2026-12-03.csv",
+   "rows": 35287,
+   "sessions": 112,
+   "sha256": "fdc656747a357e4d221ec9927c7735a3b8be312e7d891ada0585c5167f415a85",
+   "qualification": "per-record ohlc_order_class; open/close NaN where Agent-7 p306 chronology unproven; primary=max qualified OC coverage; g12 corrected security master joined (35,233/35,287 resolved: EQUITY 27,458 / DEBENTURE 2,903 / OTHER_NON_EQUITY 2,347 / MUTUAL_FUND 2,334 / UNCLASSIFIED 191 / unresolved 54); agent5_broker_adjudication flag per Agent-5 p346 (636 rows on 6 overlapping unresolved-restricted dates)"
+  },
+  "historydata_recovered_ohlcv": {
+   "file": "evidence/agent6_chukul_historydata_recovered_ohlcv_2026-12-03.csv",
+   "rows": 26999,
+   "sessions": 112,
+   "sha256": "c8066bc21652004a7eee4c9ea900c7173ee8a19146ccd050ed8e1eb6258c0bfa",
+   "qualification": "NEPSE-history lineage bars; Decimal-category validation vs floorsheet"
+  },
+  "nonuniverse_equity_price_histories": {
+   "file": "evidence/agent6_nonuniverse_price_histories_2026-12-03.csv",
+   "rows": 159442,
+   "symbols": 77,
+   "sha256": "168fd7661e35becf193eedfde895eecfd015a104129634292dcde47f5f5f7fa8",
+   "qualification": "full chukul_historydata history for 77 EQ symbols outside 204-universe (NABIL 2019-07-02\u21922026-11-27, ADBL 2015-01-01\u21922026-11-27); per-symbol raw payload sha256 in agent6_nonuniverse_history_provenance_2026-12-03.json"
+  },
+  "decimal_category_detail": {
+   "file": "evidence/agent6_ohlcv_v2_decimal_categories_2026-12-03.csv",
+   "sha256": "59753680436073aebe3e57c44c680029fbbae08f7446e67be0f506932d43e9c0"
+  },
+  "source_bindings": {
+   "file": "evidence/agent6_ohlcv_v2_source_bindings_2026-12-03.json",
+   "sha256": "d16156dbd1e45aa106205d88d7d3da90914a86c5b524e422b16a36bdd024b8d8",
+   "note": "336 (date x source) raw payload sha256 bindings"
+  },
+  "oddlot_investigation": {
+   "file": "evidence/agent6_oddlot_investigation_2026-12-03.json",
+   "sha256": "42afd44f0818330a7cb28df92646e1b9f83682635311215d1f06cb75123b0eab",
+   "note": "deterministic reproduction; 193/193 sampled low-conflicts = odd-lot prints qty<=10"
+  }
+ },
+ "deduplication": {
+  "overlap_keys_nu_vs_historydata": 8467,
+  "overlap_value_diffs": "0 (byte-identical \u2014 same chukul_historydata lineage)",
+  "rule": "prefer nonuniverse_price_histories rows on shared (symbol,trade_date); historydata file contributes only symbols NOT in the 77-symbol nonuniverse set",
+  "deduplicated_bundle_rows": 177974,
+  "deduplicated_bundle_symbols": 258,
+  "deduplicated_bundle_dates": 2715
+ },
+ "turnover_note": "1,426 December turnover rows = Agent-1 g04 delivery \u2014 corroboration only, NOT re-counted",
+ "restrictions": [
+  "admission decision belongs to Agent-8 deduplicated research-bundle integration / calendar owner",
+  "admitted_records=0; research-only",
+  "November 29 remains uncertified",
+  "floorsheet low = lower bound where odd-lot prints present; official extremes = historydata"
+ ]
+}

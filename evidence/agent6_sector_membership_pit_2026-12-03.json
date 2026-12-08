@@ -1,0 +1,47 @@
+{
+ "artifact": "agent6_sector_membership_pit",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "method": "transaction-level sector labels from hf_floorsheet; PIT intervals, no current-classification inference",
+ "coverage_window": [
+  "2024-01-02",
+  "2026-08-26"
+ ],
+ "floorsheet_files": 603,
+ "transaction_rows_scanned": 49744008,
+ "symbols_with_membership": 434,
+ "sector_change_events": 1,
+ "same_date_sector_conflicts": {
+  "symbols": 0,
+  "symbol_dates": 0
+ },
+ "unmapped_sector_labels": [
+  "",
+  "Non-Convertible Debentures"
+ ],
+ "membership_rows": 1155,
+ "symbols_without_security_id": 818,
+ "sector_coverage_at_end": {
+  "Banking SubIndex": 26,
+  "Development Bank Index": 16,
+  "Finance Index": 14,
+  "Hotels And Tourism Index": 8,
+  "HydroPower Index": 111,
+  "Investment Index": 8,
+  "Life Insurance": 15,
+  "Manufacturing And Processing": 17,
+  "Microfinance Index": 51,
+  "Mutual Fund": 43,
+  "Non Life Insurance": 15,
+  "Others Index": 9,
+  "Trading Index": 2
+ },
+ "known_at_semantics": "processing date; floorsheet staged corpus has no per-file retrieval timestamp \u2014 availability bounded by corpus window",
+ "restrictions": [
+  "Coverage limited to hf_floorsheet window 2024-01-02..2026-08-26; earlier membership UNVERIFIED \u2014 blocks sector aggregation for those dates",
+  "effective_to NULL-equivalent = last observed date; delisting inferred only by absence, not asserted",
+  "Same-date multi-sector symbols quarantined",
+  "Index membership (which symbols constitute each sector INDEX) is a separate methodology question \u2014 this table records floorsheet sector labels, not index constitution"
+ ],
+ "output_csv": "agent6_sector_membership_pit_2026-12-03.csv"
+}

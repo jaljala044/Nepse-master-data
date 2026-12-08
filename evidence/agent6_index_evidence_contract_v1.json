@@ -1,0 +1,17 @@
+{
+ "artifact": "agent6_index_evidence_contract",
+ "version": "v1",
+ "generated": "2026-12-01",
+ "scope": "sector_index research view observations",
+ "requirements_for_agent8_admission": [
+  "per (date, sector_index) unique key \u2014 conflicts quarantined",
+  "OHLC geometry: 0 < low <= min(open,close) <= max(open,close) <= high",
+  "date must be a verified_open calendar session",
+  "source lineage + raw artifact SHA-256 per record",
+  "inception-date respect per sector methodology",
+  "cross-source conflicts preserved, never silently selected"
+ ],
+ "current_status": "RESEARCH_ONLY \u2014 no index-specific authenticated eligibility exists; Agent-8 p257 certifies stock OHLCV only",
+ "calendar_coverage_note": "verified OHLCV + calendar end 2026-11-27; later dates are NOT assumed trading or non-trading without independent session evidence (Agent-1 PR#55 pending)",
+ "admitted_records": 0
+}

@@ -1,0 +1,47 @@
+{
+ "artifact": "agent6_artifact_manifest",
+ "version": "v3.1",
+ "producer": {
+  "repo": "jaljala044/nepse-master-data",
+  "branch": "agent6/market-regime-risk-intelligence",
+  "frozen_engine_sha": "96265d39e1b5f0f2638eab070183739697d2b453",
+  "head_sha": "agent6/l4-market-intelligence-completion (L4 data extension; frozen engine 96265d39)",
+  "l4_inputs": {
+   "calendar_certification": "agent1/p343-p347-data-closure @ 9c6a47b5 (4 verified_open sessions)",
+   "ohlcv_extension": "official today-price payloads sha256-bound (11-30/12-01/12-02/12-03.r3)",
+   "index_extension": "sharesansar_index_history_api daily chunks 12-01..12-03 (51 rows)"
+  }
+ },
+ "datasets": {
+  "breadth": {
+   "path": "evidence/agent6_breadth_intelligence_v3_2026-12-01.csv",
+   "sha256": "98fc640f3433f4567b96bb1e62a53d967ea175d7cb9a31d8b2e16602c0142c02"
+  },
+  "regime": {
+   "path": "evidence/agent6_market_regime_v3_2026-12-01.csv",
+   "sha256": "6e889b1a71c9b13453a231a8273bd95181ffb48426b2074d325389e03b8a28c7"
+  },
+  "risk_dashboard": {
+   "path": "evidence/agent6_market_risk_dashboard_v3_2026-12-01.csv",
+   "sha256": "b8cd3b7191d201096f2a393c236cfe490a24dc8911af5a84ac3b50dc00999ef4"
+  },
+  "exposure_rules": {
+   "path": "evidence/agent6_market_exposure_rules_v3_2026-12-01.csv",
+   "sha256": "a1daa9a0ec3fec99a15acc258df2ddb65e6b4cdc6dbcfc17493095fda5adf3c8"
+  },
+  "sector_rotation": {
+   "path": "evidence/agent6_sector_rotation_intelligence_v3_2026-12-01.csv",
+   "sha256": "b3189018c32da6c9813c682a06325d5428d6e8f777e4b0c688564497b5f6ccd1"
+  },
+  "exposure_decision_table": {
+   "path": "evidence/agent6_exposure_decision_table_2026-12-01.csv",
+   "sha256": "14e67a4686faa186913ec594cd4f7cd5a2936fda954d41340c79fd9c37b9c580"
+  },
+  "trading_calendar": {
+   "path": "evidence/trading_calendar.csv",
+   "sha256": "3d9f7a1200d7e3e963b9aeea5315433ea3e69fec14833294e1be156ed4b3880d"
+  }
+ },
+ "admitted_records": 0,
+ "research_only": true
+}

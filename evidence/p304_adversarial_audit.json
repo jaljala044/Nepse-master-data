@@ -1,0 +1,43 @@
+{
+ "task": "P304",
+ "generated": "2026-12-01",
+ "auditor": "devin-implementation-lane",
+ "independence_note": "self-audit only; independent review P260-262 still pending",
+ "checks": [
+  {
+   "scope": "P296 chronology+aggregation",
+   "result": "PASS \u2014 tests/test_p296_chronology.py 6/6; order-independent aggregates verified"
+  },
+  {
+   "scope": "P297 denominators",
+   "result": "PASS \u2014 3576 expected/2635 tested/941 missing reconciled"
+  },
+  {
+   "scope": "P298 state machine",
+   "result": "PASS \u2014 states enforced; existence!=acceptance"
+  },
+  {
+   "scope": "P299 denominators",
+   "result": "PASS \u2014 15479 compared/8770 diff rows decomposed"
+  },
+  {
+   "scope": "P300 overlap",
+   "result": "PASS \u2014 0 exact/29 partial/1 none on 30 shared dates"
+  },
+  {
+   "scope": "P301 reconciliation",
+   "result": "PASS \u2014 941 missing classified; 172 floorsheet-present skips flagged"
+  },
+  {
+   "scope": "P302 CA provenance",
+   "result": "PASS \u2014 0 ex-dates inferred; 80 suspects ledgered"
+  },
+  {
+   "scope": "P303 broker temporality",
+   "result": "PASS \u2014 snapshot only, no effective-dating claimed"
+  }
+ ],
+ "adversarial_tests": "tests/test_p304_adversarial.py 10/10 PASS",
+ "findings": [],
+ "admitted_records": 0
+}

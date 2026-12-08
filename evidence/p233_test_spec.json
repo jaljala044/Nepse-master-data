@@ -1,0 +1,27 @@
+{
+ "task": "P233",
+ "generated": "2026-12-01",
+ "required_test_cases": [
+  "malformed JSON floorsheet",
+  "empty transaction list",
+  "duplicate contract IDs",
+  "contract date-prefix mismatch",
+  "nonpositive quantity/rate/amount",
+  "amount arithmetic mismatch",
+  "closed-session file present",
+  "missing session file",
+  "calendar status unknown",
+  "same-lineage false corroboration",
+  "corporate-action date ambiguity",
+  "symbol lifecycle boundary",
+  "decimal rounding boundary",
+  "missing broker identity",
+  "P220 missing-artifact detection",
+  "hash stability",
+  "admitted_records=0 invariant"
+ ],
+ "existing_tests": [
+  "test_p183_chukul_json_validator.py (8 tests)"
+ ],
+ "admitted_records": 0
+}

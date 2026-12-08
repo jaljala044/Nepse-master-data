@@ -1,0 +1,27 @@
+{
+ "artifact": "agent6_oddlot_full_validation",
+ "generated": "2026-12-04",
+ "admitted_records": 0,
+ "supersedes": "agent6_oddlot_investigation_2026-12-03.json (193-case sample) -> now ALL 6,148 low-CONFLICT keys",
+ "population": {
+  "low_conflict_keys": 6148,
+  "with_chukul_txn": 5931,
+  "no_chukul_txn": 217
+ },
+ "buckets": {
+  "EXODDLOT_MIN_MATCHES_HIST_LOW": 5882,
+  "ODD_LOT_EXTREME_BUT_EXODDLOT_STILL_DIFFERS": 32,
+  "UNEXPLAINED_OUTLIER_PRINT": 17,
+  "note": "buckets computed on 5,931 keys with chukul transactions; 217 NO_CIIUKUL_TXN excluded"
+ },
+ "findings": {
+  "exoddlot_min_eq_hist_low": "5,882/5,931 \u2014 floorsheet minimum over qty>=10 trades EXACTLY equals historydata low: strong empirical confirmation that history API excludes odd-lot prints from official extremes",
+  "odd_lot_but_secondary_diff": "32 cases: odd-lot extreme removed but ex-odd-lot min still != hist low -> additional excluded prints or residual discrepancy; kept CONFLICT",
+  "unexplained_outliers": "17 cases: minimum-rate trade qty>10 with deviations -0.5% to -84% vs day median (e.g. RFPL 2024-10-30 min 100 qty3000 vs hist 600; MEN 2025-07-11 min 460 qty1310 vs hist 585) -> genuine outlier/bad-print candidates, NOT odd lots; remain CONFLICT, no promotion",
+  "no_source_txn": "217 keys lack chukul floorsheet transactions (absent/corrupt source dates) -> UNAVAILABLE for this test, remain CONFLICT",
+  "lot_size_caveat": "qty>=10 ex-odd-lot filter is APPROXIMATE: NEPSE lot size is price-banded (e.g. 25/50/100 for lower-priced stocks). The 32 ODD_LOT_EXTREME_BUT_EXODDLOT_STILL_DIFFERS residuals are consistent with boundary effects (several have min_qty exactly 10). True odd-lot definition requires the price-banded lot table \u2014 not available in authorized sources; recorded as limitation, not resolved."
+ },
+ "exchange_documentation_check": "odd-lot exclusion from official extremes is NOT exchange-documented; internally documented convention hypothesis (docs/ISSUE_MAP: floorsheet VWAP ex-odd-lot qty>=10 = archive close convention, validated for CLOSE on 247 symbols). Empirical low-side confirmation now on 5,882 cases. Inferred explanation recorded as EMPIRICAL_NOT_EXCHANGE_CERTIFIED.",
+ "preservation": "floorsheet lows and historydata lows both preserved per-key in agent6_oddlot_full_population_2026-12-03.csv; nothing promoted",
+ "reproduce": "python3 tools/agent6_oddlot_full_validation.py (committed)"
+}
