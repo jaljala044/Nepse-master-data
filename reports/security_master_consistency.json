@@ -1,9 +1,0 @@
-{
-  "generated_at": "2026-11-29",
-  "check": "security_master vs OHLCV partition symbol coverage",
-  "security_master_rows": 281,
-  "ohlcv_partition_symbols": 281,
-  "symbols_in_ohlcv_not_in_master": 0,
-  "symbols_in_master_without_ohlcv": 0,
-  "note": "OHLCV partitions cover exactly the 281-equity security master; ~396 additional source symbols are non-equity instruments outside P3.11 equity scope"
-}

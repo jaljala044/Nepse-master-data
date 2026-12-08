@@ -1,5 +1,0 @@
-id,severity,issue
-F1,MEDIUM,"count_valid streams each candidate file fully — doubles I/O but counts are genuine valid-row counts, comparable across formats since all adapters normalize to same fields"
-F2,LOW,"source selection uses max valid rows; ties prefer independent lineage — documented, but coverage bias possible if independent source has systematically fewer rows (partial scrape)"
-F3,LOW,"contract-order VERIFIED only when all IDs share date prefix + equal length — conservative, correct"
-F4,INFO,Decimal preserved as string in CSV output — no float conversion
