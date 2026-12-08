@@ -100,3 +100,78 @@ jobs:
           if-no-files-found: error
           retention-days: 30
           compression-level: 1
+
+      - name: Checkout P306-A ohlcv
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: c64422617ff1af52d64d97b914277ac35aeb754d
+          path: .p306a-inputs/ohlcv
+          persist-credentials: false
+          sparse-checkout: |
+            evidence/p306_field_level_eligibility_2026-12-01.csv
+          sparse-checkout-cone-mode: false
+      - name: Checkout P306-A calendar
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: e9938f9a7d8de1edc79fcadd891466ac9aedc7a3
+          path: .p306a-inputs/calendar
+          persist-credentials: false
+          sparse-checkout: |
+            evidence/p275_ambiguous_calendar_reconciliation_2026-12-01.csv
+          sparse-checkout-cone-mode: false
+      - name: Checkout P306-A lifecycle
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: e9938f9a7d8de1edc79fcadd891466ac9aedc7a3
+          path: .p306a-inputs/lifecycle
+          persist-credentials: false
+          sparse-checkout: |
+            evidence/p275_lifecycle_floorsheet_adjudication_2026-12-01.csv
+          sparse-checkout-cone-mode: false
+      - name: Checkout P306-A ca
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: e9938f9a7d8de1edc79fcadd891466ac9aedc7a3
+          path: .p306a-inputs/ca
+          persist-credentials: false
+          sparse-checkout: |
+            evidence/p275_ca_official_news_reconciliation_2026-12-01.csv
+          sparse-checkout-cone-mode: false
+      - name: Checkout P306-A contracts
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: 171efb4609f56be7b083e78d94905adf0cab5885
+          path: .p306a-inputs/contracts
+          persist-credentials: false
+          sparse-checkout: |
+            evidence/p270_contract_exception_revalidation_2026-12-01.csv
+          sparse-checkout-cone-mode: false
+      - name: Checkout P306-A gaps
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: 8c0f1a504a2846a2c0395c71122e2e4c548fec36
+          path: .p306a-inputs/gaps
+          persist-credentials: false
+          sparse-checkout: |
+            evidence/p266_gap_inventory_2015_2016_2026-12-01.csv
+          sparse-checkout-cone-mode: false
+      - name: Checkout P306-A adjudication
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: 48061409078b19ec642aa162250af9f4c168f463
+          path: .p306a-inputs/adjudication
+          persist-credentials: false
+          sparse-checkout: |
+            evidence/p301_ohlcv_conflict_adjudication_2026-12-01.csv
+          sparse-checkout-cone-mode: false
+      - name: Build P306-A evidence register
+        run: |
+          python tools/p306a_consolidated_blockers.py --inputs .p306a-inputs --output-dir /tmp/p306a-register
+          cat /tmp/p306a-register/summary.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Upload P306-A register
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: p306a-consolidated-evidence-register
+          path: /tmp/p306a-register/
+          if-no-files-found: error
+          retention-days: 30
