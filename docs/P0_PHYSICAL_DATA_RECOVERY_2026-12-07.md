@@ -10,6 +10,12 @@ Machine-readable record: `evidence/agent6_p0_physical_data_recovery_2026-12-07.j
   Drive-mirror extracts; PR #617 matrix column `kaggle_qramkrishna_rows`
   sums to exactly 161,652 across 27 nonzero dates; archive SHA-256 pin
   `adc938ab6f5fb0d359d2edf17c97eed5ff3157dd7b9b10761797daa364800bba`.
+- Control reconciliation (recomputed from the PR #617 matrix): the
+  161,652 secondary rows **under-count** the independent daily-summary
+  controls (168,999 contracts) — net **−7,347 contracts / −7,221,502
+  shares / −NPR 1,474,184,622**; all 27 dates `HOLD_CONTROL_MISMATCH`,
+  lineage `INDEPENDENT_LINEAGE_UNVERIFIED`. Exact missing transaction
+  identities remain BLOCKED_EXTERNAL (per-date extracts not local).
 - Four unavailable dates (2019-09-12, 2020-07-26, 2020-08-26, 2020-08-30):
   absent from the kaggle `NEPSE_data` archive (2,678-entry zip listing
   verified), header-only (61-byte, sha256 `b2e6aa3a…`) in the pinned
