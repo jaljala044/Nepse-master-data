@@ -1,5 +1,6 @@
 import unittest
 import tempfile
+from unittest.mock import patch
 from pathlib import Path
 from tools.historical_recovery_review import bound, unique, symbol_key, turnover_class, numeric_equal, reconcile
 from tools.build_extension import sha
@@ -12,6 +13,21 @@ class RecoveryTests(unittest.TestCase):
             p=Path(d)/"x";p.write_text("symbol,trade_date\nX,2020-01-01\n")
             self.assertEqual(len(bound(p,sha(p))),1)
             with self.assertRaises(ValueError): bound(p,"0"*64)
+    def test_bound_single_snapshot(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"input"
+            p.write_bytes(b"symbol,trade_date\nX,2020-01-01\n")
+            pin=sha(p)
+            raw=p.read_bytes()
+            with patch.object(Path,"read_bytes",return_value=raw) as read_bytes:
+                self.assertEqual(bound(p,pin)[0]["symbol"],"X")
+                self.assertEqual(read_bytes.call_count,1)
+    def test_bound_rejects_invalid_csv(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"input"
+            for raw in (b"symbol,symbol\nX,Y\n",b"symbol,trade_date\nX\n",b"symbol\nX,Y\n"):
+                p.write_bytes(raw)
+                with self.assertRaises(ValueError): bound(p,sha(p))
     def test_duplicate_key(self):
         r=dict(symbol="X",trade_date="2020-01-01")
         with self.assertRaises(ValueError): unique([r,r],symbol_key)
@@ -55,3 +71,11 @@ class RecoveryTests(unittest.TestCase):
                     for row in csv.DictReader(f):
                         self.assertEqual((row["action"],row["eligible"]),("HOLD","false"))
             with self.assertRaises(ValueError): reconcile(**paths,pins=dict(pins,research="0"*64),output=p/"c",expected=(1,1,2,1))
+
+            with patch("tools.historical_recovery_review.sha",side_effect=lambda path: "0"*64 if Path(path)==paths["research"] else sha(path)):
+                with self.assertRaisesRegex(ValueError,"input changed during build"):
+                    reconcile(**paths,pins=pins,output=p/"failed",expected=(1,1,2,1))
+            self.assertFalse((p/"failed").exists())
+            self.assertEqual(list(p.glob(".recovery-*")),[])
+            with self.assertRaises(FileExistsError):
+                reconcile(**paths,pins=pins,output=p/"a",expected=(1,1,2,1))

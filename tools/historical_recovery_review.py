@@ -2,16 +2,29 @@
 import argparse
 import csv
 import hashlib
+import io
 import json
+import tempfile
+from datetime import date
 from collections import Counter, defaultdict
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
-from tools.build_extension import trade_date, read, sha
+from tools.build_extension import trade_date, sha
 
 def bound(path, expected):
-    if len(expected)!=64 or sha(path)!=expected:
+    raw=Path(path).read_bytes()
+    if len(expected)!=64 or hashlib.sha256(raw).hexdigest()!=expected:
         raise ValueError("input hash mismatch: "+str(path))
-    return list(read(path))
+    with io.StringIO(raw.decode("utf-8-sig"), newline="") as stream:
+        reader=csv.DictReader(stream)
+        if not reader.fieldnames or len(set(reader.fieldnames))!=len(reader.fieldnames):
+            raise ValueError("invalid CSV header")
+        rows=[]
+        for row in reader:
+            if None in row or None in row.values():
+                raise ValueError("invalid CSV row width")
+            rows.append(row)
+        return rows
 
 def unique(rows, key):
     result={}
@@ -93,13 +106,22 @@ def reconcile(original, extension, research, overlay, master, sidecar, output, p
     if set(ov)!=set(old): raise ValueError("overlay coverage mismatch")
     if not set(ext)<=set(dedup): raise ValueError("extension absent from research")
     master_index=defaultdict(list)
-    for r in master: master_index[r["symbol"]].append(r)
+    for r in master:
+        start,end=r["effective_from"],r["effective_to"]
+        for boundary in (start,end):
+            if boundary and date.fromisoformat(boundary).isoformat()!=boundary:
+                raise ValueError("noncanonical identity boundary")
+        if start and end and start>end:
+            raise ValueError("reversed identity interval")
+        master_index[r["symbol"]].append(r)
     stats=Counter(); recovery=[]; turnover=[]
     research_canonical=Counter(canonical_key(r) for r in research if r["security_id"])
     for key,r in dedup.items():
         day=key[1]
         ids={m["security_id"] for m in master_index[key[0]] if m["effective_from"] and m["effective_from"]<=day and (not m["effective_to"] or day<=m["effective_to"])}
         identity="CANDIDATE_MATCH" if ids=={r["security_id"]} and r["security_id"] else "UNRESOLVED_OR_CONFLICT"
+        if key in ext and ext[key].get("security_id") and ext[key]["security_id"]!=r["security_id"]:
+            raise ValueError("extension identity mismatch: "+str(key))
         cohort="EXISTING_EXTENSION" if key in ext else "RESIDUAL_RESEARCH"
         expected_population="nonuniverse_price_histories" if key in ext else "historydata_recovered_nonuniverse_symbols"
         if r["population"]!=expected_population: raise ValueError("population/key mismatch")
@@ -127,17 +149,25 @@ def reconcile(original, extension, research, overlay, master, sidecar, output, p
             cls="PRESENT_"+r["turnover_status"]
         stats["turnover_"+cls]+=1
         turnover.append(dict(r,review_class=cls,source_lineage_independence="UNVERIFIED",raw_source_authentication="UNVERIFIED",action="HOLD",eligible="false"))
-    output=Path(output); output.mkdir(exist_ok=False)
-    for name,records in (("research_recovery_hold.csv",recovery),("turnover_review_hold.csv",turnover)):
-        with (output/name).open("x",newline="",encoding="utf-8") as f:
-            w=csv.DictWriter(f,fieldnames=list(records[0]),lineterminator="\n")
-            w.writeheader();w.writerows(records)
-    result=dict(stats,admitted_records=0,production="HOLD",ai_buy="DISABLED",input_sha256=pins)
-    result["output_sha256"]={p.name:sha(p) for p in sorted(output.iterdir())}
-    (output/"recovery_manifest.json").write_text(json.dumps(result,sort_keys=True,indent=2)+"\n")
-    (output/"SHA256SUMS.txt").write_text("".join(f"{sha(p)}  {p.name}\n" for p in sorted(output.iterdir())))
-    for k,v in paths.items():
-        if sha(v)!=pins[k]: raise ValueError("input changed during build")
+    output=Path(output)
+    if output.exists() or output.is_symlink():
+        raise FileExistsError(output)
+    with tempfile.TemporaryDirectory(prefix=".recovery-",dir=output.parent) as temp:
+        staging=Path(temp)/"bundle"
+        staging.mkdir()
+        for name,records in (("research_recovery_hold.csv",recovery),("turnover_review_hold.csv",turnover)):
+            with (staging/name).open("x",newline="",encoding="utf-8") as f:
+                w=csv.DictWriter(f,fieldnames=list(records[0]),lineterminator="\n")
+                w.writeheader();w.writerows(records)
+        result=dict(stats,admitted_records=0,production="HOLD",ai_buy="DISABLED",input_sha256=pins)
+        result["output_sha256"]={p.name:sha(p) for p in sorted(staging.iterdir())}
+        (staging/"recovery_manifest.json").write_text(json.dumps(result,sort_keys=True,indent=2)+"\n")
+        (staging/"SHA256SUMS.txt").write_text("".join(f"{sha(p)}  {p.name}\n" for p in sorted(staging.iterdir())))
+        for k,v in paths.items():
+            if sha(v)!=pins[k]: raise ValueError("input changed during build")
+        if output.exists() or output.is_symlink():
+            raise FileExistsError(output)
+        staging.rename(output)
     return result
 
 if __name__=="__main__":
