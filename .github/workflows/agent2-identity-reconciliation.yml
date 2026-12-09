@@ -1,0 +1,35 @@
+name: Agent 2 record-level identity reconciliation
+on:
+  pull_request:
+    paths:
+      - tools/reconcile_agent2_identity_exceptions.py
+      - test_agent2_identity_reconciliation.py
+      - evidence/p131_lifecycle_first_trade_sweep_2026-11-30/symbol_level_first_trade_sweep.csv
+      - .github/workflows/agent2-identity-reconciliation.yml
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: python3 -m unittest test_agent2_identity_reconciliation -v
+      - name: Bind P131 input to immutable producer blob and execute
+        run: |
+          set -euo pipefail
+          p=evidence/p131_lifecycle_first_trade_sweep_2026-11-30/symbol_level_first_trade_sweep.csv
+          test "$(git hash-object "$p")" = 75da8a320c078b4b948a37232dec57aa34a161d4
+          pin=$(sha256sum "$p" | cut -d' ' -f1)
+          python3 -m tools.reconcile_agent2_identity_exceptions --sweep-sha256 "$pin" --output /tmp/identity-a
+          python3 -m tools.reconcile_agent2_identity_exceptions --sweep-sha256 "$pin" --output /tmp/identity-b
+          diff -r /tmp/identity-a /tmp/identity-b
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: agent2-identity-reconciliation-${{ github.event.pull_request.head.sha }}
+          path: /tmp/identity-a/
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,43 @@
+name: Agent 2 physical discrepancy adjudication
+on:
+  pull_request:
+    paths:
+      - tools/adjudicate_agent2_ohlcv.py
+      - test_agent2_ohlcv_adjudication.py
+      - tools/agent2_price_methodology.py
+      - test_agent2_price_methodology.py
+      - .github/workflows/agent2-ohlcv-adjudication.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  adjudicate:
+    if: github.event.pull_request.number == 102 && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: python3 -m unittest test_agent2_ohlcv_adjudication test_agent2_price_methodology -v
+      - name: Retrieve pinned inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/${{ github.repository }}/actions/artifacts/16052944980/zip > /tmp/ohlcv.zip
+          curl --fail --location --retry 2 --max-time 120 'https://raw.githubusercontent.com/socrateai-official/nepse-open-data/cfa92493e93211c7019a5cd0b2cbe7d400d9c4e3/floorsheet/floorsheet_2026-07-24.csv' -o /tmp/socrate.csv
+          curl --fail --location --retry 2 --max-time 120 'https://raw.githubusercontent.com/SamirWagle/Nepse-All-Scraper/144cecb36f110bedb741f5d147c7857cdb24c958/data/floorsheet/floorsheet_2026-07-24.csv' -o /tmp/samir.csv
+      - name: Execute twice
+        run: |
+          for run in a b; do
+            python3 -m tools.adjudicate_agent2_ohlcv --artifact /tmp/ohlcv.zip --socrate /tmp/socrate.csv --samir /tmp/samir.csv --candidates evidence/agent2_recovery/turnover_201_dispositions.csv --output /tmp/adjudication-$run
+          done
+          diff -r /tmp/adjudication-a /tmp/adjudication-b
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: agent2-discrepancies-${{ github.event.pull_request.head.sha }}
+          path: /tmp/adjudication-a/
+          retention-days: 30
+          if-no-files-found: error

@@ -1,0 +1,41 @@
+name: Agent 2 exception register publication
+on:
+  pull_request:
+    paths:
+      - 'evidence/agent2_recovery/**'
+      - 'tools/build_agent2_exception_registers.py'
+      - 'tools/publish_recovery_exceptions.py'
+      - '.github/workflows/agent2-exception-registers.yml'
+permissions:
+  contents: read
+jobs:
+  registers:
+    if: github.event.pull_request.number == 102 && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Verify permanently preserved producer archives
+        run: |
+          set -euo pipefail
+          (cd evidence/agent2_recovery && sha256sum -c SHA256SUMS.txt)
+          archive=evidence/agent2_recovery/original_recovery_artifact_16026473973.zip
+          echo "2dace52126729886ef6640d833c71a2c6c41ae1fc4a80bd546f664c4cd257a9f  $archive" | sha256sum -c -
+          unzip -t "$archive"
+          unzip -p "$archive" research_recovery_hold.csv > /tmp/research.csv
+      - name: Derive registers twice
+        run: |
+          python3 tools/publish_recovery_exceptions.py /tmp/research.csv /tmp/registers-a
+          python3 tools/publish_recovery_exceptions.py /tmp/research.csv /tmp/registers-b
+          diff -r /tmp/registers-a /tmp/registers-b
+          python3 tools/build_agent2_exception_registers.py
+          git diff --exit-code -- evidence/agent2_recovery
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: agent2-exception-registers-${{ github.event.pull_request.head.sha }}
+          path: /tmp/registers-a/
+          retention-days: 30
+          if-no-files-found: error

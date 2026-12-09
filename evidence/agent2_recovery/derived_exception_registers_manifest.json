@@ -1,0 +1,108 @@
+{
+  "calendar_date_investigations": {
+    "admitted_records": 0,
+    "promotion_status": "HOLD_NOT_PROMOTED",
+    "provisional_outcomes": {
+      "2015-02-19": "CLOSED_CONFIRMED_BY_EXCHANGE_SPECIFIC_REPORT",
+      "2015-12-04": "FRIDAY_ODD_LOT_ONLY_SCHEDULE",
+      "2015-12-25": "CHRISTMAS_PUBLIC_HOLIDAY_LIKELY_CLOSED",
+      "2016-09-04": "OPEN_PROVISIONAL",
+      "2019-03-09": "WEEKLY_CLOSED_SATURDAY",
+      "2021-03-08": "UNRESOLVED_WOMENS_DAY_HOLIDAY_EXCHANGE_STATUS_UNCONFIRMED"
+    },
+    "rows": 6
+  },
+  "controls": {
+    "additional_expenditure_usd": 0,
+    "admitted_records": 0,
+    "ai_buy": "DISABLED",
+    "all_rows_action": "HOLD",
+    "all_rows_eligible": false,
+    "production": "HOLD",
+    "publication_authentication": "UNVERIFIED"
+  },
+  "input_commits": {
+    "canonical_research_security_master_calendar": "49b9e8bf41611386372569fa4f5df5d51050f506",
+    "turnover_overlay": "d1872f44ce27cd59aab06208ed36cc98404882fe"
+  },
+  "input_sha256": {
+    "calendar_extension": {
+      "baseline": "5b3bf96054437074de3b54dc940e7ae0d9656dad31f7f26732640830d112e689",
+      "calendar": "c30aee027fe454d96761b38e2d30f9bb230f3fca2c38ddd15f93d02cdd7fc8e7",
+      "calendar_certification": "e7a0d3f9a7a4e45d152bd7a72c3b99b2e27e5bef060e596b8f03acb88fa9ae33",
+      "calendar_summary": "0bf2b76ff8c05c2401cf16b3189067fbb5307435f508728608e58d3e74db58eb",
+      "extension": "168fd7661e35becf193eedfde895eecfd015a104129634292dcde47f5f5f7fa8",
+      "identity_acceptance": "be24fbcb5f01ea86b190434f00229d7eb5de0b0e1c5ee30e3092b34088f5d9eb",
+      "master": "b494ce2795bec026a3922b0d4099c6ccb7b786be8ea7c82d4fe439efaa329daa",
+      "original": "cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31",
+      "provenance": "70080b51de3ed6a0e5a3d72d309f94b1691499bbcfb036d67849e4c4f41e3355"
+    },
+    "identity_recovery": {
+      "extension": "168fd7661e35becf193eedfde895eecfd015a104129634292dcde47f5f5f7fa8",
+      "master": "b494ce2795bec026a3922b0d4099c6ccb7b786be8ea7c82d4fe439efaa329daa",
+      "original": "cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31",
+      "overlay": "4c5e84ecf74d097a578f6a1bd2c54c66a1f5eb6e39b7324db486395202809b9a",
+      "research": "142c320fd8ae917e67197900a9399e836b36493626b1b23f56bbef7962badcec",
+      "sidecar": "ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1"
+    }
+  },
+  "methodology": {
+    "calendar": {
+      "class_counts": {
+        "EXCEPTIONAL_OPEN_REVIEW": 62,
+        "MISSING_CALENDAR_EVIDENCE": 258
+      },
+      "rows": 320,
+      "rule": "Use the pinned working calendar and independent PR469 baseline. The extension register classifies UNKNOWN where evidence is missing; this derived review selects all UNKNOWN observations plus all verified_exceptional_open observations for owner review.",
+      "source_file_sha256": "00c9b9ae1590fecb1be08eacd84260cb70b81fd67416748fc7b39f0c5f7bb7dd",
+      "unresolved_dates": [
+        "2015-02-19",
+        "2015-12-04",
+        "2015-12-25",
+        "2016-09-04",
+        "2019-03-09",
+        "2021-03-08"
+      ]
+    },
+    "identity": {
+      "rows": 3623,
+      "rule": "Use the pinned effective-dated security master. A candidate match requires one non-empty security_id valid for the observation trade_date; unresolved or conflicting identity rows are selected without rewriting the source observation.",
+      "source_file_sha256": "b962f03d6c575132bab9c0712d4351c9d0cd57e051d1921216716e4ee932b061",
+      "source_filter": "research_recovery_hold.csv rows where identity_review == UNRESOLVED_OR_CONFLICT"
+    }
+  },
+  "outputs": {
+    "calendar_date_investigation_register.csv": {
+      "rows": 6,
+      "sha256": "38a6bc41b3163c302ecb6d13e0d2d399089d5057e7b5807e3f69a36e420c4a2d"
+    },
+    "calendar_review_exception_register.csv": {
+      "rows": 320,
+      "sha256": "530b3a0415eb2262a46ba8af548c4a4956079fbe2780cfe732b033adb1c029b2"
+    },
+    "identity_exception_register.csv": {
+      "rows": 3623,
+      "sha256": "0dc126cbcdf4c1bfa4a650bcd9746badc8274fe3342495d94aa59e0f26a9c8c7"
+    }
+  },
+  "producer": {
+    "calendar_method": "tools/build_extension.py",
+    "head": "e83899aff014bbc4c4f3cd27e29367eafba54371",
+    "identity_method": "tools/historical_recovery_review.py",
+    "repository": "jaljala044/Nepse-master-data"
+  },
+  "purpose": "Deterministic HOLD-only derived exception registers; no source row admission or repair.",
+  "schema_version": 1,
+  "source_artifacts": {
+    "calendar_extension": {
+      "artifact_id": 16027706120,
+      "sha256": "c1a79e565edbd5bc2685b32825f38ea39220a940c786c3bce82a3dec0a3fa343",
+      "workflow_run_id": 47744304295
+    },
+    "original_recovery": {
+      "artifact_id": 16026473973,
+      "sha256": "2dace52126729886ef6640d833c71a2c6c41ae1fc4a80bd546f664c4cd257a9f",
+      "workflow_run_id": 47742772804
+    }
+  }
+}
