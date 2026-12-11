@@ -186,6 +186,36 @@ class EligibilityDiagnosticTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "aliases ledger input"):
                 validate_report_targets({"ledger": source}, source, root / "reports" / "summary.json")
 
+    def test_manifest_named_source_cannot_be_overwritten_by_cli_output(self):
+        import json
+        from tools.historical_gap_audit import turnover_candidates as tc
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "source.csv"
+            original = b"symbol,security_id,trade_date,amount,low,high,volume\nAAA,1,2025-01-02,100,9,11,10\n"
+            source.write_bytes(original)
+            manifest = root / "manifest.json"
+            manifest.write_text(json.dumps({"schema": "nepse-turnover-input/v1", "sources": [{
+                "id": "manifest", "path": source.name,
+                "sha256": hashlib.sha256(original).hexdigest(), "rows": 1,
+                "columns": {name: name for name in tc.FIELDS},
+                "lineage": "fixture", "basis": "RAW_UNADJUSTED", "coverage": "partial",
+                "kind": "direct", "cohort": "primary", "revision": "none",
+            }]}))
+            argv = ["diagnostic"]
+            for name in ("ledger", "turnover", "overlay", "blockers", "ca-evidence"):
+                argv.extend(["--" + name, str(root / (name + ".csv")), "--" + name + "-sha256", "0" * 64])
+            argv.extend(["--candidate-manifest", str(manifest),
+                         "--candidate-manifest-sha256", hashlib.sha256(manifest.read_bytes()).hexdigest(),
+                         "--candidate-output-dir", str(root / "candidate-report"),
+                         "--output", str(source), "--summary", str(root / "summary.json")])
+            with patch("sys.argv", argv), patch.object(diagnostic, "load_verified_input") as load:
+                with self.assertRaisesRegex(ValueError, "aliases candidate_source_0 input"):
+                    diagnostic.main()
+                load.assert_not_called()
+            self.assertEqual(source.read_bytes(), original)
+            self.assertFalse((root / "candidate-report").exists())
+
     def test_report_targets_reject_symlink_alias(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
