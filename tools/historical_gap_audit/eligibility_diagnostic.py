@@ -541,7 +541,7 @@ def main() -> int:
         else:
             import turnover_candidates as recovered
         sources = recovered.load_manifest(args.candidate_manifest, args.candidate_manifest_sha256) if args.candidate_manifest else []
-        evidence_paths = {f"candidate_{source['id']}": path for source, path in sources}
+        evidence_paths = {f"candidate_source_{index}": path for index, (_, path) in enumerate(sources)}
         if args.candidate_manifest:
             evidence_paths["candidate_manifest"] = args.candidate_manifest
         if args.owner_corrections:
