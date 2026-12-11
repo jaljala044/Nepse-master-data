@@ -1,0 +1,100 @@
+{
+  "schema": "nepse.historical_eligibility_diagnostic/1",
+  "generated_at": "2026-12-07T16:17:58Z",
+  "repository": "jaljala044/Nepse-master-data",
+  "branch": "chatgpt/read-only-eligibility-diagnostic",
+  "commit": "911637dc63731fba32c2732fe2477a060af131aa",
+  "pull_request": 106,
+  "workflow": {
+    "name": "Master admission checks",
+    "run_id": 47864176121,
+    "run_number": 553,
+    "conclusion": "success",
+    "tests_executed": 616,
+    "tests_failed": 0,
+    "python_compile": "success",
+    "full_diagnostic": "success",
+    "artifact_id": 16078489291,
+    "artifact_name": "historical-eligibility-diagnostic-2026-12-07",
+    "artifact_url": "https://github.com/jaljala044/Nepse-master-data/actions/runs/47864176121/artifacts/16078489291",
+    "artifact_zip_sha256": "3486b579046b2d55fbf0970523b16942e5b489b36f07f7ddcccfd034729b4a4c",
+    "artifact_expires_at": "2027-01-06T16:17:58Z"
+  },
+  "population": {
+    "ledger_rows": 211311,
+    "unique_composite_identities": 211311,
+    "duplicate_identities": 0,
+    "diagnostic_clear_candidates": 0,
+    "blocked_records": 211311,
+    "admitted_records": 0
+  },
+  "admission_status": {
+    "before": {
+      "BLOCKED": 211311
+    },
+    "after": {
+      "BLOCKED": 211311
+    },
+    "mutated": false
+  },
+  "external_gate_findings": {
+    "complete_ca_pit_adjusted_series_register_coverage": 211311,
+    "orphan_blocker_keys": 0,
+    "ca_clearance_unverified": 211311,
+    "point_in_time_unverified": 211311,
+    "adjusted_series_eligible_unverified": 211311
+  },
+  "turnover_overlap": {
+    "sidecar_and_overlay_exact_key_matches": 83534,
+    "overlay_only_missing_turnover_keys": 127777,
+    "sidecar_only_keys": 0,
+    "sidecar_keys_outside_ledger": 0,
+    "overlay_keys_outside_ledger": 0
+  },
+  "recovery_cohort_counts": {
+    "CANONICAL_TURNOVER_CORROBORATED": 83524,
+    "MULTI_SOURCE_EXACT_CANDIDATE_NOT_IMPORTED": 34362,
+    "SINGLE_SOURCE_ONLY": 88560,
+    "MULTI_SOURCE_CONFLICT_REVIEW": 1712,
+    "NO_SOURCE_COVERAGE": 3143,
+    "ROUNDING_VARIANCE_REVIEW": 8,
+    "FLOORSHEET_CONFLICT_REVIEW": 2
+  },
+  "turnover_breakdown": {
+    "canonical_sidecar_rows": 83534,
+    "official_corroborated": 8947,
+    "floorsheet_corroborated": 74577,
+    "rounding_variance": 8,
+    "floorsheet_conflicts": 2,
+    "missing_turnover_rows": 127777
+  },
+  "input_sha256": {
+    "ledger": "cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31",
+    "turnover": "ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1",
+    "overlay": "4c5e84ecf74d097a578f6a1bd2c54c66a1f5eb6e39b7324db486395202809b9a",
+    "blockers": "d4c49d658677200cb43d489f356c156097929fddd355da0b725323cd039b6607"
+  },
+  "input_git_blob_sha1": {
+    "ledger": "9797e7f643d1842ab626eaa0c0507c0a797fb94e",
+    "turnover": "1b598151c07b1a2117024d6fb0f9241086792702",
+    "overlay": "24b3b2afb30fbee085eb2728f32b2c5b25684894",
+    "blockers": "bd3ae56b93f3644e4f6010cdf098519498434008"
+  },
+  "source_commits": {
+    "ledger_and_turnover": "49b9e8bf41611386372569fa4f5df5d51050f506",
+    "overlay": "d1872f44ce27cd59aab06208ed36cc98404882fe",
+    "ca_pit_adjusted_series_mapping": "60dd691b96fbac2fd9de5c7cb486e621977067b5"
+  },
+  "record_level_csv": {
+    "sha256": "2487ee0030c71b475782e3c8af7e248a69701a2b2cbbd4491abd7e66160a4768",
+    "artifact_member": "record_level_diagnostic.csv"
+  },
+  "safety": {
+    "admission_status_mutated": false,
+    "source_data_mutated": false,
+    "production": "HOLD",
+    "ai_buy": "DISABLED",
+    "additional_expenditure": 0
+  },
+  "interpretation": "Turnover evidence recovery does not clear the independent corporate-action, point-in-time, or adjusted-series gates. Every canonical ledger row remains BLOCKED. Multi-source exact turnover candidates remain unimported and are not admissions."
+}
