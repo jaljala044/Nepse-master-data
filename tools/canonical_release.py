@@ -2349,7 +2349,7 @@ def verify_release_gate_approval(root: Path, keyring=None):
                 except Exception as e:
                     out["errors"].append(f"signature_check_error:{e}")
     if not out["errors"]:
-        out["authenticated"] = True
+        out["authenticated"] = not legacy_plaintext
         if legacy_plaintext:
             # S01: hash-frozen binding is integrity evidence, NOT
             # cryptographic owner authentication — p166.v1 attestation
