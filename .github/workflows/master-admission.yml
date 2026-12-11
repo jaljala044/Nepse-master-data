@@ -52,6 +52,15 @@ jobs:
           sparse-checkout: |
             evidence/p275_ca_official_news_reconciliation_2026-12-01.csv
           sparse-checkout-cone-mode: false
+      - name: Checkout pinned owner corrections
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: 121bc020f00be6e88a3bf2e85f1a7f3788219349
+          path: .hga-owner
+          persist-credentials: false
+          sparse-checkout: |
+            evidence/owner_turnover_20261211_v2/final_9_owner_corrections.csv
+          sparse-checkout-cone-mode: false
       - name: Verify physical producer evidence
         shell: bash
         run: |
@@ -76,6 +85,8 @@ jobs:
           ca_evidence=.hga-p275-ca/evidence/p275_ca_official_news_reconciliation_2026-12-01.csv
           blockers_sha256="$(sha256sum "$blockers" | awk '{print $1}')"
           ca_evidence_sha256="$(sha256sum "$ca_evidence" | awk '{print $1}')"
+          owner_evidence=.hga-owner/evidence/owner_turnover_20261211_v2/final_9_owner_corrections.csv
+          owner_sha256="$(sha256sum "$owner_evidence" | awk '{print $1}')"
           mkdir -p /tmp/historical-eligibility
           python tools/historical_gap_audit/eligibility_diagnostic.py \
             --ledger "$ledger" \
@@ -88,6 +99,8 @@ jobs:
             --blockers-sha256 "$blockers_sha256" \
             --ca-evidence "$ca_evidence" \
             --ca-evidence-sha256 "$ca_evidence_sha256" \
+            --owner-evidence "$owner_evidence" \
+            --owner-evidence-sha256 "$owner_sha256" \
             --output /tmp/historical-eligibility/record_level_diagnostic.csv \
             --summary /tmp/historical-eligibility/summary.json
           cat /tmp/historical-eligibility/summary.json | tee -a "$GITHUB_STEP_SUMMARY"

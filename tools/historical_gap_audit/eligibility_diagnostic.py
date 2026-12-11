@@ -16,11 +16,14 @@ from pathlib import Path
 
 if __package__:
     from .value_certification import certify_values
+    from .owner_evidence import reconcile_owner
 else:
     from value_certification import certify_values
+    from owner_evidence import reconcile_owner
 
 KEY_FIELDS = ("symbol", "security_id", "trade_date")
 SOURCE_PINS = {
+    "owner_evidence": {"repo": "jaljala044/Nepse-master-data", "ref": "121bc020f00be6e88a3bf2e85f1a7f3788219349", "path": "evidence/owner_turnover_20261211_v2/final_9_owner_corrections.csv", "git_blob_sha1": "7a2a76e7ffd7ba733ba8b6a75979e520d820f10d"},
     "ca_evidence": {"repo": "jaljala044/Nepse-master-data", "ref": "e9938f9a7d8de1edc79fcadd891466ac9aedc7a3", "path": "evidence/p275_ca_official_news_reconciliation_2026-12-01.csv", "git_blob_sha1": "3c1b2597c641bbb6da647272e026edd3a53aa7a7"},
     "ledger": {"repo": "jaljala044/Nepse-master-data", "ref": "49b9e8bf41611386372569fa4f5df5d51050f506", "path": "evidence/canonical_record_certification_2026-12-05a.csv", "git_blob_sha1": "9797e7f643d1842ab626eaa0c0507c0a797fb94e"},
     "turnover": {"repo": "jaljala044/Nepse-master-data", "ref": "49b9e8bf41611386372569fa4f5df5d51050f506", "path": "evidence/canonical_record_turnover_2026-12-05a.csv", "git_blob_sha1": "1b598151c07b1a2117024d6fb0f9241086792702"},
@@ -152,7 +155,8 @@ def normalize_blockers(rows: list[dict[str, str]]) -> list[dict[str, str]]:
 def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
              overlay: list[dict[str, str]], blockers: list[dict[str, str]],
              sidecar_sha256: str | None = None,
-             ca_evidence: list[dict[str, str]] | None = None) -> tuple[list[dict], dict]:
+             ca_evidence: list[dict[str, str]] | None = None,
+             owner_evidence: list[dict[str, str]] | None = None) -> tuple[list[dict], dict]:
     ledger_keys = [key(r) for r in ledger]
     if len(set(ledger_keys)) != len(ledger_keys):
         raise ValueError("duplicate canonical ledger identity; refusing ambiguous row binding")
@@ -261,6 +265,7 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
     if orphan_blocker_keys:
         raise ValueError(f"blocker register contains {len(orphan_blocker_keys)} keys absent from canonical ledger")
 
+    owner_matches, owner_summary = reconcile_owner(ledger, owner_evidence or [])
     output = []
     cohort_counts = Counter()
     overlap_counts = Counter()
@@ -426,6 +431,9 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
                               ("raw_volume_evidence", volume_status),
                               ("turnover_value_evidence", turnover_value_status)):
             value_certification_counts[field][status] += 1
+        owner = owner_matches.get(k, {})
+        if owner:
+            reasons.add("OWNER_EVIDENCE:" + owner["owner_value_status"])
         # Recovery cohort ranks turnover evidence; independent eligibility gates remain separate.
         cohort = turnover_recovery_cohort
         cohort_counts[cohort] += 1
@@ -446,6 +454,9 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
             "ca_right_ratio_extracted": ca.get("right_ratio_extracted", "") if ca else "",
             "ca_book_close_dates": ca.get("book_close_dates", "") if ca else "",
             "ca_news_file": ca.get("news_file", "") if ca else "",
+            "owner_value_status": owner.get("owner_value_status", ""),
+            "owner_turnover_candidate_npr": owner.get("owner_turnover_npr", ""),
+            "owner_evidence_id": owner.get("evidence_id", ""),
             "raw_ohlc_evidence": raw_status,
             "raw_volume_evidence": volume_status,
             "turnover_value_evidence": turnover_value_status,
@@ -464,8 +475,9 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
             "admission_status_after": admission_before,
         })
     summary = {
+        **owner_summary,
         "value_certification_counts": {k: dict(sorted(v.items())) for k, v in value_certification_counts.items()},
-        "value_certification_scope": "PINNED_LEDGER_AND_OVERLAY_ONLY; OWNER_AND_LOCAL_RECOVERY_PENDING",
+        "value_certification_scope": "PINNED_LEDGER_AND_OVERLAY; OWNER_ASSERTIONS_REVIEW_ONLY; LOCAL_RECOVERY_PENDING",
         "ledger_rows": len(ledger),
         "unique_ledger_keys": len(set(ledger_keys)),
         "turnover_sidecar_keys_outside_ledger": len(set(sidecar) - ledger_key_set),
@@ -572,11 +584,17 @@ def main() -> int:
         option_name = name.replace("_", "-")
         p.add_argument(f"--{option_name}", required=True, type=Path)
         p.add_argument(f"--{option_name}-sha256", required=True)
+    p.add_argument("--owner-evidence", type=Path)
+    p.add_argument("--owner-evidence-sha256")
     p.add_argument("--expected-ledger-rows", type=int, default=211311)
     p.add_argument("--output", required=True, type=Path)
     p.add_argument("--summary", required=True, type=Path)
     args = p.parse_args()
     paths = {n: getattr(args, n) for n in ("ledger", "turnover", "overlay", "blockers", "ca_evidence")}
+    if bool(args.owner_evidence) != bool(args.owner_evidence_sha256):
+        p.error("owner evidence and SHA-256 must be supplied together")
+    if args.owner_evidence:
+        paths["owner_evidence"] = args.owner_evidence
     ca_report = validate_report_targets(paths, args.output, args.summary)
     verified_rows = {}
     input_sha256 = {}
@@ -589,6 +607,7 @@ def main() -> int:
     rows, summary = diagnose(ledger_rows, verified_rows["turnover"],
                              verified_rows["overlay"], normalize_blockers(verified_rows["blockers"]),
                              ca_evidence=verified_rows["ca_evidence"],
+                             owner_evidence=verified_rows.get("owner_evidence"),
                              sidecar_sha256=input_sha256["turnover"])
 
     # Create both destination directories before any report is opened.
