@@ -14,6 +14,11 @@ from decimal import Decimal, InvalidOperation
 from collections import Counter
 from pathlib import Path
 
+if __package__:
+    from .value_certification import certify_values
+else:
+    from value_certification import certify_values
+
 KEY_FIELDS = ("symbol", "security_id", "trade_date")
 SOURCE_PINS = {
     "ca_evidence": {"repo": "jaljala044/Nepse-master-data", "ref": "e9938f9a7d8de1edc79fcadd891466ac9aedc7a3", "path": "evidence/p275_ca_official_news_reconciliation_2026-12-01.csv", "git_blob_sha1": "3c1b2597c641bbb6da647272e026edd3a53aa7a7"},
@@ -260,6 +265,8 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
     cohort_counts = Counter()
     overlap_counts = Counter()
     admission_before_counts = Counter()
+    value_certification_counts = {name: Counter() for name in (
+        "raw_ohlc_evidence", "raw_volume_evidence", "turnover_value_evidence")}
     for ordinal, row in enumerate(ledger, start=1):
         k = key(row)
         reasons = set()
@@ -381,6 +388,44 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
             overlap_counts["missing_external_gate_rows"] += len(missing_gates)
         else:
             overlap_counts["complete_external_gate_coverage"] += 1
+        # Existing ledger gate attestations are not new provider comparisons.
+        raw_attested = all((row.get(g) or "").strip().upper() in PASS[g]
+                           for g in ("identity", "lifecycle", "session", "source_bytes",
+                                     "source_provenance", "raw_price_eligible",
+                                     "raw_price_authenticated")) and row.get("price_basis") == "RAW_UNADJUSTED"
+        raw_status = "LEDGER_RAW_PRICE_VERIFIED" if raw_attested else "UNVERIFIED"
+        # Do not infer volume certification from a raw price attestation.
+        volume_status = "UNVERIFIED"
+        turnover_value_status = "UNVERIFIED"
+        if turnover_recovery_cohort == "CANONICAL_TURNOVER_CORROBORATED":
+            turnover_value_status = "PINNED_OFFICIAL_CORROBORATION" if turnover_status == "CORROBORATED_OFFICIAL" else "PINNED_FLOORSHEET_CORROBORATION"
+        elif turnover_recovery_cohort in {"MULTI_SOURCE_CONFLICT_REVIEW", "FLOORSHEET_CONFLICT_REVIEW", "CORROBORATION_VALUE_MISMATCH"}:
+            turnover_value_status = "CONFLICT_HOLD"
+        elif turnover_recovery_cohort == "ROUNDING_VARIANCE_REVIEW":
+            turnover_value_status = "ROUNDING_VARIANCE_HOLD"
+        elif turnover_recovery_cohort == "MULTI_SOURCE_EXACT_CANDIDATE_NOT_IMPORTED":
+            # Compare exact decimal values using the field certification helper.
+            # No verified independent lineage map exists for this overlay.
+            labels = [x for x in sources.split(";") if x]
+            pairs = [x.split("=", 1) for x in detail.split(";") if x]
+            if (all(len(x) == 2 for x in pairs)
+                    and len(labels) == len(set(labels))
+                    and len(pairs) == len(labels)
+                    and {x[0] for x in pairs} == set(labels)):
+                target = dict(zip(KEY_FIELDS, k), price_basis="RAW_UNADJUSTED",
+                              turnover=candidate)
+                try:
+                    comparisons = [dict(target, provider_id=label, turnover=value)
+                                   for label, value in pairs]
+                    turnover_value_status = certify_values(target, comparisons)["fields"]["turnover"]["status"]
+                except ValueError:
+                    turnover_value_status = "INVALID_EVIDENCE_HOLD"
+            else:
+                turnover_value_status = "INVALID_EVIDENCE_HOLD"
+        for field, status in (("raw_ohlc_evidence", raw_status),
+                              ("raw_volume_evidence", volume_status),
+                              ("turnover_value_evidence", turnover_value_status)):
+            value_certification_counts[field][status] += 1
         # Recovery cohort ranks turnover evidence; independent eligibility gates remain separate.
         cohort = turnover_recovery_cohort
         cohort_counts[cohort] += 1
@@ -401,6 +446,9 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
             "ca_right_ratio_extracted": ca.get("right_ratio_extracted", "") if ca else "",
             "ca_book_close_dates": ca.get("book_close_dates", "") if ca else "",
             "ca_news_file": ca.get("news_file", "") if ca else "",
+            "raw_ohlc_evidence": raw_status,
+            "raw_volume_evidence": volume_status,
+            "turnover_value_evidence": turnover_value_status,
             "turnover_overlap": turnover_status,
             "turnover_recovery_cohort": turnover_recovery_cohort,
             "turnover_candidate_value": candidate,
@@ -416,6 +464,8 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
             "admission_status_after": admission_before,
         })
     summary = {
+        "value_certification_counts": {k: dict(sorted(v.items())) for k, v in value_certification_counts.items()},
+        "value_certification_scope": "PINNED_LEDGER_AND_OVERLAY_ONLY; OWNER_AND_LOCAL_RECOVERY_PENDING",
         "ledger_rows": len(ledger),
         "unique_ledger_keys": len(set(ledger_keys)),
         "turnover_sidecar_keys_outside_ledger": len(set(sidecar) - ledger_key_set),
