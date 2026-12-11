@@ -1,0 +1,295 @@
+{
+  "admission_status_mutated": false,
+  "admitted_records": 0,
+  "ai_buy": "DISABLED",
+  "blocked_records": 211311,
+  "cohort_counts": {
+    "CANONICAL_TURNOVER_CORROBORATED": 83524,
+    "FLOORSHEET_CONFLICT_REVIEW": 2,
+    "MULTI_SOURCE_CONFLICT_REVIEW": 1712,
+    "MULTI_SOURCE_EXACT_CANDIDATE_NOT_IMPORTED": 34362,
+    "NO_SOURCE_COVERAGE": 3143,
+    "ROUNDING_VARIANCE_REVIEW": 8,
+    "SINGLE_SOURCE_ONLY": 88560
+  },
+  "diagnostic_clear_candidates": 0,
+  "diagnostic_run_id": "64ac327c9c23491f6c58a67c9e3c88f3c2d8a1e8ff2c7278cf14717b6397a19f",
+  "external_artifacts": {
+    "candidate_package": "/Volumes/Untitled 2/NEPSE/recovery_reports/issue109_phase4_20261211_pkg/candidate_package",
+    "candidate_package_manifest_sha256": "caf128925acf4ce06225c49079b87f81dc175905fa8b42283e41b4a4328a5bf3",
+    "candidate_store": "/Volumes/Untitled 2/NEPSE/recovery_reports/issue109_phase4_20261211_store/candidate_store",
+    "store_import": {
+      "admitted_records": 0,
+      "already_present_rerun": 173011,
+      "batch_id": "batch-000001",
+      "imported": 173011
+    }
+  },
+  "input_sha256": {
+    "blockers": "d4c49d658677200cb43d489f356c156097929fddd355da0b725323cd039b6607",
+    "ca_evidence": "3e10cc21739f3c054053cda449f015c7d15d5310dbbfbc7a0f88d242b0b55a2a",
+    "candidate_manifest": "caf128925acf4ce06225c49079b87f81dc175905fa8b42283e41b4a4328a5bf3",
+    "ledger": "cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31",
+    "overlay": "4c5e84ecf74d097a578f6a1bd2c54c66a1f5eb6e39b7324db486395202809b9a",
+    "owner_corrections": "aff75654434bffb2bf4cde44b581d48f52d86a70665c056a274c171a64c5b821",
+    "turnover": "ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1"
+  },
+  "ledger_rows": 211311,
+  "output_sha256": {
+    "ca_event_reconciliation_csv": "889091e209f3056e2f191e324ec3052287911d8461aa044d718d73f8b6d83d79",
+    "record_level_csv": "4c84a0dffbed820e8aab893b0e2e9697df8ef24d3b4e963592332dc4d1e0a40f"
+  },
+  "production": "HOLD",
+  "recovered_turnover": {
+    "admitted_records": 0,
+    "ai_buy": "DISABLED",
+    "arithmetic_pass_keys": 123781,
+    "baseline_sha256": {
+      "blockers": "d4c49d658677200cb43d489f356c156097929fddd355da0b725323cd039b6607",
+      "ca_evidence": "3e10cc21739f3c054053cda449f015c7d15d5310dbbfbc7a0f88d242b0b55a2a",
+      "ledger": "cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31",
+      "overlay": "4c5e84ecf74d097a578f6a1bd2c54c66a1f5eb6e39b7324db486395202809b9a",
+      "turnover": "ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1"
+    },
+    "candidate_present": 123897,
+    "certified": 0,
+    "conflicting_keys": 2991,
+    "current_candidate_missing": 3880,
+    "flagged_key_counts": {
+      "ADJACENT_REPEAT_REVIEW": 3,
+      "ARITHMETIC_CANDIDATE_ONLY": 121808,
+      "CONFLICTING_OBSERVATIONS": 2991,
+      "EXTREME_PRICE_CONFLICT_HOLD": 1,
+      "INDEPENDENT_LINEAGE_UNVERIFIED": 123897,
+      "OWNER_NO_TRADE_UNCONFIRMED": 1,
+      "SESSION_COVERAGE_INCOMPLETE": 123897,
+      "TURNOVER_OUTSIDE_OHLCV_BOUNDS": 115
+    },
+    "independently_corroborated": 0,
+    "legacy_source_missing": 127777,
+    "legacy_source_present": 83534,
+    "local_input_status": "MANIFEST_PROVIDED",
+    "manifest_input_sha256": "caf128925acf4ce06225c49079b87f81dc175905fa8b42283e41b4a4328a5bf3",
+    "observations": 173020,
+    "observed_cohort_counts": {
+      "primary": 104031,
+      "reconciled": 18936,
+      "residual": 930
+    },
+    "output_manifest_sha256": "1f3dd50b2d57ec0bf37d548acdb0bf9b8fa7c7ee8d1bf3d6c60d57c1c34dc18e",
+    "owner_cohort_claims": {
+      "primary": 104031,
+      "reconciled": 22816,
+      "residual": 930
+    },
+    "owner_cohort_claims_verified": false,
+    "owner_input": {
+      "path": "evidence/owner_turnover_20261211_v2/final_9_owner_corrections.csv",
+      "ref": "121bc020f00be6e88a3bf2e85f1a7f3788219349",
+      "sha256": "aff75654434bffb2bf4cde44b581d48f52d86a70665c056a274c171a64c5b821"
+    },
+    "owner_total_npr": "796719",
+    "production": "HOLD",
+    "residual_observed_distinct_keys_by_kind": {
+      "direct": 0,
+      "floorsheet": 49,
+      "mathematical": 872,
+      "owner": 9
+    },
+    "revision_comparison": {
+      "exact_on_shared_keys": {
+        "v1": 0,
+        "v2": 0
+      },
+      "expected_shared_keys": 1966,
+      "shared_keys": 0,
+      "status": "NO_SHARED_KEYS_OBSERVED",
+      "v1_only_keys": 0,
+      "v2_only_keys": 0
+    },
+    "sources": [
+      {
+        "basis": "RAW_UNADJUSTED",
+        "bytes": 755038,
+        "cohort": "reconciled",
+        "columns": {
+          "amount": "amount",
+          "high": "high",
+          "low": "low",
+          "security_id": "security_id",
+          "symbol": "symbol",
+          "trade_date": "trade_date",
+          "volume": "volume"
+        },
+        "coverage": "partial",
+        "id": "issue109-direct-reconciled-20261211",
+        "kind": "direct",
+        "lineage": "issue109-phase3/direct-validation-20261208",
+        "revision": "none",
+        "rows": 16905,
+        "sha256": "7ffe066eae4e707e4945fafdbe21748822fcdceb7ea86addd61d093aedec995c"
+      },
+      {
+        "basis": "RAW_UNADJUSTED",
+        "bytes": 1191634,
+        "cohort": "primary",
+        "columns": {
+          "amount": "amount",
+          "high": "high",
+          "low": "low",
+          "security_id": "security_id",
+          "symbol": "symbol",
+          "trade_date": "trade_date",
+          "volume": "volume"
+        },
+        "coverage": "partial",
+        "id": "issue109-floorsheet-primary-20261211",
+        "kind": "floorsheet",
+        "lineage": "issue109-phase3/floorsheet-validation-20261208",
+        "revision": "none",
+        "rows": 28199,
+        "sha256": "f56914a098ee5ddeb27fd6565809ef76f8a4828289a3203329ca4b8a873cfa38"
+      },
+      {
+        "basis": "RAW_UNADJUSTED",
+        "bytes": 262808,
+        "cohort": "reconciled",
+        "columns": {
+          "amount": "amount",
+          "high": "high",
+          "low": "low",
+          "security_id": "security_id",
+          "symbol": "symbol",
+          "trade_date": "trade_date",
+          "volume": "volume"
+        },
+        "coverage": "partial",
+        "id": "issue109-floorsheet-reconciled-20261211",
+        "kind": "floorsheet",
+        "lineage": "issue109-phase3/floorsheet-validation-20261208",
+        "revision": "none",
+        "rows": 6050,
+        "sha256": "3c0ae741f7a2338b129bb0dc3705f25818ab55187d1c8764df6b4c8829a0c502"
+      },
+      {
+        "basis": "RAW_UNADJUSTED",
+        "bytes": 2018,
+        "cohort": "residual",
+        "columns": {
+          "amount": "amount",
+          "high": "high",
+          "low": "low",
+          "security_id": "security_id",
+          "symbol": "symbol",
+          "trade_date": "trade_date",
+          "volume": "volume"
+        },
+        "coverage": "partial",
+        "id": "issue109-floorsheet-residual-20261211",
+        "kind": "floorsheet",
+        "lineage": "issue109-phase3/floorsheet-validation-20261208",
+        "revision": "none",
+        "rows": 49,
+        "sha256": "79c0fe89e31a2ec71e8ee13249cdd358cdf75cf6b6f56f6554c0bcf56f9390bc"
+      },
+      {
+        "basis": "RAW_UNADJUSTED",
+        "bytes": 4552814,
+        "cohort": "primary",
+        "columns": {
+          "amount": "amount",
+          "high": "high",
+          "low": "low",
+          "security_id": "security_id",
+          "symbol": "symbol",
+          "trade_date": "trade_date",
+          "volume": "volume"
+        },
+        "coverage": "partial",
+        "id": "issue109-mathematical-primary-20261211",
+        "kind": "mathematical",
+        "lineage": "issue109-phase3/mathematical-validation-20261208",
+        "revision": "none",
+        "rows": 104031,
+        "sha256": "6a9cadfc31cfaeff03fbc7be969ad0e4cbe739a836b9602877fa7b65321e2d83"
+      },
+      {
+        "basis": "RAW_UNADJUSTED",
+        "bytes": 755038,
+        "cohort": "reconciled",
+        "columns": {
+          "amount": "amount",
+          "high": "high",
+          "low": "low",
+          "security_id": "security_id",
+          "symbol": "symbol",
+          "trade_date": "trade_date",
+          "volume": "volume"
+        },
+        "coverage": "partial",
+        "id": "issue109-mathematical-reconciled-20261211",
+        "kind": "mathematical",
+        "lineage": "issue109-phase3/mathematical-validation-20261208",
+        "revision": "none",
+        "rows": 16905,
+        "sha256": "7ffe066eae4e707e4945fafdbe21748822fcdceb7ea86addd61d093aedec995c"
+      },
+      {
+        "basis": "RAW_UNADJUSTED",
+        "bytes": 35883,
+        "cohort": "residual",
+        "columns": {
+          "amount": "amount",
+          "high": "high",
+          "low": "low",
+          "security_id": "security_id",
+          "symbol": "symbol",
+          "trade_date": "trade_date",
+          "volume": "volume"
+        },
+        "coverage": "partial",
+        "id": "issue109-mathematical-residual-20261211",
+        "kind": "mathematical",
+        "lineage": "issue109-phase3/mathematical-validation-20261208",
+        "revision": "none",
+        "rows": 872,
+        "sha256": "fccc582ae7ff26d454de63ed172d6d83a7d8ea57134f849cdd5359090f3a82d2"
+      },
+      {
+        "basis": "RAW_UNADJUSTED",
+        "bytes": 2378,
+        "cohort": "residual",
+        "columns": {
+          "amount": "owner_turnover_npr",
+          "high": "reported_high",
+          "low": "reported_low",
+          "symbol": "symbol",
+          "trade_date": "trade_date",
+          "volume": "reported_volume"
+        },
+        "coverage": "unknown",
+        "id": "owner-pr108-v2",
+        "kind": "owner",
+        "lineage": "owner_assertion",
+        "revision": "none",
+        "rows": 9,
+        "sha256": "aff75654434bffb2bf4cde44b581d48f52d86a70665c056a274c171a64c5b821"
+      }
+    ]
+  },
+  "recovery_cohort_counts": {
+    "CANONICAL_TURNOVER_CORROBORATED": 83524,
+    "FLOORSHEET_CONFLICT_REVIEW": 2,
+    "MULTI_SOURCE_CONFLICT_REVIEW": 1712,
+    "MULTI_SOURCE_EXACT_CANDIDATE_NOT_IMPORTED": 34362,
+    "NO_SOURCE_COVERAGE": 3143,
+    "ROUNDING_VARIANCE_REVIEW": 8,
+    "SINGLE_SOURCE_ONLY": 88560
+  },
+  "turnover_overlap_counts": {
+    "complete_external_gate_coverage": 211311,
+    "overlay_only": 127777,
+    "sidecar_and_overlay_exact_key": 83534
+  },
+  "unique_ledger_keys": 211311
+}

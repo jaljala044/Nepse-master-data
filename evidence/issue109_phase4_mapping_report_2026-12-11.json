@@ -1,0 +1,89 @@
+{
+  "admitted": 0,
+  "admitted_records": 0,
+  "ai_buy": "DISABLED",
+  "certified": 0,
+  "cohort_partition": {
+    "primary": 104031,
+    "reconciled": 22816,
+    "residual": 930
+  },
+  "emitted_keys": 123888,
+  "emitted_observations": 173011,
+  "excluded_keys": 3889,
+  "excluded_status_counts": {
+    "CANONICAL_OR_MATHEMATICAL_HOLD": 3831,
+    "UNMATCHED": 58
+  },
+  "input_sha256": {
+    "floorsheet": "d43a46b92f4d1add649f58a631fdd1d8d6334e2136537a8ed1542430fe25202c",
+    "ledger": "cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31",
+    "local": "3771cee8dd6df1994755a4a67f4c8d5c879b72edce777b3cd29e1fa5a651710c",
+    "math": "4c6eb58119b9fad2bd429c6494e66dbf82844693f280ff53537afae172e2730c",
+    "primary": "70d63343d6f16bacc37a60a774c7425ce64d681c509392988a0c511ebe07b8ad",
+    "reconciled": "73e9aec64b30193863dca08ce1fbbfa87e774d39f1e1d5060524b4133fac6f04",
+    "universe": "1b42c06e5ef2aed628a36a285b6abf862b776468cafc3db31b8b36f750de1dee",
+    "volume_conflicts": "44268685661b7d65d7cd943a07e1c5bfcba4e8654e7d1d4f513d8c55a58ca248"
+  },
+  "manifest_sha256": "caf128925acf4ce06225c49079b87f81dc175905fa8b42283e41b4a4328a5bf3",
+  "package_files": {
+    "excluded_keys.csv": {
+      "bytes": 301349,
+      "sha256": "5d3a40d9035942820c9c1941b0bfa63b4ce68874eb97aa400990cd1f88cda95e"
+    },
+    "manifest.json": {
+      "bytes": 4703,
+      "sha256": "caf128925acf4ce06225c49079b87f81dc175905fa8b42283e41b4a4328a5bf3"
+    },
+    "sources/direct_reconciled.csv": {
+      "bytes": 755038,
+      "sha256": "7ffe066eae4e707e4945fafdbe21748822fcdceb7ea86addd61d093aedec995c"
+    },
+    "sources/floorsheet_primary.csv": {
+      "bytes": 1191634,
+      "sha256": "f56914a098ee5ddeb27fd6565809ef76f8a4828289a3203329ca4b8a873cfa38"
+    },
+    "sources/floorsheet_reconciled.csv": {
+      "bytes": 262808,
+      "sha256": "3c0ae741f7a2338b129bb0dc3705f25818ab55187d1c8764df6b4c8829a0c502"
+    },
+    "sources/floorsheet_residual.csv": {
+      "bytes": 2018,
+      "sha256": "79c0fe89e31a2ec71e8ee13249cdd358cdf75cf6b6f56f6554c0bcf56f9390bc"
+    },
+    "sources/mathematical_primary.csv": {
+      "bytes": 4552814,
+      "sha256": "6a9cadfc31cfaeff03fbc7be969ad0e4cbe739a836b9602877fa7b65321e2d83"
+    },
+    "sources/mathematical_reconciled.csv": {
+      "bytes": 755038,
+      "sha256": "7ffe066eae4e707e4945fafdbe21748822fcdceb7ea86addd61d093aedec995c"
+    },
+    "sources/mathematical_residual.csv": {
+      "bytes": 35883,
+      "sha256": "fccc582ae7ff26d454de63ed172d6d83a7d8ea57134f849cdd5359090f3a82d2"
+    }
+  },
+  "package_manifest_sha256": "1b19b5afc92d6a0746af5bf90ab13f5ae77642dc408fa8f4c863d0f443af784b",
+  "production": "HOLD",
+  "rows_by_kind": {
+    "direct": 16905,
+    "floorsheet": 34298,
+    "mathematical": 121808
+  },
+  "rows_by_source": {
+    "issue109-direct-reconciled-20261211": 16905,
+    "issue109-floorsheet-primary-20261211": 28199,
+    "issue109-floorsheet-reconciled-20261211": 6050,
+    "issue109-floorsheet-residual-20261211": 49,
+    "issue109-mathematical-primary-20261211": 104031,
+    "issue109-mathematical-reconciled-20261211": 16905,
+    "issue109-mathematical-residual-20261211": 872
+  },
+  "schema": "issue109-candidate-package/v1",
+  "skip_reasons": {
+    "local_unmapped": 5889
+  },
+  "universe_keys": 127777,
+  "volume_conflict_keys_in_universe": 2916
+}
