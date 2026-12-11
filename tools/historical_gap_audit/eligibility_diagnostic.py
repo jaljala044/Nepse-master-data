@@ -522,12 +522,37 @@ def main() -> int:
         option_name = name.replace("_", "-")
         p.add_argument(f"--{option_name}", required=True, type=Path)
         p.add_argument(f"--{option_name}-sha256", required=True)
+    p.add_argument("--candidate-manifest", type=Path)
+    p.add_argument("--candidate-manifest-sha256")
+    p.add_argument("--owner-corrections", type=Path, help="Exact revised #108 CSV")
+    p.add_argument("--candidate-output-dir", type=Path)
     p.add_argument("--expected-ledger-rows", type=int, default=211311)
     p.add_argument("--output", required=True, type=Path)
     p.add_argument("--summary", required=True, type=Path)
     args = p.parse_args()
     paths = {n: getattr(args, n) for n in ("ledger", "turnover", "overlay", "blockers", "ca_evidence")}
-    ca_report = validate_report_targets(paths, args.output, args.summary)
+    if bool(args.candidate_manifest) != bool(args.candidate_manifest_sha256):
+        p.error("candidate manifest and SHA-256 must be supplied together")
+    if bool(args.candidate_output_dir) != bool(args.candidate_manifest or args.owner_corrections):
+        p.error("candidate input requires a fresh candidate output directory")
+    if args.candidate_output_dir:
+        if __package__:
+            from . import turnover_candidates as recovered
+        else:
+            import turnover_candidates as recovered
+        sources = recovered.load_manifest(args.candidate_manifest, args.candidate_manifest_sha256) if args.candidate_manifest else []
+        evidence_paths = {f"candidate_source_{index}": path for index, (_, path) in enumerate(sources)}
+        if args.candidate_manifest:
+            evidence_paths["candidate_manifest"] = args.candidate_manifest
+        if args.owner_corrections:
+            evidence_paths["owner_corrections"] = args.owner_corrections
+        report_dir = args.candidate_output_dir.resolve()
+        report_paths = [args.output, args.summary, args.summary.parent / "ca_event_reconciliation.csv"]
+        if report_dir.exists() or any(path.resolve().is_relative_to(report_dir) for path in report_paths):
+            p.error("candidate output directory must be fresh and separate from baseline outputs")
+    else:
+        evidence_paths = {}
+    ca_report = validate_report_targets({**paths, **evidence_paths}, args.output, args.summary)
     verified_rows = {}
     input_sha256 = {}
     for n, path in paths.items():
@@ -540,6 +565,27 @@ def main() -> int:
                              verified_rows["overlay"], normalize_blockers(verified_rows["blockers"]),
                              ca_evidence=verified_rows["ca_evidence"],
                              sidecar_sha256=input_sha256["turnover"])
+
+    if args.candidate_output_dir:
+        register, observations, candidate_summary = recovered.reconcile(
+            ledger_rows, verified_rows["turnover"], sources, args.owner_corrections)
+        idx = {(r["symbol"], r["security_id"], r["trade_date"]): r for r in register}
+        for row in rows:
+            local = idx.get(key(row))
+            row["recovered_turnover_status"] = ("CONFLICT_REVIEW" if local["conflict"] else "CANDIDATE_REVIEW") if local else ""
+            row["recovered_turnover_blockers"] = local["blockers"] if local else ""
+        candidate_summary["baseline_sha256"] = dict(input_sha256)
+        candidate_summary["local_input_status"] = "MANIFEST_PROVIDED" if args.candidate_manifest else "LOCAL_INPUT_BLOCKED"
+        candidate_summary["manifest_input_sha256"] = args.candidate_manifest_sha256
+        if args.owner_corrections:
+            candidate_summary["owner_input"] = {"ref": recovered.OWNER_REF, "path": recovered.OWNER_PATH,
+                                                "sha256": recovered.OWNER_SHA256}
+            input_sha256["owner_corrections"] = recovered.OWNER_SHA256
+        if args.candidate_manifest:
+            input_sha256["candidate_manifest"] = args.candidate_manifest_sha256
+        recovered.write_reports(args.candidate_output_dir, register, observations, candidate_summary)
+        summary["recovered_turnover"] = {**candidate_summary,
+                                         "output_manifest_sha256": sha256(args.candidate_output_dir / "manifest.json")}
 
     # Create both destination directories before any report is opened.
     args.output.parent.mkdir(parents=True, exist_ok=True)

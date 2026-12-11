@@ -52,6 +52,15 @@ jobs:
           sparse-checkout: |
             evidence/p275_ca_official_news_reconciliation_2026-12-01.csv
           sparse-checkout-cone-mode: false
+      - name: Checkout revised owner dispositions
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: 121bc020f00be6e88a3bf2e85f1a7f3788219349
+          path: .hga-owner
+          persist-credentials: false
+          sparse-checkout: |
+            evidence/owner_turnover_20261211_v2/final_9_owner_corrections.csv
+          sparse-checkout-cone-mode: false
       - name: Verify physical producer evidence
         shell: bash
         run: |
@@ -88,15 +97,30 @@ jobs:
             --blockers-sha256 "$blockers_sha256" \
             --ca-evidence "$ca_evidence" \
             --ca-evidence-sha256 "$ca_evidence_sha256" \
+            --owner-corrections .hga-owner/evidence/owner_turnover_20261211_v2/final_9_owner_corrections.csv \
+            --candidate-output-dir /tmp/historical-eligibility/recovered-turnover \
             --output /tmp/historical-eligibility/record_level_diagnostic.csv \
             --summary /tmp/historical-eligibility/summary.json
+          python - <<'PYCI'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("/tmp/historical-eligibility/summary.json").read_text())
+          cohort = report["recovered_turnover"]
+          if (report["unique_ledger_keys"], cohort["legacy_source_present"], cohort["legacy_source_missing"],
+              cohort["candidate_present"], cohort["current_candidate_missing"], report["admitted_records"]) != (
+                  211311, 83534, 127777, 9, 127768, 0):
+              raise SystemExit("unexpected Issue #109 exact-key reconciliation")
+          print(json.dumps(cohort, indent=2, sort_keys=True))
+          PYCI
           cat /tmp/historical-eligibility/summary.json | tee -a "$GITHUB_STEP_SUMMARY"
           sha256sum /tmp/historical-eligibility/record_level_diagnostic.csv | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Upload immutable diagnostic artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: historical-eligibility-diagnostic-2026-12-07
-          path: /tmp/historical-eligibility/
+          path: |
+            /tmp/historical-eligibility/
+            !/tmp/historical-eligibility/recovered-turnover/observations.jsonl
           if-no-files-found: error
           retention-days: 30
           compression-level: 1
