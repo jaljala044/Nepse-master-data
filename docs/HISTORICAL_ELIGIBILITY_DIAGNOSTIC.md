@@ -34,7 +34,7 @@ python3 tools/historical_gap_audit/eligibility_diagnostic.py \
   --summary /tmp/historical_eligibility_diagnostic.json
 ```
 
-The P0-CA mapping is a committed, record-level input; use its exact pinned commit and verify its SHA-256 locally before running. The command rejects a different Git blob even if a caller supplies a matching self-computed SHA-256. It does not independently clear any CA, PIT or adjusted-series blocker. If a newer mapping is used, pin that exact commit and hash. A missing source or unavailable register is a hard stop; do not create an empty file to make the command pass.
+The P0-CA mapping is a committed, record-level input; use its exact pinned commit and verify its SHA-256 locally before running. The command rejects a different Git blob even if a caller supplies a matching self-computed SHA-256. It does not independently clear any CA, PIT or adjusted-series blocker. If a newer mapping is used, update `SOURCE_PINS["blockers"]` in `tools/historical_gap_audit/eligibility_diagnostic.py` to the exact commit, path and Git blob SHA-1 before running, and verify the raw SHA-256. A missing source or unavailable register is a hard stop; do not create an empty file to make the command pass.
 
 ## Existing turnover evidence cohorts
 
@@ -63,7 +63,12 @@ The P0-CA mapping reports CA, PIT and adjusted-series eligibility as UNVERIFIED 
 
 ```bash
 python3 -m unittest test_eligibility_diagnostic -v
-python3 -m unittest test_historical_gap_audit -v
+HGA_INPUT_TURNOVER_OVERLAY=/inputs/turnover_evidence_overlay_2026-12-05a.csv python3 -m unittest test_historical_gap_audit -v
+# Set HGA_INPUTS or matching HGA_INPUT_* variables for other non-default inputs.
 ```
 
 The diagnostic's five exact source files are now available in GitHub and are checked out by the `Master admission checks` workflow using sparse, commit-pinned checkouts. The workflow runs the 211,311-row diagnostic and uploads the record-level CSV plus JSON summary as an immutable Actions artifact. The separate original 28 GB staging audit is not rerun by this utility; its source files and audit artifacts remain untouched.
+
+## Historical value certification reporting
+
+The diagnostic now emits separate raw-price ledger attestations, volume evidence and turnover-value evidence. A raw price attestation is not a newly executed OHLC cross-provider comparison and is not proof of volume agreement. Existing official/floorsheet corroboration is labelled as pinned evidence. Matching exact multi-provider turnover values without independently authenticated lineage remain MATCHED_LINEAGE_UNVERIFIED; conflicts and malformed source details are withheld. The helper does not upgrade owner assertions without authenticated exact-key decisions. Local recovery and owner evidence import remain pending; no production gates are changed. Summary counts reconcile independently to the ledger population for each category.

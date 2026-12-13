@@ -27,6 +27,24 @@ def gates():
 
 
 class EligibilityDiagnosticTests(unittest.TestCase):
+    def test_field_certification_separate_from_admission(self):
+        overlay = [dict(symbol='AAA', security_id='1', trade_date='2025-01-02',
+                        turnover_status='MISSING', floorsheet_sources='chukul;hf',
+                        floorsheet_candidate='100', floorsheet_detail='chukul=100;hf=100')]
+        rows, summary = diagnose(ledger(), [], overlay, gates())
+        self.assertEqual(rows[0]['raw_ohlc_evidence'], 'LEDGER_RAW_PRICE_VERIFIED')
+        self.assertEqual(rows[0]['raw_volume_evidence'], 'UNVERIFIED')
+        self.assertEqual(rows[0]['turnover_value_evidence'], 'MATCHED_LINEAGE_UNVERIFIED')
+        self.assertEqual(summary['value_certification_counts']['turnover_value_evidence'], {'MATCHED_LINEAGE_UNVERIFIED': 1})
+        self.assertEqual(rows[0]['admission_status_after'], 'BLOCKED')
+        self.assertEqual(summary['admitted_records'], 0)
+        overlay[0]['floorsheet_detail'] = 'chukul=100;hf=101'
+        rows, _ = diagnose(ledger(), [], overlay, gates())
+        self.assertEqual(rows[0]['turnover_value_evidence'], 'CONFLICT_HOLD')
+        overlay[0]['floorsheet_detail'] = 'chukul=100;chukul=100'
+        rows, _ = diagnose(ledger(), [], overlay, gates())
+        self.assertEqual(rows[0]['turnover_value_evidence'], 'INVALID_EVIDENCE_HOLD')
+
     def test_p275_official_ca_evidence_maps_to_exact_ledger_date_without_clearance(self):
         ca = [{"symbol": "AAA", "event_date": "2025-01-02",
                "verdict": "OFFICIAL_NEWS_CORROBORATED", "news_published_date": "2024-12-20",
