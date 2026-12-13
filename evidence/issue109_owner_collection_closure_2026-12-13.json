@@ -1,0 +1,34 @@
+{
+  "schema": "nepse-owner-collection-closure/v1",
+  "date": "2026-12-13",
+  "scope": "two previously uncovered Phase 7 turnover identities",
+  "owner_review": "CLOSED",
+  "collection": "CLOSED",
+  "recollect": false,
+  "authority": "Owner directive 2026-12-13; PR #116 comment 7669811060; issue #109 comment 7669811522",
+  "records": [
+    {
+      "symbol": "MPFL",
+      "security_id": 471,
+      "trade_date": "2017-08-06",
+      "observed_turnover_npr": "6050",
+      "owner_accepted_turnover_npr": "6050",
+      "technical_status": "OWNER_ACCEPTED",
+      "collection_status": "CLOSED_OWNER_ACCEPTED",
+      "independently_certified": false,
+      "admitted": false
+    },
+    {
+      "symbol": "CYCL",
+      "security_id": 8065,
+      "trade_date": "2022-06-22",
+      "observed_turnover_npr": "5436.10",
+      "owner_accepted_turnover_npr": null,
+      "technical_status": "NO_TRADE_CONFLICT_PRESERVED",
+      "collection_status": "CLOSED_OWNER_ACCEPTED",
+      "independently_certified": false,
+      "admitted": false
+    }
+  ],
+  "note": "CYCL prior no-trade assertion remains distinct from observed contracts; no final technical turnover selected. Do not reopen collection. This overlay supersedes older missing-coverage task labels only, not source evidence or admission gates."
+}
