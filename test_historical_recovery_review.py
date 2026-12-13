@@ -3,6 +3,7 @@ import tempfile
 from unittest.mock import patch
 from pathlib import Path
 from tools.historical_recovery_review import bound, unique, symbol_key, turnover_class, numeric_equal, reconcile
+from tools.build_agent2_exception_registers import load_owner_closure, OWNER_CLOSURE_NAME
 from tools.build_extension import sha
 
 class RecoveryTests(unittest.TestCase):
@@ -52,10 +53,10 @@ class RecoveryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)
             data={
-              "original":"symbol,security_id,trade_date,eligible,turnover_evidence\nA,1,2020-01-01,BLOCKED,SOURCE_TURNOVER_MISSING\n",
+              "original":"symbol,security_id,trade_date,eligible,turnover_evidence\nA,1,2020-01-01,BLOCKED,SOURCE_TURNOVER_MISSING\nMPFL,471,2017-08-06,BLOCKED,SOURCE_TURNOVER_MISSING\nCYCL,8065,2022-06-22,BLOCKED,SOURCE_TURNOVER_MISSING\n",
               "extension":"symbol,trade_date,open,high,low,close,volume\nB,2020-01-01,1,2,1,2,10\n",
               "research":"symbol,security_id,trade_date,open,high,low,close,volume,population\nB,2,2020-01-01,1.0,2,1,2,10,nonuniverse_price_histories\nC,3,2020-01-01,1,2,1,2,10,historydata_recovered_nonuniverse_symbols\n",
-              "master":"symbol,security_id,effective_from,effective_to\nB,2,2019-01-01,\nC,3,2019-01-01,\n",
+              "master":"symbol,security_id,effective_from,effective_to\nB,2,2019-01-01,\nC,3,2019-01-01,\nMPFL,471,2017-01-01,\nCYCL,8065,2022-01-01,\n",
               "sidecar":"symbol,security_id,trade_date,turnover\n"}
             paths={k:p/k for k in (*data,"overlay")}
             for k,v in data.items(): paths[k].write_text(v)
@@ -65,6 +66,21 @@ class RecoveryTests(unittest.TestCase):
             b=reconcile(**paths,pins=pins,output=p/"b",expected=(1,1,2,1))
             self.assertEqual(a,b)
             self.assertEqual(a["admitted_records"],0)
+            self.assertEqual(a["snapshot_rows"],3)
+            self.assertEqual(a["owner_closure_integration"]["matched_rows"],2)
+            self.assertEqual(a["owner_closure_integration"]["canonical_admissions"],0)
+            self.assertEqual((p/"a"/OWNER_CLOSURE_NAME).read_bytes(),owner_closure_raw)
+            with (p/"a"/"turnover_review_hold.csv").open() as f:
+                owner_rows={r["symbol"]:r for r in csv.DictReader(f) if r["owner_collection_status"]}
+            self.assertEqual(set(owner_rows),{"MPFL","CYCL"})
+            self.assertEqual(owner_rows["MPFL"]["owner_accepted_turnover_npr"],"6050")
+            self.assertEqual(owner_rows["MPFL"]["owner_chart_provider"],"ShareHub")
+            self.assertEqual(owner_rows["CYCL"]["owner_accepted_turnover_npr"],"")
+            self.assertEqual(owner_rows["CYCL"]["owner_observed_turnover_npr"],"5436.10")
+            self.assertEqual(owner_rows["CYCL"]["owner_chart_provider"],"NepseAlpha")
+            self.assertEqual(owner_rows["CYCL"]["owner_chart_volume"],"10")
+            self.assertEqual(owner_rows["CYCL"]["owner_technical_status"],"NO_TRADE_CONFLICT_PRESERVED")
+            self.assertEqual(owner_rows["CYCL"]["owner_observed_turnover_scope"],"ALL_RECOVERED_TRANSACTIONS_SEGMENT_UNVERIFIED")
             for name in ("research_recovery_hold.csv","turnover_review_hold.csv"):
                 import csv
                 with (p/"a"/name).open() as f:

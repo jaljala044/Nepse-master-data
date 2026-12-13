@@ -34,6 +34,7 @@ jobs:
           from pathlib import Path
           from tools.historical_recovery_review import reconcile
           from tools.build_extension import sha
+          from tools.build_agent2_exception_registers import load_owner_closure
           p=Path("pinned-input/evidence")
           paths=dict(original=p/"canonical_record_certification_2026-12-05a.csv",extension=p/"agent6_nonuniverse_price_histories_2026-12-03.csv",research=p/"agent8_deduplicated_research_history_2026-12-04.csv",master=p/"g12_effective_dated_security_master_2026-12-04.csv",sidecar=p/"canonical_record_turnover_2026-12-05a.csv",overlay=Path("turnover-input/evidence/a3_p0_turnover/turnover_evidence_overlay_2026-12-05a.csv"))
           receipt=json.loads(Path("evidence/agent2_extension_execution_receipt_0ea19bcc.json").read_text())
@@ -42,11 +43,26 @@ jobs:
           for k,root,blob in (("research","pinned-input","1a79cdc736dd7aaea8026d663b8f19857eb51f15"),("overlay","turnover-input","24b3b2afb30fbee085eb2728f32b2c5b25684894")):
               assert subprocess.check_output(["git","-C",root,"hash-object",str(paths[k].resolve())],text=True).strip()==blob
           pins["research"]=sha(paths["research"])
+          owner_closure,owner_closure_raw=load_owner_closure()
           print("INPUTS",json.dumps(pins,sort_keys=True),flush=True)
-          a=reconcile(**paths,pins=pins,output="recovery-a")
-          b=reconcile(**paths,pins=pins,output="recovery-b")
+          a=reconcile(**paths,pins=pins,output="recovery-a",owner_closure=owner_closure,owner_closure_raw=owner_closure_raw)
+          b=reconcile(**paths,pins=pins,output="recovery-b",owner_closure=owner_closure,owner_closure_raw=owner_closure_raw)
           assert a==b
           assert Path("recovery-a/SHA256SUMS.txt").read_bytes()==Path("recovery-b/SHA256SUMS.txt").read_bytes()
+          import csv
+          with Path("recovery-a/turnover_review_hold.csv").open(newline="",encoding="utf-8") as f:
+              snapshot_rows=list(csv.DictReader(f))
+          assert len(snapshot_rows)==211311
+          owner_rows={r["symbol"]:r for r in snapshot_rows if r["owner_collection_status"]}
+          assert set(owner_rows)=={"MPFL","CYCL"}
+          assert owner_rows["MPFL"]["owner_accepted_turnover_npr"]=="6050"
+          assert owner_rows["CYCL"]["owner_accepted_turnover_npr"]==""
+          assert owner_rows["CYCL"]["owner_observed_turnover_npr"]=="5436.10"
+          assert owner_rows["CYCL"]["owner_observed_turnover_scope"]=="ALL_RECOVERED_TRANSACTIONS_SEGMENT_UNVERIFIED"
+          assert a["snapshot_rows"]==211311 and a["owner_closure_integration"]["matched_rows"]==2
+          assert a["owner_closure_integration"]["canonical_admissions"]==0
+          assert a["owner_closure_integration"]["technical_certification"]=="NOT_ESTABLISHED"
+          print("OWNER_CLOSURE_SNAPSHOT",json.dumps({"rows":len(snapshot_rows),"matched_owner_records":len(owner_rows),"admitted_records":a["admitted_records"],"technical_certification":a["owner_closure_integration"]["technical_certification"]},sort_keys=True),flush=True)
           print("RECOVERY",json.dumps(a,sort_keys=True),flush=True)
           for key,value in {"EXISTING_EXTENSION":159442,"RESIDUAL_RESEARCH":18532,"turnover_EXACT_AGREEMENT_REVIEW":34362,"turnover_SINGLE_SOURCE_RESTRICTED":88560,"turnover_SOURCE_CONFLICT":1712,"turnover_UNCOVERED":3143,"turnover_PRESENT_ROUNDING_VARIANCE":8,"turnover_PRESENT_FLOORSHEET_CONFLICT":2,"admitted_records":0}.items():
               assert a.get(key)==value,(key,a.get(key),value)
