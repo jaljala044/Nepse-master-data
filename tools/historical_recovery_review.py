@@ -270,4 +270,6 @@ if __name__=="__main__":
         parser.add_argument("--"+name,required=True,type=Path)
     args=vars(parser.parse_args())
     args["pins"]=json.loads(args["pins"].read_text())
+    from tools.build_agent2_exception_registers import load_owner_closure
+    args["owner_closure"], args["owner_closure_raw"] = load_owner_closure()
     print(json.dumps(reconcile(**args),sort_keys=True))

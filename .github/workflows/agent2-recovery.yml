@@ -71,5 +71,5 @@ jobs:
         with:
           name: agent2-recovery-${{ github.event.pull_request.head.sha }}
           path: recovery-a/
-          retention-days: 1
+          retention-days: 90
           if-no-files-found: error
