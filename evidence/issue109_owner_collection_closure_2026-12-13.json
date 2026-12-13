@@ -39,7 +39,22 @@
       "technical_status": "NO_TRADE_CONFLICT_PRESERVED",
       "collection_status": "CLOSED_OWNER_ACCEPTED",
       "independently_certified": false,
-      "admitted": false
+      "admitted": false,
+      "owner_approved_chart_ohlcv": {
+        "provider": "NepseAlpha",
+        "open": "423.30",
+        "high": "423.30",
+        "low": "423.30",
+        "close": "423.30",
+        "volume": 10,
+        "price_basis": "CHART_DISPLAY",
+        "approval_status": "OWNER_ACCEPTED",
+        "approval_date": "2026-12-13",
+        "raw_prices_unchanged": true
+      },
+      "owner_accepted_observed_turnover_npr": "5436.10",
+      "observed_turnover_scope": "ALL_RECOVERED_TRANSACTIONS_SEGMENT_UNVERIFIED",
+      "owner_review_note": "Owner accepts chart OHLCV and observed turnover for their stated scopes. Earlier no-trade assertion preserved; regular-board turnover remains unselected."
     }
   ],
   "note": "CYCL prior no-trade assertion remains distinct from observed contracts; no final technical turnover selected. Do not reopen collection. This overlay supersedes older missing-coverage task labels only, not source evidence or admission gates."
