@@ -14,6 +14,17 @@ This pass covers seven exact `(symbol, security_id, trading_date)` keys in the h
 | KMCDB / 593 | 2017-04-11 | 92 contracts, observed low/high 2486/2700, volume 7,994 and **NPR 20,429,820**. | Timestamped first/last rates are 2540/2550. SocrateAI raw open/close is 2490/2700 and ShareSansar-lineage is 2475/2700. NepseAlpha shows 6.994K. Retain all versions pending market/close convention and coverage evidence. |
 | CYCL / 8065 | 2022-06-22 | Nine archived contracts, ten shares and **NPR 5,436.10**. All quantities were below ten. NepseAlpha's exact-date chart shows volume 10 and displayed O/H/L/C 423.30/423.30/423.30/423.30. | The evidence contradicts blanket no-trade. The archived rates are 539.60–550.90. ShareSansar and SocrateAI daily copies omit the date. An exchange segment code and authoritative scope are still needed for a regular-board-only disposition. Leave accepted volume and turnover blank. |
 
+## Final explicit owner chart and turnover approval — 13 December 2026
+
+Both exact identities are **CLOSED_OWNER_ACCEPTED** for collection and owner review. Do not request new approval, chart cross-checks or collection.
+
+| Symbol / security ID | Trade date | Approved chart provider | Open | High | Low | Close | Volume | Accepted turnover (NPR) |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| MPFL / 471 | 2017-08-06 | ShareHub | 92.64 | 93.19 | 92.64 | 93.19 | 50 | 6,050 |
+| CYCL / 8065 | 2022-06-22 | NepseAlpha | 423.30 | 423.30 | 423.30 | 423.30 | 10 | 5,436.10 (observed transactions) |
+
+Authority: owner approvals recorded in PR #116 comments 7670964709 and 7670983858; [machine-readable register](../evidence/issue109_owner_collection_closure_2026-12-13.json). MPFL raw EOD and tape prices remain distinct from accepted chart prices; chart adjustment factor is not independently established. CYCL earlier no-trade assertion is preserved as historical evidence; owner accepts observed transactions and chart OHLCV, not an independently established regular-board amount. No technical certification or canonical admission implied. Historical discrepancies below are retained for audit, not new owner tasks.
+
 ## Owner collection closure — 13 December 2026
 
 **CLOSED — do not recollect MPFL/471/2017-08-06 or CYCL/8065/2022-06-22.** Issues #109, #112, #113 and #114 are closed. The machine-readable [closure register](../evidence/issue109_owner_collection_closure_2026-12-13.json) supersedes older missing-collection labels for these two exact identities. MPFL owner-accepted turnover is NPR 6,050; CYCL observed turnover is NPR 5,436.10, with the earlier no-trade assertion preserved separately and final technical amount not selected. Do not request new owner approval or repeat collection. All seven owner cases were closed in PR #116 comment 7669811060. PR #116 remains open solely for technical integration and review. Historical phase counts below are dated snapshots, not a current collection backlog. No canonical admission is implied.
