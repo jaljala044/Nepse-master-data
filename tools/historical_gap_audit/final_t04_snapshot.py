@@ -162,6 +162,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--candidate-manifest", type=Path, help="Explicit existing physical candidate OUTPUT manifest")
+    p.add_argument("--diagnostic-summary", type=Path, help="Explicit matching diagnostic summary")
+    p.add_argument("--baseline-csv", type=Path, help="Explicit hash-bound diagnostic CSV")
     args = p.parse_args()
     root = args.root.resolve()
     repo = Path(__file__).resolve().parents[2]
@@ -169,7 +172,7 @@ def main():
         raise ValueError("output must be fresh")
     # Select the existing physical candidate manifest, not the hosted nine-row fixture.
     manifests = {}
-    for path in sorted(root.rglob("manifest.json")):
+    for path in ([args.candidate_manifest] if args.candidate_manifest else sorted(root.rglob("manifest.json"))):
         if not path.is_file() or path.is_symlink():
             continue
         raw = path.read_bytes()
@@ -180,13 +183,15 @@ def main():
         if isinstance(doc, dict) and doc.get("schema") == "nepse-turnover-candidate/v1" and doc.get("candidate_present", 0) > 9:
             manifests.setdefault(digest(raw), (path, raw))
     if len(manifests) != 1:
-        raise ValueError("missing or ambiguous physical candidate manifest (not hosted fixture)")
+        raise ValueError("expected exactly one physical candidate output manifest; found "
+                         + str(len(manifests)) + ": " + ", ".join(str(v[0]) for v in manifests.values())
+                         + "; use --candidate-manifest or expand --root")
     mp, mr = next(iter(manifests.values()))
     cm = json.loads(mr)
     cr = verified(mp.parent / "candidate_register.csv", cm["outputs_sha256"]["candidate_register.csv"])
     obs = verified(mp.parent / "observations.jsonl", cm["outputs_sha256"]["observations.jsonl"])
     summaries = {}
-    for path in sorted(root.rglob("summary.json")):
+    for path in ([args.diagnostic_summary] if args.diagnostic_summary else sorted(root.rglob("summary.json"))):
         try:
             raw = path.read_bytes()
             doc = json.loads(raw)
@@ -195,9 +200,22 @@ def main():
         except (ValueError, OSError, AttributeError):
             continue
     if len(summaries) != 1:
-        raise ValueError("missing or ambiguous matching physical diagnostic summary")
+        raise ValueError("expected exactly one matching diagnostic summary; found "
+                         + str(len(summaries)) + ": " + ", ".join(str(v[0]) for v in summaries.values())
+                         + "; use --diagnostic-summary or expand --root")
     sp, sr = next(iter(summaries.values()))
-    bp = discover(sp.parent, "record_level_diagnostic.csv", json.loads(sr)["output_sha256"]["record_level_csv"])
+    expected_csv = json.loads(sr)["output_sha256"]["record_level_csv"]
+    if args.baseline_csv:
+        bp = args.baseline_csv
+    else:
+        # The producer accepts a caller-selected CSV name (e.g. diagnostic.csv).
+        matches = {}
+        for path in sorted(sp.parent.glob("*.csv")):
+            if path.is_file() and not path.is_symlink() and digest(path.read_bytes()) == expected_csv:
+                matches.setdefault(expected_csv, path)
+        if len(matches) != 1:
+            raise ValueError("missing hash-matching diagnostic CSV; use --baseline-csv")
+        bp = next(iter(matches.values()))
     base = verified(bp, json.loads(sr)["output_sha256"]["record_level_csv"])
     records, summary = build(base, sr, cr, obs, mr,
         (repo / "evidence/issue109_owner_collection_closure_2026-12-13.json").read_bytes(),
