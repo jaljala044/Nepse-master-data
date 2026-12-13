@@ -21,3 +21,10 @@ The builder first verifies and reuses the committed ZIP archives. If an archive 
 - `SHA256SUMS.txt`: checksums for all preserved archives and derived evidence files.
 
 No rows are admitted, no source rows are modified, production remains HOLD and AI/BUY remains disabled.
+
+
+## Final owner-closure overlay — 2026-12-13
+
+The exact owner closure register from master-data PR #116 commit `9cdbb545297eeb0ae05d279babad72b164b0a84b` is preserved as `owner_collection_closure_2026-12-13.json` and included in the deterministic builder output manifest and SHA256SUMS. Its Git blob SHA-1 is pinned to `7f06ea2d466a0fcb60d27835f7517a0baf265a5b`; the builder also records the file SHA-256.
+
+The two owner-approved chart records are collection-closed. This overlay does **not** certify either record, resolve MPFL's adjustment factor, select CYCL regular-board turnover, alter the original ledger, or admit records. The full 211,311-row physical owner-closure snapshot is a separate qualification deliverable and is not claimed by this two-record overlay.

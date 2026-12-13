@@ -82,8 +82,69 @@ def load_or_download_artifact(artifact_id: int, expected_sha: str, path: Path) -
     path.write_bytes(data)
     return data
 
+OWNER_CLOSURE_COMMIT = "9cdbb545297eeb0ae05d279babad72b164b0a84b"
+OWNER_CLOSURE_PR = 116
+OWNER_CLOSURE_BLOB_SHA1 = "7f06ea2d466a0fcb60d27835f7517a0baf265a5b"
+OWNER_CLOSURE_NAME = "owner_collection_closure_2026-12-13.json"
+
+
+def validate_owner_closure(raw: bytes) -> dict:
+    """Validate exact owner-approved overlay without certifying/admitting it."""
+    git_blob = hashlib.sha1(
+        b"blob " + str(len(raw)).encode("ascii") + bytes([0]) + raw
+    ).hexdigest()
+    if git_blob != OWNER_CLOSURE_BLOB_SHA1:
+        raise AssertionError("owner closure source blob does not match pinned PR #116 commit")
+    try:
+        payload = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise AssertionError("owner closure JSON is malformed") from exc
+    if (payload.get("schema") != "nepse-owner-collection-closure/v1"
+            or payload.get("date") != "2026-12-13"
+            or payload.get("owner_review") != "CLOSED"
+            or payload.get("collection") != "CLOSED"
+            or payload.get("recollect") is not False):
+        raise AssertionError("owner closure control metadata mismatch")
+    records = payload.get("records")
+    if not isinstance(records, list) or len(records) != 2:
+        raise AssertionError("owner closure must contain exactly two approved identities")
+    by_key = {(r.get("symbol"), str(r.get("security_id")), r.get("trade_date")): r
+              for r in records if isinstance(r, dict)}
+    if len(by_key) != 2:
+        raise AssertionError("owner closure identities are duplicate or malformed")
+    mpfl = by_key.get(("MPFL", "471", "2017-08-06"))
+    cycl = by_key.get(("CYCL", "8065", "2022-06-22"))
+    if mpfl is None or cycl is None:
+        raise AssertionError("owner closure exact security identities mismatch")
+    for record in (mpfl, cycl):
+        if (record.get("collection_status") != "CLOSED_OWNER_ACCEPTED"
+                or record.get("independently_certified") is not False
+                or record.get("admitted") is not False):
+            raise AssertionError("owner closure technical/admission restriction changed")
+        chart = record.get("owner_approved_chart_ohlc")
+        if not isinstance(chart, dict) or chart.get("approval_status") != "OWNER_ACCEPTED":
+            raise AssertionError("owner-approved chart evidence missing")
+    if (mpfl.get("owner_accepted_turnover_npr") != "6050"
+            or mpfl["owner_approved_chart_ohlc"].get("provider") != "ShareHub"
+            or mpfl["owner_approved_chart_ohlc"].get("adjustment_factor_verified") is not False):
+        raise AssertionError("MPFL owner-approved values or uncertainty changed")
+    if (cycl.get("owner_accepted_turnover_npr") is not None
+            or cycl.get("owner_accepted_observed_turnover_npr") != "5436.10"
+            or cycl.get("observed_turnover_scope") != "ALL_RECOVERED_TRANSACTIONS_SEGMENT_UNVERIFIED"
+            or cycl.get("technical_status") != "NO_TRADE_CONFLICT_PRESERVED"
+            or cycl["owner_approved_chart_ohlv" if False else "owner_approved_chart_ohlc"].get("provider") != "NepseAlpha"):
+        raise AssertionError("CYCL observed turnover/no-trade distinction changed")
+    return payload
+
+
+def load_owner_closure() -> tuple[dict, bytes]:
+    raw = (OUT / OWNER_CLOSURE_NAME).read_bytes()
+    return validate_owner_closure(raw), raw
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    owner_closure, owner_closure_raw = load_owner_closure()
     original_path = OUT / f"original_recovery_artifact_{ORIGINAL_ARTIFACT_ID}.zip"
     extension_path = OUT / f"calendar_extension_artifact_{EXTENSION_ARTIFACT_ID}.zip"
     original_zip = load_or_download_artifact(ORIGINAL_ARTIFACT_ID, ORIGINAL_ZIP_SHA256, original_path)
@@ -211,6 +272,14 @@ def main() -> None:
             "calendar_method": "tools/build_extension.py",
         },
         "source_artifacts": {
+            "owner_collection_closure": {
+                "repository": REPO,
+                "pull_request": OWNER_CLOSURE_PR,
+                "commit": OWNER_CLOSURE_COMMIT,
+                "path": f"evidence/agent2_recovery/{OWNER_CLOSURE_NAME}",
+                "git_blob_sha1": OWNER_CLOSURE_BLOB_SHA1,
+                "sha256": sha(owner_closure_raw),
+            },
             "original_recovery": {
                 "artifact_id": ORIGINAL_ARTIFACT_ID,
                 "sha256": ORIGINAL_ZIP_SHA256,
@@ -255,6 +324,24 @@ def main() -> None:
             "identity_exception_register.csv": {"rows": len(identity_rows), "sha256": sha(identity_path.read_bytes())},
             "calendar_review_exception_register.csv": {"rows": len(review_rows), "sha256": sha(calendar_path.read_bytes())},
             "calendar_date_investigation_register.csv": {"rows": len(investigations), "sha256": sha(investigation_path.read_bytes())},
+            OWNER_CLOSURE_NAME: {"rows": len(owner_closure["records"]), "sha256": sha(owner_closure_raw)},
+        },
+        "owner_closure_integration": {
+            "owner_review": "CLOSED",
+            "collection": "CLOSED",
+            "recollect": False,
+            "technical_certification": "NOT_ESTABLISHED",
+            "canonical_admissions": 0,
+            "records": [
+                {"symbol": "MPFL", "security_id": "471", "trade_date": "2017-08-06",
+                 "chart_provider": "ShareHub", "owner_accepted_turnover_npr": "6050",
+                 "independently_certified": False, "admitted": False},
+                {"symbol": "CYCL", "security_id": "8065", "trade_date": "2022-06-22",
+                 "chart_provider": "NepseAlpha", "owner_accepted_turnover_npr": None,
+                 "observed_turnover_npr": "5436.10",
+                 "observed_turnover_scope": "ALL_RECOVERED_TRANSACTIONS_SEGMENT_UNVERIFIED",
+                 "independently_certified": False, "admitted": False},
+            ],
         },
         "controls": {
             "admitted_records": 0, "production": "HOLD", "ai_buy": "DISABLED",

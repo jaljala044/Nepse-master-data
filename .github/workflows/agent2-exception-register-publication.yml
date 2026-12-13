@@ -6,6 +6,7 @@ on:
       - 'tools/build_agent2_exception_registers.py'
       - 'tools/verify_agent2_publication.py'
       - 'test_agent2_publication.py'
+      - 'test_owner_collection_closure.py'
       - '.github/workflows/agent2-exception-register-publication.yml'
 permissions:
   contents: read
@@ -25,7 +26,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
-          python3 -m unittest test_agent2_publication -v
+          python3 -m unittest test_agent2_publication test_owner_collection_closure -v
           python3 -m tools.verify_agent2_publication --expected-head "$EXPECTED_HEAD"
           python3 tools/build_agent2_exception_registers.py
           git diff --exit-code -- evidence/agent2_recovery
