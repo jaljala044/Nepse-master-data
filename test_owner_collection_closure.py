@@ -30,7 +30,7 @@ class OwnerClosureIntegrationTests(unittest.TestCase):
     def test_cycl_observed_turnover_is_not_regular_board_certification(self):
         payload = validate_owner_closure((OUT / OWNER_CLOSURE_NAME).read_bytes())
         cycl = next(r for r in payload["records"] if r["symbol"] == "CYCL")
-        self.assertEqual(cycl["owner_approved_chart_ohlc"]["provider"], "NepseAlpha")
+        self.assertEqual(cycl["owner_approved_chart_ohlcv"]["provider"], "NepseAlpha")
         self.assertEqual(cycl["owner_accepted_observed_turnover_npr"], "5436.10")
         self.assertIsNone(cycl["owner_accepted_turnover_npr"])
         self.assertEqual(cycl["observed_turnover_scope"],

@@ -121,7 +121,9 @@ def validate_owner_closure(raw: bytes) -> dict:
                 or record.get("independently_certified") is not False
                 or record.get("admitted") is not False):
             raise AssertionError("owner closure technical/admission restriction changed")
-        chart = record.get("owner_approved_chart_ohlc")
+        chart_key = ("owner_approved_chart_ohlc" if record["symbol"] == "MPFL"
+                     else "owner_approved_chart_ohlcv")
+        chart = record.get(chart_key)
         if not isinstance(chart, dict) or chart.get("approval_status") != "OWNER_ACCEPTED":
             raise AssertionError("owner-approved chart evidence missing")
     if (mpfl.get("owner_accepted_turnover_npr") != "6050"
@@ -132,7 +134,7 @@ def validate_owner_closure(raw: bytes) -> dict:
             or cycl.get("owner_accepted_observed_turnover_npr") != "5436.10"
             or cycl.get("observed_turnover_scope") != "ALL_RECOVERED_TRANSACTIONS_SEGMENT_UNVERIFIED"
             or cycl.get("technical_status") != "NO_TRADE_CONFLICT_PRESERVED"
-            or cycl["owner_approved_chart_ohlc"].get("provider") != "NepseAlpha"):
+            or cycl["owner_approved_chart_ohlcv"].get("provider") != "NepseAlpha"):
         raise AssertionError("CYCL observed turnover/no-trade distinction changed")
     return payload
 
