@@ -132,7 +132,7 @@ def validate_owner_closure(raw: bytes) -> dict:
             or cycl.get("owner_accepted_observed_turnover_npr") != "5436.10"
             or cycl.get("observed_turnover_scope") != "ALL_RECOVERED_TRANSACTIONS_SEGMENT_UNVERIFIED"
             or cycl.get("technical_status") != "NO_TRADE_CONFLICT_PRESERVED"
-            or cycl["owner_approved_chart_ohlv" if False else "owner_approved_chart_ohlc"].get("provider") != "NepseAlpha"):
+            or cycl["owner_approved_chart_ohlc"].get("provider") != "NepseAlpha"):
         raise AssertionError("CYCL observed turnover/no-trade distinction changed")
     return payload
 

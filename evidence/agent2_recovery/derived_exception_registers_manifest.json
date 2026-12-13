@@ -83,7 +83,40 @@
     "identity_exception_register.csv": {
       "rows": 3623,
       "sha256": "0dc126cbcdf4c1bfa4a650bcd9746badc8274fe3342495d94aa59e0f26a9c8c7"
+    },
+    "owner_collection_closure_2026-12-13.json": {
+      "rows": 2,
+      "sha256": "1f58130b0d40d4f60ad901c335905962c31d8f0c633f7da602d1fbc2c9f63ba0"
     }
+  },
+  "owner_closure_integration": {
+    "canonical_admissions": 0,
+    "collection": "CLOSED",
+    "owner_review": "CLOSED",
+    "recollect": false,
+    "records": [
+      {
+        "admitted": false,
+        "chart_provider": "ShareHub",
+        "independently_certified": false,
+        "owner_accepted_turnover_npr": "6050",
+        "security_id": "471",
+        "symbol": "MPFL",
+        "trade_date": "2017-08-06"
+      },
+      {
+        "admitted": false,
+        "chart_provider": "NepseAlpha",
+        "independently_certified": false,
+        "observed_turnover_npr": "5436.10",
+        "observed_turnover_scope": "ALL_RECOVERED_TRANSACTIONS_SEGMENT_UNVERIFIED",
+        "owner_accepted_turnover_npr": null,
+        "security_id": "8065",
+        "symbol": "CYCL",
+        "trade_date": "2022-06-22"
+      }
+    ],
+    "technical_certification": "NOT_ESTABLISHED"
   },
   "producer": {
     "calendar_method": "tools/build_extension.py",
@@ -103,6 +136,14 @@
       "artifact_id": 16026473973,
       "sha256": "2dace52126729886ef6640d833c71a2c6c41ae1fc4a80bd546f664c4cd257a9f",
       "workflow_run_id": 47742772804
+    },
+    "owner_collection_closure": {
+      "commit": "9cdbb545297eeb0ae05d279babad72b164b0a84b",
+      "git_blob_sha1": "7f06ea2d466a0fcb60d27835f7517a0baf265a5b",
+      "path": "evidence/agent2_recovery/owner_collection_closure_2026-12-13.json",
+      "pull_request": 116,
+      "repository": "jaljala044/Nepse-master-data",
+      "sha256": "1f58130b0d40d4f60ad901c335905962c31d8f0c633f7da602d1fbc2c9f63ba0"
     }
   }
 }
