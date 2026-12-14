@@ -1,6 +1,6 @@
 """Native DuckDB smoke tests for the observed M05-M10 v4.4 schema.
 
-Hosted CI qualification trigger revision: 2026-12-14.
+Hosted CI qualification trigger revision: 2026-12-14 (cache setup corrected).
 
 All fixtures are synthetic. These tests do not open production databases,
 source files, or the external NEPSE volume.
