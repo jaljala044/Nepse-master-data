@@ -16,7 +16,16 @@ class T04OwnerPolicyReconciliationTests(unittest.TestCase):
 
     def test_all_source_artifact_hash_pins_match(self):
         s = self.result["summary"]
-        self.assertTrue(s["checks"]["all_four_source_artifact_sha256_pins_match"])
+        self.assertTrue(s["checks"]["all_four_committed_source_artifact_sha256_pins_match"])
+        self.assertTrue(s["checks"]["original_owner_policy_sha256_preserved"])
+        self.assertEqual(
+            s["owner_policy_register"]["original_sha256"],
+            "70fc7a783212078c2d580a49960138c1863832e2c45ad31822fb1e5980452e95",
+        )
+        self.assertNotEqual(
+            s["owner_policy_register"]["original_sha256"],
+            s["owner_policy_register"]["committed_projection_sha256"],
+        )
         self.assertTrue(s["checks"]["chukul_transaction_counts_and_volumes_are_integral"])
 
     def test_1044_chukul_owner_selections_match_policy_exactly(self):
