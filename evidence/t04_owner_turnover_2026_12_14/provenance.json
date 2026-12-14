@@ -1,0 +1,156 @@
+{
+  "admitted_records": 0,
+  "authoritative_input": {
+    "categories": {
+      "BASELINE_FLOORSHEET_REVIEW": 2,
+      "BASELINE_MULTI_SOURCE_REVIEW": 1634,
+      "BASELINE_ROUNDING_REVIEW": 8,
+      "DISTINCT_AMOUNT_CONFLICT": 3322,
+      "OWNER_CLOSED_SEGMENT_CONFLICT": 1
+    },
+    "conflict_triage_sha256": "c08b7ac19d2d2ddf9f92cc63372d3fca15a4e2d3d0ffb1ac6b9507b96c5287fb",
+    "prior_complete_floorsheet_observations": 0,
+    "prior_partial_floorsheet_observations": 3323,
+    "review_flags": 4967,
+    "summary_sha256": "df35f5b26864d69d9190c3d7e425f3ced4358d1760e95e209635c863848d053d"
+  },
+  "final_dispositions": {
+    "COMPLETED_PREVIOUSLY_SKIPPED_MAINTAIN_PRIOR_DISPOSITION": 13,
+    "COMPLETED_PREVIOUSLY_SKIPPED_OWNER_DECISION": 1,
+    "OWNER_APPROVED_FINAL_TURNOVER": 590,
+    "UNRESOLVED_EXISTING_VALUE_RETAINED": 4363
+  },
+  "full_correction_register_sha256": "0ccfc9846f4dd238ef67f11611eb08855a3378b037bf735d632a91f1348e85bc",
+  "independent_certification_granted": false,
+  "owner_approval_date": "2026-12-14",
+  "pipeline": {
+    "approved_correction_keys": 590,
+    "baseline_ledger_rows": 211311,
+    "baseline_sha256": {
+      "blockers": "d4c49d658677200cb43d489f356c156097929fddd355da0b725323cd039b6607",
+      "ca_evidence": "3e10cc21739f3c054053cda449f015c7d15d5310dbbfbc7a0f88d242b0b55a2a",
+      "ledger": "cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31",
+      "overlay": "4c5e84ecf74d097a578f6a1bd2c54c66a1f5eb6e39b7324db486395202809b9a",
+      "turnover": "ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1"
+    },
+    "blocked_records": 211311,
+    "candidate_keys_with_prior_owner_rows": 599,
+    "candidate_manifest_sha256": "533d181fb17c5c76d26c906edf4f6227ba185ee009e5e4cf1d03a4fd5b81e0ea",
+    "candidate_outputs_sha256": {
+      "candidate_register.csv": "8b3213cf9b150eb629d8ddcba5ecded428e571a8f91a73e4cc0156ebaf1e5796",
+      "observations.jsonl": "774da88e385a9abec6b41755b4fa27b7644a0d21d63238605dbefa8b81518657"
+    },
+    "owner_approved_floorsheet_sha256": "1512dfe8bb4b1b574ab3a4dedb4bc7282ca4047f786a26110c13a4e6602cefdb",
+    "producer_commit": "bb2249f04040902ebc57ccdf6e93ae6988486ef8"
+  },
+  "production": "HOLD",
+  "production_ai": "DISABLED",
+  "production_buy": "DISABLED",
+  "protected_owner_closed_keys": [
+    [
+      "CYCL",
+      "8065",
+      "2022-06-22"
+    ]
+  ],
+  "schema": "nepse-turnover-owner-closure/1",
+  "scope": "OWNER_APPROVED_TURNOVER_ONLY",
+  "sessions": {
+    "2023-11-26": {
+      "evidence_sha256": "e71738112461f929fd03b67a9abbf2ce2a7ba701817f0c4e988fa0c4b898d3ef",
+      "floorsheet_source": "Rajeev Paudel NEPSE history archive",
+      "limitation_or_validation": "Session totals matched. Valid contracts 66516/66516, shares 6530643/6530643, securities 294/294, actual session NPR 2011763358.52, published NPR 2010000000, published rounding increment 10000000, invalid or duplicate rows 0.",
+      "original_floorsheet_or_decision_url": "https://raw.githubusercontent.com/rajeevpaudel/nepse-history/adc277640ae5d6840eea59b3a134e4dd6b502d56/data/floorsheet/2023/2023-11-26.csv",
+      "session_control_url": "https://www.sharesansar.com/newsdetail/nepse-index-rises-by-significant-4775-points-to-1900-levels-volume-highest-in-2-months-2023-11-26",
+      "trade_scope": "PUBLISHED_SESSION_MARKET_SUMMARY_TRADE_POPULATION"
+    },
+    "2023-12-05": {
+      "evidence_sha256": "7a3842a51346711c17c70fa2df2f42c7d45ef8e852be29e0a64b66883e9d94d3",
+      "floorsheet_source": "Nepse_Floorsheet (sandil716)",
+      "limitation_or_validation": "Session totals matched. Valid contracts 38584/38584, shares 4698682/4698682, securities 292/292, actual session NPR 1544935438.34, published NPR 1540000000, published rounding increment 10000000, invalid or duplicate rows 0.",
+      "original_floorsheet_or_decision_url": "https://huggingface.co/datasets/sandil716/Nepse_Floorsheet/resolve/b542e2bc7d28a46f7c8c1fbe1005e779329b729f/data/2023/2023-12.parquet",
+      "session_control_url": "https://www.sharesansar.com/newsdetail/nepse-loses-054-to-close-at-183771-levels-shel-hit-positive-circuit-2023-12-05",
+      "trade_scope": "PUBLISHED_SESSION_MARKET_SUMMARY_TRADE_POPULATION"
+    },
+    "2023-12-11": {
+      "evidence_sha256": "7a3842a51346711c17c70fa2df2f42c7d45ef8e852be29e0a64b66883e9d94d3",
+      "floorsheet_source": "Nepse_Floorsheet (sandil716)",
+      "limitation_or_validation": "Session totals matched. Valid contracts 109918/109918, shares 14698517/14698517, securities 303/303, actual session NPR 4842774386.84, published NPR 4840000000, published rounding increment 10000000, invalid or duplicate rows 0.",
+      "original_floorsheet_or_decision_url": "https://huggingface.co/datasets/sandil716/Nepse_Floorsheet/resolve/b542e2bc7d28a46f7c8c1fbe1005e779329b729f/data/2023/2023-12.parquet",
+      "session_control_url": "https://www.sharesansar.com/newsdetail/nepse-couldnt-sustain-yesterday-gain-lost-1540-points-records-highest-turnover-in-over-5-and-half-months-2023-12-11",
+      "trade_scope": "PUBLISHED_SESSION_MARKET_SUMMARY_TRADE_POPULATION"
+    },
+    "2023-12-13": {
+      "evidence_sha256": "7a3842a51346711c17c70fa2df2f42c7d45ef8e852be29e0a64b66883e9d94d3",
+      "floorsheet_source": "Nepse_Floorsheet (sandil716)",
+      "limitation_or_validation": "Session totals matched. Valid contracts 81451/81451, shares 12095539/12095539, securities 292/292, actual session NPR 3909198570.27, published NPR 3909000000, published rounding increment 1000000, invalid or duplicate rows 0.",
+      "original_floorsheet_or_decision_url": "https://huggingface.co/datasets/sandil716/Nepse_Floorsheet/resolve/b542e2bc7d28a46f7c8c1fbe1005e779329b729f/data/2023/2023-12.parquet",
+      "session_control_url": "https://www.sharesansar.com/newsdetail/nepse-sees-minimal-gain-of-013-sona-sees-highest-turnover-2023-12-13 | https://myrepublica.nagariknetwork.com/news/nepse-inches-up-2-60-points-daily-turnover-declines-to-rs-3-909-billion",
+      "trade_scope": "PUBLISHED_SESSION_MARKET_SUMMARY_TRADE_POPULATION"
+    },
+    "2023-12-18": {
+      "evidence_sha256": "7a3842a51346711c17c70fa2df2f42c7d45ef8e852be29e0a64b66883e9d94d3",
+      "floorsheet_source": "Nepse_Floorsheet (sandil716)",
+      "limitation_or_validation": "Session totals matched. Valid contracts 113693/113693, shares 21497619/21497619, securities 305/305, actual session NPR 6868177565.83, published NPR 6868000000, published rounding increment 1000000, invalid or duplicate rows 0.",
+      "original_floorsheet_or_decision_url": "https://huggingface.co/datasets/sandil716/Nepse_Floorsheet/resolve/b542e2bc7d28a46f7c8c1fbe1005e779329b729f/data/2023/2023-12.parquet",
+      "session_control_url": "https://thehimalayantimes.com/business/nepse-rises-by-188-to-reach-2060-points-daily-turnover-tops-rs-68-billion",
+      "trade_scope": "PUBLISHED_SESSION_MARKET_SUMMARY_TRADE_POPULATION"
+    },
+    "2023-12-20": {
+      "evidence_sha256": "7a3842a51346711c17c70fa2df2f42c7d45ef8e852be29e0a64b66883e9d94d3",
+      "floorsheet_source": "Nepse_Floorsheet (sandil716)",
+      "limitation_or_validation": "Session totals matched. Valid contracts 111723/111723, shares 19963604/19963604, securities 306/306, actual session NPR 7009575176.13, published NPR 7000000000, published rounding increment 1000000000, invalid or duplicate rows 0.",
+      "original_floorsheet_or_decision_url": "https://huggingface.co/datasets/sandil716/Nepse_Floorsheet/resolve/b542e2bc7d28a46f7c8c1fbe1005e779329b729f/data/2023/2023-12.parquet",
+      "session_control_url": "https://www.newbusinessage.com/news/19778/nepse-sustains-its-upward-trajectory-with-gain-of-3539-points/",
+      "trade_scope": "PUBLISHED_SESSION_MARKET_SUMMARY_TRADE_POPULATION"
+    },
+    "2024-01-02": {
+      "evidence_sha256": "6fc5025469411ce9fb64a2b4c56854d32a3da12528f6f0cf4584468ee5f66cbd",
+      "floorsheet_source": "NEPSE floorsheet archive (urekmazino69)",
+      "limitation_or_validation": "Session totals matched. Valid contracts 85435/85435, shares 11185712/11185712, securities 305/305, actual session NPR 4044659922.73, published NPR 4040000000, published rounding increment 10000000, invalid or duplicate rows 0.",
+      "original_floorsheet_or_decision_url": "https://huggingface.co/datasets/urekmazino69/Nepse-floorsheet-and-indices/resolve/11ef83a9c3cdbe78112f0245451cdc52bdb1a8f0/floorsheet/2024-01-02.csv.gz",
+      "session_control_url": "https://www.sharesansar.com/newsdetail/nepse-lost-3005-points-all-13-sectors-closed-red-2024-01-02",
+      "trade_scope": "PUBLISHED_SESSION_MARKET_SUMMARY_TRADE_POPULATION"
+    },
+    "2024-01-04": {
+      "evidence_sha256": "c940cee55b72ceb39554e4e151d97debf25585a5effe955d7e7d42331baad594",
+      "floorsheet_source": "NEPSE floorsheet archive (urekmazino69)",
+      "limitation_or_validation": "Session totals matched. Valid contracts 108403/108403, shares 16052101/16052101, securities 303/303, actual session NPR 5581107804.70, published NPR 5580000000, published rounding increment 10000000, invalid or duplicate rows 0.",
+      "original_floorsheet_or_decision_url": "https://huggingface.co/datasets/urekmazino69/Nepse-floorsheet-and-indices/resolve/11ef83a9c3cdbe78112f0245451cdc52bdb1a8f0/floorsheet/2024-01-04.csv.gz",
+      "session_control_url": "https://www.sharesansar.com/newsdetail/nepse-fall-mere-042-to-settle-at-204928-levels-only-four-sector-closes-green-2024-01-04",
+      "trade_scope": "PUBLISHED_SESSION_MARKET_SUMMARY_TRADE_POPULATION"
+    },
+    "2024-01-07": {
+      "evidence_sha256": "df781fb212a9fc433970fdfa1aae9da835d1aae01da869f8c92db93c457b4898",
+      "floorsheet_source": "NEPSE floorsheet archive (urekmazino69)",
+      "limitation_or_validation": "Session totals matched. Valid contracts 98632/98632, shares 15268399/15268399, securities 304/304, actual session NPR 5241408379.85, published NPR 5240000000, published rounding increment 10000000, invalid or duplicate rows 0.",
+      "original_floorsheet_or_decision_url": "https://huggingface.co/datasets/urekmazino69/Nepse-floorsheet-and-indices/resolve/11ef83a9c3cdbe78112f0245451cdc52bdb1a8f0/floorsheet/2024-01-07.csv.gz",
+      "session_control_url": "https://www.sharesansar.com/newsdetail/nepse-down-by-2636-points-to-close-at-202292-levels-market-cap-stood-at-rs-3143-kharba-2024-01-07",
+      "trade_scope": "PUBLISHED_SESSION_MARKET_SUMMARY_TRADE_POPULATION"
+    },
+    "2024-01-10": {
+      "evidence_sha256": "a66c6b1598b981371e9e80d8f9d698e4a4da3623312c8643d6d04b748d863e84",
+      "floorsheet_source": "NEPSE floorsheet archive (urekmazino69)",
+      "limitation_or_validation": "Session totals matched. Valid contracts 92602/92602, shares 13477946/13477946, securities 301/301, actual session NPR 5134848789.38, published NPR 5130000000, published rounding increment 10000000, invalid or duplicate rows 0.",
+      "original_floorsheet_or_decision_url": "https://huggingface.co/datasets/urekmazino69/Nepse-floorsheet-and-indices/resolve/11ef83a9c3cdbe78112f0245451cdc52bdb1a8f0/floorsheet/2024-01-10.csv.gz",
+      "session_control_url": "https://www.sharesansar.com/newsdetail/nepse-sees-positive-momentum-with-045-gain-sona-sees-highest-turnover-2024-01-10",
+      "trade_scope": "PUBLISHED_SESSION_MARKET_SUMMARY_TRADE_POPULATION"
+    },
+    "2024-01-30": {
+      "evidence_sha256": "ddb472d8b2de78be8791b09e457a11a33fc916a83f7d0ca39880d37702af568a",
+      "floorsheet_source": "NEPSE floorsheet archive (urekmazino69)",
+      "limitation_or_validation": "Session totals matched. Valid contracts 117059/117059, shares 15178368/15178368, securities 308/308, actual session NPR 5544217593.12, published NPR 5540000000, published rounding increment 10000000, invalid or duplicate rows 0.",
+      "original_floorsheet_or_decision_url": "https://huggingface.co/datasets/urekmazino69/Nepse-floorsheet-and-indices/resolve/11ef83a9c3cdbe78112f0245451cdc52bdb1a8f0/floorsheet/2024-01-30.csv.gz",
+      "session_control_url": "https://www.sharesansar.com/newsdetail/nepse-gains-070-while-volume-stood-at-rs-554-arba-three-scrips-hit-positive-circuit-2024-01-30",
+      "trade_scope": "PUBLISHED_SESSION_MARKET_SUMMARY_TRADE_POPULATION"
+    },
+    "2026-03-01": {
+      "evidence_sha256": "09c2774e4aeaa954dc8edf66bef4c3262b85be1e0e70a5906d20654ac631ebfb",
+      "floorsheet_source": "NEPSE floorsheet archive (urekmazino69)",
+      "limitation_or_validation": "Session totals matched. Valid contracts 55206/55206, shares 13193462/13193462, securities 341/341, actual session NPR 5648319041.36, published NPR 5648319041.36, published rounding increment exact, invalid or duplicate rows 0.",
+      "original_floorsheet_or_decision_url": "https://huggingface.co/datasets/urekmazino69/Nepse-floorsheet-and-indices/resolve/11ef83a9c3cdbe78112f0245451cdc52bdb1a8f0/floorsheet/2026-03-01.csv.gz",
+      "session_control_url": "https://nepalstock.com.np/market-summary-history",
+      "trade_scope": "PUBLISHED_SESSION_MARKET_SUMMARY_TRADE_POPULATION"
+    }
+  }
+}

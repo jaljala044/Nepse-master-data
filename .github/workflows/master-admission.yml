@@ -86,18 +86,22 @@ jobs:
           blockers_sha256="$(sha256sum "$blockers" | awk '{print $1}')"
           ca_evidence_sha256="$(sha256sum "$ca_evidence" | awk '{print $1}')"
           mkdir -p /tmp/historical-eligibility
-          python tools/historical_gap_audit/eligibility_diagnostic.py \
-            --ledger "$ledger" \
-            --ledger-sha256 cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31 \
-            --turnover "$turnover" \
-            --turnover-sha256 ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1 \
-            --overlay "$overlay" \
-            --overlay-sha256 4c5e84ecf74d097a578f6a1bd2c54c66a1f5eb6e39b7324db486395202809b9a \
-            --blockers "$blockers" \
-            --blockers-sha256 "$blockers_sha256" \
-            --ca-evidence "$ca_evidence" \
-            --ca-evidence-sha256 "$ca_evidence_sha256" \
-            --owner-corrections .hga-owner/evidence/owner_turnover_20261211_v2/final_9_owner_corrections.csv \
+          run_diagnostic() {
+            python tools/historical_gap_audit/eligibility_diagnostic.py \
+              --ledger "$ledger" \
+              --ledger-sha256 cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31 \
+              --turnover "$turnover" \
+              --turnover-sha256 ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1 \
+              --overlay "$overlay" \
+              --overlay-sha256 4c5e84ecf74d097a578f6a1bd2c54c66a1f5eb6e39b7324db486395202809b9a \
+              --blockers "$blockers" \
+              --blockers-sha256 "$blockers_sha256" \
+              --ca-evidence "$ca_evidence" \
+              --ca-evidence-sha256 "$ca_evidence_sha256" \
+              --owner-corrections .hga-owner/evidence/owner_turnover_20261211_v2/final_9_owner_corrections.csv \
+              "$@"
+          }
+          run_diagnostic \
             --candidate-output-dir /tmp/historical-eligibility/recovered-turnover \
             --output /tmp/historical-eligibility/record_level_diagnostic.csv \
             --summary /tmp/historical-eligibility/summary.json
@@ -114,6 +118,57 @@ jobs:
           PYCI
           cat /tmp/historical-eligibility/summary.json | tee -a "$GITHUB_STEP_SUMMARY"
           sha256sum /tmp/historical-eligibility/record_level_diagnostic.csv | tee -a "$GITHUB_STEP_SUMMARY"
+          corrections=evidence/t04_owner_turnover_2026_12_14
+          if [[ -e "$corrections" || -L "$corrections" ]]; then
+            if [[ ! -d "$corrections" || -L "$corrections" ]]; then
+              echo "::error::T04 evidence path exists but is not a regular directory: $corrections"
+              exit 1
+            fi
+            for required in candidate-manifest.json owner_approved_floorsheet.csv provenance.json; do
+              if [[ ! -f "$corrections/$required" ]]; then
+                echo "::error::T04 evidence bundle exists but required file is missing: $corrections/$required"
+                exit 1
+              fi
+            done
+            output=/tmp/t04-owner-turnover
+            mkdir -p "$output"
+            manifest_sha=$(sha256sum "$corrections/candidate-manifest.json" | cut -d' ' -f1)
+            run_diagnostic \
+              --candidate-manifest "$corrections/candidate-manifest.json" \
+              --candidate-manifest-sha256 "$manifest_sha" \
+              --candidate-output-dir "$output/recovered-turnover" \
+              --output "$output/record_level_diagnostic.csv" \
+              --summary "$output/summary.json"
+            python - "$corrections" "$output" <<'PYCI'
+          import csv
+          import json
+          from pathlib import Path
+          import sys
+
+          evidence, output = map(Path, sys.argv[1:])
+          provenance = json.loads((evidence / "provenance.json").read_text())
+          summary = json.loads((output / "summary.json").read_text())
+          recovered = json.loads((output / "recovered-turnover" / "manifest.json").read_text())
+          pins = provenance["pipeline"]
+          if (
+              summary["ledger_rows"] != pins["baseline_ledger_rows"]
+              or summary["blocked_records"] != pins["blocked_records"]
+              or summary["admitted_records"] != 0
+              or summary["admission_status_mutated"] is not False
+              or recovered["residual_observed_distinct_keys_by_kind"]["floorsheet"] != pins["approved_correction_keys"]
+              or recovered["candidate_present"] != pins["candidate_keys_with_prior_owner_rows"]
+              or recovered["manifest_input_sha256"] != pins["candidate_manifest_sha256"]
+              or recovered["baseline_sha256"] != pins["baseline_sha256"]
+              or recovered["outputs_sha256"] != pins["candidate_outputs_sha256"]
+          ):
+              raise SystemExit("T04 owner turnover replay diverges from the pinned correction evidence")
+          with (evidence / "owner_approved_floorsheet.csv").open(newline="") as stream:
+              correction_keys = {(row["symbol"], row["security_id"], row["trade_date"]) for row in csv.DictReader(stream)}
+          if correction_keys.intersection(map(tuple, provenance["protected_owner_closed_keys"])):
+              raise SystemExit("T04 corrections include a protected owner decision")
+          print(f"{len(correction_keys)} owner-approved T04 turnover values reproduced; admissions remain zero.")
+          PYCI
+          fi
       - name: Upload immutable diagnostic artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -121,6 +176,18 @@ jobs:
           path: |
             /tmp/historical-eligibility/
             !/tmp/historical-eligibility/recovered-turnover/observations.jsonl
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 1
+      - name: Upload verified T04 owner turnover overlay
+        if: ${{ hashFiles('evidence/t04_owner_turnover_2026_12_14/**') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: t04-owner-approved-turnover-overlay-2026-12-14
+          path: |
+            /tmp/t04-owner-turnover/recovered-turnover/candidate_register.csv
+            /tmp/t04-owner-turnover/recovered-turnover/manifest.json
+            evidence/t04_owner_turnover_2026_12_14/
           if-no-files-found: error
           retention-days: 30
           compression-level: 1
