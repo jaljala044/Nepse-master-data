@@ -14,6 +14,11 @@ class T04OwnerPolicyReconciliationTests(unittest.TestCase):
         self.assertEqual(s["dispositions"]["UNRESOLVED_EXISTING_VALUE_RETAINED"], 3319)
         self.assertEqual(s["prior_dispositions"]["records"], 14)
 
+    def test_all_source_artifact_hash_pins_match(self):
+        s = self.result["summary"]
+        self.assertTrue(s["checks"]["all_four_source_artifact_sha256_pins_match"])
+        self.assertTrue(s["checks"]["chukul_transaction_counts_and_volumes_are_integral"])
+
     def test_1044_chukul_owner_selections_match_policy_exactly(self):
         self.assertEqual(len(self.result["overlay"]), 1044)
         self.assertTrue(self.result["summary"]["checks"]["1044_chukul_owner_selections_exact_identity_and_amount"])
