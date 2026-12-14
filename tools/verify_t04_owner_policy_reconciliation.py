@@ -37,6 +37,9 @@ def read_unique(path):
             rows[key] = row
         return list(reader.fieldnames), rows
 
+def money(value):
+    return f"{value.quantize(Decimal(\"0.01\")):.2f}"
+
 def dec(value, context):
     try:
         x = Decimal(value)
@@ -137,16 +140,19 @@ def load_and_validate(evidence=EVIDENCE):
         raise ValueError("Policy contains unclassified identities")
 
     input_hashes = {p.name: {"sha256": sha256(p), "bytes": p.stat().st_size} for p in paths.values()}
+    expected_590_sha = manifest["source_artifacts"]["owner_approved_590_corrections_sha256"]
+    if input_hashes["owner_approved_floorsheet.csv"]["sha256"] != expected_590_sha:
+        raise ValueError("590 owner-approved correction file SHA-256 differs from its pinned source artifact")
     summary = {
         "schema": "nepse-t04-owner-policy-reconciliation-result/v1",
         "policy_identities": len(policy),
         "dispositions": dict(counts),
-        "owner_selected_chukul": {"records": len(overlay), "selected_turnover_total_npr": str(chukul_total), "independently_certified": 0, "admitted": 0},
+        "owner_selected_chukul": {"records": len(overlay), "selected_turnover_total_npr": money(chukul_total), "independently_certified": 0, "admitted": 0},
         "november_29_specific_owner_approval": {
             "records": len(approval), "subset_of_owner_selected_chukul": True,
-            "chukul_turnover_total_npr": str(nov29_total),
-            "superseded_predecessor_total_npr": str(previous_total),
-            "difference_npr": str(previous_total - nov29_total),
+            "chukul_turnover_total_npr": money(nov29_total),
+            "superseded_predecessor_total_npr": money(previous_total),
+            "difference_npr": money(previous_total - nov29_total),
             "all_18_amounts_match_existing_chukul_overlay": True
         },
         "owner_approved_590": {"records": len(corrections), "independently_certified": 0, "admitted": 0},
