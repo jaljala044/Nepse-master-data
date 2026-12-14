@@ -28,7 +28,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: "pip"
       - name: Install pinned test dependencies
         run: python -m pip install duckdb==1.4.3 jsonschema
       - name: Record DuckDB version
