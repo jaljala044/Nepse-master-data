@@ -1,0 +1,31 @@
+{
+  "schema": "nepse-t04-owner-policy-reconciliation/v1",
+  "date": "2026-12-14",
+  "scope": "OWNER_DECISION_RECONCILIATION_ONLY_NO_PROVIDER_COMPARISON",
+  "source_artifacts": {
+    "owner_policy_register_original_sha256": "70fc7a783212078c2d580a49960138c1863832e2c45ad31822fb1e5980452e95",
+    "owner_selected_chukul_overlay_original_sha256": "df3e1ae55621570926683d0f9e1ce72a234b37210254403a1451bb79293affbb",
+    "november_29_owner_approval_original_sha256": "6b31dcc210867d9bcdea3c5c4a4e7bc1f7e6d973807add815e381fbfd18056f4",
+    "predecessor_november_29_final_turnover_sha256": "88816ac70bb548ead117d7518d88ff0ac98812d784ba381b1c75032b1a1d06aa",
+    "uploaded_local_archive_sha256": "fa79b3cfd40800d3259c4f0c198305b89378faf720cdeace9581d44172d4fee3",
+    "owner_approved_590_corrections_sha256": "1512dfe8bb4b1b574ab3a4dedb4bc7282ca4047f786a26110c13a4e6602cefdb"
+  },
+  "expected_counts": {
+    "policy_identities": 4967,
+    "owner_approved_final_turnover": 590,
+    "owner_selected_chukul": 1044,
+    "unresolved_existing_value_retained": 3319,
+    "prior_dispositions": 14,
+    "prior_maintained_disposition": 13,
+    "prior_owner_decision": 1,
+    "november_29_chukul_owner_approvals": 18
+  },
+  "restrictions": {
+    "independent_certification_granted": false,
+    "admitted_records": 0,
+    "production": "HOLD",
+    "ai_buy": "DISABLED",
+    "canonical_promotion_performed": false
+  },
+  "important_note": "The 18 November 29 Chukul approvals are a subset of the 1,044 owner-selected Chukul identities, not 18 additional identities. Their selected amounts already match the owner-selected Chukul overlay; the approval updates source-decision provenance and supersedes predecessor final-file values. No raw Chukul source bytes are included in this owner-policy bundle."
+}
