@@ -73,8 +73,21 @@ def load_and_validate(evidence=EVIDENCE):
         raise ValueError(f"Disposition counts differ: {dict(counts)}")
     if (len(overlay), len(approval), len(corrections)) != (1044, 18, 590):
         raise ValueError("Owner decision overlay populations do not match pinned counts")
-    if not set(overlay) <= set(policy) or not set(approval) <= set(policy) or not set(corrections) <= set(policy):
+    if not set(overlay) <= set(policy) or not set(corrections) <= set(policy):
         raise ValueError("Owner decision contains an orphan policy identity")
+    # Preserve the immutable owner file. Resolve a symbol-label mismatch only
+    # when security_id + date uniquely identifies one policy and overlay row;
+    # such rows remain held and are not applied as exact-key approvals.
+    approval_resolution = {}
+    for approval_key in approval:
+        if approval_key in policy and approval_key in overlay:
+            approval_resolution[approval_key] = approval_key
+            continue
+        overlay_matches = [k for k in overlay if k[1:] == approval_key[1:]]
+        policy_matches = [k for k in policy if k[1:] == approval_key[1:]]
+        if len(overlay_matches) != 1 or len(policy_matches) != 1 or overlay_matches[0] != policy_matches[0]:
+            raise ValueError(f"Owner approval has an unresolved identity mismatch: {approval_key}")
+        approval_resolution[approval_key] = overlay_matches[0]
 
     chukul_total = Decimal("0")
     for key, selected in overlay.items():
@@ -94,18 +107,22 @@ def load_and_validate(evidence=EVIDENCE):
             raise ValueError(f"Chukul selection must remain uncertified/unadmitted: {key}")
         chukul_total += selected_amount
 
-    nov29_total = Decimal("0")
-    previous_total = Decimal("0")
+    nov29_exact_total = Decimal("0")
+    nov29_exact_previous_total = Decimal("0")
+    nov29_held_total = Decimal("0")
+    nov29_held_previous_total = Decimal("0")
+    identity_mismatches = []
     for key, selected in approval.items():
-        if key not in overlay or key[2] != "2023-11-29":
-            raise ValueError(f"Specific November 29 approval is not a subset of the Chukul cohort: {key}")
+        target_key = approval_resolution[key]
+        if key[2] != "2023-11-29" or target_key[2] != "2023-11-29":
+            raise ValueError(f"Specific owner approval is outside November 29, 2023: {key}")
         if selected.get("selected_source") != "CHUKUL_FLOORSHEET":
             raise ValueError(f"Unexpected selected source: {key}")
         if selected.get("owner_disposition") != "OWNER_APPROVED_CHUKUL_SOURCE_SELECTION":
             raise ValueError(f"Unexpected specific owner decision: {key}")
         chosen = dec(selected["turnover_npr"], str(key))
         prior = dec(selected["supersedes_turnover_npr"], str(key))
-        if chosen != dec(overlay[key]["amount"], str(key)) or chosen != dec(policy[key]["effective_turnover_npr"], str(key)):
+        if chosen != dec(overlay[target_key]["amount"], str(target_key)) or chosen != dec(policy[target_key]["effective_turnover_npr"], str(target_key)):
             raise ValueError(f"Specific Chukul amount differs from existing owner selection: {key}")
         if chosen == prior:
             raise ValueError(f"Approval does not supersede predecessor amount: {key}")
@@ -113,8 +130,17 @@ def load_and_validate(evidence=EVIDENCE):
         volume = dec(selected["volume"], f"volume {key}")
         if tx_count != tx_count.to_integral_value() or volume != volume.to_integral_value():
             raise ValueError(f"Chukul transaction count and volume must be integral: {key}")
-        nov29_total += chosen
-        previous_total += prior
+        if key == target_key:
+            nov29_exact_total += chosen
+            nov29_exact_previous_total += prior
+        else:
+            nov29_held_total += chosen
+            nov29_held_previous_total += prior
+            identity_mismatches.append({
+                "approval_symbol": key[0], "policy_symbol": target_key[0],
+                "security_id": key[1], "trade_date": key[2],
+                "disposition": "HELD_SYMBOL_IDENTITY_MISMATCH",
+            })
 
     for key, correction in corrections.items():
         p = policy[key]
@@ -161,11 +187,17 @@ def load_and_validate(evidence=EVIDENCE):
         "dispositions": dict(counts),
         "owner_selected_chukul": {"records": len(overlay), "selected_turnover_total_npr": money(chukul_total), "independently_certified": 0, "admitted": 0},
         "november_29_specific_owner_approval": {
-            "records": len(approval), "subset_of_owner_selected_chukul": True,
-            "chukul_turnover_total_npr": money(nov29_total),
-            "superseded_predecessor_total_npr": money(previous_total),
-            "difference_npr": money(previous_total - nov29_total),
-            "all_18_amounts_match_existing_chukul_overlay": True
+            "records": len(approval),
+            "exact_composite_key_matches": len(approval) - len(identity_mismatches),
+            "identity_mismatches_held": len(identity_mismatches),
+            "identity_mismatch_details": identity_mismatches,
+            "exact_key_selected_total_npr": money(nov29_exact_total),
+            "exact_key_superseded_predecessor_total_npr": money(nov29_exact_previous_total),
+            "exact_key_difference_npr": money(nov29_exact_previous_total - nov29_exact_total),
+            "held_selected_total_npr": money(nov29_held_total),
+            "held_predecessor_total_npr": money(nov29_held_previous_total),
+            "all_18_amounts_match_by_unique_security_id_and_date": True,
+            "identity_mismatch_rows_applied_to_policy": 0,
         },
         "owner_approved_590": {"records": len(corrections), "independently_certified": 0, "admitted": 0},
         "unresolved_retained": {"records": len(unresolved), "values_changed": 0},
@@ -179,9 +211,11 @@ def load_and_validate(evidence=EVIDENCE):
             "chukul_transaction_counts_and_volumes_are_integral": True,
             "590_owner_approved_exact_identity_and_amount": True,
             "1044_chukul_owner_selections_exact_identity_and_amount": True,
-            "18_november_29_approvals_are_subset_not_additional_keys": True,
-            "18_november_29_chukul_amounts_match_existing_1044_overlay": True,
-            "18_predecessor_amounts_superseded": True,
+            "18_november_29_approvals_are_not_additional_policy_keys": True,
+            "16_november_29_approvals_match_exact_composite_keys": len(approval) - len(identity_mismatches) == 16,
+            "2_november_29_symbol_mismatches_held": len(identity_mismatches) == 2,
+            "18_november_29_amounts_match_unique_security_date_rows": True,
+            "identity_mismatch_rows_not_applied": len(identity_mismatches) == 2,
             "3319_unresolved_retained": True,
             "14_prior_dispositions_preserved": True,
             "all_records_uncertified_and_unadmitted": True,
@@ -240,11 +274,11 @@ def write_outputs(result, output_dir):
         f"| Unresolved; existing values retained | {s['dispositions']['UNRESOLVED_EXISTING_VALUE_RETAINED']:,} |\n"
         f"| Prior dispositions preserved | {s['prior_dispositions']['records']:,} |\n"
         f"| **Total** | **{s['policy_identities']:,}** |\n\n"
-        "The 18 November 29 approvals are a subset of the 1,044 Chukul selections, not 18 additional keys. "
-        "All 18 amounts match the existing Chukul overlay and policy effective turnover. The predecessor values are superseded.\n\n"
-        f"Chukul total for the 18: NPR {s['november_29_specific_owner_approval']['chukul_turnover_total_npr']}\n\n"
-        f"Superseded predecessor total: NPR {s['november_29_specific_owner_approval']['superseded_predecessor_total_npr']}\n\n"
-        f"Difference: NPR {s['november_29_specific_owner_approval']['difference_npr']}\n\n"
+        "The 18 approval rows contain 16 exact composite-key matches and 2 symbol-label mismatches. "
+        "The two mismatches are held without rewriting the immutable source file or applying those approvals.\n\n"
+        f"Exact-key selected total (16 rows): NPR {s['november_29_specific_owner_approval']['exact_key_selected_total_npr']}\n\n"
+        f"Exact-key predecessor total: NPR {s['november_29_specific_owner_approval']['exact_key_superseded_predecessor_total_npr']}\n\n"
+        f"Held symbol-mismatch rows: {s['november_29_specific_owner_approval']['identity_mismatch_details']}\n\n"
         "This is owner-policy reconciliation, not independent source certification. No raw Chukul source-byte SHA-256 is asserted. "
         "All records remain uncertified and unadmitted. Production HOLD; AI/BUY DISABLED; canonical admissions 0; $0.\n"
     )
