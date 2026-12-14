@@ -38,7 +38,7 @@ def read_unique(path):
         return list(reader.fieldnames), rows
 
 def money(value):
-    return f"{value.quantize(Decimal(\"0.01\")):.2f}"
+    return f"{value.quantize(Decimal('0.01')):.2f}"
 
 def dec(value, context):
     try:
