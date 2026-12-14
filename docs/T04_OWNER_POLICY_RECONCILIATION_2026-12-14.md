@@ -14,6 +14,12 @@ This is an additive, restricted owner-decision reconciliation. It does not recol
 
 The previous broad label “4,363 unresolved” is stale. It represented the combined residual cohort of 1,044 owner-selected Chukul records plus 3,319 unresolved records. The current owner-policy register separates them.
 
+## Owner policy source and committed projection hashes
+
+The original Library file `NEPSE_turnover_successor_owner_policy.csv` was materialized and its raw bytes independently hashed: **70fc7a783212078c2d580a49960138c1863832e2c45ad31822fb1e5980452e95** (3,336,982 bytes; 4,967 data rows; 23 columns).
+
+The GitHub evidence file `owner_policy_register_4967.csv` is a 22-column projection that omits the original source `index` column. Its committed bytes have a separate SHA-256 pin: **0fd29cd91b46f0097b79ede27e31c0c5b57998f224e1870f7ca20ab34ed71612**. The manifest preserves both hashes and describes the projection. CI verifies the committed projection hash and preserves the original-source hash claim; it does not claim that the projection bytes equal the original file bytes.
+
 ## November 29, 2023 specific approval
 
 The immutable 18-row owner approval file contains 16 exact composite-key matches to the 1,044 Chukul owner-selected keys and two symbol-label mismatches: CSSH versus SSHL for security ID 2907, and EPPER versus UPPER for security ID 2792. For both exceptions, security ID + date uniquely locates the corresponding policy and Chukul overlay rows and the selected amounts match, but the verifier does not rewrite the owner source or apply those two approvals as exact-key provenance. They remain held pending an authoritative symbol-identity correction.
