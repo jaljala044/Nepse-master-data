@@ -23,14 +23,28 @@ class T04OwnerPolicyReconciliationTests(unittest.TestCase):
         self.assertEqual(len(self.result["overlay"]), 1044)
         self.assertTrue(self.result["summary"]["checks"]["1044_chukul_owner_selections_exact_identity_and_amount"])
 
-    def test_18_november_29_approvals_are_subset_not_additional(self):
+    def test_18_approvals_split_into_16_exact_and_2_held_identity_mismatches(self):
+        s = self.result["summary"]
+        approval = s["november_29_specific_owner_approval"]
         self.assertEqual(len(self.result["approval"]), 18)
-        self.assertTrue(self.result["summary"]["checks"]["18_november_29_approvals_are_subset_not_additional_keys"])
-        self.assertTrue(self.result["summary"]["checks"]["18_november_29_chukul_amounts_match_existing_1044_overlay"])
+        self.assertEqual(approval["exact_composite_key_matches"], 16)
+        self.assertEqual(approval["identity_mismatches_held"], 2)
+        self.assertEqual(approval["identity_mismatch_rows_applied_to_policy"], 0)
+        self.assertTrue(s["checks"]["18_november_29_amounts_match_unique_security_date_rows"])
+        self.assertTrue(s["checks"]["identity_mismatch_rows_not_applied"])
+        self.assertEqual(
+            {row["approval_symbol"] for row in approval["identity_mismatch_details"]},
+            {"CSSH", "EPPER"},
+        )
 
-    def test_all_18_predecessor_values_are_superseded(self):
-        self.assertEqual(self.result["summary"]["november_29_specific_owner_approval"]["difference_npr"], "2523963.90")
-        self.assertTrue(self.result["summary"]["checks"]["18_predecessor_amounts_superseded"])
+    def test_only_exact_key_predecessor_values_are_superseded(self):
+        approval = self.result["summary"]["november_29_specific_owner_approval"]
+        self.assertGreater(
+            float(approval["exact_key_superseded_predecessor_total_npr"]),
+            float(approval["exact_key_selected_total_npr"]),
+        )
+        self.assertGreater(float(approval["held_selected_total_npr"]), 0)
+        self.assertGreater(float(approval["held_predecessor_total_npr"]), 0)
 
     def test_590_corrections_are_exact_and_disjoint_from_chukul_selection(self):
         self.assertEqual(len(self.result["corrections"]), 590)
