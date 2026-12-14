@@ -8,7 +8,9 @@
     "november_29_owner_approval_original_sha256": "6b31dcc210867d9bcdea3c5c4a4e7bc1f7e6d973807add815e381fbfd18056f4",
     "predecessor_november_29_final_turnover_sha256": "88816ac70bb548ead117d7518d88ff0ac98812d784ba381b1c75032b1a1d06aa",
     "uploaded_local_archive_sha256": "fa79b3cfd40800d3259c4f0c198305b89378faf720cdeace9581d44172d4fee3",
-    "owner_approved_590_corrections_sha256": "1512dfe8bb4b1b574ab3a4dedb4bc7282ca4047f786a26110c13a4e6602cefdb"
+    "owner_approved_590_corrections_sha256": "1512dfe8bb4b1b574ab3a4dedb4bc7282ca4047f786a26110c13a4e6602cefdb",
+    "owner_policy_register_committed_projection_sha256": "0fd29cd91b46f0097b79ede27e31c0c5b57998f224e1870f7ca20ab34ed71612",
+    "owner_policy_register_projection": "The committed 22-column policy CSV is a derived projection of the original 23-column Library artifact; it omits only the source index column. Original bytes remain in the Library and retain owner_policy_register_original_sha256."
   },
   "expected_counts": {
     "policy_identities": 4967,
