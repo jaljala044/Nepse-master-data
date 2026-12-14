@@ -119,7 +119,13 @@ jobs:
           cat /tmp/historical-eligibility/summary.json | tee -a "$GITHUB_STEP_SUMMARY"
           sha256sum /tmp/historical-eligibility/record_level_diagnostic.csv | tee -a "$GITHUB_STEP_SUMMARY"
           corrections=evidence/t04_owner_turnover_2026_12_14
-          if [[ -f "$corrections/candidate-manifest.json" ]]; then
+          if [[ -d "$corrections" ]]; then
+            for required in candidate-manifest.json owner_approved_floorsheet.csv provenance.json; do
+              if [[ ! -f "$corrections/$required" ]]; then
+                echo "::error::T04 evidence bundle exists but required file is missing: $corrections/$required"
+                exit 1
+              fi
+            done
             output=/tmp/t04-owner-turnover
             mkdir -p "$output"
             manifest_sha=$(sha256sum "$corrections/candidate-manifest.json" | cut -d' ' -f1)
@@ -170,7 +176,7 @@ jobs:
           retention-days: 30
           compression-level: 1
       - name: Upload verified T04 owner turnover overlay
-        if: ${{ hashFiles('evidence/t04_owner_turnover_2026_12_14/candidate-manifest.json') != '' }}
+        if: ${{ hashFiles('evidence/t04_owner_turnover_2026_12_14/**') != '' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: t04-owner-approved-turnover-overlay-2026-12-14
