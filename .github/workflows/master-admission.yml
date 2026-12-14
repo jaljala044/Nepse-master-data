@@ -119,7 +119,11 @@ jobs:
           cat /tmp/historical-eligibility/summary.json | tee -a "$GITHUB_STEP_SUMMARY"
           sha256sum /tmp/historical-eligibility/record_level_diagnostic.csv | tee -a "$GITHUB_STEP_SUMMARY"
           corrections=evidence/t04_owner_turnover_2026_12_14
-          if [[ -d "$corrections" ]]; then
+          if [[ -e "$corrections" || -L "$corrections" ]]; then
+            if [[ ! -d "$corrections" || -L "$corrections" ]]; then
+              echo "::error::T04 evidence path exists but is not a regular directory: $corrections"
+              exit 1
+            fi
             for required in candidate-manifest.json owner_approved_floorsheet.csv provenance.json; do
               if [[ ! -f "$corrections/$required" ]]; then
                 echo "::error::T04 evidence bundle exists but required file is missing: $corrections/$required"
