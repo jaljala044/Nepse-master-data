@@ -1,6 +1,12 @@
 name: M05-M10 native DuckDB qualification
 
 on:
+  push:
+    branches:
+      - 'm05-m10/**'
+    paths:
+      - 'tests/test_m05_m10_duckdb_native.py'
+      - '.github/workflows/m05-m10-native.yml'
   pull_request:
     paths:
       - "tests/test_m05_m10_duckdb_native.py"
