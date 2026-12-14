@@ -109,8 +109,10 @@ def load_and_validate(evidence=EVIDENCE):
             raise ValueError(f"Specific Chukul amount differs from existing owner selection: {key}")
         if chosen == prior:
             raise ValueError(f"Approval does not supersede predecessor amount: {key}")
-        if int(Decimal(selected["transaction_count"])) <= 0 or dec(selected["volume"], str(key)) <= 0:
-            raise ValueError(f"Invalid Chukul transaction/volume summary: {key}")
+        tx_count = dec(selected["transaction_count"], f"transaction_count {key}")
+        volume = dec(selected["volume"], f"volume {key}")
+        if tx_count != tx_count.to_integral_value() or volume != volume.to_integral_value():
+            raise ValueError(f"Chukul transaction count and volume must be integral: {key}")
         nov29_total += chosen
         previous_total += prior
 
@@ -140,9 +142,19 @@ def load_and_validate(evidence=EVIDENCE):
         raise ValueError("Policy contains unclassified identities")
 
     input_hashes = {p.name: {"sha256": sha256(p), "bytes": p.stat().st_size} for p in paths.values()}
-    expected_590_sha = manifest["source_artifacts"]["owner_approved_590_corrections_sha256"]
-    if input_hashes["owner_approved_floorsheet.csv"]["sha256"] != expected_590_sha:
-        raise ValueError("590 owner-approved correction file SHA-256 differs from its pinned source artifact")
+    expected_source_hashes = {
+        "policy": manifest["source_artifacts"]["owner_policy_register_original_sha256"],
+        "overlay": manifest["source_artifacts"]["owner_selected_chukul_overlay_original_sha256"],
+        "approval": manifest["source_artifacts"]["november_29_owner_approval_original_sha256"],
+        "corrections": manifest["source_artifacts"]["owner_approved_590_corrections_sha256"],
+    }
+    for artifact_name, expected_sha in expected_source_hashes.items():
+        actual_sha = input_hashes[paths[artifact_name].name]["sha256"]
+        if actual_sha != expected_sha:
+            raise ValueError(
+                f"{artifact_name} SHA-256 differs from its pinned source artifact: "
+                f"{actual_sha} != {expected_sha}"
+            )
     summary = {
         "schema": "nepse-t04-owner-policy-reconciliation-result/v1",
         "policy_identities": len(policy),
@@ -163,6 +175,8 @@ def load_and_validate(evidence=EVIDENCE):
         "source_original_hashes": manifest["source_artifacts"],
         "checks": {
             "unique_4967_composite_keys": True,
+            "all_four_source_artifact_sha256_pins_match": True,
+            "chukul_transaction_counts_and_volumes_are_integral": True,
             "590_owner_approved_exact_identity_and_amount": True,
             "1044_chukul_owner_selections_exact_identity_and_amount": True,
             "18_november_29_approvals_are_subset_not_additional_keys": True,
