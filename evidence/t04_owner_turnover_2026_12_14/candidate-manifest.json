@@ -1,0 +1,26 @@
+{
+  "schema": "nepse-turnover-input/v1",
+  "sources": [
+    {
+      "id": "owner_directive_2026_12_14_floorsheet",
+      "path": "owner_approved_floorsheet.csv",
+      "sha256": "1512dfe8bb4b1b574ab3a4dedb4bc7282ca4047f786a26110c13a4e6602cefdb",
+      "rows": 590,
+      "columns": {
+        "symbol": "symbol",
+        "security_id": "security_id",
+        "trade_date": "trade_date",
+        "amount": "amount",
+        "low": "low",
+        "high": "high",
+        "volume": "volume"
+      },
+      "lineage": "PINNED_FLOORSHEETS_AND_SESSION_CONTROLS_PER_FINAL_REGISTER",
+      "basis": "RAW_UNADJUSTED",
+      "coverage": "complete",
+      "kind": "floorsheet",
+      "cohort": "residual",
+      "revision": "none"
+    }
+  ]
+}
