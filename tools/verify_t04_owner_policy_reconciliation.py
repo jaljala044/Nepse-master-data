@@ -169,7 +169,7 @@ def load_and_validate(evidence=EVIDENCE):
 
     input_hashes = {p.name: {"sha256": sha256(p), "bytes": p.stat().st_size} for p in paths.values()}
     expected_source_hashes = {
-        "policy": manifest["source_artifacts"]["owner_policy_register_original_sha256"],
+        "policy": manifest["source_artifacts"]["owner_policy_register_committed_projection_sha256"],
         "overlay": manifest["source_artifacts"]["owner_selected_chukul_overlay_original_sha256"],
         "approval": manifest["source_artifacts"]["november_29_owner_approval_original_sha256"],
         "corrections": manifest["source_artifacts"]["owner_approved_590_corrections_sha256"],
@@ -205,9 +205,16 @@ def load_and_validate(evidence=EVIDENCE):
         "certification": {"independent_certification_granted": False, "canonical_admission": 0, "production": "HOLD", "ai_buy": "DISABLED"},
         "input_hashes": input_hashes,
         "source_original_hashes": manifest["source_artifacts"],
+        "owner_policy_register": {
+            "original_sha256": manifest["source_artifacts"]["owner_policy_register_original_sha256"],
+            "committed_projection_sha256": input_hashes[paths["policy"].name]["sha256"],
+            "projection_description": manifest["source_artifacts"]["owner_policy_register_projection"],
+            "original_bytes_in_ci": False,
+        },
         "checks": {
             "unique_4967_composite_keys": True,
-            "all_four_source_artifact_sha256_pins_match": True,
+            "all_four_committed_source_artifact_sha256_pins_match": True,
+            "original_owner_policy_sha256_preserved": manifest["source_artifacts"]["owner_policy_register_original_sha256"] == "70fc7a783212078c2d580a49960138c1863832e2c45ad31822fb1e5980452e95",
             "chukul_transaction_counts_and_volumes_are_integral": True,
             "590_owner_approved_exact_identity_and_amount": True,
             "1044_chukul_owner_selections_exact_identity_and_amount": True,
@@ -279,6 +286,9 @@ def write_outputs(result, output_dir):
         f"Exact-key selected total (16 rows): NPR {s['november_29_specific_owner_approval']['exact_key_selected_total_npr']}\n\n"
         f"Exact-key predecessor total: NPR {s['november_29_specific_owner_approval']['exact_key_superseded_predecessor_total_npr']}\n\n"
         f"Held symbol-mismatch rows: {s['november_29_specific_owner_approval']['identity_mismatch_details']}\n\n"
+        f"Original 23-column policy source SHA-256: {s['owner_policy_register']['original_sha256']}\n\n"
+        f"Committed 22-column projection SHA-256: {s['owner_policy_register']['committed_projection_sha256']}\n\n"
+        "The original and projection hashes are distinct; CI verifies the committed projection pin and preserves the original source hash claim.\n\n"
         "This is owner-policy reconciliation, not independent source certification. No raw Chukul source-byte SHA-256 is asserted. "
         "All records remain uncertified and unadmitted. Production HOLD; AI/BUY DISABLED; canonical admissions 0; $0.\n"
     )
