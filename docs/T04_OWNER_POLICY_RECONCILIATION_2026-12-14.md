@@ -16,15 +16,11 @@ The previous broad label “4,363 unresolved” is stale. It represented the com
 
 ## November 29, 2023 specific approval
 
-The 18 approved keys are already contained in the 1,044 Chukul owner-selected keys. All 18 selected amounts exactly match the existing Chukul overlay and the owner-policy register's effective turnover. They are not additional rows and must not be inserted a second time.
+The immutable 18-row owner approval file contains 16 exact composite-key matches to the 1,044 Chukul owner-selected keys and two symbol-label mismatches: CSSH versus SSHL for security ID 2907, and EPPER versus UPPER for security ID 2792. For both exceptions, security ID + date uniquely locates the corresponding policy and Chukul overlay rows and the selected amounts match, but the verifier does not rewrite the owner source or apply those two approvals as exact-key provenance. They remain held pending an authoritative symbol-identity correction.
 
-The new owner approval updates the decision provenance for these 18 keys and supersedes the predecessor final-turnover file's selected values:
+The 16 exact-key approvals update decision provenance and supersede their predecessor values. The two held rows are excluded from that applied subtotal. The immutable source file still carries all 18 owner decisions and per-symbol transaction-count/volume summaries.
 
-- Chukul selected total: NPR 82,215,918.70
-- Superseded predecessor total: NPR 84,739,882.60
-- Difference: NPR 2,523,963.90
-
-The original predecessor file is preserved and hash-pinned in the source manifest. The new approval file carries the owner decision and per-symbol Chukul transaction-count/volume summary.
+The verifier reports separate selected and predecessor totals for the 16 applied rows and the two held rows. The aggregate source-file totals are not represented as 18 successfully applied exact-key approvals.
 
 ## Required treatment
 
