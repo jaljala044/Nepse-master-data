@@ -433,6 +433,39 @@ def run():
     return summary
 
 
+def validate_blocked_payload(request, payload):
+    """Validate the complete blocked payload, not just its self-reported digest."""
+    problems = []
+    if not isinstance(payload, dict):
+        return ["invalid payload object"]
+    expected_keys = {"gap_id", "symbol", "trade_date", "security_id", "fields",
+                     "chronology_status", "ca_readiness", "record_status"}
+    if set(payload) != expected_keys:
+        return ["unexpected payload keys"]
+    if sha256_obj(payload) != request["proposed_record_sha256"]:
+        problems.append("payload hash mismatch")
+    if any(payload[k] != request[k] for k in ("gap_id", "symbol", "trade_date", "security_id")):
+        problems.append("payload identity mismatch")
+    if payload["record_status"] != "RESEARCH_TIER_NOT_CANONICAL":
+        problems.append("invalid record status")
+    if payload["chronology_status"] != "ORDER_INDEPENDENT_FIELDS_ONLY":
+        problems.append("invalid chronology status")
+    fields = payload["fields"]
+    if not isinstance(fields, dict) or set(fields) != {"open", "high", "low", "close", "volume", "turnover"}:
+        return problems + ["invalid field coverage"]
+    if set(request["blocked_fields"].split("|")) != set(fields):
+        problems.append("blocked field coverage mismatch")
+    for value in fields.values():
+        if not isinstance(value, dict) or set(value) != {"proposed_value", "status", "basis", "ca_flag"}:
+            problems.append("invalid blocked field schema")
+            continue
+        if value["proposed_value"] is not None:
+            problems.append("actionable value in blocked payload")
+        if value["status"] not in FIELD_STATUSES or not value["status"].startswith("BLOCKED"):
+            problems.append("invalid blocked field status")
+    return problems
+
+
 def validate():
     problems = []
     frows = list(csv.DictReader(OUT_FIELD_CSV.open(newline="")))
@@ -453,16 +486,33 @@ def validate():
         if r["approved_by"]:
             problems.append(f"self-approved {r['gap_id']}")
     # Recompute payload hashes and ensure no actionable value survives.
+    seen_requests = set()
+    seen_gaps = set()
     for r in rrows:
-        payload = json.loads(r["proposed_record"])
-        if sha256_obj(payload) != r["proposed_record_sha256"]:
-            problems.append("payload hash mismatch " + r["gap_id"])
-        if any(payload.get(k) != r[k] for k in ("gap_id", "symbol", "trade_date", "security_id")):
-            problems.append("payload identity mismatch " + r["gap_id"])
-        if any(v.get("proposed_value") is not None for v in payload["fields"].values()):
-            problems.append("actionable value in blocked payload " + r["gap_id"])
-        if set(r["blocked_fields"].split("|")) != set(payload["fields"]):
-            problems.append("blocked field coverage mismatch " + r["gap_id"])
+        if r["request_id"] in seen_requests or r["gap_id"] in seen_gaps:
+            problems.append("duplicate request or gap " + r["gap_id"])
+        seen_requests.add(r["request_id"])
+        seen_gaps.add(r["gap_id"])
+        try:
+            payload = json.loads(r["proposed_record"])
+            problems.extend(validate_blocked_payload(r, payload))
+        except (ValueError, KeyError, TypeError):
+            problems.append("invalid payload " + r["gap_id"])
+    # Require identical JSON and CSV request payloads and identity/hash bindings.
+    json_requests = load_json(OUT_REQ_JSON)["requests"]
+    if len(json_requests) != len(rrows):
+        problems.append("JSON/CSV request count mismatch")
+    by_request = {r["request_id"]: r for r in json_requests}
+    if len(by_request) != len(json_requests):
+        problems.append("duplicate JSON request")
+    for r in rrows:
+        other = by_request.get(r["request_id"])
+        if other is None or any(other.get(k) != r[k] for k in
+                ("gap_id", "symbol", "trade_date", "security_id", "status",
+                 "blocked_fields", "proposed_record_sha256")):
+            problems.append("JSON/CSV request binding mismatch " + r["gap_id"])
+        elif other.get("proposed_record") != json.loads(r["proposed_record"]):
+            problems.append("JSON/CSV payload mismatch " + r["gap_id"])
     # staged fields must be exactly the P306 rows for the 14 gaps
     p306 = load_csv(P306_CSV)
     audit = {r["gap_id"] for r in load_csv(P307_AUDIT)
