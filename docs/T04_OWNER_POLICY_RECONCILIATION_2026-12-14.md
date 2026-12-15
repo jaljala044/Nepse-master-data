@@ -22,11 +22,15 @@ The GitHub evidence file `owner_policy_register_4967.csv` is a 22-column project
 
 ## November 29, 2023 specific approval
 
-The immutable 18-row owner approval file contains 16 exact composite-key matches to the 1,044 Chukul owner-selected keys and two symbol-label mismatches: CSSH versus SSHL for security ID 2907, and EPPER versus UPPER for security ID 2792. For both exceptions, security ID + date uniquely locates the corresponding policy and Chukul overlay rows and the selected amounts match, but the verifier does not rewrite the owner source or apply those two approvals as exact-key provenance. They remain held pending an authoritative symbol-identity correction.
+On December 15 the committed 18-row approval CSV failed its original-source SHA-256 check. The prior Git commit `643095ed5eaf4da1bfe1c9a710440f00dec3a303` preserves the corrupted copy. Reconstructing three transcription differences (CSSH to SSHL for security ID 2907, EPPER to UPPER for security ID 2792, and the SJCL Zeuton evidence-text amount from 8731087.0 to 878127.0) exactly reproduced the existing pinned original digest:
 
-The 16 exact-key approvals update decision provenance and supersede their predecessor values. The two held rows are excluded from that applied subtotal. The immutable source file still carries all 18 owner decisions and per-symbol transaction-count/volume summaries.
+`6b31dcc210867d9bcdea3c5c4a4e7bc1f7e6d973807add815e381fbfd18056f4` (6,507 bytes, CRLF, final newline).
 
-The verifier reports separate selected and predecessor totals for the 16 applied rows and the two held rows. The aggregate source-file totals are not represented as 18 successfully applied exact-key approvals.
+The original hash was not replaced. All selected turnover amounts, predecessor amounts, volumes and transaction counts are unchanged. This is recovery of the originally pinned byte representation, not a new owner decision. The existing effective-dated security master at `49b9e8bf41611386372569fa4f5df5d51050f506`, file `evidence/g12_effective_dated_security_master_2026-12-04.csv`, supports SSHL/2907 (listed 2020-10-22) and UPPER/2792 (listed 2019-01-11). No alias fallback is used by the verifier.
+
+All 18 approvals are exact composite-key matches to the existing 1,044-record owner-selected cohort. Selected total NPR 82,215,918.70; predecessor total NPR 84,739,882.60; difference NPR 2,523,963.90. No additional policy identities, no remaining held symbol mismatch in the restored approval, and no change to technical certification or admission. The verifier hashes the exact byte payload before parsing it, rejects a redefined original approval digest, and rejects non-exact joins. File-specific Git attributes prevent newline conversion.
+
+The later owner-closure package described on PR #116 remains unavailable in this checkout. Its 4,967 selections and 142 numerical discrepancies are not integrated by this correction; 3,319 unresolved dispositions in the committed policy register remain unchanged.
 
 ## Required treatment
 

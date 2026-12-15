@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reconcile the owner-approved T04 turnover policy without provider re-comparison."""
 from __future__ import annotations
-import argparse, csv, hashlib, json
+import argparse, csv, hashlib, io, json
 from collections import Counter
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "evidence" / "t04_owner_turnover_2026_12_14"
 KEY = ("symbol", "security_id", "trade_date")
+ORIGINAL_APPROVAL_SHA256 = "6b31dcc210867d9bcdea3c5c4a4e7bc1f7e6d973807add815e381fbfd18056f4"
 EXPECTED = {
     "OWNER_APPROVED_FINAL_TURNOVER": 590,
     "OWNER_SELECTED_CHUKUL_NO_FURTHER_VERIFICATION": 1044,
@@ -24,8 +25,8 @@ def sha256(path):
             h.update(chunk)
     return h.hexdigest()
 
-def read_unique(path):
-    with Path(path).open(newline="", encoding="utf-8-sig") as f:
+def read_unique(path, payload):
+    with io.StringIO(payload.decode("utf-8-sig"), newline="") as f:
         reader = csv.DictReader(f)
         if not reader.fieldnames:
             raise ValueError(f"Missing CSV header: {path}")
@@ -60,11 +61,32 @@ def load_and_validate(evidence=EVIDENCE):
     for p in paths.values():
         if not p.is_file() or p.is_symlink():
             raise ValueError(f"Required regular evidence file missing: {p}")
-    manifest = json.loads(paths["manifest"].read_text(encoding="utf-8"))
-    policy_fields, policy = read_unique(paths["policy"])
-    _, overlay = read_unique(paths["overlay"])
-    _, approval = read_unique(paths["approval"])
-    _, corrections = read_unique(paths["corrections"])
+    # Verify the immutable payloads before parsing those same bytes.
+    payloads = {name: path.read_bytes() for name, path in paths.items()}
+    manifest = json.loads(payloads["manifest"])
+    if manifest["source_artifacts"]["november_29_owner_approval_original_sha256"] != ORIGINAL_APPROVAL_SHA256:
+        raise ValueError("Original November 29 approval digest must remain pinned")
+    input_hashes = {
+        paths[name].name: {"sha256": hashlib.sha256(payload).hexdigest(), "bytes": len(payload)}
+        for name, payload in payloads.items()
+    }
+    expected_source_hashes = {
+        "policy": manifest["source_artifacts"]["owner_policy_register_committed_projection_sha256"],
+        "overlay": manifest["source_artifacts"]["owner_selected_chukul_overlay_original_sha256"],
+        "approval": manifest["source_artifacts"]["november_29_owner_approval_original_sha256"],
+        "corrections": manifest["source_artifacts"]["owner_approved_590_corrections_sha256"],
+    }
+    for artifact_name, expected_sha in expected_source_hashes.items():
+        actual_sha = input_hashes[paths[artifact_name].name]["sha256"]
+        if actual_sha != expected_sha:
+            raise ValueError(
+                f"{artifact_name} SHA-256 differs from its pinned source artifact: "
+                f"{actual_sha} != {expected_sha}"
+            )
+    policy_fields, policy = read_unique(paths["policy"], payloads["policy"])
+    _, overlay = read_unique(paths["overlay"], payloads["overlay"])
+    _, approval = read_unique(paths["approval"], payloads["approval"])
+    _, corrections = read_unique(paths["corrections"], payloads["corrections"])
 
     if len(policy) != 4967:
         raise ValueError(f"Expected 4,967 policy identities; got {len(policy)}")
@@ -75,19 +97,10 @@ def load_and_validate(evidence=EVIDENCE):
         raise ValueError("Owner decision overlay populations do not match pinned counts")
     if not set(overlay) <= set(policy) or not set(corrections) <= set(policy):
         raise ValueError("Owner decision contains an orphan policy identity")
-    # Preserve the immutable owner file. Resolve a symbol-label mismatch only
-    # when security_id + date uniquely identifies one policy and overlay row;
-    # such rows remain held and are not applied as exact-key approvals.
-    approval_resolution = {}
-    for approval_key in approval:
-        if approval_key in policy and approval_key in overlay:
-            approval_resolution[approval_key] = approval_key
-            continue
-        overlay_matches = [k for k in overlay if k[1:] == approval_key[1:]]
-        policy_matches = [k for k in policy if k[1:] == approval_key[1:]]
-        if len(overlay_matches) != 1 or len(policy_matches) != 1 or overlay_matches[0] != policy_matches[0]:
-            raise ValueError(f"Owner approval has an unresolved identity mismatch: {approval_key}")
-        approval_resolution[approval_key] = overlay_matches[0]
+    # The restored original approval artifact contains exact historical symbols.
+    # Never apply an unverified alias or security-ID/date-only fallback.
+    if not set(approval) <= set(policy) or not set(approval) <= set(overlay):
+        raise ValueError("Original owner approval must match exact composite identities")
 
     chukul_total = Decimal("0")
     for key, selected in overlay.items():
@@ -113,7 +126,7 @@ def load_and_validate(evidence=EVIDENCE):
     nov29_held_previous_total = Decimal("0")
     identity_mismatches = []
     for key, selected in approval.items():
-        target_key = approval_resolution[key]
+        target_key = key
         if key[2] != "2023-11-29" or target_key[2] != "2023-11-29":
             raise ValueError(f"Specific owner approval is outside November 29, 2023: {key}")
         if selected.get("selected_source") != "CHUKUL_FLOORSHEET":
@@ -130,17 +143,8 @@ def load_and_validate(evidence=EVIDENCE):
         volume = dec(selected["volume"], f"volume {key}")
         if tx_count != tx_count.to_integral_value() or volume != volume.to_integral_value():
             raise ValueError(f"Chukul transaction count and volume must be integral: {key}")
-        if key == target_key:
-            nov29_exact_total += chosen
-            nov29_exact_previous_total += prior
-        else:
-            nov29_held_total += chosen
-            nov29_held_previous_total += prior
-            identity_mismatches.append({
-                "approval_symbol": key[0], "policy_symbol": target_key[0],
-                "security_id": key[1], "trade_date": key[2],
-                "disposition": "HELD_SYMBOL_IDENTITY_MISMATCH",
-            })
+        nov29_exact_total += chosen
+        nov29_exact_previous_total += prior
 
     for key, correction in corrections.items():
         p = policy[key]
@@ -167,20 +171,6 @@ def load_and_validate(evidence=EVIDENCE):
     if set(policy) - set(overlay) - set(corrections) - unresolved - prior:
         raise ValueError("Policy contains unclassified identities")
 
-    input_hashes = {p.name: {"sha256": sha256(p), "bytes": p.stat().st_size} for p in paths.values()}
-    expected_source_hashes = {
-        "policy": manifest["source_artifacts"]["owner_policy_register_committed_projection_sha256"],
-        "overlay": manifest["source_artifacts"]["owner_selected_chukul_overlay_original_sha256"],
-        "approval": manifest["source_artifacts"]["november_29_owner_approval_original_sha256"],
-        "corrections": manifest["source_artifacts"]["owner_approved_590_corrections_sha256"],
-    }
-    for artifact_name, expected_sha in expected_source_hashes.items():
-        actual_sha = input_hashes[paths[artifact_name].name]["sha256"]
-        if actual_sha != expected_sha:
-            raise ValueError(
-                f"{artifact_name} SHA-256 differs from its pinned source artifact: "
-                f"{actual_sha} != {expected_sha}"
-            )
     summary = {
         "schema": "nepse-t04-owner-policy-reconciliation-result/v1",
         "policy_identities": len(policy),
@@ -219,10 +209,10 @@ def load_and_validate(evidence=EVIDENCE):
             "590_owner_approved_exact_identity_and_amount": True,
             "1044_chukul_owner_selections_exact_identity_and_amount": True,
             "18_november_29_approvals_are_not_additional_policy_keys": True,
-            "16_november_29_approvals_match_exact_composite_keys": len(approval) - len(identity_mismatches) == 16,
-            "2_november_29_symbol_mismatches_held": len(identity_mismatches) == 2,
+            "18_november_29_approvals_match_exact_composite_keys": len(approval) == 18,
+            "no_november_29_symbol_mismatches": not identity_mismatches,
             "18_november_29_amounts_match_unique_security_date_rows": True,
-            "identity_mismatch_rows_not_applied": len(identity_mismatches) == 2,
+            "identity_mismatch_rows_not_applied": not identity_mismatches,
             "3319_unresolved_retained": True,
             "14_prior_dispositions_preserved": True,
             "all_records_uncertified_and_unadmitted": True,
@@ -281,9 +271,9 @@ def write_outputs(result, output_dir):
         f"| Unresolved; existing values retained | {s['dispositions']['UNRESOLVED_EXISTING_VALUE_RETAINED']:,} |\n"
         f"| Prior dispositions preserved | {s['prior_dispositions']['records']:,} |\n"
         f"| **Total** | **{s['policy_identities']:,}** |\n\n"
-        "The 18 approval rows contain 16 exact composite-key matches and 2 symbol-label mismatches. "
-        "The two mismatches are held without rewriting the immutable source file or applying those approvals.\n\n"
-        f"Exact-key selected total (16 rows): NPR {s['november_29_specific_owner_approval']['exact_key_selected_total_npr']}\n\n"
+        "The restored approval file reproduces the original SHA-256 and all 18 composite keys match. "
+        "No owner-selected amount changed; no identity mismatches are applied.\n\n"
+        f"Exact-key selected total (18 rows): NPR {s['november_29_specific_owner_approval']['exact_key_selected_total_npr']}\n\n"
         f"Exact-key predecessor total: NPR {s['november_29_specific_owner_approval']['exact_key_superseded_predecessor_total_npr']}\n\n"
         f"Held symbol-mismatch rows: {s['november_29_specific_owner_approval']['identity_mismatch_details']}\n\n"
         f"Original 23-column policy source SHA-256: {s['owner_policy_register']['original_sha256']}\n\n"
