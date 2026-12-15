@@ -54,6 +54,26 @@ PINNED = {
     "p307_commit": "074aee95c50b1b573c8840d4882e7ff1d3310d8c",
 }
 
+SOURCE_PINS = {
+    "p266_gap_inventory_2015_2016_2026-12-01.csv": "cdcec98eeff7f5ac2aab8a5b7e4571c56be6530e2a890fedd1f9c953f25c6c2f",
+    "p272_ohlcv_conflict_adjudication_2026-12-01.csv": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+    "p301_ohlcv_conflict_adjudication_2026-12-01.csv": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+    "p306_consensus_review_package_2026-12-01.csv": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+    "p306_consensus_review_package_2026-12-01.json": "286c30a58df86676f3efcf13bf658625a433e0c4debfb6f74df963f97521cc6e",
+    "p307_consensus_candidate_audit_2026-12-01.csv": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+    "p307_ohlcv_adjudication_reconciliation_2026-12-01.csv": "27b9b5ac1932af17e133d4d7e1cef4c9850b58c07b90b454d5d68918dc35833e",
+    "p248_ca_adjustment_readiness.json": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+    "p286_chronology_audit.json": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+    "p217_security_identity_master.csv": "78d92c65705aa1c4616f139f231aca7746c19071d2df4363f7656d965029cfc8"
+}
+
+
+def verify_input_pins():
+    for name, expected in SOURCE_PINS.items():
+        if sha256_file(EV / name) != expected:
+            raise ValueError("source digest mismatch: " + name)
+
+
 ORDER_DEPENDENT = {"open", "close", "first_rate", "last_rate"}
 PRICE_FIELDS = {"open", "high", "low", "close"}
 LINEAGE = {"recon": "floorsheet_tape", "control": "chukul_nepse_api",
@@ -218,6 +238,7 @@ def verify_field(row306, audit_row, ctrl_row, ident_row):
 
 
 def run():
+    verify_input_pins()
     p306 = load_csv(P306_CSV)
     p307_audit = {r["gap_id"]: r for r in load_csv(P307_AUDIT)}
     p307_ledger = {r["gap_id"]: r for r in load_csv(P307_LEDGER)}
@@ -267,6 +288,9 @@ def run():
                 status = "BLOCKED_INSUFFICIENT_EVIDENCE"
                 checks["independent_source_lineage_verified"] = False
             field = norm_field(fr["field"])
+            expected_recon = parse_detail(fr["detail"]).get("recon")
+            checks["reconstruction_value_matches"] = (rr is not None and expected_recon is not None and dec(rr.get(field)) == expected_recon)
+            checks["independent_source_lineage_verified"] = False
             if status.startswith("BLOCKED"):
                 blocked_fields_g.append(field)
             price_field = field in PRICE_FIELDS
@@ -467,6 +491,7 @@ def validate_blocked_payload(request, payload):
 
 
 def validate():
+    verify_input_pins()
     problems = []
     frows = list(csv.DictReader(OUT_FIELD_CSV.open(newline="")))
     rrows = list(csv.DictReader(OUT_REQ_CSV.open(newline="")))
