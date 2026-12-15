@@ -196,6 +196,8 @@ def verify_field(row306, audit_row, ctrl_row, ident_row):
     checks["identity_master_present"] = ident_row is not None
     checks["symbol_in_identity_master"] = ident_row is not None
 
+    checks["control_value_matches"] = (ctrl_row is not None and vals.get("control") is not None
+                                       and dec(ctrl_row.get(field)) == vals["control"])
     # price basis: control must be raw; CA unresolved -> flag, not block
     if field in PRICE_FIELDS:
         checks["control_price_basis_raw"] = (
@@ -319,6 +321,7 @@ def run():
                 "ca_flag": ("RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
                             if f in PRICE_FIELDS else "NOT_APPLICABLE")}
 
+        blocked_fields_g = sorted(proposed_fields)
         proposed_record = {
             "gap_id": g, "symbol": sym, "trade_date": date,
             "security_id": p272r.get("security_id", ""),
@@ -356,7 +359,7 @@ def run():
                 "basis established; reject if identity mismatch "
                 "confirmed; reject if lineage independence disproven; "
                 "not canonical admission",
-            "status": "PENDING_INDEPENDENT_REVIEW",
+            "status": "BLOCKED_SOURCE_VERIFICATION",
             "approved_by": "",
             "admitted_records": 0})
 
@@ -385,7 +388,8 @@ def run():
                            if k.startswith("BLOCKED")),
             "approved": 0, "admitted": 0,
             "by_status": dict(status_counts),
-            "requests_pending": len(req_rows),
+            "requests_pending": 0,
+            "requests_blocked": len(req_rows),
             "requests_approved": 0, "requests_admitted": 0,
         },
         "ca_readiness": "NOT_READY" if ca_not_ready else "CHECK",
@@ -444,10 +448,21 @@ def validate():
         if r["admitted_records"] != "0":
             problems.append(f"admitted_records!=0 {r.get('gap_id')}")
     for r in rrows:
-        if r["status"] != "PENDING_INDEPENDENT_REVIEW":
+        if r["status"] != "BLOCKED_SOURCE_VERIFICATION":
             problems.append(f"request not pending {r['gap_id']}")
         if r["approved_by"]:
             problems.append(f"self-approved {r['gap_id']}")
+    # Recompute payload hashes and ensure no actionable value survives.
+    for r in rrows:
+        payload = json.loads(r["proposed_record"])
+        if sha256_obj(payload) != r["proposed_record_sha256"]:
+            problems.append("payload hash mismatch " + r["gap_id"])
+        if any(payload.get(k) != r[k] for k in ("gap_id", "symbol", "trade_date", "security_id")):
+            problems.append("payload identity mismatch " + r["gap_id"])
+        if any(v.get("proposed_value") is not None for v in payload["fields"].values()):
+            problems.append("actionable value in blocked payload " + r["gap_id"])
+        if set(r["blocked_fields"].split("|")) != set(payload["fields"]):
+            problems.append("blocked field coverage mismatch " + r["gap_id"])
     # staged fields must be exactly the P306 rows for the 14 gaps
     p306 = load_csv(P306_CSV)
     audit = {r["gap_id"] for r in load_csv(P307_AUDIT)
@@ -465,7 +480,7 @@ def validate():
             print("FAIL:", p)
         return 1
     print(f"OK: {len(frows)} field corrections, {len(rrows)} requests, "
-          f"all PENDING_INDEPENDENT_REVIEW, admitted_records=0")
+          f"all BLOCKED_SOURCE_VERIFICATION, admitted_records=0")
     return 0
 
 
