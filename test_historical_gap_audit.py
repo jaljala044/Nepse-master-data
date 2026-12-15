@@ -20,7 +20,7 @@ EVID = OUT
 AUDIT_ARTIFACTS_AVAILABLE = all(os.path.exists(os.path.join(EVID, name)) for name in (
     "calendar_audit_summary.json", "historical_data_gap_audit.json",
     "missing_turnover_records.csv", "historical_coverage_by_date.csv",
-)) and os.path.exists(INPUTS))
+)) and os.path.exists(INPUTS)
 SCHEMA = ["trading_date", "symbol", "security_id", "missing_data_type",
           "missing_field", "expected_record_count", "actual_record_count",
           "missing_record_count", "gap_classification", "source_repository",

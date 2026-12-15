@@ -67,8 +67,6 @@ def build_diagnostic(ledger_rows,overlay_rows,ca_rows,expected_ledger_rows=None)
    gate_values[gate]=value
    if not passed: failures.append(gate)
   turn_class,turn_detail=turnover_disposition(o)
-  # Candidates remain blocked until a successor ledger records adjudicated turnover.
-  if "turnover" not in failures: failures.append("turnover")
   ca_candidate=(c.get("ca_candidate_status") or "UNKNOWN").strip() or "MAPPING_STATUS_MISSING"
   original=(l.get("eligible") or "").strip(); before[original]+=1; after[original]+=1
   cohort="+".join(failures) if failures else "NO_RECORDED_BLOCKER"; cohorts[cohort]+=1
