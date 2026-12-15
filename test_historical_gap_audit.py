@@ -240,5 +240,35 @@ class TestSuccessorPhysicalEvidence(unittest.TestCase):
                              ["2015-01-01", "2024-03-10", "2026-11-27"])
 
 
+class TestPortability(unittest.TestCase):
+    def test_source_evidence_paths_ignore_hga_output(self):
+        import subprocess
+        root = os.path.dirname(os.path.abspath(__file__))
+        script = (
+            "import sys; sys.path.insert(0, 'tools/historical_gap_audit');"
+            "import hga_lib, floorsheet_audit, calendar_audit, report_audit,"
+            " supplementary_audit, ohlcv_turnover_audit;"
+            "print(hga_lib.EVIDENCE);"
+            "print(floorsheet_audit.EVID); print(calendar_audit.EVID);"
+            "print(report_audit.EVID); print(supplementary_audit.EVID);"
+            "print(ohlcv_turnover_audit.EVID); print(calendar_audit.WORKTREE)")
+        env = {**os.environ, "HGA_OUTPUT": "/tmp/hga-relocated-output"}
+        out = subprocess.run([sys.executable, "-c", script], cwd=root, env=env,
+                             capture_output=True, text=True, check=True).stdout.splitlines()
+        expected_evidence = os.path.join(root, "evidence")
+        self.assertEqual(out, [expected_evidence] * 6 + [root])
+
+    def test_audit_modules_have_no_machine_absolute_paths(self):
+        audit_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                 "tools", "historical_gap_audit")
+        for name in os.listdir(audit_dir):
+            if not name.endswith(".py"):
+                continue
+            with open(os.path.join(audit_dir, name), encoding="utf-8") as f:
+                text = f.read()
+            for marker in ("/Volumes/", "/Users/"):
+                self.assertNotIn(marker, text, name)
+
+
 if __name__ == "__main__":
     unittest.main()

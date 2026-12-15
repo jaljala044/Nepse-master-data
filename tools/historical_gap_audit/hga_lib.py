@@ -14,7 +14,7 @@ def configured_path(name, default):
     return os.path.abspath(os.path.expanduser(os.environ.get(name, default)))
 
 NEPSE = configured_path("HGA_WORKSPACE", os.path.dirname(REPO_ROOT))
-RAW_DATA = configured_path("HGA_RAW_DATA", os.path.join(NEPSE, "NEPSE RAW DATA"))
+RAW_DATA = configured_path("HGA_RAW_DATA", os.path.join(os.path.dirname(NEPSE), "NEPSE RAW DATA"))
 MD_REPO = configured_path("HGA_MASTER_REPO", REPO_ROOT)
 AUDIT_WT = configured_path("HGA_AUDIT_WORKTREE", REPO_ROOT)
 A3_WT = configured_path("HGA_TURNOVER_WORKTREE", os.path.join(NEPSE, "md-a3-turnover-wt"))
@@ -24,6 +24,9 @@ GEN_06C = configured_path("HGA_GENERATION_06C", os.path.join(NEPSE, "release-ass
 STORAGE_AUDIT = configured_path("HGA_STORAGE_AUDIT", os.path.join(NEPSE, "storage-audit"))
 INVENTORY_SQLITE = configured_path("HGA_INVENTORY_SQLITE", os.path.join(STORAGE_AUDIT, "inventory.sqlite"))
 OUT = configured_path("HGA_OUTPUT", os.path.join(AUDIT_WT, "evidence", "historical_gap_audit_2026-12-07"))
+# Source-evidence inputs always resolve from the audit worktree, never from OUT,
+# so a relocated HGA_OUTPUT cannot hide committed evidence files.
+EVIDENCE = configured_path("HGA_EVIDENCE", os.path.join(AUDIT_WT, "evidence"))
 
 AUDIT_START = "2015-01-01"
 TODAY = "2026-12-07"

@@ -164,8 +164,8 @@ def main():
         "local_repo_branch_counts": {r["local_dir"]: r.get("n_branches") for r in repos},
         "inventory_db": {
             "path": INVENTORY_SQLITE,
-            "report": os.path.join("/Volumes/Untitled 2/NEPSE/storage-audit", "inventory_report.json"),
-            "scan_roots": ["/Volumes/Untitled 2/NEPSE/", "/Volumes/Untitled 2/NEPSE RAW DATA/"],
+            "report": os.path.join(STORAGE_AUDIT, "inventory_report.json"),
+            "scan_roots": [NEPSE + os.sep, RAW_DATA + os.sep],
             "note": "pre-existing Agent storage audit; sha256 for 335,216/335,239 files; 23 unreadable",
         },
         "inventory_rows_emitted": n_inv,
