@@ -3,11 +3,12 @@ import argparse
 import csv
 import hashlib
 import json
+import io
 import tempfile
 import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
-from tools.build_extension import read, trade_date, write
+from tools.build_extension import read, read_snapshot, trade_date, write
 from tools.publish_recovery_exceptions import derive
 
 BASE = Path("evidence/agent2_recovery")
@@ -22,10 +23,6 @@ SWEEP_BLOB = "75da8a320c078b4b948a37232dec57aa34a161d4"
 
 def sha(raw):
     return hashlib.sha256(raw).hexdigest()
-
-def bound(path, digest):
-    if sha(path.read_bytes()) != digest:
-        raise ValueError("SHA256 mismatch: "+str(path))
 
 def key(r):
     return r["symbol"], trade_date(r)
@@ -76,22 +73,27 @@ def reconcile(rows, master, sweep):
             action="HOLD",eligible="false",publication_authentication="UNVERIFIED")
 
 def run(output, sweep_sha):
-    for path,digest in INPUTS.values():
-        bound(path,digest)
-    raw=SWEEP.read_bytes()
-    if hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()!=SWEEP_BLOB:
+    snapshots={}
+    for name,(path,digest) in INPUTS.items():
+        raw=path.read_bytes()
+        if sha(raw)!=digest:
+            raise ValueError("SHA256 mismatch: "+str(path))
+        snapshots[name]=raw
+    sweep_raw=SWEEP.read_bytes()
+    if hashlib.sha1(b"blob "+str(len(sweep_raw)).encode()+b"\0"+sweep_raw).hexdigest()!=SWEEP_BLOB:
         raise ValueError("P131 immutable Git blob mismatch")
-    bound(SWEEP,sweep_sha)
+    if sha(sweep_raw)!=sweep_sha:
+        raise ValueError("SHA256 mismatch: "+str(SWEEP))
     output.mkdir(exist_ok=False)
-    identity=list(read(INPUTS["identity"][0]))
-    calendar=list(read(INPUTS["calendar"][0]))
+    identity=list(read_snapshot(snapshots["identity"]))
+    calendar=list(read_snapshot(snapshots["calendar"]))
     if len(identity)!=3623 or len(calendar)!=320:
         raise ValueError("Population mismatch")
-    result=list(reconcile(identity,read(INPUTS["master"][0]),read(SWEEP)))
+    result=list(reconcile(identity,list(read_snapshot(snapshots["master"])),list(read_snapshot(sweep_raw))))
     write(output/"identity_dispositions.csv",result,list(result[0]))
     with tempfile.TemporaryDirectory() as tmp:
         tmp=Path(tmp)
-        with zipfile.ZipFile(INPUTS["archive"][0]) as archive:
+        with zipfile.ZipFile(io.BytesIO(snapshots["archive"])) as archive:
             (tmp/"research.csv").write_bytes(archive.read("research_recovery_hold.csv"))
         derive(tmp/"research.csv",tmp/"derived")
         comparisons={}

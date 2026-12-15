@@ -253,7 +253,8 @@ def reconcile(original, extension, research, overlay, master, sidecar, output, p
                 "canonical_admissions": 0,
             }
         result["snapshot_rows"] = len(turnover)
-        result["snapshot_kind"] = "OWNER_CLOSURE_INTEGRATED_TECHNICAL_HOLD_REVIEW"
+        result["snapshot_kind"] = ("OWNER_CLOSURE_INTEGRATED_TECHNICAL_HOLD_REVIEW"
+                                   if owner_meta is not None else "TECHNICAL_HOLD_REVIEW")
         result["output_sha256"]={p.name:sha(p) for p in sorted(staging.iterdir())}
         (staging/"recovery_manifest.json").write_text(json.dumps(result,sort_keys=True,indent=2)+"\n")
         (staging/"SHA256SUMS.txt").write_text("".join(f"{sha(p)}  {p.name}\n" for p in sorted(staging.iterdir())))

@@ -14,6 +14,7 @@ The builder first verifies and reuses the committed ZIP archives. If an archive 
 
 - `original_recovery_artifact_16026473973.zip`: original user-designated archive, SHA-256 `2dace52126729886ef6640d833c71a2c6c41ae1fc4a80bd546f664c4cd257a9f`.
 - `calendar_extension_artifact_16027706120.zip`: exact pinned calendar/identity extension evidence.
+- `ohlcv_adjudication_artifact_16052944980.zip`: exact pinned OHLCV adjudication input (SHA-256 `f3254cf9…c673`, matching the `ARCHIVE` pin in `tools/adjudicate_agent2_ohlcv.py`); committed so the adjudication workflow does not depend on an expiring Actions artifact.
 - `identity_exception_register.csv`: 3,623 unresolved identity observations.
 - `calendar_review_exception_register.csv`: 320 calendar review observations (258 missing-evidence and 62 exceptional-open).
 - `calendar_date_investigation_register.csv`: findings for all six unresolved dates, with evidence grade and remaining primary-source requirements.

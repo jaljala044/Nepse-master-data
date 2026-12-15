@@ -2,6 +2,7 @@
 import argparse
 import csv
 import hashlib
+import io
 import json
 from collections import Counter, defaultdict
 from decimal import Decimal, InvalidOperation
@@ -21,7 +22,10 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 def read(path):
-    with path.open(newline="",encoding="utf-8-sig") as f:
+    yield from read_snapshot(Path(path).read_bytes())
+
+def read_snapshot(raw):
+    with io.StringIO(raw.decode("utf-8-sig"), newline="") as f:
         yield from csv.DictReader(f)
 
 def numeric(value):
@@ -83,15 +87,18 @@ def compare(candidates,layers):
 
 def run(root,out):
     candidate=root/CANDIDATE
-    if sha(candidate.read_bytes())!=PIN:
+    cand_raw=candidate.read_bytes()
+    if sha(cand_raw)!=PIN:
         raise ValueError("Candidate digest mismatch")
     inputs={"candidate":PIN}
+    layer_raw={}
     for layer,(path,blob) in LAYERS.items():
         raw=(root/path).read_bytes()
         if hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()!=blob:
             raise ValueError("Layer Git blob mismatch: "+layer)
         inputs[layer]=sha(raw)
-    records=compare(read(candidate),{k:read(root/v[0]) for k,v in LAYERS.items()})
+        layer_raw[layer]=raw
+    records=compare(read_snapshot(cand_raw),{k:read_snapshot(v) for k,v in layer_raw.items()})
     if len(records)!=201:
         raise ValueError("Candidate count mismatch")
     out.mkdir(exist_ok=False)

@@ -112,3 +112,24 @@ class RecoveryTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 reconcile(**paths,pins=pins,output=p/"a",expected=(3,1,2,1),
                            owner_closure=owner_closure,owner_closure_raw=owner_closure_raw)
+    def test_snapshot_kind_without_owner_closure(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)
+            data={
+              "original":"symbol,security_id,trade_date,eligible,turnover_evidence\nA,1,2020-01-01,BLOCKED,SOURCE_TURNOVER_MISSING\n",
+              "extension":"symbol,trade_date,open,high,low,close,volume\nB,2020-01-01,1,2,1,2,10\n",
+              "research":"symbol,security_id,trade_date,open,high,low,close,volume,population\nB,2,2020-01-01,1,2,1,2,10,nonuniverse_price_histories\n",
+              "master":"symbol,security_id,effective_from,effective_to\nA,1,2019-01-01,\nB,2,2019-01-01,\n",
+              "sidecar":"symbol,security_id,trade_date,turnover\n"}
+            paths={k:p/k for k in (*data,"overlay")}
+            for k,v in data.items():
+                paths[k].write_text(v)
+            sidecar_hash=sha(paths["sidecar"])
+            with paths["overlay"].open("w",newline="",encoding="utf-8") as f:
+                writer=csv.writer(f,lineterminator="\n")
+                writer.writerow(["symbol","security_id","trade_date","turnover_status","turnover_value","ledger_turnover_evidence","corroboration","floorsheet_sources","floorsheet_candidate","floorsheet_detail","sidecar_sha256"])
+                writer.writerow(["A","1","2020-01-01","MISSING","","SOURCE_TURNOVER_MISSING","","","","",sidecar_hash])
+            pins={k:sha(v) for k,v in paths.items()}
+            result=reconcile(**paths,pins=pins,output=p/"a",expected=(1,1,1,0))
+            self.assertEqual(result["snapshot_kind"],"TECHNICAL_HOLD_REVIEW")
+            self.assertNotIn("owner_closure_integration",result)

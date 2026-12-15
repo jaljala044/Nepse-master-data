@@ -2,6 +2,7 @@
 import argparse
 import csv
 import hashlib
+import io
 import json
 from collections import Counter, defaultdict
 from datetime import date
@@ -11,8 +12,8 @@ from pathlib import Path
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
-def read(path):
-    with open(path, encoding="utf-8-sig", newline="") as f:
+def read_snapshot(raw):
+    with io.StringIO(raw.decode("utf-8-sig"), newline="") as f:
         reader = csv.DictReader(f)
         if not reader.fieldnames or len(set(reader.fieldnames)) != len(reader.fieldnames):
             raise ValueError("invalid CSV header")
@@ -20,6 +21,9 @@ def read(path):
             if None in row or None in row.values():
                 raise ValueError("invalid CSV row width")
             yield row
+
+def read(path):
+    yield from read_snapshot(Path(path).read_bytes())
 
 def trade_date(row):
     values = {row[k] for k in ("trade_date", "trading_date", "date") if k in row and row[k]}
@@ -82,17 +86,19 @@ def build(extension, original, master, calendar, baseline, provenance, output, p
     inputs = dict(extension=extension, original=original, master=master, calendar=calendar,
                   baseline=baseline, provenance=provenance)
     inputs.update(supporting or {})
-    hashes = {k:sha(v) for k,v in inputs.items()}
+    raw_inputs={k:Path(v).read_bytes() for k,v in inputs.items()}
+    hashes = {k:hashlib.sha256(b).hexdigest() for k,b in raw_inputs.items()}
     if hashes != pins:
         raise ValueError("input SHA256 mismatch or missing pin")
-    ext=list(read(extension)); orig=list(read(original))
+    ext=list(read_snapshot(raw_inputs["extension"]))
+    orig=list(read_snapshot(raw_inputs["original"]))
     if len(ext)!=expected or len(orig)!=original_expected:
         raise ValueError("population mismatch")
-    prov=json.loads(Path(provenance).read_text())["symbols_detail"]
+    prov=json.loads(raw_inputs["provenance"].decode("utf-8"))["symbols_detail"]
     if Counter(r["symbol"] for r in ext)!=Counter({s:v["bars"] for s,v in prov.items()}):
         raise ValueError("symbol population mismatch")
     identities=defaultdict(list)
-    for r in read(master):
+    for r in read_snapshot(raw_inputs["master"]):
         start,end=r["effective_from"],r["effective_to"]
         for value in (start,end):
             if value and date.fromisoformat(value).isoformat()!=value:
@@ -100,12 +106,12 @@ def build(extension, original, master, calendar, baseline, provenance, output, p
         if start and end and start>end:
             raise ValueError("reversed identity interval")
         identities[r["symbol"]].append(r)
-    def cal(path):
+    def cal(raw):
         d=defaultdict(set)
-        for r in read(path):
+        for r in read_snapshot(raw):
             d[r["date"]].add(r["status"])
         return d
-    c1,c2=cal(calendar),cal(baseline)
+    c1,c2=cal(raw_inputs["calendar"]),cal(raw_inputs["baseline"])
     def key(r):
         return (r.get("security_id",""),trade_date(r))
     old=Counter(key(r) for r in orig if r.get("security_id"))

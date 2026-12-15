@@ -9,7 +9,6 @@ on:
       - .github/workflows/agent2-ohlcv-adjudication.yml
 permissions:
   contents: read
-  actions: read
 jobs:
   adjudicate:
     if: github.event.pull_request.number == 102 && github.event.pull_request.head.repo.full_name == github.repository
@@ -22,11 +21,11 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest test_agent2_ohlcv_adjudication test_agent2_price_methodology -v
       - name: Retrieve pinned inputs
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api repos/${{ github.repository }}/actions/artifacts/16052944980/zip > /tmp/ohlcv.zip
+          # Durable pinned input: committed archive verified against the
+          # ARCHIVE sha256 pin in tools/adjudicate_agent2_ohlcv.py.
+          cp evidence/agent2_recovery/ohlcv_adjudication_artifact_16052944980.zip /tmp/ohlcv.zip
           curl --fail --location --retry 2 --max-time 120 'https://raw.githubusercontent.com/socrateai-official/nepse-open-data/cfa92493e93211c7019a5cd0b2cbe7d400d9c4e3/floorsheet/floorsheet_2026-07-24.csv' -o /tmp/socrate.csv
           curl --fail --location --retry 2 --max-time 120 'https://raw.githubusercontent.com/SamirWagle/Nepse-All-Scraper/144cecb36f110bedb741f5d147c7857cdb24c958/data/floorsheet/floorsheet_2026-07-24.csv' -o /tmp/samir.csv
       - name: Execute twice
