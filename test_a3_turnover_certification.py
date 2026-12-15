@@ -4,11 +4,14 @@ Covers missing, duplicate, conflicting and altered turnover evidence
 for tools/a3_turnover_propagation.py. Synthetic fixtures only.
 """
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from tools import a3_turnover_propagation as prop
+from tools import a3_turnover_floorsheet_index as fsi
 
 
 def _write_csv(path, fields, rows):
@@ -63,6 +66,31 @@ class LoaderAdversarialTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             prop.load_corroboration(p)
 
+    def test_corroboration_agent8_amount_mismatch_rejected(self):
+        p = self.dir / "c.csv"
+        _write_csv(p, ["symbol", "security_id", "trade_date",
+                       "agent8_source_turnover", "official_turnover",
+                       "official_evidence_sha256", "verdict"],
+                   [{"symbol": "AAA", "security_id": "1",
+                     "trade_date": "2024-01-02",
+                     "agent8_source_turnover": "200",
+                     "official_turnover": "100",
+                     "official_evidence_sha256": "x",
+                     "verdict": "EXACT_AGREE"}])
+        with self.assertRaisesRegex(ValueError, "not_equal"):
+            prop.load_corroboration(p)
+
+    def test_corroboration_missing_agent8_amount_rejected(self):
+        p = self.dir / "c.csv"
+        _write_csv(p, ["symbol", "security_id", "trade_date",
+                       "official_turnover", "verdict"],
+                   [{"symbol": "AAA", "security_id": "1",
+                     "trade_date": "2024-01-02",
+                     "official_turnover": "100",
+                     "verdict": "EXACT_AGREE"}])
+        with self.assertRaises(ValueError):
+            prop.load_corroboration(p)
+
     def test_duplicate_corroboration_key_rejected(self):
         row = {"symbol": "AAA", "security_id": "1",
                "trade_date": "2024-01-02",
@@ -98,6 +126,22 @@ class LoaderAdversarialTests(unittest.TestCase):
             "source": "kaggle", "turnover": "NaN", "rows": 1}) + "\n")
         with self.assertRaises(ValueError):
             prop.load_fs_index([p])
+
+    def test_verified_fs_index_digest_binding(self):
+        p = self.dir / "i.jsonl"
+        p.write_text(json.dumps({
+            "symbol": "AAA", "trade_date": "2024-01-02",
+            "source": "kaggle", "turnover": "1", "rows": 1}) + "\n")
+        good = prop.sha256_file(p)
+        idx, digests = prop.verified_fs_index([p], [good])
+        self.assertIn(("AAA", "2024-01-02"), idx)
+        self.assertEqual(digests[str(p)], good)
+        with self.assertRaisesRegex(ValueError, "mismatch"):
+            prop.verified_fs_index([p], ["0" * 64])
+        with self.assertRaisesRegex(ValueError, "count"):
+            prop.verified_fs_index([p], [])
+        with self.assertRaisesRegex(ValueError, "count"):
+            prop.verified_fs_index([p], [good, good])
 
 
 class ClassifyTests(unittest.TestCase):
@@ -215,6 +259,21 @@ class ClassifyTests(unittest.TestCase):
                             side, {}, fsidx)
         self.assertEqual(rec["turnover_status"], "FLOORSHEET_CONFLICT")
 
+    def test_floorsheet_detail_kept_for_corroborated_rows(self):
+        key = ("AAA", "1", "2024-01-02")
+        side = {key: prop.dec("100")}
+        fsidx = {("AAA", "2024-01-02"):
+                 self._fs(kaggle="200", hf="100")}
+        rec = prop.classify(key, "SOURCE_TURNOVER_PRESENT_NOT_CARRIED",
+                            side, {}, fsidx)
+        self.assertEqual(rec["turnover_status"], "CORROBORATED_FLOORSHEET")
+        self.assertEqual(rec["floorsheet_detail"], "hf=100;kaggle=200")
+        corr = {key: prop.dec("100")}
+        rec2 = prop.classify(key, "SOURCE_TURNOVER_PRESENT_NOT_CARRIED",
+                             side, corr, fsidx)
+        self.assertEqual(rec2["turnover_status"], "CORROBORATED_OFFICIAL")
+        self.assertEqual(rec2["floorsheet_detail"], "hf=100;kaggle=200")
+
     def test_single_source_default(self):
         key = ("AAA", "1", "2024-01-02")
         side = {key: prop.dec("100")}
@@ -245,6 +304,50 @@ class OverlayIntegrityTests(unittest.TestCase):
         self.assertEqual(len(out), 2)
         self.assertFalse(orphans)
         self.assertEqual(counts["SINGLE_SOURCE"], 1)
+
+
+class FloorsheetIndexInvalidAmountTests(unittest.TestCase):
+    def test_invalid_amount_withholds_aggregate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fs_dir = root / "staging" / "nepse_historical_floorsheet" / "2024"
+            fs_dir.mkdir(parents=True)
+            (fs_dir / "2024_01_02_floorsheet.csv").write_text(
+                "Symbol,Amount\nAAA,100\nAAA,NaN\nBBB,50\n")
+            _write_csv(root / "sidecar.csv",
+                       ["symbol", "security_id", "trade_date", "turnover"],
+                       [{"symbol": "AAA", "security_id": "1",
+                         "trade_date": "2024-01-02", "turnover": "999"},
+                        {"symbol": "BBB", "security_id": "2",
+                         "trade_date": "2024-01-02", "turnover": "999"}])
+            _write_csv(root / "ledger.csv",
+                       ["symbol", "security_id", "trade_date",
+                        "turnover_evidence"],
+                       [{"symbol": "AAA", "security_id": "1",
+                         "trade_date": "2024-01-02",
+                         "turnover_evidence": "SOURCE_TURNOVER_MISSING"},
+                        {"symbol": "BBB", "security_id": "2",
+                         "trade_date": "2024-01-02",
+                         "turnover_evidence": "SOURCE_TURNOVER_MISSING"}])
+            out = root / "index.jsonl"
+            argv = ["fsi", "--staging", str(root / "staging"),
+                    "--sidecar", str(root / "sidecar.csv"),
+                    "--ledger", str(root / "ledger.csv"),
+                    "--source", "kaggle", "--out", str(out)]
+            with patch.object(sys, "argv", argv):
+                self.assertEqual(fsi.main(), 0)
+            rows = [json.loads(line) for line in out.read_text().splitlines()]
+            by_sym = {r["symbol"]: r for r in rows}
+            self.assertNotIn("AAA", by_sym)
+            self.assertEqual(by_sym["BBB"]["turnover"], "50")
+
+    def test_chukul_json_fraction_precision(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "d.json"
+            path.write_text('[{"symbol":"AAA","amount":123456789.123456789}]')
+            rows = list(fsi.iter_chukul(path))
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(str(rows[0][1]), "123456789.123456789")
 
 
 if __name__ == "__main__":

@@ -82,6 +82,8 @@ Handoff items for `agent8/l4-canonical-release-integration`:
 
 ## Reproduction
 
+Prerequisite: restore the hash-bound generation `releases/generations/rel-2026-12-05a` and its authorized source bytes before verification — `verify_turnover_sidecar.py` reads each record's `provenance_ref -> canonical/*.csv` mapping from that directory, and the committed certification CSVs do not contain it.
+
 ```
 python3 tools/verify_turnover_sidecar.py --stamp 2026-12-05a \
     --gen releases/generations/rel-2026-12-05a
@@ -94,8 +96,10 @@ python3 tools/a3_turnover_floorsheet_index.py --staging <staging> \
     --ledger evidence/canonical_record_certification_2026-12-05a.csv \
     --source {kaggle|hf|chukul} --out evidence/a3_p0_turnover/floorsheet_index_<src>.jsonl
 python3 tools/a3_turnover_propagation.py --ledger ... --sidecar ... \
-    --corroboration ... --fs-index <3 jsonl> --out ... --summary ...
+    --corroboration ... --fs-index <3 jsonl> \
+    --fs-index-sha256 <kaggle digest> --fs-index-sha256 <hf digest> \
+    --fs-index-sha256 <chukul digest> --out ... --summary ...
 python3 -m unittest test_a3_turnover_certification   # 22 tests
 ```
 
-Index JSONLs (38MB) are regenerable from `data/staging` via the tool; sha256 manifest above. `admitted_records=0`, production AI DISABLED, $0 expenditure.
+Index JSONLs (38MB) are regenerable from `data/staging` via the tool; sha256 manifest above. Each `--fs-index` file must be paired with its declared `--fs-index-sha256` digest (same order); the overlay summary records the verified per-file digests. `admitted_records=0`, production AI DISABLED, $0 expenditure.

@@ -123,8 +123,11 @@ def load_corroboration(path: Path):
             if k in out:
                 raise ValueError(f"duplicate_corroboration_key:{k}")
             v = dec(r.get("official_turnover"))
-            if v is None:
+            a = dec(r.get("agent8_source_turnover"))
+            if v is None or a is None:
                 raise ValueError(f"non_decimal_corroboration:{k}")
+            if a != v:
+                raise ValueError(f"corroboration_amounts_not_equal:{k}")
             out[k] = v
     return out
 
@@ -152,6 +155,26 @@ def load_fs_index(paths):
                     raise ValueError(f"duplicate_floorsheet_key:{k}:{src}")
                 slot[src] = (v, int(r.get("rows", 0)))
     return idx
+
+
+def verified_fs_index(paths, expected_sha256):
+    """Verify each index file against its declared digest, then load.
+
+    Returns (index, {path: sha256}). Any count mismatch or digest
+    mismatch fails closed before any index value is used.
+    """
+    paths = [Path(p) for p in paths]
+    if len(expected_sha256) != len(paths):
+        raise ValueError(
+            "fs-index digest count must equal index file count "
+            f"({len(expected_sha256)} vs {len(paths)})")
+    digests = {}
+    for p, expected in zip(paths, expected_sha256):
+        actual = sha256_file(p)
+        if actual.lower() != str(expected).strip().lower():
+            raise ValueError(f"fs_index_sha256_mismatch:{p}")
+        digests[str(p)] = actual
+    return load_fs_index(paths), digests
 
 
 def fs_verdicts(sidecar_val: Decimal, fs_slot: dict):
@@ -198,12 +221,12 @@ def classify(key, ledger_te, sidecar, corr, fsidx):
         "floorsheet_detail": "",
         "turnover_status": "",
     }
+    if fs_slot:
+        rec["floorsheet_sources"] = ";".join(sorted(fs_slot))
+        rec["floorsheet_detail"] = ";".join(
+            f"{s}={dec_str(fs_slot[s][0])}" for s in sorted(fs_slot))
     if ledger_te == "SOURCE_TURNOVER_MISSING":
         rec["turnover_status"] = "MISSING"
-        if fs_slot:
-            rec["floorsheet_sources"] = ";".join(sorted(fs_slot))
-            rec["floorsheet_detail"] = ";".join(
-                f"{s}={dec_str(fs_slot[s][0])}" for s in sorted(fs_slot))
         cand = fs_candidate(fs_slot)
         if cand is not None:
             rec["floorsheet_candidate"] = cand
@@ -225,7 +248,6 @@ def classify(key, ledger_te, sidecar, corr, fsidx):
         rec["turnover_status"] = "CORROBORATION_CONFLICT"
         return rec
     agree, conflict, rounding = fs_verdicts(val, fs_slot)
-    rec["floorsheet_sources"] = ";".join(sorted(fs_slot))
     if rounding and not agree and not conflict:
         rec["turnover_status"] = "ROUNDING_VARIANCE"
     elif conflict and not agree:
@@ -261,6 +283,9 @@ def main() -> int:
     ap.add_argument("--sidecar", required=True)
     ap.add_argument("--corroboration", default=None)
     ap.add_argument("--fs-index", action="append", default=[])
+    ap.add_argument("--fs-index-sha256", action="append", default=[],
+                    help="Declared SHA-256 per --fs-index file, same order; "
+                         "required whenever --fs-index is used")
     ap.add_argument("--out", required=True)
     ap.add_argument("--summary", default=None)
     args = ap.parse_args()
@@ -271,7 +296,12 @@ def main() -> int:
     ledger_rows = load_ledger(Path(args.ledger))
     corr = load_corroboration(Path(args.corroboration)) \
         if args.corroboration else {}
-    fsidx = load_fs_index(args.fs_index) if args.fs_index else {}
+    fs_digests = {}
+    if args.fs_index:
+        fsidx, fs_digests = verified_fs_index(
+            args.fs_index, args.fs_index_sha256)
+    else:
+        fsidx = {}
 
     overlay, counts, orphans = build_overlay(
         ledger_rows, sidecar, corr, fsidx, side_sha)
@@ -289,6 +319,7 @@ def main() -> int:
         "sidecar_sha256": side_sha,
         "corroboration_rows": len(corr),
         "floorsheet_index_keys": len(fsidx),
+        "floorsheet_index_sha256": fs_digests,
         "status_counts": counts,
         "sidecar_orphans_not_in_ledger": len(orphans),
         "admitted_records": 0,

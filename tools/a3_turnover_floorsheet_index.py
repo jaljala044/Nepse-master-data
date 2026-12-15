@@ -48,9 +48,9 @@ def iter_kaggle(path: Path):
               errors="replace") as f:
         for r in csv.DictReader(f):
             sym = str(r.get("Symbol") or "").strip().upper()
-            amt = _dec(r.get("Amount"))
-            if sym and amt is not None:
-                yield sym, amt
+            if not sym:
+                continue
+            yield sym, _dec(r.get("Amount")), r.get("Amount")
 
 
 def iter_hf(path: Path):
@@ -58,14 +58,14 @@ def iter_hf(path: Path):
                    errors="replace") as f:
         for r in csv.DictReader(f):
             sym = str(r.get("stock_symbol") or "").strip().upper()
-            amt = _dec(r.get("amount"))
-            if sym and amt is not None:
-                yield sym, amt
+            if not sym:
+                continue
+            yield sym, _dec(r.get("amount")), r.get("amount")
 
 
 def iter_chukul(path: Path):
     try:
-        doc = json.loads(path.read_text())
+        doc = json.loads(path.read_text(), parse_float=Decimal)
     except Exception:
         return
     if not isinstance(doc, list):
@@ -74,9 +74,9 @@ def iter_chukul(path: Path):
         if not isinstance(it, dict):
             continue
         sym = str(it.get("symbol") or "").strip().upper()
-        amt = _dec(it.get("amount"))
-        if sym and amt is not None:
-            yield sym, amt
+        if not sym:
+            continue
+        yield sym, _dec(it.get("amount")), it.get("amount")
 
 
 SOURCES = {
@@ -126,7 +126,7 @@ def main() -> int:
     root = staging / subdir
 
     out = open(args.out, "w", encoding="utf-8")
-    written = files_seen = files_hit = rows_seen = 0
+    written = files_seen = files_hit = rows_seen = withheld_total = 0
     for iso in sorted(dates_symbols):
         y, m, d = (int(p) for p in iso.split("-"))
         rel = pattern.format(y=y, m=m, d=d, iso=iso)
@@ -143,30 +143,48 @@ def main() -> int:
         files_seen += 1
         wanted = dates_symbols[iso]
         sums = defaultdict(lambda: [Decimal(0), 0])
+        tainted = {}
         try:
-            for sym, amt in iterator(path):
+            for sym, amt, raw in iterator(path):
                 rows_seen += 1
-                if sym in wanted:
-                    slot = sums[sym]
-                    slot[0] += amt
-                    slot[1] += 1
+                if sym not in wanted:
+                    continue
+                if amt is None:
+                    tainted.setdefault(sym, raw)
+                    continue
+                slot = sums[sym]
+                slot[0] += amt
+                slot[1] += 1
         except Exception as exc:
             print(f"WARN unreadable {path}: {exc}", file=sys.stderr)
             continue
         files_hit += 1
+        withheld = 0
         for sym, (total, n) in sums.items():
+            if sym in tainted:
+                withheld += 1
+                continue
             out.write(json.dumps({
                 "symbol": sym, "trade_date": iso,
                 "source": args.source,
                 "turnover": format(total.normalize(), "f"),
                 "rows": n}) + "\n")
             written += 1
+        if tainted:
+            samples = "; ".join(
+                f"{s}={v!r}" for s, v in list(tainted.items())[:5])
+            print(f"WARN invalid transaction amounts in {path}: "
+                  f"{len(tainted)} symbol(s) affected, "
+                  f"{withheld} aggregate(s) suppressed; "
+                  f"samples: {samples}", file=sys.stderr)
+        withheld_total += withheld
     out.close()
     print(json.dumps({
         "source": args.source, "needed_dates": len(dates_symbols),
         "files_seen": files_seen, "files_with_rows": files_hit,
         "floorsheet_rows_seen": rows_seen,
-        "index_rows_written": written}))
+        "index_rows_written": written,
+        "index_rows_withheld_invalid_amount": withheld_total}))
     return 0
 
 
