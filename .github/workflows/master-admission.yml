@@ -21,6 +21,46 @@ jobs:
           ref: d1872f44ce27cd59aab06208ed36cc98404882fe
           path: .hga-producer
           persist-credentials: false
+          sparse-checkout: |
+            evidence/a3_p0_turnover/turnover_evidence_overlay_2026-12-05a.csv
+          sparse-checkout-cone-mode: false
+      - name: Checkout pinned canonical ledger and turnover sidecar
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: 49b9e8bf41611386372569fa4f5df5d51050f506
+          path: .hga-canonical
+          persist-credentials: false
+          sparse-checkout: |
+            evidence/canonical_record_certification_2026-12-05a.csv
+            evidence/canonical_record_turnover_2026-12-05a.csv
+          sparse-checkout-cone-mode: false
+      - name: Checkout pinned P0-CA blocker mapping
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: 60dd691b96fbac2fd9de5c7cb486e621977067b5
+          path: .hga-ca
+          persist-credentials: false
+          sparse-checkout: |
+            evidence/p0ca_ledger_ca_mapping_2026-12-06.csv
+          sparse-checkout-cone-mode: false
+      - name: Checkout pinned P275 official CA reconciliation
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: e9938f9a7d8de1edc79fcadd891466ac9aedc7a3
+          path: .hga-p275-ca
+          persist-credentials: false
+          sparse-checkout: |
+            evidence/p275_ca_official_news_reconciliation_2026-12-01.csv
+          sparse-checkout-cone-mode: false
+      - name: Checkout pinned owner corrections
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: 121bc020f00be6e88a3bf2e85f1a7f3788219349
+          path: .hga-owner
+          persist-credentials: false
+          sparse-checkout: |
+            evidence/owner_turnover_20261211_v2/final_9_owner_corrections.csv
+          sparse-checkout-cone-mode: false
       - name: Verify physical producer evidence
         shell: bash
         run: |
@@ -34,3 +74,42 @@ jobs:
           echo "HGA_TURNOVER_WORKTREE=$GITHUB_WORKSPACE/.hga-producer" >> "$GITHUB_ENV"
       - run: python -m unittest discover -p 'test_*.py'
       - run: python -m py_compile *.py tools/*.py
+      - name: Run full read-only historical eligibility diagnostic
+        shell: bash
+        run: |
+          set -euo pipefail
+          ledger=.hga-canonical/evidence/canonical_record_certification_2026-12-05a.csv
+          turnover=.hga-canonical/evidence/canonical_record_turnover_2026-12-05a.csv
+          overlay=.hga-producer/evidence/a3_p0_turnover/turnover_evidence_overlay_2026-12-05a.csv
+          blockers=.hga-ca/evidence/p0ca_ledger_ca_mapping_2026-12-06.csv
+          ca_evidence=.hga-p275-ca/evidence/p275_ca_official_news_reconciliation_2026-12-01.csv
+          blockers_sha256="$(sha256sum "$blockers" | awk '{print $1}')"
+          ca_evidence_sha256="$(sha256sum "$ca_evidence" | awk '{print $1}')"
+          owner_evidence=.hga-owner/evidence/owner_turnover_20261211_v2/final_9_owner_corrections.csv
+          owner_sha256="$(sha256sum "$owner_evidence" | awk '{print $1}')"
+          mkdir -p /tmp/historical-eligibility
+          python tools/historical_gap_audit/eligibility_diagnostic.py \
+            --ledger "$ledger" \
+            --ledger-sha256 cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31 \
+            --turnover "$turnover" \
+            --turnover-sha256 ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1 \
+            --overlay "$overlay" \
+            --overlay-sha256 4c5e84ecf74d097a578f6a1bd2c54c66a1f5eb6e39b7324db486395202809b9a \
+            --blockers "$blockers" \
+            --blockers-sha256 "$blockers_sha256" \
+            --ca-evidence "$ca_evidence" \
+            --ca-evidence-sha256 "$ca_evidence_sha256" \
+            --owner-evidence "$owner_evidence" \
+            --owner-evidence-sha256 "$owner_sha256" \
+            --output /tmp/historical-eligibility/record_level_diagnostic.csv \
+            --summary /tmp/historical-eligibility/summary.json
+          cat /tmp/historical-eligibility/summary.json | tee -a "$GITHUB_STEP_SUMMARY"
+          sha256sum /tmp/historical-eligibility/record_level_diagnostic.csv | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Upload immutable diagnostic artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: historical-eligibility-diagnostic-2026-12-07
+          path: /tmp/historical-eligibility/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 1
