@@ -1,0 +1,41 @@
+{
+  "head": "0ea19bcc8935fd2cfb2d239a7c07251aec1f76ce",
+  "input_commit": "49b9e8bf41611386372569fa4f5df5d51050f506",
+  "workflow": 47740010963,
+  "job": 146368808157,
+  "master_admission_workflow": 47740010898,
+  "conclusion": "success",
+  "tests_passed": 10,
+  "deterministic_builds": 2,
+  "original_integrity": "PASS",
+  "artifact_publication": "NOT_YET_PUBLISHED",
+  "manifest": {
+    "admitted_records": 0,
+    "affected_rows": 4490,
+    "ai_buy": "DISABLED",
+    "defect_occurrences": 4545,
+    "extension_rows": 159442,
+    "input_sha256": {
+      "baseline": "5b3bf96054437074de3b54dc940e7ae0d9656dad31f7f26732640830d112e689",
+      "calendar": "c30aee027fe454d96761b38e2d30f9bb230f3fca2c38ddd15f93d02cdd7fc8e7",
+      "calendar_certification": "e7a0d3f9a7a4e45d152bd7a72c3b99b2e27e5bef060e596b8f03acb88fa9ae33",
+      "calendar_summary": "0bf2b76ff8c05c2401cf16b3189067fbb5307435f508728608e58d3e74db58eb",
+      "extension": "168fd7661e35becf193eedfde895eecfd015a104129634292dcde47f5f5f7fa8",
+      "identity_acceptance": "be24fbcb5f01ea86b190434f00229d7eb5de0b0e1c5ee30e3092b34088f5d9eb",
+      "master": "b494ce2795bec026a3922b0d4099c6ccb7b786be8ea7c82d4fe439efaa329daa",
+      "original": "cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31",
+      "provenance": "70080b51de3ed6a0e5a3d72d309f94b1691499bbcfb036d67849e4c4f41e3355"
+    },
+    "original_rows": 211311,
+    "output_sha256": {
+      "calendar_validation_register.csv": "00c9b9ae1590fecb1be08eacd84260cb70b81fd67416748fc7b39f0c5f7bb7dd",
+      "canonical_overlap_register.csv": "36d04bc6314afa8ee31b2c3d6aa8e67add59f20597cfc9594048b6a6a89cb9e2",
+      "exception_classification_crosswalk.csv": "b82aacdfbd1f60850896c2bc412ef638bec8a5b1cb728ade6539fb203634012d",
+      "extension_certification_ledger.csv": "9f76a7db872e30401c8e978cb6d3d17f54e338b33ae7a377536ea42082b65b6d",
+      "extension_exception_register.csv": "b1f4db703d3492adedb9332aed044f1ad9bd57e2c7bbdef07e9e50179913af84",
+      "original_source_authentication_register.csv": "da18f9d841249101a1d83f939b6249b84a6f820e7a7874db5b3f555fbcc2490e",
+      "security_identity_reconciliation.csv": "f6aa24dae8e72c1b8651b3fd830808c4fd2edef4d6fc7d41c744f541f8895879"
+    },
+    "production": "HOLD"
+  }
+}
