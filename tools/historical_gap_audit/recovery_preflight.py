@@ -34,7 +34,7 @@ def inspect(root):
                 raise ValueError("not a regular file within recovery root")
             data = path.read_bytes()
             result.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
-            if path.suffix == ".csv":
+            if Path(relative).suffix == ".csv":
                 reader = csv.reader(io.StringIO(data.decode("utf-8-sig"), newline=""), strict=True)
                 header = next(reader, [])
                 if not header or any(not h.strip() for h in header) or len(set(header)) != len(header):

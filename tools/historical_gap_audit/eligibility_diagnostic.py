@@ -359,12 +359,12 @@ def diagnose(ledger: list[dict[str, str]], turnover: list[dict[str, str]],
             else:
                 turnover_recovery_cohort = "CANONICAL_TURNOVER_CORROBORATED"
         elif turnover_status == "MISSING":
-            if candidate_value is not None and candidate_value > 0 and len(sources.split(";")) >= 2:
-                reasons.add("TURNOVER:MULTI_SOURCE_CANDIDATE_NOT_IMPORTED")
-                turnover_recovery_cohort = "MULTI_SOURCE_EXACT_CANDIDATE_NOT_IMPORTED"
-            elif len(distinct_detail_values) > 1:
+            if len(distinct_detail_values) > 1:
                 reasons.add("TURNOVER:MULTI_SOURCE_CONFLICT")
                 turnover_recovery_cohort = "MULTI_SOURCE_CONFLICT_REVIEW"
+            elif candidate_value is not None and candidate_value > 0 and len(sources.split(";")) >= 2:
+                reasons.add("TURNOVER:MULTI_SOURCE_CANDIDATE_NOT_IMPORTED")
+                turnover_recovery_cohort = "MULTI_SOURCE_EXACT_CANDIDATE_NOT_IMPORTED"
             elif sources:
                 reasons.add("TURNOVER:SINGLE_SOURCE_ONLY")
                 turnover_recovery_cohort = "SINGLE_SOURCE_ONLY"
@@ -626,7 +626,7 @@ def main() -> int:
     ]
     summary["ca_event_reconciliation_csv"] = ca_report.name
     summary["input_sha256"] = input_sha256
-    summary["input_provenance"] = SOURCE_PINS
+    summary["input_provenance"] = {name: pin for name, pin in SOURCE_PINS.items() if name in paths}
 
     temporary = []
     try:

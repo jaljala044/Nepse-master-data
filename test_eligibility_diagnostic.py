@@ -165,6 +165,15 @@ class EligibilityDiagnosticTests(unittest.TestCase):
         self.assertEqual(rows[0]["turnover_recovery_cohort"], "MULTI_SOURCE_EXACT_CANDIDATE_NOT_IMPORTED")
         self.assertIn("TURNOVER:MULTI_SOURCE_CANDIDATE_NOT_IMPORTED", rows[0]["blockers"])
 
+    def test_missing_conflicting_sources_beat_candidate_cohort(self):
+        overlay = [{"symbol": "AAA", "security_id": "1", "trade_date": "2025-01-02",
+                    "turnover_status": "MISSING", "floorsheet_sources": "chukul;hf",
+                    "floorsheet_candidate": "100", "floorsheet_detail": "chukul=100;hf=101",
+                    "sidecar_sha256": "abc"}]
+        rows, _ = diagnose(ledger(), [], overlay, gates())
+        self.assertEqual(rows[0]["turnover_recovery_cohort"], "MULTI_SOURCE_CONFLICT_REVIEW")
+        self.assertIn("TURNOVER:MULTI_SOURCE_CONFLICT", rows[0]["blockers"])
+
     def test_missing_conflicting_sources_are_separated(self):
         overlay = [{"symbol": "AAA", "security_id": "1", "trade_date": "2025-01-02",
                     "turnover_status": "MISSING", "floorsheet_sources": "chukul;hf",

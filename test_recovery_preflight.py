@@ -31,3 +31,12 @@ class RecoveryPreflightTests(unittest.TestCase):
             (root/"a.csv").symlink_to(target)
             with patch.object(preflight,"INPUTS",("a.csv",)):
                 self.assertFalse(preflight.inspect(root)["complete"])
+    def test_parser_selected_by_listed_name_not_target_suffix(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            (root/"payload.csv").write_bytes(b"symbol\nAAA\n")
+            (root/"a.json").symlink_to(root/"payload.csv")
+            with patch.object(preflight,"INPUTS",("a.json",)):
+                report=preflight.inspect(root)
+            self.assertEqual(report["files"][0]["status"],"BLOCKED_INPUT")
+            self.assertFalse(report["complete"])
