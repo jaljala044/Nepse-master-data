@@ -61,7 +61,7 @@ class P301CompleteLedgerTests(unittest.TestCase):
     def test_tested_missing_overlap_fails_closed(self):
         bad=self.missing+[{"date":"2015-01-01","classification":"MISSING_RECON_OUTPUT",
                            "sources_found":"1","source_paths":"duplicate.csv"}]
-        with self.assertRaisesRegex(ValueError,"invalid or duplicate missing-ledger date"):
+        with self.assertRaisesRegex(ValueError,"date appears as both tested and missing"):
             self.build(missing_rows=bad)
 
     def test_wrong_missing_classification_fails_closed(self):
