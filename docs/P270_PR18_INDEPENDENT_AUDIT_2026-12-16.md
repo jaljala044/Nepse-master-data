@@ -38,7 +38,7 @@ For each of the seven FS_DATE_MISSING dates, the ledger contains six floorsheet-
 4. **Floorsheet cross-check qualification:** the original OHLCV recovery decision used symbol sets from any floorsheet candidate. The audited scanner uses only floorsheet candidates whose row count is fully arithmetic-checked and whose arithmetic and contract-ID duplicate checks pass. Missing required metrics produce `PARTIAL`, not `RECOVERED`.
 5. **Missing schema:** a CSV without a date column or a candidate with no contract-ID field can no longer be treated as a fully validated recovery.
 
-Seven additional regression tests were added to the original 17, covering alternate date tokens, ambiguous date parsing, numeric parse failures, full OHLC geometry, and validated floorsheet cross-check requirements.
+Eight additional regression tests were added to the original 17, covering alternate date tokens, ambiguous date parsing, numeric parse failures, full OHLC geometry, and validated floorsheet cross-check requirements.
 
 ## 4. Remaining hard blocker
 
