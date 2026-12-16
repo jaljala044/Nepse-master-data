@@ -47,3 +47,9 @@ The original scan's private staging roots (including `/Users/mac/Desktop/Nepse E
 Required before final acceptance: run the audited scanner on the original authorized staging roots, regenerate the candidate CSV/JSON/report, compare all 13 date dispositions against the current P269/P321 evidence, and capture exact-head hosted CI. Until then this is `AUDIT_PATCHED_RESCAN_REQUIRED`, not a claim of full acceptance.
 
 `admitted_records=0`; `production_activation=false`.
+
+## 5. Severity and finding ledger
+
+The machine-readable finding ledger is `evidence/p270_pr18_audit_findings_2026-12-16.csv` and the structured summary is `evidence/p270_pr18_audit_findings_2026-12-16.json`. Findings F01–F07 are corrected in PR #123. F08–F09 remain blockers tracked in follow-up issue #127; F10 records that CodeRabbit review was skipped on the non-default base.
+
+**Exact-head validation:** PR #123 head `e91475899384074cbfb6b64b6126d89f2539aa8f`, Master admission checks run #641, 615 tests passed and `py_compile` passed. This validates the audited code, not the unavailable private archive rescan.
