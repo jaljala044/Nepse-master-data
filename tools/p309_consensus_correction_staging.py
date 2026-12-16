@@ -177,8 +177,8 @@ def verify_field(row306, audit_row, ctrl_row, ident_row):
     checks["order_independent"] = field not in ORDER_DEPENDENT
 
     vals = parse_detail(row306["detail"])
-    checks["three_sources_present"] = len(
-        {k for k, v in vals.items() if v is not None}) >= 2
+    checks["three_sources_present"] = all(
+        vals.get(source) is not None for source in ("recon", "control", "srijan"))
     # proposed value must equal a two-source agreement across distinct
     # lineages, and original must equal the recon value
     prop = dec(row306["proposed_consensus_value"])
@@ -410,6 +410,9 @@ def run():
             "proposed": status_counts.get("PROPOSED_PENDING_REVIEW", 0),
             "blocked": sum(v for k, v in status_counts.items()
                            if k.startswith("BLOCKED")),
+            "fields_verified_from_pinned_sources": 0,
+            "request_payloads_reproducible": len(req_rows),
+            "source_lineages_independently_established": 0,
             "approved": 0, "admitted": 0,
             "by_status": dict(status_counts),
             "requests_pending": 0,
@@ -474,12 +477,17 @@ def validate_blocked_payload(request, payload):
         problems.append("invalid record status")
     if payload["chronology_status"] != "ORDER_INDEPENDENT_FIELDS_ONLY":
         problems.append("invalid chronology status")
+    if payload["ca_readiness"] != "NOT_READY":
+        problems.append("invalid CA readiness")
+    expected_request_id = f"P309-AR-{payload['gap_id'].split('-', 2)[-1]}"
+    if request.get("request_id") != expected_request_id:
+        problems.append("request ID mismatch")
     fields = payload["fields"]
     if not isinstance(fields, dict) or set(fields) != {"open", "high", "low", "close", "volume", "turnover"}:
         return problems + ["invalid field coverage"]
     if set(request["blocked_fields"].split("|")) != set(fields):
         problems.append("blocked field coverage mismatch")
-    for value in fields.values():
+    for field, value in fields.items():
         if not isinstance(value, dict) or set(value) != {"proposed_value", "status", "basis", "ca_flag"}:
             problems.append("invalid blocked field schema")
             continue
@@ -487,6 +495,10 @@ def validate_blocked_payload(request, payload):
             problems.append("actionable value in blocked payload")
         if value["status"] not in FIELD_STATUSES or not value["status"].startswith("BLOCKED"):
             problems.append("invalid blocked field status")
+        expected_ca_flag = ("RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+                            if field in PRICE_FIELDS else "NOT_APPLICABLE")
+        if value["ca_flag"] != expected_ca_flag:
+            problems.append("invalid CA flag")
     return problems
 
 
