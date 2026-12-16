@@ -219,6 +219,16 @@ class TestDecide(unittest.TestCase):
         self.assertEqual(dec, "PARTIAL")
         self.assertIn("no fully validated floorsheet", reason)
 
+    def test_floorsheet_crosscheck_requires_symbols_and_valid_geometry(self):
+        d = "2015-02-18"
+        cands = [
+            self._cand(d, "ohlcv", 100, {"ADBL"}),
+            self._cand(d, "floorsheet", 10, (), ohlc_geometry_bad=1),
+        ]
+        dec, reason = m._decide(d, cands)
+        self.assertEqual(dec, "PARTIAL")
+        self.assertIn("no fully validated floorsheet", reason)
+
     def test_floorsheet_requires_arithmetic_and_contract_id_validation(self):
         d = "2015-06-01"
         cands = [self._cand(d, "floorsheet", 10, {"ADBL"}, arith_checked=0)]
