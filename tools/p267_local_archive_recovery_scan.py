@@ -298,7 +298,7 @@ def _parse_csv_rows(path: Path, want: str):
                             arith_bad += 1
     except (OSError, csv.Error):
         return -1, -1, set(), -1, -1, -1, -1
-    if rows == 0 and unresolved_dates:
+    if unresolved_dates:
         return -1, -1, set(), -1, -1, -1, -1
     return rows, total, syms, ohlc_bad, arith_bad, arith_checked, dups
 
@@ -330,7 +330,7 @@ def _parse_json_rows(path: Path, want: str):
                 unresolved_dates += 1
             elif dv == want:
                 rows_out.append(r)
-        if not rows_out and unresolved_dates:
+        if unresolved_dates:
             return -1, set()
         syms = {r[si] for r in rows_out if si is not None
                 and si < len(r)} if rows_out else set()
