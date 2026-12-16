@@ -1,0 +1,30 @@
+{
+  "artifact": "P301_COMPLETE_EXPECTED_SESSION_DISPOSITION",
+  "source_commit_sha": "64df8c6f5dc46e1542509661175e93cbd574ea3e",
+  "pinned_input_git_blob_sha1": {
+    "p296_chronology_ohlcv_summary_json": "40f9370ccc4d00e0cb9a575cde8bb20580eb2149",
+    "p297_pit_gate_v2_json": "1f3c15ae234fe966a4fd6d457d07bc7858596a6d",
+    "p301_missing_sessions_ledger_csv": "ed15920f88701468b1ebb8bbc0f33670e78258bb",
+    "p301_session_reconciliation_json": "23d3a35bea26641c59b6e2ffc705638e715af5f9",
+    "p306_chronology_classification_csv": "c4969deedcac908447f16160cab49221edc99ea7"
+  },
+  "counts": {
+    "expected_sessions": 3576,
+    "tested_expected_sessions": 2635,
+    "missing_reconstruction_sessions": 941,
+    "extra_reconciliation_dates": 9,
+    "unique_expected_dates": 3576,
+    "duplicate_expected_dates": 0,
+    "overlap_with_extra_dates": 0
+  },
+  "set_equation": "2635 tested expected dates + 941 missing reconstruction dates = 3576 expected sessions; 9 extra dates are separate",
+  "set_basis": "Expected dates are reconciled from P296 output dates minus P297 extras, unioned with the P301 missing ledger. This is denominator reconciliation, not independent calendar recertification.",
+  "constraints": [
+    "missing output is not interpreted as zero trades or a closed session",
+    "P306 chronology classes are preserved without promotion",
+    "nine extras are separate from the expected-session denominator",
+    "no OHLCV values are changed, admitted, or promoted"
+  ],
+  "admitted_records": 0,
+  "production_activation": false
+}
