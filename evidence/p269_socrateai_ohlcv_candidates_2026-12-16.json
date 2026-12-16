@@ -1,0 +1,23 @@
+{
+  "artifact": "P269_SOCRATEAI_OHLCV_ONLY_CANDIDATES",
+  "source_commit_sha": "30de6352e254d19c7fd5758225c625ed4999dbbb",
+  "source_repository": "socrateai-official/nepse-open-data",
+  "retrieval_date_utc": "2026-12-16",
+  "candidate_files": 5,
+  "p267_fs_date_missing_candidates": 4,
+  "additional_out_of_scope_date_candidates": 1,
+  "total_data_rows": 362,
+  "all_hashes_match_prior_local_logs": true,
+  "all_symbols_unique": true,
+  "all_dates_match": true,
+  "all_ohlc_geometry_valid": true,
+  "floorsheet_rows_recovered": 0,
+  "admitted_records": 0,
+  "production_activation": false,
+  "limitations": [
+    "These files are OHLCV-only candidates, not transaction floorsheets.",
+    "Four files overlap the P267 FS_DATE_MISSING list; 2016-09-04 is outside the P267 13-date set.",
+    "This does not resolve missing floorsheet transaction rows or certify canonical OHLCV.",
+    "The original P269 search report lists 17 ZIP central directories while its documentation claims 18; reconcile separately."
+  ]
+}
