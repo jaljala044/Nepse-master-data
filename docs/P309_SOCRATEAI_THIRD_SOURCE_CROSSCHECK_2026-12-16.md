@@ -1,6 +1,6 @@
 # P309 SocrateAI third-source cross-check
 
-Pinned five? No: **nine** daily unadjusted OHLCV files from SocrateAI source commit `30de6352e254d19c7fd5758225c625ed4999dbbb` were checked against the 14 P307 audit-pass gap IDs (16 P306 field candidates).
+Pinned **nine** daily unadjusted OHLCV files from SocrateAI source commit `30de6352e254d19c7fd5758225c625ed4999dbbb` were checked against the 14 P307 audit-pass gap IDs (16 P306 field candidates).
 
 The nine files contain 603 rows total; all symbols are unique, all dates match, and numeric/OHLC geometry checks pass. Each source file is pinned by SHA-256 and Git blob SHA-1.
 
