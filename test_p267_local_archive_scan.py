@@ -124,6 +124,15 @@ class TestParseCsv(unittest.TestCase):
             rows = m._parse_csv_rows(p, "2016-04-05")
             self.assertEqual(rows[0], -1)
 
+    def test_mixed_valid_and_ambiguous_dates_fail_closed(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "2016-04-05.csv"
+            p.write_text("date,symbol,open,high,low,close\n"
+                         "2016-04-05,ADBL,100,110,90,105\n"
+                         "05/04/2016,GBIME,50,60,40,55\n")
+            rows = m._parse_csv_rows(p, "2016-04-05")
+            self.assertEqual(rows[0], -1)
+
     def test_invalid_numeric_arithmetic_is_bad(self):
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "t.csv"
