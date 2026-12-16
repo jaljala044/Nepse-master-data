@@ -2,6 +2,9 @@
 
 Generated: 2026-12-01T18:11:46+00:00
 
+
+> **P270 audit caveat (2026-12-16):** The original scanner version used for this report searched only `YYYY-MM-DD`, `YYYY_MM_DD`, and `YYYYMMDD` in filenames, plus `YYYY/MM/DD` in file content. The earlier sentence claiming additional `DD-MM-YYYY`, `DD/MM/YYYY`, `MM-DD-YYYY`, and `YYYY.MM.DD` forms overstated the executed scan. The audited scanner branch now supports those tokens and fails closed on ambiguous locale-formatted row dates, but the private staging roots were not mounted and the 45,046-file scan has **not** been rerun. Treat this report and its 5,762-row ledger as the original bounded scan output only; see `docs/P270_PR18_INDEPENDENT_AUDIT_2026-12-16.md` for findings and the required rescan.
+
 ## Scan scope
 
 - staging roots: `/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging`, `/private/tmp/nepse-p131-pr/data/staging`, `/Users/mac/Desktop/nepse-master-data/data/staging`
