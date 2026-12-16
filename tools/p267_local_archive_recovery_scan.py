@@ -461,7 +461,9 @@ def _decide(date: str, cands: list[dict]) -> tuple[str, str]:
         valid_fs = [c for c in fs_candidates
                     if c.get("arith_checked") == c.get("rows_for_date")
                     and c.get("arith_bad") == 0
-                    and c.get("dup_contract_ids") == 0]
+                    and c.get("dup_contract_ids") == 0
+                    and c.get("ohlc_geometry_bad", -1) in (0, -1)
+                    and bool(c.get("symbols"))]
         if not valid_fs:
             return "PARTIAL", ("OHLCV candidates found but no fully "
                                 "validated floorsheet cross-check")
