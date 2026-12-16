@@ -82,7 +82,7 @@ def validate(root: Path = ROOT) -> dict:
     assert p301["expected_sessions"] == 3576
     assert p301["recon_v2_dates"] == 2644
     assert p301["missing"] == 941
-    assert p301["extra_dates"] == 9
+    assert p301["extra"] == 9
     assert p301["missing_with_source_evidence"] == 941
     assert p301["missing_no_source"] == 0
     assert pit["tested"] == 2635 and pit["extra_count"] == 9
