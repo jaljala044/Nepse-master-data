@@ -85,7 +85,7 @@
       "severity": "BLOCKER",
       "status": "OPEN_FOLLOWUP_127",
       "detail": "Private staging roots used for the 45,046-file scan are not mounted. Existing 5,762-row candidate ledger is a historical output from the pre-audit scanner and must be regenerated with the audited code.",
-      "evidence": "Owner-side authorized local staging root; follow-up issue #127"
+      "evidence": "Owner-side authorized local staging root; follow-up issue #128"
     },
     {
       "id": "F09",
@@ -93,7 +93,7 @@
       "severity": "HIGH",
       "status": "OPEN_FOLLOWUP_127",
       "detail": "Ledger hash strings and duplicate payload groups were structurally checked, but raw bytes for all 5,762 candidate files could not be re-hashed. P269 raw verification covers six floorsheet files only.",
-      "evidence": "P267 candidate ledger; P269 raw archive verification; follow-up issue #127"
+      "evidence": "P267 candidate ledger; P269 raw archive verification; follow-up issue #128"
     },
     {
       "id": "F10",
