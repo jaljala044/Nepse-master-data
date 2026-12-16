@@ -1,0 +1,108 @@
+{
+  "artifact": "P270 independent audit findings",
+  "audited_pr": 18,
+  "corrected_pr": 123,
+  "corrected_head": "e91475899384074cbfb6b64b6126d89f2539aa8f",
+  "intended_base": "dd0dadf56e6625c30e38b428ce724234d5de6e14",
+  "ci": {
+    "run": 641,
+    "head": "e91475899384074cbfb6b64b6126d89f2539aa8f",
+    "tests": 615,
+    "py_compile": "PASS"
+  },
+  "candidate_ledger": {
+    "rows": 5762,
+    "dates": 13,
+    "unique_paths": 872,
+    "unique_payloads": 358,
+    "malformed_hash_path_size_rows": 0,
+    "session_no_bars_dates": 6,
+    "validated_floorsheet_candidates_per_session_date": 6,
+    "missing_floorsheet_dates": 7,
+    "positive_transaction_rows_for_missing_dates": 0,
+    "admitted_records": 0
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "finding": "BASE_BRANCH_DIVERGENCE",
+      "severity": "HIGH",
+      "status": "RESOLVED_IN_PR123",
+      "detail": "PR #18 targets research/v301-master-admission at 04bed771; that base diverges from P266 by 10 ahead / 1 behind. PR #18 head is one commit ahead of P266. PR #123 targets P266 directly without rebasing or modifying PR #18.",
+      "evidence": "PR18 base metadata; compare P266..PR18 base/head; PR #123"
+    },
+    {
+      "id": "F02",
+      "finding": "DATE_TOKEN_COVERAGE_OVERCLAIM",
+      "severity": "HIGH",
+      "status": "FIXED_IN_PR123",
+      "detail": "Original scanner only searched YYYY-MM-DD, YYYY_MM_DD, YYYYMMDD in names and YYYY/MM/DD in content; report claimed additional formats. Expanded token support and ambiguous locale-date fail-closed behavior added.",
+      "evidence": "tools/p267_local_archive_recovery_scan.py; test_p267_local_archive_scan.py"
+    },
+    {
+      "id": "F03",
+      "finding": "OHLC_GEOMETRY_INCOMPLETE",
+      "severity": "HIGH",
+      "status": "FIXED_IN_PR123",
+      "detail": "Original geometry validation checked only high>=low and positive values. It now also enforces high>=max(open,close) and low<=min(open,close), and rejects malformed numeric OHLC.",
+      "evidence": "tools/p267_local_archive_recovery_scan.py; test_p267_local_archive_scan.py"
+    },
+    {
+      "id": "F04",
+      "finding": "ARITHMETIC_PARSE_FAILURE_IGNORED",
+      "severity": "HIGH",
+      "status": "FIXED_IN_PR123",
+      "detail": "Original parser silently skipped nonnumeric quantity/rate/amount. It now increments checked-row count before parsing and treats parse failures as arithmetic defects.",
+      "evidence": "tools/p267_local_archive_recovery_scan.py; test_p267_local_archive_scan.py"
+    },
+    {
+      "id": "F05",
+      "finding": "UNVALIDATED_FLOORSHEET_CROSSCHECK",
+      "severity": "HIGH",
+      "status": "FIXED_IN_PR123",
+      "detail": "Original OHLCV recovery used any floorsheet candidate symbols. It now requires full arithmetic row coverage, zero arithmetic defects, zero duplicate contract IDs, valid geometry where present and symbol coverage.",
+      "evidence": "tools/p267_local_archive_recovery_scan.py; test_p267_local_archive_scan.py"
+    },
+    {
+      "id": "F06",
+      "finding": "MISSING_SCHEMA_ACCEPTED",
+      "severity": "MEDIUM",
+      "status": "FIXED_IN_PR123",
+      "detail": "Missing date columns, contract IDs or required validation metrics now fail closed as PARTIAL rather than RECOVERED.",
+      "evidence": "tools/p267_local_archive_recovery_scan.py; test_p267_local_archive_scan.py"
+    },
+    {
+      "id": "F07",
+      "finding": "AMBIGUOUS_DATE_ROWS",
+      "severity": "MEDIUM",
+      "status": "FIXED_IN_PR123",
+      "detail": "Ambiguous locale date values fail closed; a file containing any unresolved date row cannot be treated as a complete validated candidate.",
+      "evidence": "tools/p267_local_archive_recovery_scan.py; test_p267_local_archive_scan.py"
+    },
+    {
+      "id": "F08",
+      "finding": "FULL_ARCHIVE_RESCAN_REQUIRED",
+      "severity": "BLOCKER",
+      "status": "OPEN_FOLLOWUP_127",
+      "detail": "Private staging roots used for the 45,046-file scan are not mounted. Existing 5,762-row candidate ledger is a historical output from the pre-audit scanner and must be regenerated with the audited code.",
+      "evidence": "Owner-side authorized local staging root; follow-up issue #127"
+    },
+    {
+      "id": "F09",
+      "finding": "RAW_CANDIDATE_SHA256_RECHECK_INCOMPLETE",
+      "severity": "HIGH",
+      "status": "OPEN_FOLLOWUP_127",
+      "detail": "Ledger hash strings and duplicate payload groups were structurally checked, but raw bytes for all 5,762 candidate files could not be re-hashed. P269 raw verification covers six floorsheet files only.",
+      "evidence": "P267 candidate ledger; P269 raw archive verification; follow-up issue #127"
+    },
+    {
+      "id": "F10",
+      "finding": "CODERABBIT_REVIEW_SKIPPED",
+      "severity": "LOW",
+      "status": "OPEN",
+      "detail": "Automatic and manual CodeRabbit review were skipped because the PR targets a non-default branch; no independent external bot review is recorded.",
+      "evidence": "PR #123 review/comments"
+    }
+  ],
+  "final_status": "AUDIT_PATCHED_WITH_LOCAL_RESCAN_AND_RAW_HASH_FOLLOWUP"
+}
