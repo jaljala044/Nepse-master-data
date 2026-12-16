@@ -22,6 +22,7 @@ import json
 import os
 import sys
 from collections import defaultdict
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -72,7 +73,10 @@ MAX_CONTENT_SCAN = 400 * 1024 * 1024
 
 def _tokens(date: str) -> list[str]:
     y, m, dd = date.split("-")
-    return [date, f"{y}_{m}_{dd}", f"{y}{m}{dd}"]
+    return [date, f"{y}_{m}_{dd}", f"{y}{m}{dd}",
+            f"{y}/{m}/{dd}", f"{dd}-{m}-{y}", f"{dd}/{m}/{y}",
+            f"{m}-{dd}-{y}", f"{y}.{m}.{dd}", f"{dd}_{m}_{y}",
+            f"{m}_{dd}_{y}"]
 
 
 ALL_TOKENS = {t: d for d in TARGETS for t in _tokens(d)}
@@ -81,7 +85,10 @@ ALL_TOKENS = {t: d for d in TARGETS for t in _tokens(d)}
 ISO_BYTES = {}
 for d in TARGETS:
     y, m, dd = d.split("-")
-    for form in (d, f"{y}_{m}_{dd}", f"{y}{m}{dd}", f"{y}/{m}/{dd}"):
+    forms = (d, f"{y}_{m}_{dd}", f"{y}{m}{dd}", f"{y}/{m}/{dd}",
+             f"{dd}-{m}-{y}", f"{dd}/{m}/{y}", f"{m}-{dd}-{y}",
+             f"{y}.{m}.{dd}", f"{dd}_{m}_{y}", f"{m}_{dd}_{y}")
+    for form in forms:
         ISO_BYTES[form.encode()] = d
 
 
@@ -196,8 +203,18 @@ def _date_col(fieldnames):
 
 
 def _norm_date(v) -> str:
+    """Normalize an unambiguous date representation; ambiguous locale dates fail closed."""
     s = str(v or "").strip()[:10]
-    return s if len(s) == 10 and s[4] == "-" and s[7] == "-" else ""
+    if len(s) == 10 and s[4] == "-" and s[7] == "-":
+        return s
+    parsed = set()
+    for fmt in ("%d-%m-%Y", "%d/%m/%Y", "%m-%d-%Y", "%m/%d/%Y",
+                "%Y.%m.%d", "%d_%m_%Y", "%m_%d_%Y"):
+        try:
+            parsed.add(datetime.strptime(s, fmt).date().isoformat())
+        except ValueError:
+            continue
+    return next(iter(parsed)) if len(parsed) == 1 else ""
 
 
 def _open_text(path: Path):
@@ -215,6 +232,7 @@ def _parse_csv_rows(path: Path, want: str):
     arith_bad, arith_checked, dup_ids)."""
     rows = total = ohlc_bad = arith_bad = arith_checked = dups = 0
     syms = set()
+    unresolved_dates = 0
     seen_ids = set()
     date_f = sym_f = qty_f = rate_f = amt_f = None
     o_f = h_f = l_f = c_f = None
@@ -235,9 +253,19 @@ def _parse_csv_rows(path: Path, want: str):
                                   low.get("low"), low.get("close"))
             cid_f = low.get("contract_id") or low.get("transact. no.") or \
                 low.get("transaction_no")
+            if not date_f:
+                return -1, -1, set(), -1, -1, -1, -1
+            if not cid_f:
+                dups = -1
+            has_ohlc = all(f for f in (o_f, h_f, l_f, c_f))
+            if not has_ohlc:
+                ohlc_bad = -1
             for r in reader:
                 total += 1
-                dv = _norm_date(r.get(date_f, "")) if date_f else ""
+                dv = _norm_date(r.get(date_f, ""))
+                if not dv:
+                    unresolved_dates += 1
+                    continue
                 if dv != want:
                     continue
                 rows += 1
@@ -248,25 +276,29 @@ def _parse_csv_rows(path: Path, want: str):
                     if cid in seen_ids:
                         dups += 1
                     seen_ids.add(cid)
-                if all(f for f in (o_f, h_f, l_f, c_f)):
+                if has_ohlc:
                     try:
                         o, h, l, c = (float(r[o_f]), float(r[h_f]),
                                       float(r[l_f]), float(r[c_f]))
-                        if h < l or min(o, h, l, c) <= 0:
+                        if (min(o, h, l, c) <= 0 or h < l or
+                                h < max(o, c) or l > min(o, c)):
                             ohlc_bad += 1
                     except (TypeError, ValueError):
-                        pass
+                        ohlc_bad += 1
                 if qty_f and rate_f and amt_f:
+                    arith_checked += 1
                     try:
                         q = float(str(r[qty_f]).replace(",", ""))
                         rt = float(str(r[rate_f]).replace(",", ""))
                         am = float(str(r[amt_f]).replace(",", ""))
-                        arith_checked += 1
+                    except (TypeError, ValueError):
+                        arith_bad += 1
+                    else:
                         if abs(q * rt - am) > 0.01:
                             arith_bad += 1
-                    except (TypeError, ValueError):
-                        pass
     except (OSError, csv.Error):
+        return -1, -1, set(), -1, -1, -1, -1
+    if rows == 0 and unresolved_dates:
         return -1, -1, set(), -1, -1, -1, -1
     return rows, total, syms, ohlc_bad, arith_bad, arith_checked, dups
 
@@ -289,10 +321,17 @@ def _parse_json_rows(path: Path, want: str):
                    ("d", "date", "trade_date")), 0)
         si = next((i for i, c in enumerate(cols)
                    if c in ("symbol", "s")), None)
+        unresolved_dates = 0
         for r in data["rows"]:
-            if isinstance(r, list) and _norm_date(r[di] if di < len(r)
-                                                else "") == want:
+            if not isinstance(r, list):
+                continue
+            dv = _norm_date(r[di] if di < len(r) else "")
+            if not dv:
+                unresolved_dates += 1
+            elif dv == want:
                 rows_out.append(r)
+        if not rows_out and unresolved_dates:
+            return -1, set()
         syms = {r[si] for r in rows_out if si is not None
                 and si < len(r)} if rows_out else set()
         return len(rows_out), syms
@@ -381,6 +420,19 @@ def _decide(date: str, cands: list[dict]) -> tuple[str, str]:
             f"in {','.join(kinds) or 'unclassified'} artifacts")
 
     # defects on right-kind candidates -> quarantine
+    unvalidated_kind = []
+    for c in kind_ok:
+        if need == "floorsheet" and (
+                c.get("arith_checked") != c.get("rows_for_date") or
+                c.get("dup_contract_ids", -1) < 0):
+            unvalidated_kind.append(c)
+        if need == "ohlcv" and c.get("ohlc_geometry_bad", -1) < 0:
+            unvalidated_kind.append(c)
+    if unvalidated_kind:
+        return "PARTIAL", ("candidate(s) found but required schema/row "
+                            "validation is incomplete: "
+                            + ",".join(c["path"] for c in unvalidated_kind[:3]))
+
     bad = [c for c in kind_ok
            if (isinstance(c.get("ohlc_geometry_bad"), int)
                and c["ohlc_geometry_bad"] > 0)
@@ -403,10 +455,18 @@ def _decide(date: str, cands: list[dict]) -> tuple[str, str]:
     # floorsheet candidates (independent transaction-level lineage)
     overlap_note = ""
     if need == "ohlcv":
+        fs_candidates = [c for c in cands if c.get("kind") == "floorsheet"
+                         and isinstance(c.get("rows_for_date"), int)
+                         and c["rows_for_date"] > 0]
+        valid_fs = [c for c in fs_candidates
+                    if c.get("arith_checked") == c.get("rows_for_date")
+                    and c.get("arith_bad") == 0
+                    and c.get("dup_contract_ids") == 0]
+        if not valid_fs:
+            return "PARTIAL", ("OHLCV candidates found but no fully "
+                                "validated floorsheet cross-check")
         fs_syms = set()
-        for c in cands:
-            if c.get("kind") != "floorsheet":
-                continue
+        for c in valid_fs:
             s = c.get("symbols") or []
             if isinstance(s, str):
                 s = [x for x in s.split("|") if x]
