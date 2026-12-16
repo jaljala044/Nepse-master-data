@@ -141,7 +141,8 @@ def ibliss_lineage_verified(lineage_check):
     if not comparable:
         return False
     return all(
-        item.get("identical_records", 0) / item.get("compared", 1)
+        item.get("identical_records", 0) /
+        (item.get("compared", 0) + item.get("uncomparable_records", 0) or 1)
         >= IBLISS_IDENTITY_THRESHOLD
         for item in comparable
     )
