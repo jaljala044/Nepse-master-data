@@ -1,0 +1,55 @@
+{
+  "artifact": "P301 full expected-session disposition ledger",
+  "generated_on": "2026-12-16",
+  "source_commit": "64df8c6f5dc46e1542509661175e93cbd574ea3e",
+  "input_pins": {
+    "session_calendar_extension": {
+      "path": "evidence/session_calendar_extension_2026-11-29.csv",
+      "git_blob_sha1": "a4f5292d461a3f529e5ddcd891594f4d5f5a0bd0"
+    },
+    "p301_missing_sessions": {
+      "path": "evidence/p301_missing_sessions_ledger.csv",
+      "git_blob_sha1": "ed15920f88701468b1ebb8bbc0f33670e78258bb"
+    },
+    "p297_pit_gate": {
+      "path": "evidence/p297_pit_gate_v2.json",
+      "git_blob_sha1": "1f3c15ae234fe966a4fd6d457d07bc7858596a6d"
+    },
+    "p301_session_reconciliation": {
+      "path": "evidence/p301_session_reconciliation.json",
+      "git_blob_sha1": "23d3a35bea26641c59b6e2ffc705638e715af5f9"
+    },
+    "p296_summary": {
+      "path": "evidence/p296_chronology_ohlcv_summary.json",
+      "git_blob_sha1": "40f9370ccc4d00e0cb9a575cde8bb20580eb2149"
+    }
+  },
+  "counts": {
+    "expected_open_sessions": 3576,
+    "expected_sessions_with_recon_output": 2635,
+    "expected_sessions_missing_recon_output": 941,
+    "missing_with_floorsheet_path": 172,
+    "missing_daily_bars_only": 769,
+    "extra_recon_dates": 9,
+    "p296_recon_files": 2644,
+    "source_evidence_present_for_missing_dates": 941,
+    "admitted_records": 0
+  },
+  "controls": {
+    "expected_denominator_matches_p301": true,
+    "missing_dates_match_p301": true,
+    "expected_recon_count_matches_p297": true,
+    "extra_dates_match_p297": true,
+    "missing_rows_have_raw_sha256": false,
+    "missing_rows_have_raw_sha256_note": "Raw staging sources are path-referenced but not committed in this branch; hashes and symbol coverage are explicitly not asserted.",
+    "no_trade_inference": true,
+    "production_activation": false
+  },
+  "dispositions": {
+    "RECON_OUTPUT_PRESENT": 2635,
+    "MISSING_RECON_OUTPUT_FLOORSHEET_SOURCE_PRESENT": 172,
+    "MISSING_RECON_OUTPUT_DAILY_BARS_ONLY": 769,
+    "EXTRA_RECON_DATE_REVIEW_REQUIRED": 9
+  },
+  "note": "Complete date-level disposition ledger from committed P296/P297/P301 evidence. Raw-source byte verification for the 941 missing dates is not claimed. P296 output file Git blob SHA-1 and byte length are pinned; SHA-256 is not fabricated."
+}
