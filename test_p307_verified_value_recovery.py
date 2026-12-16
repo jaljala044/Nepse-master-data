@@ -125,5 +125,55 @@ class TestP307VerifiedValueRecovery(unittest.TestCase):
         self.assertEqual(bad, [])
 
 
+
+
+class TestSourceLineageHardening(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import sys
+        sys.path.insert(0, str(ROOT / "tools"))
+        import p307_verified_value_recovery as module
+        cls.module = module
+
+    def test_identical_duplicate_rows_are_counted_and_not_overwritten(self):
+        m = self.module
+        m.SOURCE_DUPLICATE_COUNTS.clear()
+        values = m.UniqueSourceMap("TEST_SOURCE")
+        values[("2015-01-01", "TEST")] = {"close": 10}
+        values[("2015-01-01", "TEST")] = {"close": 10}
+        self.assertEqual(values[("2015-01-01", "TEST")], {"close": 10})
+        self.assertEqual(m.SOURCE_DUPLICATE_COUNTS["TEST_SOURCE:identical_duplicate_rows"], 1)
+
+    def test_conflicting_duplicate_rows_fail_closed(self):
+        m = self.module
+        m.SOURCE_DUPLICATE_COUNTS.clear()
+        values = m.UniqueSourceMap("TEST_SOURCE")
+        values[("2015-01-01", "TEST")] = {"close": 10}
+        with self.assertRaisesRegex(ValueError, "conflicting duplicate source key"):
+            values[("2015-01-01", "TEST")] = {"close": 11}
+        self.assertEqual(m.SOURCE_DUPLICATE_COUNTS["TEST_SOURCE:conflicting_duplicate_keys"], 1)
+
+    def test_source_manifest_hash_is_stable_and_order_independent(self):
+        m = self.module
+        a = {"b.csv": "b" * 64, "a.csv": "a" * 64}
+        b = {"a.csv": "a" * 64, "b.csv": "b" * 64}
+        self.assertEqual(m.build_source_manifest(a), m.build_source_manifest(b))
+        self.assertEqual(len(m.build_source_manifest(a)), 64)
+
+    def test_ibliss_fold_requires_complete_high_identity(self):
+        m = self.module
+        good = {
+            "srijan": {"compared": 100, "identical_records": 100, "uncomparable_records": 0},
+            "zeuton": {"compared": 100, "identical_records": 100, "uncomparable_records": 0},
+        }
+        self.assertTrue(m.ibliss_lineage_verified(good))
+        low_match = dict(good, srijan={"compared": 100, "identical_records": 99, "uncomparable_records": 0})
+        self.assertFalse(m.ibliss_lineage_verified(low_match))
+        incomplete = dict(good, srijan={"compared": 100, "identical_records": 100, "uncomparable_records": 1})
+        self.assertFalse(m.ibliss_lineage_verified(incomplete))
+        no_overlap = {"srijan": {"compared": 0, "identical_records": 0, "uncomparable_records": 0}}
+        self.assertFalse(m.ibliss_lineage_verified(no_overlap))
+
+
 if __name__ == "__main__":
     unittest.main()
