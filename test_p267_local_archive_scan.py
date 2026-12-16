@@ -18,7 +18,11 @@ import p267_local_archive_recovery_scan as m  # noqa: E402
 class TestTokens(unittest.TestCase):
     def test_tokens_cover_filename_formats(self):
         toks = m._tokens("2015-02-18")
-        self.assertEqual(toks, ["2015-02-18", "2015_02_18", "20150218"])
+        self.assertIn("2015-02-18", toks)
+        self.assertIn("2015_02_18", toks)
+        self.assertIn("20150218", toks)
+        self.assertIn("18/02/2015", toks)
+        self.assertIn("2015.02.18", toks)
 
     def test_name_hits_underscore_and_compact(self):
         with tempfile.TemporaryDirectory() as td:
@@ -28,16 +32,22 @@ class TestTokens(unittest.TestCase):
             p2 = Path(td) / "data20150218.csv"
             p2.write_text("d\n")
             self.assertIn("2015-02-18", m._name_hits(p2))
+            p3 = Path(td) / "18-02-2015_floorsheet.csv"
+            p3.write_text("d\n")
+            self.assertIn("2015-02-18", m._name_hits(p3))
 
 
 class TestContentHits(unittest.TestCase):
     def test_iso_and_alt_formats(self):
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "bars.csv"
-            p.write_text("x\n2015-02-18,ADBL\n2016/08/08,GBIME\n")
+            p.write_text("x\n2015-02-18,ADBL\n2016/08/08,GBIME\n"
+                         "10/08/2016,ADBL\n2016.08.09,GBIME\n")
             hits = m._content_hits(p)
             self.assertIn("2015-02-18", hits)
             self.assertIn("2016-08-08", hits)
+            self.assertIn("2016-08-10", hits)
+            self.assertIn("2016-08-09", hits)
 
     def test_gz_content_scan(self):
         with tempfile.TemporaryDirectory() as td:
@@ -98,6 +108,39 @@ class TestParseCsv(unittest.TestCase):
             self.assertEqual(rows[0], 0)
             self.assertEqual(rows[1], 0)
 
+    def test_unambiguous_alternate_date_parse(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "21_02_2016.csv"
+            p.write_text("date,symbol,open,high,low,close,quantity,rate,amount,contract_id\n"
+                         "21/02/2016,ADBL,100,110,90,105,10,100,1000,1\n")
+            rows = m._parse_csv_rows(p, "2016-02-21")
+            self.assertEqual(rows[0], 1)
+
+    def test_ambiguous_alternate_date_fails_closed(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "2016-04-05.csv"
+            p.write_text("date,symbol,open,high,low,close\n"
+                         "05/04/2016,ADBL,100,110,90,105\n")
+            rows = m._parse_csv_rows(p, "2016-04-05")
+            self.assertEqual(rows[0], -1)
+
+    def test_invalid_numeric_arithmetic_is_bad(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "t.csv"
+            p.write_text("date,symbol,open,high,low,close,quantity,rate,amount,contract_id\n"
+                         "2015-02-18,ADBL,100,110,90,105,bad,100,1000,1\n")
+            rows = m._parse_csv_rows(p, "2015-02-18")
+            self.assertEqual(rows[4], 1)
+            self.assertEqual(rows[5], 1)
+
+    def test_open_above_high_is_bad_geometry(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "t.csv"
+            p.write_text("date,symbol,open,high,low,close\n"
+                         "2015-02-18,ADBL,110,105,90,100\n")
+            rows = m._parse_csv_rows(p, "2015-02-18")
+            self.assertEqual(rows[3], 1)
+
     def test_gz_csv_parse(self):
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "d.csv.gz"
@@ -114,8 +157,9 @@ class TestDecide(unittest.TestCase):
         c = {"gap_id": m.GAP_ID[date], "date": date, "need": m.NEED[date],
              "kind": kind, "path": "x", "rows_for_date": rows,
              "file_total_rows": 10, "symbols": list(syms),
-             "ohlc_geometry_bad": 0, "arith_bad": 0,
-             "dup_contract_ids": 0}
+             "ohlc_geometry_bad": 0 if kind == "ohlcv" else -1,
+             "arith_checked": rows if kind == "floorsheet" else -1,
+             "arith_bad": 0, "dup_contract_ids": 0}
         c.update(kw)
         return c
 
@@ -157,6 +201,30 @@ class TestDecide(unittest.TestCase):
         dec, reason = m._decide(d, cands)
         self.assertEqual(dec, "NOT_FOUND")
         self.assertIn("zero records", reason)
+
+    def test_ohlcv_requires_validated_floorsheet_crosscheck(self):
+        d = "2015-02-18"
+        cands = [self._cand(d, "ohlcv", 100, {"ADBL"})]
+        dec, reason = m._decide(d, cands)
+        self.assertEqual(dec, "PARTIAL")
+        self.assertIn("no fully validated floorsheet", reason)
+
+    def test_unvalidated_floorsheet_not_used_as_crosscheck(self):
+        d = "2015-02-18"
+        cands = [
+            self._cand(d, "ohlcv", 100, {"ADBL"}),
+            self._cand(d, "floorsheet", 10, {"ADBL"}, arith_checked=0),
+        ]
+        dec, reason = m._decide(d, cands)
+        self.assertEqual(dec, "PARTIAL")
+        self.assertIn("no fully validated floorsheet", reason)
+
+    def test_floorsheet_requires_arithmetic_and_contract_id_validation(self):
+        d = "2015-06-01"
+        cands = [self._cand(d, "floorsheet", 10, {"ADBL"}, arith_checked=0)]
+        dec, reason = m._decide(d, cands)
+        self.assertEqual(dec, "PARTIAL")
+        self.assertIn("validation is incomplete", reason)
 
     def test_quarantine_on_geometry_defect(self):
         d = "2015-02-18"
