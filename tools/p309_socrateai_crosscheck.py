@@ -10,8 +10,10 @@ MANIFEST=ROOT/"evidence/p309_socrateai_source_manifest_2026-12-16.csv"
 CROSS=ROOT/"evidence/p309_socrateai_candidate_crosscheck_2026-12-16.csv"
 SUMMARY=ROOT/"evidence/p309_socrateai_candidate_crosscheck_2026-12-16.json"
 def validate(source_root=None):
-    mf=list(csv.DictReader(MANIFEST.open(newline="",encoding="utf-8")))
-    cf=list(csv.DictReader(CROSS.open(newline="",encoding="utf-8")))
+    with MANIFEST.open(newline="",encoding="utf-8") as f:
+        mf=list(csv.DictReader(f))
+    with CROSS.open(newline="",encoding="utf-8") as f:
+        cf=list(csv.DictReader(f))
     summary=json.loads(SUMMARY.read_text(encoding="utf-8"))
     if len(mf)!=9 or len({r["trade_date"] for r in mf})!=9: raise ValueError("source manifest date count")
     if len(cf)!=16 or len({r["gap_id"]+"|"+r["field"] for r in cf})!=16: raise ValueError("candidate field count")
@@ -32,8 +34,9 @@ def validate(source_root=None):
         if not src or r["socrateai_source_path"]!=src["source_path"] or r["socrateai_sha256"]!=src["sha256"] or r["source_commit_sha"]!=src["source_commit_sha"]: raise ValueError("candidate source binding")
         if r["lineage_independence"]!="NOT_ESTABLISHED" or r["vote_eligible"]!="false" or r["admitted_records"]!="0": raise ValueError("candidate vote/admission gate")
         val=Decimal(r["socrateai_value"])
-        matches=[name for name in ("recon","control","srijan","p306_proposed") if val==Decimal(r[name+"_value"] if name!="p306_proposed" else r["p306_proposed_value"])]
-        actual="|".join(x.upper() for x in matches) or "NEITHER"
+        comparisons=[("RECON","recon_value"),("CONTROL","control_value"),("SRIJAN","srijan_value"),("PROPOSAL","p306_proposed_value")]
+        matches=[name for name,key in comparisons if val==Decimal(r[key])]
+        actual="|".join(matches) or "NEITHER"
         if actual!=r["socrateai_matches"]: raise ValueError("field comparison mismatch")
         match[actual]+=1
         vals=[Decimal(r[k+"_value"]) for k in ("recon","control","srijan")]
