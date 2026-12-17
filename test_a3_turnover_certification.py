@@ -53,6 +53,27 @@ class FloorsheetIndexFailClosedTests(unittest.TestCase):
         self.assertIn("AAA", tainted)
         self.assertEqual(rows_seen, 2)
 
+    def test_output_inside_staging_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            staging = root / "staging"
+            staging.mkdir()
+            sidecar = root / "sidecar.csv"
+            _write_csv(sidecar, ["symbol", "security_id", "trade_date",
+                                 "turnover"], [])
+            ledger = root / "ledger.csv"
+            _write_csv(ledger, ["symbol", "security_id", "trade_date",
+                                "turnover_evidence"], [])
+            output = staging / "index.jsonl"
+            argv = ["a3_turnover_floorsheet_index.py",
+                    "--staging", str(staging), "--sidecar", str(sidecar),
+                    "--ledger", str(ledger), "--source", "chukul",
+                    "--out", str(output)]
+            with patch("sys.argv", argv):
+                with self.assertRaisesRegex(ValueError, "outside_read_only_staging"):
+                    fsi.main()
+            self.assertFalse(output.exists())
+
     def test_malformed_source_does_not_replace_existing_index(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
