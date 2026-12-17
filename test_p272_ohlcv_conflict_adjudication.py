@@ -137,7 +137,6 @@ class TestVersionedOutputValidation(unittest.TestCase):
         if drop_column:
             fieldnames.remove(drop_column)
             row.pop(drop_column, None)
-            payload["rows"][0].pop(drop_column, None)
         if mutate:
             mutate([row], payload)
         with (out_dir / m.OUT_CSV.name).open("w", newline="", encoding="utf-8") as fh:
