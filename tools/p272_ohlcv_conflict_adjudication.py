@@ -155,8 +155,12 @@ def _row_source_refs(source_manifest, archive_root: Path, trade_date: str):
         ("secondary_annotation", srijan_path),
         ("ca_readiness", P248_READINESS),
     ]
-    indexed = {(e["role"], e["path"]): e
-               for e in source_manifest["entries"]}
+    indexed = {}
+    for entry in source_manifest["entries"]:
+        if (isinstance(entry, dict)
+                and isinstance(entry.get("role"), str) and entry["role"].strip()
+                and isinstance(entry.get("path"), str) and entry["path"].strip()):
+            indexed[(entry["role"], entry["path"])] = entry
     refs = []
     for role, path in expected:
         entry = indexed.get((role, str(path)))
