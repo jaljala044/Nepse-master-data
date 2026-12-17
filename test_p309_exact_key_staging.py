@@ -116,6 +116,36 @@ class TestP309ExactKeyStaging(unittest.TestCase):
             st.apply_corrections(nested, self.rows)
         self.assertTrue(st.verify(self.out)["ok"])
 
+    def test_recover_removes_verified_capture(self):
+        st.apply_corrections(self.out, self.rows)
+        capture = self.root / "data" / "staging" / ".run.rollback-test-deadbeef"
+        self.out.rename(capture)
+        result = st.recover(capture)
+        self.assertTrue(result["ok"], result)
+        self.assertFalse(capture.exists())
+
+    def test_recover_preserves_unverified_capture(self):
+        staging = self.root / "data" / "staging"
+        partial = staging / ".run.rollback-partial"
+        partial.mkdir()
+        (partial / "stray.csv").write_text("x", encoding="utf-8")
+        result = st.recover(partial)
+        self.assertFalse(result["ok"])
+        self.assertEqual(result.get("path"), str(partial))
+        self.assertTrue((partial / "stray.csv").exists())
+
+    def test_recover_removes_apply_temp_residue(self):
+        temp = self.root / "data" / "staging" / ".p309-exact-key-abc123"
+        temp.mkdir()
+        (temp / "partial.csv").write_text("x", encoding="utf-8")
+        result = st.recover(temp)
+        self.assertTrue(result["ok"], result)
+        self.assertFalse(temp.exists())
+
+    def test_recover_rejects_public_path(self):
+        result = st.recover(self.out)
+        self.assertFalse(result["ok"])
+
     def test_dot_prefixed_destination_is_rejected(self):
         dot_out = self.root / "data" / "staging" / ".p309-exact-key-abc"
         with self.assertRaises(st.StagingError):

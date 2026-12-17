@@ -663,16 +663,65 @@ def rollback(out_dir: Path):
         return {"ok": False, "reason": str(exc)}
 
 
+def recover(out_dir: Path):
+    """Finish cleanup of tool-owned residue; never deletes unverified content.
+
+    Two residue classes exist after an interrupted operation:
+    - ``.p309-exact-key-*`` apply working dirs: never published, always safe
+      to remove.
+    - ``.*.rollback-*`` rollback captures: a complete verified bundle may be
+      removed; an incomplete or tampered capture is preserved and reported
+      for operator review rather than treated as a published bundle.
+    """
+    try:
+        name = Path(os.path.abspath(out_dir.expanduser())).name
+        is_temp = ".p309-exact-key-" in name
+        is_capture = ".rollback-" in name
+        _require(is_temp or is_capture,
+                 "recovery target must be a .p309-exact-key-* or .rollback-* residue")
+        target = _safe_out_dir(out_dir, _internal=True)
+        _require(target.is_dir() and not target.is_symlink(),
+                 "recovery target is not a directory")
+        if is_temp:
+            shutil.rmtree(target)
+            return {"ok": True, "removed": str(target), "mode": "apply_temp"}
+        audit = verify(target, _internal=True)
+        if not audit["ok"]:
+            return {"ok": False, "mode": "rollback_capture",
+                    "reason": "capture failed verification; preserved for "
+                              "operator review",
+                    "path": str(target)}
+        manifest = json.loads(
+            (target / MANIFEST_NAME).read_text(encoding="utf-8"))
+        for item in manifest["files"]:
+            path = target / item["output"]
+            _require(path.parent == target and not path.is_symlink()
+                     and path.is_file(), "refusing recovery: unsafe output path")
+        for item in manifest["files"]:
+            (target / item["output"]).unlink()
+        (target / MANIFEST_NAME).unlink()
+        target.rmdir()
+        return {"ok": True, "removed": str(target), "mode": "verified_capture"}
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return {"ok": False, "reason": str(exc)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--disposition", type=Path, default=DISPOSITION)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--rollback", action="store_true")
+    parser.add_argument("--recover", action="store_true",
+                        help="clean up .p309-exact-key-* or .rollback-* residue")
     args = parser.parse_args()
     try:
         _require(args.disposition.resolve() == DISPOSITION.resolve(),
                  "custom disposition paths are forbidden; use the pinned register")
+        if args.recover:
+            result = recover(args.out)
+            print(json.dumps(result, indent=1))
+            return 0 if result["ok"] else 1
         if args.rollback:
             result = rollback(args.out)
             print(json.dumps(result, indent=1))
