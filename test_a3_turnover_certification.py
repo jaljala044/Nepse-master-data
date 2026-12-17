@@ -28,7 +28,7 @@ class FloorsheetIndexFailClosedTests(unittest.TestCase):
     def test_kaggle_amount_without_symbol_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "bad.csv"
-            path.write_text("Symbol,Amount\\n,100\\n", encoding="utf-8")
+            path.write_text("Symbol,Amount\n,100\n", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "missing_kaggle_symbol"):
                 fsi.iter_kaggle(path).__next__()
 
@@ -36,7 +36,7 @@ class FloorsheetIndexFailClosedTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "bad.csv.gz"
             with gzip.open(path, "wt", encoding="utf-8", newline="") as stream:
-                stream.write("stock_symbol,amount\\n,100\\n")
+                stream.write("stock_symbol,amount\n,100\n")
             with self.assertRaisesRegex(ValueError, "missing_hf_symbol"):
                 fsi.iter_hf(path).__next__()
 
