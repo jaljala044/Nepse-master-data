@@ -116,6 +116,13 @@ class TestP309ExactKeyStaging(unittest.TestCase):
             st.apply_corrections(nested, self.rows)
         self.assertTrue(st.verify(self.out)["ok"])
 
+    def test_dot_prefixed_destination_is_rejected(self):
+        dot_out = self.root / "data" / "staging" / ".p309-exact-key-abc"
+        with self.assertRaises(st.StagingError):
+            st.apply_corrections(dot_out, self.rows)
+        with self.assertRaises(st.StagingError):
+            st.verify(dot_out)
+
     def test_symlink_destination_is_rejected(self):
         outside = self.root / "outside"
         outside.mkdir()

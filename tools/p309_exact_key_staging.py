@@ -244,7 +244,7 @@ def validate_disposition_evidence(rows, p306_rows, p307_audit_rows,
     return eligible
 
 
-def _safe_out_dir(out_dir: Path) -> Path:
+def _safe_out_dir(out_dir: Path, _internal: bool = False) -> Path:
     staging_root = ROOT / "data" / "staging"
     _require(not staging_root.is_symlink(), "staging root must not be a symlink")
     root = staging_root.resolve()
@@ -258,6 +258,11 @@ def _safe_out_dir(out_dir: Path) -> Path:
     # published bundle, whose exact-file-set verification would then reject
     # both itself and the nested publication.
     _require(len(rel.parts) == 1, "output must be a direct child of data/staging")
+    if not _internal:
+        # Dot-prefixed names are reserved for in-flight working directories
+        # and rollback captures; they must never be selectable destinations.
+        _require(not candidate.name.startswith("."),
+                 "output name must not use the reserved dot prefix")
     current = staging_root
     for part in rel.parts:
         current = current / part
@@ -555,10 +560,10 @@ def apply_corrections(out_dir: Path, rows):
     return manifest
 
 
-def verify(out_dir: Path):
+def verify(out_dir: Path, _internal: bool = False):
     """Recompute expected output from trusted inputs; manifest alone is not authority."""
     try:
-        target = _safe_out_dir(out_dir)
+        target = _safe_out_dir(out_dir, _internal=_internal)
         mpath = target / MANIFEST_NAME
         _require(mpath.is_file() and not mpath.is_symlink(), "manifest_missing")
         rows = load_dispositions(DISPOSITION)
@@ -631,7 +636,7 @@ def rollback(out_dir: Path):
             raise StagingError("refusing rollback: publication instance changed")
         # The inode binding does not cover in-place edits: re-verify the
         # captured bundle at its private path before deleting any bytes.
-        captured = verify(trash)
+        captured = verify(trash, _internal=True)
         if not captured["ok"]:
             try:
                 _rename_noreplace(trash, target)
