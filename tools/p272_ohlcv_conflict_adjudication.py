@@ -136,7 +136,7 @@ def _manifest_payload(manifest):
             "independent_lineage_verified": False}
 
 
-def _row_source_refs(source_manifest, archive_root: Path, trade_date: str):
+def _row_source_refs(source_manifest, archive_root: Path, trade_date: str, source_root=None):
     """Return exact consumed-source manifest entries relevant to one gap row."""
     year = trade_date[:4]
     srijan_path = (archive_root / "data" / "staging" / "srijan_nepse_data"
@@ -155,6 +155,8 @@ def _row_source_refs(source_manifest, archive_root: Path, trade_date: str):
                for e in source_manifest["entries"]}
     refs = []
     for role, path in expected:
+        if source_root is not None and role != "secondary_annotation":
+            path = source_root / path.relative_to(ROOT)
         entry = indexed.get((role, str(path)))
         if entry is None:
             entry = {"role": role, "path": str(path), "status": "NOT_READ",
@@ -412,7 +414,7 @@ def cmd_run(args) -> int:
 
 
 def _run(args, manifest) -> int:
-    archive_root = Path(args.archive_root)
+    archive_root = Path(args.archive_root).resolve()
     gaps = _load_p266()
     assert len(gaps) == 1352, f"expected 1352, got {len(gaps)}"
     gap_ids = [g["gap_id"] for g in gaps]
@@ -509,7 +511,7 @@ def _run(args, manifest) -> int:
     if any(p.resolve() in {OUT_CSV.resolve(), OUT_JSON.resolve(), DOC.resolve()}
            for p in (out_csv, out_json, doc)):
         raise ValueError("output directory must not overwrite original evidence")
-    if any(p.exists() for p in (out_csv, out_json, doc)):
+    if any(p.exists() for p in (out_csv, out_json, doc, out_dir / "completion.json")):
         raise FileExistsError("versioned output already exists")
     with out_csv.open("x", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fields_out)
@@ -536,6 +538,7 @@ def _run(args, manifest) -> int:
         "command": " ".join(sys.argv),
         "python_version": sys.version.split()[0],
         "archive_root": str(archive_root),
+        "source_root": str(ROOT),
         "input_hashes_sha256": input_hashes,
         "consumed_source_manifest": source_manifest,
         "totals": {
@@ -602,6 +605,9 @@ def _run(args, manifest) -> int:
     doc_lines += ["", f"`admitted_records=0`; "
                   "`production_activation=false`.", ""]
     doc.write_text("\n".join(doc_lines))
+    # Publish completion last; incomplete or mixed generations fail validation.
+    with (out_dir / "completion.json").open("x") as fh:
+        json.dump({p.name: _sha256(p) for p in (out_csv, out_json, doc)}, fh, sort_keys=True)
 
     print(f"wrote {OUT_CSV.name} ({len(rows)} rows), "
           f"{OUT_JSON.name}, {DOC.name}")
@@ -611,15 +617,61 @@ def _run(args, manifest) -> int:
     return 0
 
 
+def _validate_generation(directory):
+    files = [directory / name for name in (OUT_CSV.name, OUT_JSON.name, DOC.name)]
+    completion = json.loads((directory / "completion.json").read_text())
+    if completion != {p.name: _sha256(p) for p in files}:
+        raise ValueError("completion digest mismatch")
+    package = json.loads(files[1].read_text())
+    summary = package["summary"]
+    if summary["admitted_records"] != 0 or summary["production_activation"] is not False:
+        raise ValueError("unsafe generation status")
+    manifest = summary["consumed_source_manifest"]
+    entries = manifest["entries"]
+    indexed = {}
+    for entry in entries:
+        key = (entry["role"], entry["path"])
+        if key in indexed or not all(isinstance(v, str) and v for v in key):
+            raise ValueError("duplicate or invalid manifest key")
+        digest, size = entry["sha256"], entry["bytes"]
+        if entry["status"] == "PRESENT":
+            if (not isinstance(digest, str) or len(digest) != 64 or
+                    any(c not in "0123456789abcdef" for c in digest) or
+                    type(size) is not int or size < 0):
+                raise ValueError("invalid source digest or byte size")
+        elif entry["status"] != "MISSING" or digest is not None or size is not None:
+            raise ValueError("invalid missing source")
+        indexed[key] = entry
+    if manifest != _manifest_payload(indexed):
+        raise ValueError("manifest digest or metadata mismatch")
+    return manifest, Path(summary["archive_root"]), Path(summary["source_root"]), package["rows"]
+
+
 def cmd_validate(args) -> int:
     """Deterministic validation of the emitted ledger."""
     problems = []
-    output = Path(args.output_dir) / OUT_CSV.name if args.output_dir else OUT_CSV
+    versioned = getattr(args, "output_dir", None)
+    output = Path(versioned) / OUT_CSV.name if versioned else OUT_CSV
+    manifest = None
+    if versioned:
+        try:
+            manifest, archive_root, source_root, json_rows = _validate_generation(Path(versioned))
+        except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+            print(f"FAIL: invalid versioned generation: {exc}", file=sys.stderr)
+            return 1
     if not output.is_file():
         print("missing output CSV", file=sys.stderr)
         return 2
     with output.open(newline="") as fh:
         rows = list(csv.DictReader(fh))
+    if manifest is not None:
+        # CSV serialization must match every JSON field, not only provenance.
+        expected_rows = [{k: (json.dumps(v, sort_keys=True) if k in
+                         {"field_verdicts", "source_manifest_refs"} else
+                         "" if v is None else str(v))
+                          for k, v in row.items()} for row in json_rows]
+        if rows != expected_rows:
+            problems.append("CSV and JSON rows disagree")
     if len(rows) != 1352:
         problems.append(f"row count {len(rows)} != 1352")
     ids = [r["gap_id"] for r in rows]
@@ -633,21 +685,17 @@ def cmd_validate(args) -> int:
         problems.append("nonzero admitted_records")
     # every row must carry evidence refs + a reason
     for r in rows:
-        if not r.get("source_manifest_sha256"):
-            problems.append(f"missing source manifest digest: {r['gap_id']}")
-        try:
-            refs = json.loads(r.get("source_manifest_refs", ""))
-            roles = {entry.get("role") for entry in refs}
-            required_roles = {"inventory", "register", "mismatch", "identity",
-                              "reconstruction", "control",
-                              "secondary_annotation", "ca_readiness"}
-            if roles != required_roles:
-                problems.append(f"incomplete source manifest refs: {r['gap_id']}")
-            if any(not entry.get("path") or not entry.get("status")
-                   for entry in refs):
-                problems.append(f"invalid source manifest ref: {r['gap_id']}")
-        except (TypeError, ValueError, json.JSONDecodeError):
-            problems.append(f"invalid source manifest refs: {r['gap_id']}")
+        if manifest is not None:
+            try:
+                refs = json.loads(r["source_manifest_refs"])
+                if r["source_manifest_sha256"] != manifest["sha256"]:
+                    raise ValueError("row digest mismatch")
+                expected = _row_source_refs(manifest, archive_root, r["trade_date"],
+                                            source_root=source_root)
+                if refs != expected or any(e["status"] == "NOT_READ" for e in expected):
+                    raise ValueError("row references mismatch")
+            except (KeyError, TypeError, ValueError):
+                problems.append(f"invalid source manifest binding: {r['gap_id']}")
         if not r.get("reason"):
             problems.append(f"missing reason: {r['gap_id']}")
         if not (r.get("p240_evidence") and r.get("recon_evidence")
@@ -657,6 +705,8 @@ def cmd_validate(args) -> int:
         for p in problems[:20]:
             print("FAIL:", p)
         return 1
+    if not versioned:
+        print("LEGACY: structural validation only; no source manifest attestation")
     print(f"OK: {len(rows)} rows, all dispositions documented, "
           "admitted_records=0")
     return 0
