@@ -494,6 +494,8 @@ def validate():
     for r in rrows:
         try:
             payload = json.loads(r["proposed_record_json"])
+            if not isinstance(payload, dict):
+                raise ValueError("payload root must be an object")
             if sha256_obj(payload) != r["proposed_record_sha256"]:
                 problems.append(f"payload hash mismatch {r['gap_id']}")
             payload_fields = payload.get("fields")
