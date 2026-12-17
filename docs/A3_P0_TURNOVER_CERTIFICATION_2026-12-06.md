@@ -71,7 +71,7 @@ Conflict decomposition (1,712): 1,434 chukul-vs-kaggle disagreements concentrate
 
 ## T06 — adversarial tests
 
-`test_a3_turnover_certification.py` — **39 test cases across the turnover propagation and floorsheet-index gates**: duplicate sidecar/corroboration/floorsheet keys rejected; non-decimal/NaN/Infinity rejected; non-EXACT_AGREE verdicts rejected; unknown floorsheet source rejected; bijection violation → `BIJECTION_VIOLATION`; missing → `MISSING` with empty value; candidate only on ≥2-source exact agreement; rounding variance requires mutual consistency and |Δ|<1; conflicts never promote; sidecar orphans surfaced.
+`test_a3_turnover_certification.py` — **41 test cases across the turnover propagation and floorsheet-index gates**: duplicate sidecar/corroboration/floorsheet keys rejected; non-decimal/NaN/Infinity rejected; non-EXACT_AGREE verdicts rejected; unknown floorsheet source rejected; bijection violation → `BIJECTION_VIOLATION`; missing → `MISSING` with empty value; candidate only on ≥2-source exact agreement; rounding variance requires mutual consistency and |Δ|<1; conflicts never promote; sidecar orphans surfaced.
 
 
 
