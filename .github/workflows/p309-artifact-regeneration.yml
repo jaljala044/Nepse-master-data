@@ -4,6 +4,7 @@ on:
     branches:
       - p309/payload-integrity
     paths:
+      - .github/workflows/p309-artifact-regeneration.yml
       - tools/p308_consensus_correction_staging.py
       - test_p308_consensus_correction_staging.py
       - evidence/p308_field_corrections_2026-12-01.csv
