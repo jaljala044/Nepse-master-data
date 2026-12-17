@@ -529,6 +529,9 @@ def _validate_versioned_output(out_dir: Path, csv_rows: list) -> list[str]:
         return problems + ["invalid versioned summary JSON"]
     if not isinstance(source_manifest, dict) or not isinstance(source_manifest.get("entries"), list):
         return problems + ["invalid consumed-source manifest"]
+    json_rows = payload.get("rows")
+    if not isinstance(json_rows, list):
+        return problems + ["versioned JSON rows are not a list"]
     manifest_entries = source_manifest["entries"]
     manifest_map = {}
     for entry in manifest_entries:
@@ -541,7 +544,10 @@ def _validate_versioned_output(out_dir: Path, csv_rows: list) -> list[str]:
         manifest_map[key] = entry
         if entry.get("status") == "PRESENT":
             digest = entry.get("sha256")
-            if not isinstance(digest, str) or len(digest) != 64 or entry.get("bytes") is None:
+            if (not isinstance(digest, str) or len(digest) != 64
+                    or any(ch not in "0123456789abcdef" for ch in digest)
+                    or not isinstance(entry.get("bytes"), int)
+                    or entry.get("bytes") < 0):
                 problems.append(f"invalid PRESENT source manifest entry: {key}")
         elif entry.get("status") == "MISSING":
             if entry.get("sha256") is not None or entry.get("bytes") is not None:
@@ -567,6 +573,8 @@ def _validate_versioned_output(out_dir: Path, csv_rows: list) -> list[str]:
             continue
         if row.get("source_manifest_sha256") != source_manifest.get("sha256"):
             problems.append(f"row source manifest digest mismatch: {gap_id}")
+        if json_row.get("source_manifest_sha256") != source_manifest.get("sha256"):
+            problems.append(f"JSON row source manifest digest mismatch: {gap_id}")
         try:
             refs = json.loads(row.get("source_manifest_refs", ""))
         except (TypeError, ValueError, json.JSONDecodeError):
