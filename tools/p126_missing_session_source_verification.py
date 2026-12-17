@@ -24,7 +24,7 @@ import hashlib
 import json
 import sys
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -197,6 +197,7 @@ def inspect_json_floorsheet(path: Path, date: str):
     filename_matches = (
         bool(date)
         and path.parent.name == "bydate"
+        and path.parent.parent.name == "chukul_floorsheet"
         and path.name == f"{date}.json"
     )
     record_dates = []
@@ -208,16 +209,15 @@ def inspect_json_floorsheet(path: Path, date: str):
             value = rec.get(key)
             if value not in (None, ""):
                 raw = str(value).strip()
-                # Permit an ISO date or ISO datetime, but do not guess other
-                # locale-specific date formats.
-                parsed = raw[:10] if len(raw) >= 10 else ""
-                if (len(parsed) != 10 or parsed[4:5] != "-"
-                        or parsed[7:8] != "-"
-                        or not (parsed[:4] + parsed[5:7] + parsed[8:]).isdigit()
-                        or (len(raw) > 10 and raw[10:11] not in ("T", " "))):
+                # Permit only an ISO date or ISO datetime; do not infer
+                # locale-specific or partially valid timestamp formats.
+                try:
+                    parsed_date = (date.fromisoformat(raw) if len(raw) == 10
+                                   else datetime.fromisoformat(
+                                       raw.replace("Z", "+00:00")).date())
+                    record_dates.append(parsed_date.isoformat())
+                except (TypeError, ValueError, OverflowError):
                     record_dates.append("__UNPARSEABLE__")
-                else:
-                    record_dates.append(parsed)
     if not filename_matches:
         date_status = "FILENAME_DATE_MISMATCH"
     elif "__UNPARSEABLE__" in record_dates:
