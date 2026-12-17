@@ -64,6 +64,14 @@ class OverlayCompletionManifestTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "path_mismatch"):
                 load_verified_overlay(overlay)
 
+    def test_wrong_manifest_kind_fails(self):
+        with tempfile.TemporaryDirectory() as td:
+            overlay, _, manifest_path, manifest = self.make_fixture(Path(td))
+            manifest["kind"] = "untrusted_other_manifest"
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "manifest_kind_invalid"):
+                load_verified_overlay(overlay)
+
     def test_nonzero_admission_fails(self):
         with tempfile.TemporaryDirectory() as td:
             overlay, _, manifest_path, manifest = self.make_fixture(Path(td))
