@@ -147,10 +147,10 @@ class TestVerifyField(unittest.TestCase):
                 writer.writeheader()
                 writer.writerow(field)
             output = StringIO()
-            with patch.object(m, "OUT_REQ_CSV", req_path), \\
-                 patch.object(m, "OUT_FIELD_CSV", field_path), \\
-                 redirect_stdout(output):
-                result = m.validate()
+            with patch.object(m, "OUT_REQ_CSV", req_path):
+                with patch.object(m, "OUT_FIELD_CSV", field_path):
+                    with redirect_stdout(output):
+                        result = m.validate()
         self.assertEqual(result, 1)
         self.assertIn("blocked membership mismatch G", output.getvalue())
         self.assertIn("blocked value leakage G:volume", output.getvalue())
@@ -175,6 +175,17 @@ class TestArtifacts(unittest.TestCase):
         cls.rrows = list(csv.DictReader(REQUESTS.open(newline="")))
         cls.fsum = json.loads(FIELDS_JSON.read_text())["summary"]
         cls.rsum = json.loads(REQUESTS_JSON.read_text())["summary"]
+
+    def test_generated_artifacts_pass_validator(self):
+        self.assertEqual(m.validate(), 0)
+
+    def test_all_blocked_payload_values_are_null_and_hashed(self):
+        for request in self.rrows:
+            payload = json.loads(request["proposed_record_json"])
+            self.assertEqual(m.sha256_obj(payload), request["proposed_record_sha256"])
+            for item in payload["fields"].values():
+                if item.get("status", "").startswith("BLOCKED"):
+                    self.assertIsNone(item["proposed_value"])
 
     def test_counts_separate(self):
         c = self.fsum["counts"]
