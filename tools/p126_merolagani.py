@@ -351,6 +351,7 @@ def collect(date, destination, delay):
     except OSError as exc:
         receipt["status"] = "RECEIPT_WRITE_FAILED"
         receipt["receipt_write_error"] = str(exc)
+        receipt["error"] = str(exc)
     return receipt
 
 
