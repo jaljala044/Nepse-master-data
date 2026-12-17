@@ -83,7 +83,9 @@ def aggregate_transactions(rows, wanted):
     """Return exact sums and tainted symbols; invalid amounts suppress a symbol."""
     sums = defaultdict(lambda: [Decimal(0), 0])
     tainted = {}
+    rows_seen = 0
     for sym, amount, raw in rows:
+        rows_seen += 1
         if sym not in wanted:
             continue
         if amount is None:
@@ -91,7 +93,7 @@ def aggregate_transactions(rows, wanted):
             continue
         sums[sym][0] += amount
         sums[sym][1] += 1
-    return sums, tainted
+    return sums, tainted, rows_seen
 
 
 SOURCES = {
@@ -146,54 +148,61 @@ def main() -> int:
                                     suffix=".tmp", dir=str(out_path.parent))
     out = os.fdopen(fd, "w", encoding="utf-8", newline="")
     written = files_seen = files_hit = rows_seen = withheld_total = 0
-    for iso in sorted(dates_symbols):
-        y, m, d = (int(p) for p in iso.split("-"))
-        rel = pattern.format(y=y, m=m, d=d, iso=iso)
-        path = root / rel if "{" not in pattern else root / rel
-        # kaggle pattern embeds the year dir already
-        if args.source == "kaggle":
-            path = root / rel
-        elif args.source == "hf":
-            path = root / rel
-        else:
-            path = root / rel
-        if not path.is_file():
-            continue
-        files_seen += 1
-        wanted = dates_symbols[iso]
-        sums = defaultdict(lambda: [Decimal(0), 0])
-        tainted = {}
-        try:
-            sums, tainted = aggregate_transactions(iterator(path), wanted)
-            rows_seen += sum(n for _total, n in sums.values())
-            rows_seen += len(tainted)
-        except Exception as exc:
-            raise RuntimeError(f"source_file_rejected:{path}:{exc}") from exc
-        files_hit += 1
-        withheld = 0
-        for sym in sorted(set(sums) | set(tainted)):
-            if sym in tainted:
-                withheld += 1
-                continue
-            total, n = sums[sym]
-            out.write(json.dumps({
-                "symbol": sym, "trade_date": iso,
-                "source": args.source,
-                "turnover": format(total.normalize(), "f"),
-                "rows": n}) + "\\n")
-            written += 1
-        if tainted:
-            samples = "; ".join(
-                f"{s}={v!r}" for s, v in list(tainted.items())[:5])
-            print(f"WARN invalid transaction amounts in {path}: "
-                  f"{len(tainted)} symbol(s) affected, "
-                  f"{withheld} aggregate(s) suppressed; "
-                  f"samples: {samples}", file=sys.stderr)
-        withheld_total += withheld
-    out.flush()
-    os.fsync(out.fileno())
-    out.close()
-    os.replace(tmp_path, out_path)
+    try:
+      for iso in sorted(dates_symbols):
+          y, m, d = (int(p) for p in iso.split("-"))
+          rel = pattern.format(y=y, m=m, d=d, iso=iso)
+          path = root / rel if "{" not in pattern else root / rel
+          # kaggle pattern embeds the year dir already
+          if args.source == "kaggle":
+              path = root / rel
+          elif args.source == "hf":
+              path = root / rel
+          else:
+              path = root / rel
+          if not path.is_file():
+              continue
+          files_seen += 1
+          wanted = dates_symbols[iso]
+          sums = defaultdict(lambda: [Decimal(0), 0])
+          tainted = {}
+          try:
+              sums, tainted, file_rows_seen = aggregate_transactions(iterator(path), wanted)
+              rows_seen += file_rows_seen
+          except Exception as exc:
+              raise RuntimeError(f"source_file_rejected:{path}:{exc}") from exc
+          files_hit += 1
+          withheld = 0
+          for sym in sorted(set(sums) | set(tainted)):
+              if sym in tainted:
+                  withheld += 1
+                  continue
+              total, n = sums[sym]
+              out.write(json.dumps({
+                  "symbol": sym, "trade_date": iso,
+                  "source": args.source,
+                  "turnover": format(total.normalize(), "f"),
+                  "rows": n}) + "\n")
+              written += 1
+          if tainted:
+              samples = "; ".join(
+                  f"{s}={v!r}" for s, v in list(tainted.items())[:5])
+              print(f"WARN invalid transaction amounts in {path}: "
+                    f"{len(tainted)} symbol(s) affected, "
+                    f"{withheld} aggregate(s) suppressed; "
+                    f"samples: {samples}", file=sys.stderr)
+          withheld_total += withheld
+        out.flush()
+      os.fsync(out.fileno())
+      out.close()
+      os.replace(tmp_path, out_path)
+    except Exception:
+      out.close()
+      try:
+        os.unlink(tmp_path)
+      except FileNotFoundError:
+        pass
+      raise
     print(json.dumps({
         "source": args.source, "needed_dates": len(dates_symbols),
         "files_seen": files_seen, "files_with_rows": files_hit,
