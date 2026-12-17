@@ -181,6 +181,15 @@ class SourceIntegrityTests(unittest.TestCase):
             self.assertEqual(summary["coverage"]["admission_requests"], 14)
             self.assertEqual(summary["admitted_records"], 0)
             self.assertEqual(staging.validate(target), 0)
+            # Export the validated, generated text via hosted CI logs for
+            # publication as a new immutable repository evidence directory.
+            import base64
+            for file in sorted(target.iterdir()):
+                raw = file.read_bytes()
+                print("P309_EXPORT=" + json.dumps({
+                    "name": file.name, "sha256": hashlib.sha256(raw).hexdigest(),
+                    "base64": base64.b64encode(raw).decode("ascii"),
+                }, separators=(",", ":")))
 
     def test_pinned_source_snapshot_rejects_modification(self):
         with tempfile.TemporaryDirectory() as td:
