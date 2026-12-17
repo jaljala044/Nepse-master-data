@@ -766,8 +766,17 @@ def _run(args, manifest) -> int:
     doc_lines += [
         "", "## Constraints", ""]
     doc_lines += [f"- {c}" for c in summary["constraints"]]
-    doc_lines += ["", f"`admitted_records=0`; "
-                  "`production_activation=false`.", ""]
+    doc_lines += [
+        "",
+        "Versioned output is atomically published with a completion manifest "
+        "binding the CSV, JSON, report, and consumed-source manifest.",
+        "Validate the completed run with "
+        "`python3 tools/p272_ohlcv_conflict_adjudication.py validate "
+        "--output-dir <versioned-dir>`.",
+        "",
+        f"`admitted_records=0`; `production_activation=false`.",
+        "",
+    ]
     _publish_versioned_output(out_dir, fields_out, rows, summary,
                               doc_lines)
 
