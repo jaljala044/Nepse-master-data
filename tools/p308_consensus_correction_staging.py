@@ -126,6 +126,20 @@ def build_proposed_field(fr: dict, status: str, ca_flag: str) -> dict:
     }
 
 
+def build_proposed_record(gap_id: str, symbol: str, trade_date: str,
+                          security_id: str, proposed_fields: dict,
+                          ca_not_ready: bool) -> dict:
+    """Build the exact record persisted and hashed by the staging run."""
+    return {
+        "gap_id": gap_id, "symbol": symbol, "trade_date": trade_date,
+        "security_id": security_id,
+        "fields": proposed_fields,
+        "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+        "ca_readiness": "NOT_READY" if ca_not_ready else "READY",
+        "record_status": "RESEARCH_TIER_NOT_CANONICAL",
+    }
+
+
 def dec(v):
     try:
         if v in (None, ""):
@@ -359,13 +373,9 @@ def run():
                 "ca_flag": ("RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
                             if f in PRICE_FIELDS else "NOT_APPLICABLE")}
 
-        proposed_record = {
-            "gap_id": g, "symbol": sym, "trade_date": date,
-            "security_id": p272r.get("security_id", ""),
-            "fields": proposed_fields,
-            "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
-            "ca_readiness": "NOT_READY" if ca_not_ready else "READY",
-            "record_status": "RESEARCH_TIER_NOT_CANONICAL"}
+        proposed_record = build_proposed_record(
+            g, sym, date, p272r.get("security_id", ""),
+            proposed_fields, ca_not_ready)
         req_hash = sha256_obj(proposed_record)
         req_rows.append({
             "request_id": f"P308-AR-{g.split('-', 2)[-1]}",
