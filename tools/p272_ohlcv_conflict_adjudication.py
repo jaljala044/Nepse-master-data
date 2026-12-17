@@ -161,8 +161,9 @@ def _row_source_refs(source_manifest, archive_root: Path, trade_date: str):
     for role, path in expected:
         entry = indexed.get((role, str(path)))
         if entry is None:
-            entry = {"role": role, "path": str(path), "status": "NOT_READ",
-                     "sha256": None, "bytes": None}
+            raise ValueError(
+                f"consumed-source manifest missing expected entry: {role} {path}"
+            )
         refs.append(entry)
     return refs
 
@@ -307,6 +308,8 @@ def _field_verdicts(fields, recon, ctrl, srijan):
             verdict = "MISSING_RECON"
         elif ctrl_v in (None, ""):
             verdict = "MISSING_CONTROL"
+        elif _num(rv) is None or _num(ctrl_v) is None:
+            verdict = "INVALID_NUMERIC_EVIDENCE"
         elif _eq(rv, ctrl_v):
             verdict = "AGREES_ON_RECOMPUTE"
         else:
@@ -318,6 +321,8 @@ def _field_verdicts(fields, recon, ctrl, srijan):
                 consensus = "srijan_agrees_control"
             elif _eq(sv, rv):
                 consensus = "srijan_agrees_recon"
+            elif _num(sv) is None:
+                consensus = "srijan_unusable"
             else:
                 consensus = "srijan_differs_both"
         out.append({"field": f, "recon_value": rv,
@@ -368,6 +373,12 @@ def _disposition(key, gap, p240_row, fields, recon, ctrl, srijan,
     # 4. resolved by existing verified evidence: every flagged field
     #    already agrees on recompute (stale register entry), or a
     #    verified-tier value confirms control on all fields.
+    invalid_numeric = [v for v in verdicts
+                       if v["verdict"] == "INVALID_NUMERIC_EVIDENCE"]
+    if invalid_numeric:
+        return ("UNRESOLVED_INSUFFICIENT_EVIDENCE",
+                f"{len(invalid_numeric)} field(s) contain non-numeric or "
+                "non-finite evidence; raw values retained but unusable")
     differing = [v for v in verdicts if v["verdict"] == "DIFFERS"]
     if fields and len(verdicts) == len(fields) and all(
             v["verdict"] == "AGREES_ON_RECOMPUTE" for v in verdicts):
@@ -506,10 +517,12 @@ def _validate_versioned_output(out_dir: Path, csv_rows: list) -> list[str]:
         problems.append("completion manifest is not marked complete")
     if completion.get("artifact") != "p272_ohlcv_conflict_adjudication":
         problems.append("wrong completion manifest artifact")
-    if completion.get("manifest_version") != 1:
-        problems.append("unsupported completion manifest version")
-    if completion.get("admitted_records") != 0 or completion.get("production_activation") is not False:
-        problems.append("completion manifest has unsafe admission/activation values")
+    version = completion.get("manifest_version")
+    if type(version) is not int or version != 1:
+        problems.append("unsupported completion manifest version (exact integer 1 required)")
+    admitted = completion.get("admitted_records")
+    if type(admitted) is not int or admitted != 0 or completion.get("production_activation") is not False:
+        problems.append("completion manifest has unsafe admission/activation values (exact integer zero required)")
 
     expected_files = {
         "csv": OUT_CSV.name,
@@ -528,7 +541,10 @@ def _validate_versioned_output(out_dir: Path, csv_rows: list) -> list[str]:
         if not path.is_file():
             problems.append(f"missing versioned {key} output")
             continue
-        if entry.get("bytes") != path.stat().st_size:
+        output_bytes = entry.get("bytes")
+        if type(output_bytes) is not int or output_bytes < 0:
+            problems.append(f"invalid {key} output byte count (exact nonnegative integer required)")
+        elif output_bytes != path.stat().st_size:
             problems.append(f"{key} output byte-size mismatch")
         if entry.get("sha256") != _sha256(path):
             problems.append(f"{key} output SHA-256 mismatch")
@@ -551,8 +567,10 @@ def _validate_versioned_output(out_dir: Path, csv_rows: list) -> list[str]:
     manifest_entries = source_manifest["entries"]
     manifest_map = {}
     for entry in manifest_entries:
-        if not isinstance(entry, dict) or not entry.get("role") or not entry.get("path"):
-            problems.append("malformed consumed-source manifest entry")
+        if (not isinstance(entry, dict)
+                or not isinstance(entry.get("role"), str) or not entry["role"].strip()
+                or not isinstance(entry.get("path"), str) or not entry["path"].strip()):
+            problems.append("malformed consumed-source manifest entry: role/path must be nonempty strings")
             continue
         key = (entry["role"], entry["path"])
         if key in manifest_map:
@@ -562,7 +580,7 @@ def _validate_versioned_output(out_dir: Path, csv_rows: list) -> list[str]:
             digest = entry.get("sha256")
             if (not isinstance(digest, str) or len(digest) != 64
                     or any(ch not in "0123456789abcdef" for ch in digest)
-                    or not isinstance(entry.get("bytes"), int)
+                    or type(entry.get("bytes")) is not int
                     or entry.get("bytes") < 0):
                 problems.append(f"invalid PRESENT source manifest entry: {key}")
         elif entry.get("status") == "MISSING":
@@ -579,13 +597,25 @@ def _validate_versioned_output(out_dir: Path, csv_rows: list) -> list[str]:
         problems.append("completion manifest run id mismatch")
     if len(json_rows) != len(csv_rows):
         problems.append("CSV/JSON row count mismatch")
-    json_ids = [row.get("gap_id") for row in json_rows if isinstance(row, dict)]
-    if len(json_ids) != len(json_rows):
-        problems.append("versioned JSON contains non-object rows")
-    if len(set(json_ids)) != len(json_ids):
+    json_ids = []
+    for index, row in enumerate(json_rows):
+        if not isinstance(row, dict):
+            problems.append("versioned JSON contains non-object rows")
+            continue
+        gap_id = row.get("gap_id")
+        if not isinstance(gap_id, str) or not gap_id.strip():
+            problems.append(f"versioned JSON row {index} has invalid gap_id (nonempty string required)")
+            continue
+        json_ids.append(gap_id)
+    if len(json_ids) == len(json_rows) and len(set(json_ids)) != len(json_ids):
         problems.append("duplicate gap_id in versioned JSON")
-    json_by_id = {row.get("gap_id"): row for row in json_rows if isinstance(row, dict)}
-    archive_root = Path(summary.get("archive_root", ""))
+    json_by_id = {row["gap_id"]: row for row in json_rows
+                  if isinstance(row, dict) and isinstance(row.get("gap_id"), str)}
+    archive_root_value = summary.get("archive_root")
+    if not isinstance(archive_root_value, str) or not archive_root_value.strip():
+        problems.append("versioned summary archive_root must be a nonempty string")
+        return problems
+    archive_root = Path(archive_root_value)
     for row in csv_rows:
         gap_id = row.get("gap_id", "")
         json_row = json_by_id.get(gap_id)
@@ -603,10 +633,42 @@ def _validate_versioned_output(out_dir: Path, csv_rows: list) -> list[str]:
             continue
         if refs != json_row.get("source_manifest_refs"):
             problems.append(f"CSV/JSON source refs mismatch: {gap_id}")
-        expected_refs = _expected_refs_from_manifest(
-            source_manifest, archive_root, row.get("trade_date", ""))
+        try:
+            expected_refs = _expected_refs_from_manifest(
+                source_manifest, archive_root, row.get("trade_date", ""))
+        except ValueError:
+            problems.append(f"consumed-source manifest is incomplete for row: {gap_id}")
+            continue
         if refs != expected_refs:
             problems.append(f"row source refs do not match manifest: {gap_id}")
+        # Compare every semantic CSV field with its JSON counterpart. Decode
+        # the two JSON-encoded columns and normalize the CSV boolean/integer
+        # scalars before comparison; provenance-only parity is insufficient.
+        csv_semantic = {}
+        malformed_semantic = False
+        for field, value in row.items():
+            if field in {"source_manifest_refs", "field_verdicts"}:
+                try:
+                    csv_semantic[field] = json.loads(value)
+                except (TypeError, ValueError, json.JSONDecodeError):
+                    malformed_semantic = True
+                    break
+            elif field == "srijan_present":
+                if value not in {"True", "False"}:
+                    malformed_semantic = True
+                    break
+                csv_semantic[field] = value == "True"
+            elif field == "admitted_records":
+                if not isinstance(value, str) or not value.isdigit():
+                    malformed_semantic = True
+                    break
+                csv_semantic[field] = int(value)
+            else:
+                csv_semantic[field] = value
+        if malformed_semantic or any(
+                csv_semantic.get(field) != json_row.get(field)
+                for field in row):
+            problems.append(f"CSV/JSON semantic row mismatch: {gap_id}")
     return problems
 
 
@@ -622,9 +684,13 @@ def cmd_run(args) -> int:
 def _run(args, manifest) -> int:
     archive_root = Path(args.archive_root)
     gaps = _load_p266()
-    assert len(gaps) == 1352, f"expected 1352, got {len(gaps)}"
-    gap_ids = [g["gap_id"] for g in gaps]
-    assert len(set(gap_ids)) == 1352, "duplicate gap_id in inventory"
+    if len(gaps) != 1352:
+        raise ValueError(f"expected exactly 1352 inventory rows, got {len(gaps)}")
+    gap_ids = [g.get("gap_id") for g in gaps]
+    if any(not isinstance(gap_id, str) or not gap_id.strip() for gap_id in gap_ids):
+        raise ValueError("inventory contains invalid gap_id; nonempty strings required")
+    if len(set(gap_ids)) != 1352:
+        raise ValueError("duplicate gap_id in inventory")
 
     keys = {(g["symbol"], g["trade_date"]): g for g in gaps}
     dates = {g["trade_date"] for g in gaps}
@@ -695,9 +761,11 @@ def _run(args, manifest) -> int:
         })
 
     counts = Counter(r["disposition"] for r in rows)
-    assert sum(counts.values()) == 1352
+    if len(rows) != 1352 or sum(counts.values()) != 1352:
+        raise ValueError(f"adjudication row count must be 1352, got {len(rows)}")
     unknown = set(counts) - set(DISPOSITIONS)
-    assert not unknown, f"undocumented dispositions: {unknown}"
+    if unknown:
+        raise ValueError(f"undocumented dispositions: {sorted(unknown)}")
 
     fields_out = ["gap_id", "trade_date", "symbol", "security_id",
                   "conflict_class", "fields", "recon_source",
@@ -810,7 +878,11 @@ def _run(args, manifest) -> int:
 def cmd_validate(args) -> int:
     """Validate legacy evidence or a complete manifest-bound versioned run."""
     problems = []
-    versioned = bool(args.output_dir)
+    if args.output_dir is not None and (
+            not isinstance(args.output_dir, str) or not args.output_dir.strip()):
+        print("empty --output-dir is invalid for versioned validation", file=sys.stderr)
+        return 2
+    versioned = args.output_dir is not None
     out_dir = Path(args.output_dir) if versioned else None
     output = out_dir / OUT_CSV.name if versioned else OUT_CSV
     if not output.is_file():
