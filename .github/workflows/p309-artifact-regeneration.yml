@@ -1,8 +1,8 @@
 name: P309 artifact verification
 on:
-  pull_request:
+  push:
     branches:
-      - p308/consensus-correction-staging
+      - p309/payload-integrity
     paths:
       - tools/p308_consensus_correction_staging.py
       - test_p308_consensus_correction_staging.py
@@ -16,7 +16,7 @@ jobs:
   verify-artifacts:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out pull request revision
+      - name: Check out exact pushed revision
         uses: actions/checkout@v4
       - name: Set up Python
         uses: actions/setup-python@v5
