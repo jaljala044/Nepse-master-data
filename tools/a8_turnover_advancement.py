@@ -60,7 +60,7 @@ def load_symbol_date_sum(path: Path) -> dict[tuple[str, str], Decimal]:
     out = {}
     if not path.exists():
         return out
-    with open(path, newline="", encoding="utf-8-sig", errors="replace") as f:
+    with open(path, newline="", encoding="utf-8-sig") as f:
         for row_number, r in enumerate(csv.DictReader(f), start=1):
             d, s = (r.get("date") or r.get("businessDate") or "").strip(), \
                    (r.get("stock_symbol") or r.get("stockSymbol") or "").strip().upper()
@@ -215,7 +215,7 @@ def main() -> int:
         sym = fd["symbol"]
         found = False
         try:
-            with gzip.open(p, "rt", newline="", encoding="utf-8-sig", errors="replace") as f:
+            with gzip.open(p, "rt", newline="", encoding="utf-8-sig") as f:
                 for r in csv.DictReader(f):
                     if str(r.get("stock_symbol", "")).upper() == sym:
                         found = True
@@ -284,7 +284,7 @@ def main() -> int:
         except Exception:
             continue
         try:
-            with open(kg, newline="", encoding="utf-8-sig", errors="replace") as f:
+            with open(kg, newline="", encoding="utf-8-sig") as f:
                 for r in csv.DictReader(f):
                     s = str(r.get("Symbol", "")).upper()
                     if s in wanted:
@@ -331,25 +331,33 @@ def main() -> int:
         sym = c["symbol"]
         per = {}
         try:
-            with open(files["kaggle"], newline="", encoding="utf-8-sig", errors="replace") as f:
+            with open(files["kaggle"], newline="", encoding="utf-8-sig") as f:
                 per["kaggle"] = {str(r.get("Transact. No.")): required_dec(r.get("Amount"), f"{files['kaggle']}:{sym}:Amount")
                                  for r in csv.DictReader(f) if str(r.get("Symbol", "")).upper() == sym}
-        except Exception:
+        except FileNotFoundError:
             per["kaggle"] = {}
         try:
-            doc = json.loads(files["chukul"].read_text())
-            per["chukul"] = {str(r.get("transaction")): required_dec(r.get("amount"), f"{files['chukul']}:{sym}:amount")
-                             for r in doc if str(r.get("symbol", "")).upper() == sym}
-        except Exception:
+            doc = json.loads(files["chukul"].read_text(encoding="utf-8"),
+                             parse_float=Decimal)
+            if not isinstance(doc, list):
+                raise ValueError(f"invalid_chukul_payload_not_list:{files['chukul']}")
+            if any(not isinstance(row, dict) for row in doc):
+                raise ValueError(f"invalid_chukul_row:{files['chukul']}")
+            per["chukul"] = {
+                str(row.get("transaction")): required_dec(
+                    row.get("amount"), f"{files['chukul']}:{sym}:amount")
+                for row in doc if str(row.get("symbol", "")).upper() == sym}
+        except FileNotFoundError:
             per["chukul"] = {}
         try:
             per["hf"] = {}
-            with gzip.open(files["hf"], "rt", newline="", encoding="utf-8-sig", errors="replace") as f:
+            with gzip.open(files["hf"], "rt", newline="", encoding="utf-8-sig") as f:
                 for r in csv.DictReader(f):
                     if str(r.get("stock_symbol", "")).upper() == sym:
-                        per["hf"][str(r.get("contract_no"))] = required_dec(r.get("amount"), f"{files['hf']}:{sym}:amount")
-        except Exception:
-            pass
+                        per["hf"][str(r.get("contract_no"))] = required_dec(
+                            r.get("amount"), f"{files['hf']}:{sym}:amount")
+        except FileNotFoundError:
+            per["hf"] = {}
         all_ids = set().union(*[set(v) for v in per.values()])
         kg_only = len(set(per.get("kaggle", {})) - set(per.get("chukul", {})) - set(per.get("hf", {})))
         agree_pair = len(set(per.get("chukul", {})) & set(per.get("hf", {})))
@@ -383,16 +391,16 @@ def main() -> int:
                     amt = [required_dec(r.get("amount"), f"{path}:amount") for r in rows_s]
                 elif name == "hf":
                     rows_s = []
-                    with gzip.open(path, "rt", newline="", encoding="utf-8-sig", errors="replace") as f:
+                    with gzip.open(path, "rt", newline="", encoding="utf-8-sig") as f:
                         for r in csv.DictReader(f):
                             if str(r.get("stock_symbol", "")).upper() == sym:
                                 rows_s.append(r)
-                    qty = [dec(r.get("quantity")) for r in rows_s]
-                    rate = [dec(r.get("rate")) for r in rows_s]
-                    amt = [dec(r.get("amount")) for r in rows_s]
+                    qty = [required_dec(r.get("quantity"), f"{path}:quantity") for r in rows_s]
+                    rate = [required_dec(r.get("rate"), f"{path}:rate") for r in rows_s]
+                    amt = [required_dec(r.get("amount"), f"{path}:amount") for r in rows_s]
                 else:
                     rows_s = []
-                    with open(path, newline="", encoding="utf-8-sig", errors="replace") as f:
+                    with open(path, newline="", encoding="utf-8-sig") as f:
                         for r in csv.DictReader(f):
                             if str(r.get("Symbol", "")).upper() == sym:
                                 rows_s.append(r)
