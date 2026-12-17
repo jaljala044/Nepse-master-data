@@ -321,8 +321,8 @@ def main() -> int:
 
     # ---------- T09 successor generation candidate ----------
     manifest = {
-"overlay_completion": overlay_binding,
-                "candidate_id": "rel-2026-12-06a-turnover-candidate",
+        "overlay_completion": overlay_binding,
+        "candidate_id": "rel-2026-12-06a-turnover-candidate",
         "parent_generation": PARENT_GENERATION,
         "parent_dataset_sha256": args.parent_dataset_sha256,
         "overlay_sha256": recon["overlay_sha256"],
