@@ -259,6 +259,31 @@ def classify(key, ledger_te, sidecar, corr, fsidx):
     return rec
 
 
+
+def validate_ledger_sidecar_bijection(ledger_rows, sidecar):
+    """Require unique ledger keys and exact sidecar coverage for eligible rows."""
+    seen = set()
+    eligible = set()
+    for sym, sid, td, evidence in ledger_rows:
+        key = (sym, sid, td)
+        if key in seen:
+            raise ValueError(f"duplicate_ledger_key:{key}")
+        seen.add(key)
+        if evidence == "SOURCE_TURNOVER_PRESENT_NOT_CARRIED":
+            eligible.add(key)
+    side_keys = set(sidecar)
+    if side_keys != eligible:
+        missing = sorted(eligible - side_keys)
+        unexpected = sorted(side_keys - eligible)
+        raise ValueError(
+            "ledger_sidecar_bijection_violation:"
+            f"missing_sidecar={len(missing)}:"
+            f"unexpected_sidecar={len(unexpected)}:"
+            f"unexpected_examples={unexpected[:5]}")
+    return {"ledger_keys": len(seen), "eligible_keys": len(eligible),
+            "sidecar_keys": len(side_keys)}
+
+
 def build_overlay(ledger_rows, sidecar, corr, fsidx, sidecar_sha):
     out = []
     counts = {}
@@ -290,12 +315,29 @@ def main() -> int:
     ap.add_argument("--summary", default=None)
     args = ap.parse_args()
 
+
     side_p = Path(args.sidecar)
+    side_sha_before = sha256_file(side_p)
     sidecar = load_sidecar(side_p)
     side_sha = sha256_file(side_p)
-    ledger_rows = load_ledger(Path(args.ledger))
-    corr = load_corroboration(Path(args.corroboration)) \
-        if args.corroboration else {}
+    if side_sha != side_sha_before:
+        raise ValueError("sidecar_changed_while_reading")
+    ledger_p = Path(args.ledger)
+    ledger_sha_before = sha256_file(ledger_p)
+    ledger_rows = load_ledger(ledger_p)
+    ledger_sha = sha256_file(ledger_p)
+    if ledger_sha != ledger_sha_before:
+        raise ValueError("ledger_changed_while_reading")
+    corr = {}
+    corr_sha = None
+    if args.corroboration:
+        corr_p = Path(args.corroboration)
+        corr_sha_before = sha256_file(corr_p)
+        corr = load_corroboration(corr_p)
+        corr_sha = sha256_file(corr_p)
+        if corr_sha != corr_sha_before:
+            raise ValueError("corroboration_changed_while_reading")
+    bijection = validate_ledger_sidecar_bijection(ledger_rows, sidecar)
     fs_digests = {}
     if args.fs_index:
         fsidx, fs_digests = verified_fs_index(
@@ -315,6 +357,9 @@ def main() -> int:
     summary = {
         "kind": "a3_turnover_evidence_propagation",
         "ledger_rows": len(ledger_rows),
+        "ledger_sha256": ledger_sha,
+        "ledger_sidecar_bijection": bijection,
+        "corroboration_sha256": corr_sha,
         "sidecar_rows": len(sidecar),
         "sidecar_sha256": side_sha,
         "corroboration_rows": len(corr),
