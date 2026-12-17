@@ -1,0 +1,33 @@
+{
+  "status": "INSTALLED_RESTRICTED_STAGING",
+  "date": "2026-07-24",
+  "transactions": 70158,
+  "quantity": 13769100,
+  "turnover_npr": "6267226722.57",
+  "database_sha256": "204ea7d50f0564c0b9092258b717d10d9ce01d49df66996a84c26e9d3106d400",
+  "daily_candles": 353,
+  "valid_candles": 352,
+  "invalid_candles_held": [
+    "NBBD2085"
+  ],
+  "external_security_id_unavailable": {
+    "GRDBLP": 3,
+    "HEIP": 7,
+    "HIDCLP": 157,
+    "NIMBPO": 18,
+    "RBCLPO": 4,
+    "SLBBLP": 1
+  },
+  "admitted_records": 0,
+  "production_activation": false,
+  "replay_status": "VERIFIED_REPLAY",
+  "replay_database_sha256": "204ea7d50f0564c0b9092258b717d10d9ce01d49df66996a84c26e9d3106d400",
+  "rollback_status": "INTERRUPTED_AFTER_70158_INSERTS_NO_TABLES_COMMITTED",
+  "exact_symbol_control_matches": 353,
+  "contract_date_mismatches": 0,
+  "duplicate_contracts": 0,
+  "malformed_ohlc_excluded": [
+    "NBBD2085"
+  ],
+  "scope": "ISOLATED_RESTRICTED_STAGING"
+}

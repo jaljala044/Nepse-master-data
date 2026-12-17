@@ -77,17 +77,53 @@ class TestParsers(unittest.TestCase):
         self.assertEqual(r["format"], "csv")
         self.assertEqual(r["row_count"], 1)
 
+    def _chukul(self, rows, name="2026-07-24.json"):
+        original = self._tmp(".json", json.dumps(rows))
+        path = original.with_name(name)
+        original.rename(path)
+        return path
+
+    def _trade(self, **overrides):
+        return {"id": 1, "transaction": "2026072401000001", "symbol": "ADBL",
+                "quantity": 10, "rate": 100, "amount": 1000, **overrides}
+
     def test_chukul_bydate_json(self):
-        p = self._tmp(".json", json.dumps([
-            {"id": 1, "transaction": "T1", "symbol": "ADBL",
-             "quantity": 10, "rate": 100, "amount": 1000}]))
-        r = v.inspect_json_floorsheet(p, "2026-07-24")
+        r = v.inspect_json_floorsheet(self._chukul([self._trade()]), "2026-07-24")
         self.assertEqual(r["schema_status"], "FLOORSHEET_TXN_JSON")
-        self.assertEqual(r["row_count"], 1)
-        self.assertEqual(r["symbol_count"], 1)
+        self.assertEqual(r["date_identity_status"], "FILENAME_AND_CONTRACT_DATES_MATCH")
+        self.assertEqual((r["row_count"], r["symbol_count"], r["parse_status"]), (1, 1, "OK"))
+
+    def test_chukul_rejects_wrong_or_unrecognized_filename(self):
+        for name, reason in (("2026-07-25.json", "FILENAME_DATE_MISMATCH"),
+                             ("latest.json", "UNRECOGNIZED_BYDATE_FILENAME")):
+            with self.subTest(name=name):
+                r = v.inspect_json_floorsheet(self._chukul([self._trade()], name), "2026-07-24")
+                self.assertEqual(r["parse_status"], "FAIL:" + reason)
+
+    def test_chukul_rejects_conflicting_transaction_dates(self):
+        for trade in (self._trade(transaction="2026072501000001"),
+                      self._trade(businessDate="2026-07-25")):
+            with self.subTest(trade=trade):
+                r = v.inspect_json_floorsheet(self._chukul([trade]), "2026-07-24")
+                self.assertEqual(r["parse_status"], "FAIL:TRANSACTION_DATE_MISMATCH")
+
+    def test_chukul_rejects_duplicate_contract_even_if_amount_differs(self):
+        path = self._chukul([self._trade(), self._trade(amount=2000)])
+        r = v.inspect_json_floorsheet(path, "2026-07-24")
+        self.assertEqual(r["duplicate_key_count"], 1)
+        self.assertEqual(r["parse_status"], "FAIL:DUPLICATE_CONTRACT_ID")
+
+    def test_chukul_rejects_malformed_rows(self):
+        for rows in ({"unexpected": [self._trade()]}, [None],
+                     [self._trade(symbol=" ")], [self._trade(rate="NaN")],
+                     [self._trade(quantity="1.5")]):
+            with self.subTest(rows=rows):
+                r = v.inspect_json_floorsheet(self._chukul(rows), "2026-07-24")
+                self.assertTrue(r["parse_status"].startswith("FAIL:"))
 
     def test_json_parse_error_fails_closed(self):
         p = self._tmp(".json", "{not json")
+        p = p.rename(p.with_name("2026-07-24.json"))
         r = v.inspect_json_floorsheet(p, "2026-07-24")
         self.assertTrue(r["parse_status"].startswith("FAIL"))
 
