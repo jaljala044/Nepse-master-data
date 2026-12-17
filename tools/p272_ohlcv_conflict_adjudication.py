@@ -772,50 +772,41 @@ def _run(args, manifest) -> int:
 
 
 def cmd_validate(args) -> int:
-    """Deterministic validation of the emitted ledger."""
+    """Validate legacy evidence or a complete manifest-bound versioned run."""
     problems = []
-    output = Path(args.output_dir) / OUT_CSV.name if args.output_dir else OUT_CSV
+    versioned = bool(args.output_dir)
+    out_dir = Path(args.output_dir) if versioned else None
+    output = out_dir / OUT_CSV.name if versioned else OUT_CSV
     if not output.is_file():
         print("missing output CSV", file=sys.stderr)
         return 2
-    with output.open(newline="") as fh:
+    with output.open(newline="", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
     if len(rows) != 1352:
         problems.append(f"row count {len(rows)} != 1352")
-    ids = [r["gap_id"] for r in rows]
+    ids = [r.get("gap_id", "") for r in rows]
     if len(set(ids)) != len(ids):
         problems.append("duplicate gap_id")
-    bad = [r["gap_id"] for r in rows
-           if r["disposition"] not in DISPOSITIONS]
+    bad = [r.get("gap_id", "") for r in rows
+           if r.get("disposition") not in DISPOSITIONS]
     if bad:
         problems.append(f"undocumented dispositions: {bad[:5]}")
-    if any(r["admitted_records"] != "0" for r in rows):
+    if any(r.get("admitted_records") != "0" for r in rows):
         problems.append("nonzero admitted_records")
-    # every row must carry evidence refs + a reason
-    for r in rows:
-        if not r.get("source_manifest_sha256"):
-            problems.append(f"missing source manifest digest: {r['gap_id']}")
-        try:
-            refs = json.loads(r.get("source_manifest_refs", ""))
-            roles = {entry.get("role") for entry in refs}
-            required_roles = {"inventory", "register", "mismatch", "identity",
-                              "reconstruction", "control",
-                              "secondary_annotation", "ca_readiness"}
-            if roles != required_roles:
-                problems.append(f"incomplete source manifest refs: {r['gap_id']}")
-            if any(not entry.get("path") or not entry.get("status")
-                   for entry in refs):
-                problems.append(f"invalid source manifest ref: {r['gap_id']}")
-        except (TypeError, ValueError, json.JSONDecodeError):
-            problems.append(f"invalid source manifest refs: {r['gap_id']}")
-        if not r.get("reason"):
-            problems.append(f"missing reason: {r['gap_id']}")
-        if not (r.get("p240_evidence") and r.get("recon_evidence")
-                and r.get("control_evidence")):
-            problems.append(f"missing evidence refs: {r['gap_id']}")
+    for row in rows:
+        if not row.get("reason"):
+            problems.append(f"missing reason: {row.get('gap_id', '')}")
+        if not (row.get("p240_evidence") and row.get("recon_evidence")
+                and row.get("control_evidence")):
+            problems.append(f"missing evidence refs: {row.get('gap_id', '')}")
+    # Historical default validation remains compatible with the preserved CSV,
+    # which predates the consumed-source manifest columns. New provenance checks
+    # apply only when an explicit versioned output directory is selected.
+    if versioned:
+        problems.extend(_validate_versioned_output(out_dir, rows))
     if problems:
-        for p in problems[:20]:
-            print("FAIL:", p)
+        for problem in problems[:20]:
+            print("FAIL:", problem)
         return 1
     print(f"OK: {len(rows)} rows, all dispositions documented, "
           "admitted_records=0")
