@@ -148,6 +148,34 @@ class VersionedManifestTests(unittest.TestCase):
             json.dumps(completion, sort_keys=True), encoding="utf-8")
         return out_dir, row, completion
 
+    def test_output_directory_must_be_outside_source_roots(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            archive = Path(tmp) / "archive"
+            archive.mkdir()
+            with self.assertRaisesRegex(ValueError, "outside source/archive roots"):
+                p._safe_output_dir(p.ROOT / "generated-p272", archive)
+            with self.assertRaisesRegex(ValueError, "outside source/archive roots"):
+                p._safe_output_dir(archive / "generated-p272", archive)
+            safe = p._safe_output_dir(Path(tmp) / "new-output", archive)
+            self.assertEqual(safe, (Path(tmp) / "new-output").resolve())
+
+    def test_existing_output_directory_is_never_reused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            archive = Path(tmp) / "archive"
+            archive.mkdir()
+            output = Path(tmp) / "already-there"
+            output.mkdir()
+            with self.assertRaises(FileExistsError):
+                p._safe_output_dir(output, archive)
+
+    def test_non_object_completion_manifest_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp) / "versioned"
+            out_dir.mkdir()
+            (out_dir / p.MANIFEST_NAME).write_text("[]", encoding="utf-8")
+            problems = p._validate_versioned_output(out_dir, [])
+            self.assertTrue(any("must be a JSON object" in x for x in problems))
+
     def test_incomplete_versioned_directory_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp) / "interrupted"
