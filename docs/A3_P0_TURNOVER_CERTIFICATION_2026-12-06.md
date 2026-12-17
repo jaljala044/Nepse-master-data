@@ -67,11 +67,11 @@ Conflict decomposition (1,712): 1,434 chukul-vs-kaggle disagreements concentrate
 
 ## T05 — propagation implemented
 
-`tools/a3_turnover_propagation.py` emits the per-record overlay above: status per canonical record bound to `sidecar_sha256`, ledger dimension preserved verbatim, corroboration sources and floorsheet detail recorded. Bijection violations (`PRESENT_NOT_CARRIED` without sidecar row, sidecar orphans) fail closed and are surfaced (`sidecar_orphans_not_in_ledger=0` on 05a). Agent-8 binds the overlay (or its status column) into the successor certification records — other gates untouched.
+`tools/a3_turnover_propagation.py` emits the per-record overlay above: status per canonical record bound to `sidecar_sha256`, ledger dimension preserved verbatim, corroboration sources and floorsheet detail recorded. Before output publication, it enforces unique ledger keys and an exact bijection between `SOURCE_TURNOVER_PRESENT_NOT_CARRIED` ledger keys and sidecar keys; this also rejects sidecar values attached to `SOURCE_TURNOVER_MISSING` rows. It hashes ledger, sidecar and corroboration inputs before and after reading and fails if bytes change during the read. CSV and optional summary files are atomically replaced; a completion manifest is published last and binds their SHA-256 digests. Consumers must verify the manifest and both output hashes before using the overlay. No record admission or production activation is implied.
 
 ## T06 — adversarial tests
 
-`test_a3_turnover_certification.py` — **22 tests green**: duplicate sidecar/corroboration/floorsheet keys rejected; non-decimal/NaN/Infinity rejected; non-EXACT_AGREE verdicts rejected; unknown floorsheet source rejected; bijection violation → `BIJECTION_VIOLATION`; missing → `MISSING` with empty value; candidate only on ≥2-source exact agreement; rounding variance requires mutual consistency and |Δ|<1; conflicts never promote; sidecar orphans surfaced.
+`test_a3_turnover_certification.py` — **33 tests expected after the follow-up PR**: duplicate sidecar/corroboration/floorsheet keys rejected; non-decimal/NaN/Infinity rejected; non-EXACT_AGREE verdicts rejected; unknown floorsheet source rejected; bijection violation → `BIJECTION_VIOLATION`; missing → `MISSING` with empty value; candidate only on ≥2-source exact agreement; rounding variance requires mutual consistency and |Δ|<1; conflicts never promote; sidecar orphans surfaced.
 
 ## T07 — Agent-8 coordination
 
