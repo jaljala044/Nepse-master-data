@@ -76,3 +76,8 @@ At pinned SocrateAI repository commit `ffcc5c12f25a8344ec4e08fe1ff699301ead7c69`
 | 2020-08-30 | 146 / 146 | 0 | 0 | 186 |
 
 Exact Git blob hashes and source paths are recorded in `evidence/p126_socrateai_ohlcv_leads_2026-12-17.csv`. These counts are not treated as row-level reconciliation: the underlying ShareSansar daily CSV bytes were unavailable, and the two sources have different row counts. The SocrateAI README does not establish the upstream origin for these OHLCV files; source lineage, source rights and independence are therefore **unverified**. These are secondary OHLCV leads only, not independent confirmation of the ShareSansar audit and not floorsheet evidence. No rows are admitted.
+
+
+### 2020-07-26 dated session-control lead
+
+The accessible `NEPSE_P01_recovery_evidence.zip` was materialized read-only and its archive SHA-256 verified as `57c45295c0ddcf6025b6bd767d898f8348bf86d5e13a72ba81c0ea0645713a18`. Its `P01_Evidence/session_candidates.csv` member SHA-256 is `dd3ee3a9e81882789fb21ed9b2dc2ef4a7dfe91cbdc3ffc628275950c8a9beae`. The 2020-07-26 row records a Nepalpatra report that attributes 190 companies, 4,500,603 shares and NPR 1,942,679,380 turnover to NEPSE; it also notes a Nepal Live report corroborating 190 companies and a 22.40-point index gain, with rounded turnover differing. The row remains `DATED_OPEN_CANDIDATE` and `canonical_approved=false`. This is a dated market-session control lead, not contract-level floorsheet evidence and not a full-session contract reconciliation. It is preserved separately in `evidence/p126_session_control_leads_2026-12-17.csv`.
