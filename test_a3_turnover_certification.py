@@ -22,6 +22,67 @@ def _write_csv(path, fields, rows):
         w.writerows(rows)
 
 
+
+class FloorsheetIndexFailClosedTests(unittest.TestCase):
+    def test_chukul_malformed_json_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "bad.json"
+            path.write_text("[", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "invalid_chukul_json"):
+                fsi.iter_chukul(path).__next__()
+
+    def test_chukul_non_list_payload_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "bad.json"
+            path.write_text('{"symbol":"AAA","amount":10}', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "not_list"):
+                fsi.iter_chukul(path).__next__()
+
+    def test_invalid_only_symbol_is_counted_and_withheld(self):
+        sums, tainted, rows_seen = fsi.aggregate_transactions(
+            [("AAA", None, "NaN")], {"AAA"})
+        self.assertNotIn("AAA", sums)
+        self.assertEqual(tainted["AAA"], "NaN")
+        self.assertEqual(rows_seen, 1)
+
+    def test_invalid_row_taints_valid_subtotal(self):
+        sums, tainted, rows_seen = fsi.aggregate_transactions(
+            [("AAA", fsi._dec("100"), "100"),
+             ("AAA", None, "NaN")], {"AAA"})
+        self.assertEqual(str(sums["AAA"][0]), "100")
+        self.assertIn("AAA", tainted)
+        self.assertEqual(rows_seen, 2)
+
+    def test_malformed_source_does_not_replace_existing_index(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            staging = root / "staging"
+            source = staging / "chukul_floorsheet" / "bydate"
+            source.mkdir(parents=True)
+            (source / "2024-01-02.json").write_text("[", encoding="utf-8")
+            sidecar = root / "sidecar.csv"
+            _write_csv(sidecar, ["symbol", "security_id", "trade_date",
+                                 "turnover"],
+                       [{"symbol": "AAA", "security_id": "1",
+                         "trade_date": "2024-01-02", "turnover": "100"}])
+            ledger = root / "ledger.csv"
+            _write_csv(ledger, ["symbol", "security_id", "trade_date",
+                                "turnover_evidence"], [])
+            output = root / "index.jsonl"
+            output.write_text("previous-valid-index\\n", encoding="utf-8")
+            argv = ["a3_turnover_floorsheet_index.py",
+                    "--staging", str(staging), "--sidecar", str(sidecar),
+                    "--ledger", str(ledger), "--source", "chukul",
+                    "--out", str(output)]
+            with patch("sys.argv", argv):
+                with self.assertRaisesRegex(RuntimeError, "source_file_rejected"):
+                    fsi.main()
+            self.assertEqual(output.read_text(encoding="utf-8"),
+                             "previous-valid-index\\n")
+            self.assertEqual([p.name for p in root.iterdir()
+                              if p.name.startswith(".index.jsonl.")], [])
+
+
 class LoaderAdversarialTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
