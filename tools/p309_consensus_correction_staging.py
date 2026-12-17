@@ -87,6 +87,22 @@ SOURCE_BLOB_PINS = {
 }
 
 
+# SHA-256 of the same Git-blob-qualified bytes, hosted CI 50099623686.
+UNDERLYING_SHA256_PINS = {
+    "evidence/p213_reconstructed_ohlcv_v2/2015-08-06.csv": "1ef111736dbe6d7c3e4112391b2d0bcb03eef722a5d7b2be3242a6cbc280f1e8",
+    "evidence/p213_reconstructed_ohlcv_v2/2015-11-03.csv": "dbb8f25fdcb77d83a933890bc80622fde131be47302e9bddb723df2112d78045",
+    "evidence/p213_reconstructed_ohlcv_v2/2015-11-29.csv": "c257627ba620a188a92f05a0b069a6bd577c0b2eccb377a213b4b1e40cb507e7",
+    "evidence/p213_reconstructed_ohlcv_v2/2016-01-17.csv": "9181317cf69ed5075e56e63fc46288cbf7a562916d24f7e5368e22371223b4b2",
+    "evidence/p213_reconstructed_ohlcv_v2/2016-05-12.csv": "0f172eb368a4e8d1ac405cd86b655749976994017873b42f694c6a0b71cdcb51",
+    "evidence/p213_reconstructed_ohlcv_v2/2016-06-09.csv": "4300e6278d43f9183dc2d2010ab12bf8aa383556d441da3d3e09cf37103e34f5",
+    "evidence/p213_reconstructed_ohlcv_v2/2016-07-04.csv": "18602abee0db61df501f27c0c6a051ba371102a94b9770576d15909e556d5a43",
+    "evidence/p213_reconstructed_ohlcv_v2/2016-07-25.csv": "ea66fe66e9a8cd877ffb4173bb6975b433fc5c2cf303e866570e98404875950e",
+    "evidence/p213_reconstructed_ohlcv_v2/2016-11-08.csv": "ee5fe1083fa82d259548c11c8e86168afacd5ae07e74ed3823674c4093d7ec36",
+    "verified/ohlcv/daily/ohlcv_verified_2015.csv": "e96090c8e3d5fa93a9563258812549ece196231b56a3e5528d433dc751131f0e",
+    "verified/ohlcv/daily/ohlcv_verified_2016.csv": "56e4bf191a6af48920cd51a6e6add5da0f73f45a7e1a3d8790970da125f3c65d"
+}
+
+
 def pinned_source_rows(path):
     key = path.relative_to(ROOT).as_posix()
     expected = SOURCE_BLOB_PINS.get(key)
@@ -98,6 +114,8 @@ def pinned_source_rows(path):
     blob = hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
     if blob != expected:
         raise ValueError("underlying source blob mismatch: " + key)
+    if hashlib.sha256(raw).hexdigest() != UNDERLYING_SHA256_PINS.get(key):
+        raise ValueError("underlying source SHA-256 mismatch: " + key)
     return list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline="")))
 
 
