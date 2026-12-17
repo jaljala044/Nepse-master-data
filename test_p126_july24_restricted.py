@@ -47,19 +47,49 @@ class TestJuly24Restricted(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Valid candle view read-back mismatch"):
             staging.install(self.database, self.trades, candles)
 
-    def test_cleanup_guard_preserves_any_durable_schema(self):
-        self.assertEqual(staging.install(self.database, self.trades, self.candles),
-                         "INSTALLED_RESTRICTED_STAGING")
-        reserved = self.database.stat()
-        self.assertFalse(staging._reservation_is_confirmed_empty(self.database, reserved))
+    def test_build_uses_private_attempt_directory_and_publishes_atomically(self):
+        real_link = staging.os.link
+        observed = {}
 
-    def test_cleanup_guard_allows_only_owned_empty_reservation(self):
-        self.database.touch(exist_ok=False)
-        reserved = self.database.stat()
-        self.assertTrue(staging._reservation_is_confirmed_empty(self.database, reserved))
-        replacement = self.database.with_suffix(".replacement")
-        replacement.touch()
-        self.assertFalse(staging._reservation_is_confirmed_empty(replacement, reserved))
+        def inspect_link(source, destination):
+            observed["source"] = Path(source)
+            observed["destination"] = Path(destination)
+            self.assertNotEqual(observed["source"].parent, self.database.parent)
+            self.assertTrue(observed["source"].parent.name.startswith(".evidence.sqlite.attempt-"))
+            self.assertTrue(observed["source"].is_file())
+            return real_link(source, destination)
+
+        with patch.object(staging.os, "link", side_effect=inspect_link):
+            self.assertEqual(staging.install(self.database, self.trades, self.candles),
+                             "INSTALLED_RESTRICTED_STAGING")
+
+        self.assertEqual(observed["destination"], self.database)
+        self.assertFalse(observed["source"].exists())
+        self.assertTrue(self.database.is_file())
+        with closing(sqlite3.connect(self.database)) as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM transactions").fetchone(), (1,))
+
+    def test_no_clobber_publication_preserves_concurrent_destination(self):
+        real_link = staging.os.link
+        competing_bytes = b"owned by concurrent process"
+
+        def create_competing_destination(source, destination):
+            Path(destination).write_bytes(competing_bytes)
+            return real_link(source, destination)
+
+        with patch.object(staging.os, "link", side_effect=create_competing_destination):
+            with self.assertRaises(sqlite3.DatabaseError):
+                staging.install(self.database, self.trades, self.candles)
+
+        self.assertEqual(self.database.read_bytes(), competing_bytes)
+
+    def test_post_publication_verification_failure_preserves_database(self):
+        with patch.object(staging, "_verify_database", side_effect=[None, ValueError("read-back fault")]):
+            with self.assertRaisesRegex(ValueError, "read-back fault"):
+                staging.install(self.database, self.trades, self.candles)
+        self.assertTrue(self.database.is_file())
+        with closing(sqlite3.connect(self.database)) as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM transactions").fetchone(), (1,))
 
     def test_failure_after_insert_rolls_back_every_table(self):
         with patch.object(staging, "verify", side_effect=ValueError("interruption before commit")):
