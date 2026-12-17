@@ -679,26 +679,11 @@ def _run(args, manifest) -> int:
                   "source_manifest_sha256", "source_manifest_refs",
                   "field_verdicts", "disposition", "reason",
                   "ca_readiness", "p269_disposition", "admitted_records"]
-    # Keep the historical outputs immutable; new run is explicitly versioned.
+    # The final directory is published only after all outputs and the
+    # completion manifest have been written to a temporary sibling directory.
     out_dir = Path(args.output_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out_csv = out_dir / OUT_CSV.name
-    out_json = out_dir / OUT_JSON.name
-    doc = out_dir / DOC.name
-    if any(p.resolve() in {OUT_CSV.resolve(), OUT_JSON.resolve(), DOC.resolve()}
-           for p in (out_csv, out_json, doc)):
-        raise ValueError("output directory must not overwrite original evidence")
-    if any(p.exists() for p in (out_csv, out_json, doc)):
-        raise FileExistsError("versioned output already exists")
-    with out_csv.open("x", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=fields_out)
-        w.writeheader()
-        for r in rows:
-            w.writerow({**r,
-                         "field_verdicts": json.dumps(
-                             r["field_verdicts"], sort_keys=True),
-                         "source_manifest_refs": json.dumps(
-                             r["source_manifest_refs"], sort_keys=True)})
+    if out_dir.exists():
+        raise FileExistsError("versioned output directory already exists")
 
     # high-priority clusters for later evidence recovery
     by_class = Counter(r["conflict_class"] for r in rows)
@@ -745,11 +730,6 @@ def _run(args, manifest) -> int:
         "admitted_records": 0,
         "production_activation": False,
     }
-    out_json.write_text(json.dumps(
-        {"summary": summary, "rows": [
-            {k: v for k, v in r.items()} for r in rows]},
-        indent=1, sort_keys=True) + "\n")
-
     # doc
     doc_lines = [
         "# P272 — OHLCV Reconciliation Conflict Adjudication",
@@ -780,10 +760,11 @@ def _run(args, manifest) -> int:
     doc_lines += [f"- {c}" for c in summary["constraints"]]
     doc_lines += ["", f"`admitted_records=0`; "
                   "`production_activation=false`.", ""]
-    doc.write_text("\n".join(doc_lines))
+    _publish_versioned_output(out_dir, fields_out, rows, summary,
+                              doc_lines)
 
     print(f"wrote {OUT_CSV.name} ({len(rows)} rows), "
-          f"{OUT_JSON.name}, {DOC.name}")
+          f"{OUT_JSON.name}, {DOC.name}, {MANIFEST_NAME}")
     for d in DISPOSITIONS:
         if counts.get(d):
             print(f"  {d}: {counts[d]}")
