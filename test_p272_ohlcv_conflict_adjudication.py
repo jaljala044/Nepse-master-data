@@ -85,25 +85,69 @@ class TestVersionedOutputValidation(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         out_dir = Path(temp.name) / "versioned"
         out_dir.mkdir()
-        rows = list(csv.DictReader(CSV.open(newline="", encoding="utf-8")))
-        fieldnames = list(rows[0])
-        payload = json.loads(JSN.read_text(encoding="utf-8"))
+        archive_root = Path(temp.name) / "archive"
+        date = "2016-01-01"
+        year = date[:4]
+        expected = [
+            ("inventory", m.P266_CSV),
+            ("register", m.P240_CSV),
+            ("mismatch", m.P226_CSV),
+            ("identity", m.IDENTITY_CSV),
+            ("reconstruction", m.RECON_DIR / f"{date}.csv"),
+            ("control", m.CONTROL_DIR / f"ohlcv_verified_{year}.csv"),
+            ("secondary_annotation", archive_root / "data" / "staging" /
+             "srijan_nepse_data" / "daily" / year / f"{date}.csv"),
+            ("ca_readiness", m.P248_READINESS),
+        ]
+        entries = [
+            {"role": role, "path": str(path), "status": "MISSING",
+             "sha256": None, "bytes": None}
+            for role, path in expected
+        ]
+        source_manifest = m._manifest_payload(
+            {(entry["role"], entry["path"]): entry for entry in entries})
+        refs = m._row_source_refs(source_manifest, archive_root, date)
+        row = {
+            "gap_id": "gap-1", "trade_date": date, "symbol": "ABC",
+            "source_manifest_sha256": source_manifest["sha256"],
+            "source_manifest_refs": json.dumps(refs, sort_keys=True),
+            "field_verdicts": json.dumps([], sort_keys=True),
+            "srijan_present": "False",
+            "disposition": "UNRESOLVED_INSUFFICIENT_EVIDENCE",
+            "reason": "fixture evidence remains unresolved",
+            "ca_readiness": "NOT_READY", "admitted_records": "0",
+        }
+        fieldnames = list(row)
+        payload = {
+            "summary": {
+                "generated_at": "2026-12-17T00:00:00+00:00",
+                "archive_root": str(archive_root),
+                "consumed_source_manifest": source_manifest,
+                "admitted_records": 0,
+                "production_activation": False,
+            },
+            "rows": [{
+                **row,
+                "source_manifest_refs": refs,
+                "field_verdicts": [],
+                "srijan_present": False,
+                "admitted_records": 0,
+            }],
+        }
         if drop_column:
             fieldnames.remove(drop_column)
-            for row in rows:
-                row.pop(drop_column, None)
-            for row in payload["rows"]:
-                row.pop(drop_column, None)
+            row.pop(drop_column, None)
+            payload["rows"][0].pop(drop_column, None)
         if mutate:
-            mutate(rows, payload)
+            mutate([row], payload)
         with (out_dir / m.OUT_CSV.name).open("w", newline="", encoding="utf-8") as fh:
             writer = csv.DictWriter(fh, fieldnames=fieldnames)
             writer.writeheader()
-            writer.writerows(rows)
+            writer.writerow(row)
         (out_dir / m.OUT_JSON.name).write_text(
             json.dumps(payload, indent=1, sort_keys=True) + "\\n",
             encoding="utf-8")
-        shutil.copyfile(m.DOC, out_dir / m.DOC.name)
+        (out_dir / m.DOC.name).write_text("test report", encoding="utf-8")
         outputs = {}
         for key, name in (("csv", m.OUT_CSV.name),
                           ("json", m.OUT_JSON.name), ("doc", m.DOC.name)):
@@ -113,21 +157,15 @@ class TestVersionedOutputValidation(unittest.TestCase):
                 "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                 "bytes": path.stat().st_size,
             }
-        summary = payload["summary"]
-        completion = {
+        (out_dir / m.MANIFEST_NAME).write_text(json.dumps({
             "artifact": "p272_ohlcv_conflict_adjudication",
-            "manifest_version": 1,
-            "complete": True,
-            "run_id": summary.get("generated_at"),
-            "source_manifest_sha256": summary["consumed_source_manifest"]["sha256"],
-            "outputs": outputs,
-            "admitted_records": 0,
+            "manifest_version": 1, "complete": True,
+            "run_id": payload["summary"]["generated_at"],
+            "source_manifest_sha256": source_manifest["sha256"],
+            "outputs": outputs, "admitted_records": 0,
             "production_activation": False,
-        }
-        (out_dir / m.MANIFEST_NAME).write_text(
-            json.dumps(completion, indent=1, sort_keys=True) + "\\n",
-            encoding="utf-8")
-        return out_dir, rows, fieldnames
+        }, indent=1, sort_keys=True) + "\\n", encoding="utf-8")
+        return out_dir, [row], fieldnames
 
     def test_rejects_csv_with_missing_output_column(self):
         out_dir, rows, fieldnames = self._fixture(drop_column="reason")
