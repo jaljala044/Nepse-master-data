@@ -209,6 +209,25 @@ def fs_candidate(fs_slot: dict):
     return next(iter(vals))
 
 
+
+def floorsheet_detail(fs_slot: dict, sidecar_val: Decimal | None = None) -> str:
+    """Preserve each source amount and its comparison verdict in the overlay."""
+    if not fs_slot:
+        return ""
+    if sidecar_val is None:
+        return ";".join(
+            f"{src}={dec_str(fs_slot[src][0])}:NO_SIDECAR_COMPARISON"
+            for src in sorted(fs_slot))
+    agree, conflict, rounding = fs_verdicts(sidecar_val, fs_slot)
+    verdict_by_source = {}
+    verdict_by_source.update({src: "EXACT_AGREE" for src in agree})
+    verdict_by_source.update({src: "ROUNDING_VARIANCE" for src in rounding})
+    verdict_by_source.update({src: "CONFLICT" for src in conflict})
+    return ";".join(
+        f"{src}={dec_str(fs_slot[src][0])}:{verdict_by_source[src]}"
+        for src in sorted(fs_slot))
+
+
 def classify(key, ledger_te, sidecar, corr, fsidx):
     """Return overlay field dict for one canonical record."""
     sym, sid, td = key
@@ -225,23 +244,25 @@ def classify(key, ledger_te, sidecar, corr, fsidx):
     }
     if fs_slot:
         rec["floorsheet_sources"] = ";".join(sorted(fs_slot))
-        rec["floorsheet_detail"] = ";".join(
-            f"{s}={dec_str(fs_slot[s][0])}" for s in sorted(fs_slot))
     if ledger_te == "SOURCE_TURNOVER_MISSING":
+        rec["floorsheet_detail"] = floorsheet_detail(fs_slot)
         rec["turnover_status"] = "MISSING"
         cand = fs_candidate(fs_slot)
         if cand is not None:
             rec["floorsheet_candidate"] = cand
         return rec
     if ledger_te != "SOURCE_TURNOVER_PRESENT_NOT_CARRIED":
+        rec["floorsheet_detail"] = floorsheet_detail(fs_slot)
         rec["turnover_status"] = "LEDGER_DIMENSION_UNKNOWN"
         return rec
     val = sidecar.get(key)
     if val is None:
         # bijection violation — fail closed, never fabricate
+        rec["floorsheet_detail"] = floorsheet_detail(fs_slot)
         rec["turnover_status"] = "BIJECTION_VIOLATION"
         return rec
     rec["turnover_value"] = dec_str(val)
+    rec["floorsheet_detail"] = floorsheet_detail(fs_slot, val)
     if key in corr:
         if corr[key] == val:
             rec["turnover_status"] = "CORROBORATED_OFFICIAL"
