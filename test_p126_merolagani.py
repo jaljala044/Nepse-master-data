@@ -4,7 +4,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.p126_merolagani import DATE_FIELD, PAGER, Page, ValidationError, gather, install
+from tools.p126_merolagani import (
+    DATE_FIELD, PAGER, Page, ValidationError, capture_target, exact_product,
+    exact_sum, gather, install,
+)
 
 DAY = "2017-03-06"
 CONTRACT = "2017030601000001"
@@ -20,8 +23,9 @@ def page(first, last, total, pages, row, date="2017/03/06"):
             f'<table><tr>{header}</tr><tr>{cells}</tr></table>').encode()
 
 
-def row(serial=1, contract=CONTRACT, amount="21.00"):
-    return (serial, contract, "NABIL", "58", "42", 2, "10.50", amount)
+def row(serial=1, contract=CONTRACT, amount="21.00",
+        quantity=2, rate="10.50"):
+    return (serial, contract, "NABIL", "58", "42", quantity, rate, amount)
 
 
 class MerolaganiRecoveryTests(unittest.TestCase):
@@ -37,6 +41,50 @@ class MerolaganiRecoveryTests(unittest.TestCase):
     def test_rejects_invalid_amount(self):
         with self.assertRaisesRegex(ValidationError, "differs from amount"):
             Page(page(1, 1, 1, 1, row(amount="20.99"))).trades(DAY)
+
+    def test_rejects_huge_advertised_range_before_serial_allocation(self):
+        content = page(1, 100000000, 100000000, 1, row())
+        with self.assertRaisesRegex(ValidationError, "row count differs"):
+            Page(content).trades(DAY)
+
+    def test_large_decimal_product_and_sum_are_exact(self):
+        rate = "1234567890123456789012345678.1"
+        amount = "3703703670370370367037037034.3"
+        content = page(1, 1, 1, 1, row(quantity=3, rate=rate, amount=amount))
+        limits, rows = Page(content).trades(DAY)
+        self.assertEqual(limits, (1, 1, 1, 1))
+        self.assertEqual(rows[0][5], 3)
+        self.assertEqual(
+            exact_product(Decimal("3"), Decimal(rate)), Decimal(amount))
+        self.assertEqual(
+            exact_sum([Decimal(amount), Decimal(amount)]),
+            Decimal("7407407340740740734074074068.6"))
+        with self.assertRaisesRegex(ValidationError, "Quantity × rate"):
+            Page(page(1, 1, 1, 1, row(
+                quantity=3, rate=rate,
+                amount="3703703670370370367037037034"))).trades(DAY)
+
+    def test_capture_target_retries_incomplete_attempt_without_overwrite(self):
+        with tempfile.TemporaryDirectory() as temp:
+            destination = Path(temp)
+            first, prior = capture_target(destination, DAY)
+            self.assertIsNone(prior)
+            (first / "partial.html").write_text("partial")
+            second, prior = capture_target(destination, DAY)
+            self.assertIsNone(prior)
+            self.assertNotEqual(first, second)
+            self.assertTrue((first / "partial.html").exists())
+            self.assertEqual(second.name, "attempt-0001")
+            receipt = {
+                "status": "STAGED_SOURCE_CANDIDATE",
+                "database_status": "STAGED_SOURCE_CANDIDATE",
+                "evidence_package_status": "COMPLETE",
+            }
+            (second / "symbol_totals.csv").write_text("symbol,contracts,quantity,turnover\n")
+            (second / "receipt.json").write_text(json.dumps(receipt))
+            third, prior = capture_target(destination, DAY)
+            self.assertIsNone(third)
+            self.assertEqual(prior, receipt)
 
     def test_rejects_rows_beyond_pager_and_conflicting_empty_message(self):
         response = page(1, 1, 1, 1, row())
