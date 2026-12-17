@@ -409,9 +409,9 @@ def main() -> int:
     manifest = {
         "kind": "a3_turnover_evidence_propagation_completion",
         "complete": True,
-        "overlay_path": str(overlay_path),
+        "overlay_path": str(overlay_path.resolve()),
         "overlay_sha256": hashlib.sha256(overlay_text.encode("utf-8")).hexdigest(),
-        "summary_path": str(summary_path) if summary_path else None,
+        "summary_path": str(summary_path.resolve()) if summary_path else None,
         "summary_sha256": (hashlib.sha256(summary_text.encode("utf-8")).hexdigest()
                            if summary_path else None),
         "admitted_records": 0,
