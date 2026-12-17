@@ -29,6 +29,13 @@ class Agent8AmountParsingTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "invalid_or_missing_amount"):
                 module.required_dec("NaN", "fixture")
 
+    def test_absent_transaction_sample_is_not_reported_as_zero(self):
+        self.assertEqual(
+            advancement.transaction_sum_display({}), "NO_MATCHING_ROWS")
+        self.assertEqual(
+            advancement.transaction_sum_display({"tx-1": advancement.required_dec("100", "test")}),
+            "100")
+
     def test_advancement_csv_sum_rejects_invalid_amount_instead_of_partial_sum(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "source.csv"
