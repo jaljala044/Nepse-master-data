@@ -77,14 +77,44 @@ class TestParsers(unittest.TestCase):
         self.assertEqual(r["format"], "csv")
         self.assertEqual(r["row_count"], 1)
 
+    def _named_json(self, filename, records):
+        td = tempfile.TemporaryDirectory()
+        self.addCleanup(td.cleanup)
+        directory = Path(td.name) / "bydate"
+        directory.mkdir()
+        p = directory / filename
+        p.write_text(json.dumps(records), encoding="utf-8")
+        return p
+
     def test_chukul_bydate_json(self):
-        p = self._tmp(".json", json.dumps([
+        p = self._named_json("2026-07-24.json", [
             {"id": 1, "transaction": "T1", "symbol": "ADBL",
-             "quantity": 10, "rate": 100, "amount": 1000}]))
+             "quantity": 10, "rate": 100, "amount": 1000}])
         r = v.inspect_json_floorsheet(p, "2026-07-24")
         self.assertEqual(r["schema_status"], "FLOORSHEET_TXN_JSON")
         self.assertEqual(r["row_count"], 1)
         self.assertEqual(r["symbol_count"], 1)
+        self.assertEqual(r["date_identity_status"], "BYDATE_FILENAME")
+
+    def test_chukul_wrong_filename_date_is_rejected(self):
+        p = self._named_json("2026-07-23.json", [
+            {"id": 1, "transaction": "T1", "symbol": "ADBL"}])
+        r = v.inspect_json_floorsheet(p, "2026-07-24")
+        self.assertEqual(r["date_identity_status"], "FILENAME_DATE_MISMATCH")
+
+    def test_chukul_record_date_mismatch_is_rejected(self):
+        p = self._named_json("2026-07-24.json", [
+            {"id": 1, "transaction": "T1", "symbol": "ADBL",
+             "date": "2026-07-23"}])
+        r = v.inspect_json_floorsheet(p, "2026-07-24")
+        self.assertEqual(r["date_identity_status"], "RECORD_DATE_MISMATCH")
+
+    def test_chukul_unparseable_record_date_is_rejected(self):
+        p = self._named_json("2026-07-24.json", [
+            {"id": 1, "transaction": "T1", "symbol": "ADBL",
+             "date": "24/07/2026"}])
+        r = v.inspect_json_floorsheet(p, "2026-07-24")
+        self.assertEqual(r["date_identity_status"], "RECORD_DATE_UNPARSEABLE")
 
     def test_json_parse_error_fails_closed(self):
         p = self._tmp(".json", "{not json")
