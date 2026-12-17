@@ -43,8 +43,38 @@ def path_lineages(source_paths: str) -> list[str]:
     return sorted(found)
 
 
+def verify_input_pins(root: Path, input_pins: dict) -> dict[str, str]:
+    """Verify the exact Git blob SHA-1 pins before consuming source evidence."""
+    if not isinstance(input_pins, dict) or not input_pins:
+        raise AssertionError("input_pins must be a non-empty object")
+
+    verified: dict[str, str] = {}
+    root = root.resolve()
+    for name, pin in input_pins.items():
+        assert isinstance(pin, dict), f"{name}: pin must be an object"
+        relative_path = pin.get("path")
+        expected_sha = pin.get("git_blob_sha1")
+        assert isinstance(relative_path, str) and relative_path, f"{name}: missing path"
+        assert isinstance(expected_sha, str) and len(expected_sha) == 40, f"{name}: invalid Git blob SHA-1"
+        assert all(char in "0123456789abcdef" for char in expected_sha), f"{name}: invalid Git blob SHA-1"
+        path = (root / relative_path).resolve()
+        assert path.is_relative_to(root), f"{name}: path escapes repository root"
+        assert path.is_file(), f"{name}: pinned input is missing: {relative_path}"
+        actual_sha = git_blob_sha1(path.read_bytes())
+        assert actual_sha == expected_sha, (
+            f"{name}: Git blob SHA-1 mismatch for {relative_path}: "
+            f"expected {expected_sha}, got {actual_sha}"
+        )
+        verified[name] = actual_sha
+    return verified
+
+
 def validate(root: Path = ROOT) -> dict:
     evidence = root / "evidence"
+    manifest_path = evidence / "p301_full_session_disposition_2026-12-16.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    verified_input_pins = verify_input_pins(root, manifest.get("input_pins"))
+
     calendar = read_csv(evidence / "session_calendar_extension_2026-11-29.csv")
     missing_source = read_csv(evidence / "p301_missing_sessions_ledger.csv")
     ledger = read_csv(evidence / "p301_full_session_disposition_2026-12-16.csv")
@@ -133,6 +163,7 @@ def validate(root: Path = ROOT) -> dict:
         "missing_daily_bars_only": daily_only,
         "extra_recon_dates": len(extra_dates),
         "p296_output_files": len(recon_files),
+        "verified_input_pins": len(verified_input_pins),
         "admitted_records": 0,
         "status": "PASS",
     }
