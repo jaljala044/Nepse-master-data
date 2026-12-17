@@ -15,6 +15,7 @@ admitted_records=0; nothing promoted; no merges.
 from __future__ import annotations
 
 import argparse
+from a8_overlay_contract import load_verified_overlay
 import csv
 import gzip
 import hashlib
@@ -114,7 +115,7 @@ def main() -> int:
     hf_root = staging / "hf_floorsheet"
     monthly_root = staging / "nepse_floorsheet_monthly"
 
-    rows = list(csv.DictReader(open(args.overlay)))
+    rows, overlay_binding = load_verified_overlay(Path(args.overlay))
 
     # ---------- 1. APHL official-source package ----------
     aphl_file = monthly_root / "2026_07_29_floorsheet_monthly.csv"
@@ -366,6 +367,7 @@ def main() -> int:
 
     # ---------- manifest ----------
     manifest = {
+        "overlay_completion": overlay_binding,
         "package_id": "rel-2026-12-06c-turnover-evidence-package",
         "parent_chain": ["rel-2026-12-05a", "rel-2026-12-06a-turnover-candidate",
                           "rel-2026-12-06b-turnover-candidate"],

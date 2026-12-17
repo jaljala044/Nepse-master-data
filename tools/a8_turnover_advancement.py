@@ -13,6 +13,7 @@ No promotion, no admission; admitted_records=0.
 from __future__ import annotations
 
 import argparse
+from a8_overlay_contract import load_verified_overlay
 import csv
 import gzip
 import hashlib
@@ -145,7 +146,7 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     ev_dir.mkdir(parents=True, exist_ok=True)
 
-    rows = list(iter_overlay(Path(args.overlay)))
+    rows, overlay_binding = load_verified_overlay(Path(args.overlay))
     idx = build_extra_indexes(staging)
     idx_sizes = {k: len(v) for k, v in idx.items()}
 
@@ -495,6 +496,7 @@ def main() -> int:
     # ---------- successor generation candidate v2 ----------
     cand2 = out_dir
     manifest = {
+        "overlay_completion": overlay_binding,
         "candidate_id": "rel-2026-12-06b-turnover-candidate",
         "parent_candidate": "rel-2026-12-06a-turnover-candidate",
         "parent_generation": "rel-2026-12-05a",
@@ -515,6 +517,7 @@ def main() -> int:
         json.dumps(manifest, indent=2, sort_keys=True))
 
     recon = {
+        "overlay_completion": overlay_binding,
         "ledger_rows": len(rows),
         "unique_keys": len({(r["symbol"], r["trade_date"]) for r in rows}),
         "status_counts": dict(Counter(r["turnover_status"] for r in rows)),
