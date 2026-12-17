@@ -320,10 +320,12 @@ def run():
             if f in proposed_fields:
                 continue
             proposed_fields[f] = {
-                "proposed_value": (c_row or {}).get(f, ""),
-                "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+                "proposed_value": None,
+                "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+                "basis": "BLOCKED_EVIDENCE_ONLY",
                 "ca_flag": ("RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
                             if f in PRICE_FIELDS else "NOT_APPLICABLE")}
+            blocked_fields_g.append(f)
 
         proposed_record = {
             "gap_id": g, "symbol": sym, "trade_date": date,
@@ -436,6 +438,32 @@ def run():
     return summary
 
 
+def validate_request_payload(request, payload, field_rows):
+    """Reject actionable fields while independent lineage remains unverified."""
+    errors = []
+    gap = request["gap_id"]
+    for key in ("gap_id", "symbol", "trade_date", "security_id"):
+        if payload.get(key) != request.get(key):
+            errors.append(f"payload identity mismatch {gap}:{key}")
+    fields = payload["fields"]
+    expected = {"open", "high", "low", "close", "volume", "turnover"}
+    staged = {norm_field(row["field"]) for row in field_rows
+              if row["gap_id"] == gap}
+    expected |= staged
+    declared = set(filter(None, request["blocked_fields"].split("|")))
+    if set(fields) != expected or declared != expected:
+        errors.append(f"blocked field coverage mismatch {gap}")
+    for field in expected:
+        item = fields.get(field)
+        if (not isinstance(item, dict) or "proposed_value" not in item
+                or item["proposed_value"] is not None
+                or item.get("status") not in FIELD_STATUSES
+                or not item["status"].startswith("BLOCKED")
+                or item.get("basis") != "BLOCKED_EVIDENCE_ONLY"):
+            errors.append(f"blocked value leakage {gap}:{field}")
+    return errors
+
+
 def validate():
     problems = []
     frows = list(csv.DictReader(OUT_FIELD_CSV.open(newline="")))
@@ -455,11 +483,7 @@ def validate():
             payload = json.loads(r["proposed_record_json"])
             if sha256_obj(payload) != r["proposed_record_sha256"]:
                 problems.append(f"payload hash mismatch {r['gap_id']}")
-            blocked = set(filter(None, r["blocked_fields"].split("|")))
-            for field in blocked:
-                item = payload["fields"].get(field)
-                if item is None or item.get("proposed_value") is not None or not item.get("status", "").startswith("BLOCKED"):
-                    problems.append(f"blocked value leakage {r['gap_id']}:{field}")
+            problems.extend(validate_request_payload(r, payload, frows))
         except (KeyError, TypeError, ValueError, json.JSONDecodeError):
             problems.append(f"invalid payload {r['gap_id']}")
         if r["status"] != "PENDING_INDEPENDENT_REVIEW":
