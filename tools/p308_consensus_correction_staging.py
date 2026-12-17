@@ -150,7 +150,7 @@ def identity_map():
     return {r["symbol"]: r for r in load_csv(P217_CSV)}
 
 
-def verify_field(row306, audit_row, ctrl_row, ident_row, recon_row=None):
+def verify_field(row306, audit_row, ctrl_row, ident_row, recon_row=None, ca_ready=False):
     """Deterministic per-field verification. Returns (status, checks)."""
     checks = {}
     field = norm_field(row306["field"])
@@ -200,17 +200,23 @@ def verify_field(row306, audit_row, ctrl_row, ident_row, recon_row=None):
     checks["identity_master_present"] = ident_row is not None
     checks["symbol_in_identity_master"] = ident_row is not None
 
-    # price basis: control must be raw; CA unresolved -> flag, not block
+    # Price proposals are blocked while corporate-action basis is NOT_READY.
     if field in PRICE_FIELDS:
         checks["control_price_basis_raw"] = (
             ctrl_row is not None and ctrl_row.get("price_basis") == "raw")
+        checks["corporate_action_ready"] = bool(ca_ready)
     else:
         checks["control_price_basis_raw"] = True
+        checks["corporate_action_ready"] = True
+
+    # Lineage labels alone do not prove independent origin. Underlying source
+    # manifests/URLs and timestamps are not pinned by this staging package.
+    checks["independent_source_lineage_verified"] = False
 
     failed = [k for k, v in checks.items() if not v]
     if not failed:
         status = "PROPOSED_PENDING_REVIEW"
-    elif failed == ["proposed_matches_agreement"]:
+    elif not checks["proposed_matches_agreement"]:
         # P306's proposed value contradicts its own consensus verdict
         # (e.g. FLOORSHEET_SRIJAN rows carry the dissenting control value)
         status = "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS"
@@ -264,7 +270,7 @@ def run():
         proposed_fields = {}
         blocked_fields_g = []
         for fr in grows:
-            status, checks = verify_field(fr, audit, c_row, ident, rr)
+            status, checks = verify_field(fr, audit, c_row, ident, rr, ca_ready=not ca_not_ready)
             field = norm_field(fr["field"])
             if status.startswith("BLOCKED"):
                 blocked_fields_g.append(field)
@@ -337,6 +343,7 @@ def run():
             "proposed_record_json": json.dumps(proposed_record, sort_keys=True, separators=(",", ":")),
             "p306_package_sha256": sha256_file(P306_CSV),
             "p307_audit_sha256": sha256_file(P307_AUDIT),
+            "p307_commit": PINNED["p307_commit"],
             "p272_ledger_sha256": sha256_file(P272_CSV),
             "p301_ledger_sha256": sha256_file(P301_CSV),
             "p286_audit_sha256": sha256_file(P286_AUDIT),
