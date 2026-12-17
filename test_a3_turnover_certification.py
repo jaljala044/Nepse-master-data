@@ -239,6 +239,9 @@ class ClassifyTests(unittest.TestCase):
         rec = prop.classify(key, "SOURCE_TURNOVER_PRESENT_NOT_CARRIED",
                             side, {}, fsidx)
         self.assertEqual(rec["turnover_status"], "ROUNDING_VARIANCE")
+        self.assertEqual(
+            rec["floorsheet_detail"],
+            "chukul=100.55:ROUNDING_VARIANCE;hf=100.55:ROUNDING_VARIANCE;kaggle=100.55:ROUNDING_VARIANCE")
 
     def test_rounding_requires_mutual_consistency(self):
         key = ("AAA", "1", "2024-01-02")
