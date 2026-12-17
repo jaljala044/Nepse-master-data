@@ -125,6 +125,8 @@ class VersionedManifestTests(unittest.TestCase):
                 "generated_at": "2026-12-17T00:00:00+00:00",
                 "archive_root": str(archive_root),
                 "consumed_source_manifest": source_manifest,
+                "admitted_records": 0,
+                "production_activation": False,
             },
             "rows": [{
                 "gap_id": "gap-1", "trade_date": date, "symbol": "ABC",
