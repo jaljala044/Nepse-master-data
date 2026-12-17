@@ -254,7 +254,10 @@ def _safe_out_dir(out_dir: Path) -> Path:
         rel = candidate.relative_to(staging_root)
     except ValueError:
         raise StagingError("output must be a child of data/staging")
-    _require(len(rel.parts) > 0, "output must be a child of data/staging")
+    # Direct children only: a nested destination could live inside another
+    # published bundle, whose exact-file-set verification would then reject
+    # both itself and the nested publication.
+    _require(len(rel.parts) == 1, "output must be a direct child of data/staging")
     current = staging_root
     for part in rel.parts:
         current = current / part

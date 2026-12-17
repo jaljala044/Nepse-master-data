@@ -109,6 +109,13 @@ class TestP309ExactKeyStaging(unittest.TestCase):
         self.assertEqual(manifest["files"], [])
         self.assertEqual(list(self.out.iterdir()), [self.out / st.MANIFEST_NAME])
 
+    def test_nested_destination_inside_bundle_rejected(self):
+        st.apply_corrections(self.out, self.rows)
+        nested = self.out / "child"
+        with self.assertRaises(st.StagingError):
+            st.apply_corrections(nested, self.rows)
+        self.assertTrue(st.verify(self.out)["ok"])
+
     def test_symlink_destination_is_rejected(self):
         outside = self.root / "outside"
         outside.mkdir()
