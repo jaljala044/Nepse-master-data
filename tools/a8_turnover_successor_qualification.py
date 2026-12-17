@@ -78,7 +78,7 @@ def floorsheet_sum_for(staging: Path, source: str, symbol: str, date: str) -> tu
         if not p.exists():
             return None, 0
         total, n = Decimal("0"), 0
-        with open(p, newline="", encoding="utf-8-sig", errors="replace") as f:
+        with open(p, newline="", encoding="utf-8-sig") as f:
             for r in csv.DictReader(f):
                 if str(r.get("Symbol", "")).strip().upper() == symbol:
                     total += required_dec(r.get("Amount"), f"{p}:Amount")
@@ -89,7 +89,7 @@ def floorsheet_sum_for(staging: Path, source: str, symbol: str, date: str) -> tu
         if not p.exists():
             return None, 0
         total, n = Decimal("0"), 0
-        with gzip.open(p, "rt", newline="", encoding="utf-8-sig", errors="replace") as f:
+        with gzip.open(p, "rt", newline="", encoding="utf-8-sig") as f:
             for r in csv.DictReader(f):
                 if str(r.get("stock_symbol", "")).strip().upper() == symbol:
                     total += required_dec(r.get("amount"), f"{p}:amount")
@@ -100,10 +100,9 @@ def floorsheet_sum_for(staging: Path, source: str, symbol: str, date: str) -> tu
         if not p.exists():
             return None, 0
         try:
-            doc = json.loads(p.read_text())
+            doc = json.loads(p.read_text(encoding="utf-8"), parse_float=Decimal)
         except (json.JSONDecodeError, UnicodeDecodeError):
             return None, -1  # corrupt/truncated staged file
-        total, n = Decimal("0"), 0
         if not isinstance(doc, list):
             raise ValueError(f"invalid_chukul_payload_not_list:{p}")
         total, n = Decimal("0"), 0
