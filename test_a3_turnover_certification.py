@@ -283,6 +283,39 @@ class ClassifyTests(unittest.TestCase):
         self.assertEqual(rec["turnover_value"], "100")
 
 
+
+class BijectionValidationTests(unittest.TestCase):
+    def test_exact_eligible_ledger_sidecar_bijection(self):
+        ledger = [
+            ("AAA", "1", "2024-01-02", "SOURCE_TURNOVER_MISSING"),
+            ("BBB", "2", "2024-01-03", "SOURCE_TURNOVER_PRESENT_NOT_CARRIED"),
+        ]
+        sidecar = {("BBB", "2", "2024-01-03"): prop.dec("10")}
+        result = prop.validate_ledger_sidecar_bijection(ledger, sidecar)
+        self.assertEqual(result["ledger_keys"], 2)
+        self.assertEqual(result["eligible_keys"], 1)
+        self.assertEqual(result["sidecar_keys"], 1)
+
+    def test_missing_eligible_sidecar_key_rejected(self):
+        ledger = [("AAA", "1", "2024-01-02",
+                   "SOURCE_TURNOVER_PRESENT_NOT_CARRIED")]
+        with self.assertRaisesRegex(ValueError, "missing_sidecar=1"):
+            prop.validate_ledger_sidecar_bijection(ledger, {})
+
+    def test_sidecar_key_on_missing_ledger_row_rejected(self):
+        ledger = [("AAA", "1", "2024-01-02", "SOURCE_TURNOVER_MISSING")]
+        sidecar = {("AAA", "1", "2024-01-02"): prop.dec("10")}
+        with self.assertRaisesRegex(ValueError, "unexpected_sidecar=1"):
+            prop.validate_ledger_sidecar_bijection(ledger, sidecar)
+
+    def test_duplicate_ledger_key_rejected(self):
+        row = ("AAA", "1", "2024-01-02",
+               "SOURCE_TURNOVER_PRESENT_NOT_CARRIED")
+        with self.assertRaisesRegex(ValueError, "duplicate_ledger_key"):
+            prop.validate_ledger_sidecar_bijection([row, row],
+                                                   {row[:3]: prop.dec("10")})
+
+
 class OverlayIntegrityTests(unittest.TestCase):
     def test_sidecar_orphan_surfaced(self):
         ledger = [("AAA", "1", "2024-01-02",
