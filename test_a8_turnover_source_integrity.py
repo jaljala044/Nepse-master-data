@@ -39,6 +39,16 @@ class Agent8AmountParsingTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "invalid_or_missing_amount"):
                 advancement.load_symbol_date_sum(path)
 
+    def test_advancement_rejects_amount_without_symbol_or_date(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "source.csv"
+            write_csv(path, ["date", "stock_symbol", "amount"], [
+                {"date": "2024-01-02", "stock_symbol": "AAA", "amount": "100"},
+                {"date": "2024-01-02", "stock_symbol": "", "amount": "25"},
+            ])
+            with self.assertRaisesRegex(ValueError, "unkeyed_transaction_row"):
+                advancement.load_symbol_date_sum(path)
+
     def test_advancement_official_json_corruption_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             staging = Path(tmp)
@@ -59,6 +69,20 @@ class Agent8AmountParsingTests(unittest.TestCase):
                 {"Symbol": "AAA", "Amount": ""},
             ])
             with self.assertRaisesRegex(ValueError, "invalid_or_missing_amount"):
+                qualification.floorsheet_sum_for(
+                    staging, "kaggle", "AAA", "2024-01-02")
+
+    def test_successor_kaggle_rejects_amount_without_symbol(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            staging = Path(tmp)
+            path = staging / "nepse_historical_floorsheet" / "2024"
+            path.mkdir(parents=True)
+            source = path / "2024_01_02_floorsheet.csv"
+            write_csv(source, ["Symbol", "Amount"], [
+                {"Symbol": "AAA", "Amount": "100"},
+                {"Symbol": "", "Amount": "25"},
+            ])
+            with self.assertRaisesRegex(ValueError, "unkeyed_kaggle_transaction"):
                 qualification.floorsheet_sum_for(
                     staging, "kaggle", "AAA", "2024-01-02")
 
