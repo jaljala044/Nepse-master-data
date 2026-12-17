@@ -143,6 +143,12 @@ def main() -> int:
     root = staging / subdir
 
     out_path = Path(args.out)
+    resolved_out = out_path.resolve()
+    protected_inputs = [Path(args.sidecar).resolve(), Path(args.ledger).resolve()]
+    if resolved_out in protected_inputs:
+        raise ValueError("output_must_not_overwrite_sidecar_or_ledger")
+    if resolved_out.is_relative_to(staging.resolve()):
+        raise ValueError("output_must_be_outside_read_only_staging")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp_path = tempfile.mkstemp(prefix="." + out_path.name + ".",
                                     suffix=".tmp", dir=str(out_path.parent))
