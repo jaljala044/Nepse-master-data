@@ -504,7 +504,7 @@ def _publish_versioned_output(out_dir: Path, fields_out: list, rows: list,
         raise
 
 
-def _validate_versioned_output(out_dir: Path, csv_rows: list) -> list[str]:
+def _validate_versioned_output(out_dir: Path, csv_rows: list, csv_fieldnames: list) -> list[str]:
     """Verify completion, exact output bytes, source manifest, and row references."""
     problems = []
     out_dir = Path(out_dir)
@@ -565,9 +565,19 @@ def _validate_versioned_output(out_dir: Path, csv_rows: list) -> list[str]:
         return problems + ["invalid versioned summary JSON"]
     if not isinstance(source_manifest, dict) or not isinstance(source_manifest.get("entries"), list):
         return problems + ["invalid consumed-source manifest"]
+    if (not isinstance(summary, dict)
+            or type(summary.get("admitted_records")) is not int
+            or summary.get("admitted_records") != 0
+            or summary.get("production_activation") is not False):
+        problems.append("versioned summary has unsafe admission/activation values (exact integer zero and literal false required)")
     json_rows = payload.get("rows")
     if not isinstance(json_rows, list):
         return problems + ["versioned JSON rows are not a list"]
+    expected_columns = set(json_rows[0]) if json_rows and isinstance(json_rows[0], dict) else set()
+    if (not isinstance(csv_fieldnames, list)
+            or len(csv_fieldnames) != len(set(csv_fieldnames))
+            or set(csv_fieldnames) != expected_columns):
+        problems.append("CSV header does not match the complete versioned output column set")
     manifest_entries = source_manifest["entries"]
     manifest_map = {}
     for entry in manifest_entries:
@@ -597,8 +607,12 @@ def _validate_versioned_output(out_dir: Path, csv_rows: list) -> list[str]:
         problems.append("consumed-source manifest digest/content mismatch")
     if completion.get("source_manifest_sha256") != source_manifest.get("sha256"):
         problems.append("completion manifest source digest mismatch")
-    if completion.get("run_id") != summary.get("generated_at"):
-        problems.append("completion manifest run id mismatch")
+    run_id = completion.get("run_id")
+    generated_at = summary.get("generated_at")
+    if (not isinstance(run_id, str) or not run_id.strip()
+            or not isinstance(generated_at, str) or not generated_at.strip()
+            or run_id != generated_at):
+        problems.append("completion manifest run id must be nonempty and match summary generated_at")
     if len(json_rows) != len(csv_rows):
         problems.append("CSV/JSON row count mismatch")
     json_ids = []
@@ -663,10 +677,15 @@ def _validate_versioned_output(out_dir: Path, csv_rows: list) -> list[str]:
                     break
                 csv_semantic[field] = value == "True"
             elif field == "admitted_records":
-                if not isinstance(value, str) or not value.isdigit():
+                if (not isinstance(value, str) or not value.isascii()
+                        or not value.isdecimal()):
                     malformed_semantic = True
                     break
-                csv_semantic[field] = int(value)
+                try:
+                    csv_semantic[field] = int(value)
+                except ValueError:
+                    malformed_semantic = True
+                    break
             else:
                 csv_semantic[field] = value
         if malformed_semantic or any(
@@ -893,7 +912,9 @@ def cmd_validate(args) -> int:
         print("missing output CSV", file=sys.stderr)
         return 2
     with output.open(newline="", encoding="utf-8") as fh:
-        rows = list(csv.DictReader(fh))
+        reader = csv.DictReader(fh)
+        csv_fieldnames = reader.fieldnames
+        rows = list(reader)
     if len(rows) != 1352:
         problems.append(f"row count {len(rows)} != 1352")
     ids = [r.get("gap_id", "") for r in rows]
@@ -915,7 +936,7 @@ def cmd_validate(args) -> int:
     # which predates the consumed-source manifest columns. New provenance checks
     # apply only when an explicit versioned output directory is selected.
     if versioned:
-        problems.extend(_validate_versioned_output(out_dir, rows))
+        problems.extend(_validate_versioned_output(out_dir, rows, csv_fieldnames))
     if problems:
         for problem in problems[:20]:
             print("FAIL:", problem)
