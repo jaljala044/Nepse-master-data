@@ -415,7 +415,7 @@ def iter_root_files(root: Path):
         yield root
         return
     if not root.is_dir():
-        return
+        raise FileNotFoundError(f"requested root unavailable: {root}")
     for p in root.rglob("*"):
         if p.is_file():
             yield p
@@ -436,8 +436,8 @@ def file_bytes_for_search(p: Path):
             with gzip.open(p, "rb") as f:
                 return f.read(MAX_CONTENT_BYTES + 1)
         return p.read_bytes()
-    except Exception:
-        return b""
+    except (OSError, EOFError) as exc:
+        raise OSError(f"content read failed: {p}") from exc
 
 
 def classify_candidate(path: Path, name: str):
@@ -466,53 +466,99 @@ def lineage_guess(path: Path, name: str):
 FLOORHEET_FIELDS = {"symbol", "buyer", "seller", "quantity", "rate", "amount"}
 PROBE_MAX_BYTES = 8_000_000
 PROBE_MAX_ROWS = 300_000
+FIELD_ALIASES = {
+    "stocksymbol": "symbol", "buyermemberid": "buyer",
+    "sellermemberid": "seller", "contractquantity": "quantity",
+    "contractrate": "rate", "contractamount": "amount",
+    "transactionno": "contract", "transactno": "contract",
+    "contractid": "contract", "contractno": "contract",
+    "transactionid": "contract", "tradedate": "date",
+    "businessdate": "date", "transactiondate": "date",
+}
+
+
+def normalize_header(value):
+    key = re.sub(r"[^a-z0-9]", "", value.strip().lower())
+    return FIELD_ALIASES.get(key, key)
+
+
+def embedded_trade_date(row):
+    """Use explicit unambiguous dates or the contract ID, never filenames."""
+    value = row.get("date", "").strip()
+    prefix = contract_prefix_date(row.get("contract", ""))
+    def valid_date(text):
+        try:
+            return datetime.strptime(text, "%Y-%m-%d").date().isoformat()
+        except ValueError:
+            return ""
+    prefix = valid_date(prefix)
+    if not value:
+        return prefix
+    if re.fullmatch(r"\d{4}[-/.]\d{2}[-/.]\d{2}(?:[ T].*)?", value):
+        day = valid_date(re.sub(r"[/\.]", "-", value[:10]))
+    elif re.fullmatch(r"\d{8}", value):
+        day = valid_date(f"{value[:4]}-{value[4:6]}-{value[6:]}")
+    else:
+        # Ambiguous DMY/MDY dates require matching contract corroboration.
+        parts = re.fullmatch(r"(\d{2})[-/.](\d{2})[-/.](\d{4})", value)
+        if not parts:
+            return ""
+        a, b, y = parts.groups()
+        options = {valid_date(f"{y}-{a}-{b}"), valid_date(f"{y}-{b}-{a}")} - {""}
+        day = prefix if prefix in options else next(iter(options)) if len(options) == 1 else ""
+    return day if day and (not prefix or prefix == day) else ""
 
 
 def probe_candidate(path: Path, data: bytes = None):
-    """Return header/data-row facts for a candidate without full ingestion."""
+    """Supplied data is already decompressed; count only complete parsed rows."""
     out = {"header": "", "data_rows": 0, "rows_truncated": False,
-           "floorsheet_like": False, "candidate_role": "OTHER"}
+           "floorsheet_like": False, "candidate_role": "OTHER",
+           "transaction_rows_by_date": {}, "unresolved_date_rows": 0}
+    if data is None:
+        opener = gzip.open if path.name.lower().endswith(".gz") else open
+        with opener(path, "rb") as stream:
+            data = stream.read(PROBE_MAX_BYTES + 1)
+    if len(data) > PROBE_MAX_BYTES:
+        out["rows_truncated"] = True
+        data = data[:PROBE_MAX_BYTES]
+        # Do not count a partially read trailing physical line.
+        data = data.rsplit(b"\n", 1)[0] + b"\n" if b"\n" in data else b""
+    if not data:
+        return out
     try:
-        if data is None:
-            if path.stat().st_size > PROBE_MAX_BYTES:
-                with open(path, "rb") as f:
-                    data = f.read(PROBE_MAX_BYTES)
-                out["rows_truncated"] = True
-            else:
-                data = path.read_bytes()
-        if not data:
-            return out
-        if path.name.lower().endswith(".gz"):
-            data = gzip.decompress(data)
-        text = data.decode("utf-8-sig", errors="replace")
-        rdr = csv.reader(io.StringIO(text))
-        try:
-            header = next(rdr)
-        except StopIteration:
-            return out
-        hn = [h.strip().lower() for h in header]
+        rdr = csv.reader(io.StringIO(data.decode("utf-8-sig")), strict=True)
+        header = next(rdr, [])
+        hn = [normalize_header(h) for h in header]
         out["header"] = ",".join(h.strip() for h in header[:12])
-        joined = " ".join(hn)
-        out["floorsheet_like"] = (
-            FLOORHEET_FIELDS.issubset(set(hn))
-            and ("transaction" in joined or "transact" in joined
-                 or "floorsheet" in str(path).lower()))
-        n = 0
-        for _row in rdr:
-            n += 1
-            if n >= PROBE_MAX_ROWS:
+        out["floorsheet_like"] = (FLOORHEET_FIELDS.issubset(hn) and
+                                  ("contract" in hn or "floorsheet" in str(path).lower()))
+        if out["floorsheet_like"] and len(set(hn)) != len(hn):
+            raise ValueError(f"ambiguous normalized floorsheet header: {path}")
+        counts = Counter()
+        for values in rdr:
+            if not any(values):
+                continue
+            if out["data_rows"] >= PROBE_MAX_ROWS:
                 out["rows_truncated"] = True
                 break
-        out["data_rows"] = n
+            out["data_rows"] += 1
+            if out["floorsheet_like"]:
+                row = dict(zip(hn, values)) if len(values) == len(hn) else {}
+                day = embedded_trade_date(row)
+                if day and all(row.get(key, "").strip() for key in FLOORHEET_FIELDS):
+                    counts[day] += 1
+                else:
+                    out["unresolved_date_rows"] += 1
+        out["transaction_rows_by_date"] = dict(counts)
         if out["floorsheet_like"]:
-            out["candidate_role"] = ("FLOORSHEET_WITH_ROWS" if n > 0
+            out["candidate_role"] = ("FLOORSHEET_WITH_ROWS" if out["data_rows"]
                                      else "FLOORSHEET_HEADER_ONLY")
-        elif {"open", "high", "low", "close"}.issubset(set(hn)) or "sector" in hn:
+        elif {"open", "high", "low", "close"}.issubset(hn) or "sector" in hn:
             out["candidate_role"] = "OHLCV_OR_INDEX"
-        else:
-            out["candidate_role"] = "OTHER"
-    except Exception:
-        pass
+    except (UnicodeError, csv.Error) as exc:
+        out["probe_error"] = str(exc)
+        out["candidate_role"] = "UNPARSED_CANDIDATE"
+        out["transaction_rows_by_date"] = {}
     return out
 
 
@@ -564,7 +610,7 @@ def search_missing_dates(dates, roots, zips, content_roots):
     for zp in zips:
         zpath = Path(zp)
         if not zpath.is_file():
-            continue
+            raise FileNotFoundError(f"requested ZIP unavailable: {zpath}")
         try:
             with zipfile.ZipFile(zpath) as zf:
                 for info in zf.infolist():
@@ -575,8 +621,8 @@ def search_missing_dates(dates, roots, zips, content_roots):
                                                 "file_size": info.file_size,
                                                 "compress_size": info.compress_size,
                                                 "crc32": info.CRC})
-        except zipfile.BadZipFile:
-            continue
+        except zipfile.BadZipFile as exc:
+            raise ValueError(f"invalid requested ZIP: {zpath}") from exc
     calendar = load_calendar_status()
     results = []
     for d in dates:
@@ -611,12 +657,12 @@ def search_missing_dates(dates, roots, zips, content_roots):
                 "zip": h["zip"], "entry": h["entry"],
                 "compress_size": h["compress_size"], "crc32": h["crc32"],
             })
-        floorsheet_rows = sum(c.get("data_rows", 0) for c in cands
+        floorsheet_rows = sum(c.get("transaction_rows_by_date", {}).get(d, 0) for c in cands
                               if c.get("floorsheet_like") and c.get("candidate_role") != "ZIP_ENTRY_UNVERIFIED")
         header_only = sum(1 for c in cands if c.get("candidate_role") == "FLOORSHEET_HEADER_ONLY")
         ohlcv_idx = sum(1 for c in cands if c.get("candidate_role") == "OHLCV_OR_INDEX")
         has_floorsheet_rows = any(c.get("candidate_role") in
-                                  ("FLOORSHEET_WITH_ROWS", "ZIP_ENTRY_UNVERIFIED") for c in cands)
+                                  ("FLOORSHEET_WITH_ROWS", "ZIP_ENTRY_UNVERIFIED", "UNPARSED_CANDIDATE") for c in cands)
         cal = calendar.get(d, {})
         results.append({
             "trade_date": d, "gap_category": "FS_DATE_MISSING",
@@ -634,7 +680,7 @@ def search_missing_dates(dates, roots, zips, content_roots):
             "candidates": cands,
             "disposition_reason": (
                 "verified-open session; only header-only floorsheet placeholders and/or OHLCV/index files found — no transaction floorsheet rows recovered"
-                if cands and floorsheet_rows == 0 else
+                if cands and floorsheet_rows == 0 and not has_floorsheet_rows else
                 "candidate files require row-level review; not inferred from OHLCV"
                 if cands else
                 "no filename or content match in searched archive/mirrors/zips"),
@@ -648,7 +694,14 @@ def workspace_id(archive_root: Path):
     return hashlib.sha256(raw).hexdigest()[:16]
 
 
-def run(archive_root: Path, roots, zips, content_roots):
+def run(archive_root: Path, roots, zips, content_roots, output_dir=None):
+    if not archive_root.is_dir():
+        raise FileNotFoundError(f"archive root unavailable: {archive_root}")
+    if output_dir is None:
+        raise ValueError("new --output-dir required; historical evidence is immutable")
+    output_dir = Path(output_dir)
+    if output_dir.exists():
+        raise FileExistsError(f"output directory already exists: {output_dir}")
     p267_rows = load_p267()
     hist, p131 = load_manifest_maps()
     work_a = verify_work_a(archive_root, p267_rows, hist, p131)
@@ -744,8 +797,9 @@ def run(archive_root: Path, roots, zips, content_roots):
         ],
         "admitted_records": 0, "production_activation": False,
     }
-    OUT_JSON.write_text(json.dumps(report, indent=1, default=str) + "\n")
-    with LEDGER_CSV.open("w", newline="") as f:
+    output_dir.mkdir(parents=True, exist_ok=False)
+    (output_dir / OUT_JSON.name).write_text(json.dumps(report, indent=1, default=str) + "\n")
+    with (output_dir / LEDGER_CSV.name).open("x", newline="") as f:
         fields = ["trade_date", "gap_category", "p267_disposition", "p269_disposition",
                   "candidate_path", "sha256", "bytes", "row_count", "symbol_count",
                   "share_volume", "transaction_rows", "checks_summary", "exception_counts",
@@ -753,7 +807,7 @@ def run(archive_root: Path, roots, zips, content_roots):
                   "admitted_records"]
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader(); w.writerows(ledger)
-    with SHA_CSV.open("w", newline="") as f:
+    with (output_dir / SHA_CSV.name).open("x", newline="") as f:
         fields = ["trade_date", "candidate_path", "sha256", "bytes", "manifest_sha256",
                   "sha256_match", "admitted_records"]
         w = csv.DictWriter(f, fieldnames=fields)
@@ -793,6 +847,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--archive-root", required=True)
+    r.add_argument("--output-dir", required=True)
     r.add_argument("--root", action="append", default=[])
     r.add_argument("--zip", action="append", default=[])
     r.add_argument("--content-root", action="append", default=[])
@@ -805,7 +860,11 @@ def main(argv=None):
     roots = [Path(x).expanduser().resolve() for x in args.root] or [archive_root / "data/staging"]
     content_roots = [Path(x).expanduser().resolve() for x in args.content_root]
     zips = [Path(x).expanduser().resolve() for x in args.zip]
-    rep = run(archive_root, roots, zips, content_roots)
+    try:
+        rep = run(archive_root, roots, zips, content_roots, args.output_dir)
+    except (OSError, ValueError) as exc:
+        print(f"FAIL: {exc}", file=sys.stderr)
+        return 1
     print(json.dumps(rep["totals"], sort_keys=True))
     return 0
 
