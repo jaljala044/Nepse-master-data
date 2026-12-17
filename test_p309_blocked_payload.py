@@ -132,12 +132,16 @@ class BlockedPayloadTests(unittest.TestCase):
                                             [{"gap_id": "G1", "security_id": "1"}], {"G1"})
         fc, rc = [csv_row(field)], [csv_row(request)]
         self.assertEqual(check(fc, rc, fd, rd), [])
-        for key in ("fields_verified_from_pinned_sources",
-                    "source_lineages_independently_established", "approved",
-                    "admitted", "blocked", "requests_blocked"):
+        false_claims = {
+            "fields_verified_from_pinned_sources": 16,
+            "source_lineages_independently_established": 14,
+            "approved": 14, "admitted": 14, "blocked": 0,
+            "requests_blocked": 0,
+        }
+        for key, false_value in false_claims.items():
             fj, rj = copy.deepcopy(fd), copy.deepcopy(rd)
-            fj["summary"]["counts"][key] = 99
-            rj["summary"]["counts"][key] = 99
+            fj["summary"]["counts"][key] = false_value
+            rj["summary"]["counts"][key] = false_value
             self.assertIn("summary count mismatch", check(fc, rc, fj, rj))
         for key in (k for k in request if k.endswith("_sha256") and k != "proposed_record_sha256"):
             altered = copy.deepcopy(rd)
@@ -185,7 +189,12 @@ class SourceIntegrityTests(unittest.TestCase):
             raw = b"symbol,volume\nTEST,10\n"
             source.write_bytes(raw)
             blob = hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
-            with patch.object(staging, "ROOT", root), patch.object(staging, "SOURCE_BLOB_PINS", {"source.csv": blob}):
+            with (
+                patch.object(staging, "ROOT", root),
+                patch.object(staging, "SOURCE_BLOB_PINS", {"source.csv": blob}),
+                patch.object(staging, "UNDERLYING_SHA256_PINS",
+                             {"source.csv": hashlib.sha256(raw).hexdigest()}),
+            ):
                 self.assertEqual(staging.pinned_source_rows(source), [{"symbol": "TEST", "volume": "10"}])
                 source.write_bytes(raw.replace(b"10", b"99"))
                 with self.assertRaisesRegex(ValueError, "blob mismatch"):
