@@ -8,8 +8,9 @@ Research-only. `admitted_records=0`, `production_activation=false`.
 Numerical resolution of the six unresolved rows in
 `evidence/p309_exact_key_candidate_disposition_2026-12-17.csv` against actual
 local floorsheet archives (`data/staging/nepse_historical_floorsheet`,
-byte-identical to `kaggle_floorsheet`). The ten `CANDIDATE_RETAIN_RECON` rows
-were not re-analyzed per owner instruction.
+byte-identical to `kaggle_floorsheet`). The eleven `CANDIDATE_RETAIN_RECON` rows
+(including the 2016-07-04 NMB low held after the NPR 1 turnover delta was
+identified) remain unmodified.
 
 ## Volume disputes — resolved
 
@@ -29,38 +30,44 @@ deduplicated volume equals the control value.
 
 Disposition: `CANDIDATE_CHANGE_TO_CONTROL`, status `NUMERICALLY_VERIFIED`.
 
-## NMB low-price discrepancies — resolved
+## NMB low-price basis — one candidate, one hold
 
-Single-print outliers verified as **valid recorded executions on a different
-price basis**, not erroneous records:
+- **2015-11-29 NMB:** the floorsheet contains a valid recorded execution
+  (contract `201511292849125`, 4,178 @ 274.0 = 1,144,772). Floorsheet
+  turnover matches the official API total exactly (3,104,379). The official
+  daily-bar low is 404.0, while SocrateAI reports 415.0. This is a price-basis
+  distinction and a third-source disagreement, not an erroneous transaction.
+  The raw tape print remains unchanged. A separate reconstructed daily-bar
+  copy may stage low=404.0 with an explicit
+  `OFFICIAL_DAILY_BAR_EXCLUDES_VALID_FLOORSHEET_PRINT` basis label; this is
+  still research-only and source-lineage acceptance remains outstanding.
+- **2016-07-04 NMB:** the floorsheet low is 587.0 and the proposed official
+  daily low is 789.0, but turnover is 17,094,639 versus official API
+  17,094,640 (NPR 1 difference). `turnover_match=false`; the exact control
+  check does not pass. Keep the reconstructed low 587.0 unchanged and hold
+  the 789.0 candidate as `PENDING_NUMERICAL_ACCEPTANCE` until the delta and
+  price basis are independently resolved. Do not stage this correction.
 
-- 2015-11-29 contract `201511292849125`: 4,178 @ 274.0 = 1,144,772
-- 2016-07-04 contract `201607043554369`: 455 @ 587.0 = 267,085
-
-Evidence: floorsheet turnover equals the official NEPSE history API turnover
-exactly (3,104,379 and ~17,094,640), so the transactions and amounts are real.
-Every OHLCV source (Chukul/Srijan/ibliss/SocrateAI — official-history
-lineage) reports low 404/789 while carrying identical volume (8,963/21,718),
-i.e. the official daily-low aggregation excludes these prints. The recon
-`low` (min tape rate) is arithmetically faithful but uses transaction-level
-semantics; the `low` field follows official daily-bar semantics → corrected
-to control: 404.0 / 789.0. Transaction rows themselves are preserved
-unmodified.
 
 ## Isolated staging integration
 
-`tools/p309_exact_key_staging.py` applied the six verified corrections to
-copies of the five affected `p213_reconstructed_ohlcv_v2` daily CSVs under
-`data/staging/p309_exact_key_corrections_2026-12-17/` (gitignored).
+The previous staging run was performed by the pre-hardening tool and is
+not accepted as proof of the corrected implementation. The tool is being
+hardened before any rerun. The intended eligible scope is five candidates
+(four duplicate-volume corrections plus the 2015-11-29 NMB derived daily-bar
+low); 2016-07-04 NMB remains held. Any rerun must use an isolated directory
+under `data/staging`, verify all pinned evidence inputs and exact key coverage,
+publish atomically, and leave every source file unchanged.
 
-- Only the dispositioned field changes per row; dependent raw-tape aggregates
-  (`turnover`, `txn_count` for volume rows) are left unchanged and flagged
-  `dependent_fields_unchanged` in `p309_staging_manifest.json`.
-- Diff vs sources: exactly the six target rows; all other records byte-identical.
-- Readback `--verify`: PASS. Idempotent replay: identical output hashes. 
-- `--rollback`: removes staging dir after verifying source SHA-256s unmodified.
+- Only the dispositioned field may change in a derived copy; dependent raw-tape
+  aggregates (`turnover`, `txn_count`) remain unchanged.
+- The 2016-07-04 NMB low must remain 587.0 in the staging output.
+- `--verify` and `--rollback` must recompute trusted inputs and fail closed;
+  rollback may remove only verified files owned by this staging run.
+- Current corrected-tool verification, idempotent replay and rollback are
+  PENDING. No canonical admission or production activation.
 
 ## Counts
 
-fields numerically verified: 6 · staged corrections: 6 · unchanged records:
-all others byte-identical · approvals: 0 · admissions: 0.
+numeric candidate rows eligible for research staging: 5 · held: 1 (NMB 2016-07-04) · approvals: 0 · admissions: 0 · unchanged records:
+all others byte-identical.
