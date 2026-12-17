@@ -192,7 +192,7 @@ def main() -> int:
                     f"{withheld} aggregate(s) suppressed; "
                     f"samples: {samples}", file=sys.stderr)
           withheld_total += withheld
-        out.flush()
+      out.flush()
       os.fsync(out.fileno())
       out.close()
       os.replace(tmp_path, out_path)
