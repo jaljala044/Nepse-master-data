@@ -167,8 +167,8 @@ def inspect_csv(path: Path, date: str):
 
 def inspect_json_floorsheet(path: Path, date: str):
     try:
-        data = json.loads(path.read_text())
-    except (OSError, json.JSONDecodeError) as exc:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         return {"format": "json", "schema_status": "JSON_PARSE_ERROR",
                 "row_count": 0, "symbol_count": 0, "distinct_dates": 0,
                 "date_identity_status": "PARSE_ERROR",
@@ -190,6 +190,43 @@ def inspect_json_floorsheet(path: Path, date: str):
                 "row_count": 0, "symbol_count": 0, "distinct_dates": 0,
                 "date_identity_status": "NO_ROWS", "duplicate_key_count": 0,
                 "parse_status": "EMPTY"}
+
+    # A caller-supplied date is not evidence of file identity. Chukul's
+    # documented capture layout is .../bydate/YYYY-MM-DD.json; verify the
+    # actual path before assigning the date to these records.
+    filename_matches = (
+        bool(date)
+        and path.parent.name == "bydate"
+        and path.name == f"{date}.json"
+    )
+    record_dates = []
+    date_keys = ("date", "trade_date", "business_date", "transaction_date")
+    for rec in data:
+        if not isinstance(rec, dict):
+            continue
+        for key in date_keys:
+            value = rec.get(key)
+            if value not in (None, ""):
+                raw = str(value).strip()
+                # Permit an ISO date or ISO datetime, but do not guess other
+                # locale-specific date formats.
+                parsed = raw[:10] if len(raw) >= 10 else ""
+                if (len(parsed) != 10 or parsed[4:5] != "-"
+                        or parsed[7:8] != "-"
+                        or not (parsed[:4] + parsed[5:7] + parsed[8:]).isdigit()
+                        or (len(raw) > 10 and raw[10:11] not in ("T", " "))):
+                    record_dates.append("__UNPARSEABLE__")
+                else:
+                    record_dates.append(parsed)
+    if not filename_matches:
+        date_status = "FILENAME_DATE_MISMATCH"
+    elif "__UNPARSEABLE__" in record_dates:
+        date_status = "RECORD_DATE_UNPARSEABLE"
+    elif any(value != date for value in record_dates):
+        date_status = "RECORD_DATE_MISMATCH"
+    else:
+        date_status = "BYDATE_FILENAME_AND_RECORDS" if record_dates else "BYDATE_FILENAME"
+
     symbols = set()
     keys = Counter()
     for rec in data:
@@ -205,8 +242,8 @@ def inspect_json_floorsheet(path: Path, date: str):
     return {"format": "json",
             "schema_status": "FLOORSHEET_TXN_JSON" if schema_ok else "UNRECOGNIZED_JSON_SCHEMA",
             "row_count": len(data), "symbol_count": len(symbols),
-            "distinct_dates": 1 if date else 0,
-            "date_identity_status": "BYDATE_FILENAME" if date else "NO_DATE",
+            "distinct_dates": len(set(record_dates)) if record_dates else (1 if filename_matches else 0),
+            "date_identity_status": date_status,
             "duplicate_key_count": dup_keys,
             "parse_status": "OK" if schema_ok else "UNRECOGNIZED_SCHEMA"}
 
@@ -287,6 +324,9 @@ def run(staging_roots):
                             "duplicate_key_count": "",
                             "parse_status": "FAIL:" + str(exc)[:80]}
                 row.update(insp)
+                if (insp.get("date_identity_status", "").endswith("MISMATCH")
+                        or insp.get("date_identity_status", "").endswith("UNPARSEABLE")):
+                    all_verified = False
                 if (insp["parse_status"].startswith("FAIL")
                         or insp["parse_status"] == "UNRECOGNIZED_SCHEMA"):
                     any_parse_fail = True
