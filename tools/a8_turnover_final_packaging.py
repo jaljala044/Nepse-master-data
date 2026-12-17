@@ -33,10 +33,50 @@ def sha256_file(p: Path) -> str:
 
 
 def dec(v):
+    """Parse a finite Decimal; missing and non-finite values are not zero."""
+    if v is None or str(v).strip() == "":
+        return None
     try:
-        return Decimal(str(v).replace(",", ""))
+        value = Decimal(str(v).replace(",", "").strip())
     except Exception:
         return None
+    return value if value.is_finite() else None
+
+
+def required_dec(v, context: str) -> Decimal:
+    value = dec(v)
+    if value is None:
+        raise ValueError(f"invalid_or_missing_amount:{context}:{v!r}")
+    return value
+
+
+def rounding_result(source_sums: dict, ledger_value) -> tuple[Decimal | None, str, str]:
+    """Only explain rounding when every required source has a finite sum."""
+    ledger = required_dec(ledger_value, "ledger_turnover")
+    sources = ("kaggle", "chukul", "hf")
+    parsed = {source: dec(source_sums.get(source)) for source in sources}
+    missing = [source for source, value in parsed.items() if value is None]
+    if missing:
+        return (
+            None,
+            "ROUNDING_UNRESOLVED",
+            "Incomplete/invalid source sums for: " + ",".join(missing)
+            + "; no rounding conclusion is supported.",
+        )
+    max_delta = max(abs(value - ledger) for value in parsed.values())
+    if max_delta <= Decimal("1.0"):
+        return (
+            max_delta,
+            "ROUNDING_EXPLAINED",
+            "All three source sums are finite and within <=1.00 NPR of ledger; "
+            "bounded observation only, not exchange-rule approval.",
+        )
+    return (
+        max_delta,
+        "ROUNDING_UNRESOLVED",
+        "At least one complete source sum differs by >1.00 NPR; no rounding "
+        "conclusion is supported.",
+    )
 
 
 def main() -> int:
@@ -63,7 +103,7 @@ def main() -> int:
     aphl_file = monthly_root / "2026_07_29_floorsheet_monthly.csv"
     aphl_rows = [r for r in csv.DictReader(open(aphl_file))
                  if r["stock_symbol"] == "APHL"]
-    aphl_sum = sum(dec(r["amount"]) for r in aphl_rows)
+    aphl_sum = sum(required_dec(r["amount"], f"APHL:{i}:amount") for i, r in enumerate(aphl_rows, start=1))
     target_tx = "2026072901000236"
     aphl_pkg = {
         "symbol": "APHL", "trade_date": "2026-07-29",
@@ -102,7 +142,7 @@ def main() -> int:
             y, m, d = date.split("-")
             try:
                 with open(kg_root / y / f"{y}_{m}_{d}_floorsheet.csv",
-                          newline="", encoding="utf-8-sig", errors="replace") as fh:
+                          newline="", encoding="utf-8-sig") as fh:
                     sums["kaggle"] = str(sum(dec(x.get("Amount")) for x in csv.DictReader(fh)
                                              if str(x.get("Symbol", "")).upper() == sym))
             except Exception:
@@ -116,20 +156,18 @@ def main() -> int:
             try:
                 s = Decimal(0); n = 0
                 with gzip.open(hf_root / f"{date}.csv.gz", "rt", newline="",
-                               encoding="utf-8-sig", errors="replace") as fh:
+                               encoding="utf-8-sig") as fh:
                     for x in csv.DictReader(fh):
                         if str(x.get("stock_symbol", "")).upper() == sym:
                             s += dec(x.get("amount")); n += 1
                 sums["hf"] = str(s) if n else "NO_ROWS"
             except Exception:
                 sums["hf"] = "UNAVAILABLE"
-            numeric = [dec(v) for v in sums.values() if dec(v) is not None]
-            maxd = max(abs(v - dec(r["turnover_value"])) for v in numeric) if numeric else None
+            maxd, disposition, note = rounding_result(
+                sums, r["turnover_value"])
             w.writerow([sym, date, r["turnover_value"], sums["kaggle"],
                         sums["chukul"], sums["hf"], str(maxd),
-                        "ROUNDING_EXPLAINED",
-                        "NO_AUTHORITATIVE_RULE_DOC: bounded observation only; "
-                        "not exchange-rule approved"])
+                        disposition, note])
 
     # ---------- 3. full 278-conflict contract-level diff ----------
     conf_b = list(csv.DictReader(open(Path(args.candidate_a) /
@@ -145,7 +183,7 @@ def main() -> int:
             per = {"kaggle": {}, "chukul": {}, "hf": {}}
             try:
                 with open(kg_root / y / f"{y}_{m}_{d}_floorsheet.csv",
-                          newline="", encoding="utf-8-sig", errors="replace") as fh:
+                          newline="", encoding="utf-8-sig") as fh:
                     for x in csv.DictReader(fh):
                         per["kaggle"][str(x.get("Transact. No."))] = (
                             str(x.get("Symbol", "")).upper(), dec(x.get("Amount")))
@@ -160,7 +198,7 @@ def main() -> int:
                 pass
             try:
                 with gzip.open(hf_root / f"{date}.csv.gz", "rt", newline="",
-                               encoding="utf-8-sig", errors="replace") as fh:
+                               encoding="utf-8-sig") as fh:
                     for x in csv.DictReader(fh):
                         per["hf"][str(x.get("contract_no"))] = (
                             str(x.get("stock_symbol", "")).upper(), dec(x.get("amount")))
