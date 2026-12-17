@@ -601,6 +601,33 @@ def validate_output_bindings(frows, rrows, field_doc, request_doc,
             problems.append("unsafe output summary")
         if summary.get("pinned_commits") != PINNED or summary.get("inputs_sha256") != SOURCE_PINS:
             problems.append("output summary source pins mismatch")
+    expected_counts = {
+        "proposed": 0, "blocked": len(frows),
+        "fields_verified_from_pinned_sources": 0,
+        "request_payloads_reproducible": len(rrows),
+        "source_lineages_independently_established": 0,
+        "approved": 0, "admitted": 0, "requests_pending": 0,
+        "requests_blocked": len(rrows), "requests_approved": 0,
+        "requests_admitted": 0,
+        "by_status": dict(Counter(r["status"] for r in frows)),
+    }
+    for summary in (fs, rs):
+        counts = summary.get("counts", {})
+        if counts != expected_counts or any(type(counts.get(k)) is not int
+                for k in expected_counts if k != "by_status"):
+            problems.append("summary count mismatch")
+    request_pins = {
+        "p306_package_sha256": P306_CSV.name,
+        "p307_audit_sha256": P307_AUDIT.name,
+        "p272_ledger_sha256": P272_CSV.name,
+        "p301_ledger_sha256": P301_CSV.name,
+        "p286_audit_sha256": P286_AUDIT.name,
+        "p248_ca_sha256": P248_CA.name,
+    }
+    for row in rrows:
+        for key, name in request_pins.items():
+            if row.get(key) != SOURCE_PINS[name]:
+                problems.append("request source digest mismatch " + key)
     for row in frows + rrows:
         gap = row["gap_id"]
         if (row["symbol"], row["trade_date"], row["security_id"]) != identities.get(gap):
