@@ -486,6 +486,8 @@ def _validate_versioned_output(out_dir: Path, csv_rows: list) -> list[str]:
         completion = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (OSError, ValueError, json.JSONDecodeError):
         return ["invalid completion manifest"]
+    if not isinstance(completion, dict):
+        return ["completion manifest must be a JSON object"]
     if completion.get("complete") is not True:
         problems.append("completion manifest is not marked complete")
     if completion.get("artifact") != "p272_ohlcv_conflict_adjudication":
@@ -563,6 +565,11 @@ def _validate_versioned_output(out_dir: Path, csv_rows: list) -> list[str]:
         problems.append("completion manifest run id mismatch")
     if len(json_rows) != len(csv_rows):
         problems.append("CSV/JSON row count mismatch")
+    json_ids = [row.get("gap_id") for row in json_rows if isinstance(row, dict)]
+    if len(json_ids) != len(json_rows):
+        problems.append("versioned JSON contains non-object rows")
+    if len(set(json_ids)) != len(json_ids):
+        problems.append("duplicate gap_id in versioned JSON")
     json_by_id = {row.get("gap_id"): row for row in json_rows if isinstance(row, dict)}
     archive_root = Path(summary.get("archive_root", ""))
     for row in csv_rows:
@@ -689,7 +696,13 @@ def _run(args, manifest) -> int:
                   "ca_readiness", "p269_disposition", "admitted_records"]
     # The final directory is published only after all outputs and the
     # completion manifest have been written to a temporary sibling directory.
-    out_dir = Path(args.output_dir)
+    out_dir = Path(args.output_dir).expanduser().resolve()
+    protected_roots = [ROOT.resolve(), archive_root.expanduser().resolve()]
+    for protected_root in protected_roots:
+        if out_dir == protected_root or protected_root in out_dir.parents:
+            raise ValueError(
+                f"versioned output must be outside source/archive roots: {protected_root}"
+            )
     if out_dir.exists():
         raise FileExistsError("versioned output directory already exists")
 
