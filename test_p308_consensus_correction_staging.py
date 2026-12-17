@@ -169,6 +169,49 @@ class TestVerifyField(unittest.TestCase):
         self.assertEqual(digest, m.sha256_obj(json.loads(json.dumps(payload))))
         self.assertIsNone(payload["fields"]["volume"]["proposed_value"])
 
+    def test_validate_rejects_single_source_fallback_field(self):
+        import tempfile
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from unittest.mock import patch
+
+        item = m.build_proposed_field(
+            {"proposed_consensus_value": "620"},
+            "BLOCKED_INSUFFICIENT_EVIDENCE",
+            "NOT_APPLICABLE",
+        )
+        payload = m.build_proposed_record(
+            "G", "TEST", "2016-01-01", "123",
+            {"volume": item,
+             "close": {"proposed_value": "99",
+                       "basis": "CONTROL_SINGLE_SOURCE_RESEARCH"}},
+            True)
+        request = {
+            "gap_id": "G", "blocked_fields": "volume",
+            "proposed_record_json": json.dumps(payload, sort_keys=True, separators=(",", ":")),
+            "proposed_record_sha256": m.sha256_obj(payload),
+            "admitted_records": "0", "status": "PENDING_INDEPENDENT_REVIEW",
+            "approved_by": "",
+        }
+        field = {"gap_id": "G", "field": "volume",
+                 "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+                 "admitted_records": "0"}
+        with tempfile.TemporaryDirectory() as tmp:
+            req_path = Path(tmp) / "requests.csv"
+            field_path = Path(tmp) / "fields.csv"
+            for path, rows in ((req_path, [request]), (field_path, [field])):
+                with path.open("w", newline="") as stream:
+                    writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+                    writer.writeheader()
+                    writer.writerows(rows)
+            output = StringIO()
+            with patch.object(m, "OUT_REQ_CSV", req_path), \\
+                 patch.object(m, "OUT_FIELD_CSV", field_path), \\
+                 redirect_stdout(output):
+                result = m.validate()
+        self.assertEqual(result, 1)
+        self.assertIn("payload field set mismatch G", output.getvalue())
+
     def test_source_row_mismatch_blocks(self):
         st, checks = m.verify_field(self._row306(proposed="620"), self._audit(), {"price_basis": "raw", "volume": "999"}, {"symbol": "X"}, {"volume": "620"})
         self.assertFalse(checks["control_source_row_present"])
