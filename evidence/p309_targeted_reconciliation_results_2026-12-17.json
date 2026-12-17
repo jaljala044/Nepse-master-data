@@ -83,82 +83,90 @@
    "floorsheet": "/Volumes/Untitled 2/NEPSE/Nepse-master-data/data/staging/nepse_historical_floorsheet/2015/2015_11_29_floorsheet.csv",
    "floorsheet_sha256": "b79e47b9a23ee2cf8aed5ce400b653f68e5e78c365a8ca70bdc76e031ca49282",
    "nmb_rows": 28,
-   "min_rate": 274.0,
-   "official_api_low_excluding_print": 404.0,
+   "min_rate": 274,
+   "official_api_low_excluding_print": 404,
    "anomalous_contract": "201511292849125",
    "anomalous_rate": "274.0",
    "anomalous_qty": "4178",
    "anomalous_amount": "1144772.0",
    "buyer": "49",
    "seller": "58",
-   "floorsheet_turnover": 3104379.0,
+   "floorsheet_turnover": 3104379,
    "official_api_turnover": 3104379,
    "turnover_match": true,
-   "conclusion": "valid recorded execution verified by official turnover; rate excluded from official daily-low aggregation -> different price basis, not an erroneous record"
+   "conclusion": "valid recorded execution verified by official turnover; rate excluded from official daily-low aggregation -> different price basis, not an erroneous record",
+   "price_basis_note": "Valid recorded floorsheet execution at 274.0 is preserved; official daily-bar low 404.0 excludes this print. SocrateAI low 415.0 remains a third-source disagreement. Only the derived daily-bar copy may use 404.0; raw tape is never altered.",
+   "raw_floorsheet_preserved": true
   },
   "2016-07-04": {
    "floorsheet": "/Volumes/Untitled 2/NEPSE/Nepse-master-data/data/staging/nepse_historical_floorsheet/2016/2016_07_04_floorsheet.csv",
    "floorsheet_sha256": "acab8d916aa45547a28f4f1334074b2d1639aa189ba49500285e4df1774cc6d3",
    "nmb_rows": 105,
-   "min_rate": 587.0,
-   "official_api_low_excluding_print": 789.0,
+   "min_rate": 587,
+   "official_api_low_excluding_print": 789,
    "anomalous_contract": "201607043554369",
    "anomalous_rate": "587.0",
    "anomalous_qty": "455",
    "anomalous_amount": "267085.0",
    "buyer": "58",
    "seller": "49",
-   "floorsheet_turnover": 17094639.0,
+   "floorsheet_turnover": 17094639,
    "official_api_turnover": 17094640,
    "turnover_match": false,
-   "conclusion": "valid recorded execution verified by official turnover; rate excluded from official daily-low aggregation -> different price basis, not an erroneous record"
+   "conclusion": "Turnover differs by NPR 1 (floorsheet 17094639; official API 17094640). Exact turnover match is false; preserve the raw print and reconstructed low 587.0, and hold the 789.0 daily-low candidate pending independent price-basis and turnover-delta resolution.",
+   "staging_eligible": false,
+   "staging_blocker": "turnover_delta_npr_1_exact_match_false"
   }
  },
  "duplicate_contract_detail": {
   "2015-08-06 KMCDB": {
    "contract_id": "201508062661619",
    "qty": 20,
-   "rate": 1254.0,
-   "amount": 25080.0,
+   "rate": 1254,
+   "amount": 25080,
    "signature_identical": true
   },
   "2015-08-06 SHPC": {
    "contract_id": "201508062661642",
    "qty": 18,
-   "rate": 705.0,
-   "amount": 12690.0,
+   "rate": 705,
+   "amount": 12690,
    "signature_identical": true
   },
   "2016-06-09 NBL": [
    {
     "contract_id": "201606093421197",
     "qty": 200,
-    "rate": 469.0,
-    "amount": 93800.0,
+    "rate": 469,
+    "amount": 93800,
     "signature_identical": true
    },
    {
     "contract_id": "201606093421198",
     "qty": 300,
-    "rate": 468.0,
-    "amount": 140400.0,
+    "rate": 468,
+    "amount": 140400,
     "signature_identical": true
    }
   ],
   "2016-07-25 HIDCL": {
    "contract_id": "201607253655687",
    "qty": 56,
-   "rate": 430.0,
-   "amount": 24080.0,
+   "rate": 430,
+   "amount": 24080,
    "signature_identical": true
   }
  },
  "staging": {
   "tool": "tools/p309_exact_key_staging.py",
   "out": "data/staging/p309_exact_key_corrections_2026-12-17",
-  "fields_changed": "dispositioned field only (volume|low); dependent aggregates flagged unchanged",
-  "verify": "PASS",
-  "idempotent_replay": "PASS",
-  "rollback": "PASS sources unmodified"
+  "fields_changed": "five eligible candidates only (four duplicate-volume corrections and 2015-11-29 NMB derived daily-bar low); 2016-07-04 NMB low held",
+  "dependent_fields": "unchanged and flagged",
+  "prior_tool_run": "PASS before hardening review; not accepted as verification of the corrected tool",
+  "current_tool_status": "PENDING_REVALIDATION",
+  "verify": "PENDING",
+  "idempotent_replay": "PENDING",
+  "rollback": "PENDING",
+  "admitted_records": 0
  }
 }
