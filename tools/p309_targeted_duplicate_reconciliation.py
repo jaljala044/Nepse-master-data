@@ -1,0 +1,69 @@
+"""P309: isolate duplicate-contract volume discrepancies in four unresolved keys.
+Input CSV must have normalized columns date,symbol,contract_id,buyer,seller,quantity,rate,amount.
+Never modifies source files or admits records.
+"""
+import argparse
+import csv
+import json
+from decimal import Decimal
+from pathlib import Path
+
+TARGETS = {
+    ("2015-08-06", "KMCDB"): (4214, 4194, 79, 78),
+    ("2015-08-06", "SHPC"): (9808, 9790, 261, 260),
+    ("2016-06-09", "NBL"): (47511, 47011, 65, 63),
+    ("2016-07-25", "HIDCL"): (45174, 45118, 248, 247),
+}
+
+def reconcile(rows):
+    groups = {key: [] for key in TARGETS}
+    for row in rows:
+        key = (row["date"], row["symbol"])
+        if key in groups:
+            groups[key].append(row)
+    result = []
+    for key, trades in groups.items():
+        raw_expected, unique_expected, count, unique_count = TARGETS[key]
+        seen = {}
+        repeats = []
+        raw_volume = 0
+        for r in trades:
+            cid = r["contract_id"].strip()
+            q, rate, amount = map(Decimal, (r["quantity"], r["rate"], r["amount"]))
+            if (not cid or not r["buyer"].strip() or not r["seller"].strip()
+                    or not all(v.is_finite() and v > 0 for v in (q, rate, amount))
+                    or q != q.to_integral_value() or q * rate != amount):
+                raise ValueError(f"Invalid transaction {key}: {cid}")
+            signature = (r["buyer"].strip(), r["seller"].strip(), q, rate, amount)
+            raw_volume += int(q)
+            if cid in seen:
+                if seen[cid] != signature:
+                    raise ValueError(f"Conflicting repeated contract {key}: {cid}")
+                repeats.append({"contract_id": cid, "quantity": int(q)})
+            else:
+                seen[cid] = signature
+        unique_volume = sum(int(v[2]) for v in seen.values())
+        matched = (raw_volume, unique_volume, len(trades), len(seen)) == (
+            raw_expected, unique_expected, count, unique_count)
+        result.append({"date": key[0], "symbol": key[1],
+                       "raw_volume": raw_volume, "unique_volume": unique_volume,
+                       "rows": len(trades), "unique_contracts": len(seen),
+                       "repeated_rows": repeats,
+                       "status": "DUPLICATE_DELTA_RECONCILED" if matched else "HOLD",
+                       "admitted_records": 0})
+    return result
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("csv", type=Path, nargs="+")
+    args = parser.parse_args()
+    def rows():
+        for path in args.csv:
+            with path.open(newline="", encoding="utf-8-sig") as stream:
+                yield from csv.DictReader(stream, strict=True)
+    result = reconcile(rows())
+    print(json.dumps(result, indent=2))
+    return int(any(r["status"] == "HOLD" for r in result))
+
+if __name__ == "__main__":
+    raise SystemExit(main())
