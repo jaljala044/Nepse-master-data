@@ -127,6 +127,24 @@ class TestParsers(unittest.TestCase):
         r = v.inspect_json_floorsheet(p, "2026-07-24")
         self.assertTrue(r["parse_status"].startswith("FAIL"))
 
+    def test_json_decimal_overflow_fails_closed(self):
+        payload = ('[{"id":1,"transaction":"2026072401000001","symbol":"ADBL",'
+                   '"quantity":1,"rate":1e9999999999999999999,"amount":1}]')
+        p = self._tmp(".json", payload).rename(
+            self._tmp(".json", payload).with_name("2026-07-24.json")
+        )
+        r = v.inspect_json_floorsheet(p, "2026-07-24")
+        self.assertEqual(r["parse_status"], "FAIL:JSON_PARSE_ERROR")
+
+    def test_json_inspection_uses_the_supplied_hashed_bytes(self):
+        p = self._tmp(".json", "{not json").rename(
+            self._tmp(".json", "{not json").with_name("2026-07-24.json")
+        )
+        payload = json.dumps([self._trade()]).encode("utf-8")
+        r = v.inspect_json_floorsheet(p, "2026-07-24", raw_bytes=payload)
+        self.assertEqual(r["parse_status"], "OK")
+        self.assertEqual(r["date_identity_status"], "FILENAME_AND_CONTRACT_DATES_MATCH")
+
 
 class TestCommittedOutputs(unittest.TestCase):
     @classmethod
