@@ -10,7 +10,7 @@ from pathlib import Path
 
 from tools.p126_merolagani import (
     DATE_FIELD, PAGER, URL, NoRedirect, Page, ValidationError, capture_target,
-    exact_product, exact_sum, gather, install,
+    exact_product, exact_sum, gather, install, collect,
 )
 
 DAY = "2017-03-06"
@@ -75,6 +75,38 @@ class MerolaganiRecoveryTests(unittest.TestCase):
             Page(page(1, 1, 1, 1, row(
                 quantity=3, rate=rate,
                 amount="3703703670370370367037037034"))).trades(DAY)
+
+    def test_collect_separates_database_commit_from_package_completion(self):
+        from unittest.mock import patch
+
+        tape = [(CONTRACT, "NABIL", "58", "42", 2, "10.50", "21.00")]
+        with tempfile.TemporaryDirectory() as temp:
+            destination = Path(temp)
+            original_open = Path.open
+
+            def fail_totals(path, *args, **kwargs):
+                if path.name == "symbol_totals.csv":
+                    raise OSError("simulated evidence-package disk failure")
+                return original_open(path, *args, **kwargs)
+
+            with (
+                patch("tools.p126_merolagani.gather", return_value=tape),
+                patch("tools.p126_merolagani.install",
+                      return_value="STAGED_SOURCE_CANDIDATE"),
+                patch.object(Path, "open", new=fail_totals),
+            ):
+                result = collect(DAY, destination, 2)
+
+            self.assertEqual(
+                result["status"], "DATABASE_STAGED_EVIDENCE_PACKAGE_INCOMPLETE")
+            self.assertEqual(result["database_status"], "STAGED_SOURCE_CANDIDATE")
+            self.assertEqual(result["evidence_package_status"], "INCOMPLETE")
+            self.assertIn("simulated evidence-package disk failure", result["error"])
+            persisted = json.loads(
+                (destination / DAY / "receipt.json").read_text(encoding="utf-8"))
+            self.assertEqual(persisted["database_status"], "STAGED_SOURCE_CANDIDATE")
+            self.assertEqual(
+                persisted["status"], "DATABASE_STAGED_EVIDENCE_PACKAGE_INCOMPLETE")
 
     def test_capture_target_retries_incomplete_attempt_without_overwrite(self):
         with tempfile.TemporaryDirectory() as temp:
