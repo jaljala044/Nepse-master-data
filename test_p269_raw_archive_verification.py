@@ -1,4 +1,5 @@
 import gzip
+from tools import p269_raw_archive_verification as p269
 import json
 import tempfile
 import unittest
@@ -86,6 +87,54 @@ class TestP269Helpers(unittest.TestCase):
             gz = td / "2016-08-09.csv.gz"
             gz.write_bytes(gzip.compress(b"#,Transact. No.,Symbol,Buyer,Seller,Quantity,Rate,Amount,Date\n1,201608090000001,ADBL,1,2,1,1,1,2016-08-09\n"))
             self.assertEqual(probe_candidate(gz)["candidate_role"], "FLOORSHEET_WITH_ROWS")
+
+
+    def test_missing_root_and_invalid_zip_fail_closed(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            with self.assertRaises(FileNotFoundError):
+                p269.search_missing_dates(MISSING_DATES, [root / "missing"], [], [])
+            with self.assertRaises(FileNotFoundError):
+                p269.search_missing_dates(MISSING_DATES, [], [root / "missing.zip"], [])
+            bad = root / "bad.zip"
+            bad.write_bytes(b"not a zip")
+            with self.assertRaises(ValueError):
+                p269.search_missing_dates(MISSING_DATES, [], [bad], [])
+
+    def test_content_gzip_and_per_date_counts(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            file = root / "monthly.csv.gz"
+            data = (b"date,transaction_no,stock_symbol,buyer,seller,quantity,rate,amount,sector\n"
+                    b"2016-08-08,201608080000001,ABC,1,2,1,2,2,Bank\n"
+                    b"2016-08-09,201608090000001,ABC,1,2,1,2,2,Bank\n"
+                    b"2016-08-08,201608090000002,ABC,1,2,1,2,2,Bank\n")
+            file.write_bytes(gzip.compress(data))
+            result = p269.probe_candidate(file, p269.file_bytes_for_search(file))
+            self.assertEqual(result["data_rows"], 3)
+            self.assertEqual(result["transaction_rows_by_date"], {"2016-08-08": 1, "2016-08-09": 1})
+            self.assertEqual(result["unresolved_date_rows"], 1)
+            rows = p269.search_missing_dates(["2016-08-08", "2016-08-09"], [], [], [root])
+            self.assertEqual([r["floorsheet_transaction_rows_found"] for r in rows], [1, 1])
+
+    def test_camel_case_aliases_and_ambiguous_date(self):
+        with tempfile.TemporaryDirectory() as td:
+            file = Path(td) / "monthly.csv"
+            file.write_text("stockSymbol,buyerMemberId,sellerMemberId,contractQuantity,contractRate,contractAmount,contractId,tradeDate\n"
+                            "ABC,1,2,1,2,2,201608090000001,09/08/2016\n"
+                            "ABC,1,2,1,2,2,X,09/08/2016\n")
+            result = p269.probe_candidate(file)
+            self.assertEqual(result["candidate_role"], "FLOORSHEET_WITH_ROWS")
+            self.assertEqual(result["transaction_rows_by_date"], {"2016-08-09": 1})
+            self.assertEqual(result["unresolved_date_rows"], 1)
+
+    def test_archive_root_and_existing_output_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            with self.assertRaises(FileNotFoundError):
+                p269.run(root / "missing", [], [], [], root / "output")
+            with self.assertRaises(FileExistsError):
+                p269.run(root, [], [], [], root)
 
 
 if __name__ == "__main__":
