@@ -51,10 +51,22 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def dec(v) -> Decimal:
-    if v in (None, ""):
-        return Decimal("0")
-    return Decimal(str(v))
+def dec(v) -> Decimal | None:
+    """Parse a finite Decimal; missing or malformed values are never zero-filled."""
+    if v is None or str(v).strip() == "":
+        return None
+    try:
+        value = Decimal(str(v).replace(",", "").strip())
+    except Exception:
+        return None
+    return value if value.is_finite() else None
+
+
+def required_dec(v, context: str) -> Decimal:
+    value = dec(v)
+    if value is None:
+        raise ValueError(f"invalid_or_missing_amount:{context}:{v!r}")
+    return value
 
 
 def floorsheet_sum_for(staging: Path, source: str, symbol: str, date: str) -> tuple[Decimal | None, int]:
@@ -69,7 +81,7 @@ def floorsheet_sum_for(staging: Path, source: str, symbol: str, date: str) -> tu
         with open(p, newline="", encoding="utf-8-sig", errors="replace") as f:
             for r in csv.DictReader(f):
                 if str(r.get("Symbol", "")).strip().upper() == symbol:
-                    total += dec(r.get("Amount"))
+                    total += required_dec(r.get("Amount"), f"{p}:Amount")
                     n += 1
         return (total if n else None), n
     if source == "hf":
@@ -80,7 +92,7 @@ def floorsheet_sum_for(staging: Path, source: str, symbol: str, date: str) -> tu
         with gzip.open(p, "rt", newline="", encoding="utf-8-sig", errors="replace") as f:
             for r in csv.DictReader(f):
                 if str(r.get("stock_symbol", "")).strip().upper() == symbol:
-                    total += dec(r.get("amount"))
+                    total += required_dec(r.get("amount"), f"{p}:amount")
                     n += 1
         return (total if n else None), n
     if source == "chukul":
@@ -92,9 +104,15 @@ def floorsheet_sum_for(staging: Path, source: str, symbol: str, date: str) -> tu
         except (json.JSONDecodeError, UnicodeDecodeError):
             return None, -1  # corrupt/truncated staged file
         total, n = Decimal("0"), 0
-        for r in doc:
+        if not isinstance(doc, list):
+            raise ValueError(f"invalid_chukul_payload_not_list:{p}")
+        total, n = Decimal("0"), 0
+        for row_number, r in enumerate(doc, start=1):
+            if not isinstance(r, dict):
+                raise ValueError(f"invalid_chukul_row_not_object:{p}:{row_number}")
             if str(r.get("symbol", "")).strip().upper() == symbol:
-                total += dec(r.get("amount"))
+                total += required_dec(
+                    r.get("amount"), f"{p}:row={row_number}:amount")
                 n += 1
         return (total if n else None), n
     raise ValueError(source)
@@ -243,8 +261,8 @@ def main() -> int:
                 elif s is not None:
                     sums[src] = str(s)
                     nrows[src] = n
-            ledger = dec(r["turnover_value"])
-            deltas = {k: abs(dec(v) - ledger) for k, v in sums.items()
+            ledger = required_dec(r["turnover_value"], f"{sym}:{date}:ledger_turnover")
+            deltas = {k: abs(required_dec(v, f"{sym}:{date}:{k}:sum") - ledger) for k, v in sums.items()
                       if v != "CORRUPT_SOURCE_FILE"}
             maxd = max(deltas.values()) if deltas else None
             disp = "ROUNDING_EXPLAINED" if maxd is not None and maxd <= Decimal("1.0") else "ROUNDING_UNRESOLVED"
