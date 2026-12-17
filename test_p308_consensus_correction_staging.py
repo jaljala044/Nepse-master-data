@@ -163,6 +163,43 @@ class TestVerifyField(unittest.TestCase):
         self.assertIn("blocked membership mismatch G", output.getvalue())
         self.assertIn("blocked value leakage G:volume", output.getvalue())
 
+    def test_validate_rejects_non_object_payload_root(self):
+        import tempfile
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from unittest.mock import patch
+
+        payload = []
+        request = {
+            "gap_id": "G",
+            "blocked_fields": "",
+            "proposed_record_json": json.dumps(payload),
+            "proposed_record_sha256": m.sha256_obj(payload),
+            "admitted_records": "0",
+            "status": "PENDING_INDEPENDENT_REVIEW",
+            "approved_by": "",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            req_path = Path(tmp) / "requests.csv"
+            field_path = Path(tmp) / "fields.csv"
+            with req_path.open("w", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=list(request))
+                writer.writeheader()
+                writer.writerow(request)
+            with field_path.open("w", newline="") as stream:
+                writer = csv.DictWriter(
+                    stream, fieldnames=["gap_id", "field", "status", "admitted_records"])
+                writer.writeheader()
+            output = StringIO()
+            with (
+                patch.object(m, "OUT_REQ_CSV", req_path),
+                patch.object(m, "OUT_FIELD_CSV", field_path),
+                redirect_stdout(output),
+            ):
+                result = m.validate()
+        self.assertEqual(result, 1)
+        self.assertIn("invalid payload G", output.getvalue())
+
     def test_blocked_value_never_actionable_and_payload_hash_reproduces(self):
         payload = {"gap_id": "G", "fields": {"volume": {"proposed_value": None, "status": "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS", "basis": "BLOCKED_EVIDENCE_ONLY"}}}
         digest = m.sha256_obj(payload)
@@ -222,8 +259,7 @@ class TestVerifyField(unittest.TestCase):
 class TestArtifacts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        # Regenerate derived artifacts from the pinned source inputs before asserting them.
-        m.run()
+        # Inspect the committed evidence as-is; never regenerate over it in tests.
         cls.frows = list(csv.DictReader(FIELDS.open(newline="")))
         cls.rrows = list(csv.DictReader(REQUESTS.open(newline="")))
         cls.fsum = json.loads(FIELDS_JSON.read_text())["summary"]
@@ -231,6 +267,25 @@ class TestArtifacts(unittest.TestCase):
 
     def test_generated_artifacts_pass_validator(self):
         self.assertEqual(m.validate(), 0)
+
+    def test_regeneration_uses_temporary_outputs(self):
+        import tempfile
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            with (
+                patch.object(m, "OUT_FIELD_CSV", out / "fields.csv"),
+                patch.object(m, "OUT_FIELD_JSON", out / "fields.json"),
+                patch.object(m, "OUT_REQ_CSV", out / "requests.csv"),
+                patch.object(m, "OUT_REQ_JSON", out / "requests.json"),
+            ):
+                m.run()
+                self.assertEqual(m.validate(), 0)
+                self.assertEqual(len(list(csv.DictReader(
+                    (out / "fields.csv").open(newline="")))), 16)
+                self.assertEqual(len(list(csv.DictReader(
+                    (out / "requests.csv").open(newline="")))), 14)
 
     def test_all_blocked_payload_values_are_null_and_hashed(self):
         for request in self.rrows:
