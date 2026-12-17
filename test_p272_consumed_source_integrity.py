@@ -97,9 +97,12 @@ class VersionedManifestTests(unittest.TestCase):
              / "daily" / year / f"{date}.csv"),
             ("ca_readiness", p.P248_READINESS),
         ]
+        required_roles = {"inventory", "register", "mismatch"}
         entries = [
-            {"role": role, "path": str(path), "status": "MISSING",
-             "sha256": None, "bytes": None}
+            {"role": role, "path": str(path),
+             "status": "PRESENT" if role in required_roles else "MISSING",
+             "sha256": "a" * 64 if role in required_roles else None,
+             "bytes": 1 if role in required_roles else None}
             for role, path in expected
         ]
         manifest_map = {(e["role"], e["path"]): e for e in entries}
@@ -201,6 +204,42 @@ class VersionedManifestTests(unittest.TestCase):
             out_dir, row, _ = self._fixture(tmp)
             csv_rows = [row]
             self.assertEqual(p._validate_versioned_output(out_dir, csv_rows), [])
+
+    def test_required_producer_inputs_must_be_present(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir, row, completion = self._fixture(tmp)
+            json_path = out_dir / p.OUT_JSON.name
+            payload = json.loads(json_path.read_text(encoding="utf-8"))
+            archive_root = Path(payload["summary"]["archive_root"])
+            manifest = payload["summary"]["consumed_source_manifest"]
+            inventory = next(e for e in manifest["entries"]
+                             if e["role"] == "inventory")
+            inventory.update({"status": "MISSING", "sha256": None, "bytes": None})
+            manifest_map = {(e["role"], e["path"]): e
+                            for e in manifest["entries"]}
+            manifest = p._manifest_payload(manifest_map)
+            payload["summary"]["consumed_source_manifest"] = manifest
+            refs = p._row_source_refs(manifest, archive_root, "2016-01-01")
+            payload["rows"][0]["source_manifest_sha256"] = manifest["sha256"]
+            payload["rows"][0]["source_manifest_refs"] = refs
+            row["source_manifest_sha256"] = manifest["sha256"]
+            row["source_manifest_refs"] = json.dumps(refs, sort_keys=True)
+            csv_path = out_dir / p.OUT_CSV.name
+            with csv_path.open("w", newline="", encoding="utf-8") as stream:
+                writer = csv.DictWriter(stream, fieldnames=list(row))
+                writer.writeheader()
+                writer.writerow(row)
+            json_path.write_text(json.dumps(payload, sort_keys=True), encoding="utf-8")
+            completion["source_manifest_sha256"] = manifest["sha256"]
+            for key, path in (("csv", csv_path), ("json", json_path)):
+                completion["outputs"][key]["sha256"] = p._sha256(path)
+                completion["outputs"][key]["bytes"] = path.stat().st_size
+            (out_dir / p.MANIFEST_NAME).write_text(
+                json.dumps(completion, sort_keys=True), encoding="utf-8")
+            problems = p._validate_versioned_output(out_dir, [row])
+            self.assertTrue(any(
+                "required producer source role" in problem
+                and "inventory" in problem for problem in problems))
 
     def test_row_reference_must_match_manifest_not_only_role_presence(self):
         with tempfile.TemporaryDirectory() as tmp:
