@@ -55,7 +55,7 @@ class TestLedgerIntegrity(unittest.TestCase):
                 self.assertIn(v["verdict"],
                               {"AGREES_ON_RECOMPUTE", "DIFFERS",
                                "MISSING_RECON", "MISSING_CONTROL",
-                               "BOTH_MISSING"})
+                               "BOTH_MISSING", "INVALID_NUMERIC_EVIDENCE"})
 
     def test_class_disposition_consistency(self):
         # class-based dispositions must match register class
@@ -90,6 +90,18 @@ class TestHelpers(unittest.TestCase):
     def test_field_verdicts_missing_both(self):
         fv = m._field_verdicts(["open"], None, None, None)
         self.assertEqual(fv[0]["verdict"], "BOTH_MISSING")
+
+    def test_invalid_numeric_is_not_reported_as_a_source_difference(self):
+        verdicts = m._field_verdicts(
+            ["high"], {"high": "N/A"}, {"high": "10"}, None)
+        self.assertEqual(verdicts[0]["recon_value"], "N/A")
+        self.assertEqual(verdicts[0]["control_value"], "10")
+        self.assertEqual(verdicts[0]["verdict"], "INVALID_NUMERIC_EVIDENCE")
+        status, _ = m._disposition(
+            ("ABC", "2016-01-01"), {}, {"class": "price_mismatch"},
+            ["high"], {"high": "N/A"}, {"high": "10"}, None,
+            set(), set(), {"ABC": {"security_id": "1"}}, verdicts, "NOT_READY")
+        self.assertEqual(status, "UNRESOLVED_INSUFFICIENT_EVIDENCE")
 
     def test_disposition_missing_source(self):
         d, _ = m._disposition(("X", "2015-01-01"), {}, None, ["open"],
