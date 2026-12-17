@@ -97,7 +97,7 @@ def sha256_obj(obj) -> str:
 def git_blob_sha1(path: Path) -> str:
     """Return Git's blob object ID for exact bytes, independent of working-tree metadata."""
     raw = path.read_bytes()
-    return hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\\0" + raw).hexdigest()
+    return hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
 
 
 def verify_p307_pinned_evidence():
