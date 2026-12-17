@@ -48,3 +48,12 @@ Issue #24 scope: all 1,352 P266 `OHLCV_RECONCILIATION_CONFLICT` gap IDs, joined 
 - unresolved rows remain unresolved; missing evidence is not neutral
 
 `admitted_records=0`; `production_activation=false`.
+
+
+## Versioned rerun and publication integrity
+
+The versioned runner publishes a fresh output directory outside both the source repository and the supplied archive root. It writes the CSV, JSON, report, and completion manifest into a temporary sibling directory, hashes the completed outputs, writes the manifest last, and atomically renames the directory into place. Existing directories and historical evidence files are never overwritten.
+
+The completion manifest binds the run ID, consumed-source manifest digest, and byte size/SHA-256 of each published output. The versioned validator checks those hashes, recomputes the consumed-source manifest digest, verifies each row's exact date-specific source references against that manifest, checks CSV/JSON row parity, and rejects malformed or incomplete manifests. The legacy validator remains compatible with the preserved historical CSV.
+
+Regression coverage includes missing/null source hashes, incomplete publication, output tampering, incorrect row references, malformed manifests, and output-path isolation. These checks are structural tooling safeguards only; they do not establish source capture timestamps, independent lineage, or canonical admission.
