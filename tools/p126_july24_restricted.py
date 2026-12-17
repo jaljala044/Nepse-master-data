@@ -118,6 +118,28 @@ def verify(connection, transactions, candles):
             == [("RESTRICTED_STAGING_ONLY", DAY, 0, 0, json.dumps(DIGESTS))], "Release scope mismatch")
 
 
+def _reservation_is_confirmed_empty(database: Path, reserved):
+    """Return True only when this attempt still owns a valid, empty SQLite reservation."""
+    try:
+        current = database.stat()
+        if (current.st_dev, current.st_ino) != (reserved.st_dev, reserved.st_ino):
+            return False
+        with closing(sqlite3.connect(
+            f"{database.resolve().as_uri()}?mode=ro", uri=True
+        )) as connection:
+            integrity = connection.execute("PRAGMA integrity_check").fetchone()
+            tables = connection.execute(
+                "SELECT name FROM sqlite_master WHERE type='table' "
+                "AND name NOT LIKE 'sqlite_%'"
+            ).fetchall()
+        # Any user table means initialization/commit may have become durable.
+        # Preserve it; only a valid empty reservation is safe to unlink.
+        return integrity == ("ok",) and not tables
+    except (OSError, sqlite3.Error):
+        # Uncertain durable state is never grounds for deleting the file.
+        return False
+
+
 def install(database, transactions, candles):
     if database.exists():
         with closing(sqlite3.connect(f"{database.resolve().as_uri()}?mode=ro", uri=True)) as connection:
@@ -145,10 +167,8 @@ def install(database, transactions, candles):
         with closing(sqlite3.connect(f"{database.resolve().as_uri()}?mode=ro", uri=True)) as connection:
             verify(connection, transactions, candles)
     except BaseException:
-        if not committed and database.exists():
-            current = database.stat()
-            if (current.st_dev, current.st_ino) == (reserved.st_dev, reserved.st_ino):
-                database.unlink()
+        if not committed and database.exists() and _reservation_is_confirmed_empty(database, reserved):
+            database.unlink()
         raise
     return "INSTALLED_RESTRICTED_STAGING"
 
