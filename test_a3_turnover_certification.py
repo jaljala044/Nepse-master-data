@@ -366,11 +366,38 @@ class ClassifyTests(unittest.TestCase):
                             side, {}, fsidx)
         self.assertEqual(rec["turnover_status"], "CORROBORATED_FLOORSHEET")
         self.assertEqual(rec["floorsheet_detail"], "hf=100;kaggle=200")
+        self.assertEqual(rec["floorsheet_verdicts"], "hf=EXACT_AGREE;kaggle=CONFLICT")
         corr = {key: prop.dec("100")}
         rec2 = prop.classify(key, "SOURCE_TURNOVER_PRESENT_NOT_CARRIED",
                              side, corr, fsidx)
         self.assertEqual(rec2["turnover_status"], "CORROBORATED_OFFICIAL")
         self.assertEqual(rec2["floorsheet_detail"], "hf=100;kaggle=200")
+        self.assertEqual(rec2["floorsheet_verdicts"], "hf=EXACT_AGREE;kaggle=CONFLICT")
+
+    def test_rounding_and_conflict_verdicts_retained_per_source(self):
+        key = ("AAA", "1", "2024-01-02")
+        side = {key: prop.dec("100.6")}
+        fsidx = {("AAA", "2024-01-02"):
+                 self._fs(kaggle="100.55", hf="100.55", chukul="102")}
+        rec = prop.classify(key, "SOURCE_TURNOVER_PRESENT_NOT_CARRIED",
+                            side, {}, fsidx)
+        self.assertEqual(
+            rec["floorsheet_detail"],
+            "chukul=102;hf=100.55;kaggle=100.55")
+        self.assertEqual(
+            rec["floorsheet_verdicts"],
+            "chukul=CONFLICT;hf=CONFLICT;kaggle=CONFLICT")
+
+    def test_missing_record_detail_is_not_misrepresented_as_comparison(self):
+        fsidx = {("AAA", "2024-01-02"):
+                 self._fs(kaggle="100", hf="100")}
+        rec = prop.classify(("AAA", "1", "2024-01-02"),
+                            "SOURCE_TURNOVER_MISSING", {}, {}, fsidx)
+        self.assertEqual(rec["floorsheet_detail"], "hf=100;kaggle=100")
+        self.assertEqual(
+            rec["floorsheet_verdicts"],
+            "hf=NO_SIDECAR_COMPARISON;kaggle=NO_SIDECAR_COMPARISON")
+
 
     def test_single_source_default(self):
         key = ("AAA", "1", "2024-01-02")
