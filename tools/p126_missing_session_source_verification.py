@@ -24,7 +24,7 @@ import hashlib
 import json
 import sys
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import date as date_cls, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -167,8 +167,8 @@ def inspect_csv(path: Path, date: str):
 
 def inspect_json_floorsheet(path: Path, date: str):
     try:
-        data = json.loads(path.read_text())
-    except (OSError, json.JSONDecodeError) as exc:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         return {"format": "json", "schema_status": "JSON_PARSE_ERROR",
                 "row_count": 0, "symbol_count": 0, "distinct_dates": 0,
                 "date_identity_status": "PARSE_ERROR",
@@ -190,6 +190,43 @@ def inspect_json_floorsheet(path: Path, date: str):
                 "row_count": 0, "symbol_count": 0, "distinct_dates": 0,
                 "date_identity_status": "NO_ROWS", "duplicate_key_count": 0,
                 "parse_status": "EMPTY"}
+
+    # A caller-supplied date is not evidence of file identity. Chukul's
+    # documented capture layout is .../bydate/YYYY-MM-DD.json; verify the
+    # actual path before assigning the date to these records.
+    filename_matches = (
+        bool(date)
+        and path.parent.name == "bydate"
+        and path.parent.parent.name == "chukul_floorsheet"
+        and path.name == f"{date}.json"
+    )
+    record_dates = []
+    date_keys = ("date", "trade_date", "business_date", "transaction_date")
+    for rec in data:
+        if not isinstance(rec, dict):
+            continue
+        for key in date_keys:
+            value = rec.get(key)
+            if value not in (None, ""):
+                raw = str(value).strip()
+                # Permit only an ISO date or ISO datetime; do not infer
+                # locale-specific or partially valid timestamp formats.
+                try:
+                    parsed_date = (date_cls.fromisoformat(raw) if len(raw) == 10
+                                   else datetime.fromisoformat(
+                                       raw.replace("Z", "+00:00")).date())
+                    record_dates.append(parsed_date.isoformat())
+                except (TypeError, ValueError, OverflowError):
+                    record_dates.append("__UNPARSEABLE__")
+    if not filename_matches:
+        date_status = "FILENAME_DATE_MISMATCH"
+    elif "__UNPARSEABLE__" in record_dates:
+        date_status = "RECORD_DATE_UNPARSEABLE"
+    elif any(value != date for value in record_dates):
+        date_status = "RECORD_DATE_MISMATCH"
+    else:
+        date_status = "BYDATE_FILENAME_AND_RECORDS" if record_dates else "BYDATE_FILENAME"
+
     symbols = set()
     keys = Counter()
     for rec in data:
@@ -205,25 +242,62 @@ def inspect_json_floorsheet(path: Path, date: str):
     return {"format": "json",
             "schema_status": "FLOORSHEET_TXN_JSON" if schema_ok else "UNRECOGNIZED_JSON_SCHEMA",
             "row_count": len(data), "symbol_count": len(symbols),
-            "distinct_dates": 1 if date else 0,
-            "date_identity_status": "BYDATE_FILENAME" if date else "NO_DATE",
+            "distinct_dates": len(set(record_dates)) if record_dates else (1 if filename_matches else 0),
+            "date_identity_status": date_status,
             "duplicate_key_count": dup_keys,
             "parse_status": "OK" if schema_ok else "UNRECOGNIZED_SCHEMA"}
 
 
 def resolve_candidates(rel: str, staging_roots):
-    """Return list of (root_label, Path) that may hold the artifact."""
+    """Return only regular files confined to the expected staging path.
+
+    Reject symlinks in every path component (including parent directories):
+    lexical path checks alone allow a bydate file or directory symlink to
+    redirect inspection outside the authorized staging tree.
+    """
     out = []
+    if not isinstance(rel, str) or not rel.startswith(LEDGER_PREFIX):
+        return out
+    relative = Path(rel[len(LEDGER_PREFIX):])
+    if (relative.is_absolute() or not relative.parts
+            or any(part in ("", ".", "..") for part in relative.parts)):
+        return out
+
     for root in staging_roots:
         root = Path(root)
         # root may be the repo clone (contains data/staging) or staging dir
         for base in (root / LEDGER_PREFIX.rstrip("/"),
                      root if root.name == "staging" else None):
-            if base is None:
+            if base is None or not base.is_dir():
                 continue
-            cand = base / rel[len(LEDGER_PREFIX):]
-            if cand.is_file():
-                out.append((str(root), cand))
+            cand = base / relative
+            # Do not follow a file symlink or a symlinked directory anywhere
+            # below the explicitly authorized staging root.
+            current = base
+            symlinked = False
+            for part in relative.parts:
+                current = current / part
+                if current.is_symlink():
+                    symlinked = True
+                    break
+            if symlinked or not cand.is_file():
+                continue
+            try:
+                resolved_base = base.resolve(strict=True)
+                resolved_cand = cand.resolve(strict=True)
+                resolved_cand.relative_to(resolved_base)
+            except (OSError, RuntimeError, ValueError):
+                continue
+            # Chukul's bydate convention is identity-bearing: require the
+            # resolved file to remain in the expected bydate directory and
+            # retain the date filename. The date itself is checked against
+            # the ledger in inspect_json_floorsheet().
+            if (relative.parts[:2] == ("chukul_floorsheet", "bydate")
+                    and (resolved_cand.parent !=
+                         (resolved_base / "chukul_floorsheet" / "bydate")
+                         or resolved_cand.name != relative.name)):
+                continue
+            out.append((str(root), cand))
     return out
 
 
@@ -287,6 +361,9 @@ def run(staging_roots):
                             "duplicate_key_count": "",
                             "parse_status": "FAIL:" + str(exc)[:80]}
                 row.update(insp)
+                if (insp.get("date_identity_status", "").endswith("MISMATCH")
+                        or insp.get("date_identity_status", "").endswith("UNPARSEABLE")):
+                    all_verified = False
                 if (insp["parse_status"].startswith("FAIL")
                         or insp["parse_status"] == "UNRECOGNIZED_SCHEMA"):
                     any_parse_fail = True
