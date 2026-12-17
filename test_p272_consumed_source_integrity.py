@@ -123,6 +123,7 @@ class VersionedManifestTests(unittest.TestCase):
             },
             "rows": [{
                 "gap_id": "gap-1", "trade_date": date,
+                "source_manifest_sha256": source_manifest["sha256"],
                 "source_manifest_refs": refs,
             }],
         }
