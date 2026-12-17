@@ -29,7 +29,9 @@ import argparse
 import csv
 import gzip
 import json
+import os
 import sys
+import tempfile
 from collections import defaultdict
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -44,39 +46,60 @@ def _dec(v):
 
 
 def iter_kaggle(path: Path):
-    with open(path, newline="", encoding="utf-8-sig",
-              errors="replace") as f:
-        for r in csv.DictReader(f):
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        for row_number, r in enumerate(csv.DictReader(f), start=1):
             sym = str(r.get("Symbol") or "").strip().upper()
+            raw = r.get("Amount")
             if not sym:
+                if str(raw or "").strip():
+                    raise ValueError(f"missing_kaggle_symbol:{path}:{row_number}")
                 continue
-            yield sym, _dec(r.get("Amount")), r.get("Amount")
+            yield sym, _dec(raw), raw
 
 
 def iter_hf(path: Path):
-    with gzip.open(path, "rt", newline="", encoding="utf-8-sig",
-                   errors="replace") as f:
-        for r in csv.DictReader(f):
+    with gzip.open(path, "rt", newline="", encoding="utf-8-sig") as f:
+        for row_number, r in enumerate(csv.DictReader(f), start=1):
             sym = str(r.get("stock_symbol") or "").strip().upper()
+            raw = r.get("amount")
             if not sym:
+                if str(raw or "").strip():
+                    raise ValueError(f"missing_hf_symbol:{path}:{row_number}")
                 continue
-            yield sym, _dec(r.get("amount")), r.get("amount")
+            yield sym, _dec(raw), raw
 
 
 def iter_chukul(path: Path):
     try:
-        doc = json.loads(path.read_text(), parse_float=Decimal)
-    except Exception:
-        return
+        doc = json.loads(path.read_text(encoding="utf-8"), parse_float=Decimal)
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"invalid_chukul_json:{path}") from exc
     if not isinstance(doc, list):
-        return
-    for it in doc:
+        raise ValueError(f"invalid_chukul_payload_not_list:{path}")
+    for row_number, it in enumerate(doc, start=1):
         if not isinstance(it, dict):
-            continue
+            raise ValueError(f"invalid_chukul_row_not_object:{path}:{row_number}")
         sym = str(it.get("symbol") or "").strip().upper()
         if not sym:
-            continue
+            raise ValueError(f"missing_chukul_symbol:{path}:{row_number}")
         yield sym, _dec(it.get("amount")), it.get("amount")
+
+
+def aggregate_transactions(rows, wanted):
+    """Return exact sums and tainted symbols; invalid amounts suppress a symbol."""
+    sums = defaultdict(lambda: [Decimal(0), 0])
+    tainted = {}
+    rows_seen = 0
+    for sym, amount, raw in rows:
+        rows_seen += 1
+        if sym not in wanted:
+            continue
+        if amount is None:
+            tainted.setdefault(sym, raw)
+            continue
+        sums[sym][0] += amount
+        sums[sym][1] += 1
+    return sums, tainted, rows_seen
 
 
 SOURCES = {
@@ -125,60 +148,73 @@ def main() -> int:
     subdir, pattern, iterator = SOURCES[args.source]
     root = staging / subdir
 
-    out = open(args.out, "w", encoding="utf-8")
+    out_path = Path(args.out)
+    resolved_out = out_path.resolve()
+    protected_inputs = [Path(args.sidecar).resolve(), Path(args.ledger).resolve()]
+    if resolved_out in protected_inputs:
+        raise ValueError("output_must_not_overwrite_sidecar_or_ledger")
+    if resolved_out.is_relative_to(staging.resolve()):
+        raise ValueError("output_must_be_outside_read_only_staging")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_path = tempfile.mkstemp(prefix="." + out_path.name + ".",
+                                    suffix=".tmp", dir=str(out_path.parent))
+    out = os.fdopen(fd, "w", encoding="utf-8", newline="")
     written = files_seen = files_hit = rows_seen = withheld_total = 0
-    for iso in sorted(dates_symbols):
-        y, m, d = (int(p) for p in iso.split("-"))
-        rel = pattern.format(y=y, m=m, d=d, iso=iso)
-        path = root / rel if "{" not in pattern else root / rel
-        # kaggle pattern embeds the year dir already
-        if args.source == "kaggle":
-            path = root / rel
-        elif args.source == "hf":
-            path = root / rel
-        else:
-            path = root / rel
-        if not path.is_file():
-            continue
-        files_seen += 1
-        wanted = dates_symbols[iso]
-        sums = defaultdict(lambda: [Decimal(0), 0])
-        tainted = {}
-        try:
-            for sym, amt, raw in iterator(path):
-                rows_seen += 1
-                if sym not in wanted:
-                    continue
-                if amt is None:
-                    tainted.setdefault(sym, raw)
-                    continue
-                slot = sums[sym]
-                slot[0] += amt
-                slot[1] += 1
-        except Exception as exc:
-            print(f"WARN unreadable {path}: {exc}", file=sys.stderr)
-            continue
-        files_hit += 1
-        withheld = 0
-        for sym, (total, n) in sums.items():
-            if sym in tainted:
-                withheld += 1
-                continue
-            out.write(json.dumps({
-                "symbol": sym, "trade_date": iso,
-                "source": args.source,
-                "turnover": format(total.normalize(), "f"),
-                "rows": n}) + "\n")
-            written += 1
-        if tainted:
-            samples = "; ".join(
-                f"{s}={v!r}" for s, v in list(tainted.items())[:5])
-            print(f"WARN invalid transaction amounts in {path}: "
-                  f"{len(tainted)} symbol(s) affected, "
-                  f"{withheld} aggregate(s) suppressed; "
-                  f"samples: {samples}", file=sys.stderr)
-        withheld_total += withheld
-    out.close()
+    try:
+      for iso in sorted(dates_symbols):
+          y, m, d = (int(p) for p in iso.split("-"))
+          rel = pattern.format(y=y, m=m, d=d, iso=iso)
+          path = root / rel if "{" not in pattern else root / rel
+          # kaggle pattern embeds the year dir already
+          if args.source == "kaggle":
+              path = root / rel
+          elif args.source == "hf":
+              path = root / rel
+          else:
+              path = root / rel
+          if not path.is_file():
+              continue
+          files_seen += 1
+          wanted = dates_symbols[iso]
+          sums = defaultdict(lambda: [Decimal(0), 0])
+          tainted = {}
+          try:
+              sums, tainted, file_rows_seen = aggregate_transactions(iterator(path), wanted)
+              rows_seen += file_rows_seen
+          except Exception as exc:
+              raise RuntimeError(f"source_file_rejected:{path}:{exc}") from exc
+          files_hit += 1
+          withheld = 0
+          for sym in sorted(set(sums) | set(tainted)):
+              if sym in tainted:
+                  withheld += 1
+                  continue
+              total, n = sums[sym]
+              out.write(json.dumps({
+                  "symbol": sym, "trade_date": iso,
+                  "source": args.source,
+                  "turnover": format(total.normalize(), "f"),
+                  "rows": n}) + "\n")
+              written += 1
+          if tainted:
+              samples = "; ".join(
+                  f"{s}={v!r}" for s, v in list(tainted.items())[:5])
+              print(f"WARN invalid transaction amounts in {path}: "
+                    f"{len(tainted)} symbol(s) affected, "
+                    f"{withheld} aggregate(s) suppressed; "
+                    f"samples: {samples}", file=sys.stderr)
+          withheld_total += withheld
+      out.flush()
+      os.fsync(out.fileno())
+      out.close()
+      os.replace(tmp_path, out_path)
+    except Exception:
+      out.close()
+      try:
+        os.unlink(tmp_path)
+      except FileNotFoundError:
+        pass
+      raise
     print(json.dumps({
         "source": args.source, "needed_dates": len(dates_symbols),
         "files_seen": files_seen, "files_with_rows": files_hit,
