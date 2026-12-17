@@ -515,8 +515,11 @@ def _run(args, manifest) -> int:
         w = csv.DictWriter(fh, fieldnames=fields_out)
         w.writeheader()
         for r in rows:
-            w.writerow({**r, "field_verdicts": json.dumps(
-                r["field_verdicts"], sort_keys=True)})
+            w.writerow({**r,
+                         "field_verdicts": json.dumps(
+                             r["field_verdicts"], sort_keys=True),
+                         "source_manifest_refs": json.dumps(
+                             r["source_manifest_refs"], sort_keys=True)})
 
     # high-priority clusters for later evidence recovery
     by_class = Counter(r["conflict_class"] for r in rows)
