@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import io
 import json
 import sys
 from collections import Counter
@@ -66,6 +67,38 @@ SOURCE_PINS = {
     "p286_chronology_audit.json": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
     "p217_security_identity_master.csv": "78d92c65705aa1c4616f139f231aca7746c19071d2df4363f7656d965029cfc8"
 }
+
+
+# Git blob identities retrieved from the immutable review baseline, not
+# evidence of independent upstream origin.
+SOURCE_BLOB_BASELINE = "1ab12830fbc4a3bb7ad0df428c44e8329f1ea47a"
+SOURCE_BLOB_PINS = {
+    "evidence/p213_reconstructed_ohlcv_v2/2015-08-06.csv": "7c441f0f6499b05f9ebe4085708234a21be43e67",
+    "evidence/p213_reconstructed_ohlcv_v2/2015-11-03.csv": "67811b1747f01a4a728c7951b581d3f8c6be5fea",
+    "evidence/p213_reconstructed_ohlcv_v2/2015-11-29.csv": "dd8beb544fd6a3cca9175b303f12182c7c6bf4e6",
+    "evidence/p213_reconstructed_ohlcv_v2/2016-01-17.csv": "496c336dfd64852e061adcecc6cfa1dcc8bb3562",
+    "evidence/p213_reconstructed_ohlcv_v2/2016-05-12.csv": "b3a2ea3b6d61d97dd3a9042865bf19344ea1a825",
+    "evidence/p213_reconstructed_ohlcv_v2/2016-06-09.csv": "481e6abb25a05cdf8877000e3eeed4b02af5c752",
+    "evidence/p213_reconstructed_ohlcv_v2/2016-07-04.csv": "ea398449319b6b768b4b6d16d585b951a72ef68b",
+    "evidence/p213_reconstructed_ohlcv_v2/2016-07-25.csv": "32db532c711e4980b65b8cdbe2530752d86d9e9c",
+    "evidence/p213_reconstructed_ohlcv_v2/2016-11-08.csv": "444463c7706ccc39ee51007a9b1ce83565ebfee5",
+    "verified/ohlcv/daily/ohlcv_verified_2015.csv": "a2e6c82bf743d8afb0157aa9eb5719fdc4f9e9b4",
+    "verified/ohlcv/daily/ohlcv_verified_2016.csv": "0de3ee7d29cc96f305b8b90762cb7c354ab0580a"
+}
+
+
+def pinned_source_rows(path):
+    key = path.relative_to(ROOT).as_posix()
+    expected = SOURCE_BLOB_PINS.get(key)
+    if expected is None:
+        raise ValueError("unpinned underlying source: " + key)
+    raw = path.read_bytes()
+    # Git's object identity includes the blob header; verify the exact
+    # snapshot that will be parsed, not a second filesystem read.
+    blob = hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
+    if blob != expected:
+        raise ValueError("underlying source blob mismatch: " + key)
+    return list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline="")))
 
 
 def verify_input_pins():
@@ -148,22 +181,21 @@ def control_rows_for(keys):
     out = {}
     for y in ("2015", "2016"):
         p = VERIFIED_DIR / f"ohlcv_verified_{y}.csv"
-        if not p.is_file():
-            continue
-        for r in csv.DictReader(p.open(newline="")):
-            if (r["symbol"], r["trade_date"]) in keys:
-                out[(r["symbol"], r["trade_date"])] = r
+        for r in pinned_source_rows(p):
+            key = (r["symbol"], r["trade_date"])
+            if key in keys:
+                if key in out:
+                    raise ValueError("duplicate control source row: " + str(key))
+                out[key] = r
     return out
 
 
 def recon_row_for(sym, date):
     p = P213_DIR / f"{date}.csv"
-    if not p.is_file():
-        return None
-    for r in csv.DictReader(p.open(newline="")):
-        if r["symbol"] == sym:
-            return r
-    return None
+    matches = [r for r in pinned_source_rows(p) if r["symbol"] == sym]
+    if len(matches) > 1:
+        raise ValueError("duplicate reconstruction source row: " + str((sym, date)))
+    return matches[0] if matches else None
 
 
 def identity_map():
@@ -183,7 +215,7 @@ def verify_field(row306, audit_row, ctrl_row, ident_row):
     # lineages, and original must equal the recon value
     prop = dec(row306["proposed_consensus_value"])
     orig = dec(row306["original_recon_value"])
-    checks["original_is_recon"] = vals.get("recon") == orig
+    checks["original_is_recon"] = orig is not None and vals.get("recon") == orig
     agreeing = []
     srcs = [s for s in ("recon", "control", "srijan")
             if vals.get(s) is not None]
@@ -205,7 +237,7 @@ def verify_field(row306, audit_row, ctrl_row, ident_row):
             frows = json.loads(audit_row["field_detail"])
             fr = next((x for x in frows if x["field"] == field), None)
             checks["p307_values_match"] = bool(fr) and all(
-                dec(str(fr.get(k))) == vals.get(k)
+                vals.get(k) is not None and dec(str(fr.get(k))) == vals.get(k)
                 for k in ("recon", "control", "srijan"))
         except (json.JSONDecodeError, KeyError):
             checks["p307_values_match"] = False
