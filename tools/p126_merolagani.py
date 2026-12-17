@@ -237,7 +237,8 @@ def capture_target(destination, date):
     receipt_paths = [base / "receipt.json"]
     receipt_paths.extend(sorted(base.glob("attempt-*/receipt.json")))
     for receipt_path in receipt_paths:
-        if receipt_path.is_symlink() or not receipt_path.is_file():
+        if (receipt_path.parent.is_symlink() or receipt_path.is_symlink()
+                or not receipt_path.is_file()):
             continue
         try:
             prior = json.loads(receipt_path.read_text(encoding="utf-8"))
@@ -251,7 +252,8 @@ def capture_target(destination, date):
                     ("STAGED_SOURCE_CANDIDATE", "VERIFIED_REPLAY")
                 and prior.get("evidence_package_status") == "COMPLETE"
                 and not prior.get("error")
-                and (receipt_path.parent / "symbol_totals.csv").is_file()):
+                and (receipt_path.parent / "symbol_totals.csv").is_file()
+                and not (receipt_path.parent / "symbol_totals.csv").is_symlink()):
             return None, prior
 
     attempt_numbers = []
