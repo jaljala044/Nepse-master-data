@@ -1,6 +1,8 @@
 import copy
 import unittest
-from tools.p309_consensus_correction_staging import sha256_obj, validate_blocked_payload
+from tools.p309_consensus_correction_staging import (sha256_obj, validate_blocked_payload,
+    validate_output_bindings, PINNED, SOURCE_PINS)
+import json
 
 
 class BlockedPayloadTests(unittest.TestCase):
@@ -83,6 +85,45 @@ class BlockedPayloadTests(unittest.TestCase):
     def test_chronology_promotion(self):
         p = dict(self.payload, chronology_status="VERIFIED")
         self.assertIn("invalid chronology status", self.check(p))
+
+
+    def test_output_binding_mutations(self):
+        p = self.payload
+        source = dict(gap_id=p["gap_id"], symbol=p["symbol"], trade_date=p["trade_date"],
+                      field="volume", original_recon_value="10", proposed_consensus_value="11",
+                      verdict="test", detail="test", field_semantics="test",
+                      chronology_status="test", adjustment_basis="raw")
+        field = dict(source, security_id="1", status="BLOCKED_INSUFFICIENT_EVIDENCE",
+                     admitted_records=0, dissent_detail=source["detail"])
+        del field["detail"]
+        request = dict(self.request, status="BLOCKED_SOURCE_VERIFICATION", approved_by="",
+                       admitted_records=0, proposed_record=p, proposed_record_sha256=sha256_obj(p))
+        summary = dict(admitted_records=0, production_activation=False,
+                       pinned_commits=PINNED, inputs_sha256=SOURCE_PINS)
+        fd = dict(summary=summary, rows=[field])
+        rd = dict(summary=summary, requests=[request])
+        def csv_row(r):
+            return {k: json.dumps(v, sort_keys=True) if k == "proposed_record" else str(v)
+                    for k, v in r.items()}
+        def check(f, r, fj, rj):
+            return validate_output_bindings(f, r, fj, rj, [source],
+                                            [{"gap_id": "G1", "security_id": "1"}], {"G1"})
+        fc, rc = [csv_row(field)], [csv_row(request)]
+        self.assertEqual(check(fc, rc, fd, rd), [])
+        for key, value in (("approved_by", "self"), ("admitted_records", 1)):
+            altered = copy.deepcopy(rd)
+            altered["requests"][0][key] = value
+            self.assertTrue(check(fc, rc, fd, altered))
+        altered = copy.deepcopy(rd)
+        altered["requests"][0]["symbol"] = "WRONG"
+        altered["requests"][0]["proposed_record"]["symbol"] = "WRONG"
+        altered["requests"][0]["proposed_record_sha256"] = sha256_obj(altered["requests"][0]["proposed_record"])
+        self.assertTrue(check(fc, [csv_row(altered["requests"][0])], fd, altered))
+        for key, value in (("original_recon_value", "999"), ("status", "PROPOSED_PENDING_REVIEW")):
+            altered = copy.deepcopy(fd)
+            altered["rows"][0][key] = value
+            self.assertTrue(check([csv_row(altered["rows"][0])], rc, altered, rd))
+        self.assertTrue(check(fc, rc, dict(summary=summary, rows=[]), rd))
 
 
 if __name__ == "__main__":
