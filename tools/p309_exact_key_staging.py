@@ -330,30 +330,28 @@ def _render_outputs(rows, inputs):
         changed = []
         for row in source_rows:
             _require(row["date"] == date, f"wrong-date row in P213 source: {date}")
-            correction = wanted.get((row["symbol"], next(
-                (field for sym, field in wanted if sym == row["symbol"]), "")))
-            if correction is None:
-                continue
-            field = correction["field"]
-            found[(row["symbol"], field)] += 1
-            old, new = row[field], correction["candidate_value"].strip()
-            expected_old = correction["recon"].strip()
-            if old == new:
-                state = "already_applied"
-            else:
-                _require(old == expected_old,
-                         f"unexpected original value for {date}/{row['symbol']}/{field}")
-                row[field] = new
-                state = "applied"
-            changed.append({
-                "gap_id": correction["gap_id"], "symbol": row["symbol"],
-                "field": field, "old": old, "new": new, "state": state,
-                "basis": ("OFFICIAL_DAILY_BAR_LOW_EXCLUDES_VALID_FLOORSHEET_PRINT"
-                          if correction["trade_date"] == "2015-11-29"
-                          and correction["symbol"] == "NMB" else "DUPLICATE_CONTRACT_DELTA"),
-                "raw_floorsheet_modified": False,
-                "dependent_fields_unchanged": sorted(DEPENDENT_FIELDS.get(field, [])),
-            })
+            for (symbol, field), correction in wanted.items():
+                if row["symbol"] != symbol:
+                    continue
+                found[(symbol, field)] += 1
+                old, new = row[field], correction["candidate_value"].strip()
+                expected_old = correction["recon"].strip()
+                if old == new:
+                    state = "already_applied"
+                else:
+                    _require(old == expected_old,
+                             f"unexpected original value for {date}/{symbol}/{field}")
+                    row[field] = new
+                    state = "applied"
+                changed.append({
+                    "gap_id": correction["gap_id"], "symbol": symbol,
+                    "field": field, "old": old, "new": new, "state": state,
+                    "basis": ("OFFICIAL_DAILY_BAR_LOW_EXCLUDES_VALID_FLOORSHEET_PRINT"
+                              if correction["trade_date"] == "2015-11-29"
+                              and correction["symbol"] == "NMB" else "DUPLICATE_CONTRACT_DELTA"),
+                    "raw_floorsheet_modified": False,
+                    "dependent_fields_unchanged": sorted(DEPENDENT_FIELDS.get(field, [])),
+                })
         for correction in corrections:
             _require(found[(correction["symbol"], correction["field"])] == 1,
                      f"exact target coverage not one row: {correction['gap_id']}")
