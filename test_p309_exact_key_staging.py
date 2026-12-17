@@ -94,7 +94,7 @@ class TestP309ExactKeyStaging(unittest.TestCase):
     def test_verify_detects_output_tampering(self):
         st.apply_corrections(self.out, self.rows)
         with (self.out / "2020-01-01.csv").open("a", encoding="utf-8") as f:
-            f.write("tampered\\n")
+            f.write("tampered\n")
         result = st.verify(self.out)
         self.assertFalse(result["ok"])
 
@@ -125,9 +125,9 @@ class TestP309ExactKeyStaging(unittest.TestCase):
 
     def test_git_blob_sha1_uses_git_nul_header(self):
         path = self.root / "blob.txt"
-        path.write_bytes(b"hello\\n")
+        path.write_bytes(b"hello\n")
         import hashlib
-        expected = hashlib.sha1(b"blob 6\\0hello\\n").hexdigest()
+        expected = hashlib.sha1(b"blob 6\0hello\n").hexdigest()
         self.assertEqual(st.git_blob_sha1(path), expected)
 
 
