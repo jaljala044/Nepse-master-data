@@ -51,7 +51,12 @@ PINNED = {
     "p272_commit": "af4a7fdd5a19e5f71259f156eee74a0df8c1d735",
     "p301_commit": "48061409078b19ec642aa162250af9f4c168f463",
     "p306_commit": "c64422617ff1af52d64d97b914277ac35aeb754d",
-    "p307_commit": None,  # filled at runtime note; branch head recorded in doc
+    "p307_commit": "074aee95c50b1b573c8840d4882e7ff1d3310d8c",
+}
+
+PINNED_P307_GIT_BLOBS = {
+    "audit": "ae2d51d325640a11e7b3c4b6acf9e0f6f9756a86",
+    "ledger": "40513cad276d82204f9e692b6655b4afcf70fe30",
 }
 
 ORDER_DEPENDENT = {"open", "close", "first_rate", "last_rate"}
@@ -87,6 +92,52 @@ def sha256_file(path: Path) -> str:
 def sha256_obj(obj) -> str:
     return hashlib.sha256(
         json.dumps(obj, sort_keys=True).encode()).hexdigest()
+
+
+def git_blob_sha1(path: Path) -> str:
+    """Return Git's blob object ID for exact bytes, independent of working-tree metadata."""
+    raw = path.read_bytes()
+    return hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
+
+
+def verify_p307_pinned_evidence():
+    """Fail closed unless loaded P307 evidence is byte-identical to the pinned commit."""
+    expected = {
+        "audit": (P307_AUDIT, PINNED_P307_GIT_BLOBS["audit"]),
+        "ledger": (P307_LEDGER, PINNED_P307_GIT_BLOBS["ledger"]),
+    }
+    for name, (path, wanted) in expected.items():
+        actual = git_blob_sha1(path)
+        if actual != wanted:
+            raise ValueError(
+                f"P307 {name} evidence does not match pinned revision "
+                f"{PINNED['p307_commit']}: expected {wanted}, got {actual}"
+            )
+
+
+def build_proposed_field(fr: dict, status: str, ca_flag: str) -> dict:
+    """Apply the production blocked-value nulling transformation."""
+    blocked = status.startswith("BLOCKED")
+    return {
+        "proposed_value": None if blocked else fr["proposed_consensus_value"],
+        "status": status,
+        "basis": "BLOCKED_EVIDENCE_ONLY" if blocked else "SECONDARY_CONSENSUS_REVIEW",
+        "ca_flag": ca_flag,
+    }
+
+
+def build_proposed_record(gap_id: str, symbol: str, trade_date: str,
+                          security_id: str, proposed_fields: dict,
+                          ca_not_ready: bool) -> dict:
+    """Build the exact record persisted and hashed by the staging run."""
+    return {
+        "gap_id": gap_id, "symbol": symbol, "trade_date": trade_date,
+        "security_id": security_id,
+        "fields": proposed_fields,
+        "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+        "ca_readiness": "NOT_READY" if ca_not_ready else "READY",
+        "record_status": "RESEARCH_TIER_NOT_CANONICAL",
+    }
 
 
 def dec(v):
@@ -150,7 +201,7 @@ def identity_map():
     return {r["symbol"]: r for r in load_csv(P217_CSV)}
 
 
-def verify_field(row306, audit_row, ctrl_row, ident_row):
+def verify_field(row306, audit_row, ctrl_row, ident_row, recon_row=None, ca_ready=False):
     """Deterministic per-field verification. Returns (status, checks)."""
     checks = {}
     field = norm_field(row306["field"])
@@ -192,23 +243,33 @@ def verify_field(row306, audit_row, ctrl_row, ident_row):
     else:
         checks["p307_values_match"] = False
 
+    field_value = norm_field(row306["field"])
+    checks["recon_source_row_present"] = recon_row is not None and dec(recon_row.get(field_value)) == vals.get("recon")
+    checks["control_source_row_present"] = ctrl_row is not None and dec(ctrl_row.get(field_value)) == vals.get("control")
+
     # identity: symbol must exist in identity master; security_id carried
     checks["identity_master_present"] = ident_row is not None
     checks["symbol_in_identity_master"] = ident_row is not None
 
-    # price basis: control must be raw; CA unresolved -> flag, not block
+    # Price proposals are blocked while corporate-action basis is NOT_READY.
     if field in PRICE_FIELDS:
         checks["control_price_basis_raw"] = (
             ctrl_row is not None and ctrl_row.get("price_basis") == "raw")
+        checks["corporate_action_ready"] = bool(ca_ready)
     else:
         checks["control_price_basis_raw"] = True
+        checks["corporate_action_ready"] = True
+
+    # Lineage labels alone do not prove independent origin. Underlying source
+    # manifests/URLs and timestamps are not pinned by this staging package.
+    checks["independent_source_lineage_verified"] = False
 
     failed = [k for k, v in checks.items() if not v]
     if not failed:
         status = "PROPOSED_PENDING_REVIEW"
-    elif failed == ["proposed_matches_agreement"]:
-        # P306's proposed value contradicts its own consensus verdict
-        # (e.g. FLOORSHEET_SRIJAN rows carry the dissenting control value)
+    elif (not checks["proposed_matches_agreement"] and
+          set(failed).issubset({"proposed_matches_agreement",
+                               "independent_source_lineage_verified"})):
         status = "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS"
     else:
         status = "BLOCKED_INSUFFICIENT_EVIDENCE"
@@ -216,6 +277,9 @@ def verify_field(row306, audit_row, ctrl_row, ident_row):
 
 
 def run():
+    if PINNED["p307_commit"] != "074aee95c50b1b573c8840d4882e7ff1d3310d8c":
+        raise SystemExit("P307 source commit pin mismatch")
+    verify_p307_pinned_evidence()
     p306 = load_csv(P306_CSV)
     p307_audit = {r["gap_id"]: r for r in load_csv(P307_AUDIT)}
     p307_ledger = {r["gap_id"]: r for r in load_csv(P307_LEDGER)}
@@ -258,7 +322,7 @@ def run():
         proposed_fields = {}
         blocked_fields_g = []
         for fr in grows:
-            status, checks = verify_field(fr, audit, c_row, ident)
+            status, checks = verify_field(fr, audit, c_row, ident, rr, ca_ready=not ca_not_ready)
             field = norm_field(fr["field"])
             if status.startswith("BLOCKED"):
                 blocked_fields_g.append(field)
@@ -273,10 +337,7 @@ def run():
                     ("recon", "control"), ("recon", "srijan"),
                     ("control", "srijan"))
                 if dv.get(a) is not None and dv.get(a) == dv.get(b))
-            proposed_fields[field] = {
-                "proposed_value": fr["proposed_consensus_value"],
-                "basis": "SECONDARY_CONSENSUS_REVIEW",
-                "ca_flag": ca_flag}
+            proposed_fields[field] = build_proposed_field(fr, status, ca_flag)
             field_rows.append({
                 "gap_id": g, "trade_date": date, "symbol": sym,
                 "security_id": p272r.get("security_id", ""),
@@ -300,25 +361,14 @@ def run():
                     "reconciled_disposition", ""),
                 "admitted_records": 0})
 
-        # non-conflicted fields from control row (single-source research)
-        all_fields = ["open", "high", "low", "close", "volume",
-                      "turnover"]
-        for f in all_fields:
-            if f in proposed_fields:
-                continue
-            proposed_fields[f] = {
-                "proposed_value": (c_row or {}).get(f, ""),
-                "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
-                "ca_flag": ("RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
-                            if f in PRICE_FIELDS else "NOT_APPLICABLE")}
+        # Do not copy non-conflicted single-source control values into the
+        # correction payload. They remain available in their source evidence;
+        # this payload contains only the staged fields whose decisions are
+        # explicitly represented in the field-level adjudication rows.
 
-        proposed_record = {
-            "gap_id": g, "symbol": sym, "trade_date": date,
-            "security_id": p272r.get("security_id", ""),
-            "fields": proposed_fields,
-            "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
-            "ca_readiness": "NOT_READY" if ca_not_ready else "READY",
-            "record_status": "RESEARCH_TIER_NOT_CANONICAL"}
+        proposed_record = build_proposed_record(
+            g, sym, date, p272r.get("security_id", ""),
+            proposed_fields, ca_not_ready)
         req_hash = sha256_obj(proposed_record)
         req_rows.append({
             "request_id": f"P308-AR-{g.split('-', 2)[-1]}",
@@ -327,8 +377,10 @@ def run():
             "staged_field_count": len(grows),
             "blocked_fields": "|".join(blocked_fields_g),
             "proposed_record_sha256": req_hash,
+            "proposed_record_json": json.dumps(proposed_record, sort_keys=True, separators=(",", ":")),
             "p306_package_sha256": sha256_file(P306_CSV),
             "p307_audit_sha256": sha256_file(P307_AUDIT),
+            "p307_commit": PINNED["p307_commit"],
             "p272_ledger_sha256": sha256_file(P272_CSV),
             "p301_ledger_sha256": sha256_file(P301_CSV),
             "p286_audit_sha256": sha256_file(P286_AUDIT),
@@ -423,6 +475,10 @@ def run():
 
 def validate():
     problems = []
+    try:
+        verify_p307_pinned_evidence()
+    except (OSError, ValueError) as exc:
+        problems.append(f"P307 pinned evidence verification failed: {exc}")
     frows = list(csv.DictReader(OUT_FIELD_CSV.open(newline="")))
     rrows = list(csv.DictReader(OUT_REQ_CSV.open(newline="")))
     if len(frows) != 16:
@@ -436,6 +492,44 @@ def validate():
         if r["admitted_records"] != "0":
             problems.append(f"admitted_records!=0 {r.get('gap_id')}")
     for r in rrows:
+        try:
+            payload = json.loads(r["proposed_record_json"])
+            if not isinstance(payload, dict):
+                raise ValueError("payload root must be an object")
+            if sha256_obj(payload) != r["proposed_record_sha256"]:
+                problems.append(f"payload hash mismatch {r['gap_id']}")
+            payload_fields = payload.get("fields")
+            if not isinstance(payload_fields, dict):
+                raise ValueError("payload fields must be an object")
+            request_rows = [row for row in frows
+                            if row["gap_id"] == r["gap_id"]]
+            staged_fields = {row["field"] for row in request_rows}
+            derived = {row["field"] for row in request_rows
+                       if row["status"].startswith("BLOCKED")}
+            declared = set(filter(None, r["blocked_fields"].split("|")))
+            payload_blocked = {
+                field for field, item in payload_fields.items()
+                if isinstance(item, dict)
+                and str(item.get("status", "")).startswith("BLOCKED")
+            }
+            if derived != staged_fields:
+                problems.append(f"unblocked staged field {r['gap_id']}")
+            if declared != derived:
+                problems.append(f"blocked membership mismatch {r['gap_id']}")
+            if set(payload_fields) != staged_fields:
+                problems.append(f"payload field set mismatch {r['gap_id']}")
+            if payload_blocked != derived:
+                problems.append(f"payload blocked status mismatch {r['gap_id']}")
+            for field in staged_fields | payload_blocked:
+                item = payload_fields.get(field)
+                if (not isinstance(item, dict)
+                        or "proposed_value" not in item
+                        or item.get("proposed_value") is not None
+                        or not str(item.get("status", "")).startswith("BLOCKED")
+                        or item.get("basis") != "BLOCKED_EVIDENCE_ONLY"):
+                    problems.append(f"blocked value leakage {r['gap_id']}:{field}")
+        except (KeyError, TypeError, ValueError, json.JSONDecodeError):
+            problems.append(f"invalid payload {r['gap_id']}")
         if r["status"] != "PENDING_INDEPENDENT_REVIEW":
             problems.append(f"request not pending {r['gap_id']}")
         if r["approved_by"]:

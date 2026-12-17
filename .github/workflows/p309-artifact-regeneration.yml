@@ -1,0 +1,37 @@
+name: P309 artifact verification
+on:
+  push:
+    branches:
+      - p309/payload-integrity
+    paths:
+      - .github/workflows/p309-artifact-regeneration.yml
+      - tools/p308_consensus_correction_staging.py
+      - test_p308_consensus_correction_staging.py
+      - evidence/p308_field_corrections_2026-12-01.csv
+      - evidence/p308_field_corrections_2026-12-01.json
+      - evidence/p308_admission_requests_2026-12-01.csv
+      - evidence/p308_admission_requests_2026-12-01.json
+permissions:
+  contents: read
+jobs:
+  verify-artifacts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out exact pushed revision
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify committed artifacts and isolated regeneration
+        run: python -m unittest test_p308_consensus_correction_staging -v
+      - name: Upload committed review artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: p309-verified-p308-artifacts
+          if-no-files-found: error
+          path: |
+            evidence/p308_field_corrections_2026-12-01.csv
+            evidence/p308_field_corrections_2026-12-01.json
+            evidence/p308_admission_requests_2026-12-01.csv
+            evidence/p308_admission_requests_2026-12-01.json
