@@ -459,8 +459,8 @@ def main() -> int:
     # ---------- successor generation candidate v2 ----------
     cand2 = out_dir
     manifest = {
-"overlay_completion": overlay_binding,
-                "candidate_id": "rel-2026-12-06b-turnover-candidate",
+        "overlay_completion": overlay_binding,
+        "candidate_id": "rel-2026-12-06b-turnover-candidate",
         "parent_candidate": "rel-2026-12-06a-turnover-candidate",
         "parent_generation": "rel-2026-12-05a",
         "parent_dataset_sha256": "c0ba3fcc57d5d7765c20e8b0ed4f46da24931511c5df3b2dc3617ff205db85d9",
