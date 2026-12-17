@@ -173,7 +173,7 @@ CHUKUL_DATE_FIELDS = (
 )
 
 
-def inspect_json_floorsheet(path: Path, date: str):
+def inspect_json_floorsheet(path: Path, date: str, raw_bytes: bytes | None = None):
     result = {"format": "json", "schema_status": "FLOORSHEET_TXN_JSON",
               "row_count": 0, "symbol_count": 0, "distinct_dates": 0,
               "date_identity_status": "UNVERIFIED",
@@ -195,8 +195,9 @@ def inspect_json_floorsheet(path: Path, date: str):
         return reject("FILENAME_DATE_MISMATCH")
 
     try:
-        data = json.loads(path.read_text(encoding="utf-8"), parse_float=Decimal)
-    except (OSError, UnicodeDecodeError, ValueError):
+        payload = path.read_bytes() if raw_bytes is None else raw_bytes
+        data = json.loads(payload.decode("utf-8"), parse_float=Decimal)
+    except (OSError, UnicodeDecodeError, ValueError, InvalidOperation):
         result["schema_status"] = "JSON_PARSE_ERROR"
         return reject("JSON_PARSE_ERROR")
     if isinstance(data, dict):
