@@ -103,8 +103,25 @@ class BlockedPayloadTests(unittest.TestCase):
         del field["detail"]
         request = dict(self.request, status="BLOCKED_SOURCE_VERIFICATION", approved_by="",
                        admitted_records=0, proposed_record=p, proposed_record_sha256=sha256_obj(p))
+        for key, source_path in (
+            ("p306_package_sha256", staging.P306_CSV),
+            ("p307_audit_sha256", staging.P307_AUDIT),
+            ("p272_ledger_sha256", staging.P272_CSV),
+            ("p301_ledger_sha256", staging.P301_CSV),
+            ("p286_audit_sha256", staging.P286_AUDIT),
+            ("p248_ca_sha256", staging.P248_CA),
+        ):
+            request[key] = SOURCE_PINS[source_path.name]
         summary = dict(admitted_records=0, production_activation=False,
-                       pinned_commits=PINNED, inputs_sha256=SOURCE_PINS)
+                       pinned_commits=PINNED, inputs_sha256=SOURCE_PINS,
+                       counts=dict(proposed=0, blocked=1,
+                                   fields_verified_from_pinned_sources=0,
+                                   request_payloads_reproducible=1,
+                                   source_lineages_independently_established=0,
+                                   approved=0, admitted=0, requests_pending=0,
+                                   requests_blocked=1, requests_approved=0,
+                                   requests_admitted=0,
+                                   by_status={"BLOCKED_INSUFFICIENT_EVIDENCE": 1}))
         fd = dict(summary=summary, rows=[field])
         rd = dict(summary=summary, requests=[request])
         def csv_row(r):
@@ -115,6 +132,18 @@ class BlockedPayloadTests(unittest.TestCase):
                                             [{"gap_id": "G1", "security_id": "1"}], {"G1"})
         fc, rc = [csv_row(field)], [csv_row(request)]
         self.assertEqual(check(fc, rc, fd, rd), [])
+        for key in ("fields_verified_from_pinned_sources",
+                    "source_lineages_independently_established", "approved",
+                    "admitted", "blocked", "requests_blocked"):
+            fj, rj = copy.deepcopy(fd), copy.deepcopy(rd)
+            fj["summary"]["counts"][key] = 99
+            rj["summary"]["counts"][key] = 99
+            self.assertIn("summary count mismatch", check(fc, rc, fj, rj))
+        for key in (k for k in request if k.endswith("_sha256") and k != "proposed_record_sha256"):
+            altered = copy.deepcopy(rd)
+            altered["requests"][0][key] = "0" * 64
+            self.assertIn("request source digest mismatch " + key,
+                          check(fc, [csv_row(altered["requests"][0])], fd, altered))
         for key, value in (("approved_by", "self"), ("admitted_records", 1)):
             altered = copy.deepcopy(rd)
             altered["requests"][0][key] = value
@@ -132,6 +161,23 @@ class BlockedPayloadTests(unittest.TestCase):
 
 
 class SourceIntegrityTests(unittest.TestCase):
+    def test_real_versioned_bundle_and_source_sha256(self):
+        digests = {}
+        for name in sorted(staging.SOURCE_BLOB_PINS):
+            path = staging.ROOT / name
+            raw = path.read_bytes()
+            blob = hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
+            self.assertEqual(blob, staging.SOURCE_BLOB_PINS[name])
+            digests[name] = hashlib.sha256(raw).hexdigest()
+        print("P309_UNDERLYING_SHA256=" + json.dumps(digests, sort_keys=True))
+        with tempfile.TemporaryDirectory() as td:
+            target = Path(td) / "versioned"
+            summary = staging.run(target)
+            self.assertEqual(summary["counts"]["blocked"], 16)
+            self.assertEqual(summary["coverage"]["admission_requests"], 14)
+            self.assertEqual(summary["admitted_records"], 0)
+            self.assertEqual(staging.validate(target), 0)
+
     def test_pinned_source_snapshot_rejects_modification(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
