@@ -46,7 +46,9 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import sys
+import tempfile
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
@@ -260,6 +262,27 @@ def classify(key, ledger_te, sidecar, corr, fsidx):
 
 
 
+
+def atomic_write_text(path: Path, content: str):
+    """Write one complete file via same-directory temp and atomic replace."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix="." + path.name + ".",
+                                    suffix=".tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="") as f:
+            f.write(content)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp_name, path)
+    except Exception:
+        try:
+            os.unlink(tmp_name)
+        except FileNotFoundError:
+            pass
+        raise
+
+
 def validate_ledger_sidecar_bijection(ledger_rows, sidecar):
     """Require unique ledger keys and exact sidecar coverage for eligible rows."""
     seen = set()
@@ -348,21 +371,24 @@ def main() -> int:
     overlay, counts, orphans = build_overlay(
         ledger_rows, sidecar, corr, fsidx, side_sha)
 
-    with open(args.out, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=OVERLAY_FIELDS)
-        w.writeheader()
-        for rec in overlay:
-            w.writerow({k: rec.get(k, "") for k in OVERLAY_FIELDS})
+
+    import io
+    buffer = io.StringIO(newline="")
+    w = csv.DictWriter(buffer, fieldnames=OVERLAY_FIELDS)
+    w.writeheader()
+    for rec in overlay:
+        w.writerow({k: rec.get(k, "") for k in OVERLAY_FIELDS})
+    overlay_text = buffer.getvalue()
 
     summary = {
         "kind": "a3_turnover_evidence_propagation",
         "ledger_rows": len(ledger_rows),
         "ledger_sha256": ledger_sha,
         "ledger_sidecar_bijection": bijection,
-        "corroboration_sha256": corr_sha,
         "sidecar_rows": len(sidecar),
         "sidecar_sha256": side_sha,
         "corroboration_rows": len(corr),
+        "corroboration_sha256": corr_sha,
         "floorsheet_index_keys": len(fsidx),
         "floorsheet_index_sha256": fs_digests,
         "status_counts": counts,
@@ -371,8 +397,28 @@ def main() -> int:
         "production_eligible": False,
     }
     text = json.dumps(summary, indent=1, sort_keys=True)
-    if args.summary:
-        Path(args.summary).write_text(text + "\n")
+    summary_text = text + "\n"
+    overlay_path = Path(args.out)
+    summary_path = Path(args.summary) if args.summary else None
+
+    # Each file is atomically replaced. The completion manifest is published
+    # last and binds the exact output bytes; consumers must verify it before use.
+    atomic_write_text(overlay_path, overlay_text)
+    if summary_path:
+        atomic_write_text(summary_path, summary_text)
+    manifest = {
+        "kind": "a3_turnover_evidence_propagation_completion",
+        "complete": True,
+        "overlay_path": str(overlay_path),
+        "overlay_sha256": hashlib.sha256(overlay_text.encode("utf-8")).hexdigest(),
+        "summary_path": str(summary_path) if summary_path else None,
+        "summary_sha256": (hashlib.sha256(summary_text.encode("utf-8")).hexdigest()
+                           if summary_path else None),
+        "admitted_records": 0,
+        "production_eligible": False,
+    }
+    atomic_write_text(Path(str(overlay_path) + ".manifest.json"),
+                      json.dumps(manifest, indent=1, sort_keys=True) + "\n")
     print(text)
     return 0 if not orphans else 2
 
