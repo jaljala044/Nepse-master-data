@@ -8,6 +8,14 @@ import json
 from pathlib import Path
 
 
+# Python removes assert statements under -O. This validator relies on
+# assertions for evidence integrity, so optimized execution must fail closed.
+if not __debug__:
+    raise RuntimeError(
+        "P301 validator refuses Python -O/-OO execution; run without optimization"
+    )
+
+
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "evidence"
 EXPECTED_STATUSES = {
