@@ -118,7 +118,7 @@ class TestP309ExactKeyStaging(unittest.TestCase):
 
     def test_recover_removes_verified_capture(self):
         st.apply_corrections(self.out, self.rows)
-        capture = self.root / "data" / "staging" / ".run.rollback-test-deadbeef"
+        capture = self.root / "data" / "staging" / ".run.rollback-123-0123456789abcdef"
         self.out.rename(capture)
         result = st.recover(capture)
         self.assertTrue(result["ok"], result)
@@ -126,13 +126,32 @@ class TestP309ExactKeyStaging(unittest.TestCase):
 
     def test_recover_preserves_unverified_capture(self):
         staging = self.root / "data" / "staging"
-        partial = staging / ".run.rollback-partial"
+        partial = staging / ".run.rollback-123-0123456789abcdef"
         partial.mkdir()
         (partial / "stray.csv").write_text("x", encoding="utf-8")
         result = st.recover(partial)
         self.assertFalse(result["ok"])
         self.assertEqual(result.get("path"), str(partial))
         self.assertTrue((partial / "stray.csv").exists())
+
+    def test_recover_rejects_marker_names_without_dot_prefix(self):
+        staging = self.root / "data" / "staging"
+        public = staging / "bundle.p309-exact-key-lookalike"
+        public.mkdir()
+        (public / "keep.csv").write_text("x", encoding="utf-8")
+        result = st.recover(public)
+        self.assertFalse(result["ok"])
+        self.assertTrue((public / "keep.csv").exists())
+
+    def test_recover_capture_inheriting_temp_marker_still_verifies(self):
+        staging = self.root / "data" / "staging"
+        capture = staging / ".foo.p309-exact-key-x.rollback-1-0123456789abcdef"
+        capture.mkdir()
+        (capture / "stray.csv").write_text("x", encoding="utf-8")
+        result = st.recover(capture)
+        self.assertFalse(result["ok"])
+        self.assertEqual(result.get("mode"), "rollback_capture")
+        self.assertTrue((capture / "stray.csv").exists())
 
     def test_recover_removes_apply_temp_residue(self):
         temp = self.root / "data" / "staging" / ".p309-exact-key-abc123"
