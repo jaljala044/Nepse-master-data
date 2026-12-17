@@ -443,9 +443,9 @@ def _publish_versioned_output(out_dir: Path, fields_out: list, rows: list,
                         row["source_manifest_refs"], sort_keys=True),
                 })
         json_path.write_text(json.dumps(
-            {"summary": summary, "rows": rows}, indent=1, sort_keys=True) + "\\n",
+            {"summary": summary, "rows": rows}, indent=1, sort_keys=True) + "\n",
             encoding="utf-8")
-        doc_path.write_text("\\n".join(doc_lines), encoding="utf-8")
+        doc_path.write_text("\n".join(doc_lines), encoding="utf-8")
 
         outputs = {}
         for key, path in (("csv", csv_path), ("json", json_path), ("doc", doc_path)):
@@ -465,7 +465,7 @@ def _publish_versioned_output(out_dir: Path, fields_out: list, rows: list,
             "production_activation": False,
         }
         (temp_dir / MANIFEST_NAME).write_text(
-            json.dumps(completion, indent=1, sort_keys=True) + "\\n",
+            json.dumps(completion, indent=1, sort_keys=True) + "\n",
             encoding="utf-8")
         # The manifest is written last; the directory becomes visible only
         # after every output and its hashes are complete.
