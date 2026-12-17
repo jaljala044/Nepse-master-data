@@ -66,6 +66,7 @@ OUT_CSV = EV / f"p272_ohlcv_conflict_adjudication_{STAMP}.csv"
 OUT_JSON = EV / f"p272_ohlcv_conflict_adjudication_{STAMP}.json"
 DOC = ROOT / "docs" / "P272_OHLCV_CONFLICT_ADJUDICATION.md"
 MANIFEST_NAME = "p272_ohlcv_conflict_adjudication.manifest.json"
+REQUIRED_VERSIONED_SOURCE_ROLES = ("inventory", "register", "mismatch")
 
 DISPOSITIONS = [
     "DUPLICATE_OR_MISSING_SOURCE_RECORD",
@@ -604,6 +605,14 @@ def _validate_versioned_output(out_dir: Path, csv_rows: list, csv_fieldnames: li
                 problems.append(f"MISSING source entry must have null hash/bytes: {key}")
         else:
             problems.append(f"unsupported source manifest status: {key}")
+    for role in REQUIRED_VERSIONED_SOURCE_ROLES:
+        role_entries = [entry for (entry_role, _), entry in manifest_map.items()
+                        if entry_role == role]
+        if (len(role_entries) != 1
+                or role_entries[0].get("status") != "PRESENT"):
+            problems.append(
+                f"required producer source role must have exactly one PRESENT entry: {role}"
+            )
     recomputed = _manifest_payload(manifest_map)
     if recomputed != source_manifest:
         problems.append("consumed-source manifest digest/content mismatch")
