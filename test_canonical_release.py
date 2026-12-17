@@ -1160,6 +1160,13 @@ class TestReleaseGateAuthentication(unittest.TestCase):
              "approval_sha256": sha(gate),
              "decision": "APPROVED", "keys": []}))
 
+    def test_frozen_plaintext_is_hash_verified_without_authentication(self):
+        root = Path(__file__).resolve().parent
+        result = cr.verify_release_gate_approval(root, keyring={})
+        self.assertEqual(result["errors"], [])
+        self.assertTrue(result["legacy_plaintext_approval"])
+        self.assertFalse(result["authenticated"])
+
     def test_forged_plaintext_approval_rejected(self):
         """Mandatory A: APPROVED + reviewer + matching declared hashes
         but no authorized signature -> not authenticated."""
