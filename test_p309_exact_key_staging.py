@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from tools import p309_exact_key_staging as st
 
@@ -10,84 +11,124 @@ from tools import p309_exact_key_staging as st
 class TestP309ExactKeyStaging(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        root = Path(self.tmp.name)
-        self.recon = root / "recon"
-        self.recon.mkdir()
-        self.disposition = root / "disp.csv"
-        self.out = root / "out"
-        self._orig_recon, self._orig_disp = st.RECON_DIR, st.DISPOSITION
-        st.RECON_DIR = self.recon
-        st.DISPOSITION = self.disposition
+        self.root = Path(self.tmp.name)
+        (self.root / "data" / "staging").mkdir(parents=True)
+        self.recon = self.root / "evidence" / "p213_reconstructed_ohlcv_v2"
+        self.recon.mkdir(parents=True)
+        self.disposition = self.root / "evidence" / "disposition.csv"
+        self.out = self.root / "data" / "staging" / "run"
+        self._orig = (st.ROOT, st.RECON_DIR, st.DISPOSITION)
+        st.ROOT, st.RECON_DIR, st.DISPOSITION = self.root, self.recon, self.disposition
+        self._write_recon()
+        self._write_disp([self._disp_row()])
+        self.rows = st.load_dispositions(self.disposition)
+        self.inputs_patch = patch.object(
+            st, "verify_pinned_inputs",
+            side_effect=lambda rows: {
+                "eligible_rows": st.applicable_rows(rows),
+                "input_blob_sha1": {"fixture": "trusted-test-fixture"},
+                "raw_tape_sha256": {},
+            },
+        )
+        self.inputs_patch.start()
 
     def tearDown(self):
-        st.RECON_DIR, st.DISPOSITION = self._orig_recon, self._orig_disp
+        self.inputs_patch.stop()
+        st.ROOT, st.RECON_DIR, st.DISPOSITION = self._orig
         self.tmp.cleanup()
 
-    def _write_recon(self, date, rows):
+    def _write_recon(self):
         fields = ["date", "symbol", "low", "volume", "turnover", "txn_count"]
-        with open(self.recon / f"{date}.csv", "w", newline="") as f:
+        with (self.recon / "2020-01-01.csv").open("w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=fields)
             w.writeheader()
-            w.writerows(rows)
+            w.writerows([
+                {"date": "2020-01-01", "symbol": "AAA", "low": "1.0",
+                 "volume": "10", "turnover": "100.0", "txn_count": "2"},
+                {"date": "2020-01-01", "symbol": "BBB", "low": "5.0",
+                 "volume": "7", "turnover": "35.0", "txn_count": "1"},
+            ])
 
     def _write_disp(self, rows):
         fields = ["gap_id", "trade_date", "symbol", "field", "recon",
                   "control", "srijan", "socrateai", "legacy_proposal",
-                  "candidate_value", "disposition", "status", "admitted_records"]
-        with open(self.disposition, "w", newline="") as f:
+                  "candidate_value", "disposition", "status", "admitted_records",
+                  "review_note"]
+        with self.disposition.open("w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=fields)
             w.writeheader()
             w.writerows(rows)
 
     def _disp_row(self, **kw):
-        r = {"gap_id": "g", "trade_date": "2020-01-01", "symbol": "AAA",
-             "field": "low", "recon": "1", "control": "2", "srijan": "2",
-             "socrateai": "2", "legacy_proposal": "2", "candidate_value": "2",
-             "disposition": "CANDIDATE_CHANGE_TO_CONTROL",
-             "status": "NUMERICALLY_VERIFIED", "admitted_records": "0"}
-        r.update(kw)
-        return r
+        row = {
+            "gap_id": "g", "trade_date": "2020-01-01", "symbol": "AAA",
+            "field": "low", "recon": "1.0", "control": "2.0", "srijan": "2.0",
+            "socrateai": "2.0", "legacy_proposal": "2.0", "candidate_value": "2.0",
+            "disposition": "CANDIDATE_CHANGE_TO_CONTROL",
+            "status": "NUMERICALLY_VERIFIED", "admitted_records": "0",
+            "review_note": "fixture",
+        }
+        row.update(kw)
+        return row
 
-    def test_apply_verify_rollback(self):
-        self._write_recon("2020-01-01", [
-            {"date": "2020-01-01", "symbol": "AAA", "low": "1.0",
-             "volume": "10", "turnover": "100.0", "txn_count": "2"},
-            {"date": "2020-01-01", "symbol": "BBB", "low": "5.0",
-             "volume": "7", "turnover": "35.0", "txn_count": "1"},
-        ])
-        self._write_disp([self._disp_row()])
-        rows = st.load_dispositions(self.disposition)
-        st.apply_corrections(self.out, rows)
-        staged = list(csv.DictReader(open(self.out / "2020-01-01.csv")))
-        self.assertEqual(staged[0]["low"], "2")
-        self.assertEqual(staged[1]["low"], "5.0")  # unaffected
-        # manifest records source/output hashes and changed fields
-        manifest = json.loads((self.out / st.MANIFEST_NAME).read_text())
+    def test_apply_verify_idempotent_replay_and_rollback(self):
+        manifest = st.apply_corrections(self.out, self.rows)
+        staged = list(csv.DictReader((self.out / "2020-01-01.csv").open()))
+        self.assertEqual(staged[0]["low"], "2.0")
+        self.assertEqual(staged[1]["low"], "5.0")
+        self.assertEqual(staged[0]["turnover"], "100.0")
+        self.assertEqual(staged[0]["txn_count"], "2")
         self.assertEqual(manifest["admitted_records"], 0)
         self.assertEqual(len(manifest["files"][0]["changed_rows"]), 1)
-        # verify passes (manifest stores absolute paths outside repo root)
         self.assertTrue(st.verify(self.out)["ok"])
-        # idempotent replay produces identical output hash
-        h1 = manifest["files"][0]["output_sha256"]
-        st.apply_corrections(self.out, rows)
-        m2 = json.loads((self.out / st.MANIFEST_NAME).read_text())
-        self.assertEqual(m2["files"][0]["output_sha256"], h1)
-        # rollback removes staging, sources verified
-        res = st.rollback(self.out)
-        self.assertTrue(res["ok"])
+
+        first_hash = manifest["files"][0]["output_sha256"]
+        replay = st.apply_corrections(self.out, self.rows)
+        self.assertEqual(replay["files"][0]["output_sha256"], first_hash)
+
+        result = st.rollback(self.out)
+        self.assertTrue(result["ok"], result)
         self.assertFalse(self.out.exists())
         self.assertTrue((self.recon / "2020-01-01.csv").exists())
 
-    def test_unverified_rows_not_applied(self):
-        self._write_recon("2020-01-01", [
-            {"date": "2020-01-01", "symbol": "AAA", "low": "1.0",
-             "volume": "10", "turnover": "100.0", "txn_count": "2"},
-        ])
-        self._write_disp([self._disp_row(status="PENDING_NUMERICAL_ACCEPTANCE")])
+    def test_verify_detects_output_tampering(self):
+        st.apply_corrections(self.out, self.rows)
+        with (self.out / "2020-01-01.csv").open("a", encoding="utf-8") as f:
+            f.write("tampered\\n")
+        result = st.verify(self.out)
+        self.assertFalse(result["ok"])
+
+    def test_pending_candidate_is_not_staged(self):
+        pending = [self._disp_row(status="PENDING_NUMERICAL_ACCEPTANCE",
+                                  disposition="CANDIDATE_RETAIN_RECON")]
+        self._write_disp(pending)
         rows = st.load_dispositions(self.disposition)
         manifest = st.apply_corrections(self.out, rows)
         self.assertEqual(manifest["files"], [])
-        self.assertFalse((self.out / "2020-01-01.csv").exists())
+        self.assertEqual(list(self.out.iterdir()), [self.out / st.MANIFEST_NAME])
+
+    def test_symlink_destination_is_rejected(self):
+        outside = self.root / "outside"
+        outside.mkdir()
+        link = self.root / "data" / "staging" / "link"
+        link.symlink_to(outside, target_is_directory=True)
+        with self.assertRaises(st.StagingError):
+            st._safe_out_dir(link)
+
+    def test_existing_empty_destination_is_not_replaced(self):
+        self.out.mkdir()
+        marker = self.out / "owner-marker"
+        marker.write_text("keep", encoding="utf-8")
+        with self.assertRaises(st.StagingError):
+            st.apply_corrections(self.out, self.rows)
+        self.assertEqual(marker.read_text(encoding="utf-8"), "keep")
+
+    def test_git_blob_sha1_uses_git_nul_header(self):
+        path = self.root / "blob.txt"
+        path.write_bytes(b"hello\\n")
+        import hashlib
+        expected = hashlib.sha1(b"blob 6\\0hello\\n").hexdigest()
+        self.assertEqual(st.git_blob_sha1(path), expected)
 
 
 if __name__ == "__main__":
