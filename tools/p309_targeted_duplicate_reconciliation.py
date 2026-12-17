@@ -53,6 +53,37 @@ def reconcile(rows):
                        "admitted_records": 0})
     return result
 
+def read_rows(stream):
+    """Accept the archived Merolagani CSV header or normalized schema."""
+    reader = csv.DictReader(stream, strict=True)
+    aliases = {
+        "date": ("date", "Date"),
+        "symbol": ("symbol", "Symbol"),
+        "contract_id": ("contract_id", "Transact. No.", "transaction_no"),
+        "buyer": ("buyer", "Buyer"),
+        "seller": ("seller", "Seller"),
+        "quantity": ("quantity", "Quantity"),
+        "rate": ("rate", "Rate"),
+        "amount": ("amount", "Amount"),
+    }
+    headers = reader.fieldnames or []
+    if len(set(headers)) != len(headers):
+        raise ValueError("Duplicate CSV headers")
+    mapping = {}
+    for field, names in aliases.items():
+        matches = [name for name in names if name in headers]
+        if len(matches) != 1:
+            raise ValueError(f"Missing or ambiguous column: {field}")
+        mapping[field] = matches[0]
+    for row in reader:
+        if None in row or any(row[name] is None for name in mapping.values()):
+            raise ValueError("Malformed transaction row")
+        normalized = {field: row[name].strip() for field, name in mapping.items()}
+        for field in ("quantity", "rate", "amount"):
+            normalized[field] = normalized[field].replace(",", "")
+        yield normalized
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", type=Path, nargs="+")
@@ -60,7 +91,7 @@ def main():
     def rows():
         for path in args.csv:
             with path.open(newline="", encoding="utf-8-sig") as stream:
-                yield from csv.DictReader(stream, strict=True)
+                yield from read_rows(stream)
     result = reconcile(rows())
     print(json.dumps(result, indent=2))
     return int(any(r["status"] == "HOLD" for r in result))
