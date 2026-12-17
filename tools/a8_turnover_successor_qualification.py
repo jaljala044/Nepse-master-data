@@ -20,6 +20,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+from a8_overlay_contract import load_verified_overlay
 import csv
 import gzip
 import hashlib
@@ -124,15 +125,13 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     ev_dir.mkdir(parents=True, exist_ok=True)
 
-    rows = []
-    with open(args.overlay, newline="") as f:
-        for r in csv.DictReader(f):
-            rows.append(r)
+    rows, overlay_binding = load_verified_overlay(Path(args.overlay))
 
     status_counts = Counter(r["turnover_status"] for r in rows)
 
     # ---------- T10: full reconciliation ----------
     recon = {
+        "overlay_completion": overlay_binding,
         "total_keys": len(rows),
         "status_counts": dict(status_counts),
         "unique_keys": len({(r["symbol"], r["trade_date"]) for r in rows}),
