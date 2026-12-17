@@ -106,9 +106,14 @@ class VersionedManifestTests(unittest.TestCase):
         source_manifest = p._manifest_payload(manifest_map)
         refs = p._row_source_refs(source_manifest, archive_root, date)
         row = {
-            "gap_id": "gap-1", "trade_date": date,
+            "gap_id": "gap-1", "trade_date": date, "symbol": "ABC",
             "source_manifest_sha256": source_manifest["sha256"],
             "source_manifest_refs": json.dumps(refs, sort_keys=True),
+            "field_verdicts": json.dumps([], sort_keys=True),
+            "srijan_present": "False",
+            "disposition": "UNRESOLVED_INSUFFICIENT_EVIDENCE",
+            "reason": "fixture evidence remains unresolved",
+            "admitted_records": "0",
         }
         csv_path = out_dir / p.OUT_CSV.name
         with csv_path.open("w", newline="", encoding="utf-8") as stream:
@@ -122,9 +127,13 @@ class VersionedManifestTests(unittest.TestCase):
                 "consumed_source_manifest": source_manifest,
             },
             "rows": [{
-                "gap_id": "gap-1", "trade_date": date,
+                "gap_id": "gap-1", "trade_date": date, "symbol": "ABC",
                 "source_manifest_sha256": source_manifest["sha256"],
-                "source_manifest_refs": refs,
+                "source_manifest_refs": refs, "field_verdicts": [],
+                "srijan_present": False,
+                "disposition": "UNRESOLVED_INSUFFICIENT_EVIDENCE",
+                "reason": "fixture evidence remains unresolved",
+                "admitted_records": 0,
             }],
         }
         json_path = out_dir / p.OUT_JSON.name
@@ -246,6 +255,107 @@ class VersionedManifestTests(unittest.TestCase):
                     })
             with patch.object(p, "OUT_CSV", path):
                 self.assertEqual(p.cmd_validate(argparse.Namespace(output_dir=None)), 0)
+
+    def _rewrite_json_and_completion(self, out_dir, payload, completion):
+        json_path = out_dir / p.OUT_JSON.name
+        json_path.write_text(json.dumps(payload, sort_keys=True), encoding="utf-8")
+        completion["outputs"]["json"]["sha256"] = p._sha256(json_path)
+        completion["outputs"]["json"]["bytes"] = json_path.stat().st_size
+        (out_dir / p.MANIFEST_NAME).write_text(
+            json.dumps(completion, sort_keys=True), encoding="utf-8")
+
+    def test_manifest_integer_fields_reject_booleans(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir, row, completion = self._fixture(tmp)
+            completion["manifest_version"] = True
+            completion["admitted_records"] = False
+            completion["outputs"]["csv"]["bytes"] = True
+            (out_dir / p.MANIFEST_NAME).write_text(
+                json.dumps(completion, sort_keys=True), encoding="utf-8")
+            problems = p._validate_versioned_output(out_dir, [row])
+            self.assertTrue(any("exact integer 1" in x for x in problems))
+            self.assertTrue(any("exact integer zero" in x for x in problems))
+            self.assertTrue(any("exact nonnegative integer" in x for x in problems))
+
+    def test_present_source_byte_count_rejects_boolean(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir, row, completion = self._fixture(tmp)
+            payload_path = out_dir / p.OUT_JSON.name
+            payload = json.loads(payload_path.read_text(encoding="utf-8"))
+            manifest = payload["summary"]["consumed_source_manifest"]
+            manifest["entries"][0].update({
+                "status": "PRESENT", "sha256": "a" * 64, "bytes": True})
+            payload_path.write_text(json.dumps(payload, sort_keys=True), encoding="utf-8")
+            completion["outputs"]["json"]["sha256"] = p._sha256(payload_path)
+            completion["outputs"]["json"]["bytes"] = payload_path.stat().st_size
+            (out_dir / p.MANIFEST_NAME).write_text(
+                json.dumps(completion, sort_keys=True), encoding="utf-8")
+            problems = p._validate_versioned_output(out_dir, [row])
+            self.assertTrue(any("invalid PRESENT source manifest entry" in x
+                                for x in problems))
+
+    def test_csv_json_semantic_disposition_mismatch_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir, row, completion = self._fixture(tmp)
+            payload_path = out_dir / p.OUT_JSON.name
+            payload = json.loads(payload_path.read_text(encoding="utf-8"))
+            payload["rows"][0]["disposition"] = "SOURCE_VALUE_DIFFERENCE"
+            self._rewrite_json_and_completion(out_dir, payload, completion)
+            problems = p._validate_versioned_output(out_dir, [row])
+            self.assertTrue(any("CSV/JSON semantic row mismatch" in x
+                                for x in problems))
+
+    def test_missing_expected_source_manifest_entry_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir, row, completion = self._fixture(tmp)
+            payload_path = out_dir / p.OUT_JSON.name
+            payload = json.loads(payload_path.read_text(encoding="utf-8"))
+            manifest = payload["summary"]["consumed_source_manifest"]
+            manifest["entries"] = manifest["entries"][1:]
+            self._rewrite_json_and_completion(out_dir, payload, completion)
+            problems = p._validate_versioned_output(out_dir, [row])
+            self.assertTrue(any("consumed-source manifest is incomplete" in x
+                                for x in problems))
+
+    def test_invalid_json_row_identity_and_archive_root_are_diagnostics(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir, row, completion = self._fixture(tmp)
+            payload_path = out_dir / p.OUT_JSON.name
+            payload = json.loads(payload_path.read_text(encoding="utf-8"))
+            payload["rows"][0]["gap_id"] = []
+            payload["summary"]["archive_root"] = None
+            self._rewrite_json_and_completion(out_dir, payload, completion)
+            problems = p._validate_versioned_output(out_dir, [row])
+            self.assertTrue(any("invalid gap_id" in x for x in problems))
+            self.assertTrue(any("archive_root must be a nonempty string" in x
+                                for x in problems))
+
+    def test_invalid_manifest_role_type_is_diagnostic(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir, row, completion = self._fixture(tmp)
+            payload_path = out_dir / p.OUT_JSON.name
+            payload = json.loads(payload_path.read_text(encoding="utf-8"))
+            payload["summary"]["consumed_source_manifest"]["entries"][0]["role"] = []
+            self._rewrite_json_and_completion(out_dir, payload, completion)
+            problems = p._validate_versioned_output(out_dir, [row])
+            self.assertTrue(any("role/path must be nonempty strings" in x
+                                for x in problems))
+
+    def test_explicit_empty_output_dir_fails_closed(self):
+        self.assertEqual(
+            p.cmd_validate(argparse.Namespace(output_dir="")), 2)
+
+    def test_inventory_guards_raise_without_assertions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch.object(p, "_load_p266", return_value=[{"gap_id": "x"}] * 1351):
+                with self.assertRaisesRegex(ValueError, "exactly 1352"):
+                    p.cmd_run(argparse.Namespace(
+                        archive_root=tmp, output_dir=str(Path(tmp) / "out")))
+            with patch.object(p, "_load_p266", return_value=[{"gap_id": "x"}] * 1352):
+                with self.assertRaisesRegex(ValueError, "duplicate gap_id"):
+                    p.cmd_run(argparse.Namespace(
+                        archive_root=tmp, output_dir=str(Path(tmp) / "out")))
+
 
 
 if __name__ == "__main__":
