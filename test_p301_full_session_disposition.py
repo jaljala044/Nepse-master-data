@@ -1,3 +1,5 @@
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -73,6 +75,18 @@ class P301FullSessionDispositionTests(unittest.TestCase):
                     root,
                     {"outside": {"path": "../outside.csv", "git_blob_sha1": "0" * 40}},
                 )
+
+    def test_validator_refuses_python_optimization_mode(self):
+        script = (
+            "import tools.p301_validate_full_session_disposition"
+        )
+        result = subprocess.run(
+            [sys.executable, "-O", "-c", script],
+            capture_output=True,
+            text=True,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("refuses Python -O/-OO", result.stderr)
 
     def test_no_canonical_admission(self):
         result = validate(ROOT)

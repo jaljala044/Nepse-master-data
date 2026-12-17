@@ -28,6 +28,10 @@ The date sets reconcile exactly: 2,635 + 941 = 3,576. The 9 extra dates are kept
 
 Input artifacts are pinned in `evidence/p301_full_session_disposition_2026-12-16.json` by exact Git blob SHA-1. P296 output files are pinned individually by Git blob SHA-1 and byte length in the full session CSV. The existing P301 missing-session ledger is reused without repeating P267/P269 archive collection.
 
+## Validator execution safety
+
+The P301 validator uses Python assertions for evidence integrity checks. Python disables assertions under `-O` and `-OO`; the validator now explicitly refuses optimized execution rather than allowing those checks to disappear. Run it with ordinary `python3` execution.
+
 ## Important evidence limitation
 
 The 941 missing-date source paths refer to private `data/staging` files. Those raw files are not committed in this branch, so raw SHA-256 and raw symbol coverage are deliberately recorded as unavailable rather than invented. The lineage labels are path-indicated only, not independently verified. This ledger proves date-level source-path presence and missing-output classification, not raw-byte integrity or complete source symbol coverage.
