@@ -1,13 +1,15 @@
 """Regression tests for the public Merolagani recovery adapter."""
 import sqlite3
 import tempfile
+import urllib.error
+import urllib.request
 import unittest
 from decimal import Decimal
 from pathlib import Path
 
 from tools.p126_merolagani import (
-    DATE_FIELD, PAGER, Page, ValidationError, capture_target, exact_product,
-    exact_sum, gather, install,
+    DATE_FIELD, PAGER, URL, NoRedirect, Page, ValidationError, capture_target,
+    exact_product, exact_sum, gather, install,
 )
 
 DAY = "2017-03-06"
@@ -30,6 +32,14 @@ def row(serial=1, contract=CONTRACT, amount="21.00",
 
 
 class MerolaganiRecoveryTests(unittest.TestCase):
+    def test_redirect_handler_refuses_external_destination(self):
+        request = urllib.request.Request(URL)
+        with self.assertRaises(urllib.error.HTTPError) as caught:
+            NoRedirect().redirect_request(
+                request, None, 302, "Found", {}, "https://example.invalid/")
+        self.assertEqual(caught.exception.code, 302)
+        self.assertEqual(caught.exception.url, URL)
+
     def test_source_empty_is_distinct_from_a_tape(self):
         content = (f'<input name="{DATE_FIELD}" type="text" value="2017/03/06">'
                    "<div>Could not find floorsheet matching the search criteria</div>").encode()
