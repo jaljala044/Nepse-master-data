@@ -502,66 +502,111 @@ def validate_blocked_payload(request, payload):
     return problems
 
 
-def validate():
-    verify_input_pins()
+def validate_output_bindings(frows, rrows, field_doc, request_doc,
+                             p306, p272, audit):
+    """Bind all four outputs to each other and to the pinned input identities."""
     problems = []
-    frows = list(csv.DictReader(OUT_FIELD_CSV.open(newline="")))
-    rrows = list(csv.DictReader(OUT_REQ_CSV.open(newline="")))
-    if len(frows) != 16:
-        problems.append(f"field corrections {len(frows)} != 16")
-    if len(rrows) != 14:
-        problems.append(f"admission requests {len(rrows)} != 14")
-    keys = [(r["gap_id"], r["field"]) for r in frows]
-    if len(set(keys)) != len(keys):
-        problems.append("duplicate gap+field staging rows")
-    for r in frows + rrows:
-        if r["admitted_records"] != "0":
-            problems.append(f"admitted_records!=0 {r.get('gap_id')}")
-    for r in rrows:
-        if r["status"] != "BLOCKED_SOURCE_VERIFICATION":
-            problems.append(f"request not pending {r['gap_id']}")
-        if r["approved_by"]:
-            problems.append(f"self-approved {r['gap_id']}")
-    # Recompute payload hashes and ensure no actionable value survives.
-    seen_requests = set()
-    seen_gaps = set()
-    for r in rrows:
-        if r["request_id"] in seen_requests or r["gap_id"] in seen_gaps:
-            problems.append("duplicate request or gap " + r["gap_id"])
-        seen_requests.add(r["request_id"])
-        seen_gaps.add(r["gap_id"])
-        try:
-            payload = json.loads(r["proposed_record"])
-            problems.extend(validate_blocked_payload(r, payload))
-        except (ValueError, KeyError, TypeError):
-            problems.append("invalid payload " + r["gap_id"])
-    # Require identical JSON and CSV request payloads and identity/hash bindings.
-    json_requests = load_json(OUT_REQ_JSON)["requests"]
-    if len(json_requests) != len(rrows):
-        problems.append("JSON/CSV request count mismatch")
-    by_request = {r["request_id"]: r for r in json_requests}
-    if len(by_request) != len(json_requests):
-        problems.append("duplicate JSON request")
-    for r in rrows:
-        other = by_request.get(r["request_id"])
-        if other is None or any(other.get(k) != r[k] for k in
-                ("gap_id", "symbol", "trade_date", "security_id", "status",
-                 "blocked_fields", "proposed_record_sha256")):
-            problems.append("JSON/CSV request binding mismatch " + r["gap_id"])
-        elif other.get("proposed_record") != json.loads(r["proposed_record"]):
-            problems.append("JSON/CSV payload mismatch " + r["gap_id"])
-    # staged fields must be exactly the P306 rows for the 14 gaps
-    p306 = load_csv(P306_CSV)
-    audit = {r["gap_id"] for r in load_csv(P307_AUDIT)
-             if r["audit_passed"] == "True"}
-    expected = {(r["gap_id"], r["field"]) for r in p306
-                if r["gap_id"] in audit}
-    if set(keys) != expected:
-        problems.append("staged key set != P306 keys for 14 gaps")
-    # every staged field must be order-independent
-    for r in frows:
-        if norm_field(r["field"]) in ORDER_DEPENDENT:
-            problems.append(f"order-dependent staged {r['gap_id']}")
+    expected = {}
+    identities = {}
+    security = {}
+    for row in p272:
+        gap = row["gap_id"]
+        if gap in audit:
+            if gap in security:
+                problems.append("duplicate pinned P272 gap " + gap)
+            security[gap] = row["security_id"]
+    for row in p306:
+        gap = row["gap_id"]
+        if gap not in audit:
+            continue
+        key = (gap, row["field"])
+        if key in expected:
+            problems.append("duplicate pinned field " + str(key))
+        expected[key] = row
+        identity = (row["symbol"], row["trade_date"], security.get(gap))
+        if gap in identities and identities[gap] != identity:
+            problems.append("inconsistent pinned identity " + gap)
+        identities[gap] = identity
+    if set(identities) != audit or set(security) != audit:
+        problems.append("incomplete pinned gap identities")
+    if len(rrows) != len(audit) or {r["gap_id"] for r in rrows} != audit:
+        problems.append("request gap set mismatch")
+    if len(frows) != len(expected) or {(r["gap_id"], r["field"]) for r in frows} != set(expected):
+        problems.append("staged field key set mismatch")
+    def csv_form(row):
+        return {k: (json.dumps(v, sort_keys=True) if k == "proposed_record"
+                    else "" if v is None else str(v)) for k, v in row.items()}
+    for rows, doc, name, key in (
+        (frows, field_doc, "rows", lambda r: (r["gap_id"], r["field"])),
+        (rrows, request_doc, "requests", lambda r: r["request_id"]),
+    ):
+        other = doc[name]
+        by_key = {key(r): r for r in other}
+        if len(other) != len(rows) or len(by_key) != len(other):
+            problems.append("JSON/CSV count or duplicate mismatch " + name)
+        for row in rows:
+            counterpart = by_key.get(key(row))
+            if counterpart is None or csv_form(counterpart) != row:
+                problems.append("JSON/CSV row mismatch " + name + " " + row["gap_id"])
+            if counterpart is not None and (type(counterpart.get("admitted_records")) is not int
+                                            or counterpart["admitted_records"] != 0):
+                problems.append("JSON admission marker mismatch " + name)
+            if name == "requests" and counterpart is not None and counterpart.get("approved_by") != "":
+                problems.append("JSON approval marker mismatch")
+    fs, rs = field_doc["summary"], request_doc["summary"]
+    if not rs or any(k not in fs or fs[k] != v for k, v in rs.items()):
+        problems.append("output generation summary mismatch")
+    for summary in (fs, rs):
+        if (type(summary.get("admitted_records")) is not int
+                or summary["admitted_records"] != 0
+                or summary.get("production_activation") is not False):
+            problems.append("unsafe output summary")
+        if summary.get("pinned_commits") != PINNED or summary.get("inputs_sha256") != SOURCE_PINS:
+            problems.append("output summary source pins mismatch")
+    for row in frows + rrows:
+        gap = row["gap_id"]
+        if (row["symbol"], row["trade_date"], row["security_id"]) != identities.get(gap):
+            problems.append("pinned source identity mismatch " + gap)
+        if row["admitted_records"] != "0":
+            problems.append("admitted_records!=0 " + gap)
+    for row in frows:
+        source = expected.get((row["gap_id"], row["field"]))
+        if source is not None:
+            for out_key, in_key in (
+                ("original_recon_value", "original_recon_value"),
+                ("proposed_consensus_value", "proposed_consensus_value"),
+                ("verdict", "verdict"), ("dissent_detail", "detail"),
+                ("field_semantics", "field_semantics"),
+                ("chronology_status", "chronology_status"),
+                ("adjustment_basis", "adjustment_basis"),
+            ):
+                if row[out_key] != source[in_key]:
+                    problems.append("pinned field value mismatch " + row["gap_id"] + " " + out_key)
+        if row["status"] not in FIELD_STATUSES or not row["status"].startswith("BLOCKED"):
+            problems.append("invalid field status " + row["gap_id"])
+        if norm_field(row["field"]) in ORDER_DEPENDENT:
+            problems.append("order-dependent staged " + row["gap_id"])
+    for row in rrows:
+        if row["status"] != "BLOCKED_SOURCE_VERIFICATION" or row["approved_by"] != "":
+            problems.append("unsafe request status " + row["gap_id"])
+        problems.extend(validate_blocked_payload(row, json.loads(row["proposed_record"])))
+    return problems
+
+
+def validate():
+    try:
+        verify_input_pins()
+        frows = load_csv(OUT_FIELD_CSV)
+        rrows = load_csv(OUT_REQ_CSV)
+        audit = {r["gap_id"] for r in load_csv(P307_AUDIT)
+                 if r["audit_passed"] == "True"}
+        problems = validate_output_bindings(
+            frows, rrows, load_json(OUT_FIELD_JSON), load_json(OUT_REQ_JSON),
+            load_csv(P306_CSV), load_csv(P272_CSV), audit)
+        if len(frows) != 16 or len(rrows) != 14 or len(audit) != 14:
+            problems.append("unexpected P309 denominator")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        problems = ["invalid or incomplete output set: " + str(exc)]
     if problems:
         for p in problems:
             print("FAIL:", p)
