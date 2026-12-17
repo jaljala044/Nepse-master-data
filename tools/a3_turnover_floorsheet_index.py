@@ -29,7 +29,9 @@ import argparse
 import csv
 import gzip
 import json
+import os
 import sys
+import tempfile
 from collections import defaultdict
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -44,8 +46,7 @@ def _dec(v):
 
 
 def iter_kaggle(path: Path):
-    with open(path, newline="", encoding="utf-8-sig",
-              errors="replace") as f:
+    with open(path, newline="", encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
             sym = str(r.get("Symbol") or "").strip().upper()
             if not sym:
@@ -54,8 +55,7 @@ def iter_kaggle(path: Path):
 
 
 def iter_hf(path: Path):
-    with gzip.open(path, "rt", newline="", encoding="utf-8-sig",
-                   errors="replace") as f:
+    with gzip.open(path, "rt", newline="", encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
             sym = str(r.get("stock_symbol") or "").strip().upper()
             if not sym:
@@ -65,18 +65,33 @@ def iter_hf(path: Path):
 
 def iter_chukul(path: Path):
     try:
-        doc = json.loads(path.read_text(), parse_float=Decimal)
-    except Exception:
-        return
+        doc = json.loads(path.read_text(encoding="utf-8"), parse_float=Decimal)
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"invalid_chukul_json:{path}") from exc
     if not isinstance(doc, list):
-        return
-    for it in doc:
+        raise ValueError(f"invalid_chukul_payload_not_list:{path}")
+    for row_number, it in enumerate(doc, start=1):
         if not isinstance(it, dict):
-            continue
+            raise ValueError(f"invalid_chukul_row_not_object:{path}:{row_number}")
         sym = str(it.get("symbol") or "").strip().upper()
         if not sym:
-            continue
+            raise ValueError(f"missing_chukul_symbol:{path}:{row_number}")
         yield sym, _dec(it.get("amount")), it.get("amount")
+
+
+def aggregate_transactions(rows, wanted):
+    """Return exact sums and tainted symbols; invalid amounts suppress a symbol."""
+    sums = defaultdict(lambda: [Decimal(0), 0])
+    tainted = {}
+    for sym, amount, raw in rows:
+        if sym not in wanted:
+            continue
+        if amount is None:
+            tainted.setdefault(sym, raw)
+            continue
+        sums[sym][0] += amount
+        sums[sym][1] += 1
+    return sums, tainted
 
 
 SOURCES = {
@@ -125,7 +140,11 @@ def main() -> int:
     subdir, pattern, iterator = SOURCES[args.source]
     root = staging / subdir
 
-    out = open(args.out, "w", encoding="utf-8")
+    out_path = Path(args.out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_path = tempfile.mkstemp(prefix="." + out_path.name + ".",
+                                    suffix=".tmp", dir=str(out_path.parent))
+    out = os.fdopen(fd, "w", encoding="utf-8", newline="")
     written = files_seen = files_hit = rows_seen = withheld_total = 0
     for iso in sorted(dates_symbols):
         y, m, d = (int(p) for p in iso.split("-"))
@@ -145,30 +164,23 @@ def main() -> int:
         sums = defaultdict(lambda: [Decimal(0), 0])
         tainted = {}
         try:
-            for sym, amt, raw in iterator(path):
-                rows_seen += 1
-                if sym not in wanted:
-                    continue
-                if amt is None:
-                    tainted.setdefault(sym, raw)
-                    continue
-                slot = sums[sym]
-                slot[0] += amt
-                slot[1] += 1
+            sums, tainted = aggregate_transactions(iterator(path), wanted)
+            rows_seen += sum(n for _total, n in sums.values())
+            rows_seen += len(tainted)
         except Exception as exc:
-            print(f"WARN unreadable {path}: {exc}", file=sys.stderr)
-            continue
+            raise RuntimeError(f"source_file_rejected:{path}:{exc}") from exc
         files_hit += 1
         withheld = 0
-        for sym, (total, n) in sums.items():
+        for sym in sorted(set(sums) | set(tainted)):
             if sym in tainted:
                 withheld += 1
                 continue
+            total, n = sums[sym]
             out.write(json.dumps({
                 "symbol": sym, "trade_date": iso,
                 "source": args.source,
                 "turnover": format(total.normalize(), "f"),
-                "rows": n}) + "\n")
+                "rows": n}) + "\\n")
             written += 1
         if tainted:
             samples = "; ".join(
@@ -178,7 +190,10 @@ def main() -> int:
                   f"{withheld} aggregate(s) suppressed; "
                   f"samples: {samples}", file=sys.stderr)
         withheld_total += withheld
+    out.flush()
+    os.fsync(out.fileno())
     out.close()
+    os.replace(tmp_path, out_path)
     print(json.dumps({
         "source": args.source, "needed_dates": len(dates_symbols),
         "files_seen": files_seen, "files_with_rows": files_hit,
