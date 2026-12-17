@@ -316,6 +316,18 @@ class BijectionValidationTests(unittest.TestCase):
                                                    {row[:3]: prop.dec("10")})
 
 
+
+class AtomicPublicationTests(unittest.TestCase):
+    def test_atomic_write_replaces_complete_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "overlay.csv"
+            path.write_text("old,partial")
+            prop.atomic_write_text(path, "new,complete\n")
+            self.assertEqual(path.read_text(), "new,complete\n")
+            self.assertEqual(sorted(p.name for p in Path(tmp).iterdir()),
+                             ["overlay.csv"])
+
+
 class OverlayIntegrityTests(unittest.TestCase):
     def test_sidecar_orphan_surfaced(self):
         ledger = [("AAA", "1", "2024-01-02",
