@@ -47,6 +47,20 @@ class TestJuly24Restricted(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Valid candle view read-back mismatch"):
             staging.install(self.database, self.trades, candles)
 
+    def test_cleanup_guard_preserves_any_durable_schema(self):
+        self.assertEqual(staging.install(self.database, self.trades, self.candles),
+                         "INSTALLED_RESTRICTED_STAGING")
+        reserved = self.database.stat()
+        self.assertFalse(staging._reservation_is_confirmed_empty(self.database, reserved))
+
+    def test_cleanup_guard_allows_only_owned_empty_reservation(self):
+        self.database.touch(exist_ok=False)
+        reserved = self.database.stat()
+        self.assertTrue(staging._reservation_is_confirmed_empty(self.database, reserved))
+        replacement = self.database.with_suffix(".replacement")
+        replacement.touch()
+        self.assertFalse(staging._reservation_is_confirmed_empty(replacement, reserved))
+
     def test_failure_after_insert_rolls_back_every_table(self):
         with patch.object(staging, "verify", side_effect=ValueError("interruption before commit")):
             with self.assertRaisesRegex(ValueError, "interruption"):
