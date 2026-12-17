@@ -11,6 +11,7 @@ The Agent-8 turnover advancement and successor-qualification tools consume stage
 - Official daily JSON corruption and invalid payload structure fail the advancement run instead of being treated as an empty source.
 - Transaction-level comparisons no longer downgrade malformed captures to empty dictionaries; only genuinely absent files remain absent evidence.
 - Chukul successor-qualification payloads must be lists of objects, and every matched transaction amount must be finite.
+- Final rounding packaging reports `ROUNDING_EXPLAINED` only when Kaggle, Chukul, and HF all provide finite sums; missing, corrupt, or invalid sources force `ROUNDING_UNRESOLVED` rather than being excluded from the comparison.
 
 ## Verification
 
