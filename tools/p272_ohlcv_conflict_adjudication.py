@@ -580,10 +580,12 @@ def _run(args, manifest) -> int:
 def cmd_validate(args) -> int:
     """Deterministic validation of the emitted ledger."""
     problems = []
-    if not OUT_CSV.is_file():
+    output = Path(args.output_dir) / OUT_CSV.name if args.output_dir else OUT_CSV
+    if not output.is_file():
         print("missing output CSV", file=sys.stderr)
         return 2
-    rows = list(csv.DictReader(OUT_CSV.open(newline="")))
+    with output.open(newline="") as fh:
+        rows = list(csv.DictReader(fh))
     if len(rows) != 1352:
         problems.append(f"row count {len(rows)} != 1352")
     ids = [r["gap_id"] for r in rows]
@@ -620,6 +622,7 @@ def main() -> int:
                     help="new directory for versioned outputs; originals preserved")
     pr.set_defaults(fn=cmd_run)
     pv = sub.add_parser("validate")
+    pv.add_argument("--output-dir", help="validate versioned output instead of original")
     pv.set_defaults(fn=cmd_validate)
     args = ap.parse_args()
     return args.fn(args)
