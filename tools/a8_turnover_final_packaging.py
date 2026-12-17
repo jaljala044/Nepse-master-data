@@ -79,6 +79,23 @@ def rounding_result(source_sums: dict, ledger_value) -> tuple[Decimal | None, st
     )
 
 
+def aphl_resolution(official_sum, ledger_value, excluded_tx_in_official: bool) -> tuple[str, str]:
+    """Return PASS only for a non-empty exact official sum with the expected exclusion."""
+    ledger = required_dec(ledger_value, "APHL:ledger_turnover")
+    official = dec(official_sum)
+    if official is None:
+        return "HOLD_OFFICIAL_SUM_UNAVAILABLE", "Official APHL sum is missing or invalid."
+    if official == ledger and not excluded_tx_in_official:
+        return (
+            "PASS_LEDGER_CORROBORATED",
+            "Official monthly floorsheet sum exactly matches ledger and the capture-only transaction is absent.",
+        )
+    return (
+        "HOLD_OFFICIAL_MISMATCH",
+        "Official sum differs from ledger or the excluded capture transaction is present; keep restricted.",
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--overlay", required=True)
@@ -103,8 +120,18 @@ def main() -> int:
     aphl_file = monthly_root / "2026_07_29_floorsheet_monthly.csv"
     aphl_rows = [r for r in csv.DictReader(open(aphl_file))
                  if r["stock_symbol"] == "APHL"]
-    aphl_sum = sum(required_dec(r["amount"], f"APHL:{i}:amount") for i, r in enumerate(aphl_rows, start=1))
+    if not aphl_rows:
+        raise ValueError("missing_official_aphl_rows")
+    aphl_sum = sum(
+        (required_dec(r["amount"], f"APHL:{i}:amount")
+         for i, r in enumerate(aphl_rows, start=1)),
+        Decimal(0),
+    )
     target_tx = "2026072901000236"
+    ledger_aphl = required_dec("14950505.7", "APHL:ledger_turnover")
+    excluded_tx_in_official = any(r["contract_no"] == target_tx for r in aphl_rows)
+    aphl_verdict, aphl_note = aphl_resolution(
+        aphl_sum, ledger_aphl, excluded_tx_in_official)
     aphl_pkg = {
         "symbol": "APHL", "trade_date": "2026-07-29",
         "official_file": str(aphl_file),
@@ -112,18 +139,15 @@ def main() -> int:
         "official_file_bytes": aphl_file.stat().st_size,
         "official_aphl_rows": len(aphl_rows),
         "official_aphl_turnover_sum": str(aphl_sum),
-        "ledger_turnover": "14950505.7",
+        "ledger_turnover": str(ledger_aphl),
         "excluded_transaction": target_tx,
-        "excluded_tx_in_official": any(r["contract_no"] == target_tx for r in aphl_rows),
+        "excluded_tx_in_official": excluded_tx_in_official,
         "excluded_tx_detail": {"qty": 70, "rate": "849.0",
                                "amount": "59430.0",
                                "buyer_broker": "34", "seller_broker": "37",
                                "present_in": ["chukul", "hf"]},
-        "verdict": "PASS_LEDGER_CORROBORATED",
-        "note": ("official NEPSE monthly floorsheet excludes the "
-                 "transaction present in chukul/hf captures; capture-side "
-                 "extra is an out-of-scope segment trade; ledger value "
-                 "authoritatively confirmed"),
+        "verdict": aphl_verdict,
+        "note": aphl_note,
     }
     (out / "turnover_aphl_official_resolution.json").write_text(
         json.dumps(aphl_pkg, indent=2, sort_keys=True))
