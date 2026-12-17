@@ -99,7 +99,7 @@ def sha256_file(path: Path) -> str:
 
 def git_blob_sha1(path: Path) -> str:
     data = path.read_bytes()
-    header = b"blob " + str(len(data)).encode("ascii") + b"\\0"
+    header = b"blob " + str(len(data)).encode("ascii") + b"\0"
     return hashlib.sha1(header + data).hexdigest()
 
 
@@ -230,17 +230,19 @@ def _safe_out_dir(out_dir: Path) -> Path:
     staging_root = ROOT / "data" / "staging"
     _require(not staging_root.is_symlink(), "staging root must not be a symlink")
     root = staging_root.resolve()
-    candidate = out_dir.expanduser().resolve(strict=False)
+    # Inspect the lexical path before resolve(), which would hide symlinks.
+    candidate = Path(os.path.abspath(out_dir.expanduser()))
     _require(candidate != root and root in candidate.parents,
              "output must be a child of data/staging")
-    recon = RECON_DIR.resolve()
-    _require(candidate != recon and recon not in candidate.parents
-             and candidate not in recon.parents,
-             "output may not alias or contain reconstructed source data")
     current = root
     for part in candidate.relative_to(root).parts:
         current = current / part
         _require(not current.is_symlink(), "symlink in output path is forbidden")
+    recon = RECON_DIR.resolve()
+    resolved_candidate = candidate.resolve(strict=False)
+    _require(resolved_candidate != recon and recon not in resolved_candidate.parents
+             and resolved_candidate not in recon.parents,
+             "output may not alias or contain reconstructed source data")
     return candidate
 
 
@@ -402,7 +404,10 @@ def apply_corrections(out_dir: Path, rows):
         return json.loads((target / MANIFEST_NAME).read_text(encoding="utf-8"))
 
     target.parent.mkdir(parents=True, exist_ok=True)
+    # Build on the same filesystem, then reserve the final name exclusively.
     temp_dir = Path(tempfile.mkdtemp(prefix=".p309-exact-key-", dir=target.parent))
+    created = []
+    reserved = False
     try:
         for name, data in outputs.items():
             file_path = temp_dir / name
@@ -411,12 +416,28 @@ def apply_corrections(out_dir: Path, rows):
                 stream.flush()
                 os.fsync(stream.fileno())
         manifest_path = temp_dir / MANIFEST_NAME
-        with manifest_path.open("x", encoding="utf-8", newline="\n") as stream:
-            stream.write(json.dumps(manifest, sort_keys=True, indent=1) + "\n")
+        with manifest_path.open("x", encoding="utf-8", newline="\\n") as stream:
+            stream.write(json.dumps(manifest, sort_keys=True, indent=1) + "\\n")
             stream.flush()
             os.fsync(stream.fileno())
-        _require(not target.exists(), "staging destination appeared during publication")
-        os.rename(temp_dir, target)
+
+        # mkdir cannot replace an existing (even empty) directory.
+        target.mkdir()
+        reserved = True
+        for name in outputs:
+            destination = target / name
+            with destination.open("xb") as stream:
+                stream.write((temp_dir / name).read_bytes())
+                stream.flush()
+                os.fsync(stream.fileno())
+            created.append(destination)
+        # The manifest is the final commit marker; readers reject partial output.
+        destination = target / MANIFEST_NAME
+        with destination.open("xb") as stream:
+            stream.write(manifest_path.read_bytes())
+            stream.flush()
+            os.fsync(stream.fileno())
+        created.append(destination)
         try:
             fd = os.open(target.parent, os.O_RDONLY)
             try:
@@ -426,9 +447,20 @@ def apply_corrections(out_dir: Path, rows):
         except OSError:
             pass
     except Exception:
+        for item in reversed(created):
+            try:
+                item.unlink()
+            except OSError:
+                pass
+        if reserved:
+            try:
+                target.rmdir()
+            except OSError:
+                pass
+        raise
+    finally:
         if temp_dir.exists() and not temp_dir.is_symlink():
             shutil.rmtree(temp_dir)
-        raise
     return manifest
 
 
