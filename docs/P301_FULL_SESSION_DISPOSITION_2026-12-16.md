@@ -20,8 +20,8 @@ The date sets reconcile exactly: 2,635 + 941 = 3,576. The 9 extra dates are kept
 ## Dispositions
 
 - `RECON_OUTPUT_PRESENT` — a committed P296 output file exists. Its Git blob SHA-1 and byte length are pinned. Open/close eligibility is still determined by row-level P296/F02 chronology status; file presence does not imply eligibility or admission.
-- `MISSING_RECON_OUTPUT_FLOORSHEET_SOURCE_PRESENT` — 172 expected dates have a Kaggle, Rajeev Paudel, or Chukul floorsheet path plus daily source evidence but no P296 reconstruction output. These are reconstruction-skip candidates, not no-trade dates.
-- `MISSING_RECON_OUTPUT_DAILY_BARS_ONLY` — 769 expected dates have a daily OHLCV path but no transaction tape and no P296 reconstruction output. Open/close chronology remains unresolved.
+- `MISSING_RECON_OUTPUT_FLOORSHEET_PATH_INDICATED` — 172 expected dates have a Kaggle, Rajeev Paudel, or Chukul floorsheet path plus daily source evidence but no P296 reconstruction output. These are reconstruction-skip candidates, not no-trade dates.
+- `MISSING_RECON_OUTPUT_DAILY_BAR_PATH_INDICATED` — 769 expected dates have a daily OHLCV path but no transaction tape and no P296 reconstruction output. Open/close chronology remains unresolved.
 - `EXTRA_RECON_DATE_REVIEW_REQUIRED` — 9 P296 output dates fall outside the expected-open calendar and remain separately accounted for; no silent deletion or denominator expansion.
 
 ## Evidence pins
