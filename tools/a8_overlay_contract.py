@@ -2,7 +2,9 @@
 """Fail-closed verification of Agent-3 turnover overlay completion manifests."""
 from __future__ import annotations
 
+import csv
 import hashlib
+import io
 import json
 from pathlib import Path
 
@@ -24,8 +26,9 @@ def load_verified_overlay(path: Path) -> tuple[list[dict], dict]:
     if not manifest_path.is_file():
         raise ValueError(f"overlay_completion_manifest_missing:{manifest_path}")
     try:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+        manifest_bytes = manifest_path.read_bytes()
+        manifest = json.loads(manifest_bytes.decode("utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise ValueError(f"overlay_completion_manifest_invalid:{exc}") from exc
     if not isinstance(manifest, dict):
         raise ValueError("overlay_completion_manifest_invalid_shape")
@@ -46,7 +49,9 @@ def load_verified_overlay(path: Path) -> tuple[list[dict], dict]:
     if (not isinstance(expected, str) or len(expected) != 64
             or any(ch not in "0123456789abcdef" for ch in expected)):
         raise ValueError("overlay_manifest_sha256_invalid")
-    actual = sha256_file(overlay)
+    # Hash and parse the same in-memory bytes to avoid a verify/read race.
+    overlay_bytes = overlay.read_bytes()
+    actual = hashlib.sha256(overlay_bytes).hexdigest()
     if actual != expected:
         raise ValueError("overlay_manifest_sha256_mismatch")
 
@@ -63,15 +68,15 @@ def load_verified_overlay(path: Path) -> tuple[list[dict], dict]:
         if (not isinstance(summary_sha, str) or len(summary_sha) != 64
                 or any(ch not in "0123456789abcdef" for ch in summary_sha)):
             raise ValueError("overlay_manifest_summary_sha256_invalid")
-        if sha256_file(summary) != summary_sha:
+        summary_bytes = summary.read_bytes()
+        if hashlib.sha256(summary_bytes).hexdigest() != summary_sha:
             raise ValueError("overlay_manifest_summary_sha256_mismatch")
 
-    import csv
-    with open(overlay, newline="", encoding="utf-8") as stream:
+    with io.StringIO(overlay_bytes.decode("utf-8-sig"), newline="") as stream:
         rows = list(csv.DictReader(stream))
     binding = {
         "manifest_path": str(manifest_path),
-        "manifest_sha256": sha256_file(manifest_path),
+        "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
         "overlay_path": str(overlay),
         "overlay_sha256": actual,
         "complete": True,
