@@ -100,7 +100,7 @@ class Agent8AmountParsingTests(unittest.TestCase):
             path.mkdir(parents=True)
             source = path / "2024-01-02.csv.gz"
             with gzip.open(source, "wt", encoding="utf-8", newline="") as stream:
-                stream.write("stock_symbol,amount\\nAAA,100\\nAAA,\\n")
+                stream.write("stock_symbol,amount\nAAA,100\nAAA,\n")
             with self.assertRaisesRegex(ValueError, "invalid_or_missing_amount"):
                 qualification.floorsheet_sum_for(
                     staging, "hf", "AAA", "2024-01-02")
