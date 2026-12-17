@@ -504,7 +504,7 @@ def _publish_versioned_output(out_dir: Path, fields_out: list, rows: list,
         raise
 
 
-def _validate_versioned_output(out_dir: Path, csv_rows: list, csv_fieldnames: list) -> list[str]:
+def _validate_versioned_output(out_dir: Path, csv_rows: list, csv_fieldnames: list | None = None) -> list[str]:
     """Verify completion, exact output bytes, source manifest, and row references."""
     problems = []
     out_dir = Path(out_dir)
@@ -573,6 +573,8 @@ def _validate_versioned_output(out_dir: Path, csv_rows: list, csv_fieldnames: li
     json_rows = payload.get("rows")
     if not isinstance(json_rows, list):
         return problems + ["versioned JSON rows are not a list"]
+    if csv_fieldnames is None:
+        csv_fieldnames = list(csv_rows[0]) if csv_rows else []
     expected_columns = set(json_rows[0]) if json_rows and isinstance(json_rows[0], dict) else set()
     if (not isinstance(csv_fieldnames, list)
             or len(csv_fieldnames) != len(set(csv_fieldnames))
