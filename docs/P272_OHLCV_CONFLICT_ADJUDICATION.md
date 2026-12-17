@@ -39,6 +39,8 @@ Issue #24 scope: all 1,352 P266 `OHLCV_RECONCILIATION_CONFLICT` gap IDs, joined 
 - `p226_csv`: `7ac8561a48e648cf…`
 - `identity_csv`: `78d92c65705aa1c4…`
 
+**Historical input-lineage limitation:** the preserved 2026-12-01 historical run hashes only the four inputs listed above (P266, P240, P226, and the identity master). Its P213 reconstruction files, verified Srijan daily inputs, and P248 corporate-action readiness input have no historical SHA-256 binding, and their capture times are unknown. No original consumed-source manifest for that historical run is available. The versioned consumed-source manifest and completion checks described below apply only to future versioned publications; they do not retroactively establish which bytes or capture times the historical run used. Do not substitute hashes of current files for missing historical provenance.
+
 ## Constraints
 
 - no source auto-selected; no values interpolated or fabricated
