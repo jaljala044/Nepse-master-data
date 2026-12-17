@@ -136,6 +136,33 @@ def _manifest_payload(manifest):
             "independent_lineage_verified": False}
 
 
+def _row_source_refs(source_manifest, archive_root: Path, trade_date: str):
+    """Return exact consumed-source manifest entries relevant to one gap row."""
+    year = trade_date[:4]
+    srijan_path = (archive_root / "data" / "staging" / "srijan_nepse_data"
+                   / "daily" / year / f"{trade_date}.csv")
+    expected = [
+        ("inventory", P266_CSV),
+        ("register", P240_CSV),
+        ("mismatch", P226_CSV),
+        ("identity", IDENTITY_CSV),
+        ("reconstruction", RECON_DIR / f"{trade_date}.csv"),
+        ("control", CONTROL_DIR / f"ohlcv_verified_{year}.csv"),
+        ("secondary_annotation", srijan_path),
+        ("ca_readiness", P248_READINESS),
+    ]
+    indexed = {(e["role"], e["path"]): e
+               for e in source_manifest["entries"]}
+    refs = []
+    for role, path in expected:
+        entry = indexed.get((role, str(path)))
+        if entry is None:
+            entry = {"role": role, "path": str(path), "status": "NOT_READ",
+                     "sha256": None, "bytes": None}
+        refs.append(entry)
+    return refs
+
+
 def _num(v):
     """Decimal-normalized number or None."""
     if v is None or v == "":
@@ -448,6 +475,9 @@ def _run(args, manifest) -> int:
             "control_evidence": f"verified/ohlcv/daily/"
                                 f"ohlcv_verified_{g['trade_date'][:4]}.csv",
             "srijan_present": bool(sr),
+            "source_manifest_sha256": source_manifest["sha256"],
+            "source_manifest_refs": _row_source_refs(
+                source_manifest, archive_root, g["trade_date"]),
             "field_verdicts": verdicts,
             "disposition": disp,
             "reason": reason,
@@ -467,6 +497,7 @@ def _run(args, manifest) -> int:
                   "control_tier", "control_provenance_ref",
                   "p240_evidence", "p226_evidence", "recon_evidence",
                   "control_evidence", "srijan_present",
+                  "source_manifest_sha256", "source_manifest_refs",
                   "field_verdicts", "disposition", "reason",
                   "ca_readiness", "p269_disposition", "admitted_records"]
     # Keep the historical outputs immutable; new run is explicitly versioned.
@@ -599,6 +630,21 @@ def cmd_validate(args) -> int:
         problems.append("nonzero admitted_records")
     # every row must carry evidence refs + a reason
     for r in rows:
+        if not r.get("source_manifest_sha256"):
+            problems.append(f"missing source manifest digest: {r['gap_id']}")
+        try:
+            refs = json.loads(r.get("source_manifest_refs", ""))
+            roles = {entry.get("role") for entry in refs}
+            required_roles = {"inventory", "register", "mismatch", "identity",
+                              "reconstruction", "control",
+                              "secondary_annotation", "ca_readiness"}
+            if roles != required_roles:
+                problems.append(f"incomplete source manifest refs: {r['gap_id']}")
+            if any(not entry.get("path") or not entry.get("status")
+                   for entry in refs):
+                problems.append(f"invalid source manifest ref: {r['gap_id']}")
+        except (TypeError, ValueError, json.JSONDecodeError):
+            problems.append(f"invalid source manifest refs: {r['gap_id']}")
         if not r.get("reason"):
             problems.append(f"missing reason: {r['gap_id']}")
         if not (r.get("p240_evidence") and r.get("recon_evidence")
