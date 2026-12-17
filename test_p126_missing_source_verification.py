@@ -69,6 +69,18 @@ class TestParsers(unittest.TestCase):
         r = v.inspect_csv(p, "2015-06-01")
         self.assertIn("MISMATCH", r["date_identity_status"])
 
+    def test_csv_inspection_uses_the_supplied_hashed_bytes(self):
+        p = self._tmp(".csv",
+                      "date,symbol,open,high,low,close,volume,turnover\\n"
+                      "2015-06-02,ADBL,1,2,1,2,10,20\\n")
+        payload = (
+            b"date,symbol,open,high,low,close,volume,turnover\\n"
+            b"2015-06-01,ADBL,1,2,1,2,10,20\\n"
+        )
+        r = v.inspect_csv(p, "2015-06-01", raw_bytes=payload)
+        self.assertEqual(r["date_identity_status"], "ALL_ROWS_MATCH")
+        self.assertEqual(r["parse_status"], "OK")
+
     def test_gz_csv(self):
         p = self._tmp(".csv.gz",
                       "date,symbol,open,high,low,close,volume,turnover\n"
