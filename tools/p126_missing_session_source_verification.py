@@ -24,7 +24,7 @@ import hashlib
 import json
 import sys
 from collections import Counter
-from datetime import date, datetime, timezone
+from datetime import date as date_cls, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -212,7 +212,7 @@ def inspect_json_floorsheet(path: Path, date: str):
                 # Permit only an ISO date or ISO datetime; do not infer
                 # locale-specific or partially valid timestamp formats.
                 try:
-                    parsed_date = (date.fromisoformat(raw) if len(raw) == 10
+                    parsed_date = (date_cls.fromisoformat(raw) if len(raw) == 10
                                    else datetime.fromisoformat(
                                        raw.replace("Z", "+00:00")).date())
                     record_dates.append(parsed_date.isoformat())
