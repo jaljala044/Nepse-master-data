@@ -121,6 +121,40 @@ class TestParsers(unittest.TestCase):
         r = v.inspect_json_floorsheet(p, "2026-07-24")
         self.assertTrue(r["parse_status"].startswith("FAIL"))
 
+    def test_resolve_candidates_rejects_file_symlink(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            staging = root / "data" / "staging"
+            bydate = staging / "chukul_floorsheet" / "bydate"
+            bydate.mkdir(parents=True)
+            outside = root / "outside.json"
+            outside.write_text("[]", encoding="utf-8")
+            link = bydate / "2026-07-24.json"
+            try:
+                link.symlink_to(outside)
+            except (OSError, NotImplementedError) as exc:
+                self.skipTest("symlinks unavailable: " + str(exc))
+            self.assertEqual(v.resolve_candidates(
+                "data/staging/chukul_floorsheet/bydate/2026-07-24.json",
+                [root]), [])
+
+    def test_resolve_candidates_rejects_symlinked_bydate_directory(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            staging = root / "data" / "staging"
+            actual = root / "redirected" / "bydate"
+            actual.mkdir(parents=True)
+            (actual / "2026-07-24.json").write_text("[]", encoding="utf-8")
+            chukul = staging / "chukul_floorsheet"
+            chukul.mkdir(parents=True)
+            try:
+                (chukul / "bydate").symlink_to(actual, target_is_directory=True)
+            except (OSError, NotImplementedError) as exc:
+                self.skipTest("directory symlinks unavailable: " + str(exc))
+            self.assertEqual(v.resolve_candidates(
+                "data/staging/chukul_floorsheet/bydate/2026-07-24.json",
+                [root]), [])
+
 
 class TestCommittedOutputs(unittest.TestCase):
     @classmethod
