@@ -80,8 +80,8 @@ class TestParsers(unittest.TestCase):
     def _named_json(self, filename, records):
         td = tempfile.TemporaryDirectory()
         self.addCleanup(td.cleanup)
-        directory = Path(td.name) / "bydate"
-        directory.mkdir()
+        directory = Path(td.name) / "chukul_floorsheet" / "bydate"
+        directory.mkdir(parents=True)
         p = directory / filename
         p.write_text(json.dumps(records), encoding="utf-8")
         return p
