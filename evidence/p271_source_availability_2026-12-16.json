@@ -26,7 +26,7 @@
       "path": "evidence/p269_candidate_ledger_2026-12-01.csv",
       "git_blob_sha1": "3ea9480717e9e34ff1d2b0075a1b587eaeed68fb",
       "rows_per_target_date": 3,
-      "search": "archive tree, mirror roots and 18 ZIP central directories including NEPSE Historical Floorsheet.zip (2,678 entries)"
+      "search": "Historical candidate ledger only; ZIP scope separately pinned below."
     },
     "p321_date_availability": {
       "path": "evidence/p321_date_availability_2026-12-01.csv",
@@ -34,7 +34,14 @@
       "status": "MISSING_FLOORSHEET_ALL_SOURCES",
       "row_count": 0
     },
-    "note": "The 61-byte header-only placeholder is not evidence of a no-trade day. All seven dates are verified_open; no transaction rows were found."
+    "note": "The 61-byte header-only placeholder is not evidence of a no-trade day. All seven dates are verified_open; no transaction rows were found.",
+    "p269_search_report": {
+      "commit": "cdca662f3c713cb6fe9672d7d71b00b63b29edc3",
+      "path": "evidence/p269_raw_archive_verification_2026-12-01.json",
+      "git_blob_sha1": "f519854bec14c885f8b2f2f3d48666b0d5c05e03",
+      "listed_zip_paths": 17,
+      "external_drive_rescan": "NOT_PERFORMED"
+    }
   },
   "public_sources": [
     {
