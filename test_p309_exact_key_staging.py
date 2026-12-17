@@ -120,8 +120,7 @@ class TestP309ExactKeyStaging(unittest.TestCase):
         dot_out = self.root / "data" / "staging" / ".p309-exact-key-abc"
         with self.assertRaises(st.StagingError):
             st.apply_corrections(dot_out, self.rows)
-        with self.assertRaises(st.StagingError):
-            st.verify(dot_out)
+        self.assertFalse(st.verify(dot_out)["ok"])
 
     def test_symlink_destination_is_rejected(self):
         outside = self.root / "outside"
@@ -254,8 +253,8 @@ class TestP309ExactKeyStaging(unittest.TestCase):
         real_verify = st.verify
         state = {"tampered": False}
 
-        def verify_then_tamper(path):
-            result = real_verify(path)
+        def verify_then_tamper(path, _internal=False):
+            result = real_verify(path, _internal=_internal)
             if result["ok"] and not state["tampered"] \
                     and Path(path) == self.out:
                 state["tampered"] = True
