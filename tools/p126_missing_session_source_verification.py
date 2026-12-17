@@ -21,10 +21,13 @@ import argparse
 import csv
 import gzip
 import hashlib
+import io
 import json
+import re
 import sys
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import date as calendar_date, datetime, timezone
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -90,10 +93,16 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def open_maybe_gz(path: Path):
+def open_maybe_gz(path: Path, raw_bytes: bytes | None = None):
+    if raw_bytes is None:
+        if path.suffix == ".gz":
+            return gzip.open(path, "rt", newline="", errors="replace")
+        return open(path, "r", newline="", errors="replace")
     if path.suffix == ".gz":
-        return gzip.open(path, "rt", newline="", errors="replace")
-    return open(path, "r", newline="", errors="replace")
+        payload = gzip.decompress(raw_bytes)
+    else:
+        payload = raw_bytes
+    return io.StringIO(payload.decode("utf-8", errors="replace"), newline="")
 
 
 def lineage_of(rel: str) -> str:
@@ -102,9 +111,9 @@ def lineage_of(rel: str) -> str:
     return LINEAGE_CLASS.get(top, "UNMAPPED:" + top)
 
 
-def inspect_csv(path: Path, date: str):
+def inspect_csv(path: Path, date: str, raw_bytes: bytes | None = None):
     """Generic CSV inspection for srijan daily / floorsheet layouts."""
-    with open_maybe_gz(path) as f:
+    with open_maybe_gz(path, raw_bytes=raw_bytes) as f:
         rows = list(csv.reader(f))
     if not rows:
         return {"format": "csv", "schema_status": "EMPTY_FILE",
@@ -165,50 +174,84 @@ def inspect_csv(path: Path, date: str):
             "duplicate_key_count": dup_keys, "parse_status": parse_status}
 
 
-def inspect_json_floorsheet(path: Path, date: str):
+CHUKUL_DATE_FIELDS = (
+    "date", "trade_date", "tradeDate", "business_date", "businessDate",
+    "calculation_date", "calculationDate",
+)
+
+
+def inspect_json_floorsheet(path: Path, date: str, raw_bytes: bytes | None = None):
+    result = {"format": "json", "schema_status": "FLOORSHEET_TXN_JSON",
+              "row_count": 0, "symbol_count": 0, "distinct_dates": 0,
+              "date_identity_status": "UNVERIFIED",
+              "duplicate_key_count": 0, "parse_status": "OK"}
+
+    def reject(reason):
+        result["parse_status"] = "FAIL:" + reason
+        return result
+
     try:
-        data = json.loads(path.read_text())
-    except (OSError, json.JSONDecodeError) as exc:
-        return {"format": "json", "schema_status": "JSON_PARSE_ERROR",
-                "row_count": 0, "symbol_count": 0, "distinct_dates": 0,
-                "date_identity_status": "PARSE_ERROR",
-                "duplicate_key_count": 0,
-                "parse_status": "FAIL:" + str(exc)[:80]}
+        if calendar_date.fromisoformat(date).isoformat() != date:
+            return reject("EXPECTED_DATE_INVALID")
+    except (TypeError, ValueError):
+        return reject("EXPECTED_DATE_INVALID")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}\.json", path.name):
+        return reject("UNRECOGNIZED_BYDATE_FILENAME")
+    if path.name != f"{date}.json":
+        result["date_identity_status"] = "FILENAME_DATE_MISMATCH"
+        return reject("FILENAME_DATE_MISMATCH")
+
+    try:
+        payload = path.read_bytes() if raw_bytes is None else raw_bytes
+        data = json.loads(payload.decode("utf-8"), parse_float=Decimal)
+    except (OSError, UnicodeDecodeError, ValueError, InvalidOperation):
+        result["schema_status"] = "JSON_PARSE_ERROR"
+        return reject("JSON_PARSE_ERROR")
     if isinstance(data, dict):
-        # tolerate {"transactions": [...]} wrappers
-        for v in data.values():
-            if isinstance(v, list):
-                data = v
-                break
+        data = data.get("transactions")
     if not isinstance(data, list):
-        return {"format": "json", "schema_status": "UNEXPECTED_JSON_SHAPE",
-                "row_count": 0, "symbol_count": 0, "distinct_dates": 0,
-                "date_identity_status": "NO_ROWS", "duplicate_key_count": 0,
-                "parse_status": "UNRECOGNIZED_SCHEMA"}
+        result["schema_status"] = "UNEXPECTED_JSON_SHAPE"
+        return reject("UNEXPECTED_JSON_SHAPE")
+    result["row_count"] = len(data)
     if not data:
-        return {"format": "json", "schema_status": "EMPTY_LIST",
-                "row_count": 0, "symbol_count": 0, "distinct_dates": 0,
-                "date_identity_status": "NO_ROWS", "duplicate_key_count": 0,
-                "parse_status": "EMPTY"}
+        result.update(schema_status="EMPTY_LIST", parse_status="EMPTY")
+        return result
+
     symbols = set()
     keys = Counter()
+    date_prefix = date.replace("-", "")
     for rec in data:
-        if isinstance(rec, dict):
-            if "symbol" in rec:
-                symbols.add(str(rec["symbol"]).strip())
-            for k in ("transaction", "transaction_no", "id", "transact_no"):
-                if k in rec:
-                    keys[str(rec[k]).strip()] += 1
-                    break
-    dup_keys = sum(v - 1 for v in keys.values() if v > 1)
-    schema_ok = bool(symbols) and bool(keys)
-    return {"format": "json",
-            "schema_status": "FLOORSHEET_TXN_JSON" if schema_ok else "UNRECOGNIZED_JSON_SCHEMA",
-            "row_count": len(data), "symbol_count": len(symbols),
-            "distinct_dates": 1 if date else 0,
-            "date_identity_status": "BYDATE_FILENAME" if date else "NO_DATE",
-            "duplicate_key_count": dup_keys,
-            "parse_status": "OK" if schema_ok else "UNRECOGNIZED_SCHEMA"}
+        if not isinstance(rec, dict):
+            return reject("MALFORMED_TRANSACTION")
+        symbol = rec.get("symbol")
+        contract = rec.get("transaction")
+        if (not isinstance(symbol, str) or not symbol.strip()
+                or type(contract) not in (int, str)
+                or not re.fullmatch(r"20[0-9]{12,}", str(contract))):
+            return reject("MALFORMED_TRANSACTION_ID_OR_SYMBOL")
+        if (not str(contract).startswith(date_prefix)
+                or any(key in rec and rec[key] != date for key in CHUKUL_DATE_FIELDS)):
+            result["date_identity_status"] = "TRANSACTION_DATE_MISMATCH"
+            return reject("TRANSACTION_DATE_MISMATCH")
+        try:
+            quantity, rate, amount = (
+                Decimal(str(rec[key])) for key in ("quantity", "rate", "amount")
+            )
+            valid_amounts = (all(x.is_finite() and x > 0 for x in (quantity, rate, amount))
+                             and quantity == quantity.to_integral_value())
+        except (InvalidOperation, KeyError):
+            valid_amounts = False
+        if not valid_amounts:
+            return reject("MALFORMED_TRANSACTION_NUMERIC")
+        symbols.add(symbol.strip())
+        keys[str(contract)] += 1
+
+    result.update(symbol_count=len(symbols), distinct_dates=1,
+                  date_identity_status="FILENAME_AND_CONTRACT_DATES_MATCH",
+                  duplicate_key_count=sum(v - 1 for v in keys.values()))
+    if result["duplicate_key_count"]:
+        return reject("DUPLICATE_CONTRACT_ID")
+    return result
 
 
 def resolve_candidates(rel: str, staging_roots):
@@ -273,13 +316,14 @@ def run(staging_roots):
                 row = dict(row)
                 row["resolved_root"] = root_label
                 row["found"] = "true"
-                row["bytes"] = cand.stat().st_size
-                row["sha256"] = sha256_file(cand)
+                payload = cand.read_bytes()
+                row["bytes"] = len(payload)
+                row["sha256"] = hashlib.sha256(payload).hexdigest()
                 try:
                     if cand.suffix == ".json":
-                        insp = inspect_json_floorsheet(cand, date)
+                        insp = inspect_json_floorsheet(cand, date, raw_bytes=payload)
                     else:
-                        insp = inspect_csv(cand, date)
+                        insp = inspect_csv(cand, date, raw_bytes=payload)
                 except (OSError, UnicodeDecodeError, csv.Error) as exc:
                     insp = {"format": "", "schema_status": "READ_ERROR",
                             "row_count": "", "symbol_count": "",

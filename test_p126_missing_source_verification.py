@@ -69,6 +69,18 @@ class TestParsers(unittest.TestCase):
         r = v.inspect_csv(p, "2015-06-01")
         self.assertIn("MISMATCH", r["date_identity_status"])
 
+    def test_csv_inspection_uses_the_supplied_hashed_bytes(self):
+        p = self._tmp(".csv",
+                      "date,symbol,open,high,low,close,volume,turnover\n"
+                      "2015-06-02,ADBL,1,2,1,2,10,20\n")
+        payload = (
+            b"date,symbol,open,high,low,close,volume,turnover\n"
+            b"2015-06-01,ADBL,1,2,1,2,10,20\n"
+        )
+        r = v.inspect_csv(p, "2015-06-01", raw_bytes=payload)
+        self.assertEqual(r["date_identity_status"], "ALL_ROWS_MATCH")
+        self.assertEqual(r["parse_status"], "OK")
+
     def test_gz_csv(self):
         p = self._tmp(".csv.gz",
                       "date,symbol,open,high,low,close,volume,turnover\n"
@@ -77,19 +89,71 @@ class TestParsers(unittest.TestCase):
         self.assertEqual(r["format"], "csv")
         self.assertEqual(r["row_count"], 1)
 
+    def _chukul(self, rows, name="2026-07-24.json"):
+        original = self._tmp(".json", json.dumps(rows))
+        path = original.with_name(name)
+        original.rename(path)
+        return path
+
+    def _trade(self, **overrides):
+        return {"id": 1, "transaction": "2026072401000001", "symbol": "ADBL",
+                "quantity": 10, "rate": 100, "amount": 1000, **overrides}
+
     def test_chukul_bydate_json(self):
-        p = self._tmp(".json", json.dumps([
-            {"id": 1, "transaction": "T1", "symbol": "ADBL",
-             "quantity": 10, "rate": 100, "amount": 1000}]))
-        r = v.inspect_json_floorsheet(p, "2026-07-24")
+        r = v.inspect_json_floorsheet(self._chukul([self._trade()]), "2026-07-24")
         self.assertEqual(r["schema_status"], "FLOORSHEET_TXN_JSON")
-        self.assertEqual(r["row_count"], 1)
-        self.assertEqual(r["symbol_count"], 1)
+        self.assertEqual(r["date_identity_status"], "FILENAME_AND_CONTRACT_DATES_MATCH")
+        self.assertEqual((r["row_count"], r["symbol_count"], r["parse_status"]), (1, 1, "OK"))
+
+    def test_chukul_rejects_wrong_or_unrecognized_filename(self):
+        for name, reason in (("2026-07-25.json", "FILENAME_DATE_MISMATCH"),
+                             ("latest.json", "UNRECOGNIZED_BYDATE_FILENAME")):
+            with self.subTest(name=name):
+                r = v.inspect_json_floorsheet(self._chukul([self._trade()], name), "2026-07-24")
+                self.assertEqual(r["parse_status"], "FAIL:" + reason)
+
+    def test_chukul_rejects_conflicting_transaction_dates(self):
+        for trade in (self._trade(transaction="2026072501000001"),
+                      self._trade(businessDate="2026-07-25")):
+            with self.subTest(trade=trade):
+                r = v.inspect_json_floorsheet(self._chukul([trade]), "2026-07-24")
+                self.assertEqual(r["parse_status"], "FAIL:TRANSACTION_DATE_MISMATCH")
+
+    def test_chukul_rejects_duplicate_contract_even_if_amount_differs(self):
+        path = self._chukul([self._trade(), self._trade(amount=2000)])
+        r = v.inspect_json_floorsheet(path, "2026-07-24")
+        self.assertEqual(r["duplicate_key_count"], 1)
+        self.assertEqual(r["parse_status"], "FAIL:DUPLICATE_CONTRACT_ID")
+
+    def test_chukul_rejects_malformed_rows(self):
+        for rows in ({"unexpected": [self._trade()]}, [None],
+                     [self._trade(symbol=" ")], [self._trade(rate="NaN")],
+                     [self._trade(quantity="1.5")]):
+            with self.subTest(rows=rows):
+                r = v.inspect_json_floorsheet(self._chukul(rows), "2026-07-24")
+                self.assertTrue(r["parse_status"].startswith("FAIL:"))
 
     def test_json_parse_error_fails_closed(self):
         p = self._tmp(".json", "{not json")
+        p = p.rename(p.with_name("2026-07-24.json"))
         r = v.inspect_json_floorsheet(p, "2026-07-24")
         self.assertTrue(r["parse_status"].startswith("FAIL"))
+
+    def test_json_decimal_overflow_fails_closed(self):
+        payload = ('[{"id":1,"transaction":"2026072401000001","symbol":"ADBL",'
+                   '"quantity":1,"rate":1e9999999999999999999,"amount":1}]')
+        p = self._tmp(".json", payload)
+        p = p.rename(p.with_name("2026-07-24.json"))
+        r = v.inspect_json_floorsheet(p, "2026-07-24")
+        self.assertEqual(r["parse_status"], "FAIL:JSON_PARSE_ERROR")
+
+    def test_json_inspection_uses_the_supplied_hashed_bytes(self):
+        p = self._tmp(".json", "{not json")
+        p = p.rename(p.with_name("2026-07-24.json"))
+        payload = json.dumps([self._trade()]).encode("utf-8")
+        r = v.inspect_json_floorsheet(p, "2026-07-24", raw_bytes=payload)
+        self.assertEqual(r["parse_status"], "OK")
+        self.assertEqual(r["date_identity_status"], "FILENAME_AND_CONTRACT_DATES_MATCH")
 
 
 class TestCommittedOutputs(unittest.TestCase):
