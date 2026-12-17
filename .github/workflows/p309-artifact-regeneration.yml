@@ -7,7 +7,6 @@ on:
     paths:
       - tools/p308_consensus_correction_staging.py
       - test_p308_consensus_correction_staging.py
-      - .github/workflows/p309-artifact-regeneration.yml
 permissions:
   contents: write
 jobs:
