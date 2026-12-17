@@ -617,16 +617,27 @@ def rollback(out_dir: Path):
         os.rename(target, trash)
         if trash.stat().st_ino != instance_ino:
             # A different directory was captured; restore it untouched. If the
-            # public name was refilled meanwhile, report the residue path so
-            # the stranded (still complete and verified-content) bundle is
-            # identifiable for recovery instead of silently lost.
+            # public name was reserved meanwhile, never overwrite the
+            # reservation: preserve the captured bundle and report its path.
             try:
-                os.rename(trash, target)
+                _rename_noreplace(trash, target)
             except OSError:
                 raise StagingError(
                     "refusing rollback: publication instance changed; "
                     f"captured bundle preserved at {trash}")
             raise StagingError("refusing rollback: publication instance changed")
+        # The inode binding does not cover in-place edits: re-verify the
+        # captured bundle at its private path before deleting any bytes.
+        captured = verify(trash)
+        if not captured["ok"]:
+            try:
+                _rename_noreplace(trash, target)
+            except OSError:
+                raise StagingError(
+                    "refusing rollback: captured bundle failed re-verification; "
+                    f"preserved at {trash}")
+            raise StagingError(
+                "refusing rollback: captured bundle failed re-verification")
         try:
             for item in manifest["files"]:
                 (trash / item["output"]).unlink()

@@ -235,6 +235,27 @@ class TestP309ExactKeyStaging(unittest.TestCase):
         self.assertTrue((self.root / "attacker-captured"
                           / st.MANIFEST_NAME).exists())
 
+    def test_rollback_reverifies_captured_bytes(self):
+        st.apply_corrections(self.out, self.rows)
+        real_verify = st.verify
+        state = {"tampered": False}
+
+        def verify_then_tamper(path):
+            result = real_verify(path)
+            if result["ok"] and not state["tampered"] \
+                    and Path(path) == self.out:
+                state["tampered"] = True
+                with (self.out / "2020-01-01.csv").open("a",
+                                                       encoding="utf-8") as f:
+                    f.write("tampered\n")
+            return result
+
+        with patch.object(st, "verify", verify_then_tamper):
+            result = st.rollback(self.out)
+        self.assertFalse(result["ok"], result)
+        # The edited bundle was restored, not deleted.
+        self.assertTrue((self.out / "2020-01-01.csv").exists())
+
     def test_concurrent_mkdir_loser_adopts_verified_output(self):
         first = st.apply_corrections(self.out, self.rows)
         real_exists = Path.exists
