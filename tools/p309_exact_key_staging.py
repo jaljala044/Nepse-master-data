@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import argparse
 import csv
+import ctypes
+import ctypes.util
 import hashlib
 import io
 import json
@@ -106,8 +108,8 @@ def git_blob_sha1(path: Path) -> str:
     return git_blob_sha1_bytes(path.read_bytes())
 
 
-def load_dispositions(path: Path):
-    with path.open(newline="", encoding="utf-8") as stream:
+def _parse_disposition(data: bytes):
+    with io.StringIO(data.decode("utf-8"), newline="") as stream:
         reader = csv.DictReader(stream)
         required = {
             "gap_id", "trade_date", "symbol", "field", "recon", "control",
@@ -116,8 +118,11 @@ def load_dispositions(path: Path):
         }
         _require(reader.fieldnames is not None and required.issubset(reader.fieldnames),
                  "disposition schema missing required columns")
-        rows = list(reader)
-    return rows
+        return list(reader)
+
+
+def load_dispositions(path: Path):
+    return _parse_disposition(path.read_bytes())
 
 
 def applicable_rows(rows):
@@ -231,6 +236,9 @@ def validate_disposition_evidence(rows, p306_rows, p307_audit_rows,
                          "2016-07-04 NMB must remain held")
     eligible = applicable_rows(rows)
     _require(len(eligible) == 5, "expected exactly five eligible research candidates")
+    _require({(r["trade_date"], r["symbol"], r["field"]) for r in eligible}
+             == {k for k in EXPECTED_KEYS if k != HELD_KEY},
+             "eligible set is not exactly the five named P309 keys")
     _require(not any((r["trade_date"], r["symbol"], r["field"]) == HELD_KEY
                      for r in eligible), "held NMB 2016-07-04 key became eligible")
     return eligible
@@ -290,7 +298,9 @@ def verify_pinned_inputs(rows):
                  f"P213 source blob mismatch: {date}")
         p213[date] = {"bytes": data, "rows": _csv_rows_bytes(data)}
 
-    pinned_rows = load_dispositions(DISPOSITION)
+    # Parse the disposition from the same pinned bytes that passed the blob
+    # check; never re-read the pathname for this comparison.
+    pinned_rows = _parse_disposition(pinned["disposition"])
     _require(rows == pinned_rows, "caller disposition rows differ from pinned disposition file")
     results = json.loads(pinned["results"].decode("utf-8"))
     _require(results.get("admitted_records") == 0
@@ -435,6 +445,42 @@ def _render_outputs(rows, inputs):
     return manifest, outputs
 
 
+def _rename_noreplace(src: Path, dst: Path) -> None:
+    """Atomically rename src to dst, failing if dst exists in any form.
+
+    POSIX rename(2) silently replaces an existing *empty* directory, which
+    would let a publisher take a name reserved by another process. Use the
+    platform no-replace primitives where available; elsewhere fall back to
+    rename(2) (the post-publish verification still applies).
+    """
+    src_b = os.fsencode(str(src))
+    dst_b = os.fsencode(str(dst))
+    if sys.platform == "darwin":
+        libc_name = ctypes.util.find_library("c") or "libc.dylib"
+        libc = ctypes.CDLL(libc_name, use_errno=True)
+        renamex_np = libc.renamex_np
+        renamex_np.restype = ctypes.c_int
+        renamex_np.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint]
+        RENAME_EXCL = 0x00000004
+        if renamex_np(src_b, dst_b, RENAME_EXCL) != 0:
+            err = ctypes.get_errno()
+            raise OSError(err, os.strerror(err), str(src), str(dst))
+        return
+    if sys.platform.startswith("linux"):
+        libc = ctypes.CDLL(None, use_errno=True)
+        renameat2 = libc.renameat2
+        renameat2.restype = ctypes.c_int
+        renameat2.argtypes = [ctypes.c_int, ctypes.c_char_p,
+                              ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
+        AT_FDCWD = -100
+        RENAME_NOREPLACE = 0x00000001
+        if renameat2(AT_FDCWD, src_b, AT_FDCWD, dst_b, RENAME_NOREPLACE) != 0:
+            err = ctypes.get_errno()
+            raise OSError(err, os.strerror(err), str(src), str(dst))
+        return
+    os.rename(src, dst)
+
+
 def apply_corrections(out_dir: Path, rows):
     """Publish a complete verified staging directory atomically; never overwrite."""
     target = _safe_out_dir(out_dir)
@@ -473,7 +519,7 @@ def apply_corrections(out_dir: Path, rows):
         except OSError:
             pass
         try:
-            os.rename(temp_dir, target)
+            _rename_noreplace(temp_dir, target)
         except OSError:
             # A concurrent publisher reserved the name first, or the target
             # appeared between the existence check and the rename. Adopt the
@@ -542,9 +588,13 @@ def rollback(out_dir: Path):
     """Remove only the verified publication instance; never touch a replacement."""
     try:
         target = _safe_out_dir(out_dir)
+        # Bind to the directory instance before verification so a replacement
+        # published mid-check can never be mistaken for the verified bundle.
+        instance_ino = target.stat().st_ino
         audit = verify(target)
         _require(audit["ok"], "refusing rollback: staging verification failed")
-        instance_ino = target.stat().st_ino
+        _require(target.stat().st_ino == instance_ino,
+                 "refusing rollback: publication instance changed during verification")
         manifest_bytes = (target / MANIFEST_NAME).read_bytes()
         _require(hashlib.sha256(manifest_bytes).hexdigest()
                  == audit["manifest_sha256"],

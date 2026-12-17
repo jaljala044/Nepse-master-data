@@ -125,6 +125,23 @@ class TestP309ExactKeyStaging(unittest.TestCase):
             st.apply_corrections(self.out, self.rows)
         self.assertEqual(marker.read_text(encoding="utf-8"), "keep")
 
+    def test_bare_empty_destination_is_not_replaced(self):
+        # rename(2) would silently replace an empty directory; the publisher
+        # must fail closed instead of taking a name it did not reserve.
+        self.out.mkdir()
+        real_exists = Path.exists
+
+        def fake_exists(path):
+            if Path(path) == self.out:
+                return False
+            return real_exists(path)
+
+        with patch.object(Path, "exists", fake_exists):
+            with self.assertRaises(st.StagingError):
+                st.apply_corrections(self.out, self.rows)
+        self.assertTrue(self.out.is_dir())
+        self.assertEqual(list(self.out.iterdir()), [])
+
     def test_git_blob_sha1_uses_git_nul_header(self):
         path = self.root / "blob.txt"
         path.write_bytes(b"hello\n")
