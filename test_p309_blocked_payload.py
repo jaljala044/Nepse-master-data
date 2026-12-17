@@ -191,6 +191,57 @@ class SourceIntegrityTests(unittest.TestCase):
                     "base64": base64.b64encode(raw).decode("ascii"),
                 }, separators=(",", ":")))
 
+    def test_review_ledger_snapshot_survives_replacement(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            csv_path = root / "ledger.csv"
+            json_path = root / "ledger.json"
+            original_csv = b"gap_id,security_id\nG1,123\n"
+            original_json = b'{"readiness": "NOT_READY"}'
+            csv_path.write_bytes(original_csv)
+            json_path.write_bytes(original_json)
+            pins = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in (csv_path, json_path)}
+            with patch.object(staging, "EV", root), patch.object(staging, "SOURCE_PINS", pins):
+                snapshots = staging.verify_input_pins()
+                csv_path.write_bytes(b"gap_id,security_id\nG1,999\n")
+                json_path.write_bytes(b'{"readiness": "READY"}')
+                self.assertEqual(staging.ledger_csv(snapshots, csv_path),
+                                 [{"gap_id": "G1", "security_id": "123"}])
+                self.assertEqual(staging.ledger_json(snapshots, json_path),
+                                 {"readiness": "NOT_READY"})
+                with self.assertRaisesRegex(ValueError, "source digest mismatch"):
+                    staging.verify_input_pins()
+
+    def test_published_bundle_and_no_ledger_reopen(self):
+        target = staging.EV / "p309_run_2026-12-17_ci50114361497"
+        expected = {
+            "p309_admission_requests_2026-12-15.csv": "54ad11d661c6cfa27f180a72d98ccd51de7bd4bb626069c6ab6bfa395e6fc425",
+            "p309_admission_requests_2026-12-15.json": "336736b859d0e427a284aa953126f914c2faf40d34009e960b18023166c2177a",
+            "p309_field_corrections_2026-12-15.csv": "099a6763c4ecedb3cc4ed50a3926a206495ab3fd4b3f9f3d799559ea264bf860",
+            "p309_field_corrections_2026-12-15.json": "b300fa1105c2d9a8a32d789cd20719bb7748209f5028f4fa3fa2d329ca48d001",
+        }
+        self.assertEqual({p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                          for p in target.iterdir()}, expected)
+        snapshots = staging.verify_input_pins()
+        original_open = Path.open
+        def guard(path, *args, **kwargs):
+            if path.parent == staging.EV and path.name in staging.SOURCE_PINS:
+                raise AssertionError("reopened verified ledger: " + path.name)
+            return original_open(path, *args, **kwargs)
+        # Simulate ledger paths becoming unavailable immediately after
+        # verification. Both operations must consume only the snapshot.
+        with patch.object(staging, "verify_input_pins", return_value=snapshots):
+            with patch.object(Path, "open", guard):
+                self.assertEqual(staging.validate(target), 0)
+                with tempfile.TemporaryDirectory() as td:
+                    generated = Path(td) / "fresh"
+                    summary = staging.run(generated)
+                    self.assertEqual(summary["inputs_sha256"], SOURCE_PINS)
+                    self.assertEqual(summary["counts"]["blocked"], 16)
+                    self.assertEqual(summary["coverage"]["admission_requests"], 14)
+                    self.assertEqual(staging.validate(generated), 0)
+
     def test_pinned_source_snapshot_rejects_modification(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

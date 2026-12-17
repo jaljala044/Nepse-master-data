@@ -120,9 +120,23 @@ def pinned_source_rows(path):
 
 
 def verify_input_pins():
+    """Read each pinned ledger once; return the exact verified bytes."""
+    snapshots = {}
     for name, expected in SOURCE_PINS.items():
-        if sha256_file(EV / name) != expected:
+        raw = (EV / name).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != expected:
             raise ValueError("source digest mismatch: " + name)
+        snapshots[name] = raw
+    return snapshots
+
+
+def ledger_csv(snapshots, path):
+    return list(csv.DictReader(io.StringIO(
+        snapshots[path.name].decode("utf-8-sig"), newline="")))
+
+
+def ledger_json(snapshots, path):
+    return json.loads(snapshots[path.name])
 
 
 ORDER_DEPENDENT = {"open", "close", "first_rate", "last_rate"}
@@ -216,8 +230,8 @@ def recon_row_for(sym, date):
     return matches[0] if matches else None
 
 
-def identity_map():
-    return {r["symbol"]: r for r in load_csv(P217_CSV)}
+def identity_map(snapshots):
+    return {r["symbol"]: r for r in ledger_csv(snapshots, P217_CSV)}
 
 
 def verify_field(row306, audit_row, ctrl_row, ident_row):
@@ -293,12 +307,14 @@ def run(output_dir=None):
     output_dir = Path(output_dir).resolve()
     if output_dir.exists():
         raise FileExistsError(output_dir)
-    verify_input_pins()
-    p306 = load_csv(P306_CSV)
-    p307_audit = {r["gap_id"]: r for r in load_csv(P307_AUDIT)}
-    p307_ledger = {r["gap_id"]: r for r in load_csv(P307_LEDGER)}
-    p272 = {r["gap_id"]: r for r in load_csv(P272_CSV)}
-    p301 = {r["gap_id"]: r for r in load_csv(P301_CSV)}
+    snapshots = verify_input_pins()
+    inputs = {name: hashlib.sha256(raw).hexdigest()
+              for name, raw in snapshots.items()}
+    p306 = ledger_csv(snapshots, P306_CSV)
+    p307_audit = {r["gap_id"]: r for r in ledger_csv(snapshots, P307_AUDIT)}
+    p307_ledger = {r["gap_id"]: r for r in ledger_csv(snapshots, P307_LEDGER)}
+    p272 = {r["gap_id"]: r for r in ledger_csv(snapshots, P272_CSV)}
+    p301 = {r["gap_id"]: r for r in ledger_csv(snapshots, P301_CSV)}
     gaps14 = sorted(g for g, a in p307_audit.items()
                     if a["audit_passed"] == "True")
     if len(gaps14) != 14:
@@ -313,8 +329,8 @@ def run(output_dir=None):
 
     ctrl = control_rows_for(
         {(r["symbol"], r["trade_date"]) for r in staged})
-    idents = identity_map()
-    ca = load_json(P248_CA)
+    idents = identity_map(snapshots)
+    ca = ledger_json(snapshots, P248_CA)
     ca_not_ready = "NOT_READY" in json.dumps(ca)
 
     field_rows = []
@@ -417,12 +433,12 @@ def run(output_dir=None):
             "blocked_fields": "|".join(blocked_fields_g),
             "proposed_record_sha256": req_hash,
             "proposed_record": proposed_record,
-            "p306_package_sha256": sha256_file(P306_CSV),
-            "p307_audit_sha256": sha256_file(P307_AUDIT),
-            "p272_ledger_sha256": sha256_file(P272_CSV),
-            "p301_ledger_sha256": sha256_file(P301_CSV),
-            "p286_audit_sha256": sha256_file(P286_AUDIT),
-            "p248_ca_sha256": sha256_file(P248_CA),
+            "p306_package_sha256": inputs[P306_CSV.name],
+            "p307_audit_sha256": inputs[P307_AUDIT.name],
+            "p272_ledger_sha256": inputs[P272_CSV.name],
+            "p301_ledger_sha256": inputs[P301_CSV.name],
+            "p286_audit_sha256": inputs[P286_AUDIT.name],
+            "p248_ca_sha256": inputs[P248_CA.name],
             "control_provenance_ref": (c_row or {}).get(
                 "provenance_ref", ""),
             "control_tier": (c_row or {}).get("tier", ""),
@@ -442,9 +458,6 @@ def run(output_dir=None):
             "approved_by": "",
             "admitted_records": 0})
 
-    inputs = {p.name: sha256_file(p) for p in (
-        P266_CSV, P272_CSV, P301_CSV, P306_CSV, P306_JSON, P307_AUDIT,
-        P307_LEDGER, P248_CA, P286_AUDIT, P217_CSV)}
     status_counts = Counter(r["status"] for r in field_rows)
     summary = {
         "artifact": "p309_consensus_correction_staging",
@@ -679,14 +692,14 @@ def validate_output_bindings(frows, rrows, field_doc, request_doc,
 def validate(output_dir=None):
     output_dir = Path(output_dir) if output_dir is not None else EV
     try:
-        verify_input_pins()
+        snapshots = verify_input_pins()
         frows = load_csv(output_dir / OUT_FIELD_CSV.name)
         rrows = load_csv(output_dir / OUT_REQ_CSV.name)
-        audit = {r["gap_id"] for r in load_csv(P307_AUDIT)
+        audit = {r["gap_id"] for r in ledger_csv(snapshots, P307_AUDIT)
                  if r["audit_passed"] == "True"}
         problems = validate_output_bindings(
             frows, rrows, load_json(output_dir / OUT_FIELD_JSON.name), load_json(output_dir / OUT_REQ_JSON.name),
-            load_csv(P306_CSV), load_csv(P272_CSV), audit)
+            ledger_csv(snapshots, P306_CSV), ledger_csv(snapshots, P272_CSV), audit)
         if len(frows) != 16 or len(rrows) != 14 or len(audit) != 14:
             problems.append("unexpected P309 denominator")
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
