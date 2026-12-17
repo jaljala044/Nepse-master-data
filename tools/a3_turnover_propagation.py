@@ -56,7 +56,7 @@ OVERLAY_FIELDS = [
     "symbol", "security_id", "trade_date", "turnover_status",
     "turnover_value", "ledger_turnover_evidence", "corroboration",
     "floorsheet_sources", "floorsheet_candidate", "floorsheet_detail",
-    "sidecar_sha256",
+    "floorsheet_verdicts", "sidecar_sha256",
 ]
 
 FS_SOURCES = ("kaggle", "hf", "chukul")
@@ -209,6 +209,29 @@ def fs_candidate(fs_slot: dict):
     return next(iter(vals))
 
 
+
+def floorsheet_source_values(fs_slot: dict) -> str:
+    """Keep the legacy source=value serialization consumed by Agent 8."""
+    return ";".join(
+        f"{src}={dec_str(fs_slot[src][0])}" for src in sorted(fs_slot))
+
+
+def floorsheet_verdicts(fs_slot: dict, sidecar_val: Decimal | None = None) -> str:
+    """Return per-source comparison verdicts in a separate overlay column."""
+    if not fs_slot:
+        return ""
+    if sidecar_val is None:
+        return ";".join(
+            f"{src}=NO_SIDECAR_COMPARISON" for src in sorted(fs_slot))
+    agree, conflict, rounding = fs_verdicts(sidecar_val, fs_slot)
+    verdict_by_source = {}
+    verdict_by_source.update({src: "EXACT_AGREE" for src in agree})
+    verdict_by_source.update({src: "ROUNDING_VARIANCE" for src in rounding})
+    verdict_by_source.update({src: "CONFLICT" for src in conflict})
+    return ";".join(
+        f"{src}={verdict_by_source[src]}" for src in sorted(fs_slot))
+
+
 def classify(key, ledger_te, sidecar, corr, fsidx):
     """Return overlay field dict for one canonical record."""
     sym, sid, td = key
@@ -220,28 +243,31 @@ def classify(key, ledger_te, sidecar, corr, fsidx):
         "corroboration": "",
         "floorsheet_sources": "",
         "floorsheet_candidate": "",
-        "floorsheet_detail": "",
+        "floorsheet_detail": floorsheet_source_values(fs_slot),
+        "floorsheet_verdicts": "",
         "turnover_status": "",
     }
     if fs_slot:
         rec["floorsheet_sources"] = ";".join(sorted(fs_slot))
-        rec["floorsheet_detail"] = ";".join(
-            f"{s}={dec_str(fs_slot[s][0])}" for s in sorted(fs_slot))
     if ledger_te == "SOURCE_TURNOVER_MISSING":
+        rec["floorsheet_verdicts"] = floorsheet_verdicts(fs_slot)
         rec["turnover_status"] = "MISSING"
         cand = fs_candidate(fs_slot)
         if cand is not None:
             rec["floorsheet_candidate"] = cand
         return rec
     if ledger_te != "SOURCE_TURNOVER_PRESENT_NOT_CARRIED":
+        rec["floorsheet_verdicts"] = floorsheet_verdicts(fs_slot)
         rec["turnover_status"] = "LEDGER_DIMENSION_UNKNOWN"
         return rec
     val = sidecar.get(key)
     if val is None:
         # bijection violation — fail closed, never fabricate
+        rec["floorsheet_verdicts"] = floorsheet_verdicts(fs_slot)
         rec["turnover_status"] = "BIJECTION_VIOLATION"
         return rec
     rec["turnover_value"] = dec_str(val)
+    rec["floorsheet_verdicts"] = floorsheet_verdicts(fs_slot, val)
     if key in corr:
         if corr[key] == val:
             rec["turnover_status"] = "CORROBORATED_OFFICIAL"
@@ -259,8 +285,6 @@ def classify(key, ledger_te, sidecar, corr, fsidx):
     else:
         rec["turnover_status"] = "SINGLE_SOURCE"
     return rec
-
-
 
 
 def atomic_write_text(path: Path, content: str):
@@ -409,9 +433,9 @@ def main() -> int:
     manifest = {
         "kind": "a3_turnover_evidence_propagation_completion",
         "complete": True,
-        "overlay_path": str(overlay_path.resolve()),
+        "overlay_path": str(overlay_path),
         "overlay_sha256": hashlib.sha256(overlay_text.encode("utf-8")).hexdigest(),
-        "summary_path": str(summary_path.resolve()) if summary_path else None,
+        "summary_path": str(summary_path) if summary_path else None,
         "summary_sha256": (hashlib.sha256(summary_text.encode("utf-8")).hexdigest()
                            if summary_path else None),
         "admitted_records": 0,
