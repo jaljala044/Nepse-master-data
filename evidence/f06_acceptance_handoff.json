@@ -1,0 +1,35 @@
+{
+ "task": "F06_acceptance_handoff",
+ "generated": "2026-12-01",
+ "defects": {
+  "F01": "CLOSED \u2014 input_hashes now merged from checkpoint on resume (was rebuilt empty, dropping pins); mutation/pin tests added",
+  "F02": "CLOSED \u2014 chukul id semantics disproven as execution chronology (95% open/close swap vs official daily); VERIFIED->REVERSE_FILE_ORDER; oc_eligible=0",
+  "F03": "CLOSED \u2014 loader distinguishes missing/malformed_json/malformed_csv/parse_error/unsupported",
+  "F04": "CLOSED \u2014 f04_added_353.csv + f04_excluded_records.csv (353+2787 row-level records)",
+  "F05": "CLOSED \u2014 two independent empty-checkpoint runs, byte-identical 2645 output hashes, identical stats",
+  "F06": "this artifact"
+ },
+ "fresh_counts": {
+  "oc_eligible": 0,
+  "oc_ineligible": 561265,
+  "classes": {
+   "FILE_ORDER_ONLY": 306315,
+   "MIXED_ORDER": 127003,
+   "REVERSE_FILE_ORDER": 127947,
+   "UNSUPPORTED": 2787
+  }
+ },
+ "reproducibility": "run1_hashes == run2_hashes (2645 files IDENTICAL)",
+ "tests": {
+  "test_f01_f03": "9/9",
+  "test_p317": "21/21"
+ },
+ "agent6_note": "max-id closing-price assumption INVERTED \u2014 max id aligns with exchange OPEN side under reversed file order",
+ "hosted_ci": "PR #36 head CI 46736362990 was verified for prior commit; new head pending",
+ "independent_review": "REQUIRED",
+ "decision": "PARTIAL_RESEARCH_ONLY",
+ "admitted_records": 0,
+ "production_activation": false,
+ "training_eligibility": false,
+ "backtest_eligibility": false
+}

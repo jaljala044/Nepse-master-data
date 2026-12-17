@@ -1,0 +1,26 @@
+{
+ "task": "P314",
+ "generated": "2026-12-01",
+ "skip_revalidation": {
+  "total": 172,
+  "pre_2015": 140,
+  "in_scope": 32,
+  "in_scope_empty": 31,
+  "in_scope_reconstructable": [
+   "2026-07-24"
+  ]
+ },
+ "reconstructed_2026_07_24": {
+  "source": "chukul_bydate",
+  "rows": 70158,
+  "symbols": 353,
+  "chronology": "MIXED_ORDER",
+  "oc_status": "HOLD_UNRESOLVED_ORDER",
+  "sha256": "b9eae6f508e4df79...",
+  "output": "p311_chronology_ohlcv/2026-07-24.csv",
+  "note": "aggregates valid; open/close held"
+ },
+ "missing_941_reconciliation": "909 pre-2015 + 32 in-scope (31 empty + 1 reconstructed)",
+ "calendar_2016_09_04": "NOT_IN_CALENDAR per accepted calendar; recon exists; hf shows trading; CONFLICT preserved, calendar unchanged",
+ "admitted_records": 0
+}
