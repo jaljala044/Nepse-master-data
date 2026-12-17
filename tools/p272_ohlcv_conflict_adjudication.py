@@ -41,6 +41,9 @@ import argparse
 import csv
 import hashlib
 import io
+import os
+import shutil
+import tempfile
 from contextvars import ContextVar
 import json
 import sys
@@ -62,6 +65,7 @@ P248_READINESS = EV / "p248_ca_adjustment_readiness.json"
 OUT_CSV = EV / f"p272_ohlcv_conflict_adjudication_{STAMP}.csv"
 OUT_JSON = EV / f"p272_ohlcv_conflict_adjudication_{STAMP}.json"
 DOC = ROOT / "docs" / "P272_OHLCV_CONFLICT_ADJUDICATION.md"
+MANIFEST_NAME = "p272_ohlcv_conflict_adjudication.manifest.json"
 
 DISPOSITIONS = [
     "DUPLICATE_OR_MISSING_SOURCE_RECORD",
@@ -400,6 +404,181 @@ def _disposition(key, gap, p240_row, fields, recon, ctrl, srijan,
     # 9. fallback — never guess
     return ("UNRESOLVED_INSUFFICIENT_EVIDENCE",
             "cannot classify from committed evidence")
+
+
+def _expected_refs_from_manifest(source_manifest, archive_root: Path,
+                                trade_date: str):
+    """Build expected row refs from the run manifest, preserving MISSING hashes."""
+    return _row_source_refs(source_manifest, archive_root, trade_date)
+
+
+def _publish_versioned_output(out_dir: Path, fields_out: list, rows: list,
+                              summary: dict, doc_lines: list) -> None:
+    """Publish a complete versioned run with one atomic directory rename."""
+    out_dir = Path(out_dir)
+    if out_dir.exists():
+        raise FileExistsError(f"versioned output directory already exists: {out_dir}")
+    out_dir.parent.mkdir(parents=True, exist_ok=True)
+    protected = {OUT_CSV.resolve(), OUT_JSON.resolve(), DOC.resolve()}
+    final_paths = { (out_dir / name).resolve()
+                    for name in (OUT_CSV.name, OUT_JSON.name, DOC.name) }
+    if final_paths & protected:
+        raise ValueError("output directory must not overwrite original evidence")
+
+    temp_dir = Path(tempfile.mkdtemp(
+        prefix=f".{out_dir.name}.tmp-", dir=str(out_dir.parent)))
+    try:
+        csv_path = temp_dir / OUT_CSV.name
+        json_path = temp_dir / OUT_JSON.name
+        doc_path = temp_dir / DOC.name
+        with csv_path.open("x", newline="", encoding="utf-8") as fh:
+            writer = csv.DictWriter(fh, fieldnames=fields_out)
+            writer.writeheader()
+            for row in rows:
+                writer.writerow({
+                    **row,
+                    "field_verdicts": json.dumps(row["field_verdicts"],
+                                                  sort_keys=True),
+                    "source_manifest_refs": json.dumps(
+                        row["source_manifest_refs"], sort_keys=True),
+                })
+        json_path.write_text(json.dumps(
+            {"summary": summary, "rows": rows}, indent=1, sort_keys=True) + "\\n",
+            encoding="utf-8")
+        doc_path.write_text("\\n".join(doc_lines), encoding="utf-8")
+
+        outputs = {}
+        for key, path in (("csv", csv_path), ("json", json_path), ("doc", doc_path)):
+            outputs[key] = {
+                "path": path.name,
+                "sha256": _sha256(path),
+                "bytes": path.stat().st_size,
+            }
+        completion = {
+            "artifact": "p272_ohlcv_conflict_adjudication",
+            "manifest_version": 1,
+            "complete": True,
+            "run_id": summary["generated_at"],
+            "source_manifest_sha256": summary["consumed_source_manifest"]["sha256"],
+            "outputs": outputs,
+            "admitted_records": 0,
+            "production_activation": False,
+        }
+        (temp_dir / MANIFEST_NAME).write_text(
+            json.dumps(completion, indent=1, sort_keys=True) + "\\n",
+            encoding="utf-8")
+        # The manifest is written last; the directory becomes visible only
+        # after every output and its hashes are complete.
+        os.replace(temp_dir, out_dir)
+    except Exception:
+        shutil.rmtree(temp_dir, ignore_errors=True)
+        raise
+
+
+def _validate_versioned_output(out_dir: Path, csv_rows: list) -> list[str]:
+    """Verify completion, exact output bytes, source manifest, and row references."""
+    problems = []
+    out_dir = Path(out_dir)
+    manifest_path = out_dir / MANIFEST_NAME
+    if not manifest_path.is_file():
+        return ["missing completion manifest (generation is incomplete)"]
+    try:
+        completion = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, json.JSONDecodeError):
+        return ["invalid completion manifest"]
+    if completion.get("complete") is not True:
+        problems.append("completion manifest is not marked complete")
+    if completion.get("artifact") != "p272_ohlcv_conflict_adjudication":
+        problems.append("wrong completion manifest artifact")
+    if completion.get("manifest_version") != 1:
+        problems.append("unsupported completion manifest version")
+    if completion.get("admitted_records") != 0 or completion.get("production_activation") is not False:
+        problems.append("completion manifest has unsafe admission/activation values")
+
+    expected_files = {
+        "csv": OUT_CSV.name,
+        "json": OUT_JSON.name,
+        "doc": DOC.name,
+    }
+    outputs = completion.get("outputs")
+    if not isinstance(outputs, dict):
+        return problems + ["completion manifest missing outputs map"]
+    for key, expected_name in expected_files.items():
+        entry = outputs.get(key)
+        if not isinstance(entry, dict) or entry.get("path") != expected_name:
+            problems.append(f"invalid {key} output manifest entry")
+            continue
+        path = out_dir / expected_name
+        if not path.is_file():
+            problems.append(f"missing versioned {key} output")
+            continue
+        if entry.get("bytes") != path.stat().st_size:
+            problems.append(f"{key} output byte-size mismatch")
+        if entry.get("sha256") != _sha256(path):
+            problems.append(f"{key} output SHA-256 mismatch")
+
+    json_path = out_dir / OUT_JSON.name
+    if not json_path.is_file():
+        return problems
+    try:
+        payload = json.loads(json_path.read_text(encoding="utf-8"))
+        summary = payload["summary"]
+        json_rows = payload["rows"]
+        source_manifest = summary["consumed_source_manifest"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return problems + ["invalid versioned summary JSON"]
+    if not isinstance(source_manifest, dict) or not isinstance(source_manifest.get("entries"), list):
+        return problems + ["invalid consumed-source manifest"]
+    manifest_entries = source_manifest["entries"]
+    manifest_map = {}
+    for entry in manifest_entries:
+        if not isinstance(entry, dict) or not entry.get("role") or not entry.get("path"):
+            problems.append("malformed consumed-source manifest entry")
+            continue
+        key = (entry["role"], entry["path"])
+        if key in manifest_map:
+            problems.append(f"duplicate consumed-source manifest entry: {key}")
+        manifest_map[key] = entry
+        if entry.get("status") == "PRESENT":
+            digest = entry.get("sha256")
+            if not isinstance(digest, str) or len(digest) != 64 or entry.get("bytes") is None:
+                problems.append(f"invalid PRESENT source manifest entry: {key}")
+        elif entry.get("status") == "MISSING":
+            if entry.get("sha256") is not None or entry.get("bytes") is not None:
+                problems.append(f"MISSING source entry must have null hash/bytes: {key}")
+        else:
+            problems.append(f"unsupported source manifest status: {key}")
+    recomputed = _manifest_payload(manifest_map)
+    if recomputed != source_manifest:
+        problems.append("consumed-source manifest digest/content mismatch")
+    if completion.get("source_manifest_sha256") != source_manifest.get("sha256"):
+        problems.append("completion manifest source digest mismatch")
+    if completion.get("run_id") != summary.get("generated_at"):
+        problems.append("completion manifest run id mismatch")
+    if len(json_rows) != len(csv_rows):
+        problems.append("CSV/JSON row count mismatch")
+    json_by_id = {row.get("gap_id"): row for row in json_rows if isinstance(row, dict)}
+    archive_root = Path(summary.get("archive_root", ""))
+    for row in csv_rows:
+        gap_id = row.get("gap_id", "")
+        json_row = json_by_id.get(gap_id)
+        if json_row is None:
+            problems.append(f"CSV row missing from JSON payload: {gap_id}")
+            continue
+        if row.get("source_manifest_sha256") != source_manifest.get("sha256"):
+            problems.append(f"row source manifest digest mismatch: {gap_id}")
+        try:
+            refs = json.loads(row.get("source_manifest_refs", ""))
+        except (TypeError, ValueError, json.JSONDecodeError):
+            problems.append(f"invalid row source refs: {gap_id}")
+            continue
+        if refs != json_row.get("source_manifest_refs"):
+            problems.append(f"CSV/JSON source refs mismatch: {gap_id}")
+        expected_refs = _expected_refs_from_manifest(
+            source_manifest, archive_root, row.get("trade_date", ""))
+        if refs != expected_refs:
+            problems.append(f"row source refs do not match manifest: {gap_id}")
+    return problems
 
 
 def cmd_run(args) -> int:
