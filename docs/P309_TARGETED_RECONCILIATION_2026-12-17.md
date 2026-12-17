@@ -71,3 +71,17 @@ publish atomically, and leave every source file unchanged.
 
 numeric candidate rows eligible for research staging: 5 · held: 1 (NMB 2016-07-04) · approvals: 0 · admissions: 0 · unchanged records:
 all others byte-identical.
+
+
+## P309 staging hardening update — 2026-12-17
+
+The research-only staging utility has been hardened after code review:
+
+- Git blob pins now use the canonical Git object header (including its NUL byte).
+- Disposition, P306/P307, P272/P301, P309 result JSON and five P213 daily source files are pinned before staging. The validator binds all six exact target keys to their source-row evidence, validates duplicate-contract details and NMB price-basis/turnover controls, and requires exactly five eligible rows while retaining the 2016-07-04 NMB low as held.
+- Output paths are checked lexically before resolution so symlink destinations are rejected.
+- Publication reserves the destination with exclusive directory creation; it does not rename over an existing empty directory. Files are written with exclusive creation and the manifest is published last as the completion marker.
+- Verification recomputes the expected outputs from pinned inputs rather than trusting the manifest. Rollback first verifies the exact staged output and removes only the files owned by that run.
+- Matching is by exact date/symbol/field keys, including safe handling if multiple fields for one symbol occur on a date.
+
+Regression tests cover apply/readback, replay, output tampering, pending-row exclusion, symlink rejection, preservation of an existing destination and Git blob hashing. These tests use isolated temporary fixtures and mock only the pinned-input acquisition boundary; they do not certify the external archive files. The current PR head's hosted CI result has not yet been returned, and the corrected staging utility has **not** been run against the external archive. No canonical admission or production activation is authorized.
