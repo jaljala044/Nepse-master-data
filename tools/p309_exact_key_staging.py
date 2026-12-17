@@ -610,23 +610,34 @@ def rollback(out_dir: Path):
         # original path is a different inode and is never touched.
         trash = target.with_name(
             f".{target.name}.rollback-{os.getpid()}-{os.urandom(8).hex()}")
+        # Re-check identity immediately before the capture so the window
+        # between verification and rename stays minimal.
+        _require(target.stat().st_ino == instance_ino,
+                 "refusing rollback: publication instance changed before capture")
         os.rename(target, trash)
         if trash.stat().st_ino != instance_ino:
-            # A different directory was captured; restore it untouched.
+            # A different directory was captured; restore it untouched. If the
+            # public name was refilled meanwhile, report the residue path so
+            # the stranded (still complete and verified-content) bundle is
+            # identifiable for recovery instead of silently lost.
             try:
                 os.rename(trash, target)
             except OSError:
-                pass
+                raise StagingError(
+                    "refusing rollback: publication instance changed; "
+                    f"captured bundle preserved at {trash}")
             raise StagingError("refusing rollback: publication instance changed")
         try:
             for item in manifest["files"]:
                 (trash / item["output"]).unlink()
             (trash / MANIFEST_NAME).unlink()
             trash.rmdir()
-        except OSError:
+        except OSError as exc:
             # Residue remains under the private .rollback name only; it cannot
-            # block a fresh publication at the original path.
-            raise
+            # block a fresh publication at the original path, and the path is
+            # reported so operators can identify it for recovery.
+            raise StagingError(
+                f"rollback interrupted; residue preserved at {trash}: {exc}")
         return {"ok": True, "removed": str(target),
                 "sources_verified_unmodified": len(manifest["files"])}
     except (OSError, ValueError, KeyError, TypeError) as exc:
