@@ -123,6 +123,13 @@ def build_extra_indexes(staging: Path) -> dict[str, dict]:
     return idx
 
 
+def transaction_sum_display(rows: dict) -> str:
+    """Do not serialize an absent capture as a numeric zero."""
+    if not rows:
+        return "NO_MATCHING_ROWS"
+    return str(sum(rows.values(), Decimal(0)))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--overlay", required=True)
@@ -373,9 +380,9 @@ def main() -> int:
         txn_diff_summary["chukul_hf_shared_ids"] += agree_pair
         if len(txn_diff_examples) < 10:
             txn_diff_examples.append({"symbol": sym, "date": date,
-                                      "kaggle_sum": str(sum(per.get("kaggle", {}).values() or [0])),
-                                      "chukul_sum": str(sum(per.get("chukul", {}).values() or [0])),
-                                      "hf_sum": str(sum(per.get("hf", {}).values() or [0])),
+                                      "kaggle_sum": transaction_sum_display(per.get("kaggle", {})),
+                                      "chukul_sum": transaction_sum_display(per.get("chukul", {})),
+                                      "hf_sum": transaction_sum_display(per.get("hf", {})),
                                       "kaggle_only_ids": kg_only})
 
     # ---------- rounding hypothesis test ----------
