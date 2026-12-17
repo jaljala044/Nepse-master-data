@@ -1,45 +1,33 @@
-name: P309 artifact regeneration
-# Rebuild the review bundle from pinned inputs before publishing it to this PR branch.
+name: P309 artifact verification
 on:
-  push:
+  pull_request:
     branches:
-      - p309/payload-integrity
+      - p308/consensus-correction-staging
     paths:
       - tools/p308_consensus_correction_staging.py
       - test_p308_consensus_correction_staging.py
+      - evidence/p308_field_corrections_2026-12-01.csv
+      - evidence/p308_field_corrections_2026-12-01.json
+      - evidence/p308_admission_requests_2026-12-01.csv
+      - evidence/p308_admission_requests_2026-12-01.json
 permissions:
-  contents: write
+  contents: read
 jobs:
-  regenerate-and-verify:
+  verify-artifacts:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out exact pushed commit
+      - name: Check out pull request revision
         uses: actions/checkout@v4
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Regenerate P308 artifacts from pinned source inputs
-        run: python tools/p308_consensus_correction_staging.py run
-      - name: Validate regenerated artifacts
-        run: python tools/p308_consensus_correction_staging.py validate
-      - name: Run P309 regression tests
+      - name: Verify committed artifacts and isolated regeneration
         run: python -m unittest test_p308_consensus_correction_staging -v
-      - name: Commit regenerated artifact bundle
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add evidence/p308_field_corrections_2026-12-01.csv evidence/p308_field_corrections_2026-12-01.json evidence/p308_admission_requests_2026-12-01.csv evidence/p308_admission_requests_2026-12-01.json
-          if git diff --cached --quiet; then
-            echo "Generated artifact bundle is already current."
-          else
-            git commit -m "P309: regenerate validated P308 artifact bundle"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi
-      - name: Upload regenerated artifacts
+      - name: Upload committed review artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: p309-regenerated-p308-artifacts
+          name: p309-verified-p308-artifacts
           if-no-files-found: error
           path: |
             evidence/p308_field_corrections_2026-12-01.csv
