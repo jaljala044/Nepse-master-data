@@ -1,4 +1,5 @@
 name: P309 artifact regeneration
+# Rebuild the review bundle from pinned inputs before publishing it to this PR branch.
 on:
   push:
     branches:
