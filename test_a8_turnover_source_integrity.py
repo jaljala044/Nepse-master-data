@@ -7,6 +7,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from tools import a8_turnover_advancement as advancement
+from tools import a8_turnover_final_packaging as packaging
 from tools import a8_turnover_successor_qualification as qualification
 
 
@@ -38,7 +39,7 @@ class Agent8AmountParsingTests(unittest.TestCase):
             "100")
 
     def test_rounding_package_requires_all_three_source_sums(self):
-        max_delta, disposition, note = advancement.rounding_result(
+        max_delta, disposition, note = packaging.rounding_result(
             {"kaggle": "100", "chukul": "100.2", "hf": "UNAVAILABLE"},
             "100.1",
         )
@@ -47,7 +48,7 @@ class Agent8AmountParsingTests(unittest.TestCase):
         self.assertIn("hf", note)
 
     def test_rounding_package_explains_only_complete_finite_sources(self):
-        max_delta, disposition, note = advancement.rounding_result(
+        max_delta, disposition, note = packaging.rounding_result(
             {"kaggle": "100", "chukul": "100.2", "hf": "100.1"},
             "100.1",
         )
@@ -56,13 +57,13 @@ class Agent8AmountParsingTests(unittest.TestCase):
         self.assertIn("All three", note)
 
     def test_rounding_package_rejects_large_delta_and_invalid_ledger(self):
-        _max_delta, disposition, _note = advancement.rounding_result(
+        _max_delta, disposition, _note = packaging.rounding_result(
             {"kaggle": "100", "chukul": "100", "hf": "100"},
             "102",
         )
         self.assertEqual(disposition, "ROUNDING_UNRESOLVED")
         with self.assertRaisesRegex(ValueError, "invalid_or_missing_amount"):
-            advancement.rounding_result(
+            packaging.rounding_result(
                 {"kaggle": "100", "chukul": "100", "hf": "100"},
                 "NaN",
             )
