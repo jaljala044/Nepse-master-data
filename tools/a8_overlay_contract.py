@@ -27,7 +27,11 @@ def load_verified_overlay(path: Path) -> tuple[list[dict], dict]:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise ValueError(f"overlay_completion_manifest_invalid:{exc}") from exc
-    if not isinstance(manifest, dict) or manifest.get("complete") is not True:
+    if not isinstance(manifest, dict):
+        raise ValueError("overlay_completion_manifest_invalid_shape")
+    if manifest.get("kind") != "a3_turnover_evidence_propagation_completion":
+        raise ValueError("overlay_completion_manifest_kind_invalid")
+    if manifest.get("complete") is not True:
         raise ValueError("overlay_completion_manifest_not_complete")
     if manifest.get("admitted_records") != 0:
         raise ValueError("overlay_manifest_admission_must_remain_zero")
