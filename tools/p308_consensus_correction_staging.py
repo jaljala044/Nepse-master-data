@@ -361,17 +361,10 @@ def run():
                     "reconciled_disposition", ""),
                 "admitted_records": 0})
 
-        # non-conflicted fields from control row (single-source research)
-        all_fields = ["open", "high", "low", "close", "volume",
-                      "turnover"]
-        for f in all_fields:
-            if f in proposed_fields:
-                continue
-            proposed_fields[f] = {
-                "proposed_value": (c_row or {}).get(f, ""),
-                "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
-                "ca_flag": ("RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
-                            if f in PRICE_FIELDS else "NOT_APPLICABLE")}
+        # Do not copy non-conflicted single-source control values into the
+        # correction payload. They remain available in their source evidence;
+        # this payload contains only the staged fields whose decisions are
+        # explicitly represented in the field-level adjudication rows.
 
         proposed_record = build_proposed_record(
             g, sym, date, p272r.get("security_id", ""),
@@ -506,26 +499,32 @@ def validate():
             payload_fields = payload.get("fields")
             if not isinstance(payload_fields, dict):
                 raise ValueError("payload fields must be an object")
+            request_rows = [row for row in frows
+                            if row["gap_id"] == r["gap_id"]]
+            staged_fields = {row["field"] for row in request_rows}
+            derived = {row["field"] for row in request_rows
+                       if row["status"].startswith("BLOCKED")}
             declared = set(filter(None, r["blocked_fields"].split("|")))
-            derived = {
-                row["field"] for row in frows
-                if row["gap_id"] == r["gap_id"]
-                and row["status"].startswith("BLOCKED")
-            }
             payload_blocked = {
                 field for field, item in payload_fields.items()
                 if isinstance(item, dict)
                 and str(item.get("status", "")).startswith("BLOCKED")
             }
+            if derived != staged_fields:
+                problems.append(f"unblocked staged field {r['gap_id']}")
             if declared != derived:
                 problems.append(f"blocked membership mismatch {r['gap_id']}")
+            if set(payload_fields) != staged_fields:
+                problems.append(f"payload field set mismatch {r['gap_id']}")
             if payload_blocked != derived:
                 problems.append(f"payload blocked status mismatch {r['gap_id']}")
-            for field in derived | payload_blocked:
+            for field in staged_fields | payload_blocked:
                 item = payload_fields.get(field)
                 if (not isinstance(item, dict)
+                        or "proposed_value" not in item
                         or item.get("proposed_value") is not None
-                        or not str(item.get("status", "")).startswith("BLOCKED")):
+                        or not str(item.get("status", "")).startswith("BLOCKED")
+                        or item.get("basis") != "BLOCKED_EVIDENCE_ONLY"):
                     problems.append(f"blocked value leakage {r['gap_id']}:{field}")
         except (KeyError, TypeError, ValueError, json.JSONDecodeError):
             problems.append(f"invalid payload {r['gap_id']}")
