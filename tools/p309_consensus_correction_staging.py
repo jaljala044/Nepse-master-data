@@ -269,7 +269,12 @@ def verify_field(row306, audit_row, ctrl_row, ident_row):
     return status, checks
 
 
-def run():
+def run(output_dir=None):
+    if output_dir is None:
+        raise ValueError("a new versioned output directory is required")
+    output_dir = Path(output_dir).resolve()
+    if output_dir.exists():
+        raise FileExistsError(output_dir)
     verify_input_pins()
     p306 = load_csv(P306_CSV)
     p307_audit = {r["gap_id"]: r for r in load_csv(P307_AUDIT)}
@@ -471,24 +476,25 @@ def run():
                "failed_checks", "p272_disposition",
                "p301_disposition", "p307_disposition",
                "admitted_records"]
-    with OUT_FIELD_CSV.open("w", newline="") as f:
+    output_dir.mkdir(parents=True, exist_ok=False)
+    with (output_dir / OUT_FIELD_CSV.name).open("x", newline="") as f:
         w = csv.DictWriter(f, fieldnames=ffields)
         w.writeheader()
         w.writerows(field_rows)
-    OUT_FIELD_JSON.write_text(json.dumps(
-        {"summary": summary, "rows": field_rows}, indent=1))
+    with (output_dir / OUT_FIELD_JSON.name).open("x") as f:
+        json.dump({"summary": summary, "rows": field_rows}, f, indent=1)
 
     rfields = list(req_rows[0].keys())
-    with OUT_REQ_CSV.open("w", newline="") as f:
+    with (output_dir / OUT_REQ_CSV.name).open("x", newline="") as f:
         w = csv.DictWriter(f, fieldnames=rfields)
         w.writeheader()
         w.writerows([{**r, "proposed_record": json.dumps(r["proposed_record"], sort_keys=True)} for r in req_rows])
-    OUT_REQ_JSON.write_text(json.dumps(
-        {"summary": {k: summary[k] for k in (
+    with (output_dir / OUT_REQ_JSON.name).open("x") as f:
+        json.dump({"summary": {k: summary[k] for k in (
             "artifact", "generated_at", "pinned_commits",
             "inputs_sha256", "coverage", "counts", "constraints",
             "admitted_records", "production_activation")},
-         "requests": req_rows}, indent=1))
+         "requests": req_rows}, f, indent=1)
     return summary
 
 
@@ -625,15 +631,16 @@ def validate_output_bindings(frows, rrows, field_doc, request_doc,
     return problems
 
 
-def validate():
+def validate(output_dir=None):
+    output_dir = Path(output_dir) if output_dir is not None else EV
     try:
         verify_input_pins()
-        frows = load_csv(OUT_FIELD_CSV)
-        rrows = load_csv(OUT_REQ_CSV)
+        frows = load_csv(output_dir / OUT_FIELD_CSV.name)
+        rrows = load_csv(output_dir / OUT_REQ_CSV.name)
         audit = {r["gap_id"] for r in load_csv(P307_AUDIT)
                  if r["audit_passed"] == "True"}
         problems = validate_output_bindings(
-            frows, rrows, load_json(OUT_FIELD_JSON), load_json(OUT_REQ_JSON),
+            frows, rrows, load_json(output_dir / OUT_FIELD_JSON.name), load_json(output_dir / OUT_REQ_JSON.name),
             load_csv(P306_CSV), load_csv(P272_CSV), audit)
         if len(frows) != 16 or len(rrows) != 14 or len(audit) != 14:
             problems.append("unexpected P309 denominator")
@@ -651,15 +658,15 @@ def validate():
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("run")
-    sub.add_parser("validate")
+    sub.add_parser("run").add_argument("--output-dir", required=True, type=Path)
+    sub.add_parser("validate").add_argument("--output-dir", type=Path)
     args = ap.parse_args()
     if args.cmd == "run":
-        s = run()
+        s = run(args.output_dir)
         print(json.dumps(s["counts"], indent=1))
         print(json.dumps(s["coverage"], indent=1))
     else:
-        sys.exit(validate())
+        sys.exit(validate(args.output_dir))
 
 
 if __name__ == "__main__":
