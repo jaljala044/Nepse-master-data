@@ -216,9 +216,9 @@ def verify_field(row306, audit_row, ctrl_row, ident_row, recon_row=None, ca_read
     failed = [k for k, v in checks.items() if not v]
     if not failed:
         status = "PROPOSED_PENDING_REVIEW"
-    elif not checks["proposed_matches_agreement"]:
-        # P306's proposed value contradicts its own consensus verdict
-        # (e.g. FLOORSHEET_SRIJAN rows carry the dissenting control value)
+    elif (not checks["proposed_matches_agreement"] and
+          set(failed).issubset({"proposed_matches_agreement",
+                               "independent_source_lineage_verified"})):
         status = "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS"
     else:
         status = "BLOCKED_INSUFFICIENT_EVIDENCE"
