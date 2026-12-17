@@ -44,3 +44,21 @@ The local full repository suite passed 617 tests and all Python files compiled. 
 The 31-date register reuses the [scanner control matrix](https://github.com/jaljala044/nepse-elite-ai-scanner-pro/blob/b9a21e4dac6b4a74b3a85de7708da1245e01cd87/data/evidence/floorsheet-recovery-2026-12-08/32_date_floorsheet_recovery_matrix.csv) (Git blob `2449705f9f0b046cddb0ec5c00242a7dca80f551`) and the [prior #149 comparison](https://github.com/jaljala044/Nepse-master-data/blob/cd361eda7a66bcda9fbf7b9b219b67ecbd68d772/evidence/p126_gross_contract_gap_2026-12-17.csv). The executor can read staged workspace evidence and lacks the owner's external disk mount. Any private physical Merolagani archives remain unverified here.
 
 Production remains HOLD. AI and BUY remain disabled. Admitted records remain zero.
+
+
+## Separate daily-OHLCV leads for the four missing tape dates
+
+A read-only search of the accessible ChatGPT Library found `ShareSansar_daily_file_audit.csv`. Its exact raw bytes were materialized and SHA-256 verified as:
+
+`20a4c50aaa72c55e3b37f382a53db630c3bff4e0c9c4acf1202f419b2f7d22a3`
+
+That audit contains daily OHLCV file entries for all four dates whose full floorsheet tapes remain missing:
+
+| Date | Reported daily rows | Date mismatches | Duplicate symbol rows | Invalid value rows |
+|---|---:|---:|---:|---:|
+| 2019-09-12 | 168 | 0 | 0 | 0 |
+| 2020-07-26 | 190 | 0 | 0 | 0 |
+| 2020-08-26 | 186 | 0 | 0 | 0 |
+| 2020-08-30 | 186 | 0 | 0 | 0 |
+
+The companion ledger `evidence/p126_daily_ohlcv_leads_2026-12-17.csv` records the exact source-relative paths, audit line numbers, audit-reported source-file hashes and payload hashes. The underlying daily CSV files were not present in the accessible Library and their reported hashes have **not** been independently reverified. Their presence in a daily OHLCV audit does not supply transaction-level contract rows, broker identities, full-session floorsheet totals or source-use rights. Therefore these four entries are **OHLCV leads only** and do not close any of the four missing floorsheet tapes or qualify the 31-date floorsheet gap. No records are admitted.
