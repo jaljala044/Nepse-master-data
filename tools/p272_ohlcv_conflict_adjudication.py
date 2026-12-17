@@ -412,6 +412,20 @@ def _expected_refs_from_manifest(source_manifest, archive_root: Path,
     return _row_source_refs(source_manifest, archive_root, trade_date)
 
 
+def _safe_output_dir(output_dir: Path, archive_root: Path) -> Path:
+    """Require a fresh output directory outside both source repositories."""
+    out_dir = Path(output_dir).expanduser().resolve()
+    protected_roots = [ROOT.resolve(), Path(archive_root).expanduser().resolve()]
+    for protected_root in protected_roots:
+        if out_dir == protected_root or protected_root in out_dir.parents:
+            raise ValueError(
+                f"versioned output must be outside source/archive roots: {protected_root}"
+            )
+    if out_dir.exists():
+        raise FileExistsError("versioned output directory already exists")
+    return out_dir
+
+
 def _publish_versioned_output(out_dir: Path, fields_out: list, rows: list,
                               summary: dict, doc_lines: list) -> None:
     """Publish a complete versioned run with one atomic directory rename."""
@@ -696,15 +710,7 @@ def _run(args, manifest) -> int:
                   "ca_readiness", "p269_disposition", "admitted_records"]
     # The final directory is published only after all outputs and the
     # completion manifest have been written to a temporary sibling directory.
-    out_dir = Path(args.output_dir).expanduser().resolve()
-    protected_roots = [ROOT.resolve(), archive_root.expanduser().resolve()]
-    for protected_root in protected_roots:
-        if out_dir == protected_root or protected_root in out_dir.parents:
-            raise ValueError(
-                f"versioned output must be outside source/archive roots: {protected_root}"
-            )
-    if out_dir.exists():
-        raise FileExistsError("versioned output directory already exists")
+    out_dir = _safe_output_dir(args.output_dir, archive_root)
 
     # high-priority clusters for later evidence recovery
     by_class = Counter(r["conflict_class"] for r in rows)
