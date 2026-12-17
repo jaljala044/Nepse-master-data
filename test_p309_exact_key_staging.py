@@ -130,6 +130,72 @@ class TestP309ExactKeyStaging(unittest.TestCase):
         expected = hashlib.sha1(b"blob 6\0hello\n").hexdigest()
         self.assertEqual(st.git_blob_sha1(path), expected)
 
+    def test_failed_destination_write_leaves_no_partial_files(self):
+        import os
+        real_fsync = os.fsync
+        calls = {"n": 0}
+
+        def flaky(fd):
+            calls["n"] += 1
+            # temp csv(1), temp manifest(2), destination csv(3) -> fail here
+            if calls["n"] == 3:
+                raise OSError("simulated disk failure")
+            return real_fsync(fd)
+
+        with patch("os.fsync", flaky):
+            with self.assertRaises(OSError):
+                st.apply_corrections(self.out, self.rows)
+        self.assertFalse(self.out.exists(),
+                         f"partial staging left behind: {list(self.out.glob('*')) if self.out.exists() else ''}")
+
+    def test_failed_manifest_write_leaves_no_partial_files(self):
+        import os
+        real_fsync = os.fsync
+        calls = {"n": 0}
+
+        def flaky(fd):
+            calls["n"] += 1
+            # temp csv(1), temp manifest(2), dest csv(3), dest manifest(4)
+            if calls["n"] == 4:
+                raise OSError("simulated disk failure")
+            return real_fsync(fd)
+
+        with patch("os.fsync", flaky):
+            with self.assertRaises(OSError):
+                st.apply_corrections(self.out, self.rows)
+        self.assertFalse(self.out.exists())
+
+    def test_concurrent_mkdir_loser_adopts_verified_output(self):
+        first = st.apply_corrections(self.out, self.rows)
+        real_exists = Path.exists
+
+        def fake_exists(path):
+            if Path(path) == self.out:
+                return False
+            return real_exists(path)
+
+        # Simulate the exists->mkdir race: dir exists but check saw absent.
+        with patch.object(Path, "exists", fake_exists):
+            second = st.apply_corrections(self.out, self.rows)
+        self.assertEqual(second["files"][0]["output_sha256"],
+                         first["files"][0]["output_sha256"])
+        self.assertTrue(st.verify(self.out)["ok"])
+
+    def test_concurrent_mkdir_loser_fails_closed_on_invalid_dir(self):
+        self.out.mkdir()
+        (self.out / "foreign-file").write_text("x", encoding="utf-8")
+        real_exists = Path.exists
+
+        def fake_exists(path):
+            if Path(path) == self.out:
+                return False
+            return real_exists(path)
+
+        with patch.object(Path, "exists", fake_exists):
+            with self.assertRaises(st.StagingError):
+                st.apply_corrections(self.out, self.rows)
+        self.assertTrue((self.out / "foreign-file").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

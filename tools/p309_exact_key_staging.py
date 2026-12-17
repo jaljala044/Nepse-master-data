@@ -50,7 +50,7 @@ P213_BLOB_PINS = {
     "2015-08-06": "7c441f0f6499b05f9ebe4085708234a21be43e67",
     "2015-11-29": "dd8beb544fd6a3cca9175b303f12182c7c6bf4e6",
     "2016-06-09": "481e6abb25a05cdf8877000e3eeed4b02af5c752",
-    "2016-07-04": "ea398449319b6b768b4b6d16d585b951a72ef68",
+    "2016-07-04": "ea398449319b6b768b4b6d16d585b951a72ef68b",
     "2016-07-25": "32db532c711e4980b65b8cdbe2530752d86d9e9c",
 }
 EXPECTED_KEYS = {
@@ -145,10 +145,12 @@ def validate_disposition_evidence(rows, p306_rows, p307_audit_rows,
     _require({k: EXPECTED_KEYS[k] for k in keys if k in EXPECTED_KEYS}
              == EXPECTED_KEYS, "disposition does not cover the exact six-key set")
     _require(len(rows) == 16, "unexpected disposition row count")
-    p306 = {r["gap_id"]: r for r in p306_rows}
+    # P306 rows are per-field: the same gap_id legitimately repeats across
+    # fields (e.g. NLG low + volume), so key by (gap_id, field).
+    p306 = {(r["gap_id"], r["field"]): r for r in p306_rows}
     p307a = {r["gap_id"]: r for r in p307_audit_rows}
     p307l = {r["gap_id"]: r for r in p307_ledger_rows}
-    _require(len(p306) == len(p306_rows), "duplicate P306 gap IDs")
+    _require(len(p306) == len(p306_rows), "duplicate P306 gap_id+field keys")
     _require(len(p307a) == len(p307_audit_rows), "duplicate P307 audit gap IDs")
     _require(len(p307l) == len(p307_ledger_rows), "duplicate P307 ledger gap IDs")
 
@@ -158,7 +160,8 @@ def validate_disposition_evidence(rows, p306_rows, p307_audit_rows,
             continue
         gap_id = EXPECTED_KEYS[key]
         _require(row["gap_id"] == gap_id, f"gap ID mismatch for {key}")
-        a, b, ledger = p306.get(gap_id), p307a.get(gap_id), p307l.get(gap_id)
+        a, b, ledger = (p306.get((gap_id, row["field"])),
+                        p307a.get(gap_id), p307l.get(gap_id))
         _require(a is not None and b is not None and ledger is not None,
                  f"missing P306/P307 evidence for {gap_id}")
         _require((a["trade_date"], a["symbol"], a["field"]) == key,
@@ -232,14 +235,21 @@ def _safe_out_dir(out_dir: Path) -> Path:
     root = staging_root.resolve()
     # Inspect the lexical path before resolve(), which would hide symlinks.
     candidate = Path(os.path.abspath(out_dir.expanduser()))
-    _require(candidate != root and root in candidate.parents,
-             "output must be a child of data/staging")
-    current = root
-    for part in candidate.relative_to(root).parts:
+    try:
+        rel = candidate.relative_to(staging_root)
+    except ValueError:
+        raise StagingError("output must be a child of data/staging")
+    _require(len(rel.parts) > 0, "output must be a child of data/staging")
+    current = staging_root
+    for part in rel.parts:
         current = current / part
         _require(not current.is_symlink(), "symlink in output path is forbidden")
-    recon = RECON_DIR.resolve()
+    # The resolved destination must also stay inside the resolved staging
+    # root (guards `..` and symlinked ancestors such as /var -> /private/var).
     resolved_candidate = candidate.resolve(strict=False)
+    _require(resolved_candidate != root and root in resolved_candidate.parents,
+             "output must resolve inside data/staging")
+    recon = RECON_DIR.resolve()
     _require(resolved_candidate != recon and recon not in resolved_candidate.parents
              and resolved_candidate not in recon.parents,
              "output may not alias or contain reconstructed source data")
@@ -414,28 +424,39 @@ def apply_corrections(out_dir: Path, rows):
                 stream.flush()
                 os.fsync(stream.fileno())
         manifest_path = temp_dir / MANIFEST_NAME
-        with manifest_path.open("x", encoding="utf-8", newline="\\n") as stream:
-            stream.write(json.dumps(manifest, sort_keys=True, indent=1) + "\\n")
+        with manifest_path.open("x", encoding="utf-8", newline="") as stream:
+            stream.write(json.dumps(manifest, sort_keys=True, indent=1) + "\n")
             stream.flush()
             os.fsync(stream.fileno())
 
         # mkdir cannot replace an existing (even empty) directory.
-        target.mkdir()
-        reserved = True
+        try:
+            target.mkdir()
+            reserved = True
+        except FileExistsError:
+            # A concurrent publisher reserved the name first. Adopt its output
+            # only when it verifies completely; otherwise fail closed.
+            existing = verify(target)
+            _require(existing["ok"],
+                     "concurrent staging publication failed verification")
+            return json.loads(
+                (target / MANIFEST_NAME).read_text(encoding="utf-8"))
         for name in outputs:
             destination = target / name
             with destination.open("xb") as stream:
+                # Track the destination the moment it exists so a failed or
+                # interrupted write still cleans up the partial file.
+                created.append(destination)
                 stream.write((temp_dir / name).read_bytes())
                 stream.flush()
                 os.fsync(stream.fileno())
-            created.append(destination)
         # The manifest is the final commit marker; readers reject partial output.
         destination = target / MANIFEST_NAME
         with destination.open("xb") as stream:
+            created.append(destination)
             stream.write(manifest_path.read_bytes())
             stream.flush()
             os.fsync(stream.fileno())
-        created.append(destination)
         try:
             fd = os.open(target.parent, os.O_RDONLY)
             try:
