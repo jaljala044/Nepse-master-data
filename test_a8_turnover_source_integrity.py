@@ -3,9 +3,11 @@ import csv
 import gzip
 import tempfile
 import unittest
+from decimal import Decimal
 from pathlib import Path
 
 from tools import a8_turnover_advancement as advancement
+from tools import a8_turnover_final_packaging as packaging
 from tools import a8_turnover_successor_qualification as qualification
 
 
@@ -35,6 +37,49 @@ class Agent8AmountParsingTests(unittest.TestCase):
         self.assertEqual(
             advancement.transaction_sum_display({"tx-1": advancement.required_dec("100", "test")}),
             "100")
+
+    def test_rounding_package_requires_all_three_source_sums(self):
+        max_delta, disposition, note = packaging.rounding_result(
+            {"kaggle": "100", "chukul": "100.2", "hf": "UNAVAILABLE"},
+            "100.1",
+        )
+        self.assertIsNone(max_delta)
+        self.assertEqual(disposition, "ROUNDING_UNRESOLVED")
+        self.assertIn("hf", note)
+
+    def test_rounding_package_explains_only_complete_finite_sources(self):
+        max_delta, disposition, note = packaging.rounding_result(
+            {"kaggle": "100", "chukul": "100.2", "hf": "100.1"},
+            "100.1",
+        )
+        self.assertEqual(max_delta, Decimal("0.1"))
+        self.assertEqual(disposition, "ROUNDING_EXPLAINED")
+        self.assertIn("All three", note)
+
+    def test_rounding_package_rejects_large_delta_and_invalid_ledger(self):
+        _max_delta, disposition, _note = packaging.rounding_result(
+            {"kaggle": "100", "chukul": "100", "hf": "100"},
+            "102",
+        )
+        self.assertEqual(disposition, "ROUNDING_UNRESOLVED")
+        with self.assertRaisesRegex(ValueError, "invalid_or_missing_amount"):
+            packaging.rounding_result(
+                {"kaggle": "100", "chukul": "100", "hf": "100"},
+                "NaN",
+            )
+
+    def test_aphl_resolution_pass_requires_exact_official_match_and_exclusion(self):
+        verdict, note = packaging.aphl_resolution("14950505.70", "14950505.7", False)
+        self.assertEqual(verdict, "PASS_LEDGER_CORROBORATED")
+        self.assertIn("exactly matches", note)
+        verdict, _note = packaging.aphl_resolution("14950505.70", "14950505.7", True)
+        self.assertEqual(verdict, "HOLD_OFFICIAL_MISMATCH")
+
+    def test_aphl_resolution_holds_missing_or_mismatched_official_sum(self):
+        verdict, _note = packaging.aphl_resolution(None, "14950505.7", False)
+        self.assertEqual(verdict, "HOLD_OFFICIAL_SUM_UNAVAILABLE")
+        verdict, _note = packaging.aphl_resolution("14950505.71", "14950505.7", False)
+        self.assertEqual(verdict, "HOLD_OFFICIAL_MISMATCH")
 
     def test_advancement_csv_sum_rejects_invalid_amount_instead_of_partial_sum(self):
         with tempfile.TemporaryDirectory() as tmp:
