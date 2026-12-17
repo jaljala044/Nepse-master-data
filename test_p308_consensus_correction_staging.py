@@ -94,16 +94,23 @@ class TestVerifyField(unittest.TestCase):
 
 
 
-    def test_production_payload_builder_nulls_blocked_value(self):
+    def test_production_payload_builder_nulls_blocked_value_and_hashes_record(self):
         item = m.build_proposed_field(
             {"proposed_consensus_value": "620"},
             "BLOCKED_INSUFFICIENT_EVIDENCE",
             "NOT_APPLICABLE",
         )
-        self.assertIsNone(item["proposed_value"])
-        self.assertEqual(item["status"], "BLOCKED_INSUFFICIENT_EVIDENCE")
-        self.assertEqual(item["basis"], "BLOCKED_EVIDENCE_ONLY")
-        self.assertEqual(item["ca_flag"], "NOT_APPLICABLE")
+        payload = m.build_proposed_record(
+            "G", "TEST", "2016-01-01", "123", {"volume": item}, True)
+        digest = m.sha256_obj(payload)
+        self.assertIsNone(payload["fields"]["volume"]["proposed_value"])
+        self.assertEqual(payload["fields"]["volume"]["status"],
+                         "BLOCKED_INSUFFICIENT_EVIDENCE")
+        self.assertEqual(payload["fields"]["volume"]["basis"],
+                         "BLOCKED_EVIDENCE_ONLY")
+        self.assertEqual(payload["fields"]["volume"]["ca_flag"],
+                         "NOT_APPLICABLE")
+        self.assertEqual(digest, m.sha256_obj(json.loads(json.dumps(payload))))
 
     def test_validate_rejects_blocked_payload_leak_even_with_valid_hash(self):
         import tempfile
@@ -111,16 +118,17 @@ class TestVerifyField(unittest.TestCase):
         from io import StringIO
         from unittest.mock import patch
 
-        payload = {
-            "gap_id": "G",
-            "fields": {
-                "volume": {
-                    "proposed_value": "620",
-                    "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
-                    "basis": "BLOCKED_EVIDENCE_ONLY",
-                }
-            },
-        }
+        item = m.build_proposed_field(
+            {"proposed_consensus_value": "620"},
+            "BLOCKED_INSUFFICIENT_EVIDENCE",
+            "NOT_APPLICABLE",
+        )
+        payload = m.build_proposed_record(
+            "G", "TEST", "2016-01-01", "123", {"volume": item}, True)
+        # Simulate an attacker or faulty serializer restoring a value after
+        # the production transformation, then recompute the hash so that
+        # hash validation alone cannot catch the unsafe payload.
+        payload["fields"]["volume"]["proposed_value"] = "620"
         request = {
             "gap_id": "G",
             "blocked_fields": "",
@@ -214,9 +222,11 @@ class TestArtifacts(unittest.TestCase):
         blocked_reqs = [r for r in self.rrows if r["blocked_fields"]]
         self.assertEqual(len(blocked_reqs), 14)
         for r in blocked_reqs:
-            self.assertTrue(all(
-                f in m.FIELD_STATUSES or True for f in
-                r["blocked_fields"].split("|")))
+            row_fields = {f["field"] for f in self.frows
+                          if f["gap_id"] == r["gap_id"]
+                          and f["status"].startswith("BLOCKED")}
+            self.assertEqual(set(filter(None, r["blocked_fields"].split("|"))),
+                             row_fields)
         # every blocked field row maps to a request's blocked_fields
         fmap = {(r["gap_id"], r["field"]) for r in self.frows
                 if r["status"].startswith("BLOCKED")}
