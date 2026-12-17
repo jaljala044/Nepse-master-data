@@ -145,7 +145,7 @@ class TestVersionedOutputValidation(unittest.TestCase):
             writer.writeheader()
             writer.writerow(row)
         (out_dir / m.OUT_JSON.name).write_text(
-            json.dumps(payload, indent=1, sort_keys=True) + "\\n",
+            json.dumps(payload, indent=1, sort_keys=True) + "\n",
             encoding="utf-8")
         (out_dir / m.DOC.name).write_text("test report", encoding="utf-8")
         outputs = {}
@@ -164,7 +164,7 @@ class TestVersionedOutputValidation(unittest.TestCase):
             "source_manifest_sha256": source_manifest["sha256"],
             "outputs": outputs, "admitted_records": 0,
             "production_activation": False,
-        }, indent=1, sort_keys=True) + "\\n", encoding="utf-8")
+        }, indent=1, sort_keys=True) + "\n", encoding="utf-8")
         return out_dir, [row], fieldnames
 
     def test_rejects_csv_with_missing_output_column(self):
