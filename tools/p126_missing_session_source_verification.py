@@ -249,18 +249,55 @@ def inspect_json_floorsheet(path: Path, date: str):
 
 
 def resolve_candidates(rel: str, staging_roots):
-    """Return list of (root_label, Path) that may hold the artifact."""
+    """Return only regular files confined to the expected staging path.
+
+    Reject symlinks in every path component (including parent directories):
+    lexical path checks alone allow a bydate file or directory symlink to
+    redirect inspection outside the authorized staging tree.
+    """
     out = []
+    if not isinstance(rel, str) or not rel.startswith(LEDGER_PREFIX):
+        return out
+    relative = Path(rel[len(LEDGER_PREFIX):])
+    if (relative.is_absolute() or not relative.parts
+            or any(part in ("", ".", "..") for part in relative.parts)):
+        return out
+
     for root in staging_roots:
         root = Path(root)
         # root may be the repo clone (contains data/staging) or staging dir
         for base in (root / LEDGER_PREFIX.rstrip("/"),
                      root if root.name == "staging" else None):
-            if base is None:
+            if base is None or not base.is_dir():
                 continue
-            cand = base / rel[len(LEDGER_PREFIX):]
-            if cand.is_file():
-                out.append((str(root), cand))
+            cand = base / relative
+            # Do not follow a file symlink or a symlinked directory anywhere
+            # below the explicitly authorized staging root.
+            current = base
+            symlinked = False
+            for part in relative.parts:
+                current = current / part
+                if current.is_symlink():
+                    symlinked = True
+                    break
+            if symlinked or not cand.is_file():
+                continue
+            try:
+                resolved_base = base.resolve(strict=True)
+                resolved_cand = cand.resolve(strict=True)
+                resolved_cand.relative_to(resolved_base)
+            except (OSError, RuntimeError, ValueError):
+                continue
+            # Chukul's bydate convention is identity-bearing: require the
+            # resolved file to remain in the expected bydate directory and
+            # retain the date filename. The date itself is checked against
+            # the ledger in inspect_json_floorsheet().
+            if (relative.parts[:2] == ("chukul_floorsheet", "bydate")
+                    and (resolved_cand.parent !=
+                         (resolved_base / "chukul_floorsheet" / "bydate")
+                         or resolved_cand.name != relative.name)):
+                continue
+            out.append((str(root), cand))
     return out
 
 
