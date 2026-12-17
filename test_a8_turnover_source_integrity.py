@@ -1,5 +1,6 @@
 """Regression tests for Agent-8 turnover source parsing integrity."""
 import csv
+import gzip
 import tempfile
 import unittest
 from pathlib import Path
@@ -60,6 +61,18 @@ class Agent8AmountParsingTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "invalid_or_missing_amount"):
                 qualification.floorsheet_sum_for(
                     staging, "kaggle", "AAA", "2024-01-02")
+
+    def test_successor_hf_sum_rejects_missing_amount(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            staging = Path(tmp)
+            path = staging / "hf_floorsheet"
+            path.mkdir(parents=True)
+            source = path / "2024-01-02.csv.gz"
+            with gzip.open(source, "wt", encoding="utf-8", newline="") as stream:
+                stream.write("stock_symbol,amount\\nAAA,100\\nAAA,\\n")
+            with self.assertRaisesRegex(ValueError, "invalid_or_missing_amount"):
+                qualification.floorsheet_sum_for(
+                    staging, "hf", "AAA", "2024-01-02")
 
     def test_successor_chukul_sum_rejects_nonfinite_amount(self):
         with tempfile.TemporaryDirectory() as tmp:
