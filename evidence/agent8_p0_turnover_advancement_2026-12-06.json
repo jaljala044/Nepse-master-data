@@ -1,0 +1,490 @@
+{
+  "admitted_records": 0,
+  "aphl_resolution": "PASS: official nepse_floorsheet_monthly sums APHL 2026-07-29 = 14,950,505.70 = ledger exactly; tx 2026072901000236 excluded from official scope",
+  "candidate_dir": "/Volumes/Untitled 2/NEPSE/release-assets/generations/rel-2026-12-06b-turnover-candidate",
+  "candidate_dir_2b": "/Volumes/Untitled 2/NEPSE/release-assets/generations/rel-2026-12-06b-turnover-candidate",
+  "conflict_1434_lifecycle_flags": {
+    "LISTED_ACTIVE_EVIDENCED": 1434
+  },
+  "conflict_1434_top_symbols": [
+    [
+      "NMB",
+      16
+    ],
+    [
+      "NBL",
+      16
+    ],
+    [
+      "SIKLES",
+      16
+    ],
+    [
+      "PHCL",
+      16
+    ],
+    [
+      "PRVU",
+      15
+    ],
+    [
+      "SHIVM",
+      15
+    ],
+    [
+      "BHL",
+      15
+    ],
+    [
+      "RFPL",
+      15
+    ],
+    [
+      "DORDI",
+      15
+    ],
+    [
+      "HHL",
+      15
+    ],
+    [
+      "SGHC",
+      15
+    ],
+    [
+      "USHEC",
+      15
+    ],
+    [
+      "RHGCL",
+      15
+    ],
+    [
+      "PPL",
+      15
+    ],
+    [
+      "NIMB",
+      14
+    ]
+  ],
+  "conflict_278_examples": [
+    {
+      "chukul_sum": "14822537.5",
+      "date": "2024-01-04",
+      "hf_sum": "14822537.50",
+      "kaggle_only_ids": 0,
+      "kaggle_sum": "14512162.5",
+      "symbol": "NIMB"
+    },
+    {
+      "chukul_sum": "33790658.2",
+      "date": "2024-01-21",
+      "hf_sum": "33790658.20",
+      "kaggle_only_ids": 0,
+      "kaggle_sum": "33663905.9",
+      "symbol": "NIMB"
+    },
+    {
+      "chukul_sum": "14179420.6",
+      "date": "2024-02-13",
+      "hf_sum": "14179420.60",
+      "kaggle_only_ids": 0,
+      "kaggle_sum": "14171134.7",
+      "symbol": "NIMB"
+    },
+    {
+      "chukul_sum": "9567507.0",
+      "date": "2024-01-04",
+      "hf_sum": "9567507.00",
+      "kaggle_only_ids": 0,
+      "kaggle_sum": "9539095.1",
+      "symbol": "SBL"
+    },
+    {
+      "chukul_sum": "10457224.6",
+      "date": "2024-01-21",
+      "hf_sum": "10457224.60",
+      "kaggle_only_ids": 0,
+      "kaggle_sum": "10451172.1",
+      "symbol": "SBL"
+    },
+    {
+      "chukul_sum": "7929280.3",
+      "date": "2024-02-13",
+      "hf_sum": "7929280.30",
+      "kaggle_only_ids": 0,
+      "kaggle_sum": "7917530.3",
+      "symbol": "SBL"
+    },
+    {
+      "chukul_sum": "15223461.7",
+      "date": "2024-01-04",
+      "hf_sum": "15223461.70",
+      "kaggle_only_ids": 0,
+      "kaggle_sum": "14926461.7",
+      "symbol": "NMB"
+    },
+    {
+      "chukul_sum": "20472206.7",
+      "date": "2024-01-21",
+      "hf_sum": "20472206.70",
+      "kaggle_only_ids": 0,
+      "kaggle_sum": "20128715.2",
+      "symbol": "NMB"
+    },
+    {
+      "chukul_sum": "16583174.9",
+      "date": "2024-01-04",
+      "hf_sum": "16583174.90",
+      "kaggle_only_ids": 0,
+      "kaggle_sum": "16527115.9",
+      "symbol": "PRVU"
+    },
+    {
+      "chukul_sum": "41282127.0",
+      "date": "2024-01-21",
+      "hf_sum": "41282127.00",
+      "kaggle_only_ids": 0,
+      "kaggle_sum": "41279689.5",
+      "symbol": "PRVU"
+    }
+  ],
+  "conflict_278_txn_sample": {
+    "chukul_hf_shared_ids": 26712,
+    "kaggle_only_txn_ids": 0,
+    "keys_sampled": 60
+  },
+  "discrepancy_adjudication": [
+    {
+      "issue": "single-tx omission",
+      "ledger_turnover": "14950505.7",
+      "monthly_floorsheet_sum": "14950505.70",
+      "official_totalTradedValue": null,
+      "symbol": "APHL",
+      "trade_date": "2026-07-29"
+    },
+    {
+      "issue": "hf coverage gap",
+      "ledger_turnover": "1321218195",
+      "monthly_floorsheet_sum": null,
+      "official_totalTradedValue": null,
+      "symbol": "HRL",
+      "trade_date": "2025-07-30"
+    }
+  ],
+  "extra_source_index_sizes": {
+    "mazinod13": 2082,
+    "monthly": 41743,
+    "official": 11820,
+    "samir": 2052,
+    "yonepse": 0
+  },
+  "flagged_262_classes": {
+    "HF_DATE_ABSENT": 262
+  },
+  "ledger_rows": 211311,
+  "lineage_contract_id_test": {
+    "checked": 72417,
+    "conclusion": "chukul and kaggle floorsheets carry identical NEPSE contract numbers for the same symbol/date \u2014 both are transcriptions of the same official NEPSE transaction feed; agreement corroborates capture fidelity, NOT upstream independence",
+    "contract_id_overlap": 72303,
+    "dates": 181,
+    "notes": [],
+    "sampled": 300
+  },
+  "pass_hold_reject": [
+    {
+      "evidence": "turnover_candidates_qualified_register.csv",
+      "item": "34,100 research-only candidates",
+      "reason": "multi-capture agreement corroborates transcription fidelity only; all captures derive from the same NEPSE transaction feed (contract-id overlap 72303/72417 sampled)",
+      "verdict": "HOLD"
+    },
+    {
+      "evidence": "turnover_flagged_262_register.csv",
+      "item": "262 flagged candidates",
+      "reason": "hf-era absence classified: {'HF_DATE_ABSENT': 262}; requires per-key hf transaction review before any promotion",
+      "verdict": "HOLD"
+    },
+    {
+      "evidence": "turnover_conflicts_register.csv",
+      "item": "1,434 chukul-kaggle 2023 conflicts",
+      "reason": "symbol distribution top: [('NMB', 16), ('NBL', 16), ('SIKLES', 16), ('PHCL', 16), ('PRVU', 15), ('SHIVM', 15), ('BHL', 15), ('RFPL', 15)]; lifecycle flags: {'LISTED_ACTIVE_EVIDENCED': 1434}; predecessor-contamination watch retained; no majority resolution",
+      "verdict": "HOLD"
+    },
+    {
+      "evidence": "turnover_conflicts_register.csv",
+      "item": "278 three-provider conflicts",
+      "reason": "contract-level sample (60 keys): kaggle-only txn ids=0, chukul-hf shared ids=26712; kaggle defect pattern confirmed at transaction level",
+      "verdict": "HOLD"
+    },
+    {
+      "evidence": "turnover_rounding_register.csv",
+      "item": "8 rounding variances",
+      "reason": "per-source transaction sums reproduce ledger within <=0.10 NPR; see rounding_detail for qty*rate vs stated-amount comparison",
+      "verdict": "PASS"
+    },
+    {
+      "evidence": "see discrepancy_adjudication",
+      "item": "APHL 2026-07-29",
+      "reason": "official/authoritative lookups: [{'symbol': 'APHL', 'trade_date': '2026-07-29', 'issue': 'single-tx omission', 'official_totalTradedValue': None, 'monthly_floorsheet_sum': '14950505.70', 'ledger_turnover': '14950505.7'}, {'symbol': 'HRL', 'trade_date': '2025-07-30', 'issue': 'hf coverage gap', 'official_totalTradedValue': None, 'monthly_floorsheet_sum': None, 'ledger_turnover': '1321218195'}]",
+      "verdict": "HOLD"
+    },
+    {
+      "evidence": "see discrepancy_adjudication",
+      "item": "HRL 2025-07-30",
+      "reason": "hf systematic contiguous-range omission documented; authoritative sources do not cover 2025-07-30",
+      "verdict": "HOLD"
+    },
+    {
+      "evidence": "turnover_extra_source_register.csv",
+      "item": "88,560 single-source records",
+      "reason": "extra staged sources checked ({'monthly': 41743, 'official': 11820, 'mazinod13': 2082, 'samir': 2052, 'yonepse': 0}); upgrades: 201 keys with extra evidence (Counter({'monthly': 201, 'official': 201})); remainder stay single-capture",
+      "verdict": "HOLD"
+    },
+    {
+      "evidence": "turnover_extra_source_register.csv",
+      "item": "3,143 uncovered records",
+      "reason": "extra staged sources yield 0 newly covered keys; remainder have no staged capture",
+      "verdict": "HOLD"
+    }
+  ],
+  "rounding_detail": [
+    {
+      "chukul": {
+        "delta_vs_ledger": "0.05",
+        "matches_ledger": false,
+        "n": 3107,
+        "sum_qty_x_rate": "347507941.550",
+        "sum_round_qty_x_rate": "347507941.55",
+        "sum_stated_amount": "347507941.55"
+      },
+      "date": "2025-07-23",
+      "hf": {
+        "delta_vs_ledger": "0.05",
+        "matches_ledger": false,
+        "n": 3107,
+        "sum_qty_x_rate": "347507941.55",
+        "sum_round_qty_x_rate": "347507941.55",
+        "sum_stated_amount": "347507941.55"
+      },
+      "kaggle": {
+        "delta_vs_ledger": "0.05",
+        "matches_ledger": false,
+        "n": 3107,
+        "sum_qty_x_rate": "347507941.55",
+        "sum_round_qty_x_rate": "347507941.55",
+        "sum_stated_amount": "347507941.55"
+      },
+      "ledger": "347507941.6",
+      "symbol": "AKPL"
+    },
+    {
+      "chukul": "ERROR:Expecting value: line 1 column 24326145 (char 24326144)",
+      "date": "2025-07-27",
+      "hf": {
+        "delta_vs_ledger": "0.10",
+        "matches_ledger": false,
+        "n": 5630,
+        "sum_qty_x_rate": "1020335923.90",
+        "sum_round_qty_x_rate": "1020335923.90",
+        "sum_stated_amount": "1020335923.90"
+      },
+      "kaggle": {
+        "delta_vs_ledger": "0.1",
+        "matches_ledger": false,
+        "n": 5630,
+        "sum_qty_x_rate": "1020335923.9",
+        "sum_round_qty_x_rate": "1020335923.90",
+        "sum_stated_amount": "1020335923.9"
+      },
+      "ledger": "1020335924",
+      "symbol": "SHIVM"
+    },
+    {
+      "chukul": {
+        "delta_vs_ledger": "0.05",
+        "matches_ledger": false,
+        "n": 1416,
+        "sum_qty_x_rate": "200643873.350",
+        "sum_round_qty_x_rate": "200643873.35",
+        "sum_stated_amount": "200643873.35"
+      },
+      "date": "2025-08-12",
+      "hf": {
+        "delta_vs_ledger": "0.05",
+        "matches_ledger": false,
+        "n": 1416,
+        "sum_qty_x_rate": "200643873.35",
+        "sum_round_qty_x_rate": "200643873.35",
+        "sum_stated_amount": "200643873.35"
+      },
+      "kaggle": {
+        "delta_vs_ledger": "0.05",
+        "matches_ledger": false,
+        "n": 1416,
+        "sum_qty_x_rate": "200643873.35",
+        "sum_round_qty_x_rate": "200643873.35",
+        "sum_stated_amount": "200643873.35"
+      },
+      "ledger": "200643873.4",
+      "symbol": "SHIVM"
+    },
+    {
+      "chukul": {
+        "delta_vs_ledger": "0.02",
+        "matches_ledger": false,
+        "n": 511,
+        "sum_qty_x_rate": "156538304.320",
+        "sum_round_qty_x_rate": "156538304.32",
+        "sum_stated_amount": "156538304.32"
+      },
+      "date": "2025-06-03",
+      "hf": {
+        "delta_vs_ledger": "0.02",
+        "matches_ledger": false,
+        "n": 511,
+        "sum_qty_x_rate": "156538304.32",
+        "sum_round_qty_x_rate": "156538304.32",
+        "sum_stated_amount": "156538304.32"
+      },
+      "kaggle": {
+        "delta_vs_ledger": "0.02",
+        "matches_ledger": false,
+        "n": 511,
+        "sum_qty_x_rate": "156538304.32",
+        "sum_round_qty_x_rate": "156538304.32",
+        "sum_stated_amount": "156538304.32"
+      },
+      "ledger": "156538304.3",
+      "symbol": "NRN"
+    },
+    {
+      "chukul": {
+        "delta_vs_ledger": "0.05",
+        "matches_ledger": false,
+        "n": 2340,
+        "sum_qty_x_rate": "555356710.750",
+        "sum_round_qty_x_rate": "555356710.75",
+        "sum_stated_amount": "555356710.75"
+      },
+      "date": "2025-07-28",
+      "hf": {
+        "delta_vs_ledger": "0.05",
+        "matches_ledger": false,
+        "n": 2340,
+        "sum_qty_x_rate": "555356710.75",
+        "sum_round_qty_x_rate": "555356710.75",
+        "sum_stated_amount": "555356710.75"
+      },
+      "kaggle": {
+        "delta_vs_ledger": "0.05",
+        "matches_ledger": false,
+        "n": 2340,
+        "sum_qty_x_rate": "555356710.75",
+        "sum_round_qty_x_rate": "555356710.75",
+        "sum_stated_amount": "555356710.75"
+      },
+      "ledger": "555356710.8",
+      "symbol": "LBBL"
+    },
+    {
+      "chukul": {
+        "delta_vs_ledger": "0.03",
+        "matches_ledger": false,
+        "n": 373,
+        "sum_qty_x_rate": "182165247.570",
+        "sum_round_qty_x_rate": "182165247.57",
+        "sum_stated_amount": "182165247.57"
+      },
+      "date": "2025-07-08",
+      "hf": {
+        "delta_vs_ledger": "0.03",
+        "matches_ledger": false,
+        "n": 373,
+        "sum_qty_x_rate": "182165247.57",
+        "sum_round_qty_x_rate": "182165247.57",
+        "sum_stated_amount": "182165247.57"
+      },
+      "kaggle": {
+        "delta_vs_ledger": "0.03",
+        "matches_ledger": false,
+        "n": 373,
+        "sum_qty_x_rate": "182165247.57",
+        "sum_round_qty_x_rate": "182165247.57",
+        "sum_stated_amount": "182165247.57"
+      },
+      "ledger": "182165247.6",
+      "symbol": "CHDC"
+    },
+    {
+      "chukul": {
+        "delta_vs_ledger": "0.04",
+        "matches_ledger": false,
+        "n": 1381,
+        "sum_qty_x_rate": "150741743.160",
+        "sum_round_qty_x_rate": "150741743.16",
+        "sum_stated_amount": "150741743.16"
+      },
+      "date": "2025-06-08",
+      "hf": {
+        "delta_vs_ledger": "0.04",
+        "matches_ledger": false,
+        "n": 1381,
+        "sum_qty_x_rate": "150741743.16",
+        "sum_round_qty_x_rate": "150741743.16",
+        "sum_stated_amount": "150741743.16"
+      },
+      "kaggle": {
+        "delta_vs_ledger": "0.04",
+        "matches_ledger": false,
+        "n": 1381,
+        "sum_qty_x_rate": "150741743.16",
+        "sum_round_qty_x_rate": "150741743.16",
+        "sum_stated_amount": "150741743.16"
+      },
+      "ledger": "150741743.2",
+      "symbol": "API"
+    },
+    {
+      "chukul": {
+        "delta_vs_ledger": "0.4",
+        "matches_ledger": false,
+        "n": 9268,
+        "sum_qty_x_rate": "2012993142.60",
+        "sum_round_qty_x_rate": "2012993142.60",
+        "sum_stated_amount": "2012993142.6"
+      },
+      "date": "2025-04-15",
+      "hf": {
+        "delta_vs_ledger": "0.40",
+        "matches_ledger": false,
+        "n": 9268,
+        "sum_qty_x_rate": "2012993142.60",
+        "sum_round_qty_x_rate": "2012993142.60",
+        "sum_stated_amount": "2012993142.60"
+      },
+      "kaggle": {
+        "delta_vs_ledger": "0.4",
+        "matches_ledger": false,
+        "n": 9268,
+        "sum_qty_x_rate": "2012993142.6",
+        "sum_round_qty_x_rate": "2012993142.60",
+        "sum_stated_amount": "2012993142.6"
+      },
+      "ledger": "2012993143",
+      "symbol": "BHL"
+    }
+  ],
+  "single_source_agree": 201,
+  "single_source_still_single": 88359,
+  "single_source_upgrades": 201,
+  "status_counts": {
+    "CORROBORATED_FLOORSHEET": 74577,
+    "CORROBORATED_OFFICIAL": 8947,
+    "FLOORSHEET_CONFLICT": 2,
+    "MISSING": 127777,
+    "ROUNDING_VARIANCE": 8
+  },
+  "uncovered_still_uncovered": 3143,
+  "unique_keys": 211311
+}

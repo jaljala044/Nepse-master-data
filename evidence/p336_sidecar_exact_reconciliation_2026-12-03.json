@@ -1,0 +1,16 @@
+{
+ "artifact": "p336_sidecar_exact_reconciliation",
+ "generated_utc": "2026-12-04T07:12:11+00:00",
+ "methodology_version": "p333-p340-v1",
+ "sidecar_sha256_verified": true,
+ "sidecar_duplicate_keys_rejected": 0,
+ "categories": {
+  "EXACT_AGREE": 82975,
+  "UNAVAILABLE": 154,
+  "DIFF": 58,
+  "TOLERANCE_ONLY": 347
+ },
+ "note": "all Decimal; EXACT_AGREE bit-equal; TOLERANCE_ONLY within max(1.00, 0.1%) band and reported separately \u2014 never promoted to exact; missing broker population -> UNAVAILABLE (null), not zero",
+ "admitted_records": 0,
+ "production_activation": false
+}

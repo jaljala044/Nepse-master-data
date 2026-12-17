@@ -1,0 +1,2301 @@
+{
+ "artifact": "g08_agent8_historical_price_handoff",
+ "generated": "2026-12-04",
+ "admitted_records": 0,
+ "purpose": "Agent-8 historical price recovery for missing equities \u2014 authoritative identity+listing+observed-window per symbol; NABIL prioritized (id 131, listing 1985-11-24, full SS coverage 2024-03+)",
+ "equity_universe": 281,
+ "nabil": {
+  "security_id": "131",
+  "symbol": "NABIL",
+  "isin": "NPE025A00004",
+  "listing_date": "1985-11-24",
+  "note": "priority per assignment"
+ },
+ "ss_coverage_limit": "ShareSansar staged histories begin 2024-03-04 \u2014 pre-2024 history requires chukul/other archives (Agent-8 scope)",
+ "missing_ss_history_equities": [
+  "BHPL",
+  "GHL",
+  "HPPL"
+ ],
+ "equities": [
+  {
+   "symbol": "ACLBSL",
+   "security_id": "2790",
+   "isin": "NPE322A00005",
+   "listing_date": "2019-01-01",
+   "first_observed": "2024-03-05",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "ADBL",
+   "security_id": "397",
+   "isin": "NPE001A00005",
+   "listing_date": "2010-08-16",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "AHL",
+   "security_id": "9150",
+   "isin": "NPE433A00000",
+   "listing_date": "2023-03-22",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "AHPC",
+   "security_id": "360",
+   "isin": "NPE191A00004",
+   "listing_date": "2009-11-17",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "AKJCL",
+   "security_id": "2788",
+   "isin": "NPE320A00009",
+   "listing_date": "2018-12-17",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "AKPL",
+   "security_id": "2757",
+   "isin": "NPE293A00008",
+   "listing_date": "2017-04-16",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "ALBSL",
+   "security_id": "2807",
+   "isin": "NPE326A00006",
+   "listing_date": "2019-03-10",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "ALICL",
+   "security_id": "385",
+   "isin": "NPE200A00003",
+   "listing_date": "2010-04-16",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "ANLB",
+   "security_id": "9161",
+   "isin": "NPE439A00007",
+   "listing_date": "2023-04-30",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "APHL",
+   "security_id": "9337",
+   "isin": "NPE510A00005",
+   "listing_date": "2026-06-08",
+   "first_observed": "2026-06-10",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "API",
+   "security_id": "697",
+   "isin": "NPE256A00005",
+   "listing_date": "2015-11-18",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "AVYAN",
+   "security_id": "8117",
+   "isin": "NPE416A00005",
+   "listing_date": "2022-09-23",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "BANDIPUR",
+   "security_id": "9297",
+   "isin": "NPE491A00008",
+   "listing_date": "2025-11-10",
+   "first_observed": "2025-11-11",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "BARUN",
+   "security_id": "686",
+   "isin": "NPE254A00000",
+   "listing_date": "2015-10-14",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "BBC",
+   "security_id": "156",
+   "isin": "NPE195A00005",
+   "listing_date": "1984-11-08",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "BEDC",
+   "security_id": "9171",
+   "isin": "NPE442A00001",
+   "listing_date": "2023-06-07",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "BENH",
+   "security_id": "9356",
+   "isin": "NPE520A00004",
+   "listing_date": "2026-10-13",
+   "first_observed": "2026-10-15",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "BFC",
+   "security_id": "227",
+   "isin": "NPE125A00002",
+   "listing_date": "2007-07-29",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "BGWT",
+   "security_id": "9214",
+   "isin": "NPE460A00003",
+   "listing_date": "2023-10-11",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "BHCL",
+   "security_id": "9267",
+   "isin": "NPE484A00003",
+   "listing_date": "2025-08-19",
+   "first_observed": "2025-08-20",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "BHDC",
+   "security_id": "8075",
+   "isin": "NPE406A00006",
+   "listing_date": "2022-07-27",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "BHL",
+   "security_id": "8055",
+   "isin": "NPE399A00003",
+   "listing_date": "2022-05-24",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "BHPL",
+   "security_id": "9135",
+   "isin": "NPE426A00004",
+   "listing_date": "2023-01-02",
+   "first_observed": "",
+   "last_observed": ""
+  },
+  {
+   "symbol": "BJHL",
+   "security_id": "9322",
+   "isin": "NPE501A00004",
+   "listing_date": "2026-03-19",
+   "first_observed": "2026-03-22",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "BNHC",
+   "security_id": "8032",
+   "isin": "NPE392A00008",
+   "listing_date": "2022-01-16",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "BNL",
+   "security_id": "195",
+   "isin": "NPE172A00004",
+   "listing_date": "1986-11-05",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-23"
+  },
+  {
+   "symbol": "BNT",
+   "security_id": "213",
+   "isin": "NPE173A00002",
+   "listing_date": "1986-11-05",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "BPCL",
+   "security_id": "153",
+   "isin": "NPE192A00002",
+   "listing_date": "2004-12-28",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "BUNGAL",
+   "security_id": "9296",
+   "isin": "NPE492A00006",
+   "listing_date": "2025-11-09",
+   "first_observed": "2025-11-10",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "CBBL",
+   "security_id": "164",
+   "isin": "NPE046A00000",
+   "listing_date": "2004-12-28",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "CFCL",
+   "security_id": "245",
+   "isin": "NPE117A00009",
+   "listing_date": "2017-06-15",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "CGH",
+   "security_id": "2917",
+   "isin": "NPE368A00008",
+   "listing_date": "2021-02-05",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "CHCL",
+   "security_id": "154",
+   "isin": "NPE193A00000",
+   "listing_date": "2005-05-30",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "CHDC",
+   "security_id": "3946",
+   "isin": "NPE376A00001",
+   "listing_date": "2021-06-08",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "CHL",
+   "security_id": "2766",
+   "isin": "NPE300A00001",
+   "listing_date": "2017-08-03",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "CIT",
+   "security_id": "210",
+   "isin": "NPE119A00005",
+   "listing_date": "1995-12-26",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "CITY",
+   "security_id": "9173",
+   "isin": "NPE444A00007",
+   "listing_date": "2023-06-08",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "CKHL",
+   "security_id": "9232",
+   "isin": "NPE467A00008",
+   "listing_date": "2023-12-20",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "CLI",
+   "security_id": "9209",
+   "isin": "NPE459A00005",
+   "listing_date": "2023-09-27",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "CORBL",
+   "security_id": "450",
+   "isin": "NPE050A00002",
+   "listing_date": "2011-07-03",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "CREST",
+   "security_id": "9252",
+   "isin": "NPE477A00007",
+   "listing_date": "2025-04-09",
+   "first_observed": "2025-04-10",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "CYCL",
+   "security_id": "8065",
+   "isin": "NPE402A00005",
+   "listing_date": "2022-06-12",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "CZBIL",
+   "security_id": "348",
+   "isin": "NPE011A00004",
+   "listing_date": "2017-01-10",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "DDBL",
+   "security_id": "166",
+   "isin": "NPE110A00004",
+   "listing_date": "2005-05-29",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "DHEL",
+   "security_id": "9293",
+   "isin": "NPE486A00008",
+   "listing_date": "2025-11-05",
+   "first_observed": "2025-11-06",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "DHPL",
+   "security_id": "2754",
+   "isin": "NPE292A00000",
+   "listing_date": "2017-02-13",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "DLBS",
+   "security_id": "8123",
+   "isin": "NPE420A00007",
+   "listing_date": "2022-10-21",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "DOLTI",
+   "security_id": "9170",
+   "isin": "NPE443A00009",
+   "listing_date": "2023-06-07",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "DORDI",
+   "security_id": "8070",
+   "isin": "NPE404A00001",
+   "listing_date": "2022-07-13",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "EBL",
+   "security_id": "137",
+   "isin": "NPE016A00003",
+   "listing_date": "1995-04-03",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "ECL",
+   "security_id": "9347",
+   "isin": "NPE517A00000",
+   "listing_date": "2026-07-16",
+   "first_observed": "2026-07-17",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "EDBL",
+   "security_id": "274",
+   "isin": "NPE051A00000",
+   "listing_date": "2007-11-26",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "EHPL",
+   "security_id": "8131",
+   "isin": "NPE423A00001",
+   "listing_date": "2022-12-13",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "ENL",
+   "security_id": "8034",
+   "isin": "NPE393A00006",
+   "listing_date": "2022-03-05",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "FMDBL",
+   "security_id": "490",
+   "isin": "NPE052A00008",
+   "listing_date": "2012-06-10",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "FOWAD",
+   "security_id": "2758",
+   "isin": "NPE297A00009",
+   "listing_date": "2017-05-16",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "GBBL",
+   "security_id": "417",
+   "isin": "NPE053A00006",
+   "listing_date": "2016-11-14",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "GBIME",
+   "security_id": "341",
+   "isin": "NPE017A00001",
+   "listing_date": "2017-07-26",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "GBLBS",
+   "security_id": "583",
+   "isin": "NPE230A00000",
+   "listing_date": "2015-11-23",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "GCIL",
+   "security_id": "9193",
+   "isin": "NPE453A00008",
+   "listing_date": "2023-08-10",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "GFCL",
+   "security_id": "232",
+   "isin": "NPE124A00005",
+   "listing_date": "1998-12-22",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "GHL",
+   "security_id": "2806",
+   "isin": "NPE325A00008",
+   "listing_date": "2019-02-15",
+   "first_observed": "",
+   "last_observed": ""
+  },
+  {
+   "symbol": "GILB",
+   "security_id": "705",
+   "isin": "NPE270A00006",
+   "listing_date": "2015-12-01",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "GLBSL",
+   "security_id": "2826",
+   "isin": "NPE336A00005",
+   "listing_date": "2019-05-27",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "GLH",
+   "security_id": "2924",
+   "isin": "NPE371A00002",
+   "listing_date": "2021-03-15",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "GMFBS",
+   "security_id": "2815",
+   "isin": "NPE333A00002",
+   "listing_date": "2019-05-13",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "GMFIL",
+   "security_id": "263",
+   "isin": "NPE126A00000",
+   "listing_date": "2007-07-30",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "GMLI",
+   "security_id": "9246",
+   "isin": "NPE474A00004",
+   "listing_date": "2025-02-06",
+   "first_observed": "2025-02-09",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "GRDBL",
+   "security_id": "2744",
+   "isin": "NPE285A00004",
+   "listing_date": "2016-11-24",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "GUFL",
+   "security_id": "204",
+   "isin": "NPE133A00006",
+   "listing_date": "2017-04-02",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "GVL",
+   "security_id": "8045",
+   "isin": "NPE397A00007",
+   "listing_date": "2022-04-17",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "HATHY",
+   "security_id": "9213",
+   "isin": "NPE461A00001",
+   "listing_date": "2023-10-10",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "HBL",
+   "security_id": "134",
+   "isin": "NPE019A00007",
+   "listing_date": "1988-07-04",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "HDHPC",
+   "security_id": "2880",
+   "isin": "NPE352A00002",
+   "listing_date": "2020-02-24",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "HDL",
+   "security_id": "235",
+   "isin": "NPE179A00009",
+   "listing_date": "2003-03-21",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "HEI",
+   "security_id": "179",
+   "isin": "NPE005A00006",
+   "listing_date": "1994-01-26",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "HFIN",
+   "security_id": "9308",
+   "isin": "NPE499A00001",
+   "listing_date": "2026-03-11",
+   "first_observed": "2026-03-12",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "HHL",
+   "security_id": "8076",
+   "isin": "NPE407A00004",
+   "listing_date": "2022-08-05",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "HIDCL",
+   "security_id": "2742",
+   "isin": "NPE281A00003",
+   "listing_date": "2016-07-10",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "HIMSTAR",
+   "security_id": "9270",
+   "isin": "NPE485A00000",
+   "listing_date": "2025-08-28",
+   "first_observed": "2025-09-01",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "HLBSL",
+   "security_id": "693",
+   "isin": "NPE267A00002",
+   "listing_date": "2015-10-25",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "HLI",
+   "security_id": "393",
+   "isin": "NPE010A00006",
+   "listing_date": "2010-07-13",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "HPPL",
+   "security_id": "2767",
+   "isin": "NPE303A00005",
+   "listing_date": "2017-08-11",
+   "first_observed": "",
+   "last_observed": ""
+  },
+  {
+   "symbol": "HRL",
+   "security_id": "9234",
+   "isin": "NPE471A00000",
+   "listing_date": "2024-01-07",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "HURJA",
+   "security_id": "2824",
+   "isin": "NPE334A00000",
+   "listing_date": "2019-05-21",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "ICFC",
+   "security_id": "273",
+   "isin": "NPE128A00006",
+   "listing_date": "2007-10-19",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "IGI",
+   "security_id": "186",
+   "isin": "NPE205A00002",
+   "listing_date": "2004-11-10",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "IHL",
+   "security_id": "9176",
+   "isin": "NPE446A00002",
+   "listing_date": "2023-06-19",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "ILBS",
+   "security_id": "2832",
+   "isin": "NPE340A00007",
+   "listing_date": "2019-07-07",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "ILI",
+   "security_id": "9184",
+   "isin": "NPE451A00002",
+   "listing_date": "2023-08-03",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "JBBL",
+   "security_id": "418",
+   "isin": "NPE061A00009",
+   "listing_date": "2017-11-24",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "JBLB",
+   "security_id": "4951",
+   "isin": "NPE378A00007",
+   "listing_date": "2021-07-28",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "JFL",
+   "security_id": "250",
+   "isin": "NPE131A00000",
+   "listing_date": "2007-07-30",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "JHAPA",
+   "security_id": "9300",
+   "isin": "NPE493A00004",
+   "listing_date": "2025-11-14",
+   "first_observed": "2025-11-16",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "JOSHI",
+   "security_id": "2789",
+   "isin": "NPE321A00007",
+   "listing_date": "2019-01-06",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "JSLBB",
+   "security_id": "695",
+   "isin": "NPE260A00007",
+   "listing_date": "2015-10-25",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "KAHL",
+   "security_id": "9346",
+   "isin": "NPE515A00004",
+   "listing_date": "2026-07-01",
+   "first_observed": "2026-07-02",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "KBL",
+   "security_id": "142",
+   "isin": "NPE021A00003",
+   "listing_date": "2017-09-06",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "KBSH",
+   "security_id": "9196",
+   "isin": "NPE454A00006",
+   "listing_date": "2023-08-20",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "KDL",
+   "security_id": "9151",
+   "isin": "NPE432A00002",
+   "listing_date": "2023-03-22",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "KHPL",
+   "security_id": "9334",
+   "isin": "NPE509A00007",
+   "listing_date": "2026-05-22",
+   "first_observed": "2026-05-26",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "KKHC",
+   "security_id": "2751",
+   "isin": "NPE291A00002",
+   "listing_date": "2017-01-11",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "KMCDB",
+   "security_id": "593",
+   "isin": "NPE235A00009",
+   "listing_date": "2014-01-27",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "KPCL",
+   "security_id": "2787",
+   "isin": "NPE319A00001",
+   "listing_date": "2018-10-11",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "KSBBL",
+   "security_id": "459",
+   "isin": "NPE068A00004",
+   "listing_date": "2017-09-12",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "LBBL",
+   "security_id": "358",
+   "isin": "NPE304A00003",
+   "listing_date": "2017-07-25",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "LEC",
+   "security_id": "2903",
+   "isin": "NPE361A00003",
+   "listing_date": "2020-09-18",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "LICN",
+   "security_id": "188",
+   "isin": "NPE204A00005",
+   "listing_date": "2003-03-21",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "LLBS",
+   "security_id": "618",
+   "isin": "NPE247A00004",
+   "listing_date": "2014-10-08",
+   "first_observed": "2024-03-05",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "LSL",
+   "security_id": "141",
+   "isin": "NPE004A00009",
+   "listing_date": "2017-03-28",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MABEL",
+   "security_id": "9287",
+   "isin": "NPE487A00006",
+   "listing_date": "2025-11-03",
+   "first_observed": "2025-11-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MAKAR",
+   "security_id": "9166",
+   "isin": "NPE440A00005",
+   "listing_date": "2023-05-04",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MANDU",
+   "security_id": "9212",
+   "isin": "NPE462A00009",
+   "listing_date": "2023-10-10",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MATRI",
+   "security_id": "694",
+   "isin": "NPE274A00016",
+   "listing_date": "2015-10-25",
+   "first_observed": "2024-08-13",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MBJC",
+   "security_id": "8031",
+   "isin": "NPE391A00000",
+   "listing_date": "2021-12-24",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MBL",
+   "security_id": "140",
+   "isin": "NPE024A00007",
+   "listing_date": "2003-05-28",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MCHL",
+   "security_id": "9175",
+   "isin": "NPE445A00004",
+   "listing_date": "2023-06-15",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MDB",
+   "security_id": "371",
+   "isin": "NPE072A00006",
+   "listing_date": "2010-03-14",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MEHL",
+   "security_id": "9203",
+   "isin": "NPE456A00001",
+   "listing_date": "2023-09-24",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MEL",
+   "security_id": "9179",
+   "isin": "NPE447A00000",
+   "listing_date": "2023-07-04",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MEN",
+   "security_id": "2913",
+   "isin": "NPE365A00004",
+   "listing_date": "2020-12-15",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MEPDL",
+   "security_id": "9352",
+   "isin": "NPE518A00008",
+   "listing_date": "2026-08-11",
+   "first_observed": "2026-08-12",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MERO",
+   "security_id": "1741",
+   "isin": "NPE280A00005",
+   "listing_date": "2016-07-05",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MFIL",
+   "security_id": "516",
+   "isin": "NPE137A00007",
+   "listing_date": "2012-10-30",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MHCL",
+   "security_id": "9158",
+   "isin": "NPE436A00003",
+   "listing_date": "2023-04-12",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MHL",
+   "security_id": "8102",
+   "isin": "NPE412A00004",
+   "listing_date": "2022-08-16",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MHNL",
+   "security_id": "2811",
+   "isin": "NPE329A00000",
+   "listing_date": "2019-04-11",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MKCL",
+   "security_id": "9230",
+   "isin": "NPE469A00004",
+   "listing_date": "2023-12-13",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MKHC",
+   "security_id": "9149",
+   "isin": "NPE434A00008",
+   "listing_date": "2023-03-20",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MKHL",
+   "security_id": "9167",
+   "isin": "NPE441A00003",
+   "listing_date": "2023-05-15",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MKJC",
+   "security_id": "8005",
+   "isin": "NPE384A00005",
+   "listing_date": "2021-09-21",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MLBBL",
+   "security_id": "601",
+   "isin": "NPE251A00006",
+   "listing_date": "2011-03-24",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MLBL",
+   "security_id": "401",
+   "isin": "NPE112A00000",
+   "listing_date": "2017-08-13",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MLBS",
+   "security_id": "8018",
+   "isin": "NPE385A00002",
+   "listing_date": "2021-09-26",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MLBSL",
+   "security_id": "2925",
+   "isin": "NPE370A00004",
+   "listing_date": "2021-03-15",
+   "first_observed": "2024-03-05",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MMKJL",
+   "security_id": "9217",
+   "isin": "NPE465A00002",
+   "listing_date": "2023-11-09",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MNBBL",
+   "security_id": "474",
+   "isin": "NPE075A00009",
+   "listing_date": "2015-09-22",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MPFL",
+   "security_id": "471",
+   "isin": "NPE139A00003",
+   "listing_date": "2011-10-23",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MSHL",
+   "security_id": "9215",
+   "isin": "NPE463A00007",
+   "listing_date": "2023-10-11",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "MSLB",
+   "security_id": "2768",
+   "isin": "NPE305A00000",
+   "listing_date": "2017-08-21",
+   "first_observed": "2024-03-05",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NABBC",
+   "security_id": "172",
+   "isin": "NPE076A00007",
+   "listing_date": "2007-01-10",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NABIL",
+   "security_id": "131",
+   "isin": "NPE025A00004",
+   "listing_date": "1985-11-24",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NADEP",
+   "security_id": "2784",
+   "isin": "NPE316A00007",
+   "listing_date": "2018-08-23",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NBL",
+   "security_id": "517",
+   "isin": "NPE026A00002",
+   "listing_date": "2012-12-02",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NESDO",
+   "security_id": "8041",
+   "isin": "NPE396A00009",
+   "listing_date": "2022-03-27",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NFS",
+   "security_id": "194",
+   "isin": "NPE144A00003",
+   "listing_date": "1993-02-02",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NGPL",
+   "security_id": "2743",
+   "isin": "NPE282A00001",
+   "listing_date": "2016-09-07",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NHDL",
+   "security_id": "2769",
+   "isin": "NPE306A00008",
+   "listing_date": "2017-11-14",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NHPC",
+   "security_id": "152",
+   "isin": "NPE194A00008",
+   "listing_date": "2003-07-02",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NICA",
+   "security_id": "139",
+   "isin": "NPE029A00006",
+   "listing_date": "2007-07-25",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NICL",
+   "security_id": "176",
+   "isin": "NPE206A00000",
+   "listing_date": "1984-11-08",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NICLBSL",
+   "security_id": "2887",
+   "isin": "NPE354A00008",
+   "listing_date": "2020-07-08",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NIFRA",
+   "security_id": "2919",
+   "isin": "NPE369A00006",
+   "listing_date": "2021-02-12",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NIL",
+   "security_id": "183",
+   "isin": "NPE207A00008",
+   "listing_date": "1998-03-30",
+   "first_observed": "2024-03-05",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NIMB",
+   "security_id": "132",
+   "isin": "NPE028A00008",
+   "listing_date": "1987-08-24",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NLG",
+   "security_id": "559",
+   "isin": "NPE208A00006",
+   "listing_date": "2013-07-16",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NLIC",
+   "security_id": "187",
+   "isin": "NPE209A00004",
+   "listing_date": "2003-01-22",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NLICL",
+   "security_id": "178",
+   "isin": "NPE210A00002",
+   "listing_date": "1988-12-20",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NLO",
+   "security_id": "198",
+   "isin": "NPE183A00001",
+   "listing_date": "1986-12-14",
+   "first_observed": "2024-03-26",
+   "last_observed": "2026-09-30"
+  },
+  {
+   "symbol": "NMB",
+   "security_id": "238",
+   "isin": "NPE030A00012",
+   "listing_date": "2015-11-16",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NMBMF",
+   "security_id": "704",
+   "isin": "NPE266A00004",
+   "listing_date": "2015-11-22",
+   "first_observed": "2024-03-05",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NMFBS",
+   "security_id": "2746",
+   "isin": "NPE284A00007",
+   "listing_date": "2016-12-05",
+   "first_observed": "2024-03-05",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NMIC",
+   "security_id": "9250",
+   "isin": "NPE476A00009",
+   "listing_date": "2025-04-03",
+   "first_observed": "2025-04-08",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NMLBBL",
+   "security_id": "396",
+   "isin": "NPE081A00007",
+   "listing_date": "2010-08-02",
+   "first_observed": "2024-05-19",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NRIC",
+   "security_id": "2881",
+   "isin": "NPE353A00000",
+   "listing_date": "2020-06-10",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NRM",
+   "security_id": "9183",
+   "isin": "NPE449A00006",
+   "listing_date": "2023-08-03",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NRN",
+   "security_id": "2898",
+   "isin": "NPE357A00001",
+   "listing_date": "2020-08-25",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NTC",
+   "security_id": "307",
+   "isin": "NPE190A00006",
+   "listing_date": "2008-08-24",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NUBL",
+   "security_id": "163",
+   "isin": "NPE082A00005",
+   "listing_date": "2003-04-24",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NWCL",
+   "security_id": "9233",
+   "isin": "NPE470A00002",
+   "listing_date": "2023-12-20",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "NYADI",
+   "security_id": "8026",
+   "isin": "NPE390A00002",
+   "listing_date": "2021-11-24",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "OHL",
+   "security_id": "149",
+   "isin": "NPE167A00004",
+   "listing_date": "2001-08-21",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "OMPL",
+   "security_id": "9256",
+   "isin": "NPE478A00005",
+   "listing_date": "2025-04-30",
+   "first_observed": "2025-05-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "PCBL",
+   "security_id": "357",
+   "isin": "NPE031A00002",
+   "listing_date": "2017-07-07",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "PCIL",
+   "security_id": "9330",
+   "isin": "NPE508A00009",
+   "listing_date": "2026-04-09",
+   "first_observed": "2026-04-10",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "PFL",
+   "security_id": "236",
+   "isin": "NPE152A00006",
+   "listing_date": "1999-09-02",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "PHCL",
+   "security_id": "8133",
+   "isin": "NPE425A00006",
+   "listing_date": "2022-12-13",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "PMHPL",
+   "security_id": "2786",
+   "isin": "NPE317A00005",
+   "listing_date": "2018-10-10",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "PMLI",
+   "security_id": "2915",
+   "isin": "NPE367A00000",
+   "listing_date": "2021-01-01",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "PPCL",
+   "security_id": "2813",
+   "isin": "NPE331A00006",
+   "listing_date": "2019-05-03",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "PPL",
+   "security_id": "8122",
+   "isin": "NPE419A00009",
+   "listing_date": "2022-10-13",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "PRIN",
+   "security_id": "184",
+   "isin": "NPE199A00007",
+   "listing_date": "2007-08-11",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "PROFL",
+   "security_id": "338",
+   "isin": "NPE154A00002",
+   "listing_date": "2009-03-01",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "PRVU",
+   "security_id": "255",
+   "isin": "NPE022A00001",
+   "listing_date": "2017-01-15",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "PURE",
+   "security_id": "9258",
+   "isin": "NPE480A00001",
+   "listing_date": "2025-05-26",
+   "first_observed": "2025-05-27",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "RADHI",
+   "security_id": "2776",
+   "isin": "NPE309A00002",
+   "listing_date": "2018-03-26",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "RAWA",
+   "security_id": "9181",
+   "isin": "NPE448A00008",
+   "listing_date": "2023-07-04",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "RBCL",
+   "security_id": "177",
+   "isin": "NPE213A00006",
+   "listing_date": "1984-11-08",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "RFPL",
+   "security_id": "8066",
+   "isin": "NPE403A00003",
+   "listing_date": "2022-06-15",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "RHGCL",
+   "security_id": "8108",
+   "isin": "NPE413A00002",
+   "listing_date": "2022-08-30",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "RHPL",
+   "security_id": "2841",
+   "isin": "NPE342A00003",
+   "listing_date": "2019-08-05",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "RIDI",
+   "security_id": "610",
+   "isin": "NPE263A00001",
+   "listing_date": "2014-07-06",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "RLEL",
+   "security_id": "9324",
+   "isin": "NPE503A00000",
+   "listing_date": "2026-03-25",
+   "first_observed": "2026-03-29",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "RLFL",
+   "security_id": "587",
+   "isin": "NPE224A00003",
+   "listing_date": "2013-11-15",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "RNLI",
+   "security_id": "9199",
+   "isin": "NPE455A00003",
+   "listing_date": "2023-09-13",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "RSDC",
+   "security_id": "2748",
+   "isin": "NPE286A00002",
+   "listing_date": "2016-12-15",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "RSML",
+   "security_id": "9306",
+   "isin": "NPE496A00007",
+   "listing_date": "2026-02-13",
+   "first_observed": "2026-02-16",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "RURU",
+   "security_id": "2935",
+   "isin": "NPE374A00006",
+   "listing_date": "2021-05-02",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SABBL",
+   "security_id": "9305",
+   "isin": "NPE497A00005",
+   "listing_date": "2026-02-13",
+   "first_observed": "2026-02-16",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SADBL",
+   "security_id": "472",
+   "isin": "NPE093A00002",
+   "listing_date": "2017-07-26",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SAGAR",
+   "security_id": "9294",
+   "isin": "NPE488A00004",
+   "listing_date": "2025-11-06",
+   "first_observed": "2025-11-09",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SAHAS",
+   "security_id": "8021",
+   "isin": "NPE387A00008",
+   "listing_date": "2021-10-29",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SAIL",
+   "security_id": "9301",
+   "isin": "NPE494A00002",
+   "listing_date": "2025-11-21",
+   "first_observed": "2025-11-24",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SALICO",
+   "security_id": "185",
+   "isin": "NPE214A00004",
+   "listing_date": "2001-03-15",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SANIMA",
+   "security_id": "171",
+   "isin": "NPE032A00000",
+   "listing_date": "2017-02-07",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SANVI",
+   "security_id": "9263",
+   "isin": "NPE482A00007",
+   "listing_date": "2025-07-17",
+   "first_observed": "2025-07-20",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SAPDBL",
+   "security_id": "2860",
+   "isin": "NPE276A00011",
+   "listing_date": "2019-09-29",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SAPIL",
+   "security_id": "9353",
+   "isin": "NPE519A00006",
+   "listing_date": "2026-08-12",
+   "first_observed": "2026-08-13",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SARBTM",
+   "security_id": "9242",
+   "isin": "NPE472A00008",
+   "listing_date": "2024-03-18",
+   "first_observed": "2024-03-19",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SBI",
+   "security_id": "135",
+   "isin": "NPE007A00002",
+   "listing_date": "1995-01-17",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SBL",
+   "security_id": "145",
+   "isin": "NPE009A00008",
+   "listing_date": "2016-07-11",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SCB",
+   "security_id": "133",
+   "isin": "NPE033A00008",
+   "listing_date": "1988-07-04",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SGHC",
+   "security_id": "8100",
+   "isin": "NPE411A00006",
+   "listing_date": "2022-08-16",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SGHL",
+   "security_id": "9345",
+   "isin": "NPE516A00002",
+   "listing_date": "2026-07-01",
+   "first_observed": "2026-07-02",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SGIC",
+   "security_id": "2908",
+   "isin": "NPE364A00007",
+   "listing_date": "2020-11-03",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SHEL",
+   "security_id": "2934",
+   "isin": "NPE375A00003",
+   "listing_date": "2021-04-27",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SHINE",
+   "security_id": "473",
+   "isin": "NPE097A00003",
+   "listing_date": "2016-08-24",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SHIVM",
+   "security_id": "2809",
+   "isin": "NPE327A00004",
+   "listing_date": "2019-03-17",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SHL",
+   "security_id": "147",
+   "isin": "NPE168A00002",
+   "listing_date": "1993-02-07",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SHLB",
+   "security_id": "8132",
+   "isin": "NPE424A00009",
+   "listing_date": "2022-12-13",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SHPC",
+   "security_id": "591",
+   "isin": "NPE234A00002",
+   "listing_date": "2014-01-15",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SICL",
+   "security_id": "192",
+   "isin": "NPE006A00004",
+   "listing_date": "2007-02-04",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SIFC",
+   "security_id": "244",
+   "isin": "NPE159A00001",
+   "listing_date": "2017-04-24",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SIKLES",
+   "security_id": "8126",
+   "isin": "NPE421A00005",
+   "listing_date": "2022-11-14",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SINDU",
+   "security_id": "561",
+   "isin": "NPE232A00006",
+   "listing_date": "2013-09-08",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SIPD",
+   "security_id": "9329",
+   "isin": "NPE507A00001",
+   "listing_date": "2026-04-09",
+   "first_observed": "2026-04-10",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SJCL",
+   "security_id": "2842",
+   "isin": "NPE343A00001",
+   "listing_date": "2019-08-05",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SJLIC",
+   "security_id": "403",
+   "isin": "NPE215A00001",
+   "listing_date": "2010-09-09",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SKBBL",
+   "security_id": "574",
+   "isin": "NPE233A00004",
+   "listing_date": "2013-10-08",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SKHEL",
+   "security_id": "9325",
+   "isin": "NPE506A00003",
+   "listing_date": "2026-03-26",
+   "first_observed": "2026-03-29",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SKHL",
+   "security_id": "9323",
+   "isin": "NPE502A00002",
+   "listing_date": "2026-03-24",
+   "first_observed": "2026-03-25",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SLBBL",
+   "security_id": "545",
+   "isin": "NPE098A00001",
+   "listing_date": "2013-06-19",
+   "first_observed": "2024-03-05",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SLBSL",
+   "security_id": "2804",
+   "isin": "NPE324A00001",
+   "listing_date": "2019-01-20",
+   "first_observed": "2024-03-05",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SMATA",
+   "security_id": "2761",
+   "isin": "NPE298A00007",
+   "listing_date": "2017-06-01",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SMB",
+   "security_id": "2771",
+   "isin": "NPE308A00004",
+   "listing_date": "2018-02-15",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SMFBS",
+   "security_id": "2829",
+   "isin": "NPE338A00001",
+   "listing_date": "2019-06-10",
+   "first_observed": "2024-03-05",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SMH",
+   "security_id": "9148",
+   "isin": "NPE431A00004",
+   "listing_date": "2023-03-20",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SMHL",
+   "security_id": "9146",
+   "isin": "NPE429A00008",
+   "listing_date": "2023-03-03",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SMJC",
+   "security_id": "9159",
+   "isin": "NPE437A00001",
+   "listing_date": "2023-04-12",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SMPDA",
+   "security_id": "2896",
+   "isin": "NPE356A00003",
+   "listing_date": "2020-08-05",
+   "first_observed": "2024-08-18",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SNLI",
+   "security_id": "9201",
+   "isin": "NPE457A00009",
+   "listing_date": "2023-09-19",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SNORL",
+   "security_id": "9344",
+   "isin": "NPE514A00007",
+   "listing_date": "2026-06-25",
+   "first_observed": "2026-06-26",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SOHL",
+   "security_id": "9311",
+   "isin": "NPE498A00003",
+   "listing_date": "2026-03-12",
+   "first_observed": "2026-03-15",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SONA",
+   "security_id": "9216",
+   "isin": "NPE464A00005",
+   "listing_date": "2023-10-19",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SOPL",
+   "security_id": "9336",
+   "isin": "NPE511A00003",
+   "listing_date": "2026-06-05",
+   "first_observed": "2026-06-08",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SPC",
+   "security_id": "8025",
+   "isin": "NPE389A00004",
+   "listing_date": "2021-11-24",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SPDL",
+   "security_id": "2759",
+   "isin": "NPE296A00001",
+   "listing_date": "2017-05-16",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SPHL",
+   "security_id": "8121",
+   "isin": "NPE414A00000",
+   "listing_date": "2022-10-13",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SPIL",
+   "security_id": "182",
+   "isin": "NPE211A00000",
+   "listing_date": "1995-05-03",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SPL",
+   "security_id": "9147",
+   "isin": "NPE430A00006",
+   "listing_date": "2023-03-03",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SRLI",
+   "security_id": "5982",
+   "isin": "NPE382A00009",
+   "listing_date": "2021-09-01",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SSHL",
+   "security_id": "2907",
+   "isin": "NPE363A00009",
+   "listing_date": "2020-10-22",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "STC",
+   "security_id": "155",
+   "isin": "NPE198A00009",
+   "listing_date": "1985-10-01",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SWASTIK",
+   "security_id": "9295",
+   "isin": "NPE489A00002",
+   "listing_date": "2025-11-10",
+   "first_observed": "2025-11-11",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SWBBL",
+   "security_id": "268",
+   "isin": "NPE102A00001",
+   "listing_date": "2007-08-17",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SWMF",
+   "security_id": "706",
+   "isin": "NPE262A00003",
+   "listing_date": "2015-11-26",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "SYPNL",
+   "security_id": "9303",
+   "isin": "NPE495A00009",
+   "listing_date": "2025-12-09",
+   "first_observed": "2025-12-10",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "TAMOR",
+   "security_id": "9156",
+   "isin": "NPE435A00005",
+   "listing_date": "2023-04-09",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "TPC",
+   "security_id": "8022",
+   "isin": "NPE386A00000",
+   "listing_date": "2021-10-29",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "TPKHL",
+   "security_id": "9343",
+   "isin": "NPE513A00009",
+   "listing_date": "2026-06-19",
+   "first_observed": "2026-06-22",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "TRH",
+   "security_id": "148",
+   "isin": "NPE169A00000",
+   "listing_date": "1998-10-13",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "TSHL",
+   "security_id": "9194",
+   "isin": "NPE452A00000",
+   "listing_date": "2023-08-10",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "TTL",
+   "security_id": "9262",
+   "isin": "NPE483A00005",
+   "listing_date": "2025-07-15",
+   "first_observed": "2025-07-17",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "TVCL",
+   "security_id": "9218",
+   "isin": "NPE337A00011",
+   "listing_date": "2023-11-28",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "UAIL",
+   "security_id": "180",
+   "isin": "NPE216A00009",
+   "listing_date": "1994-08-01",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "UHEWA",
+   "security_id": "8099",
+   "isin": "NPE408A00002",
+   "listing_date": "2022-08-10",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "ULBSL",
+   "security_id": "8063",
+   "isin": "NPE401A00007",
+   "listing_date": "2022-05-26",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "ULHC",
+   "security_id": "9208",
+   "isin": "NPE458A00007",
+   "listing_date": "2023-09-24",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "UMHL",
+   "security_id": "2760",
+   "isin": "NPE299A00005",
+   "listing_date": "2017-05-30",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "UMRH",
+   "security_id": "2914",
+   "isin": "NPE366A00002",
+   "listing_date": "2020-12-18",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "UNHPL",
+   "security_id": "2831",
+   "isin": "NPE339A00009",
+   "listing_date": "2019-06-11",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "UNL",
+   "security_id": "219",
+   "isin": "NPE188A00000",
+   "listing_date": "1994-09-22",
+   "first_observed": "2024-03-05",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "UNLB",
+   "security_id": "9140",
+   "isin": "NPE428A00000",
+   "listing_date": "2023-02-18",
+   "first_observed": "2024-03-05",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "UPCL",
+   "security_id": "2810",
+   "isin": "NPE328A00002",
+   "listing_date": "2019-03-17",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "UPPER",
+   "security_id": "2792",
+   "isin": "NPE323A00003",
+   "listing_date": "2019-01-11",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "USHEC",
+   "security_id": "8104",
+   "isin": "NPE410A00008",
+   "listing_date": "2022-08-16",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "USHL",
+   "security_id": "9192",
+   "isin": "NPE450A00004",
+   "listing_date": "2023-08-10",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "USLB",
+   "security_id": "2774",
+   "isin": "NPE311A00008",
+   "listing_date": "2018-03-06",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "VLBS",
+   "security_id": "687",
+   "isin": "NPE265A00006",
+   "listing_date": "2015-10-14",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "VLUCL",
+   "security_id": "9225",
+   "isin": "NPE468A00006",
+   "listing_date": "2023-12-20",
+   "first_observed": "2024-03-04",
+   "last_observed": "2026-11-27"
+  },
+  {
+   "symbol": "YMHL",
+   "security_id": "9342",
+   "isin": "NPE512A00001",
+   "listing_date": "2026-06-19",
+   "first_observed": "2026-06-22",
+   "last_observed": "2026-11-27"
+  }
+ ],
+ "master_sha256": "b494ce2795bec026a3922b0d4099c6ccb7b786be8ea7c82d4fe439efaa329daa",
+ "financial": {
+  "budget_usd": 0
+ },
+ "status": "READY_FOR_INDEPENDENT_REVIEW",
+ "priority_pair": {
+  "NABIL": {
+   "security_id": "131",
+   "isin": "NPE025A00004",
+   "listing_date": "1985-11-24",
+   "first_observed_trade": "2024-03-04",
+   "last_observed_trade": "2026-12-03",
+   "lifecycle_class": "LISTED_ACTIVE_EVIDENCED"
+  },
+  "ADBL": {
+   "security_id": "397",
+   "isin": "NPE001A00005",
+   "listing_date": "2010-08-16",
+   "first_observed_trade": "2024-03-04",
+   "last_observed_trade": "2026-12-03",
+   "lifecycle_class": "LISTED_ACTIVE_EVIDENCED"
+  }
+ },
+ "coordination": {
+  "agents": [
+   6,
+   8,
+   9
+  ],
+  "note": "Agent-6 recovered 112 missing OHLCV (bc730738) + identical Dec turnover fill; Agent-8 owns canonical generation; Agent-9 consumer rehearsal. This handoff supplies identity/listing bounds only \u2014 no price fabrication."
+ }
+}

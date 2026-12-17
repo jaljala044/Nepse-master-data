@@ -1,0 +1,740 @@
+{
+ "artifact": "g06_sid_pseudo_key_resolution",
+ "generated": "2026-12-04",
+ "admitted_records": 0,
+ "scope": "387 SID rows / 120 unique security_ids across 5 candidate dates",
+ "method": "official NEPSE today_price payload securityId->symbol; unambiguous iff securityId maps to exactly one symbol across all staged payloads",
+ "resolved": {
+  "283": {
+   "symbol": "KBLPO",
+   "security_name": "Kumari Bank Limited Promotor Share",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "286": {
+   "symbol": "LSLPO",
+   "security_name": "Laxmi Sunrise Bank Limited Promoter Share",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "469": {
+   "symbol": "NIMBPO",
+   "security_name": "Nepal Investment Mega Bank Ltd. Promoter Share",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "493": {
+   "symbol": "CZBILP",
+   "security_name": "Citizens Bank Internatioal Limited Promoter Share",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "579": {
+   "symbol": "JBBLPO",
+   "security_name": "Jyoti Bikash  Bank Ltd. Promoter Share",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "609": {
+   "symbol": "MDBPO",
+   "security_name": "Miteri Development Bank Ltd. Promoter Share",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "634": {
+   "symbol": "RBCLPO",
+   "security_name": "Rastriya Beema Company Limited Promoter Share",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "700": {
+   "symbol": "HEIP",
+   "security_name": "Himalayan Everest Insurance Limited Promoter",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "708": {
+   "symbol": "SADBLP",
+   "security_name": "Shangrila Development Bank Ltd. Promoter Share",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "722": {
+   "symbol": "FMDBLP",
+   "security_name": "First Micro Finance Laghubitta Bittiya Sanstha Limited Promoter Share",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "2770": {
+   "symbol": "SEF",
+   "security_name": "Siddhartha Equity Fund",
+   "instrument_class": "MUTUAL_FUND",
+   "mapping_consistent": true
+  },
+  "2825": {
+   "symbol": "NICAD85/86",
+   "security_name": "10% NIC Asia Debenture 2085/86",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "2827": {
+   "symbol": "GLBSLP",
+   "security_name": "Gurans Laghubitta Bittiya Sanstha Limited Promoter Share",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "2833": {
+   "symbol": "ILBSP",
+   "security_name": "Infinity Laghubitta Bittiya Sanstha Limited Promoter Share",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "2835": {
+   "symbol": "NBF2",
+   "security_name": "NABIL BALANCED FUND-2",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "2850": {
+   "symbol": "NMBD2085",
+   "security_name": "10 % NMB DEBENTURE 2085",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "2859": {
+   "symbol": "SIGS2",
+   "security_name": "Siddhartha Investment Growth Scheme - 2",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "2863": {
+   "symbol": "NICBF",
+   "security_name": "NIC Asia Balanced Fund",
+   "instrument_class": "MUTUAL_FUND",
+   "mapping_consistent": true
+  },
+  "2877": {
+   "symbol": "SFMF",
+   "security_name": "Sunrise First Mutual Fund",
+   "instrument_class": "MUTUAL_FUND",
+   "mapping_consistent": true
+  },
+  "2878": {
+   "symbol": "SRBLD83",
+   "security_name": "10.25% Sunrise Bank Debenture 2083",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "2882": {
+   "symbol": "ICFCD83",
+   "security_name": "12% ICFC Finance Limited Debenture 2083",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "2883": {
+   "symbol": "GWFD83",
+   "security_name": "12 % Goodwill Finance Limited Debenture 2083",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "2886": {
+   "symbol": "ADBLD83",
+   "security_name": "10.35% Agricultural Bank Debenture 2083",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "2892": {
+   "symbol": "NBLD82",
+   "security_name": "10% Nabil Debenture 2082",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "2902": {
+   "symbol": "LUK",
+   "security_name": "Laxmi Unnati Kosh",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "2904": {
+   "symbol": "PBLD84",
+   "security_name": "10% Prabhu Bank Debenture 2084 ",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "2912": {
+   "symbol": "SBLD84",
+   "security_name": "8.5% SBL Debenture 2084",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "2922": {
+   "symbol": "SBD87",
+   "security_name": "8.5% Sanima Debenture 2087",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "2923": {
+   "symbol": "SLCF",
+   "security_name": "Sanima Large Cap Fund",
+   "instrument_class": "MUTUAL_FUND",
+   "mapping_consistent": true
+  },
+  "2931": {
+   "symbol": "NIBD84",
+   "security_name": "8.5% Nepal Investment Bank Debenture 2084",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "2932": {
+   "symbol": "MFLD85",
+   "security_name": "9.5% Manjushree Finance Limited Debenture 2085",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "2933": {
+   "symbol": "KEF",
+   "security_name": "Kumari Equity Fund",
+   "instrument_class": "MUTUAL_FUND",
+   "mapping_consistent": true
+  },
+  "2937": {
+   "symbol": "SBCF",
+   "security_name": "Sunrise Bluechip Fund",
+   "instrument_class": "MUTUAL_FUND",
+   "mapping_consistent": true
+  },
+  "4947": {
+   "symbol": "PSF",
+   "security_name": "Prabhu Select Fund",
+   "instrument_class": "MUTUAL_FUND",
+   "mapping_consistent": true
+  },
+  "4948": {
+   "symbol": "KSBBLD87",
+   "security_name": "9% Kamana Sewa Bikas Bank Limited Debenture 2087",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "4949": {
+   "symbol": "NIBSF2",
+   "security_name": "NIBL Samriddhi Fund -2",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "4959": {
+   "symbol": "NBLD87",
+   "security_name": "8.5% Nepal Bank Debenture 2087",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "4961": {
+   "symbol": "BOKD86",
+   "security_name": "8.5% BOK Debenture 2086",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "4967": {
+   "symbol": "NICSF",
+   "security_name": "NIC Asia Select Fund 30",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "4968": {
+   "symbol": "RMF1",
+   "security_name": "RBB Mutual Fund 1",
+   "instrument_class": "MUTUAL_FUND",
+   "mapping_consistent": true
+  },
+  "4969": {
+   "symbol": "MND84/85",
+   "security_name": "Muktinath Debenture 2084/85",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "5984": {
+   "symbol": "LBLD88",
+   "security_name": "8.5% Laxmi Bank Debenture 2088",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "6984": {
+   "symbol": "PBD85",
+   "security_name": "8.75 % Prime Debenture 2085",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "6985": {
+   "symbol": "SDBD87",
+   "security_name": "Shangri-la Development Bank Debenture 2087",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "7985": {
+   "symbol": "MBLD87",
+   "security_name": "8.5% Machhapuchchhre Debenture 2087",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "7986": {
+   "symbol": "NICD88",
+   "security_name": "NIC ASIA Rinpatra 2088",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "8003": {
+   "symbol": "RBBD83",
+   "security_name": "8.5% RBBL Debenture 2083",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "8004": {
+   "symbol": "GBILD86/87",
+   "security_name": "Global IME Bank Limited Debenture 2086/87",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "8020": {
+   "symbol": "JBBD87",
+   "security_name": "Jyoti Bikash Bank Bond 2087",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "8023": {
+   "symbol": "MMF1",
+   "security_name": "Mega Mutual Fund -1",
+   "instrument_class": "MUTUAL_FUND",
+   "mapping_consistent": true
+  },
+  "8024": {
+   "symbol": "NBF3",
+   "security_name": "Nabil Balanced Fund-3",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "8027": {
+   "symbol": "NBLD85",
+   "security_name": "Nabil Debenture 2085",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "8029": {
+   "symbol": "ADBLB86",
+   "security_name": "Agricultural Bond (8 Year)",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "8033": {
+   "symbol": "GBBD85",
+   "security_name": "Garima Debenture, 2085",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "8043": {
+   "symbol": "CBLD88",
+   "security_name": "Civil Bank Debenture 2088",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "8044": {
+   "symbol": "EBLD86",
+   "security_name": "Everest Bank Limited",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "8068": {
+   "symbol": "CCBD88",
+   "security_name": "Century Debenture 2088",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "8073": {
+   "symbol": "NICFC",
+   "security_name": "NIC Asia Flexi CAP Fund",
+   "instrument_class": "MUTUAL_FUND",
+   "mapping_consistent": true
+  },
+  "8074": {
+   "symbol": "KDBY",
+   "security_name": "Kumari Dhanabriddhi Yojana",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "8097": {
+   "symbol": "PBD88",
+   "security_name": "10% Prime Debenture 2088",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "8098": {
+   "symbol": "SBLD89",
+   "security_name": "10.75% SBL Debenture 2089",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "8105": {
+   "symbol": "NMBUR93/94",
+   "security_name": "NMB Energy Bond 4% - 2093/94 ",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "8106": {
+   "symbol": "GIBF1",
+   "security_name": "Global IME Balanced Fund-1",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "8109": {
+   "symbol": "SBD89",
+   "security_name": "10.25% Sanima Debenture 2089",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "8110": {
+   "symbol": "SBID83",
+   "security_name": "10.25% Nepal SBI Bank Debenture 2083",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "8111": {
+   "symbol": "HIDCLP",
+   "security_name": "Hydorelectricity Investment and Development Company Limited Promoter",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "8116": {
+   "symbol": "PBD84",
+   "security_name": "10.15% Prime Debenture 2084",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "8119": {
+   "symbol": "EBLD85",
+   "security_name": "10.50% Everest Bank Limited Debenture 2085",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "8125": {
+   "symbol": "NSIF2",
+   "security_name": "NMB Sulav Investment Fund - 2",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "9137": {
+   "symbol": "HBLD86",
+   "security_name": "Himalayan Bank Limited Bond, 2086",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "9138": {
+   "symbol": "NIBLGF",
+   "security_name": "NIBL Growth Fund",
+   "instrument_class": "MUTUAL_FUND",
+   "mapping_consistent": true
+  },
+  "9139": {
+   "symbol": "SAGF",
+   "security_name": "Sanima Growth Fund",
+   "instrument_class": "MUTUAL_FUND",
+   "mapping_consistent": true
+  },
+  "9141": {
+   "symbol": "NIFRAUR85/86",
+   "security_name": "NIFRA Uraj Rinpatra7%-2085/86",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "9152": {
+   "symbol": "EBLEB89",
+   "security_name": "Everest Bank Limited Energy Bond, 2089",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "9154": {
+   "symbol": "SFEF",
+   "security_name": "Sunrise Focused Equity Fund",
+   "instrument_class": "MUTUAL_FUND",
+   "mapping_consistent": true
+  },
+  "9168": {
+   "symbol": "GBILD84/85",
+   "security_name": "Global IME Bank Debenture, 2084/85",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "9174": {
+   "symbol": "PRSF",
+   "security_name": "Prabhu Smart Fund",
+   "instrument_class": "MUTUAL_FUND",
+   "mapping_consistent": true
+  },
+  "9177": {
+   "symbol": "SCBD",
+   "security_name": "10.30% Standard Chartered Bank Limited Debenture",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "9178": {
+   "symbol": "RMF2",
+   "security_name": "RBB Mutual Fund 2",
+   "instrument_class": "MUTUAL_FUND",
+   "mapping_consistent": true
+  },
+  "9182": {
+   "symbol": "SIGS3",
+   "security_name": "Siddhartha Investment Growth Scheme 3",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "9191": {
+   "symbol": "C30MF",
+   "security_name": "Citizens Super 30 Mutual Fund",
+   "instrument_class": "MUTUAL_FUND",
+   "mapping_consistent": true
+  },
+  "9195": {
+   "symbol": "MLBLD89",
+   "security_name": "11% Mahalaxmi Debenture 2089",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "9197": {
+   "symbol": "LBBLD89",
+   "security_name": "11% L.B.B.L. Debenture 2089",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "9198": {
+   "symbol": "LVF2",
+   "security_name": "Laxmi Value Fund 2",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "9211": {
+   "symbol": "SBID89",
+   "security_name": "9% Nepal SBI Bank Rinpatra 2089",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "9221": {
+   "symbol": "H8020",
+   "security_name": "Himalayan 80-20",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "9231": {
+   "symbol": "CIZBD90",
+   "security_name": "10% Citizens Bank Debenture 2090",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "9236": {
+   "symbol": "NICGF2",
+   "security_name": "NIC ASIA Growth Fund-2",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "9238": {
+   "symbol": "NABILD87",
+   "security_name": "9% Nabil Debenture 2087",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "9241": {
+   "symbol": "KSY",
+   "security_name": "Kumari Sabal Yojana",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "9243": {
+   "symbol": "NIMBD90",
+   "security_name": "10% NIMB Debenture 2090",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "9244": {
+   "symbol": "NIBLSTF",
+   "security_name": "NIBL Stable Fund",
+   "instrument_class": "MUTUAL_FUND",
+   "mapping_consistent": true
+  },
+  "9245": {
+   "symbol": "MNMF1",
+   "security_name": "Muktinath Mutual Fund 1",
+   "instrument_class": "MUTUAL_FUND",
+   "mapping_consistent": true
+  },
+  "9248": {
+   "symbol": "GSY",
+   "security_name": "Garima Samriddhi Yojana",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "9249": {
+   "symbol": "ICFCD88",
+   "security_name": "9% ICFC Finance Limited Debenture 2088",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "9254": {
+   "symbol": "NMBHF2",
+   "security_name": "NMB Hybrid Fund L- II",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "9255": {
+   "symbol": "EBLD91",
+   "security_name": "Everest Bank Limited Debenture 2091",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "9257": {
+   "symbol": "MBLEF",
+   "security_name": "MBL Equity Fund",
+   "instrument_class": "MUTUAL_FUND",
+   "mapping_consistent": true
+  },
+  "9259": {
+   "symbol": "RSY",
+   "security_name": "Reliable Samriddhi Yojana",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "9261": {
+   "symbol": "NIFRAGED",
+   "security_name": "Nifra Green Energy Debenture 6% - 2088/89",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "9264": {
+   "symbol": "RBBD2088",
+   "security_name": "7% RBBL Debenture 2088",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "9266": {
+   "symbol": "NICAD2091",
+   "security_name": "7% NIC ASIA Debenture 2091",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "9269": {
+   "symbol": "GBIMESY2",
+   "security_name": "Global IME Sammunat Yojana -2",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "9271": {
+   "symbol": "SBLD2091",
+   "security_name": "7.25% SBL Debenture 2091",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "9286": {
+   "symbol": "SHINED",
+   "security_name": "Shine Resunga Debenture",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "9290": {
+   "symbol": "HLICF",
+   "security_name": "HLI Large Cap Fund",
+   "instrument_class": "MUTUAL_FUND",
+   "mapping_consistent": true
+  },
+  "9299": {
+   "symbol": "NABILD2089",
+   "security_name": "7% Nabil Debenture 2089",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "9302": {
+   "symbol": "RBBF40",
+   "security_name": "RBB Focus 40",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "9304": {
+   "symbol": "CSY",
+   "security_name": "Citizens Santulit Yojana",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "9312": {
+   "symbol": "NSY",
+   "security_name": "Nepal Life Samriddhi Lagani Yojana",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "9327": {
+   "symbol": "ICFCD89",
+   "security_name": "8% ICFC Finance Limited Debenture 2089",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "9348": {
+   "symbol": "SEF2",
+   "security_name": "Siddhartha Equity Fund 2",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "9349": {
+   "symbol": "SAEF2",
+   "security_name": "Sanima Equity Fund-2",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "9350": {
+   "symbol": "LSH12",
+   "security_name": "LS Horizon 12",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "9351": {
+   "symbol": "RSY2",
+   "security_name": "Reliable Samriddhi Yojana -2",
+   "instrument_class": "OTHER_NON_EQUITY",
+   "mapping_consistent": true
+  },
+  "9354": {
+   "symbol": "PBD93",
+   "security_name": "6.25% Prime Bank Debenture, 2093",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "9355": {
+   "symbol": "LSD92",
+   "security_name": "7% Laxmi Sunrise Debenture 2092",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  },
+  "9357": {
+   "symbol": "NICEF",
+   "security_name": "NIC ASIA Equity Opportunity Fund",
+   "instrument_class": "MUTUAL_FUND",
+   "mapping_consistent": true
+  },
+  "9358": {
+   "symbol": "MNMF2",
+   "security_name": "Muktinath Mutual Fund 2",
+   "instrument_class": "MUTUAL_FUND",
+   "mapping_consistent": true
+  },
+  "9359": {
+   "symbol": "RBBD89",
+   "security_name": "6% RBBL Debenture 2089",
+   "instrument_class": "DEBENTURE",
+   "mapping_consistent": true
+  }
+ },
+ "unresolved": [],
+ "class_counts": {
+  "OTHER_NON_EQUITY": 42,
+  "MUTUAL_FUND": 22,
+  "DEBENTURE": 56
+ },
+ "disposition": "all resolved identities are NON-EQUITY instruments (mutual funds / debentures / other) \u2014 rows remain RESTRICTED under non-equity scope; pseudo-keys superseded by authoritative symbol identity",
+ "financial": {
+  "budget_usd": 0
+ },
+ "status": "READY_FOR_INDEPENDENT_REVIEW"
+}
