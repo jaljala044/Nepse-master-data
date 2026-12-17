@@ -33,10 +33,21 @@ def sha256_file(p: Path) -> str:
 
 
 def dec(v):
+    """Parse finite decimal values; missing and non-finite values stay invalid."""
+    if v is None or str(v).strip() == "":
+        return None
     try:
-        return Decimal(str(v).replace(",", ""))
+        value = Decimal(str(v).replace(",", "").strip())
     except Exception:
         return None
+    return value if value.is_finite() else None
+
+
+def required_dec(v, context: str) -> Decimal:
+    value = dec(v)
+    if value is None:
+        raise ValueError(f"invalid_or_missing_amount:{context}:{v!r}")
+    return value
 
 
 def iter_overlay(path: Path):
@@ -50,11 +61,13 @@ def load_symbol_date_sum(path: Path) -> dict[tuple[str, str], Decimal]:
     if not path.exists():
         return out
     with open(path, newline="", encoding="utf-8-sig", errors="replace") as f:
-        for r in csv.DictReader(f):
+        for row_number, r in enumerate(csv.DictReader(f), start=1):
             d, s = (r.get("date") or r.get("businessDate") or "").strip(), \
                    (r.get("stock_symbol") or r.get("stockSymbol") or "").strip().upper()
-            a = dec(r.get("amount") or r.get("contractAmount"))
-            if d and s and a is not None:
+            if d and s:
+                a = required_dec(
+                    r.get("amount") or r.get("contractAmount"),
+                    f"{path}:row={row_number}:amount")
                 k = (s, d[:10])
                 out[k] = out.get(k, Decimal(0)) + a
     return out
@@ -85,16 +98,20 @@ def build_extra_indexes(staging: Path) -> dict[str, dict]:
         if p.name.endswith(".meta.json"):
             continue
         try:
-            d = json.loads(p.read_text())
-        except Exception:
-            continue
+            d = json.loads(p.read_text(encoding="utf-8"), parse_float=Decimal)
+        except Exception as exc:
+            raise ValueError(f"invalid_official_daily_json:{p}") from exc
         content = d.get("content") if isinstance(d, dict) else d
         if not isinstance(content, list):
-            continue
-        for c in content:
-            sym, bd = str(c.get("symbol", "")).upper(), str(c.get("businessDate", ""))[:10]
-            tv = dec(c.get("totalTradedValue"))
-            if sym and bd and tv is not None:
+            raise ValueError(f"invalid_official_daily_payload_not_list:{p}")
+        for row_number, item in enumerate(content, start=1):
+            if not isinstance(item, dict):
+                raise ValueError(f"invalid_official_daily_row:{p}:{row_number}")
+            sym, bd = str(item.get("symbol", "")).upper(), str(item.get("businessDate", ""))[:10]
+            if sym and bd:
+                tv = required_dec(
+                    item.get("totalTradedValue"),
+                    f"{p}:row={row_number}:totalTradedValue")
                 idx["official"][(sym, bd)] = tv
     return idx
 
@@ -315,13 +332,13 @@ def main() -> int:
         per = {}
         try:
             with open(files["kaggle"], newline="", encoding="utf-8-sig", errors="replace") as f:
-                per["kaggle"] = {str(r.get("Transact. No.")): dec(r.get("Amount"))
+                per["kaggle"] = {str(r.get("Transact. No.")): required_dec(r.get("Amount"), f"{files['kaggle']}:{sym}:Amount")
                                  for r in csv.DictReader(f) if str(r.get("Symbol", "")).upper() == sym}
         except Exception:
             per["kaggle"] = {}
         try:
             doc = json.loads(files["chukul"].read_text())
-            per["chukul"] = {str(r.get("transaction")): dec(r.get("amount"))
+            per["chukul"] = {str(r.get("transaction")): required_dec(r.get("amount"), f"{files['chukul']}:{sym}:amount")
                              for r in doc if str(r.get("symbol", "")).upper() == sym}
         except Exception:
             per["chukul"] = {}
@@ -330,7 +347,7 @@ def main() -> int:
             with gzip.open(files["hf"], "rt", newline="", encoding="utf-8-sig", errors="replace") as f:
                 for r in csv.DictReader(f):
                     if str(r.get("stock_symbol", "")).upper() == sym:
-                        per["hf"][str(r.get("contract_no"))] = dec(r.get("amount"))
+                        per["hf"][str(r.get("contract_no"))] = required_dec(r.get("amount"), f"{files['hf']}:{sym}:amount")
         except Exception:
             pass
         all_ids = set().union(*[set(v) for v in per.values()])
@@ -354,16 +371,16 @@ def main() -> int:
         kg = kg_root / y / f"{y}_{m}_{d}_floorsheet.csv"
         ck = ck_root / f"{date}.json"
         hf = staging_hf / f"{date}.csv.gz"
-        ledger = dec(rr["ledger_turnover"])
+        ledger = required_dec(rr["ledger_turnover"], f"{rr['symbol']}:{rr['trade_date']}:ledger")
         res = {"symbol": sym, "date": date, "ledger": str(ledger)}
         for name, path in (("kaggle", kg), ("chukul", ck), ("hf", hf)):
             try:
                 if name == "chukul":
                     doc = json.loads(path.read_text())
                     rows_s = [r for r in doc if str(r.get("symbol", "")).upper() == sym]
-                    qty = [dec(r.get("quantity")) for r in rows_s]
-                    rate = [dec(r.get("rate")) for r in rows_s]
-                    amt = [dec(r.get("amount")) for r in rows_s]
+                    qty = [required_dec(r.get("quantity"), f"{path}:quantity") for r in rows_s]
+                    rate = [required_dec(r.get("rate"), f"{path}:rate") for r in rows_s]
+                    amt = [required_dec(r.get("amount"), f"{path}:amount") for r in rows_s]
                 elif name == "hf":
                     rows_s = []
                     with gzip.open(path, "rt", newline="", encoding="utf-8-sig", errors="replace") as f:
@@ -379,18 +396,16 @@ def main() -> int:
                         for r in csv.DictReader(f):
                             if str(r.get("Symbol", "")).upper() == sym:
                                 rows_s.append(r)
-                    qty = [dec(r.get("Quantity")) for r in rows_s]
-                    rate = [dec(r.get("Rate")) for r in rows_s]
-                    amt = [dec(r.get("Amount")) for r in rows_s]
+                    qty = [required_dec(r.get("Quantity"), f"{path}:Quantity") for r in rows_s]
+                    rate = [required_dec(r.get("Rate"), f"{path}:Rate") for r in rows_s]
+                    amt = [required_dec(r.get("Amount"), f"{path}:Amount") for r in rows_s]
                 if not amt:
                     res[name] = "NO_ROWS"
                     continue
-                sum_amt = sum(a for a in amt if a is not None)
-                sum_qr = sum((q * r_ for q, r_ in zip(qty, rate)
-                              if q is not None and r_ is not None), Decimal(0))
+                sum_amt = sum(amt, Decimal(0))
+                sum_qr = sum((q * r_ for q, r_ in zip(qty, rate)), Decimal(0))
                 sum_round_qr = sum(((q * r_).quantize(Decimal("0.01"))
-                                    for q, r_ in zip(qty, rate)
-                                    if q is not None and r_ is not None), Decimal(0))
+                                    for q, r_ in zip(qty, rate)), Decimal(0))
                 res[name] = {
                     "n": len(amt),
                     "sum_stated_amount": str(sum_amt),
