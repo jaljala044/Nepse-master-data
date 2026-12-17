@@ -18,7 +18,7 @@ All seven dates are independently classified as `verified_open`, but no qualifyi
 | Qualifying transaction rows | **0** |
 | Admitted records | **0** |
 
-The P269 candidate ledger is pinned by Git blob SHA-1 `3ea9480717e9e34ff1d2b0075a1b587eaeed68fb`; the P321 availability ledger is pinned by Git blob SHA-1 `ba257bb7e7ca292a82d8159a90cb3386448e28f3`. Each date has one 61-byte header-only floorsheet placeholder (SHA-256 `b2e6aa5a5c211ff810c32236e04398a179036f9541707919f61b5db55d2ab381`) plus one index file and one EOD OHLCV file. Their individual SHA-256 values and byte lengths are in the accompanying CSV.
+The P269 candidate ledger is pinned by Git blob SHA-1 `3ea9480717e9e34ff1d2b0075a1b587eaeed68fb`; the P321 availability ledger is pinned by Git blob SHA-1 `ba257bb7e7ca292a82d8159a90cb3386448e28f3`. Each date has one 61-byte header-only floorsheet placeholder (SHA-256 `b2e6aa3a5c211ff810c32236e04398a179036f9541707919f61b5db55d2ab381`) plus one index file and one EOD OHLCV file. Their individual SHA-256 values and byte lengths are in the accompanying CSV.
 
 **A header-only placeholder is not evidence of no trades.** All seven dates remain verified-open and floorsheet-missing. No OHLCV, index, turnover aggregate, or secondary daily bar was substituted for transaction evidence.
 
@@ -47,7 +47,7 @@ The per-date CSV records the P269 candidate paths, SHA-256 hashes, byte lengths,
 
 ## Search method and limits
 
-1. Reused the committed P269 archive-tree, mirror-root and 18 ZIP-central-directory search; its recorded search included `NEPSE Historical Floorsheet.zip` (2,678 entries).
+1. Reused the historical P269 search report at commit `cdca662f3c713cb6fe9672d7d71b00b63b29edc3`, `evidence/p269_raw_archive_verification_2026-12-01.json` (Git blob `f519854bec14c885f8b2f2f3d48666b0d5c05e03`). Its scope lists 17 ZIP paths and desktop archive/mirror roots, not the external drive. This is recorded historical scope, not a fresh physical scan. [Pinned report](https://github.com/jaljala044/Nepse-master-data/blob/cdca662f3c713cb6fe9672d7d71b00b63b29edc3/evidence/p269_raw_archive_verification_2026-12-01.json).
 2. Reused P269 raw-candidate metadata and P321 per-date availability, rather than repeating historical collection.
 3. Inspected public GitHub/Hugging Face dataset descriptions for contract-level coverage and excluded EOD-only datasets, later-starting floorsheet datasets and latest-session-only scrapers.
 4. No private workstation cache was mounted in this execution. Therefore this is a bounded `NOT_FOUND_WITHIN_SEARCH_SCOPE`, not a claim that no copy exists anywhere.
