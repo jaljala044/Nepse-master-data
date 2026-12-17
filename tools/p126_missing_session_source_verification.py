@@ -21,6 +21,7 @@ import argparse
 import csv
 import gzip
 import hashlib
+import io
 import json
 import re
 import sys
@@ -92,10 +93,16 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def open_maybe_gz(path: Path):
+def open_maybe_gz(path: Path, raw_bytes: bytes | None = None):
+    if raw_bytes is None:
+        if path.suffix == ".gz":
+            return gzip.open(path, "rt", newline="", errors="replace")
+        return open(path, "r", newline="", errors="replace")
     if path.suffix == ".gz":
-        return gzip.open(path, "rt", newline="", errors="replace")
-    return open(path, "r", newline="", errors="replace")
+        payload = gzip.decompress(raw_bytes)
+    else:
+        payload = raw_bytes
+    return io.StringIO(payload.decode("utf-8", errors="replace"), newline="")
 
 
 def lineage_of(rel: str) -> str:
@@ -104,9 +111,9 @@ def lineage_of(rel: str) -> str:
     return LINEAGE_CLASS.get(top, "UNMAPPED:" + top)
 
 
-def inspect_csv(path: Path, date: str):
+def inspect_csv(path: Path, date: str, raw_bytes: bytes | None = None):
     """Generic CSV inspection for srijan daily / floorsheet layouts."""
-    with open_maybe_gz(path) as f:
+    with open_maybe_gz(path, raw_bytes=raw_bytes) as f:
         rows = list(csv.reader(f))
     if not rows:
         return {"format": "csv", "schema_status": "EMPTY_FILE",
@@ -309,13 +316,14 @@ def run(staging_roots):
                 row = dict(row)
                 row["resolved_root"] = root_label
                 row["found"] = "true"
-                row["bytes"] = cand.stat().st_size
-                row["sha256"] = sha256_file(cand)
+                payload = cand.read_bytes()
+                row["bytes"] = len(payload)
+                row["sha256"] = hashlib.sha256(payload).hexdigest()
                 try:
                     if cand.suffix == ".json":
-                        insp = inspect_json_floorsheet(cand, date)
+                        insp = inspect_json_floorsheet(cand, date, raw_bytes=payload)
                     else:
-                        insp = inspect_csv(cand, date)
+                        insp = inspect_csv(cand, date, raw_bytes=payload)
                 except (OSError, UnicodeDecodeError, csv.Error) as exc:
                     insp = {"format": "", "schema_status": "READ_ERROR",
                             "row_count": "", "symbol_count": "",
