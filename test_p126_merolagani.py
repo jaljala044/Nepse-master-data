@@ -1,0 +1,106 @@
+"""Regression tests for the public Merolagani recovery adapter."""
+import sqlite3
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools.p126_merolagani import DATE_FIELD, PAGER, Page, ValidationError, gather, install
+
+DAY = "2017-03-06"
+CONTRACT = "2017030601000001"
+
+
+def page(first, last, total, pages, row, date="2017/03/06"):
+    cells = "".join(f"<td>{v}</td>" for v in row)
+    header = "".join(f"<th>{v}</th>" for v in
+                     ("#", "Transact. No.", "Symbol", "Buyer", "Seller", "Quantity", "Rate", "Amount"))
+    return (f'<input name="{DATE_FIELD}" type="text" value="{date}">'
+            '<input name="__VIEWSTATE" type="hidden" value="fixture">'
+            f'<span>Showing {first} - {last} of {total} records. [Total pages: {pages}]</span>'
+            f'<table><tr>{header}</tr><tr>{cells}</tr></table>').encode()
+
+
+def row(serial=1, contract=CONTRACT, amount="21.00"):
+    return (serial, contract, "NABIL", "58", "42", 2, "10.50", amount)
+
+
+class MerolaganiRecoveryTests(unittest.TestCase):
+    def test_source_empty_is_distinct_from_a_tape(self):
+        content = (f'<input name="{DATE_FIELD}" type="text" value="2017/03/06">'
+                   "<div>Could not find floorsheet matching the search criteria</div>").encode()
+        self.assertEqual(Page(content).trades(DAY), (None, []))
+
+    def test_rejects_echoed_date_with_wrong_contract_date(self):
+        with self.assertRaisesRegex(ValidationError, "wrong date"):
+            Page(page(1, 1, 1, 1, row(contract="2017030701000001"))).trades(DAY)
+
+    def test_rejects_invalid_amount(self):
+        with self.assertRaisesRegex(ValidationError, "differs from amount"):
+            Page(page(1, 1, 1, 1, row(amount="20.99"))).trades(DAY)
+
+    def test_rejects_rows_beyond_pager_and_conflicting_empty_message(self):
+        response = page(1, 1, 1, 1, row())
+        repeated = response.replace(b"</table>", response.split(b"</th></tr>")[1])
+        with self.assertRaisesRegex(ValidationError, "more transactions"):
+            Page(repeated).trades(DAY)
+        with self.assertRaisesRegex(ValidationError, "conflicts with transaction data"):
+            Page(response + b"Could not find floorsheet matching the search criteria").trades(DAY)
+
+    def test_two_pages_and_repeated_contract_rejection(self):
+        for contract in ("2017030601000002", CONTRACT):
+            with self.subTest(contract=contract):
+                responses = {
+                    None: page(1, 1, 2, 2, row()),
+                    1: page(1, 1, 2, 2, row()),
+                    2: page(2, 2, 2, 2, row(2, contract)),
+                }
+                def request(form, number):
+                    if number == 2:
+                        self.assertEqual(form[PAGER + "hdnCurrentPage"], "2")
+                        self.assertEqual(form[DATE_FIELD], "2017/03/06")
+                    return responses[number]
+                if contract == CONTRACT:
+                    with self.assertRaisesRegex(ValidationError, "Repeated or conflicting"):
+                        gather(DAY, request)
+                else:
+                    self.assertEqual([item[0] for item in gather(DAY, request)], [CONTRACT, contract])
+
+    def test_rejects_repeated_page(self):
+        repeated = page(1, 1, 2, 2, row())
+        with self.assertRaisesRegex(ValidationError, "Page repeated"):
+            gather(DAY, lambda form, number: repeated)
+
+    def test_refuses_empty_tape_and_database_symlink(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "p126-merolagani-restricted.sqlite"
+            with self.assertRaisesRegex(ValidationError, "empty provider tape"):
+                install(path, DAY, [])
+            self.assertFalse(path.exists())
+            target = Path(temp) / "original.sqlite"
+            target.write_bytes(b"keep")
+            path.symlink_to(target)
+            with self.assertRaisesRegex(ValidationError, "database symlink"):
+                install(path, DAY, [row()[1:]])
+            self.assertEqual(target.read_bytes(), b"keep")
+
+    def test_database_read_back_replay_and_conflict_rollback(self):
+        trades = [row()[1:]]
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "p126-merolagani-restricted.sqlite"
+            self.assertEqual(install(path, DAY, trades), "STAGED_SOURCE_CANDIDATE")
+            before = path.read_bytes()
+            self.assertEqual(install(path, DAY, trades), "VERIFIED_REPLAY")
+            with self.assertRaises(ValidationError):
+                install(path, DAY, [row(amount="22.00")[1:]])
+            self.assertEqual(path.read_bytes(), before)
+            # A conflict in a new session rolls back its preceding successful insert.
+            other_rows = [row(contract="2017030501000001")[1:], row()[1:]]
+            with self.assertRaises(sqlite3.IntegrityError):
+                install(path, "2017-03-05", other_rows)
+            with sqlite3.connect(path) as connection:
+                actual = connection.execute("SELECT trade_date, contract FROM merolagani_candidates").fetchall()
+                self.assertEqual(actual, [(DAY, CONTRACT)])
+
+
+if __name__ == "__main__":
+    unittest.main()

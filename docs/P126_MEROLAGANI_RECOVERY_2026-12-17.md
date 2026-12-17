@@ -1,0 +1,46 @@
+# P126 Merolagani recovery
+
+This investigation is limited to the 31 open post-2015 dates in issue #126. The completed July 24, 2026 implementation from #147 is preserved. The count ledger from #149 is the baseline for the 26 gross shortfalls and the March 6 excess. The four remaining dates have no identified transaction tape in that ledger.
+
+## Collection outcome
+
+All 31 target dates returned the provider's no-results response. January 11 and February 1, 2017 timed out on the first attempt and returned the no-results response on one retry. The [31-date register](../evidence/p126_merolagani_31_date_register_2026-12-17.csv) records each result and response SHA-256. Merolagani supplied zero transaction rows. All dates remain on HOLD and there was no historical database write.
+
+## Collection method
+
+The collector uses the public [Merolagani datewise floorsheet](https://merolagani.com/Floorsheet.aspx) with the Web Forms search and paging controls. A transport check selected a recent non-default session in both MM/DD/YYYY and YYYY/MM/DD formats and verified the returned contract date on the first page. A separate pagination check requested the first two pages and verified the displayed serial ranges. Neither check retained, staged, or reconciled out-of-scope transactions.
+
+For collection, the parser requires the returned date and date prefix on every contract, validates exact arithmetic and whole-share quantities, checks all serial ranges against pagination totals, and rejects duplicate contracts. A provider no-results page is recorded as unavailable source coverage. A request timeout is recorded separately. Review any complete returned tape against the effective-dated security master, segment and daily market controls before considering it reconciled. The SQLite path is isolated and stores source candidates only.
+
+## March 6, 2017
+
+| Source | Contracts | Quantity | Turnover (NPR) |
+| --- | ---: | ---: | ---: |
+| Kaggle archive extract | 5,450 | 1,492,020 | 719,251,832.68 |
+| Existing daily control | 4,906 | 1,252,821 | 655,004,587.00 |
+| Kaggle minus daily control | +544 | +239,199 | +64,247,245.68 |
+| Srijan archived daily symbol rows | Unavailable | 1,252,821 | 655,004,593.00 |
+| Merolagani public form | Unavailable | Unavailable | Unavailable |
+
+The public form echoed the requested March 6 date in both date formats and returned its no-results message both times. These responses have no contract IDs for comparison. The Kaggle extract has 5,450 unique date-prefixed contract IDs and zero per-contract quantity × rate mismatches. Its member SHA-256 is `24d957e126ab18ba944cbd72fa6240f718d851254118e3b7f30697230ba01f21`. The source was the existing [Kaggle archive](https://www.kaggle.com/qramkrishna/nepal-stock-exchange-data).
+
+The [symbol comparison](../evidence/p126_march06_symbol_comparison_2026-12-17.csv) compares the Kaggle extract to the [pinned Srijan daily file](https://github.com/srijankarki07/nepse-data/blob/685c827ffbccfb8c0d3febcf5d85ac1f9c1b167b/data/daily/2017/2017-03-06.csv), SHA-256 `23fb63fc353f394ff70bb8a70ea785d3515abd50b189454f14762233d30906fb`. It yields 120 exact volume and amount matches, six exact volume matches with small amount differences shown in the CSV, 14 daily-only symbols and one archive-only symbol. The per-row arithmetic comparisons use decimals. This is a symbol-level diagnostic without a security-ID join.
+
+The archive-only symbol NCCB has 757 contracts, 297,081 shares and NPR 92,225,591.00. [Contemporaneous ShareSansar coverage](https://www.sharesansar.com/index.php/newsdetail/trading-of-nepal-credit-and-commerce-bank-resumes-after-merger-price-adjusted-to-rs-313-for-16-bonus-share) reports that NCCB trading resumed on March 6 after its merger. That coverage supports keeping the NCCB candidate rows for review and supplies no contract-level control. The retained article HTML has SHA-256 `d22adebd7e070f6ee6f6edc12c03f177522ba45544bf2ce30df402ed615e34ee`. The 14 daily-only symbols account for 57,882 shares and NPR 27,978,345.00 in the Srijan archive. This establishes a source coverage difference while the completeness and segment of the individual contracts remain unresolved. Preserve all 5,450 candidates.
+
+## Archive checks
+
+The Wayback availability lookup for March 6 returned a February 4, 2017 capture. For July 26, August 26 and August 30, 2020 it returned the same August 12, 2020 capture. The September 12, 2019 lookup returned HTTP 503 for the canonical URL. The alternate public hostname returned a September 22, 2019 capture. The bulk capture index returned HTTP 503. None of those checks supplied transaction rows for a target date.
+
+## Reproducibility
+
+```sh
+python -m unittest -v test_p126_merolagani
+python -m py_compile tools/p126_merolagani.py test_p126_merolagani.py
+```
+
+The local full repository suite passed 617 tests and all Python files compiled. The eight targeted collector regressions include a fresh SQLite read-back, an idempotent replay and a failed transaction that rolls back. These tests use fixtures.
+
+The 31-date register reuses the [scanner control matrix](https://github.com/jaljala044/nepse-elite-ai-scanner-pro/blob/b9a21e4dac6b4a74b3a85de7708da1245e01cd87/data/evidence/floorsheet-recovery-2026-12-08/32_date_floorsheet_recovery_matrix.csv) (Git blob `2449705f9f0b046cddb0ec5c00242a7dca80f551`) and the [prior #149 comparison](https://github.com/jaljala044/Nepse-master-data/blob/cd361eda7a66bcda9fbf7b9b219b67ecbd68d772/evidence/p126_gross_contract_gap_2026-12-17.csv). The executor can read staged workspace evidence and lacks the owner's external disk mount. Any private physical Merolagani archives remain unverified here.
+
+Production remains HOLD. AI and BUY remain disabled. Admitted records remain zero.
