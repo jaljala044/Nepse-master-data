@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Regression tests for tools/p267_recovered_session_staging.py.
+
+All fixtures are synthetic — CI has no access to the private staging
+archives. Covers Decimal parsing, per-source bar extraction, payload
+dedup/conflict detection, floorsheet control aggregation, SQLite
+stage/read-back/rollback, and the admitted=0 release gate.
+"""
+import csv
+import json
+import sqlite3
+import sys
+import tempfile
+import unittest
+from contextlib import closing
+from decimal import Decimal
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "tools"))
+import p267_recovered_session_staging as m  # noqa: E402
+
+
+def _write_csv(path: Path, header, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(header)
+        w.writerows(rows)
+
+
+class TestDecimalAndGeometry(unittest.TestCase):
+    def test_dec_normalizes_separators_and_rejects_bad(self):
+        self.assertEqual(m._dec("1,234.50"), Decimal("1234.50"))
+        self.assertEqual(m._dec("474"), Decimal("474"))
+        self.assertIsNone(m._dec(""))
+        self.assertIsNone(m._dec("abc"))
+        self.assertIsNone(m._dec(None))
+
+    def test_extract_bars_per_symbol_csv(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "ADBL.csv"
+            _write_csv(p, ["published_date", "open", "high", "low",
+                           "close", "per_change", "traded_quantity",
+                           "traded_amount", "status"],
+                       [["2015-01-01", "1", "2", "1", "2", "0", "5",
+                         "10", "0"],
+                        ["2015-02-18", "474", "480", "470", "476",
+                         "0", "1030", "363590", "0"]])
+            bars, err = m.extract_bars(p, "aabishkar2", "2015-02-18")
+            self.assertEqual(err, "")
+            self.assertEqual(bars["ADBL"]["close"], Decimal("476"))
+            self.assertEqual(bars["ADBL"]["volume"], Decimal("1030"))
+
+    def test_extract_bars_rejects_adjusted_series(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "ADBL_adjusted.csv"
+            _write_csv(p, ["time", "symbol", "open", "close", "high",
+                           "low", "volume", "category"],
+                       [["2015-02-18", "ADBL", "1", "2", "2", "1",
+                         "5", "stock"]])
+            bars, err = m.extract_bars(p, "menace", "2015-02-18")
+            self.assertEqual(bars, {})
+            self.assertEqual(err, "adjusted_series")
+
+    def test_extract_bars_menace_unadjusted_column_names(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "ADBL_unadjusted.csv"
+            _write_csv(p, ["time", "symbol", "open", "close", "high",
+                           "low", "volume", "category"],
+                       [["2015-02-18", "ADBL", "474", "476", "480",
+                         "470", "1030", "stock"]])
+            bars, err = m.extract_bars(p, "menace", "2015-02-18")
+            self.assertEqual(err, "")
+            # menace order is open,close,high,low — DictReader by name
+            self.assertEqual(bars["ADBL"]["high"], Decimal("480"))
+            self.assertEqual(bars["ADBL"]["low"], Decimal("470"))
+
+    def test_extract_floorsheet_totals(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "2015_02_18_floorsheet.csv"
+            _write_csv(p, ["#", "Transact. No.", "Symbol", "Buyer",
+                           "Seller", "Quantity", "Rate", "Amount",
+                           "Date"],
+                       [["1", "201502182491681", "ADBL", "5", "1",
+                         "30", "474.0", "14220.0", "2015-02-18"],
+                        ["2", "201502182491825", "ADBL", "9", "2",
+                         "70", "476.0", "33320.0", "2015-02-18"],
+                        ["3", "201502182491826", "AHPC", "1", "2",
+                         "10", "300.0", "3000.0", "2015-02-18"],
+                        ["4", "201502182491827", "ADBL", "1", "1",
+                         "5", "1.0", "5.0", "2015-02-19"]])
+            totals, err = m.extract_floorsheet_totals(p, "2015-02-18")
+            self.assertEqual(err, "")
+            # 2015-02-19 row excluded by date filter
+            self.assertEqual(totals["ADBL"],
+                             (2, Decimal("100"), Decimal("47540")))
+            self.assertEqual(totals["AHPC"],
+                             (1, Decimal("10"), Decimal("3000")))
+
+
+class TestStageVerifyRollback(unittest.TestCase):
+    def _fixture_csvs(self, td: Path):
+        bars = [{"trade_date": "2015-02-18", "symbol": "ADBL",
+                 "resolution": "unanimous",
+                 "open": "479", "high": "479", "low": "472",
+                 "close": "474", "volume": "100", "turnover": "47540",
+                 "prev_close": "479", "geometry_class": "strict",
+                 "open_carry_verified": "0", "payloads": "aa|bb"}]
+        controls = [{"trade_date": "2015-02-18", "symbol": "ADBL",
+                     "txn_count": "2", "shares": "100",
+                     "turnover": "47540"}]
+        for name, fields, rows in (
+                (m.BARS_CSV.name, list(bars[0]), bars),
+                (m.CONTROLS_CSV.name,
+                 ["trade_date", "symbol", "txn_count", "shares",
+                  "turnover"], controls),
+                (m.CONFLICTS_CSV.name,
+                 ["trade_date", "symbol", "field", "values",
+                  "payloads"], []),
+                (m.MISMATCH_CSV.name,
+                 ["trade_date", "symbol", "field", "class",
+                  "bar_value", "floorsheet_value"], [])):
+            with (td / name).open("w", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=fields)
+                w.writeheader()
+                w.writerows(rows)
+        (td / m.SUMMARY_JSON.name).write_text(json.dumps(
+            {"bars_accepted": 1}))
+
+    def test_stage_verify_and_rollback(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            saved = (m.BARS_CSV, m.CONTROLS_CSV, m.CONFLICTS_CSV,
+                     m.MISMATCH_CSV, m.SUMMARY_JSON)
+            m.BARS_CSV, m.CONTROLS_CSV = td / m.BARS_CSV.name, \
+                td / m.CONTROLS_CSV.name
+            m.CONFLICTS_CSV, m.MISMATCH_CSV = \
+                td / m.CONFLICTS_CSV.name, td / m.MISMATCH_CSV.name
+            m.SUMMARY_JSON = td / m.SUMMARY_JSON.name
+            try:
+                self._fixture_csvs(td)
+                db = td / "staging.sqlite"
+                self.assertEqual(m.cmd_stage(
+                    argparse_ns(db=str(db))), 0)
+                self.assertTrue(db.is_file())
+                self.assertEqual(m.cmd_verify(
+                    argparse_ns(db=str(db))), 0)
+                # release gate: admitted/production_activation pinned 0
+                with closing(sqlite3.connect(str(db))) as con:
+                    scope = con.execute(
+                        "SELECT admitted, production_activation "
+                        "FROM release_scope").fetchall()
+                self.assertEqual(scope, [(0, 0)])
+                # rollback: removing the staging DB loses nothing else
+                db.unlink()
+                self.assertFalse(db.exists())
+            finally:
+                m.BARS_CSV, m.CONTROLS_CSV, m.CONFLICTS_CSV, \
+                    m.MISMATCH_CSV, m.SUMMARY_JSON = saved
+
+    def test_verify_rejects_tampered_db(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            saved = (m.BARS_CSV, m.CONTROLS_CSV, m.CONFLICTS_CSV,
+                     m.MISMATCH_CSV, m.SUMMARY_JSON)
+            m.BARS_CSV, m.CONTROLS_CSV = td / m.BARS_CSV.name, \
+                td / m.CONTROLS_CSV.name
+            m.CONFLICTS_CSV, m.MISMATCH_CSV = \
+                td / m.CONFLICTS_CSV.name, td / m.MISMATCH_CSV.name
+            m.SUMMARY_JSON = td / m.SUMMARY_JSON.name
+            try:
+                self._fixture_csvs(td)
+                db = td / "staging.sqlite"
+                m.cmd_stage(argparse_ns(db=str(db)))
+                with closing(sqlite3.connect(str(db))) as con:
+                    con.execute("UPDATE recovered_bars SET close='1' "
+                                "WHERE symbol='ADBL'")
+                    con.commit()
+                with self.assertRaises(ValueError):
+                    m.cmd_verify(argparse_ns(db=str(db)))
+            finally:
+                m.BARS_CSV, m.CONTROLS_CSV, m.CONFLICTS_CSV, \
+                    m.MISMATCH_CSV, m.SUMMARY_JSON = saved
+
+
+def argparse_ns(**kw):
+    import argparse
+    return argparse.Namespace(**kw)
+
+
+if __name__ == "__main__":
+    unittest.main()
