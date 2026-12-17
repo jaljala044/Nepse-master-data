@@ -241,7 +241,7 @@ class ClassifyTests(unittest.TestCase):
         self.assertEqual(rec["turnover_status"], "ROUNDING_VARIANCE")
         self.assertEqual(
             rec["floorsheet_detail"],
-            "chukul=100.55:ROUNDING_VARIANCE;hf=100.55:ROUNDING_VARIANCE;kaggle=100.55:ROUNDING_VARIANCE")
+            "chukul=100.55;hf=100.55;kaggle=100.55")
 
     def test_rounding_requires_mutual_consistency(self):
         key = ("AAA", "1", "2024-01-02")
@@ -270,7 +270,8 @@ class ClassifyTests(unittest.TestCase):
         rec = prop.classify(key, "SOURCE_TURNOVER_PRESENT_NOT_CARRIED",
                             side, {}, fsidx)
         self.assertEqual(rec["turnover_status"], "CORROBORATED_FLOORSHEET")
-        self.assertEqual(rec["floorsheet_detail"], "hf=100:EXACT_AGREE;kaggle=200:CONFLICT")
+        self.assertEqual(rec["floorsheet_detail"], "hf=100;kaggle=200")
+        self.assertEqual(rec["floorsheet_verdicts"], "hf=EXACT_AGREE;kaggle=CONFLICT")
         corr = {key: prop.dec("100")}
         rec2 = prop.classify(key, "SOURCE_TURNOVER_PRESENT_NOT_CARRIED",
                              side, corr, fsidx)
@@ -295,7 +296,7 @@ class ClassifyTests(unittest.TestCase):
                             "SOURCE_TURNOVER_MISSING", {}, {}, fsidx)
         self.assertEqual(
             rec["floorsheet_detail"],
-            "hf=100:NO_SIDECAR_COMPARISON;kaggle=100:NO_SIDECAR_COMPARISON")
+            "hf=100;kaggle=100")
 
 
     def test_single_source_default(self):
