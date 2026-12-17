@@ -1,0 +1,74 @@
+{
+ "task": "FINAL_ACCEPTANCE_R28_R51",
+ "generated": "2026-12-02",
+ "resolution_matrix": {
+  "R28": "RESOLVED \u2014 strict per-symbol chronology; timestamp+contract+broker fields in dup key; integer-us ordering",
+  "R29": "RESOLVED \u2014 strict HH:MM:SS[.ffffff], integer microseconds, session bounds 10:00-15:15 NPT enforced",
+  "R30": "RESOLVED \u2014 contract_id required; 31 hf pairs demoted (2,313,342 invalid records, all missing_contract_id)",
+  "R31": "RESOLVED \u2014 positive integral qty only",
+  "R32": "RESOLVED \u2014 finite positive Decimal prices/amounts; >0.01 deviation invalid; <=0.01 -> rounding_review (v2 found 0 in real data)",
+  "R33": "RESOLVED \u2014 identical full-key dups benign; ANY field diff incl timestamp/broker -> quarantine",
+  "R34": "RESOLVED \u2014 checkpoint pins source+ref+output SHA; methodology version gate",
+  "R38": "RESOLVED \u2014 per-reason invalid accounting (invalid_by_reason per symbol + reason_total)",
+  "R39": "RESOLVED \u2014 207 pairs reprocessed v2; 60,647 ledger rows",
+  "R40": "PARTIAL \u2014 self fixtures INTEGRATION_PASS; external: Agent3 PR545 INTEGRATION_PASS (real rows executed), Agent11 PR549 45/45, Agent2 suites pass; Agent8/Agent9 PARTIAL",
+  "R41": "RESOLVED \u2014 reproducible parts+merge; methodology pinned",
+  "R42": "RESOLVED \u2014 70,886 candidates each exactly one disposition (t15 bridge)",
+  "R43": "RESOLVED \u2014 timestamps in duplicate comparison (test A: same cid+values diff ts -> conflict)",
+  "R44": "RESOLVED \u2014 all identity fields in dup key incl buyer/seller member ids",
+  "R45": "RESOLVED \u2014 consumer consumes T13 ledger not T06 manifest; demoted dates rejected (test E real data)",
+  "R46": "RESOLVED \u2014 decision timestamps enforced; only completed intervals before decision used (test F)",
+  "R47": "RESOLVED \u2014 input artifact hashes recorded (ledger+candles sha256 per fixture)",
+  "R48": "RESOLVED \u2014 FVG math corrected (c1.high<c3.low / c1.low>c3.high); BOS vs CHoCH distinct; tie-evidence ambiguity (count never implies ambiguity)",
+  "R49": "RESOLVED \u2014 arithmetic deviations need authenticated rounding rule; unresolved preserved as rounding_review",
+  "R50": "RESOLVED \u2014 candidate reconciliation bridge t15: 60,616 symbol + 10,270 pair dispositions = 70,886; 31-row discrepancy = __PAIR__ summary rows",
+  "R51": "PARTIAL \u2014 Agent3 consumer executed on real research rows (INTEGRATION_PASS); Agent8 canonical + Agent9 app not executed (worktree scope)"
+ },
+ "candidate_dispositions": {
+  "VERIFIED_OC": 58779,
+  "RESTRICTED_OC_MISMATCH": 1813,
+  "RESTRICTED_NO_REFERENCE": 24,
+  "RESTRICTED_PAIR_INTEGRITY": 10270,
+  "total": 70886
+ },
+ "invalid_records_by_reason": {
+  "missing_or_invalid_contract_id": 2313342
+ },
+ "ledger": {
+  "rows": 60647,
+  "symbol_rows": 60616,
+  "pair_rows": 31,
+  "sha256": "75f6fb78521fdd5185591655680ea6e782ef2250f630d05170636387ad90cb36"
+ },
+ "june26": "359/359 symbols reconciled vs P318: 154 time_order_oc + 205 tape-order agree, 0 contradictions",
+ "consumers": {
+  "agent3_pr545": {
+   "head": "cc69617d898478fea30bfe6f187e67dfd7433ca1",
+   "result": "INTEGRATION_PASS \u2014 evaluate_historical_segment executed on 12 real NABIL VERIFIED_OC sessions: synthetic-rights eligible, unverified-rights blocked(12), lookahead blocked, missing_bar blocked"
+  },
+  "agent11_pr549": {
+   "head": "55cdcc9adcfca239208430c264c0aac92c35c02b",
+   "result": "45/45 backtest QA tests pass"
+  },
+  "agent2_pr542": {
+   "head": "336fcff47f3a0abed3f53fa0269b39cf11f5e983",
+   "result": "smc_features 9/9, smc_confluence 5/5, scanner_eligibility 6/6, historical_segment_eligibility 60/60 pass"
+  },
+  "agent8_pr45": {
+   "head": "085ac02640fd79c1653315c0c085a99524278080",
+   "result": "PARTIAL \u2014 canonical release engine not executed against partitions"
+  },
+  "agent9_pr546": {
+   "head": "14f297af579f3cdb0d92e9ac4c5699021c63f9d4",
+   "result": "PARTIAL \u2014 integrated staging candidate not executed"
+  }
+ },
+ "hashes": {
+  "t16_results": "75eb2c606ddbe448ee919287c67dfae23a90fb719603bdceb3210424f41445b3",
+  "t15_bridge": "2f4e842e6bfc84b815059a498a47796f8c0721cb709d2915553272b690a7536a",
+  "consumer_fixtures_v2": "c49f08bb25e17331a6ae220ec0fa1a2e354aca87d09af739699f340f6e45f838"
+ },
+ "status": "READY_FOR_INDEPENDENT_REVIEW",
+ "admitted_records": 0,
+ "production_activation": false
+}

@@ -1,0 +1,20 @@
+{
+ "task": "T13_security_ledger",
+ "methodology": "t13-strict-timestamp-2.0.0",
+ "pairs": 207,
+ "ledger_rows": 60647,
+ "symbol_rows": 60616,
+ "pair_rows": 31,
+ "decision_counts": {
+  "RESTRICTED_PAIR_INTEGRITY": 31,
+  "VERIFIED_OC": 58779,
+  "RESTRICTED_OC_MISMATCH": 1813,
+  "RESTRICTED_NO_REFERENCE": 24
+ },
+ "invalid_by_reason": {
+  "missing_or_invalid_contract_id": 2313342
+ },
+ "candidate_rows": 70886,
+ "note": "per-symbol decisions; open/close=first/last EXECUTED prices, not official OC; session-level agreement never promotes",
+ "admitted_records": 0
+}
