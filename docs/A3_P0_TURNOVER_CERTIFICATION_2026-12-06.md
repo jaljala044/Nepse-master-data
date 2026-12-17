@@ -71,7 +71,11 @@ Conflict decomposition (1,712): 1,434 chukul-vs-kaggle disagreements concentrate
 
 ## T06 — adversarial tests
 
-`test_a3_turnover_certification.py` — **33 tests expected after the follow-up PR**: duplicate sidecar/corroboration/floorsheet keys rejected; non-decimal/NaN/Infinity rejected; non-EXACT_AGREE verdicts rejected; unknown floorsheet source rejected; bijection violation → `BIJECTION_VIOLATION`; missing → `MISSING` with empty value; candidate only on ≥2-source exact agreement; rounding variance requires mutual consistency and |Δ|<1; conflicts never promote; sidecar orphans surfaced.
+`test_a3_turnover_certification.py` — **38 test cases across the turnover propagation and floorsheet-index gates**: duplicate sidecar/corroboration/floorsheet keys rejected; non-decimal/NaN/Infinity rejected; non-EXACT_AGREE verdicts rejected; unknown floorsheet source rejected; bijection violation → `BIJECTION_VIOLATION`; missing → `MISSING` with empty value; candidate only on ≥2-source exact agreement; rounding variance requires mutual consistency and |Δ|<1; conflicts never promote; sidecar orphans surfaced.
+
+
+
+The floorsheet indexer now fails the run when a source file is malformed or unreadable instead of silently treating it as absent. Chukul JSON must parse as a list of symbol records; fractional JSON numbers are parsed directly as `Decimal`. Any invalid transaction amount taints that symbol's aggregate, including a symbol for which every amount is invalid. Index output is written to a same-directory temporary file and atomically replaced only after every requested source file has been processed successfully; a failed run preserves any previous output.
 
 ## T07 — Agent-8 coordination
 
