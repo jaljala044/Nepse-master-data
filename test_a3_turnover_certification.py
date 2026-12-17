@@ -3,6 +3,7 @@
 Covers missing, duplicate, conflicting and altered turnover evidence
 for tools/a3_turnover_propagation.py. Synthetic fixtures only.
 """
+import gzip
 import json
 import sys
 import tempfile
@@ -20,6 +21,103 @@ def _write_csv(path, fields, rows):
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(rows)
+
+
+
+class FloorsheetIndexFailClosedTests(unittest.TestCase):
+    def test_kaggle_amount_without_symbol_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "bad.csv"
+            path.write_text("Symbol,Amount\n,100\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "missing_kaggle_symbol"):
+                fsi.iter_kaggle(path).__next__()
+
+    def test_hf_amount_without_symbol_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "bad.csv.gz"
+            with gzip.open(path, "wt", encoding="utf-8", newline="") as stream:
+                stream.write("stock_symbol,amount\n,100\n")
+            with self.assertRaisesRegex(ValueError, "missing_hf_symbol"):
+                fsi.iter_hf(path).__next__()
+
+    def test_chukul_malformed_json_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "bad.json"
+            path.write_text("[", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "invalid_chukul_json"):
+                fsi.iter_chukul(path).__next__()
+
+    def test_chukul_non_list_payload_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "bad.json"
+            path.write_text('{"symbol":"AAA","amount":10}', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "not_list"):
+                fsi.iter_chukul(path).__next__()
+
+    def test_invalid_only_symbol_is_counted_and_withheld(self):
+        sums, tainted, rows_seen = fsi.aggregate_transactions(
+            [("AAA", None, "NaN")], {"AAA"})
+        self.assertNotIn("AAA", sums)
+        self.assertEqual(tainted["AAA"], "NaN")
+        self.assertEqual(rows_seen, 1)
+
+    def test_invalid_row_taints_valid_subtotal(self):
+        sums, tainted, rows_seen = fsi.aggregate_transactions(
+            [("AAA", fsi._dec("100"), "100"),
+             ("AAA", None, "NaN")], {"AAA"})
+        self.assertEqual(str(sums["AAA"][0]), "100")
+        self.assertIn("AAA", tainted)
+        self.assertEqual(rows_seen, 2)
+
+    def test_output_inside_staging_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            staging = root / "staging"
+            staging.mkdir()
+            sidecar = root / "sidecar.csv"
+            _write_csv(sidecar, ["symbol", "security_id", "trade_date",
+                                 "turnover"], [])
+            ledger = root / "ledger.csv"
+            _write_csv(ledger, ["symbol", "security_id", "trade_date",
+                                "turnover_evidence"], [])
+            output = staging / "index.jsonl"
+            argv = ["a3_turnover_floorsheet_index.py",
+                    "--staging", str(staging), "--sidecar", str(sidecar),
+                    "--ledger", str(ledger), "--source", "chukul",
+                    "--out", str(output)]
+            with patch("sys.argv", argv):
+                with self.assertRaisesRegex(ValueError, "outside_read_only_staging"):
+                    fsi.main()
+            self.assertFalse(output.exists())
+
+    def test_malformed_source_does_not_replace_existing_index(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            staging = root / "staging"
+            source = staging / "chukul_floorsheet" / "bydate"
+            source.mkdir(parents=True)
+            (source / "2024-01-02.json").write_text("[", encoding="utf-8")
+            sidecar = root / "sidecar.csv"
+            _write_csv(sidecar, ["symbol", "security_id", "trade_date",
+                                 "turnover"],
+                       [{"symbol": "AAA", "security_id": "1",
+                         "trade_date": "2024-01-02", "turnover": "100"}])
+            ledger = root / "ledger.csv"
+            _write_csv(ledger, ["symbol", "security_id", "trade_date",
+                                "turnover_evidence"], [])
+            output = root / "index.jsonl"
+            output.write_text("previous-valid-index\\n", encoding="utf-8")
+            argv = ["a3_turnover_floorsheet_index.py",
+                    "--staging", str(staging), "--sidecar", str(sidecar),
+                    "--ledger", str(ledger), "--source", "chukul",
+                    "--out", str(output)]
+            with patch("sys.argv", argv):
+                with self.assertRaisesRegex(RuntimeError, "source_file_rejected"):
+                    fsi.main()
+            self.assertEqual(output.read_text(encoding="utf-8"),
+                             "previous-valid-index\\n")
+            self.assertEqual([p.name for p in root.iterdir()
+                              if p.name.startswith(".index.jsonl.")], [])
 
 
 class LoaderAdversarialTests(unittest.TestCase):
@@ -268,11 +366,38 @@ class ClassifyTests(unittest.TestCase):
                             side, {}, fsidx)
         self.assertEqual(rec["turnover_status"], "CORROBORATED_FLOORSHEET")
         self.assertEqual(rec["floorsheet_detail"], "hf=100;kaggle=200")
+        self.assertEqual(rec["floorsheet_verdicts"], "hf=EXACT_AGREE;kaggle=CONFLICT")
         corr = {key: prop.dec("100")}
         rec2 = prop.classify(key, "SOURCE_TURNOVER_PRESENT_NOT_CARRIED",
                              side, corr, fsidx)
         self.assertEqual(rec2["turnover_status"], "CORROBORATED_OFFICIAL")
         self.assertEqual(rec2["floorsheet_detail"], "hf=100;kaggle=200")
+        self.assertEqual(rec2["floorsheet_verdicts"], "hf=EXACT_AGREE;kaggle=CONFLICT")
+
+    def test_rounding_and_conflict_verdicts_retained_per_source(self):
+        key = ("AAA", "1", "2024-01-02")
+        side = {key: prop.dec("100.6")}
+        fsidx = {("AAA", "2024-01-02"):
+                 self._fs(kaggle="100.55", hf="100.55", chukul="102")}
+        rec = prop.classify(key, "SOURCE_TURNOVER_PRESENT_NOT_CARRIED",
+                            side, {}, fsidx)
+        self.assertEqual(
+            rec["floorsheet_detail"],
+            "chukul=102;hf=100.55;kaggle=100.55")
+        self.assertEqual(
+            rec["floorsheet_verdicts"],
+            "chukul=CONFLICT;hf=CONFLICT;kaggle=CONFLICT")
+
+    def test_missing_record_detail_is_not_misrepresented_as_comparison(self):
+        fsidx = {("AAA", "2024-01-02"):
+                 self._fs(kaggle="100", hf="100")}
+        rec = prop.classify(("AAA", "1", "2024-01-02"),
+                            "SOURCE_TURNOVER_MISSING", {}, {}, fsidx)
+        self.assertEqual(rec["floorsheet_detail"], "hf=100;kaggle=100")
+        self.assertEqual(
+            rec["floorsheet_verdicts"],
+            "hf=NO_SIDECAR_COMPARISON;kaggle=NO_SIDECAR_COMPARISON")
+
 
     def test_single_source_default(self):
         key = ("AAA", "1", "2024-01-02")
