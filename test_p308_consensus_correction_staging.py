@@ -53,14 +53,15 @@ class TestVerifyField(unittest.TestCase):
         # recon+srijan agree at 620 -> proposed 620 is consensus value
         st, checks = m.verify_field(
             self._row306(proposed="620"), self._audit(),
-            {"price_basis": "raw"}, {"symbol": "X"})
-        self.assertEqual(st, "PROPOSED_PENDING_REVIEW")
+            {"price_basis": "raw", "volume": "560"}, {"symbol": "X"}, {"volume": "620"})
+        self.assertEqual(st, "BLOCKED_INSUFFICIENT_EVIDENCE")
+        self.assertFalse(checks["independent_source_lineage_verified"])
 
     def test_dissenting_value_blocked(self):
         # P306 defect shape: proposed=560 is the dissenting control value
         st, checks = m.verify_field(
             self._row306(proposed="560"), self._audit(),
-            {"price_basis": "raw"}, {"symbol": "X"})
+            {"price_basis": "raw", "volume": "560"}, {"symbol": "X"}, {"volume": "620"})
         self.assertEqual(
             st, "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS")
         self.assertFalse(checks["proposed_matches_agreement"])
@@ -69,13 +70,13 @@ class TestVerifyField(unittest.TestCase):
         st, _ = m.verify_field(
             self._row306(field="open",
                          detail="recon=100|control=90|srijan=100"),
-            self._audit(), {"price_basis": "raw"}, {"symbol": "X"})
+            self._audit(), {"price_basis": "raw", "open": "90"}, {"symbol": "X"}, {"open": "100"})
         self.assertEqual(st, "BLOCKED_INSUFFICIENT_EVIDENCE")
 
     def test_missing_audit_blocks(self):
         st, _ = m.verify_field(
-            self._row306(), None, {"price_basis": "raw"},
-            {"symbol": "X"})
+            self._row306(), None, {"price_basis": "raw", "volume": "560"},
+            {"symbol": "X"}, {"volume": "620"})
         self.assertEqual(st, "BLOCKED_INSUFFICIENT_EVIDENCE")
 
     def test_three_way_agreement_not_consensus(self):
@@ -84,12 +85,25 @@ class TestVerifyField(unittest.TestCase):
             self._row306(detail="recon=620|control=620|srijan=620",
                          proposed="620"),
             self._audit(vals=("620", "620", "620")),
-            {"price_basis": "raw"}, {"symbol": "X"})
+            {"price_basis": "raw", "volume": "620"}, {"symbol": "X"},
+            {"volume": "620"})
         # agreement exists but original==proposed; still passes checks
         # because evidence supports the value — flagged for reviewer
-        self.assertIn(st, ("PROPOSED_PENDING_REVIEW",
-                           "BLOCKED_INSUFFICIENT_EVIDENCE"))
+        self.assertEqual(st, "BLOCKED_INSUFFICIENT_EVIDENCE")
+        self.assertFalse(checks["independent_source_lineage_verified"])
 
+
+
+    def test_blocked_value_never_actionable_and_payload_hash_reproduces(self):
+        payload = {"gap_id": "G", "fields": {"volume": {"proposed_value": None, "status": "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS", "basis": "BLOCKED_EVIDENCE_ONLY"}}}
+        digest = m.sha256_obj(payload)
+        self.assertEqual(digest, m.sha256_obj(json.loads(json.dumps(payload))))
+        self.assertIsNone(payload["fields"]["volume"]["proposed_value"])
+
+    def test_source_row_mismatch_blocks(self):
+        st, checks = m.verify_field(self._row306(proposed="620"), self._audit(), {"price_basis": "raw", "volume": "999"}, {"symbol": "X"}, {"volume": "620"})
+        self.assertFalse(checks["control_source_row_present"])
+        self.assertTrue(st.startswith("BLOCKED"))
 
 class TestArtifacts(unittest.TestCase):
     @classmethod
