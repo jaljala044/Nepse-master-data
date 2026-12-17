@@ -38,6 +38,35 @@ class SourceIntegrityTests(unittest.TestCase):
                 [{"verdict": verdict}], "NOT_READY")
             self.assertEqual(status, "UNRESOLVED_INSUFFICIENT_EVIDENCE")
 
+    def test_each_gap_row_binds_all_consumed_source_refs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            date = "2016-01-01"
+            year = date[:4]
+            expected = [
+                ("inventory", p.P266_CSV),
+                ("register", p.P240_CSV),
+                ("mismatch", p.P226_CSV),
+                ("identity", p.IDENTITY_CSV),
+                ("reconstruction", p.RECON_DIR / f"{date}.csv"),
+                ("control", p.CONTROL_DIR / f"ohlcv_verified_{year}.csv"),
+                ("secondary_annotation",
+                 root / "data" / "staging" / "srijan_nepse_data"
+                 / "daily" / year / f"{date}.csv"),
+                ("ca_readiness", p.P248_READINESS),
+            ]
+            manifest = {"entries": [
+                {"role": role, "path": str(path), "status": "MISSING",
+                 "sha256": None, "bytes": None}
+                for role, path in expected
+            ]}
+            refs = p._row_source_refs(manifest, root, date)
+            self.assertEqual({entry["role"] for entry in refs},
+                             {role for role, _ in expected})
+            self.assertTrue(all(entry["path"] and entry["status"]
+                                for entry in refs))
+            self.assertEqual(len(refs), len(expected))
+
     def test_nonfinite_numeric(self):
         for value in ("NaN", "Infinity", "-Infinity"):
             self.assertIsNone(p._num(value))
