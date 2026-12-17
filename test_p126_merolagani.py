@@ -2,6 +2,7 @@
 import sqlite3
 import tempfile
 import unittest
+from decimal import Decimal
 from pathlib import Path
 
 from tools.p126_merolagani import (
