@@ -74,13 +74,13 @@ def read_rows(floorsheet, daily, corroboration, lookup):
     candles = []
     stream = io.StringIO(daily_bytes.decode("utf-8-sig"), newline="")
     for row in csv.DictReader(stream, strict=True):
-            symbol = row["Symbol"]
-            daily_totals = [Decimal(row[k].replace(",", "")) for k in ("Trans.", "Vol", "Turnover")]
-            require(daily_totals == totals.get(symbol), f"Daily market controls differ for {symbol}")
-            prices = [Decimal(row[k].replace(",", "")) for k in ("Open", "High", "Low", "Close")]
-            open_, high, low, close = prices
-            valid = all(p.is_finite() and p > 0 for p in prices) and low <= min(open_, close) <= max(open_, close) <= high
-            candles.append((symbol, *map(str, prices), int(valid), json.dumps(row, sort_keys=True)))
+        symbol = row["Symbol"]
+        daily_totals = [Decimal(row[k].replace(",", "")) for k in ("Trans.", "Vol", "Turnover")]
+        require(daily_totals == totals.get(symbol), f"Daily market controls differ for {symbol}")
+        prices = [Decimal(row[k].replace(",", "")) for k in ("Open", "High", "Low", "Close")]
+        open_, high, low, close = prices
+        valid = all(p.is_finite() and p > 0 for p in prices) and low <= min(open_, close) <= max(open_, close) <= high
+        candles.append((symbol, *map(str, prices), int(valid), json.dumps(row, sort_keys=True)))
     require(len(candles) == len(totals) == 353 and {r[0] for r in candles} == totals.keys(),
             "Daily symbol coverage or uniqueness mismatch")
     require({row[0] for row in candles if not row[5]} == {"NBBD2085"},
