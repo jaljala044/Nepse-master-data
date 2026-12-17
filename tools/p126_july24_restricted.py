@@ -4,7 +4,9 @@ import csv
 import hashlib
 import io
 import json
+import os
 import sqlite3
+import tempfile
 from collections import Counter, defaultdict
 from contextlib import closing
 from decimal import Decimal
@@ -118,59 +120,57 @@ def verify(connection, transactions, candles):
             == [("RESTRICTED_STAGING_ONLY", DAY, 0, 0, json.dumps(DIGESTS))], "Release scope mismatch")
 
 
-def _reservation_is_confirmed_empty(database: Path, reserved):
-    """Return True only when this attempt still owns a valid, empty SQLite reservation."""
-    try:
-        current = database.stat()
-        if (current.st_dev, current.st_ino) != (reserved.st_dev, reserved.st_ino):
-            return False
-        with closing(sqlite3.connect(
-            f"{database.resolve().as_uri()}?mode=ro", uri=True
-        )) as connection:
-            integrity = connection.execute("PRAGMA integrity_check").fetchone()
-            tables = connection.execute(
-                "SELECT name FROM sqlite_master WHERE type='table' "
-                "AND name NOT LIKE 'sqlite_%'"
-            ).fetchall()
-        # Any user table means initialization/commit may have become durable.
-        # Preserve it; only a valid empty reservation is safe to unlink.
-        return integrity == ("ok",) and not tables
-    except (OSError, sqlite3.Error):
-        # Uncertain durable state is never grounds for deleting the file.
-        return False
+def _verify_database(database: Path, transactions, candles):
+    with closing(sqlite3.connect(f"{database.resolve().as_uri()}?mode=ro", uri=True)) as connection:
+        verify(connection, transactions, candles)
 
 
 def install(database, transactions, candles):
     if database.exists():
-        with closing(sqlite3.connect(f"{database.resolve().as_uri()}?mode=ro", uri=True)) as connection:
-            verify(connection, transactions, candles)
+        _verify_database(database, transactions, candles)
         return "VERIFIED_REPLAY"
-    # Reserve a new path so a concurrent run cannot replace any existing database.
-    with database.open("xb"):
-        pass
-    reserved = database.stat()
-    committed = False
-    try:
-        # The connection context rolls back before closing on any pre-commit
-        # failure. Only after both rollback and close may this attempt's empty
-        # reservation be removed, allowing a safe retry at the same path.
-        with closing(sqlite3.connect(database)) as connection:
+
+    # Build only inside a fresh, owner-private directory on the destination
+    # filesystem. No SQLite write or cleanup operation touches the public path.
+    with tempfile.TemporaryDirectory(
+        prefix=f".{database.name}.attempt-", dir=str(database.parent)
+    ) as private_dir:
+        staged = Path(private_dir) / database.name
+        with closing(sqlite3.connect(staged)) as connection:
             with connection:
                 connection.execute("BEGIN IMMEDIATE")
                 initialize(connection)
-                connection.executemany("INSERT INTO transactions VALUES (?,?,?,?,?,?,?,?)", transactions)
-                connection.executemany("INSERT INTO published_daily VALUES (?,?,?,?,?,?,?)", candles)
-                connection.execute("INSERT INTO release_scope VALUES (?,?,0,0,?)",
-                                   ("RESTRICTED_STAGING_ONLY", DAY, json.dumps(DIGESTS)))
+                connection.executemany(
+                    "INSERT INTO transactions VALUES (?,?,?,?,?,?,?,?)", transactions
+                )
+                connection.executemany(
+                    "INSERT INTO published_daily VALUES (?,?,?,?,?,?,?)", candles
+                )
+                connection.execute(
+                    "INSERT INTO release_scope VALUES (?,?,0,0,?)",
+                    ("RESTRICTED_STAGING_ONLY", DAY, json.dumps(DIGESTS)),
+                )
                 verify(connection, transactions, candles)
-            committed = True
-        with closing(sqlite3.connect(f"{database.resolve().as_uri()}?mode=ro", uri=True)) as connection:
-            verify(connection, transactions, candles)
-    except BaseException:
-        if not committed and database.exists() and _reservation_is_confirmed_empty(database, reserved):
-            database.unlink()
-        raise
-    return "INSTALLED_RESTRICTED_STAGING"
+
+        # Verify the closed artifact before publication. The private directory
+        # is mode 0700; it is cleaned by TemporaryDirectory on every exit.
+        _verify_database(staged, transactions, candles)
+
+        try:
+            # A same-filesystem hard link publishes the complete closed DB
+            # atomically and fails if another process already created database.
+            # Unlike rename/replace, this cannot overwrite that process's file.
+            os.link(staged, database)
+        except FileExistsError:
+            # A concurrent installer won the no-clobber race. Accept only an
+            # independently verified complete artifact; never modify it.
+            _verify_database(database, transactions, candles)
+            return "VERIFIED_REPLAY"
+
+        # From this point onward, never delete or rewrite the published path.
+        # A failure in read-back leaves the complete artifact for investigation.
+        _verify_database(database, transactions, candles)
+        return "INSTALLED_RESTRICTED_STAGING"
 
 
 def main():
