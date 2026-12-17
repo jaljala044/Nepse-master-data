@@ -64,12 +64,16 @@ def load_symbol_date_sum(path: Path) -> dict[tuple[str, str], Decimal]:
         for row_number, r in enumerate(csv.DictReader(f), start=1):
             d, s = (r.get("date") or r.get("businessDate") or "").strip(), \
                    (r.get("stock_symbol") or r.get("stockSymbol") or "").strip().upper()
-            if d and s:
-                a = required_dec(
-                    r.get("amount") or r.get("contractAmount"),
-                    f"{path}:row={row_number}:amount")
-                k = (s, d[:10])
-                out[k] = out.get(k, Decimal(0)) + a
+            raw_amount = r.get("amount") or r.get("contractAmount")
+            if not d or not s:
+                if str(raw_amount or "").strip():
+                    raise ValueError(
+                        f"unkeyed_transaction_row:{path}:row={row_number}")
+                continue
+            a = required_dec(
+                raw_amount, f"{path}:row={row_number}:amount")
+            k = (s, d[:10])
+            out[k] = out.get(k, Decimal(0)) + a
     return out
 
 
@@ -107,12 +111,15 @@ def build_extra_indexes(staging: Path) -> dict[str, dict]:
         for row_number, item in enumerate(content, start=1):
             if not isinstance(item, dict):
                 raise ValueError(f"invalid_official_daily_row:{p}:{row_number}")
-            sym, bd = str(item.get("symbol", "")).upper(), str(item.get("businessDate", ""))[:10]
-            if sym and bd:
-                tv = required_dec(
-                    item.get("totalTradedValue"),
-                    f"{p}:row={row_number}:totalTradedValue")
-                idx["official"][(sym, bd)] = tv
+            sym, bd = str(item.get("symbol", "")).strip().upper(), str(item.get("businessDate", ""))[:10]
+            raw_total = item.get("totalTradedValue")
+            if not sym or not bd:
+                if str(raw_total or "").strip():
+                    raise ValueError(f"unkeyed_official_daily_row:{p}:{row_number}")
+                continue
+            tv = required_dec(
+                raw_total, f"{p}:row={row_number}:totalTradedValue")
+            idx["official"][(sym, bd)] = tv
     return idx
 
 
