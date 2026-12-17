@@ -1,7 +1,10 @@
 """P272 regression tests — OHLCV conflict adjudication ledger."""
 import csv
+import hashlib
 import json
+import shutil
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -74,6 +77,88 @@ class TestLedgerIntegrity(unittest.TestCase):
             self.assertNotIn("selected", r["disposition"].lower())
         self.assertFalse(self.summary["production_activation"])
         self.assertEqual(self.summary["admitted_records"], 0)
+
+
+class TestVersionedOutputValidation(unittest.TestCase):
+    def _fixture(self, mutate=None, drop_column=None):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        out_dir = Path(temp.name) / "versioned"
+        out_dir.mkdir()
+        rows = list(csv.DictReader(CSV.open(newline="", encoding="utf-8")))
+        fieldnames = list(rows[0])
+        payload = json.loads(JSN.read_text(encoding="utf-8"))
+        if drop_column:
+            fieldnames.remove(drop_column)
+            for row in rows:
+                row.pop(drop_column, None)
+            for row in payload["rows"]:
+                row.pop(drop_column, None)
+        if mutate:
+            mutate(rows, payload)
+        with (out_dir / m.OUT_CSV.name).open("w", newline="", encoding="utf-8") as fh:
+            writer = csv.DictWriter(fh, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(rows)
+        (out_dir / m.OUT_JSON.name).write_text(
+            json.dumps(payload, indent=1, sort_keys=True) + "\\n",
+            encoding="utf-8")
+        shutil.copyfile(m.DOC, out_dir / m.DOC.name)
+        outputs = {}
+        for key, name in (("csv", m.OUT_CSV.name),
+                          ("json", m.OUT_JSON.name), ("doc", m.DOC.name)):
+            path = out_dir / name
+            outputs[key] = {
+                "path": name,
+                "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                "bytes": path.stat().st_size,
+            }
+        summary = payload["summary"]
+        completion = {
+            "artifact": "p272_ohlcv_conflict_adjudication",
+            "manifest_version": 1,
+            "complete": True,
+            "run_id": summary.get("generated_at"),
+            "source_manifest_sha256": summary["consumed_source_manifest"]["sha256"],
+            "outputs": outputs,
+            "admitted_records": 0,
+            "production_activation": False,
+        }
+        (out_dir / m.MANIFEST_NAME).write_text(
+            json.dumps(completion, indent=1, sort_keys=True) + "\\n",
+            encoding="utf-8")
+        return out_dir, rows, fieldnames
+
+    def test_rejects_csv_with_missing_output_column(self):
+        out_dir, rows, fieldnames = self._fixture(drop_column="reason")
+        problems = m._validate_versioned_output(out_dir, rows, fieldnames)
+        self.assertIn(
+            "CSV header does not match the complete versioned output column set",
+            problems)
+
+    def test_rejects_non_ascii_admitted_record_integer_without_traceback(self):
+        def mutate(rows, payload):
+            rows[0]["admitted_records"] = "²"
+            payload["rows"][0]["admitted_records"] = 0
+        out_dir, rows, fieldnames = self._fixture(mutate=mutate)
+        problems = m._validate_versioned_output(out_dir, rows, fieldnames)
+        self.assertTrue(any("CSV/JSON semantic row mismatch" in p for p in problems))
+
+    def test_rejects_unsafe_json_summary_controls(self):
+        def mutate(rows, payload):
+            payload["summary"]["admitted_records"] = 1
+            payload["summary"]["production_activation"] = True
+        out_dir, rows, fieldnames = self._fixture(mutate=mutate)
+        problems = m._validate_versioned_output(out_dir, rows, fieldnames)
+        self.assertTrue(any("versioned summary has unsafe admission/activation" in p
+                            for p in problems))
+
+    def test_requires_nonempty_matching_run_identifier(self):
+        def mutate(rows, payload):
+            payload["summary"]["generated_at"] = ""
+        out_dir, rows, fieldnames = self._fixture(mutate=mutate)
+        problems = m._validate_versioned_output(out_dir, rows, fieldnames)
+        self.assertTrue(any("run id must be nonempty" in p for p in problems))
 
 
 class TestHelpers(unittest.TestCase):
