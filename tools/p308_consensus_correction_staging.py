@@ -52,6 +52,12 @@ PINNED = {
     "p301_commit": "48061409078b19ec642aa162250af9f4c168f463",
     "p306_commit": "c64422617ff1af52d64d97b914277ac35aeb754d",
     "p307_commit": "074aee95c50b1b573c8840d4882e7ff1d3310d8c",
+ 
+PINNED_P307_GIT_BLOBS = {
+    "audit": "ae2d51d325640a11e7b3c4b6acf9e0f6f9756a86",
+    "ledger": "40513cad276d82204f9e692b6655b4afcf70fe30",
+}
+ undefined
 }
 
 ORDER_DEPENDENT = {"open", "close", "first_rate", "last_rate"}
@@ -87,6 +93,38 @@ def sha256_file(path: Path) -> str:
 def sha256_obj(obj) -> str:
     return hashlib.sha256(
         json.dumps(obj, sort_keys=True).encode()).hexdigest()
+
+
+def git_blob_sha1(path: Path) -> str:
+    """Return Git's blob object ID for exact bytes, independent of working-tree metadata."""
+    raw = path.read_bytes()
+    return hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\\0" + raw).hexdigest()
+
+
+def verify_p307_pinned_evidence():
+    """Fail closed unless loaded P307 evidence is byte-identical to the pinned commit."""
+    expected = {
+        "audit": (P307_AUDIT, PINNED_P307_GIT_BLOBS["audit"]),
+        "ledger": (P307_LEDGER, PINNED_P307_GIT_BLOBS["ledger"]),
+    }
+    for name, (path, wanted) in expected.items():
+        actual = git_blob_sha1(path)
+        if actual != wanted:
+            raise ValueError(
+                f"P307 {name} evidence does not match pinned revision "
+                f"{PINNED['p307_commit']}: expected {wanted}, got {actual}"
+            )
+
+
+def build_proposed_field(fr: dict, status: str, ca_flag: str) -> dict:
+    """Apply the production blocked-value nulling transformation."""
+    blocked = status.startswith("BLOCKED")
+    return {
+        "proposed_value": None if blocked else fr["proposed_consensus_value"],
+        "status": status,
+        "basis": "BLOCKED_EVIDENCE_ONLY" if blocked else "SECONDARY_CONSENSUS_REVIEW",
+        "ca_flag": ca_flag,
+    }
 
 
 def dec(v):
@@ -228,6 +266,7 @@ def verify_field(row306, audit_row, ctrl_row, ident_row, recon_row=None, ca_read
 def run():
     if PINNED["p307_commit"] != "074aee95c50b1b573c8840d4882e7ff1d3310d8c":
         raise SystemExit("P307 source commit pin mismatch")
+    verify_p307_pinned_evidence()
     p306 = load_csv(P306_CSV)
     p307_audit = {r["gap_id"]: r for r in load_csv(P307_AUDIT)}
     p307_ledger = {r["gap_id"]: r for r in load_csv(P307_LEDGER)}
@@ -285,11 +324,7 @@ def run():
                     ("recon", "control"), ("recon", "srijan"),
                     ("control", "srijan"))
                 if dv.get(a) is not None and dv.get(a) == dv.get(b))
-            proposed_fields[field] = {
-                "proposed_value": None if status.startswith("BLOCKED") else fr["proposed_consensus_value"],
-                "status": status,
-                "basis": "BLOCKED_EVIDENCE_ONLY" if status.startswith("BLOCKED") else "SECONDARY_CONSENSUS_REVIEW",
-                "ca_flag": ca_flag}
+            proposed_fields[field] = build_proposed_field(fr, status, ca_flag)
             field_rows.append({
                 "gap_id": g, "trade_date": date, "symbol": sym,
                 "security_id": p272r.get("security_id", ""),
@@ -438,6 +473,10 @@ def run():
 
 def validate():
     problems = []
+    try:
+        verify_p307_pinned_evidence()
+    except (OSError, ValueError) as exc:
+        problems.append(f"P307 pinned evidence verification failed: {exc}")
     frows = list(csv.DictReader(OUT_FIELD_CSV.open(newline="")))
     rrows = list(csv.DictReader(OUT_REQ_CSV.open(newline="")))
     if len(frows) != 16:
@@ -455,10 +494,29 @@ def validate():
             payload = json.loads(r["proposed_record_json"])
             if sha256_obj(payload) != r["proposed_record_sha256"]:
                 problems.append(f"payload hash mismatch {r['gap_id']}")
-            blocked = set(filter(None, r["blocked_fields"].split("|")))
-            for field in blocked:
-                item = payload["fields"].get(field)
-                if item is None or item.get("proposed_value") is not None or not item.get("status", "").startswith("BLOCKED"):
+            payload_fields = payload.get("fields")
+            if not isinstance(payload_fields, dict):
+                raise ValueError("payload fields must be an object")
+            declared = set(filter(None, r["blocked_fields"].split("|")))
+            derived = {
+                row["field"] for row in frows
+                if row["gap_id"] == r["gap_id"]
+                and row["status"].startswith("BLOCKED")
+            }
+            payload_blocked = {
+                field for field, item in payload_fields.items()
+                if isinstance(item, dict)
+                and str(item.get("status", "")).startswith("BLOCKED")
+            }
+            if declared != derived:
+                problems.append(f"blocked membership mismatch {r['gap_id']}")
+            if payload_blocked != derived:
+                problems.append(f"payload blocked status mismatch {r['gap_id']}")
+            for field in derived | payload_blocked:
+                item = payload_fields.get(field)
+                if (not isinstance(item, dict)
+                        or item.get("proposed_value") is not None
+                        or not str(item.get("status", "")).startswith("BLOCKED")):
                     problems.append(f"blocked value leakage {r['gap_id']}:{field}")
         except (KeyError, TypeError, ValueError, json.JSONDecodeError):
             problems.append(f"invalid payload {r['gap_id']}")
