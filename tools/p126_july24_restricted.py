@@ -1,6 +1,8 @@
 """July 24 evidence read-back in a separate SQLite database, using pinned raw inputs."""
 import argparse
 import csv
+import hashlib
+import io
 import json
 import sqlite3
 from collections import Counter, defaultdict
@@ -27,19 +29,25 @@ def require(condition, reason):
 
 def read_rows(floorsheet, daily, corroboration, lookup):
     paths = (floorsheet, daily, corroboration, lookup)
-    require(tuple(map(sha256_file, paths)) == DIGESTS, "Input SHA-256 mismatch")
-    inspection = inspect_json_floorsheet(floorsheet, DAY)
+    # Read each input once, hash those exact bytes, and parse those same bytes.
+    # This prevents a file replacement between hashing and parsing from
+    # inheriting the pinned digest.
+    payloads = tuple(path.read_bytes() for path in paths)
+    require(tuple(hashlib.sha256(payload).hexdigest() for payload in payloads) == DIGESTS,
+            "Input SHA-256 mismatch")
+    floorsheet_bytes, daily_bytes, corroboration_bytes, lookup_bytes = payloads
+    inspection = inspect_json_floorsheet(floorsheet, DAY, raw_bytes=floorsheet_bytes)
     require(inspection["parse_status"] == "OK", inspection["parse_status"])
-    raw = json.loads(floorsheet.read_text(encoding="utf-8"), parse_float=Decimal)
+    raw = json.loads(floorsheet_bytes.decode("utf-8"), parse_float=Decimal)
     if isinstance(raw, dict):
         raw = raw["transactions"]
-    compare = json.loads(corroboration.read_text(encoding="utf-8"), parse_float=Decimal)
+    compare = json.loads(corroboration_bytes.decode("utf-8"), parse_float=Decimal)
     require(compare["date"] == DAY and compare["columns"] == [
         "contractId", "stockId", "buyer", "seller", "qty", "rate", "amount", "time"
     ], "Unexpected corroboration schema or date")
     other = {str(x[0]): x for x in compare["transactions"]}
     require(len(other) == len(compare["transactions"]) == len(raw), "Corroboration count or duplicates")
-    stocks = json.loads(lookup.read_text(encoding="utf-8"))
+    stocks = json.loads(lookup_bytes.decode("utf-8"))
     transactions = []
     totals = defaultdict(lambda: [0, 0, Decimal(0)])
     for trade in raw:
@@ -64,8 +72,8 @@ def read_rows(floorsheet, daily, corroboration, lookup):
             "Floorsheet totals disagree with the official market-summary controls")
 
     candles = []
-    with daily.open(encoding="utf-8-sig", newline="") as stream:
-        for row in csv.DictReader(stream, strict=True):
+    stream = io.StringIO(daily_bytes.decode("utf-8-sig"), newline="")
+    for row in csv.DictReader(stream, strict=True):
             symbol = row["Symbol"]
             daily_totals = [Decimal(row[k].replace(",", "")) for k in ("Trans.", "Vol", "Turnover")]
             require(daily_totals == totals.get(symbol), f"Daily market controls differ for {symbol}")
@@ -99,8 +107,13 @@ def verify(connection, transactions, candles):
             "Transaction read-back mismatch")
     require(connection.execute("SELECT * FROM published_daily ORDER BY symbol").fetchall() == candles,
             "Daily evidence read-back mismatch")
-    require(connection.execute("SELECT symbol FROM valid_published_candles ORDER BY symbol").fetchall()
-            == [(r[0],) for r in candles if r[5]], "Invalid-candle guard read-back mismatch")
+    expected_view = [
+        (row[0], row[1], row[2], row[3], row[4])
+        for row in candles if row[5]
+    ]
+    require(connection.execute(
+        "SELECT symbol, open, high, low, close FROM valid_published_candles ORDER BY symbol"
+    ).fetchall() == expected_view, "Valid candle view read-back mismatch")
     require(connection.execute("SELECT * FROM release_scope").fetchall()
             == [("RESTRICTED_STAGING_ONLY", DAY, 0, 0, json.dumps(DIGESTS))], "Release scope mismatch")
 
@@ -113,16 +126,30 @@ def install(database, transactions, candles):
     # Reserve a new path so a concurrent run cannot replace any existing database.
     with database.open("xb"):
         pass
-    with closing(sqlite3.connect(database)) as connection, connection:
-        connection.execute("BEGIN IMMEDIATE")
-        initialize(connection)
-        connection.executemany("INSERT INTO transactions VALUES (?,?,?,?,?,?,?,?)", transactions)
-        connection.executemany("INSERT INTO published_daily VALUES (?,?,?,?,?,?,?)", candles)
-        connection.execute("INSERT INTO release_scope VALUES (?,?,0,0,?)",
-                           ("RESTRICTED_STAGING_ONLY", DAY, json.dumps(DIGESTS)))
-        verify(connection, transactions, candles)
-    with closing(sqlite3.connect(f"{database.resolve().as_uri()}?mode=ro", uri=True)) as connection:
-        verify(connection, transactions, candles)
+    reserved = database.stat()
+    committed = False
+    try:
+        # The connection context rolls back before closing on any pre-commit
+        # failure. Only after both rollback and close may this attempt's empty
+        # reservation be removed, allowing a safe retry at the same path.
+        with closing(sqlite3.connect(database)) as connection:
+            with connection:
+                connection.execute("BEGIN IMMEDIATE")
+                initialize(connection)
+                connection.executemany("INSERT INTO transactions VALUES (?,?,?,?,?,?,?,?)", transactions)
+                connection.executemany("INSERT INTO published_daily VALUES (?,?,?,?,?,?,?)", candles)
+                connection.execute("INSERT INTO release_scope VALUES (?,?,0,0,?)",
+                                   ("RESTRICTED_STAGING_ONLY", DAY, json.dumps(DIGESTS)))
+                verify(connection, transactions, candles)
+            committed = True
+        with closing(sqlite3.connect(f"{database.resolve().as_uri()}?mode=ro", uri=True)) as connection:
+            verify(connection, transactions, candles)
+    except BaseException:
+        if not committed and database.exists():
+            current = database.stat()
+            if (current.st_dev, current.st_ino) == (reserved.st_dev, reserved.st_ino):
+                database.unlink()
+        raise
     return "INSTALLED_RESTRICTED_STAGING"
 
 
