@@ -440,6 +440,8 @@ def run():
 
 def validate_request_payload(request, payload, field_rows):
     """Reject actionable fields while independent lineage remains unverified."""
+    if not isinstance(payload, dict) or not isinstance(payload.get("fields"), dict):
+        return [f"invalid payload {request['gap_id']}"]
     errors = []
     gap = request["gap_id"]
     for key in ("gap_id", "symbol", "trade_date", "security_id"):

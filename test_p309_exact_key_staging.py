@@ -28,6 +28,8 @@ class TestP309ExactKeyStaging(unittest.TestCase):
                 "eligible_rows": st.applicable_rows(rows),
                 "input_blob_sha1": {"fixture": "trusted-test-fixture"},
                 "raw_tape_sha256": {},
+                "p213": {p.stem: {"bytes": p.read_bytes()}
+                         for p in self.recon.glob("*.csv")},
             },
         )
         self.inputs_patch.start()
@@ -130,23 +132,22 @@ class TestP309ExactKeyStaging(unittest.TestCase):
         expected = hashlib.sha1(b"blob 6\0hello\n").hexdigest()
         self.assertEqual(st.git_blob_sha1(path), expected)
 
-    def test_failed_destination_write_leaves_no_partial_files(self):
+    def test_failed_temp_write_leaves_no_partial_files(self):
         import os
         real_fsync = os.fsync
         calls = {"n": 0}
 
         def flaky(fd):
             calls["n"] += 1
-            # temp csv(1), temp manifest(2), destination csv(3) -> fail here
-            if calls["n"] == 3:
+            if calls["n"] == 1:
                 raise OSError("simulated disk failure")
             return real_fsync(fd)
 
         with patch("os.fsync", flaky):
             with self.assertRaises(OSError):
                 st.apply_corrections(self.out, self.rows)
-        self.assertFalse(self.out.exists(),
-                         f"partial staging left behind: {list(self.out.glob('*')) if self.out.exists() else ''}")
+        self.assertFalse(self.out.exists())
+        self.assertEqual(list(self.out.parent.glob(".p309-exact-key-*")), [])
 
     def test_failed_manifest_write_leaves_no_partial_files(self):
         import os
@@ -155,8 +156,8 @@ class TestP309ExactKeyStaging(unittest.TestCase):
 
         def flaky(fd):
             calls["n"] += 1
-            # temp csv(1), temp manifest(2), dest csv(3), dest manifest(4)
-            if calls["n"] == 4:
+            # temp csv(1), temp manifest(2) -> fail here
+            if calls["n"] == 2:
                 raise OSError("simulated disk failure")
             return real_fsync(fd)
 
@@ -164,6 +165,58 @@ class TestP309ExactKeyStaging(unittest.TestCase):
             with self.assertRaises(OSError):
                 st.apply_corrections(self.out, self.rows)
         self.assertFalse(self.out.exists())
+        self.assertEqual(list(self.out.parent.glob(".p309-exact-key-*")), [])
+
+    def test_held_key_ships_unchanged_source_copy(self):
+        fields = ["date", "symbol", "low", "volume"]
+        with (self.recon / "2016-07-04.csv").open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=fields)
+            w.writeheader()
+            w.writerow({"date": "2016-07-04", "symbol": "NMB", "low": "587.0",
+                        "volume": "455"})
+        held = self._disp_row(
+            gap_id="P266-OHV-2016-07-04-NMB", trade_date="2016-07-04",
+            symbol="NMB", field="low", recon="587.0", control="789.0",
+            srijan="789.0", socrateai="789.0", legacy_proposal="789.0",
+            candidate_value="789.0", disposition="CANDIDATE_RETAIN_RECON",
+            status="PENDING_NUMERICAL_ACCEPTANCE")
+        self._write_disp(self.rows + [held])
+        rows = st.load_dispositions(self.disposition)
+        manifest = st.apply_corrections(self.out, rows)
+        held_file = self.out / "2016-07-04.csv"
+        with held_file.open() as stream:
+            staged = list(csv.DictReader(stream))
+        self.assertEqual(staged[0]["low"], "587.0")
+        held_record = next(f for f in manifest["files"]
+                           if f["date"] == "2016-07-04")
+        self.assertTrue(held_record["held_only"])
+        self.assertEqual(held_record["changed_rows"], [])
+        self.assertEqual(held_file.read_bytes(),
+                         (self.recon / "2016-07-04.csv").read_bytes())
+        self.assertTrue(st.verify(self.out)["ok"])
+
+    def test_rollback_binds_deletion_to_verified_instance(self):
+        import os
+        st.apply_corrections(self.out, self.rows)
+        real_rename = os.rename
+
+        def swap_then_rename(src, dst):
+            if Path(src) == self.out and ".rollback-" in str(dst):
+                # Interleave: after verification, replace the published
+                # bundle with a different directory at the same path.
+                self.out.rename(self.root / "attacker-captured")
+                self.out.mkdir()
+                (self.out / "foreign").write_text("x", encoding="utf-8")
+            return real_rename(src, dst)
+
+        with patch("os.rename", swap_then_rename):
+            result = st.rollback(self.out)
+        self.assertFalse(result["ok"], result)
+        # The foreign replacement was restored untouched; the verified
+        # bundle captured by the "attacker" was never deleted.
+        self.assertTrue((self.out / "foreign").exists())
+        self.assertTrue((self.root / "attacker-captured"
+                          / st.MANIFEST_NAME).exists())
 
     def test_concurrent_mkdir_loser_adopts_verified_output(self):
         first = st.apply_corrections(self.out, self.rows)

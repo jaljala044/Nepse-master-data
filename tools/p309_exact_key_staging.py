@@ -97,10 +97,13 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def git_blob_sha1(path: Path) -> str:
-    data = path.read_bytes()
+def git_blob_sha1_bytes(data: bytes) -> str:
     header = b"blob " + str(len(data)).encode("ascii") + b"\0"
     return hashlib.sha1(header + data).hexdigest()
+
+
+def git_blob_sha1(path: Path) -> str:
+    return git_blob_sha1_bytes(path.read_bytes())
 
 
 def load_dispositions(path: Path):
@@ -126,6 +129,10 @@ def applicable_rows(rows):
 def _csv_rows(path: Path):
     with path.open(newline="", encoding="utf-8") as stream:
         return list(csv.DictReader(stream))
+
+
+def _csv_rows_bytes(data: bytes):
+    return list(csv.DictReader(io.StringIO(data.decode("utf-8"), newline="")))
 
 
 def _parse_detail(value):
@@ -256,6 +263,14 @@ def _safe_out_dir(out_dir: Path) -> Path:
     return candidate
 
 
+def _read_pinned_bytes(path: Path, pin: str, label: str) -> bytes:
+    """Read a pinned input once; the pin binds these exact bytes."""
+    _require(path.is_file() and not path.is_symlink(), f"pinned evidence missing: {label}")
+    data = path.read_bytes()
+    _require(git_blob_sha1_bytes(data) == pin, f"pinned evidence blob mismatch: {label}")
+    return data
+
+
 def verify_pinned_inputs(rows):
     """Verify trusted file pins, raw tape SHA-256s, and exact disposition coverage."""
     paths = {
@@ -263,26 +278,27 @@ def verify_pinned_inputs(rows):
         "p307_audit": P307_AUDIT, "p307_ledger": P307_LEDGER,
         "p272": P272_CSV, "p301": P301_CSV,
     }
-    for key, path in paths.items():
-        _require(path.is_file() and not path.is_symlink(), f"pinned evidence missing: {key}")
-        _require(git_blob_sha1(path) == EVIDENCE_BLOB_PINS[key],
-                 f"pinned evidence blob mismatch: {key}")
+    pinned = {key: _read_pinned_bytes(path, EVIDENCE_BLOB_PINS[key], key)
+              for key, path in paths.items()}
+    p213 = {}
     for date, expected_blob in P213_BLOB_PINS.items():
         source = RECON_DIR / f"{date}.csv"
         _require(source.is_file() and not source.is_symlink(),
                  f"P213 source missing: {date}")
-        _require(git_blob_sha1(source) == expected_blob,
+        data = source.read_bytes()
+        _require(git_blob_sha1_bytes(data) == expected_blob,
                  f"P213 source blob mismatch: {date}")
+        p213[date] = {"bytes": data, "rows": _csv_rows_bytes(data)}
 
     pinned_rows = load_dispositions(DISPOSITION)
     _require(rows == pinned_rows, "caller disposition rows differ from pinned disposition file")
-    results = json.loads(RESULTS.read_text(encoding="utf-8"))
+    results = json.loads(pinned["results"].decode("utf-8"))
     _require(results.get("admitted_records") == 0
              and results.get("production_activation") is False,
              "P309 evidence package has unsafe admission state")
     evidence_rows = validate_disposition_evidence(
-        rows, _csv_rows(P306_CSV), _csv_rows(P307_AUDIT),
-        _csv_rows(P307_LEDGER), results)
+        rows, _csv_rows_bytes(pinned["p306"]), _csv_rows_bytes(pinned["p307_audit"]),
+        _csv_rows_bytes(pinned["p307_ledger"]), results)
 
     raw_tapes = dict(results.get("tool_input_sha256", {}))
     for analysis in results.get("nmb_low_price_analysis", {}).values():
@@ -299,8 +315,7 @@ def verify_pinned_inputs(rows):
         key = (row["trade_date"], row["symbol"], row["field"])
         if key not in EXPECTED_KEYS:
             continue
-        source = RECON_DIR / f"{row['trade_date']}.csv"
-        source_rows = [r for r in _csv_rows(source)
+        source_rows = [r for r in p213[row["trade_date"]]["rows"]
                        if r.get("date") == row["trade_date"]
                        and r.get("symbol") == row["symbol"]]
         _require(len(source_rows) == 1,
@@ -310,6 +325,7 @@ def verify_pinned_inputs(rows):
     return {
         "eligible_rows": evidence_rows,
         "rows": rows,
+        "p213": p213,
         "raw_tape_sha256": raw_tapes,
         "input_blob_sha1": {
             **EVIDENCE_BLOB_PINS,
@@ -322,11 +338,29 @@ def _render_outputs(rows, inputs):
     by_date = {}
     for row in inputs["eligible_rows"]:
         by_date.setdefault(row["trade_date"], []).append(row)
+    # A held key still ships its unchanged daily bar so readers receive the
+    # promised 587.0 value instead of an unexplained gap in the bundle.
+    if any((r["trade_date"], r["symbol"], r["field"]) == HELD_KEY for r in rows):
+        by_date.setdefault(HELD_KEY[0], [])
     outputs = {}
     file_records = []
     for date, corrections in sorted(by_date.items()):
         src = RECON_DIR / f"{date}.csv"
-        raw = src.read_bytes()
+        entry = inputs["p213"][date]
+        raw = entry["bytes"]
+        if not corrections:
+            outputs[f"{date}.csv"] = raw
+            file_records.append({
+                "date": date,
+                "source": _rel(src),
+                "source_sha256": hashlib.sha256(raw).hexdigest(),
+                "source_git_blob_sha1": git_blob_sha1_bytes(raw),
+                "output": f"{date}.csv",
+                "output_sha256": hashlib.sha256(raw).hexdigest(),
+                "changed_rows": [],
+                "held_only": True,
+            })
+            continue
         text = raw.decode("utf-8")
         eol = "\r\n" if "\r\n" in text[:4096] else "\n"
         reader = csv.DictReader(io.StringIO(text, newline=""))
@@ -375,7 +409,7 @@ def _render_outputs(rows, inputs):
             "date": date,
             "source": _rel(src),
             "source_sha256": hashlib.sha256(raw).hexdigest(),
-            "source_git_blob_sha1": git_blob_sha1(src),
+            "source_git_blob_sha1": git_blob_sha1_bytes(raw),
             "output": f"{date}.csv",
             "output_sha256": hashlib.sha256(output_bytes).hexdigest(),
             "changed_rows": changed,
@@ -402,7 +436,7 @@ def _render_outputs(rows, inputs):
 
 
 def apply_corrections(out_dir: Path, rows):
-    """Atomically publish a complete verified staging directory; never overwrite."""
+    """Publish a complete verified staging directory atomically; never overwrite."""
     target = _safe_out_dir(out_dir)
     inputs = verify_pinned_inputs(rows)
     manifest, outputs = _render_outputs(rows, inputs)
@@ -412,10 +446,12 @@ def apply_corrections(out_dir: Path, rows):
         return json.loads((target / MANIFEST_NAME).read_text(encoding="utf-8"))
 
     target.parent.mkdir(parents=True, exist_ok=True)
-    # Build on the same filesystem, then reserve the final name exclusively.
+    parent_ino = target.parent.stat().st_ino
+    # Build the complete bundle (manifest last) in a private sibling, then
+    # publish with a single atomic rename. An interrupted apply leaves only
+    # the dot-prefixed temp residue, which never occupies the final name and
+    # is safe for a retry; no partial output is ever visible at target.
     temp_dir = Path(tempfile.mkdtemp(prefix=".p309-exact-key-", dir=target.parent))
-    created = []
-    reserved = False
     try:
         for name, data in outputs.items():
             file_path = temp_dir / name
@@ -428,35 +464,27 @@ def apply_corrections(out_dir: Path, rows):
             stream.write(json.dumps(manifest, sort_keys=True, indent=1) + "\n")
             stream.flush()
             os.fsync(stream.fileno())
-
-        # mkdir cannot replace an existing (even empty) directory.
         try:
-            target.mkdir()
-            reserved = True
-        except FileExistsError:
-            # A concurrent publisher reserved the name first. Adopt its output
-            # only when it verifies completely; otherwise fail closed.
+            fd = os.open(temp_dir, os.O_RDONLY)
+            try:
+                os.fsync(fd)
+            finally:
+                os.close(fd)
+        except OSError:
+            pass
+        try:
+            os.rename(temp_dir, target)
+        except OSError:
+            # A concurrent publisher reserved the name first, or the target
+            # appeared between the existence check and the rename. Adopt the
+            # winner's output only when it verifies completely.
             existing = verify(target)
             _require(existing["ok"],
                      "concurrent staging publication failed verification")
             return json.loads(
                 (target / MANIFEST_NAME).read_text(encoding="utf-8"))
-        for name in outputs:
-            destination = target / name
-            with destination.open("xb") as stream:
-                # Track the destination the moment it exists so a failed or
-                # interrupted write still cleans up the partial file.
-                created.append(destination)
-                stream.write((temp_dir / name).read_bytes())
-                stream.flush()
-                os.fsync(stream.fileno())
-        # The manifest is the final commit marker; readers reject partial output.
-        destination = target / MANIFEST_NAME
-        with destination.open("xb") as stream:
-            created.append(destination)
-            stream.write(manifest_path.read_bytes())
-            stream.flush()
-            os.fsync(stream.fileno())
+        # The manifest is inside the renamed tree, so the publish is already
+        # atomic; fsync the parent so the new name survives a crash.
         try:
             fd = os.open(target.parent, os.O_RDONLY)
             try:
@@ -465,18 +493,13 @@ def apply_corrections(out_dir: Path, rows):
                 os.close(fd)
         except OSError:
             pass
-    except Exception:
-        for item in reversed(created):
-            try:
-                item.unlink()
-            except OSError:
-                pass
-        if reserved:
-            try:
-                target.rmdir()
-            except OSError:
-                pass
-        raise
+        # Re-check that the published tree still sits under the same staging
+        # parent that passed _safe_out_dir; a swapped ancestor fails closed.
+        _require(target.parent.stat().st_ino == parent_ino,
+                 "staging parent changed during publication")
+        published = _safe_out_dir(target)
+        _require(published == target or published.resolve() == target.resolve(),
+                 "published path failed containment re-check")
     finally:
         if temp_dir.exists() and not temp_dir.is_symlink():
             shutil.rmtree(temp_dir)
@@ -492,7 +515,8 @@ def verify(out_dir: Path):
         rows = load_dispositions(DISPOSITION)
         inputs = verify_pinned_inputs(rows)
         expected_manifest, expected_outputs = _render_outputs(rows, inputs)
-        manifest = json.loads(mpath.read_text(encoding="utf-8"))
+        manifest_bytes = mpath.read_bytes()
+        manifest = json.loads(manifest_bytes.decode("utf-8"))
         _require(manifest == expected_manifest, "manifest_does_not_match_recomputed_evidence")
         expected_names = set(expected_outputs) | {MANIFEST_NAME}
         actual_names = {p.name for p in target.iterdir()}
@@ -508,26 +532,51 @@ def verify(out_dir: Path):
             "ok": not problems, "problems": problems,
             "files_checked": len(expected_outputs),
             "changed_rows": sum(len(f["changed_rows"]) for f in expected_manifest["files"]),
+            "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
         }
     except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
         return {"ok": False, "reason": str(exc), "problems": []}
 
 
 def rollback(out_dir: Path):
-    """Delete only verified files owned by this run; never recursively delete a directory."""
+    """Remove only the verified publication instance; never touch a replacement."""
     try:
         target = _safe_out_dir(out_dir)
         audit = verify(target)
         _require(audit["ok"], "refusing rollback: staging verification failed")
-        manifest = json.loads((target / MANIFEST_NAME).read_text(encoding="utf-8"))
+        instance_ino = target.stat().st_ino
+        manifest_bytes = (target / MANIFEST_NAME).read_bytes()
+        _require(hashlib.sha256(manifest_bytes).hexdigest()
+                 == audit["manifest_sha256"],
+                 "refusing rollback: publication instance changed after verification")
+        manifest = json.loads(manifest_bytes.decode("utf-8"))
         for item in manifest["files"]:
             path = target / item["output"]
             _require(path.parent == target and not path.is_symlink() and path.is_file(),
                      "refusing rollback: unsafe output path")
-        for item in manifest["files"]:
-            (target / item["output"]).unlink()
-        (target / MANIFEST_NAME).unlink()
-        target.rmdir()
+        # Atomically capture the verified instance under a private name before
+        # deleting anything. Deletion is then bound to exactly the bundle that
+        # passed verification: a concurrently republished directory at the
+        # original path is a different inode and is never touched.
+        trash = target.with_name(
+            f".{target.name}.rollback-{os.getpid()}-{os.urandom(8).hex()}")
+        os.rename(target, trash)
+        if trash.stat().st_ino != instance_ino:
+            # A different directory was captured; restore it untouched.
+            try:
+                os.rename(trash, target)
+            except OSError:
+                pass
+            raise StagingError("refusing rollback: publication instance changed")
+        try:
+            for item in manifest["files"]:
+                (trash / item["output"]).unlink()
+            (trash / MANIFEST_NAME).unlink()
+            trash.rmdir()
+        except OSError:
+            # Residue remains under the private .rollback name only; it cannot
+            # block a fresh publication at the original path.
+            raise
         return {"ok": True, "removed": str(target),
                 "sources_verified_unmodified": len(manifest["files"])}
     except (OSError, ValueError, KeyError, TypeError) as exc:
