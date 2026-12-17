@@ -205,9 +205,11 @@ class TestVerifyField(unittest.TestCase):
                     writer.writeheader()
                     writer.writerows(rows)
             output = StringIO()
-            with patch.object(m, "OUT_REQ_CSV", req_path), \\
-                 patch.object(m, "OUT_FIELD_CSV", field_path), \\
-                 redirect_stdout(output):
+            with (
+                patch.object(m, "OUT_REQ_CSV", req_path),
+                patch.object(m, "OUT_FIELD_CSV", field_path),
+                redirect_stdout(output),
+            ):
                 result = m.validate()
         self.assertEqual(result, 1)
         self.assertIn("payload field set mismatch G", output.getvalue())
