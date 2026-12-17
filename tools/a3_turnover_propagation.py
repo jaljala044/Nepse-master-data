@@ -210,8 +210,14 @@ def fs_candidate(fs_slot: dict):
 
 
 
+def floorsheet_source_values(fs_slot: dict) -> str:
+    """Keep the legacy source=value serialization consumed by Agent 8."""
+    return ";".join(
+        f"{src}={dec_str(fs_slot[src][0])}" for src in sorted(fs_slot))
+
+
 def floorsheet_verdicts(fs_slot: dict, sidecar_val: Decimal | None = None) -> str:
-    """Return per-source comparison verdicts without changing legacy detail values."""
+    """Return per-source comparison verdicts in a separate overlay column."""
     if not fs_slot:
         return ""
     if sidecar_val is None:
@@ -237,31 +243,31 @@ def classify(key, ledger_te, sidecar, corr, fsidx):
         "corroboration": "",
         "floorsheet_sources": "",
         "floorsheet_candidate": "",
-        "floorsheet_detail": "",
+        "floorsheet_detail": floorsheet_source_values(fs_slot),
         "floorsheet_verdicts": "",
         "turnover_status": "",
     }
     if fs_slot:
         rec["floorsheet_sources"] = ";".join(sorted(fs_slot))
     if ledger_te == "SOURCE_TURNOVER_MISSING":
-        rec["floorsheet_detail"] = ";".join(\n            f"{src}={dec_str(fs_slot[src][0])}" for src in sorted(fs_slot))\n        rec["floorsheet_verdicts"] = floorsheet_verdicts(fs_slot)
+        rec["floorsheet_verdicts"] = floorsheet_verdicts(fs_slot)
         rec["turnover_status"] = "MISSING"
         cand = fs_candidate(fs_slot)
         if cand is not None:
             rec["floorsheet_candidate"] = cand
         return rec
     if ledger_te != "SOURCE_TURNOVER_PRESENT_NOT_CARRIED":
-        rec["floorsheet_detail"] = floorsheet_detail(fs_slot)
+        rec["floorsheet_verdicts"] = floorsheet_verdicts(fs_slot)
         rec["turnover_status"] = "LEDGER_DIMENSION_UNKNOWN"
         return rec
     val = sidecar.get(key)
     if val is None:
         # bijection violation — fail closed, never fabricate
-        rec["floorsheet_detail"] = floorsheet_detail(fs_slot)
+        rec["floorsheet_verdicts"] = floorsheet_verdicts(fs_slot)
         rec["turnover_status"] = "BIJECTION_VIOLATION"
         return rec
     rec["turnover_value"] = dec_str(val)
-    rec["floorsheet_detail"] = ";".join(\n        f"{src}={dec_str(fs_slot[src][0])}" for src in sorted(fs_slot))\n    rec["floorsheet_verdicts"] = floorsheet_verdicts(fs_slot, val)
+    rec["floorsheet_verdicts"] = floorsheet_verdicts(fs_slot, val)
     if key in corr:
         if corr[key] == val:
             rec["turnover_status"] = "CORROBORATED_OFFICIAL"
@@ -279,8 +285,6 @@ def classify(key, ledger_te, sidecar, corr, fsidx):
     else:
         rec["turnover_status"] = "SINGLE_SOURCE"
     return rec
-
-
 
 
 def atomic_write_text(path: Path, content: str):
