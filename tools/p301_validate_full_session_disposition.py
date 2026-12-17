@@ -148,10 +148,10 @@ def validate(root: Path = ROOT) -> dict:
             assert "NO_TRADE" not in row["reason"]
             if any("floorsheet" in p.lower() for p in paths):
                 floor_missing += 1
-                assert row["disposition"] == "MISSING_RECON_OUTPUT_FLOORSHEET_SOURCE_PRESENT"
+                assert row["disposition"] == "MISSING_RECON_OUTPUT_FLOORSHEET_PATH_INDICATED"
             else:
                 daily_only += 1
-                assert row["disposition"] == "MISSING_RECON_OUTPUT_DAILY_BARS_ONLY"
+                assert row["disposition"] == "MISSING_RECON_OUTPUT_DAILY_BAR_PATH_INDICATED"
 
     for row in extras:
         path = root / row["recon_output_path"]
