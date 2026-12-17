@@ -349,6 +349,140 @@ class TestP309ExactKeyStaging(unittest.TestCase):
                 st.apply_corrections(self.out, self.rows)
         self.assertTrue((self.out / "foreign-file").exists())
 
+    def test_pinned_disposition_rows_must_match_pinned_bytes(self):
+        self._write_disp([self._disp_row()])
+        rows = st.load_dispositions(self.disposition)
+        # Simulate a writer changing the register after the hash check: the
+        # validator must parse and compare the pinned buffer, not re-read the path.
+        self._write_disp([self._disp_row(candidate_value="9.9")])
+        pinned_bytes = self.disposition.read_bytes()
+        self.inputs_patch.stop()
+        try:
+            with patch.object(st, "_read_pinned_bytes",
+                              side_effect=lambda path, pin, label:
+                              pinned_bytes if label == "disposition" else b""), \
+                 patch.object(st, "P213_BLOB_PINS", {}):
+                with self.assertRaises(st.StagingError):
+                    st.verify_pinned_inputs(rows)
+        finally:
+            self.inputs_patch.start()
+
+    def _membership_row(self, key, **kw):
+        row = {"trade_date": key[0], "symbol": key[1], "field": key[2],
+               "disposition": "CANDIDATE_CHANGE_TO_CONTROL",
+               "status": "NUMERICALLY_VERIFIED", "candidate_value": "1"}
+        row.update(kw)
+        return row
+
+    def test_eligible_membership_requires_exact_named_keys(self):
+        allowed = [k for k in st.EXPECTED_KEYS if k != st.HELD_KEY]
+        rows = [self._membership_row(k) for k in allowed]
+        # Count stays five, but one authorized key is replaced by a stranger.
+        rows[0] = self._membership_row(rows[0] and (rows[0]["trade_date"],
+                                                    rows[0]["symbol"],
+                                                    rows[0]["field"]),
+                                       status="PENDING_NUMERICAL_ACCEPTANCE",
+                                       disposition="CANDIDATE_RETAIN_RECON")
+        fake = ("2020-01-01", "FAKE", "volume")
+        rows.append(self._membership_row(fake))
+        self.assertEqual(len(st.applicable_rows(rows)), 5)
+        with self.assertRaises(st.StagingError):
+            st.validate_eligible_membership(rows)
+
+    def test_eligible_membership_accepts_only_authorized_five(self):
+        allowed = [k for k in st.EXPECTED_KEYS if k != st.HELD_KEY]
+        rows = [self._membership_row(k) for k in allowed]
+        rows.append(self._membership_row(st.HELD_KEY,
+                                         status="PENDING_NUMERICAL_ACCEPTANCE",
+                                         disposition="CANDIDATE_RETAIN_RECON"))
+        eligible = st.validate_eligible_membership(rows)
+        self.assertEqual({(r["trade_date"], r["symbol"], r["field"])
+                          for r in eligible}, set(allowed))
+
+    def test_eligible_membership_rejects_held_key_eligible(self):
+        allowed = [k for k in st.EXPECTED_KEYS if k != st.HELD_KEY]
+        rows = [self._membership_row(k) for k in allowed]
+        rows.append(self._membership_row(st.HELD_KEY))
+        with self.assertRaises(st.StagingError):
+            st.validate_eligible_membership(rows)
+
+    def test_rename_noreplace_refuses_existing_empty_directory(self):
+        staging = self.root / "data" / "staging"
+        src = staging / ".p309-exact-key-src"
+        dst = staging / "dst"
+        src.mkdir()
+        dst.mkdir()
+        with self.assertRaises(OSError):
+            st._rename_noreplace(src, dst)
+        self.assertTrue(src.is_dir())
+        self.assertEqual(list(dst.iterdir()), [])
+
+    def test_bare_empty_destination_is_not_replaced_without_patch(self):
+        self.out.mkdir()
+        with self.assertRaises(st.StagingError):
+            st.apply_corrections(self.out, self.rows)
+        self.assertTrue(self.out.is_dir())
+        self.assertEqual(list(self.out.iterdir()), [])
+
+    def test_competing_publishers_one_wins_and_loser_adopts(self):
+        import threading
+        real_rename = st._rename_noreplace
+        real_exists = Path.exists
+        barrier = threading.Barrier(2)
+        results = []
+        errors = []
+        lock = threading.Lock()
+
+        def fake_exists(path):
+            if Path(path) == self.out:
+                return False
+            return real_exists(path)
+
+        def synced_rename(src, dst):
+            barrier.wait(timeout=5)
+            return real_rename(src, dst)
+
+        def publish():
+            try:
+                manifest = st.apply_corrections(self.out, self.rows)
+                with lock:
+                    results.append(manifest)
+            except Exception as exc:  # pragma: no cover - asserted below
+                with lock:
+                    errors.append(exc)
+
+        with patch.object(Path, "exists", fake_exists), \
+             patch.object(st, "_rename_noreplace", side_effect=synced_rename):
+            threads = [threading.Thread(target=publish) for _ in range(2)]
+            for thread in threads:
+                thread.start()
+            for thread in threads:
+                thread.join(timeout=10)
+        self.assertEqual(errors, [])
+        self.assertEqual(len(results), 2)
+        self.assertTrue(st.verify(self.out)["ok"])
+        self.assertEqual(list(self.out.parent.glob(".p309-exact-key-*")), [])
+
+    def test_rollback_refuses_instance_swapped_during_verification(self):
+        st.apply_corrections(self.out, self.rows)
+        real_verify = st.verify
+        state = {"swapped": False}
+
+        def swap_during_verify(path, _internal=False):
+            result = real_verify(path, _internal=_internal)
+            if result["ok"] and not state["swapped"] and Path(path) == self.out:
+                state["swapped"] = True
+                self.out.rename(self.root / "captured-old")
+                self.out.mkdir()
+                (self.out / "foreign").write_text("x", encoding="utf-8")
+            return result
+
+        with patch.object(st, "verify", swap_during_verify):
+            result = st.rollback(self.out)
+        self.assertFalse(result["ok"], result)
+        self.assertTrue((self.out / "foreign").exists())
+        self.assertTrue((self.root / "captured-old" / st.MANIFEST_NAME).exists())
+
 
 if __name__ == "__main__":
     unittest.main()

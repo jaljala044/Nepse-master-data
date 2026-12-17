@@ -154,6 +154,18 @@ def _parse_detail(value):
     return result
 
 
+def validate_eligible_membership(rows):
+    """Require the eligible set to be exactly the five authorized P309 keys."""
+    eligible = applicable_rows(rows)
+    _require(len(eligible) == 5, "expected exactly five eligible research candidates")
+    _require({(r["trade_date"], r["symbol"], r["field"]) for r in eligible}
+             == {k for k in EXPECTED_KEYS if k != HELD_KEY},
+             "eligible set is not exactly the five named P309 keys")
+    _require(not any((r["trade_date"], r["symbol"], r["field"]) == HELD_KEY
+                     for r in eligible), "held NMB 2016-07-04 key became eligible")
+    return eligible
+
+
 def validate_disposition_evidence(rows, p306_rows, p307_audit_rows,
                                   p307_ledger_rows, results):
     """Bind all six exact keys to P306/P307/P309 evidence; no label-only trust."""
@@ -239,14 +251,7 @@ def validate_disposition_evidence(rows, p306_rows, p307_audit_rows,
                 _require(row["disposition"] == "CANDIDATE_RETAIN_RECON"
                          and row["status"] == "PENDING_NUMERICAL_ACCEPTANCE",
                          "2016-07-04 NMB must remain held")
-    eligible = applicable_rows(rows)
-    _require(len(eligible) == 5, "expected exactly five eligible research candidates")
-    _require({(r["trade_date"], r["symbol"], r["field"]) for r in eligible}
-             == {k for k in EXPECTED_KEYS if k != HELD_KEY},
-             "eligible set is not exactly the five named P309 keys")
-    _require(not any((r["trade_date"], r["symbol"], r["field"]) == HELD_KEY
-                     for r in eligible), "held NMB 2016-07-04 key became eligible")
-    return eligible
+    return validate_eligible_membership(rows)
 
 
 def _safe_out_dir(out_dir: Path, _internal: bool = False) -> Path:
