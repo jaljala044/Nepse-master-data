@@ -281,6 +281,25 @@ def cmd_extract(args) -> int:
             continue
         bar_payloads.setdefault((r["sha256"], r["date"]), r)
 
+    # Floorsheet-derived OHLCV (p213 recon v2, committed evidence):
+    # open=first transaction rate, close=last transaction rate,
+    # volume/turnover = floorsheet sums. Used as second-tier arbiter
+    # for archive signature conflicts and to recover symbol-dates that
+    # traded (floorsheet proof) but have no archive bar anywhere.
+    recon = {}
+    recon_dir = ROOT / "evidence" / "p213_reconstructed_ohlcv_v2"
+    for d in RECOVERED_DATES:
+        rp = recon_dir / f"{d}.csv"
+        if not rp.is_file():
+            continue
+        for r in csv.DictReader(rp.open(newline="",
+                                         encoding="utf-8-sig")):
+            recon[(d, r["symbol"])] = {
+                f: _dec(r.get(src)) for f, src in (
+                    ("open", "first_rate"), ("high", "high"),
+                    ("low", "low"), ("close", "last_rate"),
+                    ("volume", "volume"), ("turnover", "turnover"))}
+
     # (date, symbol) -> [(payload_sha, {field: Decimal|None})]
     bar_rows = defaultdict(list)
     skipped = Counter()
@@ -305,6 +324,7 @@ def cmd_extract(args) -> int:
     BAR_FIELDS = ("open", "high", "low", "close", "volume", "turnover")
     accepted, conflicts = [], list(control_conflicts)
     n_arbitrated = 0
+    n_recon_arb = 0
     for (date, sym), entries in sorted(bar_rows.items()):
         sig_groups = defaultdict(set)   # value signature -> payloads
         sig_fields = {}
@@ -333,6 +353,33 @@ def cmd_extract(args) -> int:
                 chosen = matches[0]
                 resolution = "floorsheet_arbitrated"
                 n_arbitrated += 1
+        if chosen is None and len(sig_groups) > 1:
+            # Tier 2: floorsheet-derived OHLC is transaction-level
+            # evidence. High/low/close must match exactly; open may
+            # differ only via the known carry artifact (archive open ==
+            # that payload's own prev_close while recon open is the
+            # true first trade rate).
+            rc = recon.get((date, sym))
+            if rc is not None:
+                matches = []
+                for sig in sig_groups:
+                    f = sig_fields[sig]
+                    if not all(f.get(k) == rc.get(k)
+                               for k in ("high", "low", "close")):
+                        continue
+                    o_sig = f.get("open")
+                    if o_sig == rc.get("open"):
+                        matches.append(sig)
+                        continue
+                    pcs = {e[1].get("prev_close") for e in entries
+                           if e[0] in sig_groups[sig]
+                           and e[1].get("prev_close") is not None}
+                    if o_sig is not None and o_sig in pcs:
+                        matches.append(sig)
+                if len(matches) == 1:
+                    chosen = matches[0]
+                    resolution = "floorsheet_derived_ohlc"
+                    n_recon_arb += 1
         if chosen is None:
             all_payloads = "|".join(sorted(
                 {s for sig in sig_groups for s in sig_groups[sig]}))
@@ -392,6 +439,49 @@ def cmd_extract(args) -> int:
             continue
         accepted.append(row)
 
+    # ---- floorsheet-derived recovery bars ----
+    # Symbol-dates with floorsheet transaction proof (controls + recon
+    # row) but zero archive bars anywhere are recovered from the p213
+    # recon v2 derivation — labelled resolution, never confused with
+    # archive payloads.
+    accepted_keys = {(r["trade_date"], r["symbol"]) for r in accepted}
+    conflicted_keys = {(c["trade_date"], c["symbol"]) for c in conflicts
+                       if c["field"] != "prev_close_divergence"
+                       and c["symbol"] != "*"}
+    n_derived = 0
+    for (date, sym) in sorted(set(controls) - accepted_keys
+                              - conflicted_keys):
+        rc = recon.get((date, sym))
+        if rc is None:
+            continue
+        row = {"trade_date": date, "symbol": sym,
+               "resolution": "floorsheet_derived_recon_v2",
+               "payloads": f"p213_reconstructed_ohlcv_v2/{date}.csv",
+               "prev_close": ""}
+        for f in BAR_FIELDS:
+            v = rc.get(f)
+            row[f] = str(v) if v is not None else ""
+        o, h, l, c = (_dec(row["open"]), _dec(row["high"]),
+                      _dec(row["low"]), _dec(row["close"]))
+        positive = all(v is not None and v > 0 for v in (o, h, l, c))
+        h_ok = h is not None and l is not None and h >= l
+        if positive and h_ok and h >= max(o, c) and l <= min(o, c):
+            geom = "strict"
+        elif positive and h_ok and (o > h or o < l):
+            geom = "open_out_of_range"
+        else:
+            geom = "defect"
+        row["geometry_class"] = geom
+        row["open_carry_verified"] = 0
+        if geom == "defect":
+            conflicts.append({"trade_date": date, "symbol": sym,
+                              "field": "geometry", "values": geom,
+                              "payloads": row["payloads"]})
+            continue
+        accepted.append(row)
+        n_derived += 1
+    accepted.sort(key=lambda r: (r["trade_date"], r["symbol"]))
+
     # ---- floorsheet control cross-check ----
     mismatches = []
     control_rows = []
@@ -405,18 +495,28 @@ def cmd_extract(args) -> int:
         if bar is None:
             continue
         bv, bt = _dec(bar.get("volume")), _dec(bar.get("turnover"))
+        # Odd-lot hypothesis: archive bars that include odd-lot volume
+        # exceed floorsheet sums by shares trading at ~average price.
+        odd_lot = (bv is not None and bt is not None
+                   and bv > qty and bt > amt
+                   and abs((bv - qty) * (bt / bv) - (bt - amt))
+                   <= max(Decimal("100"), abs(bt - amt)
+                          * Decimal("0.05")))
         if bv is not None and bv != qty:
             mismatches.append({"trade_date": date, "symbol": sym,
-                               "field": "volume", "class": "material",
+                               "field": "volume",
+                               "class": ("odd_lot_suspect" if odd_lot
+                                         else "material"),
                                "bar_value": str(bv),
                                "floorsheet_value": str(qty)})
         if bt is not None and bt != amt:
             tol = max(Decimal("1"), abs(amt) * Decimal("0.00001"))
             mismatches.append({"trade_date": date, "symbol": sym,
                                "field": "turnover",
-                               "class": ("rounding"
-                                         if abs(bt - amt) <= tol
-                                         else "material"),
+                               "class": ("odd_lot_suspect" if odd_lot
+                                         else ("rounding"
+                                               if abs(bt - amt) <= tol
+                                               else "material")),
                                "bar_value": str(bt),
                                "floorsheet_value": str(amt)})
 
@@ -458,6 +558,8 @@ def cmd_extract(args) -> int:
         "distinct_floor_payloads": len(floor_payloads),
         "bars_accepted": len(accepted),
         "bars_floorsheet_arbitrated": n_arbitrated,
+        "bars_floorsheet_derived_ohlc": n_recon_arb,
+        "bars_floorsheet_derived_recon_v2": n_derived,
         "symbols_conflicted": len(
             {(c['trade_date'], c['symbol']) for c in conflicts
              if c['field'] != 'prev_close_divergence'
@@ -468,6 +570,8 @@ def cmd_extract(args) -> int:
                                   if m['class'] == 'material'),
         "control_rounding_diffs": sum(1 for m in mismatches
                                       if m['class'] == 'rounding'),
+        "control_odd_lot_suspects": sum(1 for m in mismatches
+                                        if m['class'] == 'odd_lot_suspect'),
         "skipped_payloads": dict(skipped),
         "per_date": {d: {
             "bars": sum(1 for r in accepted

@@ -1,16 +1,7 @@
 {
  "admitted_records": 0,
  "artifact": "p128_p267_owner_rescan_disposition",
- "conflicted_symbols": [
-  [
-   "2015-02-26",
-   "CHCL"
-  ],
-  [
-   "2015-02-26",
-   "PRVU"
-  ]
- ],
+ "conflicted_symbols": [],
  "control_comparison": {
   "material_mismatches": 0,
   "rounding_diffs": 12
@@ -22,28 +13,31 @@
  "extraction": {
   "admitted_records": 0,
   "artifact": "p267_recovered_session_staging",
-  "bars_accepted": 693,
+  "bars_accepted": 702,
   "bars_floorsheet_arbitrated": 94,
+  "bars_floorsheet_derived_ohlc": 2,
+  "bars_floorsheet_derived_recon_v2": 7,
   "candidates_csv": "/Volumes/Untitled 2/NEPSE/devin-p128-wt/evidence/p267_local_archive_candidates_2026-12-01.csv",
-  "conflict_rows": 6,
+  "conflict_rows": 0,
   "control_mismatches": 0,
+  "control_odd_lot_suspects": 4,
   "control_rounding_diffs": 12,
   "distinct_bar_payloads": 163,
   "distinct_floor_payloads": 12,
   "floorsheet_controls": 679,
   "per_date": {
    "2015-02-18": {
-    "bars": 153,
+    "bars": 155,
     "conflicts": 0,
     "controls": 150
    },
    "2015-02-26": {
-    "bars": 134,
-    "conflicts": 6,
+    "bars": 137,
+    "conflicts": 0,
     "controls": 134
    },
    "2015-05-25": {
-    "bars": 48,
+    "bars": 50,
     "conflicts": 0,
     "controls": 49
    },
@@ -58,7 +52,7 @@
     "controls": 112
    },
    "2015-12-27": {
-    "bars": 127,
+    "bars": 129,
     "conflicts": 0,
     "controls": 123
    }
@@ -73,7 +67,7 @@
    "2015-12-27"
   ],
   "skipped_payloads": {},
-  "symbols_conflicted": 2
+  "symbols_conflicted": 0
  },
  "generated_from": "audited P267 scanner (PR #123 head 6733c98a3) + p267_recovered_session_staging extract/stage/verify",
  "p269_p271_comparison": {
@@ -172,6 +166,7 @@
    "note": "floorsheet files present but zero records for date; no qualifying transaction rows in any mounted archive"
   }
  },
+ "phase2_note": "Updated after Phase-2 arbitration tiers (floorsheet-derived OHLC + recon_v2 recovery bars): CHCL/PRVU resolved, 7 floorsheet-derived bars added, 0 conflicts remain. See p266_phase2_adjudication_2026-12-17.",
  "production_activation": false,
  "scan": {
   "candidate_bytes": 4526278539,
@@ -189,42 +184,5 @@
   "/Volumes/Untitled 2/NEPSE/Nepse-master-data/data/staging",
   "/Volumes/Untitled 2/NEPSE/md-p163/data/staging"
  ],
- "unresolved_symbol_date_bars": [
-  [
-   "2015-02-18",
-   "HBDL"
-  ],
-  [
-   "2015-02-18",
-   "NIBSF1"
-  ],
-  [
-   "2015-02-26",
-   "CHCL"
-  ],
-  [
-   "2015-02-26",
-   "HBDL"
-  ],
-  [
-   "2015-02-26",
-   "PRVU"
-  ],
-  [
-   "2015-05-25",
-   "JEFL"
-  ],
-  [
-   "2015-05-25",
-   "NBBL"
-  ],
-  [
-   "2015-12-27",
-   "CVMF"
-  ],
-  [
-   "2015-12-27",
-   "GBBLPO"
-  ]
- ]
+ "unresolved_symbol_date_bars": []
 }
