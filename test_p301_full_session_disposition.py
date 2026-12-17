@@ -36,7 +36,7 @@ class P301FullSessionDispositionTests(unittest.TestCase):
             evidence = root / "evidence"
             evidence.mkdir()
             source = evidence / "calendar.csv"
-            source.write_bytes(b"date\\n2026-01-01\\n")
+            source.write_bytes(b"date\n2026-01-01\n")
             pins = {
                 "calendar": {
                     "path": "evidence/calendar.csv",
@@ -54,14 +54,14 @@ class P301FullSessionDispositionTests(unittest.TestCase):
             evidence = root / "evidence"
             evidence.mkdir()
             source = evidence / "calendar.csv"
-            source.write_bytes(b"date\\n2026-01-01\\n")
+            source.write_bytes(b"date\n2026-01-01\n")
             pins = {
                 "calendar": {
                     "path": "evidence/calendar.csv",
                     "git_blob_sha1": git_blob_sha1(source.read_bytes()),
                 }
             }
-            source.write_bytes(b"date\\n2026-01-02\\n")
+            source.write_bytes(b"date\n2026-01-02\n")
             with self.assertRaisesRegex(AssertionError, "Git blob SHA-1 mismatch"):
                 verify_input_pins(root, pins)
 
