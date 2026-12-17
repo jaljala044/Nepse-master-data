@@ -47,20 +47,26 @@ def _dec(v):
 
 def iter_kaggle(path: Path):
     with open(path, newline="", encoding="utf-8-sig") as f:
-        for r in csv.DictReader(f):
+        for row_number, r in enumerate(csv.DictReader(f), start=1):
             sym = str(r.get("Symbol") or "").strip().upper()
+            raw = r.get("Amount")
             if not sym:
+                if str(raw or "").strip():
+                    raise ValueError(f"missing_kaggle_symbol:{path}:{row_number}")
                 continue
-            yield sym, _dec(r.get("Amount")), r.get("Amount")
+            yield sym, _dec(raw), raw
 
 
 def iter_hf(path: Path):
     with gzip.open(path, "rt", newline="", encoding="utf-8-sig") as f:
-        for r in csv.DictReader(f):
+        for row_number, r in enumerate(csv.DictReader(f), start=1):
             sym = str(r.get("stock_symbol") or "").strip().upper()
+            raw = r.get("amount")
             if not sym:
+                if str(raw or "").strip():
+                    raise ValueError(f"missing_hf_symbol:{path}:{row_number}")
                 continue
-            yield sym, _dec(r.get("amount")), r.get("amount")
+            yield sym, _dec(raw), raw
 
 
 def iter_chukul(path: Path):
