@@ -68,6 +68,19 @@ class Agent8AmountParsingTests(unittest.TestCase):
                 "NaN",
             )
 
+    def test_aphl_resolution_pass_requires_exact_official_match_and_exclusion(self):
+        verdict, note = packaging.aphl_resolution("14950505.70", "14950505.7", False)
+        self.assertEqual(verdict, "PASS_LEDGER_CORROBORATED")
+        self.assertIn("exactly matches", note)
+        verdict, _note = packaging.aphl_resolution("14950505.70", "14950505.7", True)
+        self.assertEqual(verdict, "HOLD_OFFICIAL_MISMATCH")
+
+    def test_aphl_resolution_holds_missing_or_mismatched_official_sum(self):
+        verdict, _note = packaging.aphl_resolution(None, "14950505.7", False)
+        self.assertEqual(verdict, "HOLD_OFFICIAL_SUM_UNAVAILABLE")
+        verdict, _note = packaging.aphl_resolution("14950505.71", "14950505.7", False)
+        self.assertEqual(verdict, "HOLD_OFFICIAL_MISMATCH")
+
     def test_advancement_csv_sum_rejects_invalid_amount_instead_of_partial_sum(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "source.csv"
