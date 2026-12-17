@@ -31,6 +31,7 @@ no canonical admission. admitted_records=0, production_activation=false.
 
 Usage:
   python3 tools/p272_ohlcv_conflict_adjudication.py run \
+      --output-dir /path/to/new-versioned-output \\
       [--archive-root /path/to/Nepse-master-data]
   python3 tools/p272_ohlcv_conflict_adjudication.py validate
 """
@@ -39,6 +40,8 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import io
+from contextvars import ContextVar
 import json
 import sys
 from collections import Counter, defaultdict
@@ -92,12 +95,54 @@ def _sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+# Bind the digest to the exact bytes parsed, rather than reopening a file
+# to hash it after parsing. A run owns its manifest; no cross-run state.
+_MANIFEST = ContextVar("p272_manifest", default=None)
+
+
+def _source_text(path: Path, role: str):
+    manifest = _MANIFEST.get()
+    try:
+        raw = path.read_bytes()
+    except FileNotFoundError:
+        entry = {"role": role, "path": str(path), "status": "MISSING",
+                 "sha256": None, "bytes": None}
+        raw = None
+    else:
+        entry = {"role": role, "path": str(path), "status": "PRESENT",
+                 "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
+    if manifest is not None:
+        key = (role, str(path))
+        if key in manifest and manifest[key] != entry:
+            raise ValueError(f"source changed during run: {path}")
+        manifest[key] = entry
+    return None if raw is None else io.StringIO(raw.decode("utf-8"), newline="")
+
+
+def _required_source(path, role):
+    stream = _source_text(path, role)
+    if stream is None:
+        raise FileNotFoundError(path)
+    return stream
+
+
+def _manifest_payload(manifest):
+    entries = sorted(manifest.values(), key=lambda e: (e["role"], e["path"]))
+    # Absolute paths identify the actual input, but are not portable.
+    digest = hashlib.sha256(json.dumps(entries, sort_keys=True,
+                                     separators=(",", ":")).encode()).hexdigest()
+    return {"entries": entries, "sha256": digest,
+            "capture_timestamp_status": "NOT_ESTABLISHED_BY_FILE_HASH",
+            "independent_lineage_verified": False}
+
+
 def _num(v):
     """Decimal-normalized number or None."""
     if v is None or v == "":
         return None
     try:
-        return Decimal(str(v).replace(",", "").strip())
+        d = Decimal(str(v).replace(",", "").strip())
+        return d if d.is_finite() else None
     except (InvalidOperation, ValueError):
         return None
 
@@ -111,7 +156,7 @@ def _eq(a, b) -> bool:
 
 def _load_p266() -> list[dict]:
     rows = []
-    with P266_CSV.open(newline="") as fh:
+    with _required_source(P266_CSV, "inventory") as fh:
         for r in csv.DictReader(fh):
             if r.get("category") == "OHLCV_RECONCILIATION_CONFLICT":
                 rows.append(r)
@@ -120,21 +165,30 @@ def _load_p266() -> list[dict]:
 
 def _load_p240_p226():
     p240 = {}
-    with P240_CSV.open(newline="") as fh:
+    with _required_source(P240_CSV, "register") as fh:
         for r in csv.DictReader(fh):
-            p240[(r["symbol"], r["date"])] = r
+            key = (r["symbol"], r["date"])
+            if key in p240:
+                raise ValueError(f"duplicate P240 key: {key}")
+            p240[key] = r
     p226 = {}
-    with P226_CSV.open(newline="") as fh:
+    with _required_source(P226_CSV, "mismatch") as fh:
         for r in csv.DictReader(fh):
-            p226[(r["symbol"], r["date"])] = r.get("mismatch_fields", "")
+            key = (r["symbol"], r["date"])
+            if key in p226:
+                raise ValueError(f"duplicate P226 key: {key}")
+            p226[key] = r.get("mismatch_fields", "")
     return p240, p226
 
 
 def _load_identity() -> dict:
     out = {}
-    if IDENTITY_CSV.is_file():
-        with IDENTITY_CSV.open(newline="") as fh:
+    stream = _source_text(IDENTITY_CSV, "identity")
+    if stream is not None:
+        with stream as fh:
             for r in csv.DictReader(fh):
+                if r["symbol"] in out:
+                    raise ValueError(f"duplicate identity: {r['symbol']}")
                 out[r["symbol"]] = r
     return out
 
@@ -144,9 +198,10 @@ def _load_recon(dates: set[str]) -> dict:
     recon, dups = {}, set()
     for d in sorted(dates):
         p = RECON_DIR / f"{d}.csv"
-        if not p.is_file():
+        stream = _source_text(p, "reconstruction")
+        if stream is None:
             continue
-        with p.open(newline="") as fh:
+        with stream as fh:
             for r in csv.DictReader(fh):
                 key = (r["symbol"], d)
                 if key in recon:
@@ -159,9 +214,10 @@ def _load_control(years: set[str]) -> tuple[dict, set]:
     ctrl, dups = {}, set()
     for y in sorted(years):
         p = CONTROL_DIR / f"ohlcv_verified_{y}.csv"
-        if not p.is_file():
+        stream = _source_text(p, "control")
+        if stream is None:
             continue
-        with p.open(newline="") as fh:
+        with stream as fh:
             for r in csv.DictReader(fh):
                 key = (r["symbol"], r["trade_date"])
                 if key in ctrl:
@@ -175,17 +231,19 @@ def _load_srijan(archive_root: Path, dates: set[str]) -> dict:
     out = {}
     base = archive_root / "data" / "staging" / "srijan_nepse_data" \
         / "daily"
-    if not base.is_dir():
-        return out
     for d in sorted(dates):
         y = d[:4]
         p = base / y / f"{d}.csv"
-        if not p.is_file():
+        stream = _source_text(p, "secondary_annotation")
+        if stream is None:
             continue
-        with p.open(newline="") as fh:
+        with stream as fh:
             for r in csv.DictReader(fh):
                 if r.get("date") == d:
-                    out[(r["symbol"], d)] = r
+                    key = (r["symbol"], d)
+                    if key in out:
+                        raise ValueError(f"duplicate secondary key: {key}")
+                    out[key] = r
     return out
 
 
@@ -280,7 +338,8 @@ def _disposition(key, gap, p240_row, fields, recon, ctrl, srijan,
     #    already agrees on recompute (stale register entry), or a
     #    verified-tier value confirms control on all fields.
     differing = [v for v in verdicts if v["verdict"] == "DIFFERS"]
-    if fields and not differing:
+    if fields and len(verdicts) == len(fields) and all(
+            v["verdict"] == "AGREES_ON_RECOMPUTE" for v in verdicts):
         return ("RESOLVED_BY_EXISTING_VERIFIED_EVIDENCE",
                 "all flagged fields agree on recompute against the "
                 "verified control; register conflict is stale")
@@ -317,6 +376,15 @@ def _disposition(key, gap, p240_row, fields, recon, ctrl, srijan,
 
 
 def cmd_run(args) -> int:
+    manifest = {}
+    token = _MANIFEST.set(manifest)
+    try:
+        return _run(args, manifest)
+    finally:
+        _MANIFEST.reset(token)
+
+
+def _run(args, manifest) -> int:
     archive_root = Path(args.archive_root)
     gaps = _load_p266()
     assert len(gaps) == 1352, f"expected 1352, got {len(gaps)}"
@@ -334,17 +402,16 @@ def cmd_run(args) -> int:
     srijan = _load_srijan(archive_root, dates)
 
     ca = {}
-    if P248_READINESS.is_file():
-        ca = json.loads(P248_READINESS.read_text())
+    stream = _source_text(P248_READINESS, "ca_readiness")
+    if stream is not None:
+        with stream:
+            ca = json.load(stream)
     ca_readiness = ca.get("readiness", "UNKNOWN")
 
-    input_hashes = {
-        "p266_csv": _sha256(P266_CSV) if P266_CSV.is_file() else "",
-        "p240_csv": _sha256(P240_CSV) if P240_CSV.is_file() else "",
-        "p226_csv": _sha256(P226_CSV) if P226_CSV.is_file() else "",
-        "identity_csv": _sha256(IDENTITY_CSV)
-        if IDENTITY_CSV.is_file() else "",
-    }
+    source_manifest = _manifest_payload(manifest)
+    input_hashes = {entry["role"]: entry["sha256"]
+                    for entry in source_manifest["entries"]
+                    if entry["role"] in {"inventory", "register", "mismatch", "identity"}}
 
     rows = []
     for g in gaps:
@@ -402,7 +469,18 @@ def cmd_run(args) -> int:
                   "control_evidence", "srijan_present",
                   "field_verdicts", "disposition", "reason",
                   "ca_readiness", "p269_disposition", "admitted_records"]
-    with OUT_CSV.open("w", newline="") as fh:
+    # Keep the historical outputs immutable; new run is explicitly versioned.
+    out_dir = Path(args.output_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_csv = out_dir / OUT_CSV.name
+    out_json = out_dir / OUT_JSON.name
+    doc = out_dir / DOC.name
+    if any(p.resolve() in {OUT_CSV.resolve(), OUT_JSON.resolve(), DOC.resolve()}
+           for p in (out_csv, out_json, doc)):
+        raise ValueError("output directory must not overwrite original evidence")
+    if any(p.exists() for p in (out_csv, out_json, doc)):
+        raise FileExistsError("versioned output already exists")
+    with out_csv.open("x", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fields_out)
         w.writeheader()
         for r in rows:
@@ -425,6 +503,7 @@ def cmd_run(args) -> int:
         "python_version": sys.version.split()[0],
         "archive_root": str(archive_root),
         "input_hashes_sha256": input_hashes,
+        "consumed_source_manifest": source_manifest,
         "totals": {
             "gap_rows": len(rows),
             "unique_gap_ids": len({r["gap_id"] for r in rows}),
@@ -453,7 +532,7 @@ def cmd_run(args) -> int:
         "admitted_records": 0,
         "production_activation": False,
     }
-    OUT_JSON.write_text(json.dumps(
+    out_json.write_text(json.dumps(
         {"summary": summary, "rows": [
             {k: v for k, v in r.items()} for r in rows]},
         indent=1, sort_keys=True) + "\n")
@@ -482,13 +561,13 @@ def cmd_run(args) -> int:
                                     by_symbol[:10]),
         "", "## Inputs (SHA-256)", ""]
     for k, v in input_hashes.items():
-        doc_lines.append(f"- `{k}`: `{v[:16]}…`")
+        doc_lines.append(f"- `{k}`: `{v or 'MISSING'}`")
     doc_lines += [
         "", "## Constraints", ""]
     doc_lines += [f"- {c}" for c in summary["constraints"]]
     doc_lines += ["", f"`admitted_records=0`; "
                   "`production_activation=false`.", ""]
-    DOC.write_text("\n".join(doc_lines))
+    doc.write_text("\n".join(doc_lines))
 
     print(f"wrote {OUT_CSV.name} ({len(rows)} rows), "
           f"{OUT_JSON.name}, {DOC.name}")
@@ -537,6 +616,8 @@ def main() -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     pr = sub.add_parser("run")
     pr.add_argument("--archive-root", default=str(DEFAULT_ARCHIVE_ROOT))
+    pr.add_argument("--output-dir", required=True,
+                    help="new directory for versioned outputs; originals preserved")
     pr.set_defaults(fn=cmd_run)
     pv = sub.add_parser("validate")
     pv.set_defaults(fn=cmd_validate)
