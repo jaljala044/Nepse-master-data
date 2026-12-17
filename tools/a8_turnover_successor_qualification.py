@@ -79,9 +79,16 @@ def floorsheet_sum_for(staging: Path, source: str, symbol: str, date: str) -> tu
             return None, 0
         total, n = Decimal("0"), 0
         with open(p, newline="", encoding="utf-8-sig") as f:
-            for r in csv.DictReader(f):
-                if str(r.get("Symbol", "")).strip().upper() == symbol:
-                    total += required_dec(r.get("Amount"), f"{p}:Amount")
+            for row_number, r in enumerate(csv.DictReader(f), start=1):
+                row_symbol = str(r.get("Symbol", "")).strip().upper()
+                raw_amount = r.get("Amount")
+                if not row_symbol:
+                    if str(raw_amount or "").strip():
+                        raise ValueError(f"unkeyed_kaggle_transaction:{p}:{row_number}")
+                    continue
+                if row_symbol == symbol:
+                    total += required_dec(
+                        raw_amount, f"{p}:row={row_number}:Amount")
                     n += 1
         return (total if n else None), n
     if source == "hf":
@@ -90,9 +97,16 @@ def floorsheet_sum_for(staging: Path, source: str, symbol: str, date: str) -> tu
             return None, 0
         total, n = Decimal("0"), 0
         with gzip.open(p, "rt", newline="", encoding="utf-8-sig") as f:
-            for r in csv.DictReader(f):
-                if str(r.get("stock_symbol", "")).strip().upper() == symbol:
-                    total += required_dec(r.get("amount"), f"{p}:amount")
+            for row_number, r in enumerate(csv.DictReader(f), start=1):
+                row_symbol = str(r.get("stock_symbol", "")).strip().upper()
+                raw_amount = r.get("amount")
+                if not row_symbol:
+                    if str(raw_amount or "").strip():
+                        raise ValueError(f"unkeyed_hf_transaction:{p}:{row_number}")
+                    continue
+                if row_symbol == symbol:
+                    total += required_dec(
+                        raw_amount, f"{p}:row={row_number}:amount")
                     n += 1
         return (total if n else None), n
     if source == "chukul":
@@ -109,9 +123,15 @@ def floorsheet_sum_for(staging: Path, source: str, symbol: str, date: str) -> tu
         for row_number, r in enumerate(doc, start=1):
             if not isinstance(r, dict):
                 raise ValueError(f"invalid_chukul_row_not_object:{p}:{row_number}")
-            if str(r.get("symbol", "")).strip().upper() == symbol:
+            row_symbol = str(r.get("symbol", "")).strip().upper()
+            raw_amount = r.get("amount")
+            if not row_symbol:
+                if str(raw_amount or "").strip():
+                    raise ValueError(f"unkeyed_chukul_transaction:{p}:{row_number}")
+                continue
+            if row_symbol == symbol:
                 total += required_dec(
-                    r.get("amount"), f"{p}:row={row_number}:amount")
+                    raw_amount, f"{p}:row={row_number}:amount")
                 n += 1
         return (total if n else None), n
     raise ValueError(source)
