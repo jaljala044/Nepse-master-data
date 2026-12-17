@@ -1,4 +1,5 @@
 """Regression tests for the public Merolagani recovery adapter."""
+import json
 import sqlite3
 import tempfile
 import urllib.error
