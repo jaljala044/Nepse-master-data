@@ -62,3 +62,17 @@ That audit contains daily OHLCV file entries for all four dates whose full floor
 | 2020-08-30 | 186 | 0 | 0 | 0 |
 
 The companion ledger `evidence/p126_daily_ohlcv_leads_2026-12-17.csv` records the exact source-relative paths, audit line numbers, audit-reported source-file hashes and payload hashes. The underlying daily CSV files were not present in the accessible Library and their reported hashes have **not** been independently reverified. Their presence in a daily OHLCV audit does not supply transaction-level contract rows, broker identities, full-session floorsheet totals or source-use rights. Therefore these four entries are **OHLCV leads only** and do not close any of the four missing floorsheet tapes or qualify the 31-date floorsheet gap. No records are admitted.
+
+
+### Second-publisher OHLCV leads — source origin still unverified
+
+At pinned SocrateAI repository commit `ffcc5c12f25a8344ec4e08fe1ff699301ead7c69`, the unadjusted stock OHLCV files also exist for the same four dates. The files were read from the repository and checked for exact trade date, duplicate symbols and basic OHLC bounds:
+
+| Date | SocrateAI rows / unique symbols | Duplicate symbols | Invalid OHLC rows | ShareSansar audit rows |
+|---|---:|---:|---:|---:|
+| 2019-09-12 | 129 / 129 | 0 | 0 | 168 |
+| 2020-07-26 | 148 / 148 | 0 | 0 | 190 |
+| 2020-08-26 | 149 / 149 | 0 | 0 | 186 |
+| 2020-08-30 | 146 / 146 | 0 | 0 | 186 |
+
+Exact Git blob hashes and source paths are recorded in `evidence/p126_socrateai_ohlcv_leads_2026-12-17.csv`. These counts are not treated as row-level reconciliation: the underlying ShareSansar daily CSV bytes were unavailable, and the two sources have different row counts. The SocrateAI README does not establish the upstream origin for these OHLCV files; source lineage, source rights and independence are therefore **unverified**. These are secondary OHLCV leads only, not independent confirmation of the ShareSansar audit and not floorsheet evidence. No rows are admitted.
