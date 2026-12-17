@@ -51,7 +51,7 @@ PINNED = {
     "p272_commit": "af4a7fdd5a19e5f71259f156eee74a0df8c1d735",
     "p301_commit": "48061409078b19ec642aa162250af9f4c168f463",
     "p306_commit": "c64422617ff1af52d64d97b914277ac35aeb754d",
-    "p307_commit": None,  # filled at runtime note; branch head recorded in doc
+    "p307_commit": "074aee95c50b1b573c8840d4882e7ff1d3310d8c",
 }
 
 ORDER_DEPENDENT = {"open", "close", "first_rate", "last_rate"}
@@ -150,7 +150,7 @@ def identity_map():
     return {r["symbol"]: r for r in load_csv(P217_CSV)}
 
 
-def verify_field(row306, audit_row, ctrl_row, ident_row):
+def verify_field(row306, audit_row, ctrl_row, ident_row, recon_row=None):
     """Deterministic per-field verification. Returns (status, checks)."""
     checks = {}
     field = norm_field(row306["field"])
@@ -192,6 +192,10 @@ def verify_field(row306, audit_row, ctrl_row, ident_row):
     else:
         checks["p307_values_match"] = False
 
+    field_value = norm_field(row306["field"])
+    checks["recon_source_row_present"] = recon_row is not None and dec(recon_row.get(field_value)) == vals.get("recon")
+    checks["control_source_row_present"] = ctrl_row is not None and dec(ctrl_row.get(field_value)) == vals.get("control")
+
     # identity: symbol must exist in identity master; security_id carried
     checks["identity_master_present"] = ident_row is not None
     checks["symbol_in_identity_master"] = ident_row is not None
@@ -216,6 +220,8 @@ def verify_field(row306, audit_row, ctrl_row, ident_row):
 
 
 def run():
+    if PINNED["p307_commit"] != "074aee95c50b1b573c8840d4882e7ff1d3310d8c":
+        raise SystemExit("P307 source commit pin mismatch")
     p306 = load_csv(P306_CSV)
     p307_audit = {r["gap_id"]: r for r in load_csv(P307_AUDIT)}
     p307_ledger = {r["gap_id"]: r for r in load_csv(P307_LEDGER)}
@@ -258,7 +264,7 @@ def run():
         proposed_fields = {}
         blocked_fields_g = []
         for fr in grows:
-            status, checks = verify_field(fr, audit, c_row, ident)
+            status, checks = verify_field(fr, audit, c_row, ident, rr)
             field = norm_field(fr["field"])
             if status.startswith("BLOCKED"):
                 blocked_fields_g.append(field)
@@ -274,8 +280,9 @@ def run():
                     ("control", "srijan"))
                 if dv.get(a) is not None and dv.get(a) == dv.get(b))
             proposed_fields[field] = {
-                "proposed_value": fr["proposed_consensus_value"],
-                "basis": "SECONDARY_CONSENSUS_REVIEW",
+                "proposed_value": None if status.startswith("BLOCKED") else fr["proposed_consensus_value"],
+                "status": status,
+                "basis": "BLOCKED_EVIDENCE_ONLY" if status.startswith("BLOCKED") else "SECONDARY_CONSENSUS_REVIEW",
                 "ca_flag": ca_flag}
             field_rows.append({
                 "gap_id": g, "trade_date": date, "symbol": sym,
@@ -327,6 +334,7 @@ def run():
             "staged_field_count": len(grows),
             "blocked_fields": "|".join(blocked_fields_g),
             "proposed_record_sha256": req_hash,
+            "proposed_record_json": json.dumps(proposed_record, sort_keys=True, separators=(",", ":")),
             "p306_package_sha256": sha256_file(P306_CSV),
             "p307_audit_sha256": sha256_file(P307_AUDIT),
             "p272_ledger_sha256": sha256_file(P272_CSV),
@@ -436,6 +444,17 @@ def validate():
         if r["admitted_records"] != "0":
             problems.append(f"admitted_records!=0 {r.get('gap_id')}")
     for r in rrows:
+        try:
+            payload = json.loads(r["proposed_record_json"])
+            if sha256_obj(payload) != r["proposed_record_sha256"]:
+                problems.append(f"payload hash mismatch {r['gap_id']}")
+            blocked = set(filter(None, r["blocked_fields"].split("|")))
+            for field in blocked:
+                item = payload["fields"].get(field)
+                if item is None or item.get("proposed_value") is not None or not item.get("status", "").startswith("BLOCKED"):
+                    problems.append(f"blocked value leakage {r['gap_id']}:{field}")
+        except (KeyError, TypeError, ValueError, json.JSONDecodeError):
+            problems.append(f"invalid payload {r['gap_id']}")
         if r["status"] != "PENDING_INDEPENDENT_REVIEW":
             problems.append(f"request not pending {r['gap_id']}")
         if r["approved_by"]:
