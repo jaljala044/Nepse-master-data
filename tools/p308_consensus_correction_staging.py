@@ -52,12 +52,11 @@ PINNED = {
     "p301_commit": "48061409078b19ec642aa162250af9f4c168f463",
     "p306_commit": "c64422617ff1af52d64d97b914277ac35aeb754d",
     "p307_commit": "074aee95c50b1b573c8840d4882e7ff1d3310d8c",
- 
+}
+
 PINNED_P307_GIT_BLOBS = {
     "audit": "ae2d51d325640a11e7b3c4b6acf9e0f6f9756a86",
     "ledger": "40513cad276d82204f9e692b6655b4afcf70fe30",
-}
- undefined
 }
 
 ORDER_DEPENDENT = {"open", "close", "first_rate", "last_rate"}
