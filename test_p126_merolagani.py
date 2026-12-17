@@ -76,6 +76,21 @@ class MerolaganiRecoveryTests(unittest.TestCase):
                 quantity=3, rate=rate,
                 amount="3703703670370370367037037034"))).trades(DAY)
 
+    def test_quantity_is_bounded_by_sqlite_signed_integer_range(self):
+        maximum = 2**63 - 1
+        valid = Page(page(
+            1, 1, 1, 1,
+            row(quantity=maximum, rate="1", amount=str(maximum)),
+        )).trades(DAY)[1]
+        self.assertEqual(valid[0][5], maximum)
+
+        too_large = maximum + 1
+        with self.assertRaisesRegex(ValidationError, "SQLite signed integer range"):
+            Page(page(
+                1, 1, 1, 1,
+                row(quantity=too_large, rate="1", amount=str(too_large)),
+            )).trades(DAY)
+
     def test_collect_separates_database_commit_from_package_completion(self):
         from unittest.mock import patch
 
@@ -107,6 +122,40 @@ class MerolaganiRecoveryTests(unittest.TestCase):
             self.assertEqual(persisted["database_status"], "STAGED_SOURCE_CANDIDATE")
             self.assertEqual(
                 persisted["status"], "DATABASE_STAGED_EVIDENCE_PACKAGE_INCOMPLETE")
+
+    def test_persisted_readback_failure_keeps_committed_database_status_in_receipt(self):
+        from unittest.mock import patch
+
+        tape = [(CONTRACT, "NABIL", "58", "42", 2, "10.50", "21.00")]
+        with tempfile.TemporaryDirectory() as temp:
+            destination = Path(temp)
+            with (
+                patch("tools.p126_merolagani.gather", return_value=tape),
+                patch("tools.p126_merolagani.verify_persisted_readback",
+                      side_effect=sqlite3.DatabaseError("simulated read-only reopen failure")),
+            ):
+                result = collect(DAY, destination, 2)
+
+            self.assertEqual(
+                result["status"], "DATABASE_STAGED_EVIDENCE_PACKAGE_INCOMPLETE")
+            self.assertEqual(result["database_status"], "STAGED_SOURCE_CANDIDATE")
+            self.assertEqual(result["evidence_package_status"], "INCOMPLETE")
+            self.assertIn("Persisted read-back failed", result["error"])
+            database = destination / "p126-merolagani-restricted.sqlite"
+            self.assertTrue(database.is_file())
+            with sqlite3.connect(database) as connection:
+                self.assertEqual(
+                    connection.execute(
+                        "SELECT COUNT(*) FROM merolagani_candidates WHERE trade_date=?",
+                        (DAY,),
+                    ).fetchone(),
+                    (1,),
+                )
+            receipt = json.loads(
+                (destination / DAY / "receipt.json").read_text(encoding="utf-8"))
+            self.assertEqual(receipt["database_status"], "STAGED_SOURCE_CANDIDATE")
+            self.assertEqual(
+                receipt["status"], "DATABASE_STAGED_EVIDENCE_PACKAGE_INCOMPLETE")
 
     def test_capture_target_retries_incomplete_attempt_without_overwrite(self):
         with tempfile.TemporaryDirectory() as temp:
