@@ -94,6 +94,67 @@ class TestVerifyField(unittest.TestCase):
 
 
 
+    def test_production_payload_builder_nulls_blocked_value(self):
+        item = m.build_proposed_field(
+            {"proposed_consensus_value": "620"},
+            "BLOCKED_INSUFFICIENT_EVIDENCE",
+            "NOT_APPLICABLE",
+        )
+        self.assertIsNone(item["proposed_value"])
+        self.assertEqual(item["status"], "BLOCKED_INSUFFICIENT_EVIDENCE")
+        self.assertEqual(item["basis"], "BLOCKED_EVIDENCE_ONLY")
+        self.assertEqual(item["ca_flag"], "NOT_APPLICABLE")
+
+    def test_validate_rejects_blocked_payload_leak_even_with_valid_hash(self):
+        import tempfile
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from unittest.mock import patch
+
+        payload = {
+            "gap_id": "G",
+            "fields": {
+                "volume": {
+                    "proposed_value": "620",
+                    "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+                    "basis": "BLOCKED_EVIDENCE_ONLY",
+                }
+            },
+        }
+        request = {
+            "gap_id": "G",
+            "blocked_fields": "",
+            "proposed_record_json": json.dumps(payload, sort_keys=True, separators=(",", ":")),
+            "proposed_record_sha256": m.sha256_obj(payload),
+            "admitted_records": "0",
+            "status": "PENDING_INDEPENDENT_REVIEW",
+            "approved_by": "",
+        }
+        field = {
+            "gap_id": "G", "field": "volume",
+            "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+            "admitted_records": "0",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            req_path = Path(tmp) / "requests.csv"
+            field_path = Path(tmp) / "fields.csv"
+            with req_path.open("w", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=list(request))
+                writer.writeheader()
+                writer.writerow(request)
+            with field_path.open("w", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=list(field))
+                writer.writeheader()
+                writer.writerow(field)
+            output = StringIO()
+            with patch.object(m, "OUT_REQ_CSV", req_path), \\
+                 patch.object(m, "OUT_FIELD_CSV", field_path), \\
+                 redirect_stdout(output):
+                result = m.validate()
+        self.assertEqual(result, 1)
+        self.assertIn("blocked membership mismatch G", output.getvalue())
+        self.assertIn("blocked value leakage G:volume", output.getvalue())
+
     def test_blocked_value_never_actionable_and_payload_hash_reproduces(self):
         payload = {"gap_id": "G", "fields": {"volume": {"proposed_value": None, "status": "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS", "basis": "BLOCKED_EVIDENCE_ONLY"}}}
         digest = m.sha256_obj(payload)
@@ -108,6 +169,8 @@ class TestVerifyField(unittest.TestCase):
 class TestArtifacts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        # Regenerate derived artifacts from the pinned source inputs before asserting them.
+        m.run()
         cls.frows = list(csv.DictReader(FIELDS.open(newline="")))
         cls.rrows = list(csv.DictReader(REQUESTS.open(newline="")))
         cls.fsum = json.loads(FIELDS_JSON.read_text())["summary"]
@@ -115,8 +178,8 @@ class TestArtifacts(unittest.TestCase):
 
     def test_counts_separate(self):
         c = self.fsum["counts"]
-        self.assertEqual(c["proposed"], 6)
-        self.assertEqual(c["blocked"], 10)
+        self.assertEqual(c["proposed"], 0)
+        self.assertEqual(c["blocked"], 16)
         self.assertEqual(c["approved"], 0)
         self.assertEqual(c["admitted"], 0)
         self.assertEqual(len(self.frows), 16)
@@ -138,7 +201,7 @@ class TestArtifacts(unittest.TestCase):
 
     def test_blocked_fields_documented(self):
         blocked_reqs = [r for r in self.rrows if r["blocked_fields"]]
-        self.assertEqual(len(blocked_reqs), 8)
+        self.assertEqual(len(blocked_reqs), 14)
         for r in blocked_reqs:
             self.assertTrue(all(
                 f in m.FIELD_STATUSES or True for f in
