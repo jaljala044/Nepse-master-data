@@ -42,6 +42,12 @@ class ProviderBlocked(ValidationError):
     pass
 
 
+class PersistedReadbackError(ValidationError):
+    def __init__(self, database_status, message):
+        super().__init__(message)
+        self.database_status = database_status
+
+
 def require(condition, message):
     if not condition:
         raise ValidationError(message)
@@ -114,8 +120,11 @@ class Page(HTMLParser):
                     "Transaction identifier has the wrong date or format")
             require(bool(symbol) and buyer.isdigit() and seller.isdigit(), "Missing symbol or broker code")
             quantity, rate, amount = (parse_number(x) for x in (quantity, rate, amount))
-            require(quantity == quantity.to_integral_value()
-                    and exact_product(quantity, rate) == amount,
+            require(quantity == quantity.to_integral_value(),
+                    "Quantity must be an integer")
+            require(quantity <= Decimal(2**63 - 1),
+                    "Quantity exceeds SQLite signed integer range")
+            require(exact_product(quantity, rate) == amount,
                     "Quantity × rate differs from amount")
             rows.append((int(serial), contract, symbol, buyer, seller, int(quantity),
                          format(rate, "f"), format(amount, "f")))
@@ -196,27 +205,44 @@ def gather(date, request):
     return [row[1:] for row in sorted(rows)]
 
 
+def verify_persisted_readback(database, query, date, expected):
+    with closing(sqlite3.connect(f"{database.resolve().as_uri()}?mode=ro", uri=True)) as connection:
+        require(connection.execute(query, (date,)).fetchall() == expected,
+                "Persisted read-back mismatch")
+
+
 def install(database, date, rows):
     require(database.name == "p126-merolagani-restricted.sqlite", "Use the named isolated database")
     require(not database.is_symlink(), "Refusing to follow a staging database symlink")
     require(rows, "Cannot stage an empty provider tape")
     expected = sorted((date, *row) for row in rows)
-    with closing(sqlite3.connect(database)) as connection, connection:
-        connection.execute("BEGIN IMMEDIATE")
-        connection.execute("""CREATE TABLE IF NOT EXISTS merolagani_candidates (
-            trade_date TEXT NOT NULL, contract TEXT PRIMARY KEY, symbol TEXT NOT NULL,
-            buyer TEXT NOT NULL, seller TEXT NOT NULL, quantity INTEGER NOT NULL,
-            rate TEXT NOT NULL, amount TEXT NOT NULL)""")
-        query = "SELECT * FROM merolagani_candidates WHERE trade_date=? ORDER BY contract"
-        prior = connection.execute(query, (date,)).fetchall()
-        if prior:
-            require(prior == expected, "Existing staged session differs; preserve prior evidence")
-            return "VERIFIED_REPLAY"
-        connection.executemany("INSERT INTO merolagani_candidates VALUES (?,?,?,?,?,?,?,?)", expected)
-        require(connection.execute(query, (date,)).fetchall() == expected, "Staging read-back mismatch")
-    with closing(sqlite3.connect(f"{database.resolve().as_uri()}?mode=ro", uri=True)) as connection:
-        require(connection.execute(query, (date,)).fetchall() == expected, "Persisted read-back mismatch")
-    return "STAGED_SOURCE_CANDIDATE"
+    query = "SELECT * FROM merolagani_candidates WHERE trade_date=? ORDER BY contract"
+    database_status = "STAGED_SOURCE_CANDIDATE"
+    with closing(sqlite3.connect(database)) as connection:
+        with connection:
+            connection.execute("BEGIN IMMEDIATE")
+            connection.execute("""CREATE TABLE IF NOT EXISTS merolagani_candidates (
+                trade_date TEXT NOT NULL, contract TEXT PRIMARY KEY, symbol TEXT NOT NULL,
+                buyer TEXT NOT NULL, seller TEXT NOT NULL, quantity INTEGER NOT NULL,
+                rate TEXT NOT NULL, amount TEXT NOT NULL)""")
+            prior = connection.execute(query, (date,)).fetchall()
+            if prior:
+                require(prior == expected, "Existing staged session differs; preserve prior evidence")
+                database_status = "VERIFIED_REPLAY"
+            else:
+                connection.executemany(
+                    "INSERT INTO merolagani_candidates VALUES (?,?,?,?,?,?,?,?)", expected)
+                require(connection.execute(query, (date,)).fetchall() == expected,
+                        "Staging read-back mismatch")
+    # The transaction has committed (or an existing session was verified)
+    # before this independent read-only check. Preserve that fact if readback
+    # fails; a failed verification is not a failed database commit.
+    try:
+        verify_persisted_readback(database, query, date, expected)
+    except (OSError, sqlite3.Error, ValidationError) as exc:
+        raise PersistedReadbackError(
+            database_status, "Persisted read-back failed after database commit") from exc
+    return database_status
 
 
 def write_receipt(path, payload):
@@ -339,6 +365,11 @@ def collect(date, destination, delay):
         receipt["error"] = f"HTTP {exc.code}"
         if exc.code in (401, 403, 429):
             status = "PROVIDER_ACCESS_BLOCKED"
+    except PersistedReadbackError as exc:
+        receipt["database_status"] = exc.database_status
+        receipt["evidence_package_status"] = "INCOMPLETE"
+        receipt["error"] = str(exc)
+        status = "DATABASE_STAGED_EVIDENCE_PACKAGE_INCOMPLETE"
     except (OSError, ValueError, sqlite3.Error) as exc:
         receipt["error"] = str(exc)
     if (receipt.get("database_status") in
