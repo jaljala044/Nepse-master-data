@@ -2,6 +2,9 @@
 import csv
 import json
 import unittest
+import tempfile
+import hashlib
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -173,6 +176,73 @@ class TestSourceLineageHardening(unittest.TestCase):
         self.assertFalse(m.ibliss_lineage_verified(incomplete))
         no_overlap = {"srijan": {"compared": 0, "identical_records": 0, "uncomparable_records": 0}}
         self.assertFalse(m.ibliss_lineage_verified(no_overlap))
+
+
+    def test_snapshot_matches_hash_and_rejects_changed_source(self):
+        m = self.module
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            p = root / "test.csv"
+            raw = b"symbol,close\nTEST,12\n"
+            p.write_bytes(raw)
+            with patch.object(m, "ROOT", root), patch.object(m, "STG", root / "staging"), patch.object(m, "SOURCE_FILE_HASHES", {}), patch.object(m, "SOURCE_MISSING", set()):
+                with m.source_csv(p) as stream:
+                    p.write_bytes(b"symbol,close\nTEST,99\n")
+                    self.assertEqual(list(csv.DictReader(stream))[0]["close"], "12")
+                self.assertEqual(m.SOURCE_FILE_HASHES["repository:test.csv"], hashlib.sha256(raw).hexdigest())
+                with self.assertRaisesRegex(ValueError, "source changed"):
+                    m.source_csv(p)
+
+    def test_missing_manifest_and_namespace_separation(self):
+        m = self.module
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            stg = root / "staging"
+            stg.mkdir()
+            with patch.object(m, "ROOT", root), patch.object(m, "STG", stg), patch.object(m, "SOURCE_FILE_HASHES", {}), patch.object(m, "SOURCE_MISSING", set()):
+                missing = stg / "same.csv"
+                m.record_missing(missing)
+                self.assertEqual(m.SOURCE_MISSING, {"staging:same.csv"})
+                (root / "same.csv").write_text("symbol\nTEST\n")
+                with m.source_csv(root / "same.csv"):
+                    pass
+                self.assertIn("repository:same.csv", m.SOURCE_FILE_HASHES)
+                manifest = {**m.SOURCE_FILE_HASHES, **{k: None for k in m.SOURCE_MISSING}}
+                self.assertNotEqual(m.build_source_manifest(manifest), m.build_source_manifest(m.SOURCE_FILE_HASHES))
+                missing.write_text("symbol\nTEST\n")
+                with self.assertRaisesRegex(ValueError, "source changed"):
+                    m.source_csv(missing)
+
+    def test_nonfinite_and_invalid_numbers(self):
+        m = self.module
+        for value in ("NaN", "inf", "-Infinity", "1e999", "garbage", "", None):
+            with self.subTest(value=value):
+                self.assertIsNone(m.num(value))
+        self.assertEqual(m.num("0"), 0)
+        self.assertEqual(m.num("1,234.50"), 1234.5)
+        with self.assertRaisesRegex(ValueError, "nonfinite"):
+            m.canon(float("nan"))
+
+    def test_duplicate_gap_ids_and_immutable_output(self):
+        m = self.module
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            stg = root / "data/staging"
+            stg.mkdir(parents=True)
+            adj = root / "adj.csv"
+            adj.write_text("gap_id,trade_date,symbol\nG,2015-01-01,ABC\nG,2015-01-02,ABC\n")
+            existing = root / "existing"
+            existing.mkdir()
+            sentinel = existing / "evidence.json"
+            sentinel.write_text("original")
+            with patch.object(m, "ROOT", root), patch.object(m, "ARC", root), patch.object(m, "STG", stg), patch.object(m, "ADJ", adj), patch.object(m, "SOURCE_FILE_HASHES", {}), patch.object(m, "SOURCE_MISSING", set()):
+                with self.assertRaises(FileExistsError):
+                    m.main(["--archive-root", str(root), "--output-dir", str(existing)])
+                self.assertEqual(sentinel.read_text(), "original")
+                output = root / "new"
+                with self.assertRaisesRegex(ValueError, "duplicate gap IDs"):
+                    m.main(["--archive-root", str(root), "--output-dir", str(output)])
+                self.assertFalse(output.exists())
 
 
 if __name__ == "__main__":
