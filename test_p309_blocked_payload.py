@@ -1,4 +1,9 @@
 import copy
+import hashlib
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
+from tools import p309_consensus_correction_staging as staging
 import unittest
 from tools.p309_consensus_correction_staging import (sha256_obj, validate_blocked_payload,
     validate_output_bindings, PINNED, SOURCE_PINS)
@@ -124,6 +129,41 @@ class BlockedPayloadTests(unittest.TestCase):
             altered["rows"][0][key] = value
             self.assertTrue(check([csv_row(altered["rows"][0])], rc, altered, rd))
         self.assertTrue(check(fc, rc, dict(summary=summary, rows=[]), rd))
+
+
+class SourceIntegrityTests(unittest.TestCase):
+    def test_pinned_source_snapshot_rejects_modification(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            source = root / "source.csv"
+            raw = b"symbol,volume\nTEST,10\n"
+            source.write_bytes(raw)
+            blob = hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
+            with patch.object(staging, "ROOT", root), patch.object(staging, "SOURCE_BLOB_PINS", {"source.csv": blob}):
+                self.assertEqual(staging.pinned_source_rows(source), [{"symbol": "TEST", "volume": "10"}])
+                source.write_bytes(raw.replace(b"10", b"99"))
+                with self.assertRaisesRegex(ValueError, "blob mismatch"):
+                    staging.pinned_source_rows(source)
+
+    def test_duplicate_control_and_reconstruction_rows(self):
+        rows = [{"symbol": "TEST", "trade_date": "2015-01-01", "volume": "10"},
+                {"symbol": "TEST", "trade_date": "2015-01-01", "volume": "11"}]
+        with patch.object(staging, "pinned_source_rows", return_value=rows):
+            with self.assertRaisesRegex(ValueError, "duplicate control source row"):
+                staging.control_rows_for({("TEST", "2015-01-01")})
+            with self.assertRaisesRegex(ValueError, "duplicate reconstruction source row"):
+                staging.recon_row_for("TEST", "2015-01-01")
+
+    def test_existing_evidence_directory_is_immutable(self):
+        with tempfile.TemporaryDirectory() as td:
+            target = Path(td)
+            evidence = target / staging.OUT_REQ_JSON.name
+            evidence.write_bytes(b"original evidence")
+            with self.assertRaises(FileExistsError):
+                staging.run(target)
+            self.assertEqual(evidence.read_bytes(), b"original evidence")
+            with self.assertRaisesRegex(ValueError, "new versioned output directory"):
+                staging.run()
 
 
 if __name__ == "__main__":
