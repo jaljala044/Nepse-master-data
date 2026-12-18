@@ -13,11 +13,11 @@ from collections import Counter, defaultdict
 from decimal import Decimal
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hga_lib import (AUDIT_START, GEN, INPUTS, LATEST_QUALIFIED_SESSION, OUT,
-                     INPUT_PINS, gap_row, load_calendar, read_csv, write_csv,
-                     write_json, year_of)
+from hga_lib import (AUDIT_START, EVIDENCE, GEN, INPUTS, MD_REPO, NEPSE,
+                     LATEST_QUALIFIED_SESSION, OUT, INPUT_PINS, gap_row,
+                     load_calendar, read_csv, write_csv, write_json, year_of)
 
-EVID = os.path.dirname(OUT)
+EVID = EVIDENCE
 LEDGER = INPUT_PINS["canonical_ledger"]["local"]
 OVERLAY = INPUT_PINS["turnover_overlay"]["local"]
 DEDUP = INPUT_PINS["dedup_history"]["local"]
@@ -180,8 +180,11 @@ def main():
     all_dedup_dates = dd["all_dates"]
     # srijan_nepse_data daily OHLCV coverage (staging, SECONDARY_MIRROR lineage)
     srijan_dates = set()
-    srijan_root = os.path.join("/Volumes/Untitled 2/NEPSE/Nepse-master-data",
-                               "data", "staging", "srijan_nepse_data", "daily")
+    srijan_root = os.path.join(MD_REPO, "data", "staging",
+                               "srijan_nepse_data", "daily")
+    if not os.path.isdir(srijan_root):
+        srijan_root = os.path.join(NEPSE, "Nepse-master-data", "data",
+                                   "staging", "srijan_nepse_data", "daily")
     if os.path.isdir(srijan_root):
         for yr in os.listdir(srijan_root):
             ydir = os.path.join(srijan_root, yr)
