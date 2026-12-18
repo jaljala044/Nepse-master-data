@@ -1,0 +1,1096 @@
+{
+ "summary": {
+  "artifact": "p309_consensus_correction_staging",
+  "generated_at": "2026-12-17T07:58:01+00:00",
+  "pinned_commits": {
+   "p266_commit": "dd0dadf56e6625c30e38b428ce724234d5de6e14",
+   "p272_commit": "af4a7fdd5a19e5f71259f156eee74a0df8c1d735",
+   "p301_commit": "48061409078b19ec642aa162250af9f4c168f463",
+   "p306_commit": "c64422617ff1af52d64d97b914277ac35aeb754d",
+   "p307_commit": "074aee95c50b1b573c8840d4882e7ff1d3310d8c"
+  },
+  "inputs_sha256": {
+   "p266_gap_inventory_2015_2016_2026-12-01.csv": "cdcec98eeff7f5ac2aab8a5b7e4571c56be6530e2a890fedd1f9c953f25c6c2f",
+   "p272_ohlcv_conflict_adjudication_2026-12-01.csv": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+   "p301_ohlcv_conflict_adjudication_2026-12-01.csv": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+   "p306_consensus_review_package_2026-12-01.csv": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+   "p306_consensus_review_package_2026-12-01.json": "286c30a58df86676f3efcf13bf658625a433e0c4debfb6f74df963f97521cc6e",
+   "p307_consensus_candidate_audit_2026-12-01.csv": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+   "p307_ohlcv_adjudication_reconciliation_2026-12-01.csv": "27b9b5ac1932af17e133d4d7e1cef4c9850b58c07b90b454d5d68918dc35833e",
+   "p248_ca_adjustment_readiness.json": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+   "p286_chronology_audit.json": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+   "p217_security_identity_master.csv": "78d92c65705aa1c4616f139f231aca7746c19071d2df4363f7656d965029cfc8"
+  },
+  "coverage": {
+   "p307_audit_pass_gaps": 14,
+   "p306_rows_for_gaps": 16,
+   "staged_field_corrections": 16,
+   "admission_requests": 14,
+   "p306_rows_out_of_scope_field_level": 111
+  },
+  "counts": {
+   "proposed": 0,
+   "blocked": 16,
+   "fields_verified_from_pinned_sources": 0,
+   "request_payloads_reproducible": 14,
+   "source_lineages_independently_established": 0,
+   "approved": 0,
+   "admitted": 0,
+   "by_status": {
+    "BLOCKED_INSUFFICIENT_EVIDENCE": 6,
+    "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS": 10
+   },
+   "requests_pending": 0,
+   "requests_blocked": 14,
+   "requests_approved": 0,
+   "requests_admitted": 0
+  },
+  "constraints": [
+   "chronology-dependent open/close remain HOLD (not staged)",
+   "close_semantics_difference rows untouched",
+   "CA ambiguity flagged RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED",
+   "no self-approval; independent reviewer sign-off required",
+   "original values and evidence hashes preserved"
+  ],
+  "admitted_records": 0,
+  "production_activation": false
+ },
+ "requests": [
+  {
+   "request_id": "P309-AR-2015-08-06-KMCDB",
+   "gap_id": "P266-OHV-2015-08-06-KMCDB",
+   "trade_date": "2015-08-06",
+   "symbol": "KMCDB",
+   "security_id": "593",
+   "staged_field_count": 1,
+   "blocked_fields": "close|high|low|open|turnover|volume",
+   "proposed_record_sha256": "770f0a883e63d45008ae2a50e3a0bf11cd41a297754214deaa7f965e310d48d0",
+   "proposed_record": {
+    "gap_id": "P266-OHV-2015-08-06-KMCDB",
+    "symbol": "KMCDB",
+    "trade_date": "2015-08-06",
+    "security_id": "593",
+    "fields": {
+     "volume": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "SECONDARY_CONSENSUS_REVIEW",
+      "ca_flag": "NOT_APPLICABLE"
+     },
+     "open": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "low": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "turnover": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "p306_package_sha256": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+   "p307_audit_sha256": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+   "p272_ledger_sha256": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+   "p301_ledger_sha256": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+   "p286_audit_sha256": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+   "p248_ca_sha256": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+   "control_provenance_ref": "dbb2f253d8bcb11090ee77d2b3a505dea95c98658f6bbbf9386449d257368aa0:KMCDB.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "identity_master_present": true,
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission",
+   "status": "BLOCKED_SOURCE_VERIFICATION",
+   "approved_by": "",
+   "admitted_records": 0
+  },
+  {
+   "request_id": "P309-AR-2015-08-06-SHPC",
+   "gap_id": "P266-OHV-2015-08-06-SHPC",
+   "trade_date": "2015-08-06",
+   "symbol": "SHPC",
+   "security_id": "591",
+   "staged_field_count": 1,
+   "blocked_fields": "close|high|low|open|turnover|volume",
+   "proposed_record_sha256": "82904e17f1b41810e96e3d831dc366b222b33c6e9a5cb4f7be807b2c9af7274e",
+   "proposed_record": {
+    "gap_id": "P266-OHV-2015-08-06-SHPC",
+    "symbol": "SHPC",
+    "trade_date": "2015-08-06",
+    "security_id": "591",
+    "fields": {
+     "volume": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "SECONDARY_CONSENSUS_REVIEW",
+      "ca_flag": "NOT_APPLICABLE"
+     },
+     "open": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "low": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "turnover": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "p306_package_sha256": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+   "p307_audit_sha256": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+   "p272_ledger_sha256": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+   "p301_ledger_sha256": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+   "p286_audit_sha256": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+   "p248_ca_sha256": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+   "control_provenance_ref": "dff3992c2f2b53574d620bc4c246c0f159ff75a6585dc0f83e85f397bdef1dff:SHPC.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "identity_master_present": true,
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission",
+   "status": "BLOCKED_SOURCE_VERIFICATION",
+   "approved_by": "",
+   "admitted_records": 0
+  },
+  {
+   "request_id": "P309-AR-2015-11-03-BARUN",
+   "gap_id": "P266-OHV-2015-11-03-BARUN",
+   "trade_date": "2015-11-03",
+   "symbol": "BARUN",
+   "security_id": "686",
+   "staged_field_count": 1,
+   "blocked_fields": "close|high|low|open|turnover|volume",
+   "proposed_record_sha256": "fea0cebdc83469824da2d094d0da77c08198cac3ced494807db43f29aa6dd9f6",
+   "proposed_record": {
+    "gap_id": "P266-OHV-2015-11-03-BARUN",
+    "symbol": "BARUN",
+    "trade_date": "2015-11-03",
+    "security_id": "686",
+    "fields": {
+     "volume": {
+      "proposed_value": null,
+      "status": "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS",
+      "basis": "SECONDARY_CONSENSUS_REVIEW",
+      "ca_flag": "NOT_APPLICABLE"
+     },
+     "open": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "low": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "turnover": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "p306_package_sha256": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+   "p307_audit_sha256": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+   "p272_ledger_sha256": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+   "p301_ledger_sha256": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+   "p286_audit_sha256": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+   "p248_ca_sha256": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+   "control_provenance_ref": "2545f43286f34100b94c2eb624e8dcfd4a8d4230f8a447a9c1300123a3e7cb51:BARUN.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "identity_master_present": true,
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission",
+   "status": "BLOCKED_SOURCE_VERIFICATION",
+   "approved_by": "",
+   "admitted_records": 0
+  },
+  {
+   "request_id": "P309-AR-2015-11-03-LLBS",
+   "gap_id": "P266-OHV-2015-11-03-LLBS",
+   "trade_date": "2015-11-03",
+   "symbol": "LLBS",
+   "security_id": "618",
+   "staged_field_count": 1,
+   "blocked_fields": "close|high|low|open|turnover|volume",
+   "proposed_record_sha256": "d9b036d672e86541fbc867325f671b7ab13d19f0710cb5d0e10ee2adb070235e",
+   "proposed_record": {
+    "gap_id": "P266-OHV-2015-11-03-LLBS",
+    "symbol": "LLBS",
+    "trade_date": "2015-11-03",
+    "security_id": "618",
+    "fields": {
+     "volume": {
+      "proposed_value": null,
+      "status": "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS",
+      "basis": "SECONDARY_CONSENSUS_REVIEW",
+      "ca_flag": "NOT_APPLICABLE"
+     },
+     "open": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "low": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "turnover": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "p306_package_sha256": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+   "p307_audit_sha256": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+   "p272_ledger_sha256": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+   "p301_ledger_sha256": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+   "p286_audit_sha256": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+   "p248_ca_sha256": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+   "control_provenance_ref": "aa16a54864e4f7865d1d57a84762e585b8aa972d497c8d10819cb1f1445448b0:LLBS.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "identity_master_present": true,
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission",
+   "status": "BLOCKED_SOURCE_VERIFICATION",
+   "approved_by": "",
+   "admitted_records": 0
+  },
+  {
+   "request_id": "P309-AR-2015-11-03-NBL",
+   "gap_id": "P266-OHV-2015-11-03-NBL",
+   "trade_date": "2015-11-03",
+   "symbol": "NBL",
+   "security_id": "517",
+   "staged_field_count": 1,
+   "blocked_fields": "close|high|low|open|turnover|volume",
+   "proposed_record_sha256": "311e2d98865bcc1a915f892289f6cd2f5b6cb0e5f2207b51a394b40f4952287c",
+   "proposed_record": {
+    "gap_id": "P266-OHV-2015-11-03-NBL",
+    "symbol": "NBL",
+    "trade_date": "2015-11-03",
+    "security_id": "517",
+    "fields": {
+     "volume": {
+      "proposed_value": null,
+      "status": "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS",
+      "basis": "SECONDARY_CONSENSUS_REVIEW",
+      "ca_flag": "NOT_APPLICABLE"
+     },
+     "open": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "low": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "turnover": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "p306_package_sha256": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+   "p307_audit_sha256": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+   "p272_ledger_sha256": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+   "p301_ledger_sha256": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+   "p286_audit_sha256": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+   "p248_ca_sha256": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+   "control_provenance_ref": "8973ee6ca8b3d18560fa32c4b54acb4993d6501069aec1394f12cf9563b0765a:NBL.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "identity_master_present": true,
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission",
+   "status": "BLOCKED_SOURCE_VERIFICATION",
+   "approved_by": "",
+   "admitted_records": 0
+  },
+  {
+   "request_id": "P309-AR-2015-11-29-NMB",
+   "gap_id": "P266-OHV-2015-11-29-NMB",
+   "trade_date": "2015-11-29",
+   "symbol": "NMB",
+   "security_id": "238",
+   "staged_field_count": 1,
+   "blocked_fields": "close|high|low|open|turnover|volume",
+   "proposed_record_sha256": "fb84026e2fd36dd18312909d6dc11db15e5cef050b39d36515182cff9fe9ab14",
+   "proposed_record": {
+    "gap_id": "P266-OHV-2015-11-29-NMB",
+    "symbol": "NMB",
+    "trade_date": "2015-11-29",
+    "security_id": "238",
+    "fields": {
+     "low": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "SECONDARY_CONSENSUS_REVIEW",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "open": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "volume": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "NOT_APPLICABLE"
+     },
+     "turnover": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "p306_package_sha256": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+   "p307_audit_sha256": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+   "p272_ledger_sha256": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+   "p301_ledger_sha256": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+   "p286_audit_sha256": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+   "p248_ca_sha256": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+   "control_provenance_ref": "2cf16bde57606f5e3ab78ed40c2cb4396933223b8ef2100a5bb31cfb21f610b6:NMB.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "identity_master_present": true,
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission",
+   "status": "BLOCKED_SOURCE_VERIFICATION",
+   "approved_by": "",
+   "admitted_records": 0
+  },
+  {
+   "request_id": "P309-AR-2016-01-17-NBL",
+   "gap_id": "P266-OHV-2016-01-17-NBL",
+   "trade_date": "2016-01-17",
+   "symbol": "NBL",
+   "security_id": "517",
+   "staged_field_count": 1,
+   "blocked_fields": "close|high|low|open|turnover|volume",
+   "proposed_record_sha256": "4dd56328c8689f3db75bce0468e165087c9e0d418d789c7c190fb72209424ce3",
+   "proposed_record": {
+    "gap_id": "P266-OHV-2016-01-17-NBL",
+    "symbol": "NBL",
+    "trade_date": "2016-01-17",
+    "security_id": "517",
+    "fields": {
+     "volume": {
+      "proposed_value": null,
+      "status": "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS",
+      "basis": "SECONDARY_CONSENSUS_REVIEW",
+      "ca_flag": "NOT_APPLICABLE"
+     },
+     "open": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "low": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "turnover": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "p306_package_sha256": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+   "p307_audit_sha256": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+   "p272_ledger_sha256": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+   "p301_ledger_sha256": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+   "p286_audit_sha256": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+   "p248_ca_sha256": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+   "control_provenance_ref": "8973ee6ca8b3d18560fa32c4b54acb4993d6501069aec1394f12cf9563b0765a:NBL.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "identity_master_present": true,
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission",
+   "status": "BLOCKED_SOURCE_VERIFICATION",
+   "approved_by": "",
+   "admitted_records": 0
+  },
+  {
+   "request_id": "P309-AR-2016-01-17-NLG",
+   "gap_id": "P266-OHV-2016-01-17-NLG",
+   "trade_date": "2016-01-17",
+   "symbol": "NLG",
+   "security_id": "559",
+   "staged_field_count": 2,
+   "blocked_fields": "close|high|low|open|turnover|volume",
+   "proposed_record_sha256": "7b82227a38a553ed406a774398dcbfbc33ed6a47d5b2fabac2465458fe6c6400",
+   "proposed_record": {
+    "gap_id": "P266-OHV-2016-01-17-NLG",
+    "symbol": "NLG",
+    "trade_date": "2016-01-17",
+    "security_id": "559",
+    "fields": {
+     "low": {
+      "proposed_value": null,
+      "status": "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS",
+      "basis": "SECONDARY_CONSENSUS_REVIEW",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "volume": {
+      "proposed_value": null,
+      "status": "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS",
+      "basis": "SECONDARY_CONSENSUS_REVIEW",
+      "ca_flag": "NOT_APPLICABLE"
+     },
+     "open": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "turnover": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "p306_package_sha256": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+   "p307_audit_sha256": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+   "p272_ledger_sha256": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+   "p301_ledger_sha256": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+   "p286_audit_sha256": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+   "p248_ca_sha256": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+   "control_provenance_ref": "8bf06bc09584228d3368b9f9d3e3f8cf694141169bae9c695c72030a242289ab:NLG.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "identity_master_present": true,
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission",
+   "status": "BLOCKED_SOURCE_VERIFICATION",
+   "approved_by": "",
+   "admitted_records": 0
+  },
+  {
+   "request_id": "P309-AR-2016-05-12-FMDBL",
+   "gap_id": "P266-OHV-2016-05-12-FMDBL",
+   "trade_date": "2016-05-12",
+   "symbol": "FMDBL",
+   "security_id": "490",
+   "staged_field_count": 1,
+   "blocked_fields": "close|high|low|open|turnover|volume",
+   "proposed_record_sha256": "d74ba4d76c204985eeafae722868f7b7fd0425bad178bbfa0979a2d40bb78f2f",
+   "proposed_record": {
+    "gap_id": "P266-OHV-2016-05-12-FMDBL",
+    "symbol": "FMDBL",
+    "trade_date": "2016-05-12",
+    "security_id": "490",
+    "fields": {
+     "volume": {
+      "proposed_value": null,
+      "status": "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS",
+      "basis": "SECONDARY_CONSENSUS_REVIEW",
+      "ca_flag": "NOT_APPLICABLE"
+     },
+     "open": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "low": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "turnover": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "p306_package_sha256": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+   "p307_audit_sha256": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+   "p272_ledger_sha256": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+   "p301_ledger_sha256": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+   "p286_audit_sha256": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+   "p248_ca_sha256": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+   "control_provenance_ref": "5dce28096a18589ddf9a9d1546f04702c4fa5d29794c188fe24f381007732c6b:FMDBL.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "identity_master_present": true,
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission",
+   "status": "BLOCKED_SOURCE_VERIFICATION",
+   "approved_by": "",
+   "admitted_records": 0
+  },
+  {
+   "request_id": "P309-AR-2016-05-12-LLBS",
+   "gap_id": "P266-OHV-2016-05-12-LLBS",
+   "trade_date": "2016-05-12",
+   "symbol": "LLBS",
+   "security_id": "618",
+   "staged_field_count": 2,
+   "blocked_fields": "close|high|low|open|turnover|volume",
+   "proposed_record_sha256": "f0f8b333b0dece030e2870fa28bb3f5e50384c53fa1004edaf5ded0782feb727",
+   "proposed_record": {
+    "gap_id": "P266-OHV-2016-05-12-LLBS",
+    "symbol": "LLBS",
+    "trade_date": "2016-05-12",
+    "security_id": "618",
+    "fields": {
+     "high": {
+      "proposed_value": null,
+      "status": "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS",
+      "basis": "SECONDARY_CONSENSUS_REVIEW",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "volume": {
+      "proposed_value": null,
+      "status": "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS",
+      "basis": "SECONDARY_CONSENSUS_REVIEW",
+      "ca_flag": "NOT_APPLICABLE"
+     },
+     "open": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "low": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "turnover": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "p306_package_sha256": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+   "p307_audit_sha256": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+   "p272_ledger_sha256": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+   "p301_ledger_sha256": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+   "p286_audit_sha256": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+   "p248_ca_sha256": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+   "control_provenance_ref": "aa16a54864e4f7865d1d57a84762e585b8aa972d497c8d10819cb1f1445448b0:LLBS.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "identity_master_present": true,
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission",
+   "status": "BLOCKED_SOURCE_VERIFICATION",
+   "approved_by": "",
+   "admitted_records": 0
+  },
+  {
+   "request_id": "P309-AR-2016-06-09-NBL",
+   "gap_id": "P266-OHV-2016-06-09-NBL",
+   "trade_date": "2016-06-09",
+   "symbol": "NBL",
+   "security_id": "517",
+   "staged_field_count": 1,
+   "blocked_fields": "close|high|low|open|turnover|volume",
+   "proposed_record_sha256": "b9dc8d5be6192793f429fe43c1675b39376163e59aea415ea4eed220fae4b335",
+   "proposed_record": {
+    "gap_id": "P266-OHV-2016-06-09-NBL",
+    "symbol": "NBL",
+    "trade_date": "2016-06-09",
+    "security_id": "517",
+    "fields": {
+     "volume": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "SECONDARY_CONSENSUS_REVIEW",
+      "ca_flag": "NOT_APPLICABLE"
+     },
+     "open": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "low": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "turnover": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "p306_package_sha256": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+   "p307_audit_sha256": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+   "p272_ledger_sha256": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+   "p301_ledger_sha256": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+   "p286_audit_sha256": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+   "p248_ca_sha256": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+   "control_provenance_ref": "8973ee6ca8b3d18560fa32c4b54acb4993d6501069aec1394f12cf9563b0765a:NBL.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "identity_master_present": true,
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission",
+   "status": "BLOCKED_SOURCE_VERIFICATION",
+   "approved_by": "",
+   "admitted_records": 0
+  },
+  {
+   "request_id": "P309-AR-2016-07-04-NMB",
+   "gap_id": "P266-OHV-2016-07-04-NMB",
+   "trade_date": "2016-07-04",
+   "symbol": "NMB",
+   "security_id": "238",
+   "staged_field_count": 1,
+   "blocked_fields": "close|high|low|open|turnover|volume",
+   "proposed_record_sha256": "40c48b62bf95764a541fedb84de122aaee9a7e41c58ea0f0e72e5c649af75ac7",
+   "proposed_record": {
+    "gap_id": "P266-OHV-2016-07-04-NMB",
+    "symbol": "NMB",
+    "trade_date": "2016-07-04",
+    "security_id": "238",
+    "fields": {
+     "low": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "SECONDARY_CONSENSUS_REVIEW",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "open": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "volume": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "NOT_APPLICABLE"
+     },
+     "turnover": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "p306_package_sha256": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+   "p307_audit_sha256": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+   "p272_ledger_sha256": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+   "p301_ledger_sha256": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+   "p286_audit_sha256": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+   "p248_ca_sha256": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+   "control_provenance_ref": "2cf16bde57606f5e3ab78ed40c2cb4396933223b8ef2100a5bb31cfb21f610b6:NMB.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "identity_master_present": true,
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission",
+   "status": "BLOCKED_SOURCE_VERIFICATION",
+   "approved_by": "",
+   "admitted_records": 0
+  },
+  {
+   "request_id": "P309-AR-2016-07-25-HIDCL",
+   "gap_id": "P266-OHV-2016-07-25-HIDCL",
+   "trade_date": "2016-07-25",
+   "symbol": "HIDCL",
+   "security_id": "2742",
+   "staged_field_count": 1,
+   "blocked_fields": "close|high|low|open|turnover|volume",
+   "proposed_record_sha256": "842692b16872cb7584c36e0209f1942738cd130fd045ad631997c6466a2cad21",
+   "proposed_record": {
+    "gap_id": "P266-OHV-2016-07-25-HIDCL",
+    "symbol": "HIDCL",
+    "trade_date": "2016-07-25",
+    "security_id": "2742",
+    "fields": {
+     "volume": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "SECONDARY_CONSENSUS_REVIEW",
+      "ca_flag": "NOT_APPLICABLE"
+     },
+     "open": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "low": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "turnover": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "p306_package_sha256": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+   "p307_audit_sha256": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+   "p272_ledger_sha256": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+   "p301_ledger_sha256": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+   "p286_audit_sha256": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+   "p248_ca_sha256": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+   "control_provenance_ref": "42b57abb14e1846818ef1dd112a3a2f4de4043c6beb74b5b70a52b60b0d157ad:HIDCL.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "identity_master_present": true,
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission",
+   "status": "BLOCKED_SOURCE_VERIFICATION",
+   "approved_by": "",
+   "admitted_records": 0
+  },
+  {
+   "request_id": "P309-AR-2016-11-08-JSLBB",
+   "gap_id": "P266-OHV-2016-11-08-JSLBB",
+   "trade_date": "2016-11-08",
+   "symbol": "JSLBB",
+   "security_id": "695",
+   "staged_field_count": 1,
+   "blocked_fields": "close|high|low|open|turnover|volume",
+   "proposed_record_sha256": "2e02f40195e34716b74a7c6e18eeb5efeba4d75b128593dc3dd97994bea47b48",
+   "proposed_record": {
+    "gap_id": "P266-OHV-2016-11-08-JSLBB",
+    "symbol": "JSLBB",
+    "trade_date": "2016-11-08",
+    "security_id": "695",
+    "fields": {
+     "volume": {
+      "proposed_value": null,
+      "status": "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS",
+      "basis": "SECONDARY_CONSENSUS_REVIEW",
+      "ca_flag": "NOT_APPLICABLE"
+     },
+     "open": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "high": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "low": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "close": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
+     },
+     "turnover": {
+      "proposed_value": null,
+      "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+      "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
+      "ca_flag": "NOT_APPLICABLE"
+     }
+    },
+    "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
+    "ca_readiness": "NOT_READY",
+    "record_status": "RESEARCH_TIER_NOT_CANONICAL"
+   },
+   "p306_package_sha256": "04ee582a19777ed83a892007c3b7ccb17d4036ba337a92de0f0227dd3bf70935",
+   "p307_audit_sha256": "fe52ac28c0f58415e407e2c5391b5df9b1104cfde829f5cd929e5b6d0943dcca",
+   "p272_ledger_sha256": "9bf3236c37df109fc1f2038cc7eaab737df5cb8535e23a32409e7f7afb6b4a74",
+   "p301_ledger_sha256": "da7e1697d844d9c1ec501469a9e99fc4905d774eb81048690fd2efac75483117",
+   "p286_audit_sha256": "5081ab5fcf5af48e2491e93f4cef4f3a3cbc247d954e812d2890d2f07fb47d3c",
+   "p248_ca_sha256": "6c9c37ab1cc908eddd2cbaebf7a8ec91a65cbc59047b39294d4656ea22d2ae94",
+   "control_provenance_ref": "b92e95b5ac45a2ff3ddfcffe0b16d0f58cc712de2a55261c0613f03e086c6398:JSLBB.json",
+   "control_tier": "A_VERIFIED_PENDING_RELEASE",
+   "control_price_basis": "raw",
+   "identity_master_present": true,
+   "chronology_basis": "kaggle_file_order_unverified_contract_ids_not_chronological",
+   "ca_basis": "UNRESOLVED_NO_EXDATE_EVIDENCE",
+   "required_signoffs": "independent_reviewer+release_gate_owner",
+   "rejection_conditions": "reject if official control contradicts; reject if CA basis established; reject if identity mismatch confirmed; reject if lineage independence disproven; not canonical admission",
+   "status": "BLOCKED_SOURCE_VERIFICATION",
+   "approved_by": "",
+   "admitted_records": 0
+  }
+ ]
+}
