@@ -1,0 +1,777 @@
+{
+ "artifact": "p325_broker_directory",
+ "generated_utc": "2026-12-03T13:53:07+00:00",
+ "methodology_version": "p325-p332-v1",
+ "sources": {
+  "hamroshare_mirror": {
+   "url": "https://hamroshare.com.np/nepse/brokers",
+   "sha256": "936be1a8d0ae4f8fc2a28152814ae174406df3d48fb66e1d8b28e32bd5ac8cac",
+   "role": "current NEPSE member-broker directory mirror (code->name,status,branches)",
+   "limitation": "third-party mirror; no effective dates; cannot establish historical identity"
+  },
+  "sebon": {
+   "url": "https://www.sebon.gov.np/intermediaries/stock-brokers",
+   "sha256": "2052c98f8f68d8d2cdf8e78afdf58cf61f3e6dc000e9ecc50f8ec314f011f160",
+   "present": true,
+   "role": "licensed broker name list (name-only, no codes)"
+  },
+  "sban": {
+   "url": "https://sban.com.np/our-members/",
+   "sha256": "abbff354ab4f053108cca99fcda3b30966d0354739c7bbcb1d0d5dd1ddb1dd16",
+   "present": true,
+   "role": "broker association member list (name-only)"
+  },
+  "nepse_api": "BLOCKED \u2014 JWT-gated; official directory not retrievable without credentials"
+ },
+ "directory_entries": 92,
+ "floorsheet_codes": 93,
+ "matched_current_directory": 92,
+ "unmatched_codes": [
+  {
+   "broker_code": "501",
+   "disposition": "UNVERIFIED_CODE_ONLY"
+  }
+ ],
+ "directory_codes_without_floorsheet_rows": [],
+ "identity_semantics": "CURRENT_DIRECTORY_MATCHED = current code->name observed in a directory snapshot; NO licence effective-date, name-change, merger or suspension history is established. Historical identity remains UNVERIFIED_CODE_ONLY for all pre-snapshot dates.",
+ "admitted_records": 0,
+ "production_activation": false,
+ "matched": [
+  {
+   "broker_code": "1",
+   "name_raw": "Kumari Securities Private Limited",
+   "status": "ACTIVE",
+   "tms_code": "01",
+   "row_text": "1 Kumari Securities Private Limited Trading Cum Clearing Member 4423689 TMS 01 login \u2197 2 Province 3, Province 4 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "10",
+   "name_raw": "Pragyan Securities (PVT) Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "10",
+   "row_text": "10 Pragyan Securities (PVT) Ltd. Trading Cum Clearing Member 016226890 TMS 10 login \u2197 2 Province 3, Province 1 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "100",
+   "name_raw": "Sunrise Securities Limited",
+   "status": "ACTIVE",
+   "tms_code": "100",
+   "row_text": "100 Sunrise Securities Limited Trading Cum Clearing Member 9767983247 TMS 100 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "101",
+   "name_raw": "Apple Securities Private Limited",
+   "status": "ACTIVE",
+   "tms_code": "101",
+   "row_text": "101 Apple Securities Private Limited Trading Cum Clearing Member 9849389621 TMS 101 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "11",
+   "name_raw": "Malla &amp; Malla Stock Broking Company Pvt. Limited",
+   "status": "ACTIVE",
+   "tms_code": "11",
+   "row_text": "11 Malla &amp; Malla Stock Broking Company Pvt. Limited Trading Cum Clearing Member 4432088 TMS 11 login \u2197 3 Province 3, Province 1 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "13",
+   "name_raw": "Thrive Brokerage House Pvt. Ltd",
+   "status": "ACTIVE",
+   "tms_code": "13",
+   "row_text": "13 Thrive Brokerage House Pvt. Ltd Trading Cum Clearing Member 4419051 TMS 13 login \u2197 3 Province 3, Province 4 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "14",
+   "name_raw": "Nepal Stock House (PVT) Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "14",
+   "row_text": "14 Nepal Stock House (PVT) Ltd. Trading Cum Clearing Member 4265888 TMS 14 login \u2197 2 Province 3, Province 4 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "16",
+   "name_raw": "Primo Securities (PVT) Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "16",
+   "row_text": "16 Primo Securities (PVT) Ltd. Trading Cum Clearing Member 4168214 TMS 16 login \u2197 3 Province 3, Province 2 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "17",
+   "name_raw": "ABC Securities Private Limited",
+   "status": "ACTIVE",
+   "tms_code": "17",
+   "row_text": "17 ABC Securities Private Limited Trading Cum Clearing Member 4230787 TMS 17 login \u2197 2 Province 3, Province 1 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "18",
+   "name_raw": "Sagarmatha Securities Private Limited",
+   "status": "ACTIVE",
+   "tms_code": "18",
+   "row_text": "18 Sagarmatha Securities Private Limited Trading Cum Clearing Member 4433221 TMS 18 login \u2197 1 Province 3 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "19",
+   "name_raw": "Nepal Investment And Securities Trading Private Limited",
+   "status": "ACTIVE",
+   "tms_code": "19",
+   "row_text": "19 Nepal Investment And Securities Trading Private Limited Trading Cum Clearing Member 4495450 TMS 19 login \u2197 2 Province 3, Province 1 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "20",
+   "name_raw": "Sipla Securities Private Limited",
+   "status": "ACTIVE",
+   "tms_code": "20",
+   "row_text": "20 Sipla Securities Private Limited Trading Cum Clearing Member 4255782 TMS 20 login \u2197 1 Province 3 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "21",
+   "name_raw": "Midas Stock Broking Company Private Limited",
+   "status": "ACTIVE",
+   "tms_code": "21",
+   "row_text": "21 Midas Stock Broking Company Private Limited Trading Cum Clearing Member 4240089 TMS 21 login \u2197 3 Province 3, Province 5, Province 4 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "22",
+   "name_raw": "Siprabi Securities Pvt. Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "22",
+   "row_text": "22 Siprabi Securities Pvt. Ltd. Trading Cum Clearing Member 5530701 TMS 22 login \u2197 3 Province 3, Province 2 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "25",
+   "name_raw": "Sweta Securities Private Limited",
+   "status": "ACTIVE",
+   "tms_code": "25",
+   "row_text": "25 Sweta Securities Private Limited Trading Cum Clearing Member 4444791 TMS 25 login \u2197 1 Province 3 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "26",
+   "name_raw": "Asian Securities Private Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "26",
+   "row_text": "26 Asian Securities Private Ltd. Trading Cum Clearing Member 014524351 TMS 26 login \u2197 2 Province 3, Province 5 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "28",
+   "name_raw": "Shree Krishna Securities Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "28",
+   "row_text": "28 Shree Krishna Securities Ltd. Trading Cum Clearing Member 4224262 TMS 28 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "29",
+   "name_raw": "Trisul Securities &amp; Invt. Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "29",
+   "row_text": "29 Trisul Securities &amp; Invt. Ltd. Trading Cum Clearing Member 4440709 TMS 29 login \u2197 3 Province 3, Province 4 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "3",
+   "name_raw": "Arun Securities (PVT) Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "03",
+   "row_text": "3 Arun Securities (PVT) Ltd. Trading Cum Clearing Member 016916470 TMS 03 login \u2197 1 Province 3 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "32",
+   "name_raw": "Premier Securities Company Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "32",
+   "row_text": "32 Premier Securities Company Ltd. Trading Cum Clearing Member 4432700 TMS 32 login \u2197 3 Province 3, Province 4 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "33",
+   "name_raw": "Dakshinkali Investment &amp; Securities Pvt. Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "33",
+   "row_text": "33 Dakshinkali Investment &amp; Securities Pvt. Ltd. Trading Cum Clearing Member 4168640 TMS 33 login \u2197 2 Province 3, Province 5 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "34",
+   "name_raw": "Vision Securities Pvt. Ltd",
+   "status": "ACTIVE",
+   "tms_code": "34",
+   "row_text": "34 Vision Securities Pvt. Ltd Trading Cum Clearing Member 4770452 TMS 34 login \u2197 12 Province 3, Province 5, Province 4, Province 1, Province 7 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "35",
+   "name_raw": "Kohinoor Investment &amp; Securities Pvt. Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "35",
+   "row_text": "35 Kohinoor Investment &amp; Securities Pvt. Ltd. Trading Cum Clearing Member 4442858 TMS 35 login \u2197 2 Province 3, Province 4 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "36",
+   "name_raw": "Secured Securities Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "36",
+   "row_text": "36 Secured Securities Ltd. Trading Cum Clearing Member 4168172 TMS 36 login \u2197 3 Province 3, Province 1 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "37",
+   "name_raw": "Swarna Laxmi Securities Pvt. Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "37",
+   "row_text": "37 Swarna Laxmi Securities Pvt. Ltd. Trading Cum Clearing Member 430534 TMS 37 login \u2197 2 Province 3 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "38",
+   "name_raw": "Dipshikha Dhitopatra Karobar Co. Pvt Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "38",
+   "row_text": "38 Dipshikha Dhitopatra Karobar Co. Pvt Ltd. Trading Cum Clearing Member 4102532 TMS 38 login \u2197 7 Province 3, Province 7, Province 2 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "39",
+   "name_raw": "Sumeru Securities Pvt. Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "39",
+   "row_text": "39 Sumeru Securities Pvt. Ltd. Trading Cum Clearing Member 4444740 TMS 39 login \u2197 3 Province 3, Province 1, Province 4 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "4",
+   "name_raw": "Opal Securities Investment (PVT) Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "04",
+   "row_text": "4 Opal Securities Investment (PVT) Ltd. Trading Cum Clearing Member 4239273 TMS 04 login \u2197 1 Province 3 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "40",
+   "name_raw": "Creative Securities Pvt Ltd",
+   "status": "ACTIVE",
+   "tms_code": "40",
+   "row_text": "40 Creative Securities Pvt Ltd Trading Cum Clearing Member 4168205 TMS 40 login \u2197 3 Province 3, Province 5 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "41",
+   "name_raw": "Linch Stock Market Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "41",
+   "row_text": "41 Linch Stock Market Ltd. Trading Cum Clearing Member 4784567 TMS 41 login \u2197 2 Province 1, Province 5 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "42",
+   "name_raw": "Sani Securities Company Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "42",
+   "row_text": "42 Sani Securities Company Ltd. Trading Cum Clearing Member 4401006 TMS 42 login \u2197 4 Province 3, Province 4 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "43",
+   "name_raw": "South Asian Bulls Pvt. Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "43",
+   "row_text": "43 South Asian Bulls Pvt. Ltd. Trading Cum Clearing Member 4284785 TMS 43 login \u2197 2 Province 3, Province 1 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "44",
+   "name_raw": "Dynamic Money Managers Securities Pvt. Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "44",
+   "row_text": "44 Dynamic Money Managers Securities Pvt. Ltd. Trading Cum Clearing Member 4414522 TMS 44 login \u2197 3 Province 3 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "45",
+   "name_raw": "Imperial Securities Company Pvt. Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "45",
+   "row_text": "45 Imperial Securities Company Pvt. Ltd. Trading Cum Clearing Member 4231004 TMS 45 login \u2197 5 Province 3, Province 5, Province 6 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "46",
+   "name_raw": "Kalika Securities Pvt. Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "46",
+   "row_text": "46 Kalika Securities Pvt. Ltd. Trading Cum Clearing Member 4430601 TMS 46 login \u2197 4 Province 3, Province 5, Province 2 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "47",
+   "name_raw": "Neev Securities Pvt. Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "47",
+   "row_text": "47 Neev Securities Pvt. Ltd. Trading Cum Clearing Member 4470464 TMS 47 login \u2197 3 Province 3, Province 1, Province 2 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "48",
+   "name_raw": "Trishakti Securities Public Limited",
+   "status": "ACTIVE",
+   "tms_code": "48",
+   "row_text": "48 Trishakti Securities Public Limited Trading Cum Clearing Member 05970148 TMS 48 login \u2197 3 Province 3, Province 4, Province 7 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "49",
+   "name_raw": "Online Securities Pvt. Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "49",
+   "row_text": "49 Online Securities Pvt. Ltd. Trading Cum Clearing Member 014168298 TMS 49 login \u2197 3 Province 3, Province 1 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "5",
+   "name_raw": "Market Securities &amp; Exchange (PVT) Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "05",
+   "row_text": "5 Market Securities &amp; Exchange (PVT) Ltd. Trading Cum Clearing Member 4248973 TMS 05 login \u2197 1 Province 3 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "50",
+   "name_raw": "Cristal Kanchanjanga Securites Pvt. Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "50",
+   "row_text": "50 Cristal Kanchanjanga Securites Pvt. Ltd. Trading Cum Clearing Member 9851026960 TMS 50 login \u2197 2 Province 3, Province 1 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "51",
+   "name_raw": "Oxford Securities Pvt. Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "51",
+   "row_text": "51 Oxford Securities Pvt. Ltd. Trading Cum Clearing Member 9841382573 TMS 51 login \u2197 3 Province 3, Province 5 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "52",
+   "name_raw": "Sundhara Securities Limited",
+   "status": "ACTIVE",
+   "tms_code": "52",
+   "row_text": "52 Sundhara Securities Limited Trading Cum Clearing Member 01-4212215, 4260174 TMS 52 login \u2197 4 Province 3, Province 4, Province 2 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "53",
+   "name_raw": "Investment Management Nepal Pvt. Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "53",
+   "row_text": "53 Investment Management Nepal Pvt. Ltd. Trading Cum Clearing Member 4256589 TMS 53 login \u2197 2 Province 3, Province 4 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "54",
+   "name_raw": "Sewa Securities Pvt. Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "54",
+   "row_text": "54 Sewa Securities Pvt. Ltd. Trading Cum Clearing Member 4256642 TMS 54 login \u2197 2 Province 3 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "55",
+   "name_raw": "Bhrikuti Stock Broking Co. Pvt. Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "55",
+   "row_text": "55 Bhrikuti Stock Broking Co. Pvt. Ltd. Trading Cum Clearing Member 4223466 TMS 55 login \u2197 8 Province 3, Province 1, Province 2, Province 6, Province 4 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "56",
+   "name_raw": "Sri Hari Securities Pvt. Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "56",
+   "row_text": "56 Sri Hari Securities Pvt. Ltd. Trading Cum Clearing Member 4437562 TMS 56 login \u2197 2 Province 3, Province 1 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "57",
+   "name_raw": "Aryatara Investment &amp; Securities",
+   "status": "ACTIVE",
+   "tms_code": "57",
+   "row_text": "57 Aryatara Investment &amp; Securities Trading Cum Clearing Member 4233596 TMS 57 login \u2197 6 Province 3, Province 5 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "58",
+   "name_raw": "Naasa Securities Co. Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "58",
+   "row_text": "58 Naasa Securities Co. Ltd. Trading Cum Clearing Member 01-4440384 TMS 58 login \u2197 4 Province 3, Province 2, Province 4 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "59",
+   "name_raw": "Deevyaa Securities &amp; Stock House Pvt. Ltd",
+   "status": "ACTIVE",
+   "tms_code": "59",
+   "row_text": "59 Deevyaa Securities &amp; Stock House Pvt. Ltd Trading Cum Clearing Member 01-4421488 TMS 59 login \u2197 3 Province 3, Province 4 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "6",
+   "name_raw": "Agrawal Securities (PVT) Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "06",
+   "row_text": "6 Agrawal Securities (PVT) Ltd. Trading Cum Clearing Member 4424657 TMS 06 login \u2197 4 Province 3, Province 1, Province 2, Province 5 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "60",
+   "name_raw": "Nagarik Stock Dealer Dealer",
+   "status": "ACTIVE",
+   "tms_code": "60",
+   "row_text": "60 Nagarik Stock Dealer Dealer Trading Cum Self Clearing Member 9851000000 TMS 60 login \u2197 1 Province 3 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "61",
+   "name_raw": "Bhole Ganesh Securities LTD",
+   "status": "ACTIVE",
+   "tms_code": "61",
+   "row_text": "61 Bhole Ganesh Securities LTD Trading Cum Clearing Member 9847083952 TMS 61 login \u2197 1 Province 3 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "62",
+   "name_raw": "Capital Max Securities Ltd",
+   "status": "ACTIVE",
+   "tms_code": "62",
+   "row_text": "62 Capital Max Securities Ltd Trading Cum Clearing Member 9851097632 TMS 62 login \u2197 1 Province 3 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "63",
+   "name_raw": "Himalayan Brokerage Company Limited",
+   "status": "ACTIVE",
+   "tms_code": "63",
+   "row_text": "63 Himalayan Brokerage Company Limited Trading Cum Clearing Member 9851055216 TMS 63 login \u2197 1 Province 3 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "64",
+   "name_raw": "SUN Securities PVT LTD",
+   "status": "ACTIVE",
+   "tms_code": "64",
+   "row_text": "64 SUN Securities PVT LTD Trading Cum Clearing Member 9851333777 TMS 64 login \u2197 1 Province 3 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "65",
+   "name_raw": "Sharepro Securities Private Limited",
+   "status": "ACTIVE",
+   "tms_code": "65",
+   "row_text": "65 Sharepro Securities Private Limited Trading Cum Clearing Member 9851122347 TMS 65 login \u2197 1 Province 3 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "66",
+   "name_raw": "Miyo Securities Pvt Ltd",
+   "status": "ACTIVE",
+   "tms_code": "66",
+   "row_text": "66 Miyo Securities Pvt Ltd Trading Cum Clearing Member 9801881325 TMS 66 login \u2197 1 Province 3 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "67",
+   "name_raw": "Property Wiard Limited",
+   "status": "ACTIVE",
+   "tms_code": "67",
+   "row_text": "67 Property Wiard Limited Trading Cum Clearing Member 9851349930 TMS 67 login \u2197 1 Province 3 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "68",
+   "name_raw": "Elite Stock House Limited",
+   "status": "ACTIVE",
+   "tms_code": "68",
+   "row_text": "68 Elite Stock House Limited Trading Cum Clearing Member 9851046054 TMS 68 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "69",
+   "name_raw": "Index Securities Limited",
+   "status": "ACTIVE",
+   "tms_code": "69",
+   "row_text": "69 Index Securities Limited Trading Cum Clearing Member 9851057896 TMS 69 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "7",
+   "name_raw": "J.F. Securites (PVT) Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "07",
+   "row_text": "7 J.F. Securites (PVT) Ltd. Trading Cum Clearing Member 4442912 TMS 07 login \u2197 4 Province 3, Province 5, Province 1 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "70",
+   "name_raw": "Infinity Securities Limited",
+   "status": "ACTIVE",
+   "tms_code": "70",
+   "row_text": "70 Infinity Securities Limited Trading Cum Clearing Member 9851351802 TMS 70 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "71",
+   "name_raw": "Shubhakamana Securities Pvt. LTD",
+   "status": "ACTIVE",
+   "tms_code": "71",
+   "row_text": "71 Shubhakamana Securities Pvt. LTD Trading Cum Clearing Member 9852027296 TMS 71 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "72",
+   "name_raw": "Hatemalo Financial Services Private Limited",
+   "status": "ACTIVE",
+   "tms_code": "72",
+   "row_text": "72 Hatemalo Financial Services Private Limited Trading Cum Clearing Member 9851112907 TMS 72 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "73",
+   "name_raw": "Money World Share Exchange PVT Ltd",
+   "status": "ACTIVE",
+   "tms_code": "73",
+   "row_text": "73 Money World Share Exchange PVT Ltd Trading Cum Clearing Member 9849892892 TMS 73 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "74",
+   "name_raw": "Kalash Stock Market Pvt. Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "74",
+   "row_text": "74 Kalash Stock Market Pvt. Ltd. Trading Cum Clearing Member 9851254622 TMS 74 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "75",
+   "name_raw": "Mega Stock Markets Limited",
+   "status": "ACTIVE",
+   "tms_code": "75",
+   "row_text": "75 Mega Stock Markets Limited Trading Cum Clearing Member 9851010052 TMS 75 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "76",
+   "name_raw": "Machhapuchchhre Securities Limited",
+   "status": "ACTIVE",
+   "tms_code": "76",
+   "row_text": "76 Machhapuchchhre Securities Limited Trading Cum Clearing Member 9851106225 TMS 76 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "77",
+   "name_raw": "Nabil Stock Dealer Ltd. Dealer",
+   "status": "ACTIVE",
+   "tms_code": "77",
+   "row_text": "77 Nabil Stock Dealer Ltd. Dealer Trading Cum Clearing Member 9851016369 TMS 77 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "78",
+   "name_raw": "Garima Securities Limited",
+   "status": "ACTIVE",
+   "tms_code": "78",
+   "row_text": "78 Garima Securities Limited Trading Cum Clearing Member 9841933097 TMS 78 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "79",
+   "name_raw": "pahiinvestment",
+   "status": "ACTIVE",
+   "tms_code": "79",
+   "row_text": "79 pahiinvestment Trading Cum Clearing Member 9866823055 TMS 79 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "8",
+   "name_raw": "Ashutosh Brokerage &amp; Securities (PVT) Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "08",
+   "row_text": "8 Ashutosh Brokerage &amp; Securities (PVT) Ltd. Trading Cum Clearing Member 4220276 TMS 08 login \u2197 3 Province 3, Province 1, Province 2 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "80",
+   "name_raw": "Indira Securities Pvt. Ltd",
+   "status": "ACTIVE",
+   "tms_code": "80",
+   "row_text": "80 Indira Securities Pvt. Ltd Trading Cum Self Clearing Member 9851107444 TMS 80 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "81",
+   "name_raw": "Aakashbhairab Securities Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "81",
+   "row_text": "81 Aakashbhairab Securities Ltd. Trading Cum Self Clearing Member 9851087787 TMS 81 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "82",
+   "name_raw": "N.m.b. Securities Limited",
+   "status": "ACTIVE",
+   "tms_code": "82",
+   "row_text": "82 N.m.b. Securities Limited Trading Cum Self Clearing Member 9852024863 TMS 82 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "83",
+   "name_raw": "Sanima Securities Limited",
+   "status": "ACTIVE",
+   "tms_code": "83",
+   "row_text": "83 Sanima Securities Limited Trading Cum Self Clearing Member 9851128311 TMS 83 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "84",
+   "name_raw": "Milky WAY Share Broker Company LTD",
+   "status": "ACTIVE",
+   "tms_code": "84",
+   "row_text": "84 Milky WAY Share Broker Company LTD Trading Cum Clearing Member 9840899480 TMS 84 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "85",
+   "name_raw": "Capital Hub P. Ltd",
+   "status": "ACTIVE",
+   "tms_code": "85",
+   "row_text": "85 Capital Hub P. Ltd Trading Cum Clearing Member 9851020334 TMS 85 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "86",
+   "name_raw": "Stoxkarts Securities Limited",
+   "status": "ACTIVE",
+   "tms_code": "86",
+   "row_text": "86 Stoxkarts Securities Limited Trading Cum Self Clearing Member 9851144940 TMS 86 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "87",
+   "name_raw": "S.P.S.A. Securities Limited",
+   "status": "ACTIVE",
+   "tms_code": "87",
+   "row_text": "87 S.P.S.A. Securities Limited Trading Cum Self Clearing Member 9851226859 TMS 87 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "88",
+   "name_raw": "Blue Chip Securities Ltd",
+   "status": "ACTIVE",
+   "tms_code": "88",
+   "row_text": "88 Blue Chip Securities Ltd Trading Cum Self Clearing Member 9851040252 TMS 88 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "89",
+   "name_raw": "JBNL Securities ltd",
+   "status": "ACTIVE",
+   "tms_code": "89",
+   "row_text": "89 JBNL Securities ltd Trading Cum Clearing Member 9841661185 TMS 89 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "90",
+   "name_raw": "Sajilo Broker Limited",
+   "status": "ACTIVE",
+   "tms_code": "90",
+   "row_text": "90 Sajilo Broker Limited Trading Cum Self Clearing Member 9841387829 TMS 90 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "91",
+   "name_raw": "C.B.I.L. Securities Limited",
+   "status": "ACTIVE",
+   "tms_code": "91",
+   "row_text": "91 C.B.I.L. Securities Limited Trading Cum Clearing Member 9766381154 TMS 91 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "92",
+   "name_raw": "Roadshow Securities Limited",
+   "status": "ACTIVE",
+   "tms_code": "92",
+   "row_text": "92 Roadshow Securities Limited Trading Cum Clearing Member 9851224167 TMS 92 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "93",
+   "name_raw": "Beni Securities Pvt.Ltd.",
+   "status": "ACTIVE",
+   "tms_code": "93",
+   "row_text": "93 Beni Securities Pvt.Ltd. Trading Cum Clearing Member 9841309269 TMS 93 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "94",
+   "name_raw": "K.B.L. Securities Limited",
+   "status": "ACTIVE",
+   "tms_code": "94",
+   "row_text": "94 K.B.L. Securities Limited Trading Cum Clearing Member 9851076533 TMS 94 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "95",
+   "name_raw": "Magnet Securities and Investment Company Private Limited",
+   "status": "ACTIVE",
+   "tms_code": "95",
+   "row_text": "95 Magnet Securities and Investment Company Private Limited Trading Cum Clearing Member 9851170069 TMS 95 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "96",
+   "name_raw": "Himalayan Securities Limited",
+   "status": "ACTIVE",
+   "tms_code": "96",
+   "row_text": "96 Himalayan Securities Limited Trading Cum Self Clearing Member 9851288045 TMS 96 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "97",
+   "name_raw": "R.B.B. Securities Company Ltd",
+   "status": "ACTIVE",
+   "tms_code": "97",
+   "row_text": "97 R.B.B. Securities Company Ltd Trading Cum Clearing Member 9851364896 TMS 97 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "98",
+   "name_raw": "Trademow Securities Private Limited",
+   "status": "ACTIVE",
+   "tms_code": "98",
+   "row_text": "98 Trademow Securities Private Limited Trading Cum Clearing Member 9851119274 TMS 98 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  },
+  {
+   "broker_code": "99",
+   "name_raw": "Prabhu Stock Market Limited",
+   "status": "ACTIVE",
+   "tms_code": "99",
+   "row_text": "99 Prabhu Stock Market Limited Trading Cum Clearing Member 9851062359 TMS 99 login \u2197 0 \u2014 Active",
+   "disposition": "CURRENT_DIRECTORY_MATCHED"
+  }
+ ]
+}

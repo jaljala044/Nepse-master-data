@@ -1,0 +1,20 @@
+{
+ "admitted_records": 0,
+ "agent2_coordination": "Application consumers should treat all P165 staged values as PENDING_INDEPENDENT_REVIEW \u2014 no ISIN, listing date or lifecycle field may be consumed until a human approval artifact exists. ALICL has doc-stated listing (2067/01/03 BS) and trading-commencement (2067/01/29 BS) events that must remain semantically separate; HBL successor-share listing is a corporate-action fact owned by Agent-4 evidence, not an HBL lifecycle change.",
+ "eligible_for_independent_review": 30,
+ "generated_at": "2026-12-01T20:36:26.674295+00:00",
+ "methodology_version": "p165.v1",
+ "readiness_version": "p165.v1",
+ "requests_failing_integrity": [],
+ "scoping": {
+  "policy": "Unresolved identities restrict ONLY the affected securities/records; unrelated validated datasets (OHLCV tiers, floorsheet, calendar) are unaffected.",
+  "unreadable_documents": 3,
+  "unresolved_isin_symbols": 27,
+  "unresolved_listing_symbols": [
+   "BPCL",
+   "CBBL",
+   "MNBBL",
+   "SADBL"
+  ]
+ }
+}

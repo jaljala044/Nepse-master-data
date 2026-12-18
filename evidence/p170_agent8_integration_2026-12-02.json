@@ -1,0 +1,31 @@
+{
+ "admitted_records": 0,
+ "agent8_integration_version": "p170-identity-certification-1.0.0",
+ "cases": [
+  {
+   "approved": 0,
+   "blocked": 148,
+   "case": "unsigned_requests_no_keyring",
+   "checked": 148,
+   "engine_rc": 0,
+   "state": "BLOCKED_APPROVAL"
+  },
+  {
+   "approved": 0,
+   "blocked": 148,
+   "case": "forged_unsigned_approval",
+   "checked": 148,
+   "engine_rc": 0,
+   "state": "BLOCKED_APPROVAL"
+  },
+  {
+   "approved": 0,
+   "blocked": 148,
+   "case": "altered_request_binding",
+   "checked": 148,
+   "engine_rc": 0,
+   "state": "BLOCKED_APPROVAL"
+  }
+ ],
+ "engine": "agent8/canonical-release tools/canonical_release.py"
+}

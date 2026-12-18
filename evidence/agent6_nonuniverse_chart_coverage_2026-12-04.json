@@ -1,0 +1,58 @@
+{
+ "artifact": "agent6_nonuniverse_chart_coverage",
+ "generated": "2026-12-04",
+ "admitted_records": 0,
+ "calendar": "evidence/trading_calendar.csv verified_open+project_accepted_open through 2026-11-27",
+ "note": "expected = verified_open sessions from first observed bar; non-session bars include known chukul phantom dates (2021-03-08 etc.) \u2014 flagged not admitted",
+ "symbols": {
+  "NABIL": {
+   "bars": 1677,
+   "first_bar": "2019-07-02",
+   "last_bar": "2026-11-27",
+   "g12_listing_date": "1985-11-24",
+   "expected_open_sessions_since_first_bar": 1676,
+   "missing_sessions": 2,
+   "missing_sample": [
+    "2019-09-25",
+    "2021-03-07"
+   ],
+   "non_session_bars": 3,
+   "non_session_sample": [
+    "2020-05-12",
+    "2020-05-13",
+    "2021-03-08"
+   ]
+  },
+  "ADBL": {
+   "bars": 2709,
+   "first_bar": "2015-01-01",
+   "last_bar": "2026-11-27",
+   "g12_listing_date": "2010-08-16",
+   "expected_open_sessions_since_first_bar": 2717,
+   "missing_sessions": 16,
+   "missing_sample": [
+    "2015-02-18",
+    "2015-04-22",
+    "2015-06-07",
+    "2015-12-06",
+    "2015-12-27",
+    "2017-04-02",
+    "2018-03-05",
+    "2018-11-06",
+    "2018-11-11",
+    "2018-11-12"
+   ],
+   "non_session_bars": 8,
+   "non_session_sample": [
+    "2015-02-19",
+    "2015-12-04",
+    "2015-12-25",
+    "2016-09-04",
+    "2019-03-09",
+    "2020-05-12",
+    "2020-05-13",
+    "2021-03-08"
+   ]
+  }
+ }
+}

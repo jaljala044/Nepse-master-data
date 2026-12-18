@@ -1,0 +1,99 @@
+{
+ "artifact": "p_agent4_c16_c35_resolution_matrix",
+ "generated": "2026-12-02",
+ "agent": 4,
+ "producer": {
+  "repo": "jaljala044/Nepse-master-data",
+  "branch": "p163/pre-2015-data-quarantine",
+  "baseline": "454a760b25209eb178aebe1058a54b7ac9d2ffe5"
+ },
+ "consumers": {
+  "agent1": {
+   "pr": 55,
+   "commit": "cf1ad4d4",
+   "repo": "Nepse-master-data",
+   "status": "INSPECTED \u2014 P320 ingestion hardening; no direct CA artifact consumption yet"
+  },
+  "agent2": {
+   "prs": [
+    542,
+    547
+   ],
+   "commits": [
+    "05d0058c",
+    "720c5d88"
+   ],
+   "repo": "nepse-elite-ai-scanner-pro",
+   "status": "PARTIAL \u2014 valuation producer/fundamental acquisition inspected; adjusted-series consumption requires C26-C29 authenticated events (none exist yet \u2014 all real events DECLARED_UNATTESTED)"
+  },
+  "agent3": {
+   "pr": 545,
+   "commit": "74cc692c",
+   "repo": "nepse-elite-ai-scanner-pro",
+   "status": "PARTIAL \u2014 backtesting engine v3 inspected; PIT contract = decision_cutoff + publication<=cutoff + strict_pit row drop"
+  },
+  "agent7": {
+   "pr": 50,
+   "commit": "d2536fd7",
+   "repo": "Nepse-master-data",
+   "status": "INSPECTED \u2014 chronology revalidation consumed for T01 inputs"
+  },
+  "agent8": {
+   "pr": 45,
+   "commit": "24ce3587",
+   "repo": "Nepse-master-data",
+   "status": "INTEGRATED \u2014 june26 revalidation + certification CSVs consumed, hash-bound into clearance artifacts"
+  },
+  "agent11": {
+   "pr": 549,
+   "commit": "defd9c72",
+   "repo": "nepse-elite-ai-scanner-pro",
+   "status": "PARTIAL \u2014 bias/leakage audit module restored; independent math testing pending operator keyring approvals"
+  }
+ },
+ "resolutions": {
+  "C16_authenticated_events": "p167ca.v1 HMAC attestation required; caller VERIFIED labels rejected (test_A)",
+  "C17_verified_units": "unit field bound in signed payload; percent/ratio explicit; unverified rejected",
+  "C18_effective_dates": "effective_date required; book_close/announcement/publication/acquired separate; book-close never substitutes",
+  "C19_evidence_hashes_availability": "source_hashes re-hashed from disk; publication_date<=decision_cutoff enforced",
+  "C26_approval_envelope": "ca_event_approval.v1 + p167ca.v1 attestation vs P156 keyring",
+  "C27_byte_bound_evidence": "payload binds security_id/symbol/type/dates/ratio/unit/factor/hashes; payload-event mismatch rejected",
+  "C28_decision_cutoff": "tz-aware cutoff required; naive/malformed/missing block certification; publication-after-cutoff rejected",
+  "C29_factor_validity": "factor recomputed from bound fields; finite positive in-bounds; factor_authority THEORETICAL vs EXCHANGE_VERIFIED",
+  "C30_period_coverage": "per-symbol coverage spans; NO_CA_COVERAGE_FOR_PERIOD \u2014 no absence inference",
+  "C31_hash_enforcement": "input sha256 embedded; abort on mismatch (exit 2)",
+  "C32_verified_date_proximity": "FY window OR verified event date within 200d",
+  "C33_raw_vs_adjusted": "RAW_COMPARABLE=raw-vs-raw only; adjusted needs C26-C29 events",
+  "C34_agm_not_effective": "AGM approvals recorded; adjusted eligibility blocked without effective date",
+  "C35_consumer_execution": "engine tests 20/20 + integration demo executed; cross-repo consumers PARTIAL pending real approvals"
+ },
+ "executed_commands": [
+  {
+   "cmd": "python3 -m unittest test_p_agent4_authenticated_adjustment",
+   "result": "20/20 OK",
+   "covers": "acceptance A-H"
+  },
+  {
+   "cmd": "python3 tools/p_agent4_field_correction_clearance.py",
+   "result": "7749 NO_CA_COVERAGE_FOR_PERIOD / 371 CA_EVENT_WINDOW_UNVERIFIED / 21 RAW_COMPARABLE",
+   "covers": "C30-C34"
+  },
+  {
+   "cmd": "python3 tools/p_agent4_consumer_integration.py",
+   "result": "265 rows adjusted (signed synthetic), 1 unattested rejected, AHL BLOCKED_UNRESOLVED_EVENTS",
+   "covers": "C35 eligible+blocked"
+  },
+  {
+   "cmd": "python3 -m unittest discover -p 'test_*.py'",
+   "result": "pending final run"
+  }
+ ],
+ "artifact_hashes": {
+  "p_agent4_field_correction_clearance_v2_2026-12-02.json": "eaa55a1fa664195fc5201b5917a5a15d3855be7c847e5d06d09319bae0b32ffd",
+  "p_agent4_consumer_integration_2026-12-02.json": "542973262843c956a39a886d30b49df17ef87ddc93bf3976b93cf8afad07bd53",
+  "p_agent4_merger_human_review_package_2026-12-02.json": "31fbc74ca19322d0429d10c2a090487af6a8c14638397e06dc2f29eb7872b7a1",
+  "p_agent4_june26_ca_clearance_2026-12-02.json": "6f0ab34eea8d4bcd29e68c8d2a58f2afa6b2189af5af1812f234baafea1edfbe",
+  "p_agent4_ca_consolidated_events_2026-12-02.json": "6bd0e03280bf85bbfd10df63870f631cab06d17045e132f62978e60b13ba129b"
+ },
+ "admitted_records": 0
+}

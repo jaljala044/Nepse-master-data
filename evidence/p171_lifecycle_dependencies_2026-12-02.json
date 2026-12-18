@@ -1,0 +1,32 @@
+{
+ "admitted_records": 0,
+ "dependencies": [
+  {
+   "consumer": "quarantine_recovery_2026-06-26",
+   "current": "BLOCKED \u2014 0 verified effective dates exist; identity coverage alone cannot readmit rows",
+   "evidence": "docs/P0_841_OHLCV_QUARANTINE_INVESTIGATION_2026-11-30.md",
+   "need": "per-date HISTORICAL_ELIGIBILITY_VERIFIED for quarantined symbols"
+  },
+  {
+   "consumer": "agent1_historical_recovery",
+   "current": "BLOCKED_PENDING_AGENT4 \u2014 dependency spec at evidence/p170_agent4_predecessor_dependencies_2026-12-02.json; 11,716/11,911 P315 pairs covered",
+   "evidence": "evidence/p315_recovery_candidates_*",
+   "need": "predecessor identities for 21 floorsheet-traded candidates + effective-dated symbol mappings"
+  },
+  {
+   "consumer": "agent7_reconstruction_eligibility",
+   "current": "PARTIAL \u2014 736 covered at identity level; 26,455 rows on 64 uncovered symbols remain; per-date eligibility still EFFECTIVE_DATE_UNKNOWN",
+   "evidence": "evidence/p171_row_level_scan_2026-12-02.json",
+   "need": "G5 identity coverage for 801 reconstructed symbols"
+  },
+  {
+   "consumer": "agent8_200session_warmup",
+   "current": "BLOCKED_PENDING_INDEPENDENT_REVIEW \u2014 packages frozen at evidence/p171_frozen_review_manifest_2026-12-02.json; engine rejects unsigned/forged/altered",
+   "evidence": "evidence/p171_frozen_review_manifest_2026-12-02.json",
+   "need": "authenticated approvals for 148 review packages + verified lifecycle dates for warmup symbols"
+  }
+ ],
+ "dependencies_version": "p171-identity-integration-1.0.0",
+ "generated_at": "2026-12-02T05:03:49.355996+00:00",
+ "note": "Current status never overrides historical evidence; unknown historical status remains EFFECTIVE_DATE_UNKNOWN."
+}

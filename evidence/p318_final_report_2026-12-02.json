@@ -1,0 +1,49 @@
+{
+ "artifact": "p318_final_report",
+ "generated": "2026-12-02",
+ "june26": {
+  "symbols": 359,
+  "classes": {
+   "TAPE_PARTIAL_MATCH_HLV": 74,
+   "TAPE_CONFIRMS_PUBLISHED": 267,
+   "TAPE_REFUTES_PUBLISHED": 18
+  },
+  "requests": {
+   "HOLD": 74,
+   "ADMISSION_CANDIDATE": 267,
+   "CORRECTION_CANDIDATE": 18
+  }
+ },
+ "repeat_rootcause": {
+  "INVALID_PRICE_OR_EVIDENCE": 75,
+  "IDENTITY_OR_LIFECYCLE_BLOCK": 13428,
+  "GENUINE_REPEAT_OBSERVATION": 18849,
+  "STALE_VENDOR_CARRY": 5853
+ },
+ "w200_probe": {
+  "pairs": 411,
+  "with_sources": 0,
+  "multi_source": 0
+ },
+ "sypnl": "PROPOSE_CLOSE_1385_HOLD_P315_1383",
+ "field_certification": {
+  "input": 8348,
+  "certified": 207,
+  "rejected": {
+   "CA_BASIS_UNRESOLVED": 8141
+  }
+ },
+ "p170_reassessment": {
+  "STILL_UNEXPLAINED_MISSING": 36670,
+  "IDENTITY_RESOLVED_LIFECYCLE_DATES_UNKNOWN": 5813
+ },
+ "remaining_blockers": [
+  "Agent-3: lifecycle effective dates (P170 EFFECTIVE_DATE_UNKNOWN cohort; NICL/NABIL identity resolved but dates unverified)",
+  "Agent-4: CA basis validation on ca_basis_review pairs",
+  "Agent-5: floorsheet dedup/rounding (FLOORSHEET_UNRESTRICTED pending)",
+  "Agent-7: chronology/close semantics + tape ordering verification",
+  "Independent approval: all requests via release gate"
+ ],
+ "admitted_records": 0,
+ "production_activation": false
+}

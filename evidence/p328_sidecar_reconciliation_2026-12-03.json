@@ -1,0 +1,16 @@
+{
+ "artifact": "p328_sidecar_reconciliation",
+ "generated_utc": "2026-12-03T14:02:47+00:00",
+ "methodology_version": "p325-p332-v1",
+ "sidecar": "agent8/canonical-release-qualification evidence/canonical_record_turnover_v.csv (83,534 rows)",
+ "sidecar_sha256_verified": true,
+ "sidecar_rows": 83534,
+ "broker_rows_compared": 82345,
+ "no_broker_rows": 1189,
+ "match": 76415,
+ "diff": 5930,
+ "note": "broker SELL leg compared to verified security turnover; BUY leg reported separately \u2014 never summed (double-count guard); partial sidecar coverage (204 symbols) labelled PARTIAL_COVERAGE",
+ "coverage": "PARTIAL_COVERAGE",
+ "admitted_records": 0,
+ "production_activation": false
+}

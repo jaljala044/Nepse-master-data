@@ -1,0 +1,580 @@
+{
+ "admitted_records": 0,
+ "artifact": "agent8_protected_source_manifest_for_storage_audit",
+ "counts": {
+  "generated": 4,
+  "inputs": 48,
+  "missing_inputs": [],
+  "payload_files": 37
+ },
+ "external_assets": {
+  "p335_recovered_broker_symbol_daily": {
+   "committed": false,
+   "distribution": "github_release_asset:p335-symbol-daily-archive",
+   "note": "225MB producer payload bound by hash; not row-copied into the release bundle",
+   "path": "evidence/p335_recovered_broker_symbol_daily_2026-12-03.csv.gz",
+   "payload_in_bundle": false,
+   "sha256": "c0982a4ddf2e6d9084def22d4d952aece65f7ad9c2d28c94c6336b0c7fb89844"
+  }
+ },
+ "external_staged_copies": {
+  "generations": {
+   "note": "SAME PHYSICAL DISK as source worktrees \u2014 NOT independent disaster recovery",
+   "rel-2026-12-04a": "/Volumes/Untitled 2/NEPSE/release-assets/generations/rel-2026-12-04a (62/62 files byte-verified vs Desktop source)",
+   "rel-2026-12-05a": "/Volumes/Untitled 2/NEPSE/release-assets/generations/rel-2026-12-05a",
+   "verification": "file-by-file sha256 comparison, 62 files ok / 0 bad, 2026-12-05"
+  },
+  "p335_symbol_daily": {
+   "bytes": 225700478,
+   "independent_copy": "GitHub release asset (offsite) + local staged copy",
+   "path": "/Volumes/Untitled 2/NEPSE/release-assets/p335_recovered_broker_symbol_daily_2026-12-03.csv.gz",
+   "sha256": "c0982a4ddf2e6d9084def22d4d952aece65f7ad9c2d28c94c6336b0c7fb89844",
+   "verified": "EXACT MATCH to declared hash; recovered from GitHub release asset p335-symbol-daily-archive"
+  },
+  "p335_symbol_daily_manifest": "/Volumes/Untitled 2/NEPSE/release-assets/p335_symbol_daily_manifest.json"
+ },
+ "generated_at_utc": "2026-12-05",
+ "input_evidence_files": [
+  {
+   "bytes": 80929,
+   "git_committed": true,
+   "path": "evidence/agent10_ca_clearance_2026-12-03.csv",
+   "physically_present": true,
+   "sha256": "1d886e188df56ab1437fd9375e79e39b7ae8a41952c5632b64f0935a431dfb6e"
+  },
+  {
+   "bytes": 1244302,
+   "git_committed": true,
+   "path": "evidence/agent10_ca_clearance_2026-12-03.json",
+   "physically_present": true,
+   "sha256": "a872fc0d8dc587a1974de16b61ff51be26f34fda18007165c9ab617103d5f660"
+  },
+  {
+   "bytes": 4829,
+   "git_committed": true,
+   "path": "evidence/agent10_ca_clearance_manifest_2026-12-03.json",
+   "physically_present": true,
+   "sha256": "e7c565febc5d5b2a444ee1bbbafe8747a74dd47e2004255d93d79d5e048bc960"
+  },
+  {
+   "bytes": 1323092,
+   "git_committed": true,
+   "path": "evidence/agent6_chukul_historydata_recovered_ohlcv_2026-12-03.csv",
+   "physically_present": true,
+   "sha256": "c8066bc21652004a7eee4c9ea900c7173ee8a19146ccd050ed8e1eb6258c0bfa"
+  },
+  {
+   "bytes": 26017,
+   "git_committed": true,
+   "path": "evidence/agent6_chukul_historydata_recovery_manifest_2026-12-03.json",
+   "physically_present": true,
+   "sha256": "3ec94fb398e8fe9a1d578997e733ca458be5c20c5b2b1e17c14a5c449d671a94"
+  },
+  {
+   "bytes": 1391,
+   "git_committed": true,
+   "path": "evidence/agent6_nonuniverse_chart_coverage_2026-12-04.json",
+   "physically_present": true,
+   "sha256": "405aee3be3aafb7abf5d340d2dcab076faa88783bd07b62ac81c40c9cc047204"
+  },
+  {
+   "bytes": 25789,
+   "git_committed": true,
+   "path": "evidence/agent6_nonuniverse_history_provenance_2026-12-03.json",
+   "physically_present": true,
+   "sha256": "70080b51de3ed6a0e5a3d72d309f94b1691499bbcfb036d67849e4c4f41e3355"
+  },
+  {
+   "bytes": 7724498,
+   "git_committed": true,
+   "path": "evidence/agent6_nonuniverse_price_histories_2026-12-03.csv",
+   "physically_present": true,
+   "sha256": "168fd7661e35becf193eedfde895eecfd015a104129634292dcde47f5f5f7fa8"
+  },
+  {
+   "bytes": 43003,
+   "git_committed": true,
+   "path": "evidence/agent6_oddlot_investigation_2026-12-03.json",
+   "physically_present": true,
+   "sha256": "42afd44f0818330a7cb28df92646e1b9f83682635311215d1f06cb75123b0eab"
+  },
+  {
+   "bytes": 1321639,
+   "git_committed": true,
+   "path": "evidence/agent6_ohlcv_v2_decimal_categories_2026-12-03.csv",
+   "physically_present": true,
+   "sha256": "59753680436073aebe3e57c44c680029fbbae08f7446e67be0f506932d43e9c0"
+  },
+  {
+   "bytes": 6162,
+   "git_committed": true,
+   "path": "evidence/agent6_ohlcv_v2_reconstruct_qualify_2026-12-03.json",
+   "physically_present": true,
+   "sha256": "548d3895e7e7ac0bf80456f686d48b5d928b48fdc08e7e172ab2654726bea2af"
+  },
+  {
+   "bytes": 16194105,
+   "git_committed": true,
+   "path": "evidence/agent6_ohlcv_v2_reconstructed_2026-12-03.csv",
+   "physically_present": true,
+   "sha256": "fdc656747a357e4d221ec9927c7735a3b8be312e7d891ada0585c5167f415a85"
+  },
+  {
+   "bytes": 56503,
+   "git_committed": true,
+   "path": "evidence/agent6_ohlcv_v2_source_bindings_2026-12-03.json",
+   "physically_present": true,
+   "sha256": "d16156dbd1e45aa106205d88d7d3da90914a86c5b524e422b16a36bdd024b8d8"
+  },
+  {
+   "bytes": 3210,
+   "git_committed": true,
+   "path": "evidence/agent6_qualified_populations_agent8_2026-12-03.json",
+   "physically_present": true,
+   "sha256": "210375875f71e5eb43d9fc8fab5c242958a2fb55f161acafb3c0fe34d38b9973"
+  },
+  {
+   "bytes": 197871,
+   "git_committed": true,
+   "path": "evidence/captures/p_agent4_agent2_ocr_handoff_2026-12-03/handoff_index.json",
+   "physically_present": true,
+   "sha256": "49297ba33ab34f305e116ab2df1f124d67ee95702effeb53c1a7a78272edc797"
+  },
+  {
+   "bytes": 7017,
+   "git_committed": true,
+   "path": "evidence/f07_final_acceptance_package.json",
+   "physically_present": true,
+   "sha256": "c2898e47efbe0e66e76b5f08b49b9da71bc6dfd489d937df9682dc5451a457c5"
+  },
+  {
+   "bytes": 53256,
+   "git_committed": true,
+   "path": "evidence/g08_agent8_historical_price_handoff_2026-12-04.json",
+   "physically_present": true,
+   "sha256": "4547b01532c83d7506400207f0d1a99d7664808792e97b38a2413176715b2574"
+  },
+  {
+   "bytes": 6184,
+   "git_committed": true,
+   "path": "evidence/g11_g15_security_master_acceptance_2026-12-04.json",
+   "physically_present": true,
+   "sha256": "be24fbcb5f01ea86b190434f00229d7eb5de0b0e1c5ee30e3092b34088f5d9eb"
+  },
+  {
+   "bytes": 137944,
+   "git_committed": true,
+   "path": "evidence/g12_effective_dated_security_master_2026-12-04.csv",
+   "physically_present": true,
+   "sha256": "b494ce2795bec026a3922b0d4099c6ccb7b786be8ea7c82d4fe439efaa329daa"
+  },
+  {
+   "bytes": 6267,
+   "git_committed": true,
+   "path": "evidence/g12_effective_dated_security_master_2026-12-04.json",
+   "physically_present": true,
+   "sha256": "240087dd3108ed1ed5c3cd5e4b8f2318af2470ec0efef706a7ae6f53ef2135d5"
+  },
+  {
+   "bytes": 4991,
+   "git_committed": true,
+   "path": "evidence/g13_lifecycle_reassessment_2026-12-04.json",
+   "physically_present": true,
+   "sha256": "a8a3e58a85e8f01f64f2e3dab5645a88f16b46eb5713123f0122f59f8adaf50e"
+  },
+  {
+   "bytes": 901,
+   "git_committed": true,
+   "path": "evidence/p324_canonical_handoff_2026-12-03.json",
+   "physically_present": true,
+   "sha256": "882b0210d31a2adba48b2f5aea5d745f9d70c428dee977226b2edb2ee90eb6e8"
+  },
+  {
+   "bytes": 447500,
+   "git_committed": true,
+   "path": "evidence/p324_t22_corrected_broker_daily_2026-12-03.csv",
+   "physically_present": true,
+   "sha256": "6d5c8c6e02172a2ddc898e31fb06ac83473dfc1fa5830f26b476c6c0f8872224"
+  },
+  {
+   "bytes": 118887,
+   "git_committed": true,
+   "path": "evidence/p333_truncation_inventory_2026-12-03.csv",
+   "physically_present": true,
+   "sha256": "edc02228c12dceca0b3d7f9cf3b3a0b3a5fabd8e554a9d858a5b4522856af092"
+  },
+  {
+   "bytes": 522,
+   "git_committed": true,
+   "path": "evidence/p333_truncation_inventory_2026-12-03.json",
+   "physically_present": true,
+   "sha256": "9b4246cdcce7a1d783f05bf519db266ef52a8ac598d95d9a3102814fd0e8bd9a"
+  },
+  {
+   "bytes": 86952,
+   "git_committed": true,
+   "path": "evidence/p334_source_completeness_2026-12-03.csv",
+   "physically_present": true,
+   "sha256": "3567c93d08cbf7d2ce61c1c6fa428715fb16ab57b36c6114b00c9c0ffbfb9e94"
+  },
+  {
+   "bytes": 443,
+   "git_committed": true,
+   "path": "evidence/p334_source_completeness_2026-12-03.json",
+   "physically_present": true,
+   "sha256": "e6f2364aff09bbb33751fc3084e32fbe2f3597b0a25be3c6ce9d1a978300d382"
+  },
+  {
+   "bytes": 67756,
+   "git_committed": true,
+   "path": "evidence/p335_rebuild_checkpoint_2026-12-03.json",
+   "physically_present": true,
+   "sha256": "315eda4784d267d65a8027786287f6990c4fe33474d36a05bfcdb485a36687f1"
+  },
+  {
+   "bytes": 642,
+   "git_committed": true,
+   "path": "evidence/p335_rebuild_summary_2026-12-03.json",
+   "physically_present": true,
+   "sha256": "9221073aa83d2495dd1bc4bccd2bdf8db7e692406edafad77864fe48bb1e627d"
+  },
+  {
+   "bytes": 2413571,
+   "git_committed": true,
+   "path": "evidence/p335_recovered_broker_daily_2026-12-03.csv.gz",
+   "physically_present": true,
+   "sha256": "81a1cac55b64fd01ff735c35d1b4f59bc071d7d6438ddded8b6a31b0deb93c1b"
+  },
+  {
+   "bytes": 5231373,
+   "git_committed": true,
+   "path": "evidence/p336_sidecar_exact_reconciliation_2026-12-03.csv",
+   "physically_present": true,
+   "sha256": "e0aafc6c5d63d3b560ca587a76e4d3aed79fed0c342ad8ec301b9e229897f811"
+  },
+  {
+   "bytes": 579,
+   "git_committed": true,
+   "path": "evidence/p336_sidecar_exact_reconciliation_2026-12-03.json",
+   "physically_present": true,
+   "sha256": "a2995dac87b87c192f96667e6eec83746586f06676e75f21cef4ae141a0b81e8"
+  },
+  {
+   "bytes": 2603,
+   "git_committed": true,
+   "path": "evidence/p337_window_restrictions_2026-12-03.json",
+   "physically_present": true,
+   "sha256": "754c8f55a9f1fdb6a7669ba575b747c4aa3d24478eb014ab5dc5f577c719bced"
+  },
+  {
+   "bytes": 35124,
+   "git_committed": true,
+   "path": "evidence/p341_dual_source_adjudication_2026-12-03.csv",
+   "physically_present": true,
+   "sha256": "ed0ab914ae4b5788335a1c359c2fd6cfeb370622aa0ae7b3fd2b91f6c7536045"
+  },
+  {
+   "bytes": 436,
+   "git_committed": true,
+   "path": "evidence/p341_dual_source_adjudication_2026-12-03.json",
+   "physically_present": true,
+   "sha256": "3c5e8d967ae7dc614d76d1e277dc54794534d81c5f077d93d85b2c55dd041c24"
+  },
+  {
+   "bytes": 2812,
+   "git_committed": true,
+   "path": "evidence/p342_residual_investigation_2026-12-03.json",
+   "physically_present": true,
+   "sha256": "488ccc180de1e8b038e20027db3e09a62472440079c5fe100f461e924aa2474a"
+  },
+  {
+   "bytes": 903,
+   "git_committed": true,
+   "path": "evidence/p343_ohlcv_coordination_2026-12-03.json",
+   "physically_present": true,
+   "sha256": "bd9ae00bbd6146c0b48e981f26764012102912cad7fb715d1dc043ab8d37acf3"
+  },
+  {
+   "bytes": 1154,
+   "git_committed": true,
+   "path": "evidence/p344_final_footprint_2026-12-03.json",
+   "physically_present": true,
+   "sha256": "989920e942d0616e2c21eb51115e64772dfce5faaa8249c5da400273865d2bbf"
+  },
+  {
+   "bytes": 5840,
+   "git_committed": true,
+   "path": "evidence/p346_agent8_bundle_handoff_2026-12-04.json",
+   "physically_present": true,
+   "sha256": "9724d9eb83acc1045f4d0e92295c3f05c93bee7da0253e29695237980279ef64"
+  },
+  {
+   "bytes": 6335,
+   "git_committed": true,
+   "path": "evidence/p346_agent9_integration_handoff_2026-12-04.json",
+   "physically_present": true,
+   "sha256": "dfc46d082408190709f12eace8cbf47927a96e63ffa2751956332785c944d3f2"
+  },
+  {
+   "bytes": 54753,
+   "git_committed": true,
+   "path": "evidence/p346_broker_window_exact_2026-12-04.csv",
+   "physically_present": true,
+   "sha256": "9213d5849c4924c111fec675fe2b16bd3e0040dfaf2a4b57455999997ea728dc"
+  },
+  {
+   "bytes": 10015,
+   "git_committed": true,
+   "path": "evidence/p346_reproducibility_2026-12-04.json",
+   "physically_present": true,
+   "sha256": "8af75d3b266cb9f35ef648e500e14b62306f6f7c769848b6f72b3b7679a0af25"
+  },
+  {
+   "bytes": 3364,
+   "git_committed": true,
+   "path": "evidence/p346_restricted_window_matrix_2026-12-04.json",
+   "physically_present": true,
+   "sha256": "e65602757bd42f396cec65ea6439f2481e1112a2f6d64114a3e95b3fa1a33c16"
+  },
+  {
+   "bytes": 1237,
+   "git_committed": true,
+   "path": "evidence/p346_tolerance_only_reconciliation_2026-12-04.json",
+   "physically_present": true,
+   "sha256": "dbf00791aca8d321904b3a04b7f3a96a0f7e72a120e9c164dc4dd24097bbab6c"
+  },
+  {
+   "bytes": 1180,
+   "git_committed": true,
+   "path": "evidence/p346_window_validation_2026-12-04.json",
+   "physically_present": true,
+   "sha256": "a8cf2f738f457401be444ec24ace624f5aaa09a0eae775ba23e2e2453c1b22cf"
+  },
+  {
+   "bytes": 57843,
+   "git_committed": true,
+   "path": "evidence/t17_candles_checkpoint.json",
+   "physically_present": true,
+   "sha256": "223356fa0290106eec7edc866c7eecd665956a396bf5f7825116cef4ea902cf4"
+  },
+  {
+   "bytes": 59116,
+   "git_committed": true,
+   "path": "evidence/t17_intraday_manifest.json",
+   "physically_present": true,
+   "sha256": "714d5136e3e0789cab9c4ac2c061c31b704a76fababb0896989dd1ea89f513af"
+  },
+  {
+   "bytes": 31455,
+   "git_committed": true,
+   "path": "evidence/t24_independent_candle_ref.json",
+   "physically_present": true,
+   "sha256": "89e364128caea1d4c8edd5e23f566f4bbde9bbdb21566ebe85b85fcfa6534401"
+  },
+  {
+   "bytes": null,
+   "git_committed": false,
+   "kind": "generated",
+   "path": "ca_clearance_events",
+   "physically_present": false,
+   "sha256": "176bbc056bc589e1a0eebf33a8d5fd35506372c605fac3b376e80dd46ea079a1"
+  },
+  {
+   "bytes": null,
+   "git_committed": false,
+   "kind": "generated",
+   "path": "ca_clearance_events_manifest",
+   "physically_present": false,
+   "sha256": "ac653834a8ec58b94aad709fc6d6f47584d6a0950349b8bc86a177e63731df28"
+  },
+  {
+   "bytes": null,
+   "git_committed": false,
+   "kind": "generated",
+   "path": "deduplicated_history",
+   "physically_present": false,
+   "sha256": "142c320fd8ae917e67197900a9399e836b36493626b1b23f56bbef7962badcec"
+  },
+  {
+   "bytes": null,
+   "git_committed": false,
+   "kind": "generated",
+   "path": "deduplicated_history_manifest",
+   "physically_present": false,
+   "sha256": "a686a29c6860a9b74995208e30e49b406fe0b65eea13cce4d91146ce6c116c5e"
+  }
+ ],
+ "l5_addendum_2026-12-05": {
+  "t01_physical_verification": "89/89 manifest-bound files verified present with matching sha256 (52 inputs + 37 payload files); 4 generated artifacts verified; 04a merged payload 27/27 files hash-verified; both DuckDB staging DBs and all worktrees present",
+  "t02_migrations": "generation payload trees copied to /Volumes/Untitled 2/NEPSE/release-assets/generations/ and byte-verified; originals preserved on Desktop pending owner authorization; 27GB data/staging remains Desktop-resident (producer raw evidence, migration candidate, not yet copied)",
+  "t05_asset_recovery": "p335 symbol_daily 225MB recovered+hash-verified; agent7_intraday_1m BLOCKED_EXTERNAL (producer methodology emits no 1m); legacy broker_aggregates BLOCKED (producer unavailable); security_identities present REFERENCE_BOUND (942 rows effective_dated_security_master)",
+  "t07_benchmark_correction": "benchmark host corrected to Intel x86_64 i7-4870HQ MacBook Pro, macOS 12.7.6, Python 3.15.2, duckdb 2.0.1, exFAT volume",
+  "t08_backup": "independent offsite backup exists ONLY for git-committed evidence/manifests (GitHub) and p335 release asset; generation payload trees and 27GB staging have NO independent backup \u2014 same-disk copies are not DR"
+ },
+ "physical_roots": {
+  "consumer_db": "/Volumes/Untitled 2/NEPSE/Temp/a8_staging_import.duckdb",
+  "merged_consumer_payload": "/Volumes/Untitled 2/NEPSE/Temp/bundle_payload_rel-2026-12-05a",
+  "repo": "/Users/mac/Desktop/Nepse Elite V3.01/md-agent8-release"
+ },
+ "purpose": "Files that MUST NOT be deleted/renamed/moved by storage optimization; all are bound by sha256 in generation rel-2026-12-05a manifest or bundle staging_bundle_rel-2026-12-05a_2026-12-05a",
+ "raw_staging_roots": {
+  "authorized_raw_location": "/Volumes/Untitled 2/NEPSE RAW DATA/",
+  "note": "pre-existing raw evidence store referenced by producer pipelines; DO NOT delete/move during storage optimization; gitignored by design",
+  "primary": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging (27 GB; chukul_ohlcv_2015_2026, chukul_historydata, chukul_floorsheet, hf_floorsheet, kaggle_floorsheet, menace, aabishkar2, mazinod13_floorsheet, nepse_floorsheet_monthly, nepal variants etc.)"
+ },
+ "release": {
+  "bundle_id": "staging_bundle_rel-2026-12-05a_2026-12-05a",
+  "dataset_sha256": "c0ba3fcc57d5d7765c20e8b0ed4f46da24931511c5df3b2dc3617ff205db85d9",
+  "generation_id": "rel-2026-12-05a"
+ },
+ "release_payload_files": [
+  {
+   "bytes": 353758,
+   "path": "releases/generations/rel-2026-12-05a/canonical/ohlcv_2015.csv"
+  },
+  {
+   "bytes": 733389,
+   "path": "releases/generations/rel-2026-12-05a/canonical/ohlcv_2016.csv"
+  },
+  {
+   "bytes": 1688543,
+   "path": "releases/generations/rel-2026-12-05a/canonical/ohlcv_2017.csv"
+  },
+  {
+   "bytes": 2397186,
+   "path": "releases/generations/rel-2026-12-05a/canonical/ohlcv_2018.csv"
+  },
+  {
+   "bytes": 3345513,
+   "path": "releases/generations/rel-2026-12-05a/canonical/ohlcv_2019.csv"
+  },
+  {
+   "bytes": 2992470,
+   "path": "releases/generations/rel-2026-12-05a/canonical/ohlcv_2020.csv"
+  },
+  {
+   "bytes": 4753700,
+   "path": "releases/generations/rel-2026-12-05a/canonical/ohlcv_2021.csv"
+  },
+  {
+   "bytes": 5876360,
+   "path": "releases/generations/rel-2026-12-05a/canonical/ohlcv_2022.csv"
+  },
+  {
+   "bytes": 7448612,
+   "path": "releases/generations/rel-2026-12-05a/canonical/ohlcv_2023.csv"
+  },
+  {
+   "bytes": 6993532,
+   "path": "releases/generations/rel-2026-12-05a/canonical/ohlcv_2024.csv"
+  },
+  {
+   "bytes": 6874627,
+   "path": "releases/generations/rel-2026-12-05a/canonical/ohlcv_2025.csv"
+  },
+  {
+   "bytes": 8717174,
+   "path": "releases/generations/rel-2026-12-05a/canonical/ohlcv_2026.csv"
+  },
+  {
+   "bytes": 63822476,
+   "path": "releases/generations/rel-2026-12-05a/datasets/agent6_deduplicated_history/agent6_deduplicated_history.csv"
+  },
+  {
+   "bytes": 16229393,
+   "path": "releases/generations/rel-2026-12-05a/datasets/agent6_floorsheet_reconstructed_ohlcv/agent6_floorsheet_reconstructed_ohlcv.csv"
+  },
+  {
+   "bytes": 89037894,
+   "path": "releases/generations/rel-2026-12-05a/datasets/agent7_intraday_15m/agent7_intraday_15m.csv"
+  },
+  {
+   "bytes": 49697010,
+   "path": "releases/generations/rel-2026-12-05a/datasets/agent7_intraday_30m/agent7_intraday_30m.csv"
+  },
+  {
+   "bytes": 197029011,
+   "path": "releases/generations/rel-2026-12-05a/datasets/agent7_intraday_5m/agent7_intraday_5m.csv"
+  },
+  {
+   "bytes": 26887551,
+   "path": "releases/generations/rel-2026-12-05a/datasets/agent7_intraday_60m/agent7_intraday_60m.csv"
+  },
+  {
+   "bytes": 6765850,
+   "path": "releases/generations/rel-2026-12-05a/datasets/agent7_intraday_session/agent7_intraday_session.csv"
+  },
+  {
+   "bytes": 8482141,
+   "path": "releases/generations/rel-2026-12-05a/datasets/broker_daily_p346/broker_daily_p346.csv"
+  },
+  {
+   "bytes": 54753,
+   "path": "releases/generations/rel-2026-12-05a/datasets/broker_window_p346/broker_window_p346.csv"
+  },
+  {
+   "bytes": 684399,
+   "path": "releases/generations/rel-2026-12-05a/datasets/ca_clearance_events/ca_clearance_events.csv"
+  },
+  {
+   "bytes": 80929,
+   "path": "releases/generations/rel-2026-12-05a/datasets/ca_clearance_records/ca_clearance_records.csv"
+  },
+  {
+   "bytes": 827,
+   "path": "releases/generations/rel-2026-12-05a/datasets/corporate_actions/corporate_actions.csv"
+  },
+  {
+   "bytes": 1988348,
+   "path": "releases/generations/rel-2026-12-05a/datasets/daily_ohlcv_extension/daily_ohlcv_extension.csv"
+  },
+  {
+   "bytes": 137944,
+   "path": "releases/generations/rel-2026-12-05a/datasets/effective_dated_security_master/effective_dated_security_master.csv"
+  },
+  {
+   "bytes": 1161100,
+   "path": "releases/generations/rel-2026-12-05a/datasets/floorsheet/floorsheet.csv"
+  },
+  {
+   "bytes": 2277068,
+   "path": "releases/generations/rel-2026-12-05a/datasets/lifecycle_unverified_history/lifecycle_unverified_history.csv"
+  },
+  {
+   "bytes": 19761,
+   "path": "releases/generations/rel-2026-12-05a/datasets/market_indices/market_indices.csv"
+  },
+  {
+   "bytes": 4047037,
+   "path": "releases/generations/rel-2026-12-05a/datasets/sector_history/sector_history.csv"
+  },
+  {
+   "bytes": 159807,
+   "path": "releases/generations/rel-2026-12-05a/datasets/sector_indices/sector_indices.csv"
+  },
+  {
+   "bytes": 138345,
+   "path": "releases/generations/rel-2026-12-05a/datasets/turnover_gap_fill/turnover_gap_fill.csv"
+  },
+  {
+   "bytes": 10140914,
+   "path": "releases/generations/rel-2026-12-05a/held/duplicate_groups.csv"
+  },
+  {
+   "bytes": 739,
+   "path": "releases/generations/rel-2026-12-05a/held/duplicate_reconciliation.json"
+  },
+  {
+   "bytes": 9767785,
+   "path": "releases/generations/rel-2026-12-05a/held/held_records.csv"
+  },
+  {
+   "bytes": 127320,
+   "path": "releases/generations/rel-2026-12-05a/manifest.json"
+  },
+  {
+   "bytes": 4535,
+   "path": "releases/generations/rel-2026-12-05a/scanner_manifest.json"
+  }
+ ]
+}

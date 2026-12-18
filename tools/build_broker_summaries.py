@@ -28,6 +28,9 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from history_boundary import record_in_window, EXCLUDED_LABEL
+
 ROOT = Path(__file__).resolve().parent.parent
 STG = ROOT / "data/staging"
 CLASSIFICATION = (ROOT / "evidence/pr469_baseline"
@@ -206,6 +209,8 @@ def run(root, outdir, only_year=None):
     outdir = Path(outdir)
     id_map = load_id_map(root)
     files = collect_files(root)
+    n_excluded_dates = sum(1 for d in files if record_in_window(d))
+    files = {d: sp for d, sp in files.items() if not record_in_window(d)}
     if only_year:
         files = {d: sp for d, sp in files.items() if d.startswith(only_year)}
     acc = {}
@@ -221,6 +226,8 @@ def run(root, outdir, only_year=None):
             print(f"WARN empty {src} file for {d}", file=sys.stderr)
     day_files = emit(acc, outdir)
     return {"dates": len(files), "sources": dict(per_source),
+            "excluded_pre_2015_dates": n_excluded_dates,
+            "excluded_label": EXCLUDED_LABEL,
             "symbol_broker_date_keys": len(acc),
             "daily_files": {k: str(v) for k, v in day_files.items()},
             "verification_status": "UNVERIFIED_SOURCE_ONLY"}

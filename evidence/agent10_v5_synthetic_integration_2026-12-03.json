@@ -1,0 +1,83 @@
+{
+ "artifact": "agent10_v5_synthetic_integration_2026-12-03",
+ "consumer": "Agent8 canonical_release @7291ce41 + release_gate p166.v1 (vendored byte-identical)",
+ "synthetic_root": "/var/folders/pr/6nq4yg0j4w7fbjwx8lr1g5d00000gn/T/a10v5int_f9v9f3ml",
+ "corrections_integrated": 5,
+ "correction_keys": [
+  {
+   "symbol": "ACLBSL",
+   "date": "2026-04-28",
+   "fields": [
+    "open"
+   ]
+  },
+  {
+   "symbol": "AHPC",
+   "date": "2016-08-21",
+   "fields": [
+    "close",
+    "high",
+    "low",
+    "open",
+    "volume"
+   ]
+  },
+  {
+   "symbol": "AHPC",
+   "date": "2019-09-19",
+   "fields": [
+    "close",
+    "high",
+    "low",
+    "volume"
+   ]
+  },
+  {
+   "symbol": "ANLB",
+   "date": "2026-04-24",
+   "fields": [
+    "open"
+   ]
+  },
+  {
+   "symbol": "ANLB",
+   "date": "2026-04-28",
+   "fields": [
+    "open"
+   ]
+  }
+ ],
+ "gate": {
+  "admitted": 8,
+  "release_state": "RELEASED"
+ },
+ "build": {
+  "ok": true,
+  "errors": [],
+  "counts": {
+   "admitted_matched": 8,
+   "archive_pre2011": 1,
+   "candidates_scanned": 9,
+   "canonical": 6,
+   "excluded_window_records": 1,
+   "not_admitted": 1
+  }
+ },
+ "verify": {
+  "ok": true,
+  "errors": []
+ },
+ "checks": {
+  "corrected_values_in_canonical": 5,
+  "corrected_expected": 5,
+  "not_admitted_excluded": true,
+  "unchanged_control_present": true,
+  "excluded_window_not_canonical": true,
+  "pre2011_in_archive": true,
+  "tier_b_not_admitted": true
+ },
+ "all_checks_pass": true,
+ "admitted_records_real_repo": 0,
+ "note": "synthetic authorization only; no production approval; real repo admitted_records remains 0",
+ "research_only": true
+}

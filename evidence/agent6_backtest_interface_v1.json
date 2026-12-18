@@ -1,0 +1,16 @@
+{
+ "artifact": "agent6_backtest_interface",
+ "version": "v1",
+ "generated": "2026-12-01",
+ "decision_date_isolation": {
+  "rule": "every feature row is keyed by its own date; consumers MUST filter date <= decision_date and MUST NOT use rows with date > decision_date",
+  "enforcement": "no forward-filled fields; returns use only prior-session closes via calendar shift"
+ },
+ "interfaces": {
+  "sector_features": "evidence/agent6_sector_scoring_inputs_2026-12-01.csv",
+  "market_health": "evidence/agent6_market_health_scored_2026-12-01.csv",
+  "index_view": "research/sector_index/sector_index_research_view_2015_2026.csv"
+ },
+ "certification_caveat": "all series are SECONDARY lineage (NEPSE-history API / HF republication / ShareSansar republication) \u2014 suitable for research backtests, NOT for certified performance claims",
+ "admitted_records": 0
+}

@@ -1,0 +1,46 @@
+{
+ "admitted_records": 0,
+ "artifact": "agent10_l5_turnover_reconciliation_2026-12-03",
+ "checks": {
+  "all_decimals_valid": true,
+  "corroboration_duplicate_keys": 0,
+  "corroboration_rows": 8947,
+  "corroboration_verdicts": {
+   "EXACT_AGREE": 8947
+  },
+  "no_duplicate_keys": true,
+  "no_identity_mismatch": true,
+  "no_staged_turnover_conflicts": true,
+  "sidecar_bad_date": 0,
+  "sidecar_bad_decimal": 0,
+  "sidecar_duplicate_keys": 0,
+  "sidecar_negative_values": 0,
+  "sidecar_rows": 83534,
+  "source_hashes_match_agent8_manifest": true
+ },
+ "inputs": {
+  "canonical_record_turnover_v_agent8_6ce240a7.csv": {
+   "expected": "ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1",
+   "match": true,
+   "sha256": "ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1"
+  },
+  "p341_agent8_turnover_corroboration_2026-12-03.csv": {
+   "expected": "161b91f94679669edf6548cd55d3c1b6bfa3978615156d1ac8af3238371fccce",
+   "match": true,
+   "sha256": "161b91f94679669edf6548cd55d3c1b6bfa3978615156d1ac8af3238371fccce"
+  }
+ },
+ "reconciliation": {
+  "incomplete_turnover_overlapping_certified": 0,
+  "incomplete_turnover_requests": 60,
+  "ledger_rows": 1489,
+  "note": "turnover and volume are distinct measurements; the sidecar certifies turnover only. Volume corrections are reconciled by key/identity overlap, not value comparison. Missing turnover stays unavailable \u2014 the sidecar contains no fabricated rows.",
+  "security_identity_mismatches": 0,
+  "staged_rows": 1418,
+  "staged_turnover_corrections": 0,
+  "staged_volume_corrections": 54,
+  "turnover_value_conflicts": [],
+  "volume_keys_with_certified_turnover": 0
+ },
+ "research_only": true
+}

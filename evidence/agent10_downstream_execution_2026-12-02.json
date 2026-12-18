@@ -1,0 +1,103 @@
+{
+ "artifact": "agent10_downstream_execution_2026-12-02",
+ "feed_comparison": {
+  "sessions": {
+   "canonical_rows": 6969,
+   "nsfilter_rows": 6969,
+   "shared_exact_rows": 6969,
+   "canon_only_rows": 0,
+   "nsfilter_only_rows": 0,
+   "value_diffs_in_shared": 0,
+   "canonical_sha256": "34a452452d2f354de6529354b8d24cb58e169aebdec65335e48b9560b6fd3860",
+   "nsfilter_sha256": "34a452452d2f354de6529354b8d24cb58e169aebdec65335e48b9560b6fd3860"
+  },
+  "lifecycle": {
+   "canonical_rows": 204,
+   "nsfilter_rows": 204,
+   "shared_exact_rows": 204,
+   "canon_only_rows": 0,
+   "nsfilter_only_rows": 0,
+   "value_diffs_in_shared": 0,
+   "canonical_sha256": "3d8b277c788b91f09b348902cd7e3bf65654b1c3b7c475da4b3a29be82f97fdd",
+   "nsfilter_sha256": "3d8b277c788b91f09b348902cd7e3bf65654b1c3b7c475da4b3a29be82f97fdd"
+  },
+  "exceptions": {
+   "canonical_rows": 2276,
+   "nsfilter_rows": 2276,
+   "shared_exact_rows": 2276,
+   "canon_only_rows": 0,
+   "nsfilter_only_rows": 0,
+   "value_diffs_in_shared": 0,
+   "canonical_sha256": "f9676139d9f80602eac2e7ad135465861e2c987b5d8d60b1cc932d9a02d40323",
+   "nsfilter_sha256": "f9676139d9f80602eac2e7ad135465861e2c987b5d8d60b1cc932d9a02d40323"
+  },
+  "repeats": {
+   "canonical_rows": 148885,
+   "nsfilter_rows": 148885,
+   "shared_exact_rows": 148885,
+   "canon_only_rows": 0,
+   "nsfilter_only_rows": 0,
+   "value_diffs_in_shared": 0,
+   "canonical_sha256": "d1b11797e0b5a7f6ada8c956cf134df7e7828c8cc0064b965ba92f08f4c1c3d7",
+   "nsfilter_sha256": "d1b11797e0b5a7f6ada8c956cf134df7e7828c8cc0064b965ba92f08f4c1c3d7"
+  }
+ },
+ "candidate_feed_comparison": {
+  "sharesansar_history": {
+   "canonical_keys": 235007,
+   "nsfilter_keys": 155577,
+   "removed_keys": 79430,
+   "added_keys": 0,
+   "shared_keys": 155577,
+   "value_diffs_in_shared": 0,
+   "canonical_sha256": "cbe028abf1b63a4c77232b9555fc14766e96cc74f2187c12c99bae3424209303",
+   "nsfilter_sha256": "d8d4e6669c765b3eb2763d93355f86223c8cf414c8a9bc7bf61c77d6d8470ebd"
+  },
+  "chukul_history": {
+   "canonical_keys": 272941,
+   "nsfilter_keys": 272551,
+   "removed_keys": 390,
+   "added_keys": 0,
+   "shared_keys": 272551,
+   "value_diffs_in_shared": 0,
+   "canonical_sha256": "5c477b06a190a482f3bdfbd5fe2f022fab6df698c90156bcac957c762587afd0",
+   "nsfilter_sha256": "b2fb7d4f7ce91d6716b4f70c46bb49664c58ec5cef6fe1ea2ecf9fb1b4d5efb7"
+  },
+  "exception_ledger": {
+   "canonical_keys": 1329,
+   "nsfilter_keys": 1329,
+   "removed_keys": 0,
+   "added_keys": 0,
+   "shared_keys": 1329,
+   "value_diffs_in_shared": 0,
+   "canonical_sha256": "9d8bee006030e16e4b5e5e2494a3d7c985a8bb77932359b839c2b0183933cce5",
+   "nsfilter_sha256": "9d8bee006030e16e4b5e5e2494a3d7c985a8bb77932359b839c2b0183933cce5"
+  },
+  "nepse_official": {
+   "status": "NSFILTER_GENERATION_MISSING",
+   "note": "session-filtered generation predates this candidate source"
+  }
+ },
+ "correction_consumption": {
+  "ledger": "/private/tmp/agent10-wt/evidence/agent10_correction_request_ledger_2026-12-02.csv",
+  "requests": 1489,
+  "unique_keys": 1489,
+  "gate_results": {
+   "STAGED_PENDING_APPROVAL": 1489,
+   "REJECTED_NO_APPROVAL": 1489
+  },
+  "rejection_sample": [],
+  "staged_for_release_gate": 1489,
+  "promotion_status": "REJECTED_NO_APPROVAL",
+  "release_gate_approval_present": false
+ },
+ "agent8_consumer": {
+  "release_gate_approval_present": false,
+  "release_admission_artifacts": 0,
+  "consumer_expectation": "canonical_release.verify_admission_chain requires approval.request_sha256 == admission.tier_report_sha256; absent approval => fail-closed, zero records admitted",
+  "result": "FAIL_CLOSED_NO_APPROVAL",
+  "admitted_records": 0
+ },
+ "research_only": true,
+ "admitted_records": 0
+}

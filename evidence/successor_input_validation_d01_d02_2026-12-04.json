@@ -1,0 +1,85 @@
+{
+ "admitted_records": 0,
+ "artifact": "successor_input_validation_d01_d02",
+ "checks": {
+  "g04_turnover": {
+   "bad_evidence_sha": 0,
+   "by_date": {
+    "2026-11-30": 358,
+    "2026-12-01": 350,
+    "2026-12-02": 366,
+    "2026-12-03": 352
+   },
+   "expected_date_rows": {
+    "2026-11-30": 358,
+    "2026-12-01": 350,
+    "2026-12-02": 366,
+    "2026-12-03": 352
+   },
+   "expected_rows": 1426,
+   "latest_sidecar": "canonical_record_turnover_v.csv",
+   "latest_sidecar_sha256": "ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1",
+   "manifest_sha256": "05c848db18d9beeef5529fc4ec32098735c09429a06ff3ab57ab155ed471ce43",
+   "non_master_pair_classes": {
+    "g06_resolved_non_equity": 115
+   },
+   "non_master_rows": 313,
+   "non_master_unique_pairs": 115,
+   "nondecimal_turnover": 0,
+   "overlap_with_latest_sidecar": 0,
+   "path": "evidence/g04_turnover_sidecar_gap_fill_2026-12-04.csv",
+   "rows": 1426,
+   "sha256": "5a8dad0edd8d87f58c0c3ca52b24728b61b3ae3d65db2cef734b4e4df071b7f3",
+   "unique_keys": true
+  },
+  "l4ext": {
+   "candidate_sets": [
+    "l4_official_today_price"
+   ],
+   "date_max": "2026-12-03",
+   "date_min": "2025-12-03",
+   "dates": 39,
+   "geometry_bad": 0,
+   "identity_master_mismatches": 0,
+   "nondecimal_ohlcv": 0,
+   "path": "verified/ohlcv/daily/ohlcv_verified_2026_l4ext.csv",
+   "provenance_prefixes_for_new_dates": {
+    "2026-11-30": [
+     "60e0b6d988e82c47f3276058d3dde2ff56b6c786c5011d1f3bf87fe5e45df65c"
+    ],
+    "2026-12-01": [
+     "1990c632f21db101b746b6ceed411dd24e250be48fc5d4e6715034e66245f6f3"
+    ],
+    "2026-12-02": [
+     "5868bd3ae62c9d742b81e07e6a29730e90ad57f451f2c6913629e10172cb288c"
+    ],
+    "2026-12-03": [
+     "b963af3f1b3aaf47d8c0fb883029689dd29ca92e0947e98a1175b3485288a4c8"
+    ]
+   },
+   "rows": 7370,
+   "sha256": "827e2628e0f5883ce869f7213c45747ff2a5806d995f6600aabba60ca9eab328",
+   "symbols": 204,
+   "tiers": [
+    "L4_RESEARCH"
+   ],
+   "unique_keys": true,
+   "verification_statuses": [
+    "L4_OFFICIAL_TODAY_PRICE_P343"
+   ]
+  }
+ },
+ "errors": [],
+ "financial": {
+  "budget_usd": 0,
+  "paid_services": "NONE",
+  "production_ai": "DISABLED"
+ },
+ "generated": "2026-12-04",
+ "notes": [
+  "g04 official totalTradedValue universe includes non-equity instruments absent from equity security_master; retained as research-only rows with per-row evidence_sha256, not promoted to canonical identity.",
+  "2026-11-29 remains absent (no evidence); no zero-fill."
+ ],
+ "ok": true,
+ "status": "READY_FOR_INDEPENDENT_REVIEW"
+}

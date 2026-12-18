@@ -1,0 +1,71 @@
+{
+ "artifact": "l4_t09_p341_actual_import_2026-12-03",
+ "admitted_records": 0,
+ "original_package": {
+  "csv": "evidence/agent1_p341/p341_agent8_turnover_corroboration_2026-12-03.csv",
+  "csv_sha256": "161b91f94679669edf6548cd55d3c1b6bfa3978615156d1ac8af3238371fccce",
+  "handoff": "evidence/agent1_p341/p341_cross_agent_handoff_2026-12-03.json",
+  "handoff_sha256": "1d5acfb71f0a6d242a81eb158a90aa22c0d4538e79836a1055b0b688b41ebf97",
+  "producer": "agent1/p348-p352-data-certification@95f25dee (P341 artifact, PR #66 lineage)"
+ },
+ "consumer_rejection_reproduced": {
+  "undeclared_payload_file": "staging consumer ignores files absent from payload_sha256 (verified: raw CSV added to payload -> not imported, not rejected loudly; canonical consumer same)",
+  "noncompliant_bundle_id": "REJECT: bad bundle_id 'staging_bundle_..._corr-p341' (consumer regex ^staging_bundle_rel-\\d{4}-\\d{2}-\\d{2}[a-z]_\\d{4}-\\d{2}-\\d{2}[a-z]$)",
+  "import_without_expected_digest": "REJECT: certified import requires --expected-digest",
+  "tampered_payload": "REJECT: size/sha256 mismatch on corroboration_p341.csv"
+ },
+ "versioned_packaging": {
+  "tool": "tools/package_turnover_corroboration.py",
+  "contract": "nepse-turnover-corroboration/1 (enforced in tools/bundle_contract.py: columns, unique keys, verdict enum, EXACT_AGREE Decimal-equality, 64-hex evidence sha)",
+  "validation": "8,947 rows, 8,947 EXACT_AGREE, csv sha256 == handoff declared, 0 conflicts",
+  "bundles": [
+   {
+    "bundle_id": "staging_bundle_rel-2026-01-05a_2026-01-05e",
+    "role": "staging eligible=0",
+    "dataset_sha256": "64b15228043511dc4c20d587aa3c99125171ce90e4bd1e60105871fa4ae2ff12",
+    "payload": "/tmp/consroot/payload_corr_a"
+   },
+   {
+    "bundle_id": "staging_bundle_rel-2026-01-05a_2026-01-05f",
+    "role": "eligible=1 certified-history",
+    "dataset_sha256": "see manifest",
+    "payload": "/tmp/consroot/payload_corr_d"
+   }
+  ]
+ },
+ "consumer_1_staging_release_refresh": {
+  "sha": "agent9 worktree /private/tmp/agent9-wt @ f014989c (includes c11c429c release integration + agent11 L5 merge)",
+  "script_sha256_note": "scripts/staging_release_refresh.py",
+  "results": [
+   "DRY-RUN OK files=16 rows=8961",
+   "IMPORTED+ACTIVATED 13 tables previous=None",
+   "VERIFY-OK 13 tables match stored schema+digests",
+   "IDEMPOTENT re-import",
+   "tamper REJECT",
+   "missing --expected-digest REJECT"
+  ],
+  "typed_readback": {
+   "table": "corroboration_p341",
+   "rows": 8947,
+   "unique_keys": 8947,
+   "exact_agree": 8947,
+   "sample": "NIMB|132|2026-08-27|15944217.9|EXACT_AGREE"
+  }
+ },
+ "consumer_2_canonical_history_consumer": {
+  "sha": "scanner-a3-wt @ 23c1b9bf (agent3 Level 4 head)",
+  "results": [
+   "inspect_release_bundle ADMITTED_FOR_RESEARCH verified_payload_files=16 gate_approval_authenticated=true summary_gate_authenticated=true",
+   "load_certified_ohlcv_bars LOADED bar_count=1 quarantined_rows=1 decision_cutoff enforced",
+   "corroboration_p341 hash-verified as part of authenticated payload set"
+  ],
+  "note": "consumer has no research-artifact query surface; binding is cryptographic via payload_sha256 \u2014 typed consumption is consumer-1's role"
+ },
+ "contract_validation": "tools/bundle_contract.py ok=true on both repackaged bundles",
+ "financial": {
+  "development_usd": 0,
+  "operating_usd": 0,
+  "paid_services": "NONE",
+  "production_ai": "DISABLED"
+ }
+}

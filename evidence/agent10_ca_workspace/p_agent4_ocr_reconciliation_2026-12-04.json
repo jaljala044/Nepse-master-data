@@ -1,0 +1,80 @@
+{
+ "artifact": "p_agent4_ocr_reconciliation_2026-12-04",
+ "generated": "2026-12-04",
+ "agent": 4,
+ "task": "Reconcile OCR denominators and CA candidate counts",
+ "financial_batch": {
+  "register_references": 738,
+  "register_unique_payload_sha256": 720,
+  "index_entries": 658,
+  "status_counts": {
+   "done": 654,
+   "duplicate_of": 4
+  },
+  "done_entries": 654,
+  "unique_done_payload_sha256": 643,
+  "duplicate_of_entries": 4,
+  "raced_duplicate_payload_groups": 11,
+  "raced_duplicate_capture_ids": {
+   "1b71be308401a963": [
+    "p158-b49218b98afd14b1",
+    "p158-fcefb86b1da82387"
+   ],
+   "ea16da38f5c42e5d": [
+    "p158-0334cf303c40aa22",
+    "p158-d6fce280013f3d1d"
+   ],
+   "d55bc15488bc2859": [
+    "p158-4aa70ff5e8e32022",
+    "p158-69e3768f64a8b3b0"
+   ],
+   "378d97a04421e93e": [
+    "p158-2a69b251ae395e80",
+    "p158-3a03f88b9363f4f8"
+   ],
+   "a195fd5be6dd3aab": [
+    "p158-575551ccf0409925",
+    "p158-8950016116eab7fb"
+   ],
+   "99ae6dc4c815b857": [
+    "p158-1396ca28e5b4e1f3",
+    "p158-52a28b0281a7c5ac"
+   ],
+   "2fa373d5a586bf13": [
+    "p158-576ecd7d75c0cdab",
+    "p158-ecec8888d2652184"
+   ],
+   "990426a9f822c69b": [
+    "p158-43210d59287778bc",
+    "p158-a95ebaff97afd108"
+   ],
+   "79b19467bbf18c35": [
+    "p158-125deae687e66922",
+    "p158-906dfc8dcc9e1cdd"
+   ],
+   "256ad7ad2e9fd449": [
+    "p158-12f62eaa1d0a239f",
+    "p158-7da8377614cf9211"
+   ],
+   "54c8ea61f2fdb0b2": [
+    "p158-a383d94954fd14c9",
+    "p158-be03b63c6c5a3a39"
+   ]
+  },
+  "explanation": "738 register rows are capture-level references; 720 unique payload sha256 (18 payload duplicates folded via duplicate_of). The 'approximately 721' figure earlier was the unique-payload denominator. Index is keyed by capture_id so terminal state is 738 entries: ~720 done + ~18 duplicate_of. 11 payload groups were processed twice by concurrent shards before checkpoint merge (resharding overlap); both capture_ids have independently verified page artifacts — benign duplicate work, no data corruption. Remaining ~80 references are in-flight large annual reports."
+ },
+ "app_ca_batch": {
+  "index_entries": null,
+  "candidate_records": 2080,
+  "kind_assignments": 2231,
+  "kinds_per_record": {
+   "1": 1929,
+   "2": 151
+  },
+  "multi_label_records": 151,
+  "unique_capture_ids": 403,
+  "unique_payload_sha256": 403,
+  "dedup_verification": "2080 records + 151 second labels = 2231 assignments; every record binds exactly one capture_id and one payload sha256; no record counted twice."
+ },
+ "admitted_records": 0
+}

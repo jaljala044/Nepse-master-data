@@ -1,0 +1,34 @@
+{
+ "task": "P319",
+ "generated": "2026-12-01",
+ "recounted_from_outputs": {
+  "total_symbol_rows": 561618,
+  "by_chronology": {
+   "MIXED_ORDER": 127356,
+   "FILE_ORDER_ONLY": 306315,
+   "VERIFIED_CHRONOLOGY": 127947
+  },
+  "by_oc_status": {
+   "HOLD_UNRESOLVED_ORDER": 433671,
+   "VERIFIED": 127947
+  }
+ },
+ "previous_claims": {
+  "VERIFIED": 127947,
+  "FILE_ORDER_ONLY": 306315,
+  "MIXED_ORDER": 127003,
+  "UNSUPPORTED": 2787,
+  "total": 564052
+ },
+ "open_close_eligible": 127947,
+ "open_close_ineligible": 433671,
+ "note": "P315 label 'open_close_ineligible_rows' corrected: ineligible = all non-VERIFIED oc_status rows; unsupported rows counted in chronology classes not omitted",
+ "reconciliation": "totals recomputed from actual CSV records; unsupported source rows (load failures) not present in outputs \u2014 see p311 stats for those",
+ "admitted_records": 0,
+ "denominator_explanation": {
+  "p311_stats_basis": "input recon rows per (date,source) incl. rows later excluded (no_tx/unsupported load)",
+  "p319_output_basis": "emitted output symbol rows only",
+  "delta": 2434,
+  "note": "VERIFIED oc_status identical in both (127947) because every verified row emitted; class totals differ by excluded/unloadable rows \u2014 not double counting, different denominators"
+ }
+}

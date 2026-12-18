@@ -1,0 +1,2771 @@
+{
+ "artifact": "p_agent4_ca_coverage_ledger_v2",
+ "generated": "2026-12-02",
+ "agent": 4,
+ "note": "Per-symbol FY coverage from NEPSE-app declarations (FY2072-2083 labels). Span min/max is NOT treated as complete history \u2014 coverage is per-FY. App feed effectively covers FY2076+.",
+ "symbols": {
+  "DDBL": {
+   "coverage_start": "2023-01-09",
+   "coverage_end": "2080-12-25",
+   "n_records": 9,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "NMBMF": {
+   "coverage_start": "2021-12-10",
+   "coverage_end": "2026-04-08",
+   "n_records": 8,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "BNT": {
+   "coverage_start": "2021-12-20",
+   "coverage_end": "2026-01-07",
+   "n_records": 13,
+   "fys": [
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "NADEP": {
+   "coverage_start": "2022-01-14",
+   "coverage_end": "2083-03-22",
+   "n_records": 10,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "NGPL": {
+   "coverage_start": "2023-02-13",
+   "coverage_end": "2025-12-11",
+   "n_records": 7,
+   "fys": [
+    "2078-2079",
+    "2081-2082"
+   ]
+  },
+  "SLBSL": {
+   "coverage_start": "2021-12-23",
+   "coverage_end": "2026-04-10",
+   "n_records": 9,
+   "fys": [
+    "2078-2079",
+    "2081-2082"
+   ]
+  },
+  "MEGA": {
+   "coverage_start": "2021-11-30",
+   "coverage_end": "2022-12-22",
+   "n_records": 4,
+   "fys": [
+    "2077-2078",
+    "2078-2079"
+   ]
+  },
+  "SHEL": {
+   "coverage_start": "2023-06-06",
+   "coverage_end": "2026-01-05",
+   "n_records": 6,
+   "fys": [
+    "2081-2082"
+   ]
+  },
+  "API": {
+   "coverage_start": "2023-01-05",
+   "coverage_end": "2026-12-04",
+   "n_records": 11,
+   "fys": [
+    "2078-2079",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "BFC": {
+   "coverage_start": "2022-02-24",
+   "coverage_end": "2081-07-14",
+   "n_records": 7,
+   "fys": [
+    "2078-2079"
+   ]
+  },
+  "MKLB": {
+   "coverage_start": "2023-01-31",
+   "coverage_end": "2024-04-11",
+   "n_records": 3,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080"
+   ]
+  },
+  "SPC": {
+   "coverage_start": "2022-03-14",
+   "coverage_end": "2026-01-13",
+   "n_records": 5,
+   "fys": []
+  },
+  "BANDIPUR": {
+   "coverage_start": "2025-12-22",
+   "coverage_end": "2026-01-14",
+   "n_records": 1,
+   "fys": []
+  },
+  "OMPL": {
+   "coverage_start": "2025-05-21",
+   "coverage_end": "2026-12-12",
+   "n_records": 3,
+   "fys": []
+  },
+  "GCIL": {
+   "coverage_start": "2023-12-22",
+   "coverage_end": "2026-12-13",
+   "n_records": 7,
+   "fys": [
+    "2079-2080",
+    "2081-2082"
+   ]
+  },
+  "JOSHI": {
+   "coverage_start": "2025-01-07",
+   "coverage_end": "2080-10-15",
+   "n_records": 1,
+   "fys": []
+  },
+  "HHL": {
+   "coverage_start": "2023-03-15",
+   "coverage_end": "2026-11-05",
+   "n_records": 7,
+   "fys": []
+  },
+  "SBI": {
+   "coverage_start": "2021-12-14",
+   "coverage_end": "2026-12-15",
+   "n_records": 11,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "MLBL": {
+   "coverage_start": "2021-11-29",
+   "coverage_end": "2026-11-06",
+   "n_records": 9,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "SLBS": {
+   "coverage_start": "2021-12-09",
+   "coverage_end": "2021-12-31",
+   "n_records": 1,
+   "fys": [
+    "2077-2078"
+   ]
+  },
+  "HIMSTAR": {
+   "coverage_start": "2025-12-23",
+   "coverage_end": "2026-01-13",
+   "n_records": 1,
+   "fys": []
+  },
+  "RLI": {
+   "coverage_start": "2021-12-05",
+   "coverage_end": "2023-02-24",
+   "n_records": 4,
+   "fys": [
+    "2077-2078"
+   ]
+  },
+  "RIDI": {
+   "coverage_start": "2022-06-16",
+   "coverage_end": "2081-08-07",
+   "n_records": 6,
+   "fys": [
+    "2077-2078",
+    "2078-2079"
+   ]
+  },
+  "ALICL": {
+   "coverage_start": "2022-01-13",
+   "coverage_end": "2026-02-23",
+   "n_records": 12,
+   "fys": [
+    "2076-2077",
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "TVCL": {
+   "coverage_start": "2023-12-18",
+   "coverage_end": "2081-09-25",
+   "n_records": 5,
+   "fys": []
+  },
+  "LEC": {
+   "coverage_start": "2023-04-17",
+   "coverage_end": "2026-12-18",
+   "n_records": 4,
+   "fys": []
+  },
+  "NHDL": {
+   "coverage_start": "2021-12-17",
+   "coverage_end": "2026-11-17",
+   "n_records": 9,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "NSLB": {
+   "coverage_start": "2022-02-23",
+   "coverage_end": "2023-04-11",
+   "n_records": 4,
+   "fys": [
+    "2077-2078",
+    "2078-2079"
+   ]
+  },
+  "RSDC": {
+   "coverage_start": "2021-11-16",
+   "coverage_end": "2026-12-18",
+   "n_records": 10,
+   "fys": [
+    "2078-2079",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "RLEL": {
+   "coverage_start": "2026-09-08",
+   "coverage_end": "2026-11-03",
+   "n_records": 2,
+   "fys": []
+  },
+  "SCB": {
+   "coverage_start": "2022-10-31",
+   "coverage_end": "2026-12-09",
+   "n_records": 12,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "GILB": {
+   "coverage_start": "2021-11-30",
+   "coverage_end": "2083-08-23",
+   "n_records": 11,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "SMH": {
+   "coverage_start": "2023-09-21",
+   "coverage_end": "2081-08-17",
+   "n_records": 5,
+   "fys": [
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "TPKHL": {
+   "coverage_start": "2026-09-02",
+   "coverage_end": "2026-11-05",
+   "n_records": 2,
+   "fys": []
+  },
+  "ULHC": {
+   "coverage_start": "2025-12-24",
+   "coverage_end": "2026-01-14",
+   "n_records": 1,
+   "fys": []
+  },
+  "SHINE": {
+   "coverage_start": "2021-12-03",
+   "coverage_end": "2026-10-14",
+   "n_records": 12,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "RFPL": {
+   "coverage_start": "2024-04-15",
+   "coverage_end": "2026-06-05",
+   "n_records": 2,
+   "fys": []
+  },
+  "SWBBL": {
+   "coverage_start": "2023-01-11",
+   "coverage_end": "2026-11-22",
+   "n_records": 9,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "BHL": {
+   "coverage_start": "2023-09-11",
+   "coverage_end": "2026-12-02",
+   "n_records": 10,
+   "fys": []
+  },
+  "MMFDB": {
+   "coverage_start": "2021-12-23",
+   "coverage_end": "2024-02-26",
+   "n_records": 6,
+   "fys": [
+    "2078-2079",
+    "2079-2080"
+   ]
+  },
+  "BGWT": {
+   "coverage_start": "2023-12-10",
+   "coverage_end": "2082-02-07",
+   "n_records": 4,
+   "fys": []
+  },
+  "NESDO": {
+   "coverage_start": "2022-06-24",
+   "coverage_end": "2082-09-30",
+   "n_records": 16,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "SNORL": {
+   "coverage_start": "2026-09-14",
+   "coverage_end": "2026-10-07",
+   "n_records": 2,
+   "fys": [
+    "2082-2083"
+   ]
+  },
+  "CHDC": {
+   "coverage_start": "2024-04-23",
+   "coverage_end": "2026-05-28",
+   "n_records": 5,
+   "fys": [
+    "2078-2079",
+    "2080-2081"
+   ]
+  },
+  "NMIC": {
+   "coverage_start": "2025-05-04",
+   "coverage_end": "2026-04-23",
+   "n_records": 3,
+   "fys": []
+  },
+  "GRDBL": {
+   "coverage_start": "2022-02-27",
+   "coverage_end": "2026-01-14",
+   "n_records": 6,
+   "fys": [
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "MAKAR": {
+   "coverage_start": "2023-12-11",
+   "coverage_end": "2026-11-02",
+   "n_records": 9,
+   "fys": [
+    "2082-2083"
+   ]
+  },
+  "SSHL": {
+   "coverage_start": "2023-09-21",
+   "coverage_end": "2026-12-14",
+   "n_records": 5,
+   "fys": []
+  },
+  "GMFIL": {
+   "coverage_start": "2021-12-02",
+   "coverage_end": "2026-01-14",
+   "n_records": 11,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "ENL": {
+   "coverage_start": "2022-12-20",
+   "coverage_end": "2081-09-29",
+   "n_records": 9,
+   "fys": [
+    "2079-2080",
+    "2081-2082"
+   ]
+  },
+  "GLH": {
+   "coverage_start": "2025-09-24",
+   "coverage_end": "2026-02-02",
+   "n_records": 4,
+   "fys": []
+  },
+  "SFCL": {
+   "coverage_start": "2021-12-24",
+   "coverage_end": "2081-08-06",
+   "n_records": 5,
+   "fys": []
+  },
+  "SABSL": {
+   "coverage_start": "2021-12-03",
+   "coverage_end": "2024-03-02",
+   "n_records": 5,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080"
+   ]
+  },
+  "TRH": {
+   "coverage_start": "2022-03-20",
+   "coverage_end": "2025-12-09",
+   "n_records": 10,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "HDL": {
+   "coverage_start": "2021-12-22",
+   "coverage_end": "2025-11-16",
+   "n_records": 10,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "NRN": {
+   "coverage_start": "2021-12-20",
+   "coverage_end": "2025-12-19",
+   "n_records": 11,
+   "fys": [
+    "2078-2079",
+    "2080-2081"
+   ]
+  },
+  "SJLIC": {
+   "coverage_start": "2021-12-10",
+   "coverage_end": "2026-01-14",
+   "n_records": 11,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "RRHP": {
+   "coverage_start": "2022-06-16",
+   "coverage_end": "2022-07-01",
+   "n_records": 1,
+   "fys": []
+  },
+  "SPDL": {
+   "coverage_start": "2022-12-23",
+   "coverage_end": "2026-01-12",
+   "n_records": 6,
+   "fys": [
+    "2079-2080"
+   ]
+  },
+  "MKHL": {
+   "coverage_start": "2023-09-04",
+   "coverage_end": "2025-12-11",
+   "n_records": 4,
+   "fys": []
+  },
+  "KRBL": {
+   "coverage_start": "2022-02-03",
+   "coverage_end": "2022-03-04",
+   "n_records": 1,
+   "fys": []
+  },
+  "BNL": {
+   "coverage_start": "2021-12-20",
+   "coverage_end": "2026-01-07",
+   "n_records": 10,
+   "fys": [
+    "2081-2082"
+   ]
+  },
+  "BOKL": {
+   "coverage_start": "2022-11-18",
+   "coverage_end": "2022-12-25",
+   "n_records": 1,
+   "fys": [
+    "2072-2073",
+    "2077-2078"
+   ]
+  },
+  "JSLBB": {
+   "coverage_start": "2021-12-06",
+   "coverage_end": "2026-03-15",
+   "n_records": 11,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "GFCL": {
+   "coverage_start": "2021-12-13",
+   "coverage_end": "2026-03-24",
+   "n_records": 12,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081"
+   ]
+  },
+  "HLBSL": {
+   "coverage_start": "2021-10-31",
+   "coverage_end": "2026-12-23",
+   "n_records": 8,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "SAPDBL": {
+   "coverage_start": "2023-12-23",
+   "coverage_end": "2026-06-28",
+   "n_records": 2,
+   "fys": []
+  },
+  "DHEL": {
+   "coverage_start": "2026-08-09",
+   "coverage_end": "2026-08-30",
+   "n_records": 1,
+   "fys": []
+  },
+  "GGBSL": {
+   "coverage_start": "2020-11-08",
+   "coverage_end": "2021-12-25",
+   "n_records": 2,
+   "fys": []
+  },
+  "CREST": {
+   "coverage_start": "2025-05-15",
+   "coverage_end": "2025-06-06",
+   "n_records": 1,
+   "fys": []
+  },
+  "GBIME": {
+   "coverage_start": "2021-11-29",
+   "coverage_end": "2082-11-12",
+   "n_records": 16,
+   "fys": [
+    "2077-2078",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "RSML": {
+   "coverage_start": "2026-09-14",
+   "coverage_end": "2026-10-08",
+   "n_records": 2,
+   "fys": [
+    "2082-2083"
+   ]
+  },
+  "KDL": {
+   "coverage_start": "2023-12-14",
+   "coverage_end": "2026-10-28",
+   "n_records": 11,
+   "fys": [
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "DOLTI": {
+   "coverage_start": "2023-12-29",
+   "coverage_end": "2026-01-14",
+   "n_records": 3,
+   "fys": []
+  },
+  "NUBL": {
+   "coverage_start": "2021-11-26",
+   "coverage_end": "2080-11-11",
+   "n_records": 8,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "CKHL": {
+   "coverage_start": "2024-06-09",
+   "coverage_end": "2026-01-07",
+   "n_records": 3,
+   "fys": []
+  },
+  "SRBL": {
+   "coverage_start": "2021-12-05",
+   "coverage_end": "2080-03-03",
+   "n_records": 3,
+   "fys": [
+    "2077-2078",
+    "2078-2079"
+   ]
+  },
+  "HDHPC": {
+   "coverage_start": "2022-07-31",
+   "coverage_end": "2080-12-29",
+   "n_records": 5,
+   "fys": []
+  },
+  "NABIL": {
+   "coverage_start": "2021-12-24",
+   "coverage_end": "2026-10-08",
+   "n_records": 12,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "BUNGAL": {
+   "coverage_start": "2025-12-22",
+   "coverage_end": "2026-01-13",
+   "n_records": 1,
+   "fys": []
+  },
+  "JHAPA": {
+   "coverage_start": "2025-12-09",
+   "coverage_end": "2026-01-02",
+   "n_records": 1,
+   "fys": []
+  },
+  "SNLI": {
+   "coverage_start": "2024-02-23",
+   "coverage_end": "2026-01-09",
+   "n_records": 6,
+   "fys": [
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "PCIL": {
+   "coverage_start": "2026-05-11",
+   "coverage_end": "2026-06-02",
+   "n_records": 1,
+   "fys": []
+  },
+  "ADLB": {
+   "coverage_start": "2023-02-01",
+   "coverage_end": "2023-02-01",
+   "n_records": 1,
+   "fys": [
+    "2078-2079"
+   ]
+  },
+  "MSHL": {
+   "coverage_start": "2024-12-20",
+   "coverage_end": "2026-09-21",
+   "n_records": 4,
+   "fys": [
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "TTL": {
+   "coverage_start": "2025-12-19",
+   "coverage_end": "2026-01-29",
+   "n_records": 2,
+   "fys": []
+  },
+  "NLIC": {
+   "coverage_start": "2022-02-06",
+   "coverage_end": "2026-01-03",
+   "n_records": 9,
+   "fys": [
+    "2076-2077",
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "AHPC": {
+   "coverage_start": "2021-09-27",
+   "coverage_end": "2026-10-13",
+   "n_records": 9,
+   "fys": [
+    "2078-2079",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "LICN": {
+   "coverage_start": "2021-12-24",
+   "coverage_end": "2026-01-14",
+   "n_records": 13,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "SONA": {
+   "coverage_start": "2024-01-17",
+   "coverage_end": "2026-12-09",
+   "n_records": 4,
+   "fys": []
+  },
+  "PURE": {
+   "coverage_start": "2025-08-15",
+   "coverage_end": "2026-10-12",
+   "n_records": 5,
+   "fys": []
+  },
+  "TSHL": {
+   "coverage_start": "2024-04-07",
+   "coverage_end": "2081-01-23",
+   "n_records": 2,
+   "fys": []
+  },
+  "ADBL": {
+   "coverage_start": "2021-12-17",
+   "coverage_end": "2025-12-15",
+   "n_records": 10,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "SRLI": {
+   "coverage_start": "2022-04-13",
+   "coverage_end": "2026-01-08",
+   "n_records": 11,
+   "fys": [
+    "2076-2077",
+    "2077-2078",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "ANLB": {
+   "coverage_start": "2023-12-10",
+   "coverage_end": "2081-09-29",
+   "n_records": 8,
+   "fys": [
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "SMFDB": {
+   "coverage_start": "2021-11-30",
+   "coverage_end": "2023-06-18",
+   "n_records": 5,
+   "fys": [
+    "2077-2078",
+    "2078-2079"
+   ]
+  },
+  "CBL": {
+   "coverage_start": "2021-12-21",
+   "coverage_end": "2022-12-22",
+   "n_records": 4,
+   "fys": [
+    "2077-2078",
+    "2078-2079"
+   ]
+  },
+  "EHPL": {
+   "coverage_start": "2022-12-25",
+   "coverage_end": "2026-10-15",
+   "n_records": 5,
+   "fys": []
+  },
+  "HBL": {
+   "coverage_start": "2021-12-26",
+   "coverage_end": "2026-01-14",
+   "n_records": 9,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "KPCL": {
+   "coverage_start": "2022-12-22",
+   "coverage_end": "2026-01-12",
+   "n_records": 10,
+   "fys": [
+    "2079-2080",
+    "2080-2081"
+   ]
+  },
+  "MDB": {
+   "coverage_start": "2021-12-09",
+   "coverage_end": "2026-12-19",
+   "n_records": 16,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "GHL": {
+   "coverage_start": "2021-12-09",
+   "coverage_end": "2024-01-14",
+   "n_records": 3,
+   "fys": []
+  },
+  "AKJCL": {
+   "coverage_start": "2022-06-01",
+   "coverage_end": "2026-06-15",
+   "n_records": 7,
+   "fys": []
+  },
+  "BHCL": {
+   "coverage_start": "2025-09-01",
+   "coverage_end": "2026-10-15",
+   "n_records": 3,
+   "fys": [
+    "2082-2083"
+   ]
+  },
+  "ULI": {
+   "coverage_start": "2022-12-28",
+   "coverage_end": "2023-02-09",
+   "n_records": 3,
+   "fys": [
+    "2077-2078"
+   ]
+  },
+  "CHCL": {
+   "coverage_start": "2021-12-13",
+   "coverage_end": "2026-01-14",
+   "n_records": 9,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "SIPD": {
+   "coverage_start": "2026-04-27",
+   "coverage_end": "2026-05-10",
+   "n_records": 2,
+   "fys": []
+  },
+  "VLUCL": {
+   "coverage_start": "2024-12-13",
+   "coverage_end": "2083-08-03",
+   "n_records": 5,
+   "fys": [
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "FOWAD": {
+   "coverage_start": "2021-12-08",
+   "coverage_end": "2026-03-08",
+   "n_records": 9,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "ILBS": {
+   "coverage_start": "2021-12-21",
+   "coverage_end": "2026-01-14",
+   "n_records": 10,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081"
+   ]
+  },
+  "SPHL": {
+   "coverage_start": "2022-12-16",
+   "coverage_end": "2026-01-09",
+   "n_records": 5,
+   "fys": []
+  },
+  "SGHC": {
+   "coverage_start": "2022-12-21",
+   "coverage_end": "2026-10-13",
+   "n_records": 5,
+   "fys": []
+  },
+  "STC": {
+   "coverage_start": "2021-10-19",
+   "coverage_end": "2080-12-23",
+   "n_records": 10,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081"
+   ]
+  },
+  "ACLBSL": {
+   "coverage_start": "2022-02-09",
+   "coverage_end": "2026-11-02",
+   "n_records": 12,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "NRIC": {
+   "coverage_start": "2021-12-14",
+   "coverage_end": "2080-03-15",
+   "n_records": 9,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080"
+   ]
+  },
+  "AKPL": {
+   "coverage_start": "2022-09-20",
+   "coverage_end": "2025-09-19",
+   "n_records": 4,
+   "fys": [
+    "2078-2079"
+   ]
+  },
+  "NICA": {
+   "coverage_start": "2022-03-11",
+   "coverage_end": "2026-06-01",
+   "n_records": 11,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "BARUN": {
+   "coverage_start": "2021-12-22",
+   "coverage_end": "2026-11-06",
+   "n_records": 9,
+   "fys": [
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "MCHL": {
+   "coverage_start": "2023-12-04",
+   "coverage_end": "2026-01-14",
+   "n_records": 3,
+   "fys": []
+  },
+  "NMFBS": {
+   "coverage_start": "2021-12-29",
+   "coverage_end": "2026-01-14",
+   "n_records": 11,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "JBBL": {
+   "coverage_start": "2021-01-13",
+   "coverage_end": "2026-04-10",
+   "n_records": 10,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081"
+   ]
+  },
+  "KKHC": {
+   "coverage_start": "2021-12-16",
+   "coverage_end": "2026-01-14",
+   "n_records": 4,
+   "fys": []
+  },
+  "NMB": {
+   "coverage_start": "2021-12-13",
+   "coverage_end": "2026-12-11",
+   "n_records": 12,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "SAGAR": {
+   "coverage_start": "2025-12-19",
+   "coverage_end": "2026-01-12",
+   "n_records": 3,
+   "fys": []
+  },
+  "RMDC": {
+   "coverage_start": "2021-12-01",
+   "coverage_end": "2022-12-06",
+   "n_records": 4,
+   "fys": [
+    "2077-2078",
+    "2078-2079"
+   ]
+  },
+  "RULB": {
+   "coverage_start": "2023-06-09",
+   "coverage_end": "2023-07-01",
+   "n_records": 1,
+   "fys": []
+  },
+  "GIC": {
+   "coverage_start": "2022-05-24",
+   "coverage_end": "2022-09-27",
+   "n_records": 2,
+   "fys": []
+  },
+  "SPIL": {
+   "coverage_start": "2022-01-13",
+   "coverage_end": "2026-01-13",
+   "n_records": 10,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "USLB": {
+   "coverage_start": "2021-12-20",
+   "coverage_end": "2026-04-11",
+   "n_records": 9,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "SGIC": {
+   "coverage_start": "2021-12-24",
+   "coverage_end": "2026-05-20",
+   "n_records": 10,
+   "fys": [
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "AHL": {
+   "coverage_start": "2023-05-24",
+   "coverage_end": "2024-12-17",
+   "n_records": 3,
+   "fys": []
+  },
+  "GVL": {
+   "coverage_start": "2023-06-22",
+   "coverage_end": "2026-01-14",
+   "n_records": 5,
+   "fys": []
+  },
+  "PHCL": {
+   "coverage_start": "2023-05-28",
+   "coverage_end": "2027-01-06",
+   "n_records": 5,
+   "fys": []
+  },
+  "PPL": {
+   "coverage_start": "2024-04-04",
+   "coverage_end": "2082-12-29",
+   "n_records": 3,
+   "fys": []
+  },
+  "NLO": {
+   "coverage_start": "2022-09-20",
+   "coverage_end": "2026-10-05",
+   "n_records": 9,
+   "fys": [
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "MPFL": {
+   "coverage_start": "2021-12-15",
+   "coverage_end": "2026-09-01",
+   "n_records": 9,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "SBL": {
+   "coverage_start": "2021-12-24",
+   "coverage_end": "2082-07-30",
+   "n_records": 12,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2082-2083"
+   ]
+  },
+  "KLBS": {
+   "coverage_start": "2023-04-09",
+   "coverage_end": "2080-01-01",
+   "n_records": 1,
+   "fys": []
+  },
+  "NCCB": {
+   "coverage_start": "2021-12-01",
+   "coverage_end": "2022-12-12",
+   "n_records": 3,
+   "fys": [
+    "2077-2078"
+   ]
+  },
+  "SHPC": {
+   "coverage_start": "2022-09-05",
+   "coverage_end": "2026-11-13",
+   "n_records": 6,
+   "fys": [
+    "2082-2083"
+   ]
+  },
+  "CCBL": {
+   "coverage_start": "2021-12-17",
+   "coverage_end": "2022-12-29",
+   "n_records": 4,
+   "fys": [
+    "2077-2078",
+    "2078-2079"
+   ]
+  },
+  "CGH": {
+   "coverage_start": "2021-12-22",
+   "coverage_end": "2026-01-20",
+   "n_records": 7,
+   "fys": []
+  },
+  "EBL": {
+   "coverage_start": "2022-11-06",
+   "coverage_end": "2026-08-27",
+   "n_records": 7,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "JFL": {
+   "coverage_start": "2022-01-28",
+   "coverage_end": "2026-01-03",
+   "n_records": 3,
+   "fys": []
+  },
+  "KBL": {
+   "coverage_start": "2021-10-25",
+   "coverage_end": "2026-10-15",
+   "n_records": 10,
+   "fys": [
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "UNHPL": {
+   "coverage_start": "2021-12-21",
+   "coverage_end": "2026-04-19",
+   "n_records": 9,
+   "fys": []
+  },
+  "MABEL": {
+   "coverage_start": "2026-06-10",
+   "coverage_end": "2083-03-26",
+   "n_records": 2,
+   "fys": []
+  },
+  "GLICL": {
+   "coverage_start": "2021-11-09",
+   "coverage_end": "2023-04-19",
+   "n_records": 4,
+   "fys": [
+    "2076-2077",
+    "2077-2078"
+   ]
+  },
+  "ALBSL": {
+   "coverage_start": "2021-10-29",
+   "coverage_end": "2025-12-19",
+   "n_records": 11,
+   "fys": [
+    "2078-2079",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "NABBC": {
+   "coverage_start": "2021-12-23",
+   "coverage_end": "2026-11-13",
+   "n_records": 6,
+   "fys": []
+  },
+  "SWASTIK": {
+   "coverage_start": "2026-08-19",
+   "coverage_end": "2026-09-12",
+   "n_records": 2,
+   "fys": []
+  },
+  "MBL": {
+   "coverage_start": "2022-12-01",
+   "coverage_end": "2026-10-14",
+   "n_records": 20,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "SADBL": {
+   "coverage_start": "2021-10-22",
+   "coverage_end": "2026-10-08",
+   "n_records": 11,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "MKJC": {
+   "coverage_start": "2021-12-26",
+   "coverage_end": "2026-01-12",
+   "n_records": 9,
+   "fys": [
+    "2079-2080"
+   ]
+  },
+  "SKBBL": {
+   "coverage_start": "2021-12-13",
+   "coverage_end": "2026-01-09",
+   "n_records": 9,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "CZBIL": {
+   "coverage_start": "2021-10-08",
+   "coverage_end": "2026-10-14",
+   "n_records": 15,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "WNLB": {
+   "coverage_start": "2022-03-28",
+   "coverage_end": "2023-06-26",
+   "n_records": 5,
+   "fys": [
+    "2077-2078"
+   ]
+  },
+  "UMRH": {
+   "coverage_start": "2022-05-04",
+   "coverage_end": "2081-12-11",
+   "n_records": 9,
+   "fys": [
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "GUFL": {
+   "coverage_start": "2021-04-19",
+   "coverage_end": "2026-01-13",
+   "n_records": 5,
+   "fys": []
+  },
+  "BHPL": {
+   "coverage_start": "2023-03-27",
+   "coverage_end": "2025-11-06",
+   "n_records": 3,
+   "fys": []
+  },
+  "GMLI": {
+   "coverage_start": "2025-02-27",
+   "coverage_end": "2082-01-05",
+   "n_records": 9,
+   "fys": []
+  },
+  "SMFBS": {
+   "coverage_start": "2021-12-01",
+   "coverage_end": "2026-11-30",
+   "n_records": 12,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "SHIVM": {
+   "coverage_start": "2021-10-25",
+   "coverage_end": "2025-12-11",
+   "n_records": 11,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "SANVI": {
+   "coverage_start": "2025-12-22",
+   "coverage_end": "2026-01-13",
+   "n_records": 1,
+   "fys": []
+  },
+  "MFIL": {
+   "coverage_start": "2021-12-10",
+   "coverage_end": "2026-11-06",
+   "n_records": 12,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "SMPDA": {
+   "coverage_start": "2021-10-20",
+   "coverage_end": "2026-11-19",
+   "n_records": 9,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2082-2083"
+   ]
+  },
+  "AIL": {
+   "coverage_start": "2022-01-28",
+   "coverage_end": "2023-01-14",
+   "n_records": 2,
+   "fys": []
+  },
+  "GLBSL": {
+   "coverage_start": "2021-10-25",
+   "coverage_end": "2080-09-18",
+   "n_records": 11,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "HIDCL": {
+   "coverage_start": "2021-12-06",
+   "coverage_end": "2080-01-03",
+   "n_records": 12,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "GMFBS": {
+   "coverage_start": "2023-01-27",
+   "coverage_end": "2081-09-29",
+   "n_records": 9,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "BNHC": {
+   "coverage_start": "2023-01-25",
+   "coverage_end": "2026-11-06",
+   "n_records": 7,
+   "fys": []
+  },
+  "ICFC": {
+   "coverage_start": "2021-12-09",
+   "coverage_end": "2026-09-29",
+   "n_records": 11,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "SANIMA": {
+   "coverage_start": "2021-10-24",
+   "coverage_end": "2081-08-04",
+   "n_records": 10,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "USHL": {
+   "coverage_start": "2023-12-10",
+   "coverage_end": "2082-06-09",
+   "n_records": 6,
+   "fys": []
+  },
+  "MNBBL": {
+   "coverage_start": "2022-12-18",
+   "coverage_end": "2026-11-27",
+   "n_records": 5,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "SYPNL": {
+   "coverage_start": "2025-12-23",
+   "coverage_end": "2026-01-14",
+   "n_records": 1,
+   "fys": []
+  },
+  "RNLI": {
+   "coverage_start": "2024-01-09",
+   "coverage_end": "2026-01-13",
+   "n_records": 6,
+   "fys": [
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "MLBBL": {
+   "coverage_start": "2021-12-13",
+   "coverage_end": "2026-11-27",
+   "n_records": 9,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "SIL": {
+   "coverage_start": "2022-02-03",
+   "coverage_end": "2023-01-13",
+   "n_records": 5,
+   "fys": [
+    "2077-2078",
+    "2078-2079"
+   ]
+  },
+  "SMJC": {
+   "coverage_start": "2023-12-19",
+   "coverage_end": "2025-12-12",
+   "n_records": 4,
+   "fys": [
+    "2080-2081"
+   ]
+  },
+  "SLBBL": {
+   "coverage_start": "2021-10-29",
+   "coverage_end": "2026-05-15",
+   "n_records": 10,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "RAWA": {
+   "coverage_start": "2023-12-12",
+   "coverage_end": "2025-10-29",
+   "n_records": 3,
+   "fys": []
+  },
+  "RHPL": {
+   "coverage_start": "2021-12-16",
+   "coverage_end": "2026-01-14",
+   "n_records": 5,
+   "fys": []
+  },
+  "LBBL": {
+   "coverage_start": "2021-12-03",
+   "coverage_end": "2079-09-26",
+   "n_records": 9,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "SIFC": {
+   "coverage_start": "2021-12-01",
+   "coverage_end": "2026-01-14",
+   "n_records": 10,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081"
+   ]
+  },
+  "CBBL": {
+   "coverage_start": "2021-12-13",
+   "coverage_end": "2026-12-21",
+   "n_records": 11,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "UAIL": {
+   "coverage_start": "2021-08-04",
+   "coverage_end": "2026-07-15",
+   "n_records": 10,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2080-2081"
+   ]
+  },
+  "JBLB": {
+   "coverage_start": "2022-02-20",
+   "coverage_end": "2026-01-13",
+   "n_records": 14,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "PRVU": {
+   "coverage_start": "2021-12-10",
+   "coverage_end": "2082-09-30",
+   "n_records": 8,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "VLBS": {
+   "coverage_start": "2021-12-17",
+   "coverage_end": "2026-07-10",
+   "n_records": 8,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "ULBSL": {
+   "coverage_start": "2023-01-29",
+   "coverage_end": "2080-09-28",
+   "n_records": 11,
+   "fys": [
+    "2078-2079"
+   ]
+  },
+  "EDBL": {
+   "coverage_start": "2021-09-17",
+   "coverage_end": "2026-09-09",
+   "n_records": 10,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "HEI": {
+   "coverage_start": "2022-01-06",
+   "coverage_end": "2081-11-27",
+   "n_records": 11,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "ILI": {
+   "coverage_start": "2024-05-01",
+   "coverage_end": "2082-09-24",
+   "n_records": 8,
+   "fys": [
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "PCBL": {
+   "coverage_start": "2021-11-21",
+   "coverage_end": "2079-09-28",
+   "n_records": 10,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "EIC": {
+   "coverage_start": "2022-02-23",
+   "coverage_end": "2022-06-16",
+   "n_records": 3,
+   "fys": [
+    "2077-2078"
+   ]
+  },
+  "DORDI": {
+   "coverage_start": "2023-12-24",
+   "coverage_end": "2026-01-05",
+   "n_records": 3,
+   "fys": []
+  },
+  "PICL": {
+   "coverage_start": "2022-03-31",
+   "coverage_end": "2023-04-05",
+   "n_records": 5,
+   "fys": [
+    "2078-2079"
+   ]
+  },
+  "SIKLES": {
+   "coverage_start": "2023-03-14",
+   "coverage_end": "2083-08-27",
+   "n_records": 6,
+   "fys": [
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "BPW": {
+   "coverage_start": "2023-06-19",
+   "coverage_end": "2024-01-14",
+   "n_records": 3,
+   "fys": []
+  },
+  "NICL": {
+   "coverage_start": "2022-03-22",
+   "coverage_end": "2080-09-13",
+   "n_records": 12,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "GBBL": {
+   "coverage_start": "2022-01-06",
+   "coverage_end": "2026-09-03",
+   "n_records": 10,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "LSL": {
+   "coverage_start": "2021-12-01",
+   "coverage_end": "2026-12-11",
+   "n_records": 9,
+   "fys": [
+    "2077-2078",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "NHPC": {
+   "coverage_start": "2000-01-01",
+   "coverage_end": "2081-08-28",
+   "n_records": 7,
+   "fys": []
+  },
+  "NIMB": {
+   "coverage_start": "2021-11-22",
+   "coverage_end": "2026-01-14",
+   "n_records": 10,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "RADHI": {
+   "coverage_start": "2022-07-25",
+   "coverage_end": "2026-01-06",
+   "n_records": 7,
+   "fys": [
+    "2080-2081"
+   ]
+  },
+  "CFCL": {
+   "coverage_start": "2021-12-16",
+   "coverage_end": "2082-09-30",
+   "n_records": 11,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "LGIL": {
+   "coverage_start": "2022-02-10",
+   "coverage_end": "2023-02-23",
+   "n_records": 5,
+   "fys": [
+    "2077-2078",
+    "2078-2079"
+   ]
+  },
+  "SMHL": {
+   "coverage_start": "2023-12-24",
+   "coverage_end": "2026-09-17",
+   "n_records": 6,
+   "fys": [
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "SKHEL": {
+   "coverage_start": "2026-09-18",
+   "coverage_end": "2026-10-09",
+   "n_records": 1,
+   "fys": []
+  },
+  "MEHL": {
+   "coverage_start": "2023-12-22",
+   "coverage_end": "2080-09-16",
+   "n_records": 5,
+   "fys": []
+  },
+  "RBCL": {
+   "coverage_start": "2023-05-07",
+   "coverage_end": "2083-06-02",
+   "n_records": 5,
+   "fys": []
+  },
+  "UHEWA": {
+   "coverage_start": "2022-12-11",
+   "coverage_end": "2026-01-14",
+   "n_records": 7,
+   "fys": [
+    "2081-2082"
+   ]
+  },
+  "RURU": {
+   "coverage_start": "2023-12-17",
+   "coverage_end": "2027-01-06",
+   "n_records": 7,
+   "fys": [
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "DHPL": {
+   "coverage_start": "2022-12-29",
+   "coverage_end": "2082-03-09",
+   "n_records": 4,
+   "fys": []
+  },
+  "IHL": {
+   "coverage_start": "2023-12-15",
+   "coverage_end": "2025-12-31",
+   "n_records": 4,
+   "fys": []
+  },
+  "SICL": {
+   "coverage_start": "2022-06-01",
+   "coverage_end": "2026-01-13",
+   "n_records": 10,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "NICLBSL": {
+   "coverage_start": "2021-10-21",
+   "coverage_end": "2026-06-13",
+   "n_records": 10,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "SAPIL": {
+   "coverage_start": "2026-09-14",
+   "coverage_end": "2026-11-15",
+   "n_records": 4,
+   "fys": [
+    "2082-2083"
+   ]
+  },
+  "CHL": {
+   "coverage_start": "2021-12-24",
+   "coverage_end": "2024-12-20",
+   "n_records": 3,
+   "fys": []
+  },
+  "NWCL": {
+   "coverage_start": "2023-12-22",
+   "coverage_end": "2026-02-13",
+   "n_records": 5,
+   "fys": []
+  },
+  "SAMAJ": {
+   "coverage_start": "2021-12-23",
+   "coverage_end": "2081-03-30",
+   "n_records": 5,
+   "fys": []
+  },
+  "MATRI": {
+   "coverage_start": "2022-01-17",
+   "coverage_end": "2026-07-16",
+   "n_records": 12,
+   "fys": [
+    "2077-2078",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "PRIN": {
+   "coverage_start": "2022-01-14",
+   "coverage_end": "2026-05-21",
+   "n_records": 12,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "NLICL": {
+   "coverage_start": "2022-01-27",
+   "coverage_end": "2026-01-14",
+   "n_records": 13,
+   "fys": [
+    "2076-2077",
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "KSBBL": {
+   "coverage_start": "2023-04-02",
+   "coverage_end": "2026-09-16",
+   "n_records": 9,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "SARBTM": {
+   "coverage_start": "2024-04-02",
+   "coverage_end": "2081-09-26",
+   "n_records": 8,
+   "fys": [
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "BBC": {
+   "coverage_start": "2025-02-11",
+   "coverage_end": "2081-11-28",
+   "n_records": 2,
+   "fys": []
+  },
+  "AKBSL": {
+   "coverage_start": "2021-12-13",
+   "coverage_end": "2023-01-27",
+   "n_records": 5,
+   "fys": [
+    "2077-2078",
+    "2078-2079"
+   ]
+  },
+  "MHCL": {
+   "coverage_start": "2024-09-04",
+   "coverage_end": "2026-10-16",
+   "n_records": 4,
+   "fys": []
+  },
+  "MERO": {
+   "coverage_start": "2021-11-25",
+   "coverage_end": "2026-01-14",
+   "n_records": 9,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "OHL": {
+   "coverage_start": "2021-09-20",
+   "coverage_end": "2026-10-15",
+   "n_records": 8,
+   "fys": [
+    "2079-2080",
+    "2080-2081"
+   ]
+  },
+  "HATHY": {
+   "coverage_start": "2023-12-18",
+   "coverage_end": "2025-09-10",
+   "n_records": 6,
+   "fys": [
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "NLG": {
+   "coverage_start": "2022-01-28",
+   "coverage_end": "2026-01-14",
+   "n_records": 10,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "BHDC": {
+   "coverage_start": "2022-12-15",
+   "coverage_end": "2081-08-06",
+   "n_records": 7,
+   "fys": [
+    "2079-2080",
+    "2080-2081"
+   ]
+  },
+  "CYCL": {
+   "coverage_start": "2022-09-08",
+   "coverage_end": "2083-04-30",
+   "n_records": 10,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "PMLI": {
+   "coverage_start": "2022-02-24",
+   "coverage_end": "2026-01-13",
+   "n_records": 13,
+   "fys": [
+    "2077-2078",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "SPL": {
+   "coverage_start": "2025-06-12",
+   "coverage_end": "2025-12-12",
+   "n_records": 2,
+   "fys": []
+  },
+  "IGI": {
+   "coverage_start": "2022-02-17",
+   "coverage_end": "2026-01-08",
+   "n_records": 12,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "DLBS": {
+   "coverage_start": "2023-04-06",
+   "coverage_end": "2026-05-06",
+   "n_records": 11,
+   "fys": [
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "CLI": {
+   "coverage_start": "2024-01-01",
+   "coverage_end": "2026-01-02",
+   "n_records": 7,
+   "fys": [
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "MBJC": {
+   "coverage_start": "2023-06-12",
+   "coverage_end": "2026-01-11",
+   "n_records": 5,
+   "fys": []
+  },
+  "NIFRA": {
+   "coverage_start": "2021-11-25",
+   "coverage_end": "2026-10-09",
+   "n_records": 11,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "JALPA": {
+   "coverage_start": "2022-05-17",
+   "coverage_end": "2024-03-22",
+   "n_records": 6,
+   "fys": [
+    "2078-2079",
+    "2079-2080"
+   ]
+  },
+  "PPCL": {
+   "coverage_start": "2021-12-22",
+   "coverage_end": "2025-02-24",
+   "n_records": 5,
+   "fys": [
+    "2078-2079"
+   ]
+  },
+  "YMHL": {
+   "coverage_start": "2026-11-23",
+   "coverage_end": "2026-12-14",
+   "n_records": 1,
+   "fys": []
+  },
+  "HPPL": {
+   "coverage_start": "2021-12-23",
+   "coverage_end": "2026-07-16",
+   "n_records": 6,
+   "fys": []
+  },
+  "NYADI": {
+   "coverage_start": "2023-02-05",
+   "coverage_end": "2083-09-30",
+   "n_records": 6,
+   "fys": []
+  },
+  "BPCL": {
+   "coverage_start": "2021-12-15",
+   "coverage_end": "2025-12-18",
+   "n_records": 8,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "NBB": {
+   "coverage_start": "2021-11-01",
+   "coverage_end": "2022-05-21",
+   "n_records": 2,
+   "fys": [
+    "2077-2078"
+   ]
+  },
+  "HURJA": {
+   "coverage_start": "2024-12-18",
+   "coverage_end": "2082-08-23",
+   "n_records": 2,
+   "fys": []
+  },
+  "SHLB": {
+   "coverage_start": "2023-06-11",
+   "coverage_end": "2026-11-28",
+   "n_records": 7,
+   "fys": []
+  },
+  "UNL": {
+   "coverage_start": "2022-11-14",
+   "coverage_end": "2026-12-09",
+   "n_records": 7,
+   "fys": [
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "MKHC": {
+   "coverage_start": "2025-05-15",
+   "coverage_end": "2026-01-12",
+   "n_records": 2,
+   "fys": []
+  },
+  "AVYAN": {
+   "coverage_start": "2023-03-21",
+   "coverage_end": "2082-03-30",
+   "n_records": 8,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "SWMF": {
+   "coverage_start": "2021-12-08",
+   "coverage_end": "2026-01-14",
+   "n_records": 12,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "SJCL": {
+   "coverage_start": "2021-12-05",
+   "coverage_end": "2026-01-23",
+   "n_records": 5,
+   "fys": []
+  },
+  "NFS": {
+   "coverage_start": "2022-03-24",
+   "coverage_end": "2082-09-29",
+   "n_records": 10,
+   "fys": [
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "NRM": {
+   "coverage_start": "2023-09-29",
+   "coverage_end": "2026-01-14",
+   "n_records": 4,
+   "fys": []
+  },
+  "PFL": {
+   "coverage_start": "2021-12-17",
+   "coverage_end": "2026-01-28",
+   "n_records": 11,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2081-2082"
+   ]
+  },
+  "KMCDB": {
+   "coverage_start": "2021-12-24",
+   "coverage_end": "2082-09-30",
+   "n_records": 11,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "NMLBBL": {
+   "coverage_start": "2022-12-22",
+   "coverage_end": "2026-07-16",
+   "n_records": 13,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2080-2081"
+   ]
+  },
+  "TAMOR": {
+   "coverage_start": "2023-12-18",
+   "coverage_end": "2026-10-16",
+   "n_records": 6,
+   "fys": [
+    "2082-2083"
+   ]
+  },
+  "BEDC": {
+   "coverage_start": "2024-01-01",
+   "coverage_end": "2026-01-14",
+   "n_records": 3,
+   "fys": []
+  },
+  "PROFL": {
+   "coverage_start": "2021-12-17",
+   "coverage_end": "2026-01-14",
+   "n_records": 7,
+   "fys": [
+    "2077-2078",
+    "2079-2080",
+    "2080-2081"
+   ]
+  },
+  "KBSH": {
+   "coverage_start": "2023-12-27",
+   "coverage_end": "2080-09-27",
+   "n_records": 6,
+   "fys": [
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "MKCL": {
+   "coverage_start": "2023-12-19",
+   "coverage_end": "2082-07-21",
+   "n_records": 6,
+   "fys": [
+    "2081-2082"
+   ]
+  },
+  "SALICO": {
+   "coverage_start": "2022-02-25",
+   "coverage_end": "2026-01-13",
+   "n_records": 13,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "NIL": {
+   "coverage_start": "2022-01-17",
+   "coverage_end": "2026-02-23",
+   "n_records": 10,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "BJHL": {
+   "coverage_start": "2026-05-17",
+   "coverage_end": "2083-06-22",
+   "n_records": 3,
+   "fys": []
+  },
+  "JLI": {
+   "coverage_start": "2022-01-27",
+   "coverage_end": "2022-02-18",
+   "n_records": 1,
+   "fys": [
+    "2076-2077"
+   ]
+  },
+  "PMHPL": {
+   "coverage_start": "2021-12-12",
+   "coverage_end": "2026-01-07",
+   "n_records": 3,
+   "fys": []
+  },
+  "NTC": {
+   "coverage_start": "2022-03-15",
+   "coverage_end": "2026-01-14",
+   "n_records": 9,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "UNLB": {
+   "coverage_start": "2023-02-17",
+   "coverage_end": "2026-11-17",
+   "n_records": 6,
+   "fys": [
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "RLFL": {
+   "coverage_start": "2021-12-20",
+   "coverage_end": "2026-01-14",
+   "n_records": 10,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "ECL": {
+   "coverage_start": "2026-11-19",
+   "coverage_end": "2026-12-28",
+   "n_records": 2,
+   "fys": [
+    "2082-2083"
+   ]
+  },
+  "SAHAS": {
+   "coverage_start": "2024-09-18",
+   "coverage_end": "2025-12-10",
+   "n_records": 4,
+   "fys": [
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "RHGCL": {
+   "coverage_start": "2023-12-23",
+   "coverage_end": "2026-01-13",
+   "n_records": 3,
+   "fys": []
+  },
+  "GBLBS": {
+   "coverage_start": "2022-02-20",
+   "coverage_end": "2026-07-15",
+   "n_records": 8,
+   "fys": []
+  },
+  "LLBS": {
+   "coverage_start": "2021-11-16",
+   "coverage_end": "2026-11-19",
+   "n_records": 10,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "MLBSL": {
+   "coverage_start": "2021-12-02",
+   "coverage_end": "2079-11-21",
+   "n_records": 7,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081"
+   ]
+  },
+  "SMATA": {
+   "coverage_start": "2021-11-28",
+   "coverage_end": "2026-01-14",
+   "n_records": 7,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "MEL": {
+   "coverage_start": "2023-12-22",
+   "coverage_end": "2026-12-11",
+   "n_records": 6,
+   "fys": []
+  },
+  "UPPER": {
+   "coverage_start": "2022-07-24",
+   "coverage_end": "2082-12-29",
+   "n_records": 7,
+   "fys": []
+  },
+  "MHNL": {
+   "coverage_start": "2021-12-30",
+   "coverage_end": "2079-09-27",
+   "n_records": 6,
+   "fys": []
+  },
+  "FMDBL": {
+   "coverage_start": "2021-11-21",
+   "coverage_end": "2026-12-14",
+   "n_records": 11,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "CIT": {
+   "coverage_start": "2022-06-26",
+   "coverage_end": "2079-05-06",
+   "n_records": 12,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "MMKJL": {
+   "coverage_start": "2023-12-22",
+   "coverage_end": "2026-12-07",
+   "n_records": 4,
+   "fys": []
+  },
+  "SMB": {
+   "coverage_start": "2021-12-02",
+   "coverage_end": "2080-09-27",
+   "n_records": 12,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "SINDU": {
+   "coverage_start": "2022-07-03",
+   "coverage_end": "2083-02-27",
+   "n_records": 9,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2081-2082"
+   ]
+  },
+  "SAIL": {
+   "coverage_start": "2025-12-16",
+   "coverage_end": "2082-09-24",
+   "n_records": 2,
+   "fys": []
+  },
+  "MSLB": {
+   "coverage_start": "2021-12-06",
+   "coverage_end": "2026-11-22",
+   "n_records": 12,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "HRL": {
+   "coverage_start": "2024-02-08",
+   "coverage_end": "2025-06-08",
+   "n_records": 3,
+   "fys": [
+    "2079-2080",
+    "2080-2081"
+   ]
+  },
+  "MEN": {
+   "coverage_start": "2021-12-15",
+   "coverage_end": "2079-09-08",
+   "n_records": 10,
+   "fys": [
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "CITY": {
+   "coverage_start": "2023-12-14",
+   "coverage_end": "2082-09-16",
+   "n_records": 4,
+   "fys": []
+  },
+  "SABBL": {
+   "coverage_start": "2026-06-05",
+   "coverage_end": "2026-06-29",
+   "n_records": 1,
+   "fys": []
+  },
+  "TPC": {
+   "coverage_start": "2021-12-13",
+   "coverage_end": "2027-01-02",
+   "n_records": 6,
+   "fys": []
+  },
+  "UPCL": {
+   "coverage_start": "2023-12-24",
+   "coverage_end": "2025-10-09",
+   "n_records": 3,
+   "fys": [
+    "2081-2082"
+   ]
+  },
+  "MLBS": {
+   "coverage_start": "2021-12-23",
+   "coverage_end": "2026-08-30",
+   "n_records": 8,
+   "fys": []
+  },
+  "HLI": {
+   "coverage_start": "2022-10-20",
+   "coverage_end": "2082-10-28",
+   "n_records": 10,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "CORBL": {
+   "coverage_start": "2023-02-14",
+   "coverage_end": "2026-02-22",
+   "n_records": 9,
+   "fys": [
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "MANDU": {
+   "coverage_start": "2023-11-02",
+   "coverage_end": "2026-09-09",
+   "n_records": 9,
+   "fys": [
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "UMHL": {
+   "coverage_start": "2022-02-14",
+   "coverage_end": "2083-01-27",
+   "n_records": 8,
+   "fys": [
+    "2081-2082"
+   ]
+  },
+  "NBL": {
+   "coverage_start": "2022-12-16",
+   "coverage_end": "2079-09-29",
+   "n_records": 8,
+   "fys": [
+    "2077-2078",
+    "2078-2079",
+    "2079-2080",
+    "2080-2081",
+    "2081-2082"
+   ]
+  },
+  "SHL": {
+   "coverage_start": "2021-11-22",
+   "coverage_end": "2027-01-05",
+   "n_records": 10,
+   "fys": [
+    "2079-2080",
+    "2080-2081",
+    "2081-2082",
+    "2082-2083"
+   ]
+  },
+  "USHEC": {
+   "coverage_start": "2022-12-21",
+   "coverage_end": "2026-01-12",
+   "n_records": 3,
+   "fys": []
+  },
+  "MHL": {
+   "coverage_start": "2022-12-16",
+   "coverage_end": "2026-01-13",
+   "n_records": 8,
+   "fys": [
+    "2078-2079",
+    "2079-2080",
+    "2080-2081"
+   ]
+  }
+ },
+ "admitted_records": 0
+}

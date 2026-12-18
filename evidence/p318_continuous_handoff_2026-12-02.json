@@ -1,0 +1,72 @@
+{
+ "artifact": "p318_continuous_ingestion_handoff",
+ "created": "2026-12-02",
+ "from": "agent1/historical-ohlcv-acquisition-2017-onward @ 673045ad",
+ "to": [
+  "agent7 (chronology/reconstruction)",
+  "agent8 (release engine)"
+ ],
+ "cc": [
+  "agent3 lifecycle",
+  "agent4 CA basis",
+  "agent5 txn integrity",
+  "agent6 feeds",
+  "agent9 scheduler"
+ ],
+ "scope": "Transfer of all P318 quarantine-resolution evidence and dependency register to continuous-ingestion consumers. Original candidate restrictions retained; nothing here is admitted.",
+ "june26_2026": {
+  "session": "2026-06-26",
+  "official_observations": 359,
+  "sharesansar_observations": 274,
+  "adjudication": {
+   "TAPE_CONFIRMS_PUBLISHED": 267,
+   "TAPE_PARTIAL_MATCH_HLV": 74,
+   "TAPE_REFUTES_PUBLISHED": 18
+  },
+  "contiguous_tail_95_symbols": 189,
+  "artifact": "evidence/p318_june26_adjudication_2026-12-02.json",
+  "restriction": "TAPE_PARTIAL_MATCH_HLV rows HOLD pending Agent-7 chronology/close-semantics acceptance; TAPE_REFUTES rows are correction candidates only"
+ },
+ "quarantine_root_causes": {
+  "repeats_quarantine_match": "identical adjacent bars flagged CANDIDATE_REQUIRES_TRADE_EVIDENCE \u2014 evidence review trigger, NOT proof of staleness",
+  "repeat_classification_38205": {
+   "GENUINE_REPEAT_OBSERVATION": 18849,
+   "IDENTITY_OR_LIFECYCLE_BLOCK": 13428,
+   "STALE_VENDOR_CARRY": 5853,
+   "INVALID_PRICE_OR_EVIDENCE": 75
+  },
+  "producer_defect_fixed": "P318 showed all published OHLCV archives share ONE upstream lineage; only floorsheet tape is independent \u2014 continuous ingest encodes this in LINEAGE map and reconcile_day"
+ },
+ "sypnl_conflict": {
+  "date": "2026-01-14",
+  "proposal": "PROPOSE_CLOSE_1385_HOLD_P315_1383",
+  "status": "pending independent review"
+ },
+ "field_certification": {
+  "certified": 207,
+  "rejected_ca_basis_unresolved": 8141,
+  "rule": "open/close can never reach independent consensus via published sources alone"
+ },
+ "unresolved_dependency_register": [
+  "Agent-3: lifecycle effective dates for NICL/NABIL + 42,483 suspension-suspect pairs; 5,813 identity-resolved/lifecycle-unknown",
+  "Agent-4: CA basis validation blocking 8,141 field corrections",
+  "Agent-5: floorsheet dedup/rounding restrictions on G_FS votes",
+  "Agent-7: chronology + close semantics (tape order never votes O/C); H26-H33 producer-side comparison defects",
+  "Agent-8: authenticated release-gate approval for all candidates",
+  "w200: 411 no-evidence pairs \u2014 312 NO_TRADES_IN_TAPE (needs non-trading confirmation), 99 NO_TAPE_FILE"
+ ],
+ "continuous_ingest_contract": {
+  "tool": "tools/continuous_ingest.py",
+  "staging": "data/staging/continuous_ingest/ (NEPSE_STAGING_ROOT override)",
+  "outputs": [
+   "raw/{source}/{date}.json sha256-manifested",
+   "candidates/{date}.json review-only",
+   "checkpoint.json",
+   "freshness.json",
+   "report_{date}.json"
+  ],
+  "scheduler_hook": "python3 tools/continuous_ingest.py run --incremental --max-days 10",
+  "admission": "admitted_records=0 always; Agent-8 release gate required"
+ },
+ "admitted_records": 0
+}

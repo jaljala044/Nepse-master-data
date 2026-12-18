@@ -1,0 +1,18 @@
+{
+ "artifact": "agent10_nsfilter2_integrity_2026-12-03",
+ "dir": "evidence_nsfilter2",
+ "file_sha256": {
+  "admission_candidates_chukul_history_2026-11-29.csv": "b2fb7d4f7ce91d6716b4f70c46bb49664c58ec5cef6fe1ea2ecf9fb1b4d5efb7",
+  "admission_candidates_exception_ledger_2026-11-29.csv": "9d8bee006030e16e4b5e5e2494a3d7c985a8bb77932359b839c2b0183933cce5",
+  "admission_candidates_nepse_official_2026-11-29.csv": "fa114c77419da7fa4fc251d6c3c956d1acfb115e38fffb5281f90dab2c288b66",
+  "admission_candidates_sharesansar_history_2026-11-29.csv": "d8d4e6669c765b3eb2763d93355f86223c8cf414c8a9bc7bf61c77d6d8470ebd",
+  "admission_source_chukul_2026-11-29.csv": "9b65f7c254e4e625a897b81750416bcfe9ee302aa1686db0f33f180d7e770bf2",
+  "admission_source_exception_ledger_2026-11-29.csv": "66a11a91e8656eecc3b75e1269ec0da339ad3f9d5a9cf90111fa4f1843367019",
+  "admission_source_nepse_official_2026-11-29.csv": "956fe5474f4ee4658988e66ee35b30aaafc788d620bed57f050f8057b8ab1a12",
+  "admission_source_sharesansar_2026-11-29.csv": "1ad583a843309f72fa31d8de76a24c8d7c144c170c4792270e8ff34da909c9e4"
+ },
+ "manifest_feeds_verified": "lifecycle/sessions/exceptions/repeats OK vs manifest",
+ "note": "byte-integrity re-verified 2026-12-03; rebuild determinism established vs nsfilter1 in agent10_nsfilter2_regeneration_2026-12-02",
+ "admitted_records": 0,
+ "research_only": true
+}

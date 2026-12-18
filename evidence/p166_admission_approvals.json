@@ -1,0 +1,1216 @@
+{
+ "admitted_records": 0,
+ "approval_dir": "evidence/identity_record_approvals",
+ "approval_templates": [
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "2c74edd7945ab01bfb4b67f13b23187b23e40c3fd40f6f86d52f568b0eb150ff",
+     "proposed_value_sha256": "9d1abc33eef48710ee1d69cd6df452a6e36e04f909e50137324194081c6253d1",
+     "rationale": "",
+     "record_key": {
+      "field": "listing_on_nepse",
+      "security_id": "385",
+      "symbol": "ALICL"
+     },
+     "request_id": "p165-8c205a6a2e4d5ce7",
+     "request_sha256": "fbd12cdd19997a1cdb6e82c562b34286ea4e263e5f92b8fabc083b4b2c5201cc",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "2c74edd7945ab01bfb4b67f13b23187b23e40c3fd40f6f86d52f568b0eb150ff",
+     "proposed_value_sha256": "67620e51b7f020d24799138ce4625c348353bf88ee1737d9ff3feb38413781ac",
+     "rationale": "",
+     "record_key": {
+      "field": "share_trading_commencement",
+      "security_id": "385",
+      "symbol": "ALICL"
+     },
+     "request_id": "p165-4f65e9482dc57b32",
+     "request_sha256": "e2f399ecf1ab4c5076d2132f849986594952bd8c653e8b44d81d83e41c78db6e",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "18b9d79dc64f91becc74259768b254e24e86d4e17479c9582df6d96feae0e9c5",
+     "proposed_value_sha256": "eb74cdfd946842ed599a641177759141a9784a2897a218aed0dc6bfe34624bf3",
+     "rationale": "",
+     "record_key": {
+      "field": "successor_share_listing",
+      "security_id": "134",
+      "symbol": "HBL"
+     },
+     "request_id": "p165-977a2e617a984c74",
+     "request_sha256": "5d5a20a8e3da6e8f693e16ff66561dcffd209b643c0be08ea6dfb1b5532bb2be",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "c954d4c50f1222c8ccd66cf48091642116689994a775f377fdb5e2ef10d06032",
+     "proposed_value_sha256": "89cd2655b04b951a8591f7e1730a0ebde8b911c187ed1af33fd24513bab97cf8",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "195",
+      "symbol": "BNL"
+     },
+     "request_id": "p165-9c9248e91397f57c",
+     "request_sha256": "fd1f1fafaabf5036108e516e97517a2c21fe8eb2f25d8448291c5929a553c01e",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "ed5bd1600c7b13230fcafa0cfc7e6b0d0a65de23003f66ad933c7c6c1a5d5a9f",
+     "proposed_value_sha256": "dd16f166706cf0ce2d04e3db8e983183e942f6db51be5427c3a0999f3c4ccf22",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "164",
+      "symbol": "CBBL"
+     },
+     "request_id": "p165-6a176e7c77f4f3fb",
+     "request_sha256": "a6c1b29a21543321583e87c58b610c143682d4bfa4add2721276940304eece65",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "a2ed1df6abfb66e6dd60b50c34abb0280fe2283f3ecdd81cb95084154b5c04ea",
+     "proposed_value_sha256": "6169e955124d9e05b7f4ff44ae2b226837a81a20420a105c0ab6f5b840ef5244",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "166",
+      "symbol": "DDBL"
+     },
+     "request_id": "p165-2bb92203ca4b7945",
+     "request_sha256": "73165a53c42e0ffefa64387ae8b8cfb0a8aa7e7ca51c14f486fa322d7c8a357a",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "959bb22e4dbff56c74bedcb37f25297c68b04bc962453d6c76d909785e1ac676",
+     "proposed_value_sha256": "4ad01c9ce9b5efa85698303d2d98cb85fb7a8adb75bb4a66d29167ba149ddc99",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "137",
+      "symbol": "EBL"
+     },
+     "request_id": "p165-b1a44a12124a2522",
+     "request_sha256": "e0dc08802fa7f27d9ed2b438c4e5f8c4a4514c8d0c277b91df1526edba891b0d",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "85e8d6c033a3274cbca9126723ddda19e62fec22e9c80a6d2962f5417029ab22",
+     "proposed_value_sha256": "62a1bb651aff20e3486482c7e67f525d84855bec6329d52853ca23d379fc8b0e",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "274",
+      "symbol": "EDBL"
+     },
+     "request_id": "p165-13fae99122dce52f",
+     "request_sha256": "8fa0ce10cfd8142d59bb664d1db33b6a519c371893857ece8eac77f915f60577",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "d9d9cbc7f9e9508e33494687f8d2fdc4316f3ccbf6a7279ebad698eea9a02126",
+     "proposed_value_sha256": "98c70c7d3de858a79bf81d5b2773b632d1aca2c219e2d8e8ff0bf1eb6e595eaa",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "263",
+      "symbol": "GMFIL"
+     },
+     "request_id": "p165-1610f77e7b524aab",
+     "request_sha256": "d270b36be99d5928dc13b6a01809d1c707c80677a5d671bbde0f9c77466614bb",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "18b9d79dc64f91becc74259768b254e24e86d4e17479c9582df6d96feae0e9c5",
+     "proposed_value_sha256": "bc8edc7c5716c27c4d00bc776fa4f35cb07373fb0e224adade3b11cad4259137",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "134",
+      "symbol": "HBL"
+     },
+     "request_id": "p165-70e7aaf603fc7d63",
+     "request_sha256": "7de3f1bbf9a1ae786c4177b8e2ae1fe9c87df014dcb92210793cf0cd2271282a",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "7dd76c36d779c8103792af853ba60a852384416f9858e1bd14aa5e2a1b35435e",
+     "proposed_value_sha256": "c9ad1cab51d2dcae64461d32c8ac4fb3250fbcb85cdb22865ad6d734fc332afe",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "273",
+      "symbol": "ICFC"
+     },
+     "request_id": "p165-67cd90f6677e08a9",
+     "request_sha256": "dcb41e584068956bab5dff83a8167406506f12c5dd755de0683103454255debe",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "dabd7e9a8208c5b42dd7af97559299c59e61d42a069c1affec7c16bfcebb8fc2",
+     "proposed_value_sha256": "c27226cc98f1fe31fa8a93abaa4004a827f4ff1e82b81757d78750a6905b7b63",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "186",
+      "symbol": "IGI"
+     },
+     "request_id": "p165-4233ef57a548e25d",
+     "request_sha256": "0d715f7cbb826c3dd273bb36bf77aafdfa351d362731d4d62476e556f8064dbd",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "782ef06a65997f51d4651b6a647a1423e85f47cda49cd27fd0cbc6d185cc2da5",
+     "proposed_value_sha256": "6849fa3543c90011aba56b21fbe4c62926536a4c97ba2d25613b1fe54f86ae34",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "188",
+      "symbol": "LICN"
+     },
+     "request_id": "p165-037f64c2749ef7f0",
+     "request_sha256": "3a82d3933803c7fb173688504cb09c0212a0fad58f20144bc4e30de6760697ce",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "5c21bbced197da384c4ddb286338f0bc9d8d550c6ef72ec6c2e0b740cdd65ff2",
+     "proposed_value_sha256": "8bc6e7c9f31e5f8db698719c9307c960b33fe7fdf773ce710794323687bea09f",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "141",
+      "symbol": "LSL"
+     },
+     "request_id": "p165-d25c7f17f106bb29",
+     "request_sha256": "9876a64d82504bbc57eb681e667e991a1ad8f3c8bf105a1823bb49e0e3dba1c4",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "1d9712949c69d08079c6785bc46241f88446ae4402edf1478327e9bbd0d22adc",
+     "proposed_value_sha256": "3a3c5784ed3d6a5330033bf5e7dcd3119628729d5f069a1a778ef7cc0999b106",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "172",
+      "symbol": "NABBC"
+     },
+     "request_id": "p165-cc6e8dbf86eb6fc5",
+     "request_sha256": "2d0908cdc48d08fffdf10e97c1bd876b5986cdd91b8e27a5ef4bdf798d7a7cd2",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "ce11a4b710b55fe8f28e88e8b857b4dd6571b4041939b940b210870c92df735f",
+     "proposed_value_sha256": "4276a380af3142eaded4c4488c7815808bc67ce5d3943882cc6dfc9c72b594ab",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "194",
+      "symbol": "NFS"
+     },
+     "request_id": "p165-300853b65342564a",
+     "request_sha256": "db477519d38da2bb621327d2c0a4f348adad609a4bd5ff311325255f7f333e65",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "60f1aec3be547db3464406f431f341d8827f69bb7f02d64e7f8b21f4dd8518b5",
+     "proposed_value_sha256": "306b4142f9581807faa3692d88a85c73c05d18d9b95b79d1d8b73e7645576822",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "183",
+      "symbol": "NIL"
+     },
+     "request_id": "p165-4f65e2cd9cfcf7f7",
+     "request_sha256": "774e43393ff924ca6b237df6d4f1a42796911a6551e969f4f6785b51d5f9dacb",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "c3159c8399a3f897a6d392f92083b164c8907de0c22e39a08ca24135939021ab",
+     "proposed_value_sha256": "70fa0f1bbf367db42cf721b74594d1b1b335356cedd379e6f063462dfa93ada5",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "704",
+      "symbol": "NMBMF"
+     },
+     "request_id": "p165-0da1778ae1e2dc7a",
+     "request_sha256": "d3c7a977d68c3378c868af7bbf8191152309b4100fc901843a99d1b3d76451ea",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "5b70efb57d0a6c6030335f921c9929faad9f4fb5870449a3327225d0ceb519fc",
+     "proposed_value_sha256": "b141b18ef0874991344cb30936372dc5ba942ae063f5c0c3f5242f12c83b56ad",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "149",
+      "symbol": "OHL"
+     },
+     "request_id": "p165-c0ba3b0dfd658860",
+     "request_sha256": "9e162168a7e82b572857d6613ad97fc35d88546a599b0809c9b2fbf983195099",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "3b16057a1d662d57207ac49e957dabc37a4403f678750126ddec75441ff120e7",
+     "proposed_value_sha256": "54deb8ec4cc2e5575a58ff9de138dfd53256fd3205df036090780ade9dd5ba58",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "184",
+      "symbol": "PRIN"
+     },
+     "request_id": "p165-ef7573d77e9ced2f",
+     "request_sha256": "e61fcff57d76e604da15c198559bb07670a72cb6d277a037c277ba117b60dadb",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "e9a219e369d0b3b96c9b465e3accae019cf00d2b3443c3fd27f35c2339af9ca2",
+     "proposed_value_sha256": "82c32477899d901723a71ca3d0a136cc9f020ff0eaa4fa10e1565d9a195f1b5d",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "177",
+      "symbol": "RBCL"
+     },
+     "request_id": "p165-54989f153d560410",
+     "request_sha256": "28163c6399c1f69c077298117079b3caec40316699b4e86ba53b4081f1254b01",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "061fd2f5d50f3aa9be396fa2253781517f892638a4dfc5e14375ff3745cd7bc0",
+     "proposed_value_sha256": "38381f42ca7fb0ada7106a66d7355871c0f1ab8a182c1ef5d95a1a2ddb469774",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "587",
+      "symbol": "RLFL"
+     },
+     "request_id": "p165-0f3d9bf6f0186524",
+     "request_sha256": "d2fa6eecd926ff37ec25047ceb1e23a7b21227094c865d826ba88bb322af7fde",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "81b09e6099aa71cd5013f29dde65a30f6929b6f7643cc295ce56075e38a9b653",
+     "proposed_value_sha256": "6edb9168f79bb5c259e2b8d2afcd1011f3853bb9db6df8d92f2ff27b6c586b55",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "472",
+      "symbol": "SADBL"
+     },
+     "request_id": "p165-8cd1cfe4189a83b6",
+     "request_sha256": "75de68b95f82c1f446309d1cb993ce764d0a275bdfc85e4781c5b32e6a99ff4c",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "994220235ffb112e1291fbd6e7423e6d6a66d7e983fcfa3bc618f6d8bc9ed657",
+     "proposed_value_sha256": "12df9922ce67d864322ca2b5d87e0c33faef4d3ce13977c1c07b60438ae598af",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "185",
+      "symbol": "SALICO"
+     },
+     "request_id": "p165-3eba2c50feb1a28a",
+     "request_sha256": "75057baa4bdaf1b7003372c182ca673cc482f7887ccc0571f9e2cceffa2c970a",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "0152d49ad23542105b79398ec10612ebb31fcba256fa72e1ebbf555af2d4b638",
+     "proposed_value_sha256": "baadcf18c79ccda2baeac59e6ad761ae3dce54d3b2b83e526a850b41b168fc20",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "133",
+      "symbol": "SCB"
+     },
+     "request_id": "p165-e4e3087557f09c5d",
+     "request_sha256": "52a80f547a006a2e006804fe222af849e456fc42ccaf8469d8a2f467456f171a",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "15222b7f05ea12a8a393740a9df101ca108a00d1204f48637a2a8340dfbeb65a",
+     "proposed_value_sha256": "41a0a85970b417f23680bc26ac57d4ac98cac38d6f42b35b2834ae99d553fdab",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "182",
+      "symbol": "SPIL"
+     },
+     "request_id": "p165-71719514761035cb",
+     "request_sha256": "501d690b79e986fb1b48f0ebc884dd56fff9f2310b8760bc750b9d9202786967",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "ecc61c59cafb3b01773b5f24fc5d28c1b434a2f050f4a5baaa6e04f5ba1d0d6e",
+     "proposed_value_sha256": "78ae8aca022c75f3c4e20f7c2332620b124ab1acc6c7677cd0a7ace76abdeb8b",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "5982",
+      "symbol": "SRLI"
+     },
+     "request_id": "p165-64a442ebabcf2fc3",
+     "request_sha256": "90530a8397a49f47b62f0b36b1c9050e533e163c8d19679e88ce577e1883d93a",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "af6848ade9487ff28e98df42a3cf1d8206827ae9cebde19c4f5265908fabbaeb",
+     "proposed_value_sha256": "cf673da7654137639f66f2419a7c80d34fcdd74d122a5d212c36bbd3b814fd05",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "268",
+      "symbol": "SWBBL"
+     },
+     "request_id": "p165-f45a958efde0d4db",
+     "request_sha256": "7f87f38a53833df1ffe06eecb79bc53f1184fc438f0b42df931b28fa5f823ab3",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "ce165c6045e908e28ce3fa5999f171e9235b2c090a2b6249f4cf1fdf00828210",
+     "proposed_value_sha256": "ee65f37c7a2f62e408df29458f9e5ac325ed15706131e948990bef2dd99f372f",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "706",
+      "symbol": "SWMF"
+     },
+     "request_id": "p165-c0adde555193bc02",
+     "request_sha256": "15fd5e95833eafc3c0c1b9e6c46efc6be5126d4127cd26940dfe58c996d45bb5",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  },
+  {
+   "_comment": "TEMPLATE ONLY \u2014 not an approval. A human reviewer fills the payload, signs it with the P154 HMAC scheme (p154_capture_attestation.sign) using an operator keyring key, and writes the envelope to evidence/identity_record_approvals/<request_id>.json. Then rerun with --trusted-keys.",
+   "attestation": {
+    "attestation_version": "p166.v1",
+    "payload": {
+     "decided_at": "",
+     "decision": "PENDING_REVIEW",
+     "effective_dates": {},
+     "methodology_version": "p165.v1",
+     "original_value_sha256": "919ca19412bb3b4926bd9b15b128aaabadbac8a3eaed0075d56369d1d65dfaf4",
+     "proposed_value_sha256": "b3516731909ff3134f6e2818e99b5c337e6bb96b12475a399e0b68f7c07c2cc7",
+     "rationale": "",
+     "record_key": {
+      "field": "isin",
+      "security_id": "219",
+      "symbol": "UNL"
+     },
+     "request_id": "p165-b7b0f671e830f014",
+     "request_sha256": "e08d4f849ec8aa9606db3007882e4abba386785a46f73efc59bec752d0d62ffa",
+     "restrictions": [],
+     "reviewer": "",
+     "source_hashes": {},
+     "submitted_by": "agent3-p165"
+    },
+    "signature": "",
+    "signer_key_id": ""
+   },
+   "kind": "identity_record_approval"
+  }
+ ],
+ "approvals_version": "p166.v1",
+ "approved": 0,
+ "attestation_version": "p166.v1",
+ "generated_at": "2026-12-01T21:23:06.488935+00:00",
+ "methodology_version": "p166.v1",
+ "note": "Templates carry decision=PENDING_REVIEW and an empty signature \u2014 they can never verify as approvals. Approvals require an HMAC attestation signed by a key in the operator keyring (outside the repo). No signature or approval is generated here.",
+ "requests_evaluated": 30,
+ "results": [
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-8c205a6a2e4d5ce7.json'"
+   ],
+   "field": "listing_on_nepse",
+   "request_id": "p165-8c205a6a2e4d5ce7",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "ALICL"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-4f65e9482dc57b32.json'"
+   ],
+   "field": "share_trading_commencement",
+   "request_id": "p165-4f65e9482dc57b32",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "ALICL"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-977a2e617a984c74.json'"
+   ],
+   "field": "successor_share_listing",
+   "request_id": "p165-977a2e617a984c74",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "HBL"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-9c9248e91397f57c.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-9c9248e91397f57c",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "BNL"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-6a176e7c77f4f3fb.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-6a176e7c77f4f3fb",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "CBBL"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-2bb92203ca4b7945.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-2bb92203ca4b7945",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "DDBL"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-b1a44a12124a2522.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-b1a44a12124a2522",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "EBL"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-13fae99122dce52f.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-13fae99122dce52f",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "EDBL"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-1610f77e7b524aab.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-1610f77e7b524aab",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "GMFIL"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-70e7aaf603fc7d63.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-70e7aaf603fc7d63",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "HBL"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-67cd90f6677e08a9.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-67cd90f6677e08a9",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "ICFC"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-4233ef57a548e25d.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-4233ef57a548e25d",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "IGI"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-037f64c2749ef7f0.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-037f64c2749ef7f0",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "LICN"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-d25c7f17f106bb29.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-d25c7f17f106bb29",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "LSL"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-cc6e8dbf86eb6fc5.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-cc6e8dbf86eb6fc5",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "NABBC"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-300853b65342564a.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-300853b65342564a",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "NFS"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-4f65e2cd9cfcf7f7.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-4f65e2cd9cfcf7f7",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "NIL"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-0da1778ae1e2dc7a.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-0da1778ae1e2dc7a",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "NMBMF"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-c0ba3b0dfd658860.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-c0ba3b0dfd658860",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "OHL"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-ef7573d77e9ced2f.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-ef7573d77e9ced2f",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "PRIN"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-54989f153d560410.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-54989f153d560410",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "RBCL"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-0f3d9bf6f0186524.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-0f3d9bf6f0186524",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "RLFL"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-8cd1cfe4189a83b6.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-8cd1cfe4189a83b6",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "SADBL"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-3eba2c50feb1a28a.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-3eba2c50feb1a28a",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "SALICO"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-e4e3087557f09c5d.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-e4e3087557f09c5d",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "SCB"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-71719514761035cb.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-71719514761035cb",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "SPIL"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-64a442ebabcf2fc3.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-64a442ebabcf2fc3",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "SRLI"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-f45a958efde0d4db.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-f45a958efde0d4db",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "SWBBL"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-c0adde555193bc02.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-c0adde555193bc02",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "SWMF"
+  },
+  {
+   "approval_sha256": null,
+   "errors": [
+    "approval_missing_or_unreadable:[Errno 2] No such file or directory: 'evidence/identity_record_approvals/p165-b7b0f671e830f014.json'"
+   ],
+   "field": "isin",
+   "request_id": "p165-b7b0f671e830f014",
+   "signer_key_id": null,
+   "state": "BLOCKED_APPROVAL",
+   "symbol": "UNL"
+  }
+ ],
+ "trusted_keyring_supplied": false
+}

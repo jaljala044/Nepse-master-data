@@ -1,0 +1,86 @@
+{
+ "artifact": "agent10_gate_approval_matrix_2026-12-02",
+ "consumer": {
+  "branch": "agent8/canonical-release",
+  "head": "298479f1a6fe793ffa5765038c41bbf115d9d10f",
+  "verifier": "verify_release_gate_approval + verify_admission_chain"
+ },
+ "results": [
+  {
+   "case": "approval_absent",
+   "authenticated": false,
+   "errors": [
+    "gate_approval_absent"
+   ],
+   "chain_errors": [
+    "approval_unreadable:[Errno 2] No such file or directory: '/var/folders/pr/6nq4yg0j4w7fbjwx8lr1g5d00000gn/T/tmpn6wlhqx8/c1/evidence/release_gate_approval.json'"
+   ],
+   "admitted_keys": null
+  },
+  {
+   "case": "pending_template",
+   "authenticated": false,
+   "errors": [
+    "attestation_version_unsupported"
+   ],
+   "chain_errors": [
+    "decision_not_approved"
+   ],
+   "admitted_keys": 0
+  },
+  {
+   "case": "plaintext_approved_no_attestation",
+   "authenticated": false,
+   "errors": [
+    "attestation_version_unsupported"
+   ],
+   "chain_errors": [],
+   "admitted_keys": 0
+  },
+  {
+   "case": "forged_signature",
+   "authenticated": false,
+   "errors": [
+    "invalid_signature"
+   ],
+   "chain_errors": [],
+   "admitted_keys": 0
+  },
+  {
+   "case": "revoked",
+   "authenticated": false,
+   "errors": [
+    "approval_revoked"
+   ],
+   "chain_errors": [],
+   "admitted_keys": 0
+  },
+  {
+   "case": "expired",
+   "authenticated": false,
+   "errors": [
+    "approval_expired"
+   ],
+   "chain_errors": [],
+   "admitted_keys": 0
+  },
+  {
+   "case": "valid_synthetic_authenticated",
+   "authenticated": true,
+   "errors": [],
+   "chain_errors": [],
+   "admitted_keys": 0
+  },
+  {
+   "case": "real_repo_current_state",
+   "authenticated": false,
+   "errors": [
+    "attestation_version_unsupported"
+   ],
+   "chain_errors": [],
+   "admitted_keys": 213051
+  }
+ ],
+ "admitted_records": 0,
+ "note": "all scratch artifacts synthetic; real_repo case reads committed evidence only"
+}
