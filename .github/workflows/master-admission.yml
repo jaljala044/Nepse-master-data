@@ -9,6 +9,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6 Node 24
+      - name: Fetch pinned P168 evidence commit
+        run: |
+          git fetch --no-tags --depth=1 origin 6ea551a289460552162a918f2b740c260204378b
+          git cat-file -e 6ea551a289460552162a918f2b740c260204378b:evidence/p168_security_identities.json
+          git cat-file -e 6ea551a289460552162a918f2b740c260204378b:evidence/p168_lifecycle_universe.json
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6 Node 24
         with:
           python-version: '3.12'
