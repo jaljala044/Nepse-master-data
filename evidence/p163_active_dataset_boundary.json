@@ -1,0 +1,14 @@
+{
+  "kind": "p163_active_dataset_boundary",
+  "generated_at": "2026-12-01T19:06:08.791845+00:00",
+  "quarantine_window": {
+    "start": "2011-01-01",
+    "end": "2014-12-31",
+    "label": "QUARANTINED_LEGACY_PRE_2015"
+  },
+  "supported_history_start": "2015-01-01",
+  "excluded_label": "EXCLUDED_PRE_2015",
+  "semantics": "Market records dated 2011-01-01..2014-12-31 are QUARANTINED_LEGACY / EXCLUDED_PRE_2015 and must not enter active canonical datasets, validation gates, indicator/feature generation, backtests, scanner initialization, admission or release checks. Missing pre-2015 history is an explicit exclusion, not valid data. Records before 2011 and on/after 2015-01-01 are unaffected.",
+  "quarantine_root": "quarantine/legacy_pre2015",
+  "admitted_records": 0
+}

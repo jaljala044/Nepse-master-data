@@ -1,0 +1,71 @@
+{
+ "artifact": "p327_application_integration_execution",
+ "executed_at": "2026-12-03",
+ "admitted_records": 0,
+ "producer": {
+  "repo": "jaljala044/Nepse-master-data",
+  "branch": "agent1/p323-p327-data-continuity"
+ },
+ "consumer": {
+  "repo": "jaljala044/nepse-elite-ai-scanner-pro",
+  "pr": 546,
+  "head": "6c85524f3497fca86d804ac37e9f442f29e679df",
+  "worktree": "/private/tmp/agent9-wt",
+  "scripts": [
+   "scripts/staging_refresh_orchestrator.sh",
+   "scripts/staging_release_refresh.py"
+  ]
+ },
+ "release_producer": {
+  "repo": "jaljala044/Nepse-master-data",
+  "branch": "agent8/canonical-release",
+  "worktree_head": "3167343c",
+  "bundle": "evidence/staging_bundle_rel-2026-12-02n_2026-12-02s.json",
+  "dataset_sha256": "576f43870a393033320d197666110aace3ca33c7c5bd87b5983c50560aaed91e"
+ },
+ "executions": [
+  {
+   "case": "dry_run_validation",
+   "cmd": "staging_release_refresh.py --dry-run",
+   "result": "DRY-RUN OK files=23 rows=549805 blocked=['broker_aggregates']"
+  },
+  {
+   "case": "full_orchestration_success",
+   "cmd": "orchestrator --import-db app.duckdb --readback-sql 'SELECT COUNT(*) FROM ohlcv_2026' --calendar-file trading_calendar.csv",
+   "result": "validated->imported 20 tables->VERIFY-OK->readback ok->freshness stale=true data_as_of=2026-11-27->checkpoint committed",
+   "state": "/tmp/p327-state8b"
+  },
+  {
+   "case": "idempotent_rerun",
+   "result": "committed bundle verified intact \u2014 skipping (idempotent), exit 0"
+  },
+  {
+   "case": "interrupted_run_recovery",
+   "result": "stale in_progress marker -> committed generation verified intact before restart"
+  },
+  {
+   "case": "failed_import_rollback",
+   "bundle": "staging_bundle_rel-2026-12-02n_2026-12-02r",
+   "injected": "--readback-sql SELECT COUNT(*) FROM no_such_table_xyz",
+   "result": "import committed -> readback FAILED -> rollback executed; staging_release_state active=s previous=r; checkpoint unchanged (still s); last_failure.json records failed_generation r"
+  },
+  {
+   "case": "unauthorized/incomplete_bundle_rejection",
+   "bundle": "agent1 staging_bundle_2026-10-29 (manifest/2 without certification bindings)",
+   "result": "REJECT: certification-summary binding missing \u2014 release not admissible (3 retries, FATAL, checkpoint unchanged)"
+  },
+  {
+   "case": "corrupt_evidence_rejection",
+   "result": "P321: admitted_records=5 -> REJECT rc=2; payload hash tamper -> REJECT rc=2"
+  }
+ ],
+ "freshness": {
+  "data_as_of": "2026-11-27",
+  "stale": true,
+  "production_recommendation": "BLOCKED",
+  "calendar_state": "UNKNOWN",
+  "note": "orchestrator freshness uses calendar-through; our trading_calendar.csv format yields UNKNOWN->stale (fail-safe)"
+ },
+ "application_endpoint": "BLOCKED_EXTERNAL \u2014 no deployed app instance; --app-url/--app-readback-path supported by orchestrator, not exercised; SQL-level readback used instead",
+ "agent1_bundle_status": "Agent-1 acquisition bundles are staging evidence only; they intentionally lack Agent-8 certification bindings and are correctly REJECTED by the release consumer \u2014 record-level certification is Agent-8 scope"
+}

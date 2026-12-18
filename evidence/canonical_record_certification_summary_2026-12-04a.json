@@ -1,0 +1,56 @@
+{
+ "admitted_records": 0,
+ "blocked_records": 211311,
+ "canonical_files_sha256": "c7162d11afa2580b5f49a68c5ed94fe177ac5111f3693cc396a7e07860d97b2c",
+ "dimension_counts": {
+  "RAW_UNADJUSTED": 211311,
+  "SOURCE_TURNOVER_MISSING": 127777,
+  "SOURCE_TURNOVER_PRESENT_NOT_CARRIED": 83534,
+  "UNVERIFIED": 422622,
+  "VERIFIED": 1479177,
+  "adjusted_series=UNVERIFIED": 211311,
+  "raw_price_authenticated=VERIFIED": 211311,
+  "raw_price_eligible=VERIFIED": 211311,
+  "source_bytes=VERIFIED": 211311,
+  "turnover_evidence=SOURCE_TURNOVER_MISSING": 127777,
+  "turnover_evidence=SOURCE_TURNOVER_PRESENT_NOT_CARRIED": 83534
+ },
+ "eligible_records": 0,
+ "gate_approval": {
+  "authenticated": true,
+  "authenticator": "sha256_frozen_in_admission_artifact_HASH_BINDING_ONLY",
+  "errors": [],
+  "legacy_plaintext_approval": true,
+  "reviewer": "Jaljala"
+ },
+ "generated_at_utc": "2026-12-04T09:06:08.753950+00:00",
+ "generation_id": "rel-2026-12-04a",
+ "generation_manifest_sha256": "dea9ac3985da40ee36270e74d7b466e6f9184a11dd4c43dc723e8ee92109c41c",
+ "kind": "canonical_record_certification",
+ "ledger": "canonical_record_certification_2026-12-04a.csv",
+ "methodology_version": "release_gate.v1",
+ "notes": [
+  "ca_clearance VERIFIED only when a hash-bound corporate_action_clearance entry (payload_sha256 resolving to staged source bytes) covers the record's (security_id, trade_date) and the date is not a declared ex-date; CA_EVENT_PRESENT and uncovered records stay UNVERIFIED \u2014 the scanner CA gate stays closed without evidence",
+  "adjusted_series_eligible VERIFIED only for RAW_UNADJUSTED records inside a verified CA-free window (adjusted == raw); pending Agent-4 verified ex-date evidence for CA-affected records",
+  "price_basis RAW_UNADJUSTED: raw_price_eligible=VERIFIED only when the selected source row re-derives Decimal-exact from hash-verified bytes (observation validity); raw_price_authenticated additionally requires authenticated admission authority",
+  "source_provenance re-extracts OHLCV+volume from the original staged payload per record: MISSING_SOURCE_ROW /VALUE_MISMATCH/INCOMPLETE_EVIDENCE reject; NaN and Infinity are non-finite and rejected; turnover and transaction counts are not carried by the canonical schema and are not claimed",
+  "point_in_time requires timezone-aware available_at on/before the Nepal exchange day end (UTC+5:45); publication time is not separately recorded, acquisition (captured_at) and verification (generated_at) are never substituted for historical availability",
+  "admission_authority VERIFIED only via membership in the approval_sha256-bound approved key set AND an authenticated gate approval (hash-bound, APPROVED decision, named reviewer)",
+  "source_bytes VERIFIED only when the provenance_ref sha256 resolves to bytes present in staged source payloads; exception_ledger/nepse_official line refs without staged payloads remain UNVERIFIED",
+  "OHLCV/volume compared with exact Decimal equality (no float rounding); turnover is a separate dimension: the canonical schema carries no turnover field so SOURCE_TURNOVER_PRESENT_NOT_CARRIED means the source value exists, was re-derived Decimal-exact from hash-verified bytes and is carried in the generation-bound turnover sidecar (eligible-compatible); SOURCE_TURNOVER_MISSING means the source lacks it and blocks eligibility; UNVERIFIED means the source row itself did not verify",
+  "conflicting duplicate source rows for the same (symbol, trade_date) quarantine the record as CONFLICT_QUARANTINE; identical duplicates collapse",
+  "price_basis RAW_UNADJUSTED is authenticated: canonical row and candidate metadata must agree on raw basis AND the selected source row must verify; adjusted data relabeled raw fails authentication",
+  "point_in_time rejects naive/invalid timestamps; only timezone-aware available_at on/before trade_date end counts",
+  "eligible requires ALL dimensions; current count reflects missing CA/PIT evidence, not data defects"
+ ],
+ "pit_rule": "point_in_time VERIFIED only when the record's available_at is on/before its trade_date; acquisition (captured_at) and verification (generated_at) timestamps are never substituted for historical availability",
+ "raw_price_eligible_records": 211311,
+ "records": 211311,
+ "schema_version": 1,
+ "symbols_with_eligible_records": 0,
+ "turnover_sidecar": {
+  "basis": "turnover values re-derived Decimal-exact from hash-verified staged source bytes for records with source_provenance=VERIFIED; optional join for consumers \u2014 NOT a canonical-schema field; SOURCE_TURNOVER_MISSING records are absent by design",
+  "file": "canonical_record_turnover_2026-12-04a.csv",
+  "records": 83534
+ }
+}

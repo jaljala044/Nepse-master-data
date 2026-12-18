@@ -1,0 +1,281 @@
+#!/usr/bin/env python3
+"""L3/T01 — versioned release-bundle contract enforcement.
+
+Validates a ``staging_release_bundle`` manifest + payload against the
+published ``nepse-release-contract/1`` schema: every payload file's
+columns, key uniqueness, Decimal-numeric sanity, OHLCV geometry and
+the session_date/trade_date alias invariant. Fails closed on missing,
+conflicting, corrupted or unsupported-schema content.
+
+Contract (docs/RELEASE_CONTRACT_v1.md):
+  * bundle schema must be nepse-release-manifest/1|2
+  * canonical/ohlcv_*.csv: candidate_set,security_id,symbol,
+    trade_date,price_basis,open,high,low,close,volume,source_id,
+    source_record,provenance_ref,available_at,session_date — with
+    session_date == trade_date on every row and low<=open,close<=high
+  * archive_pre2011/ohlcv_pre2011.csv: same columns minus
+    session_date requirement
+  * datasets/*.csv: producer columns preserved verbatim
+  * held/*.csv, certification/*: schema carried, columns checked
+  * certification ledger: 17 certification columns; eligible column
+    restricted to ELIGIBLE|BLOCKED
+  * certification summary: JSON object with generation_id,
+    canonical_files_sha256, dimension_counts, eligible_records
+  * turnover sidecar: symbol,security_id,trade_date,turnover with
+    unique (symbol,security_id,trade_date) and Decimal-exact turnover
+
+Usage:
+  python3 tools/bundle_contract.py --manifest B.json --payload-dir D
+"""
+import argparse
+import csv
+import hashlib
+import io
+import json
+import re
+import sys
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+
+CONTRACT_VERSION = "nepse-release-contract/1"
+ACCEPTED_BUNDLE_SCHEMAS = {"nepse-release-manifest/1",
+                           "nepse-release-manifest/2"}
+
+CANON_REQUIRED = ["candidate_set", "security_id", "symbol",
+                  "trade_date", "price_basis", "open", "high", "low",
+                  "close", "volume", "source_id", "source_record",
+                  "provenance_ref", "available_at"]
+CERT_LEDGER_REQUIRED = ["symbol", "security_id", "trade_date",
+                        "identity", "lifecycle", "session",
+                        "source_bytes", "source_provenance",
+                        "price_basis", "ca_clearance", "point_in_time",
+                        "admission_authority", "raw_price_eligible",
+                        "raw_price_authenticated",
+                        "adjusted_series_eligible", "turnover_evidence",
+                        "eligible"]
+TURNOVER_REQUIRED = ["symbol", "security_id", "trade_date",
+                     "turnover"]
+DATASET_FILES = {
+    "datasets/floorsheet/floorsheet.csv":
+        ["trade_date", "symbol", "security_id"],
+    "datasets/broker_aggregates/broker_aggregates.csv":
+        ["date", "broker_id"],
+    "datasets/market_indices/market_indices.csv":
+        ["date"],
+    "datasets/sector_indices/sector_indices.csv":
+        ["date", "sector"],
+    "datasets/sector_history/sector_history.csv":
+        ["date", "sector"],
+    "datasets/corporate_actions/corporate_actions.csv":
+        ["event_date", "security_id", "symbol"],
+}
+
+
+def _dec(v):
+    try:
+        return Decimal(str(v).strip())
+    except (InvalidOperation, TypeError, ValueError):
+        return None
+
+
+def _rows(path: Path):
+    with open(path, newline="", encoding="utf-8-sig",
+              errors="replace") as f:
+        return list(csv.DictReader(f))
+
+
+def validate_bundle(manifest_path, payload_dir) -> dict:
+    errors = []
+    mpath = Path(manifest_path)
+    pdir = Path(payload_dir)
+    try:
+        m = json.loads(mpath.read_text())
+    except Exception as e:
+        return {"ok": False, "contract": CONTRACT_VERSION,
+                "errors": [f"manifest_unreadable:{e}"]}
+    if not isinstance(m, dict):
+        return {"ok": False, "contract": CONTRACT_VERSION,
+                "errors": ["manifest_not_object"]}
+    schema = m.get("schema")
+    if schema not in ACCEPTED_BUNDLE_SCHEMAS:
+        errors.append(f"unsupported_bundle_schema:{schema}")
+        return {"ok": False, "contract": CONTRACT_VERSION,
+                "errors": errors}
+    # T06: activation/admission contamination guards — a bundle that
+    # claims production activation, self-activation, nonzero real
+    # admissions or mutable generations is rejected outright.
+    if m.get("staging_only") is not True:
+        errors.append("not_staging_only")
+    if m.get("research_only") is not True:
+        errors.append("not_research_only")
+    if m.get("production_activation") is not False:
+        errors.append("production_activation_flagged")
+    if m.get("admitted_records") not in (0, None):
+        errors.append("nonzero_admitted_records")
+    if m.get("generation_immutable") is not True:
+        errors.append("generation_mutable")
+    act = m.get("activation") or {}
+    if act.get("requires_authenticated_release_gate") is not True:
+        errors.append("release_gate_not_required")
+    if act.get("self_activation") == "ALLOWED":
+        errors.append("self_activation_allowed")
+    files = m.get("files") or []
+    paths = [f.get("path") for f in files]
+    if len(paths) != len(set(paths)):
+        errors.append("duplicate_file_entries")
+
+    checked = {"files": 0, "rows": 0, "tables": {}}
+    canon_digests = []
+    for f in files:
+        rel = f.get("path")
+        fp = pdir / rel
+        if not fp.is_file():
+            errors.append(f"missing_payload:{rel}")
+            continue
+        checked["files"] += 1
+        # hash binding
+        actual = hashlib.sha256(fp.read_bytes()).hexdigest()
+        if f.get("sha256") and actual != f["sha256"]:
+            errors.append(f"sha256_mismatch:{rel}")
+            continue
+        if rel.startswith("canonical/") and rel.endswith(".csv"):
+            canon_digests.append(
+                f"{rel}:{f.get('sha256')}\n")
+        suffix = rel.rsplit("/", 1)[-1]
+        table = suffix[:-4] if suffix.endswith(".csv") else suffix
+        checked["tables"].setdefault(table, {"rows": 0,
+                                             "path": rel})
+        if rel.endswith(".csv"):
+            try:
+                data = _rows(fp)
+            except Exception as e:
+                errors.append(f"csv_unreadable:{rel}:{e}")
+                continue
+            checked["rows"] += len(data)
+            checked["tables"][table]["rows"] += len(data)
+            cols = set(data[0].keys()) if data else set()
+            if rel.startswith("canonical/ohlcv_"):
+                missing = [c for c in CANON_REQUIRED
+                           if c not in cols]
+                if missing:
+                    errors.append(
+                        f"canonical_missing_columns:{rel}:{missing}")
+                aliases = 0
+                for r in data:
+                    td = (r.get("trade_date") or "").strip()
+                    sd = (r.get("session_date") or "").strip()
+                    if sd and sd != td:
+                        errors.append(
+                            f"session_date_conflict:{rel}:"
+                            f"{r.get('symbol')}:{td}")
+                        break
+                    if sd:
+                        aliases += 1
+                if data and not any(
+                        (r.get("session_date") or "").strip()
+                        for r in data):
+                    errors.append(f"session_date_absent:{rel}")
+                # OHLCV geometry + Decimal sanity
+                for r in data:
+                    o, h, l, c = (_dec(r.get(k)) for k in
+                                  ("open", "high", "low", "close"))
+                    if None in (o, h, l, c):
+                        errors.append(
+                            f"non_decimal_ohlcv:{rel}:"
+                            f"{r.get('symbol')}:{r.get('trade_date')}")
+                        break
+                    if not (l <= min(o, c) and h >= max(o, c)):
+                        errors.append(
+                            f"ohlcv_geometry_violation:{rel}:"
+                            f"{r.get('symbol')}:{r.get('trade_date')}")
+                        break
+            elif "/datasets/" in rel:
+                req = DATASET_FILES.get(rel)
+                if req:
+                    missing = [c for c in req if c not in cols]
+                    if missing:
+                        errors.append(
+                            f"dataset_missing_columns:{rel}:{missing}")
+            elif rel.startswith("certification/") and \
+                    "certification_" in rel and \
+                    rel.endswith(".csv") and "turnover" not in rel:
+                missing = [c for c in CERT_LEDGER_REQUIRED
+                           if c not in cols]
+                if missing:
+                    errors.append(
+                        f"cert_ledger_missing_columns:{rel}:{missing}")
+                for r in data:
+                    if r.get("eligible") not in ("ELIGIBLE",
+                                                 "BLOCKED"):
+                        errors.append(
+                            f"cert_ledger_bad_eligible:{rel}")
+                        break
+            elif "turnover" in rel and rel.endswith(".csv"):
+                missing = [c for c in TURNOVER_REQUIRED
+                           if c not in cols]
+                if missing:
+                    errors.append(
+                        f"turnover_missing_columns:{rel}:{missing}")
+                seen = set()
+                for r in data:
+                    k = (r.get("symbol"), r.get("security_id"),
+                         r.get("trade_date"))
+                    if k in seen:
+                        errors.append(
+                            f"turnover_duplicate_key:{rel}:{k}")
+                        break
+                    seen.add(k)
+                    if _dec(r.get("turnover")) is None:
+                        errors.append(
+                            f"turnover_non_decimal:{rel}:{k}")
+                        break
+        elif rel.endswith(".json") and "certification" in rel:
+            try:
+                summ = json.loads(fp.read_text())
+            except Exception as e:
+                errors.append(f"summary_unreadable:{rel}:{e}")
+                continue
+            if not isinstance(summ, dict):
+                errors.append(f"summary_not_object:{rel}")
+            else:
+                gen_id = m.get("generation_id")
+                if summ.get("generation_id") not in (None, gen_id):
+                    errors.append(
+                        f"summary_generation_mismatch:{rel}")
+                if not summ.get("dimension_counts"):
+                    errors.append(f"summary_no_dimensions:{rel}")
+    # mandatory artifacts — manifest.json is digest-bound via
+    # release_manifest_sha256 (generation payload root), not a
+    # payload_sha256 file entry.
+    have = set(paths)
+    for req in ("scanner_manifest.json",):
+        if req not in have:
+            errors.append(f"mandatory_file_absent:{req}")
+    if not m.get("release_manifest_sha256"):
+        errors.append("release_manifest_sha256_absent")
+    if not any(p.startswith("canonical/ohlcv_") for p in have):
+        errors.append("no_canonical_ohlcv")
+    if not any("certification_ledger" ==
+               (m.get("record_eligibility") or {})
+               .get("certification_ledger", "").split("/")[-1]
+               for p in have):
+        if not any("canonical_record_certification_" in p
+                   and p.endswith(".csv") for p in have):
+            errors.append("certification_ledger_absent")
+    return {"ok": not errors, "contract": CONTRACT_VERSION,
+            "bundle_schema": schema, "errors": errors,
+            "checked": checked}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--manifest", required=True)
+    ap.add_argument("--payload-dir", required=True)
+    args = ap.parse_args()
+    r = validate_bundle(args.manifest, args.payload_dir)
+    print(json.dumps(r, indent=1, default=str))
+    return 0 if r["ok"] else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,17 @@
+{
+ "task": "T05_application_endpoint_execution",
+ "app_repo": "jaljala044/nepse-elite-ai-scanner-pro",
+ "pr": 546,
+ "worktree": "/tmp/wt-546",
+ "head": "14f297af",
+ "executed": {
+  "ingest": "POST /v1/ingest/csv \u2014 39 T13 VERIFIED_OC NABIL daily rows accepted (batch 04616763)",
+  "scan": "POST /v1/scan {symbols:[NABIL]} -> status=unknown_result, eligibility.eligible=false with per-session reasons: security_identity/lifecycle/session/provenance/price_basis/CA/reviewed_values/availability unverified \u2014 fail-closed BUY block verified on real HTTP endpoint",
+  "readback": "GET /v1/data/NABIL -> 39 rows returned",
+  "readiness": "GET /v1/research/readiness -> production_recommendations_enabled=false, ai_recommendations_enabled=false, ranking_enabled=false"
+ },
+ "viewport_rendering": "NOT_EXECUTED \u2014 no browser/PWA session available in this environment; frontend chart rendering at 1440x900/768x1024/390x844 remains BLOCKED_EXTERNAL (Agent 9)",
+ "intraday_endpoint": "NOT_PRESENT \u2014 app consumes daily OHLCV only; no 5m/15m/30m/60m candle endpoint exists. T+2 intraday feature delivery requires Agent 9 endpoint implementation consuming evidence/t17_intraday + t23 eval",
+ "status": "PARTIAL",
+ "admitted_records": 0
+}

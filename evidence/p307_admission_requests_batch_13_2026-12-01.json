@@ -1,0 +1,7734 @@
+{
+ "artifact": "p307_admission_requests_batch_13",
+ "generated": "2026-12-01",
+ "batch": 13,
+ "records": 100,
+ "correction_requests": 100,
+ "requests": [
+  {
+   "gap_id": "P266-OHV-2016-08-07-SBL",
+   "trade_date": "2016-08-07",
+   "symbol": "SBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "open": 1290,
+    "high": 1330,
+    "low": 1281,
+    "close": 1290,
+    "volume": 81453
+   },
+   "unresolved_fields": [
+    "turnover",
+    "txn_count"
+   ],
+   "evidence": {
+    "open": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 1290,
+      "G_SRIJAN": 1290
+     }
+    },
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1330,
+      "G_CHUKUL": 1330,
+      "G_SRIJAN": 1330
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1281,
+      "G_CHUKUL": 1281,
+      "G_SRIJAN": 1281
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 1290,
+      "G_SRIJAN": 1290
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 81453,
+      "G_CHUKUL": 81453,
+      "G_SRIJAN": 81453
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-07-SHPC",
+   "trade_date": "2016-08-07",
+   "symbol": "SHPC",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "open": 1010,
+    "high": 1040,
+    "low": 1010,
+    "close": 1010,
+    "volume": 5385,
+    "turnover": 5527909
+   },
+   "unresolved_fields": [
+    "txn_count"
+   ],
+   "evidence": {
+    "open": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 1010,
+      "G_SRIJAN": 1010
+     }
+    },
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1040,
+      "G_CHUKUL": 1040,
+      "G_SRIJAN": 1040
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1010,
+      "G_CHUKUL": 1010,
+      "G_SRIJAN": 1010
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 1010,
+      "G_SRIJAN": 1010
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 5385,
+      "G_CHUKUL": 5385,
+      "G_SRIJAN": 5385
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 5527909,
+      "G_SRIJAN": 5527909
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-07-SKBBL",
+   "trade_date": "2016-08-07",
+   "symbol": "SKBBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "open": 2100,
+    "high": 2160,
+    "low": 2015,
+    "close": 2015,
+    "volume": 5038,
+    "turnover": 10437127
+   },
+   "unresolved_fields": [
+    "txn_count"
+   ],
+   "evidence": {
+    "open": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 2100,
+      "G_SRIJAN": 2100
+     }
+    },
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2160,
+      "G_CHUKUL": 2160,
+      "G_SRIJAN": 2160
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2015,
+      "G_CHUKUL": 2015,
+      "G_SRIJAN": 2015
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 2015,
+      "G_SRIJAN": 2015
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 5038,
+      "G_CHUKUL": 5038,
+      "G_SRIJAN": 5038
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 10437127,
+      "G_SRIJAN": 10437127
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-07-VLBS",
+   "trade_date": "2016-08-07",
+   "symbol": "VLBS",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "open": 1450,
+    "high": 1510,
+    "low": 1435,
+    "close": 1435,
+    "volume": 1380,
+    "turnover": 2023100
+   },
+   "unresolved_fields": [
+    "txn_count"
+   ],
+   "evidence": {
+    "open": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 1450,
+      "G_SRIJAN": 1450
+     }
+    },
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1510,
+      "G_CHUKUL": 1510,
+      "G_SRIJAN": 1510
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1435,
+      "G_CHUKUL": 1435,
+      "G_SRIJAN": 1435
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 1435,
+      "G_SRIJAN": 1435
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1380,
+      "G_CHUKUL": 1380,
+      "G_SRIJAN": 1380
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2023100,
+      "G_SRIJAN": 2023100
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-11-FMDBL",
+   "trade_date": "2016-08-11",
+   "symbol": "FMDBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1755,
+    "low": 1696,
+    "volume": 4205,
+    "turnover": 7266025
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1755,
+      "G_CHUKUL": 1755,
+      "G_SRIJAN": 1755
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1696,
+      "G_CHUKUL": 1696,
+      "G_SRIJAN": 1696
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 4205,
+      "G_CHUKUL": 4205,
+      "G_SRIJAN": 4205
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 7266025,
+      "G_SRIJAN": 7266025
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-11-MFIL",
+   "trade_date": "2016-08-11",
+   "symbol": "MFIL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 434,
+    "low": 422,
+    "volume": 6421,
+    "turnover": 2745609
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 434,
+      "G_CHUKUL": 434,
+      "G_SRIJAN": 434
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 422,
+      "G_CHUKUL": 422,
+      "G_SRIJAN": 422
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 6421,
+      "G_CHUKUL": 6421,
+      "G_SRIJAN": 6421
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2745609,
+      "G_SRIJAN": 2745609
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-14-BARUN",
+   "trade_date": "2016-08-14",
+   "symbol": "BARUN",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 489,
+    "low": 472,
+    "close": 475,
+    "volume": 480,
+    "turnover": 229670
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 489,
+      "G_CHUKUL": 489,
+      "G_SRIJAN": 489
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 472,
+      "G_CHUKUL": 472,
+      "G_SRIJAN": 472
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 475,
+      "G_SRIJAN": 475
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 480,
+      "G_CHUKUL": 480,
+      "G_SRIJAN": 480
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 229670,
+      "G_SRIJAN": 229670
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-15-AHPC",
+   "trade_date": "2016-08-15",
+   "symbol": "AHPC",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "open": 380,
+    "high": 394,
+    "low": 350,
+    "close": 370,
+    "volume": 35439,
+    "turnover": 13017895
+   },
+   "unresolved_fields": [
+    "txn_count"
+   ],
+   "evidence": {
+    "open": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 380,
+      "G_SRIJAN": 380
+     }
+    },
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 394,
+      "G_CHUKUL": 394,
+      "G_SRIJAN": 394
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 350,
+      "G_CHUKUL": 350,
+      "G_SRIJAN": 350
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 370,
+      "G_SRIJAN": 370
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 35439,
+      "G_CHUKUL": 35439,
+      "G_SRIJAN": 35439
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 13017895,
+      "G_SRIJAN": 13017895
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-16-API",
+   "trade_date": "2016-08-16",
+   "symbol": "API",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 715,
+    "low": 650,
+    "close": 705,
+    "volume": 11494,
+    "turnover": 7907337
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 715,
+      "G_CHUKUL": 715,
+      "G_SRIJAN": 715
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 650,
+      "G_CHUKUL": 650,
+      "G_SRIJAN": 650
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 705,
+      "G_SRIJAN": 705
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 11494,
+      "G_CHUKUL": 11494,
+      "G_SRIJAN": 11494
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 7907337,
+      "G_SRIJAN": 7907337
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-16-NLG",
+   "trade_date": "2016-08-16",
+   "symbol": "NLG",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1950,
+    "low": 1900,
+    "close": 1950,
+    "volume": 3170,
+    "turnover": 6094281
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1950,
+      "G_CHUKUL": 1950,
+      "G_SRIJAN": 1950
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1900,
+      "G_CHUKUL": 1900,
+      "G_SRIJAN": 1900
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 1950,
+      "G_SRIJAN": 1950
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 3170,
+      "G_CHUKUL": 3170,
+      "G_SRIJAN": 3170
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 6094281,
+      "G_SRIJAN": 6094281
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-16-SBL",
+   "trade_date": "2016-08-16",
+   "symbol": "SBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1294,
+    "low": 1220,
+    "volume": 21995,
+    "turnover": 27425170
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1294,
+      "G_CHUKUL": 1294,
+      "G_SRIJAN": 1294
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1220,
+      "G_CHUKUL": 1220,
+      "G_SRIJAN": 1220
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 21995,
+      "G_CHUKUL": 21995,
+      "G_SRIJAN": 21995
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 27425170,
+      "G_SRIJAN": 27425170
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-17-API",
+   "trade_date": "2016-08-17",
+   "symbol": "API",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "open": 671,
+    "high": 697,
+    "low": 658,
+    "close": 670,
+    "volume": 7694,
+    "turnover": 5146990
+   },
+   "unresolved_fields": [
+    "txn_count"
+   ],
+   "evidence": {
+    "open": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 671,
+      "G_SRIJAN": 671
+     }
+    },
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 697,
+      "G_CHUKUL": 697,
+      "G_SRIJAN": 697
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 658,
+      "G_CHUKUL": 658,
+      "G_SRIJAN": 658
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 670,
+      "G_SRIJAN": 670
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 7694,
+      "G_CHUKUL": 7694,
+      "G_SRIJAN": 7694
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 5146990,
+      "G_SRIJAN": 5146990
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-17-SLBBL",
+   "trade_date": "2016-08-17",
+   "symbol": "SLBBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 2930,
+    "low": 2850,
+    "volume": 340,
+    "turnover": 980820
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2930,
+      "G_CHUKUL": 2930,
+      "G_SRIJAN": 2930
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2850,
+      "G_CHUKUL": 2850,
+      "G_SRIJAN": 2850
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 340,
+      "G_CHUKUL": 340,
+      "G_SRIJAN": 340
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 980820,
+      "G_SRIJAN": 980820
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-21-BARUN",
+   "trade_date": "2016-08-21",
+   "symbol": "BARUN",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "open": 455,
+    "high": 455,
+    "low": 450,
+    "close": 452,
+    "volume": 60,
+    "turnover": 27080
+   },
+   "unresolved_fields": [
+    "txn_count"
+   ],
+   "evidence": {
+    "open": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 455,
+      "G_SRIJAN": 455
+     }
+    },
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 455,
+      "G_CHUKUL": 455,
+      "G_SRIJAN": 455
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 450,
+      "G_CHUKUL": 450,
+      "G_SRIJAN": 450
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 452,
+      "G_SRIJAN": 452
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 60,
+      "G_CHUKUL": 60,
+      "G_SRIJAN": 60
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 27080,
+      "G_SRIJAN": 27080
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-21-SINDU",
+   "trade_date": "2016-08-21",
+   "symbol": "SINDU",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 396,
+    "low": 388,
+    "volume": 1250,
+    "turnover": 493380
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 396,
+      "G_CHUKUL": 396,
+      "G_SRIJAN": 396
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 388,
+      "G_CHUKUL": 388,
+      "G_SRIJAN": 388
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1250,
+      "G_CHUKUL": 1250,
+      "G_SRIJAN": 1250
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 493380,
+      "G_SRIJAN": 493380
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-22-SINDU",
+   "trade_date": "2016-08-22",
+   "symbol": "SINDU",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 390,
+    "low": 383,
+    "volume": 650,
+    "turnover": 251750
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 390,
+      "G_CHUKUL": 390,
+      "G_SRIJAN": 390
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 383,
+      "G_CHUKUL": 383,
+      "G_SRIJAN": 383
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 650,
+      "G_CHUKUL": 650,
+      "G_SRIJAN": 650
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 251750,
+      "G_SRIJAN": 251750
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-23-BARUN",
+   "trade_date": "2016-08-23",
+   "symbol": "BARUN",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 445,
+    "low": 440,
+    "volume": 440,
+    "turnover": 194860
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 445,
+      "G_CHUKUL": 445,
+      "G_SRIJAN": 445
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 440,
+      "G_CHUKUL": 440,
+      "G_SRIJAN": 440
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 440,
+      "G_CHUKUL": 440,
+      "G_SRIJAN": 440
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 194860,
+      "G_SRIJAN": 194860
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-23-SBL",
+   "trade_date": "2016-08-23",
+   "symbol": "SBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1254,
+    "low": 1215,
+    "volume": 36789
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "turnover",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1254,
+      "G_CHUKUL": 1254,
+      "G_SRIJAN": 1254
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1215,
+      "G_CHUKUL": 1215,
+      "G_SRIJAN": 1215
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 36789,
+      "G_CHUKUL": 36789,
+      "G_SRIJAN": 36789
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-23-VLBS",
+   "trade_date": "2016-08-23",
+   "symbol": "VLBS",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1300,
+    "low": 1235,
+    "volume": 692,
+    "turnover": 876597
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1300,
+      "G_CHUKUL": 1300,
+      "G_SRIJAN": 1300
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1235,
+      "G_CHUKUL": 1235,
+      "G_SRIJAN": 1235
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 692,
+      "G_CHUKUL": 692,
+      "G_SRIJAN": 692
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 876597,
+      "G_SRIJAN": 876597
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-24-MFIL",
+   "trade_date": "2016-08-24",
+   "symbol": "MFIL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 410,
+    "low": 394,
+    "close": 410,
+    "volume": 3150,
+    "turnover": 1273600
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 410,
+      "G_CHUKUL": 410,
+      "G_SRIJAN": 410
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 394,
+      "G_CHUKUL": 394,
+      "G_SRIJAN": 394
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 410,
+      "G_SRIJAN": 410
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 3150,
+      "G_CHUKUL": 3150,
+      "G_SRIJAN": 3150
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1273600,
+      "G_SRIJAN": 1273600
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-28-FMDBL",
+   "trade_date": "2016-08-28",
+   "symbol": "FMDBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1670,
+    "low": 1611,
+    "volume": 3049,
+    "turnover": 5013903
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1670,
+      "G_CHUKUL": 1670,
+      "G_SRIJAN": 1670
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1611,
+      "G_CHUKUL": 1611,
+      "G_SRIJAN": 1611
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 3049,
+      "G_CHUKUL": 3049,
+      "G_SRIJAN": 3049
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 5013903,
+      "G_SRIJAN": 5013903
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-29-API",
+   "trade_date": "2016-08-29",
+   "symbol": "API",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 697,
+    "low": 645,
+    "volume": 14228,
+    "turnover": 9474979
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 697,
+      "G_CHUKUL": 697,
+      "G_SRIJAN": 697
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 645,
+      "G_CHUKUL": 645,
+      "G_SRIJAN": 645
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 14228,
+      "G_CHUKUL": 14228,
+      "G_SRIJAN": 14228
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 9474979,
+      "G_SRIJAN": 9474979
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-29-KMCDB",
+   "trade_date": "2016-08-29",
+   "symbol": "KMCDB",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1825,
+    "low": 1779,
+    "close": 1825,
+    "volume": 160,
+    "turnover": 286390
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1825,
+      "G_CHUKUL": 1825,
+      "G_SRIJAN": 1825
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1779,
+      "G_CHUKUL": 1779,
+      "G_SRIJAN": 1779
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 1825,
+      "G_SRIJAN": 1825
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 160,
+      "G_CHUKUL": 160,
+      "G_SRIJAN": 160
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 286390,
+      "G_SRIJAN": 286390
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-29-MFIL",
+   "trade_date": "2016-08-29",
+   "symbol": "MFIL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 429,
+    "low": 412,
+    "close": 429,
+    "volume": 5895,
+    "turnover": 2487430
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 429,
+      "G_CHUKUL": 429,
+      "G_SRIJAN": 429
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 412,
+      "G_CHUKUL": 412,
+      "G_SRIJAN": 412
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 429,
+      "G_SRIJAN": 429
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 5895,
+      "G_CHUKUL": 5895,
+      "G_SRIJAN": 5895
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2487430,
+      "G_SRIJAN": 2487430
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-30-API",
+   "trade_date": "2016-08-30",
+   "symbol": "API",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 738,
+    "low": 690,
+    "close": 700,
+    "volume": 5425,
+    "turnover": 3835003
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 738,
+      "G_CHUKUL": 738,
+      "G_SRIJAN": 738
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 690,
+      "G_CHUKUL": 690,
+      "G_SRIJAN": 690
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 700,
+      "G_SRIJAN": 700
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 5425,
+      "G_CHUKUL": 5425,
+      "G_SRIJAN": 5425
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 3835003,
+      "G_SRIJAN": 3835003
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-30-FMDBL",
+   "trade_date": "2016-08-30",
+   "symbol": "FMDBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "open": 1675,
+    "high": 1675,
+    "low": 1650,
+    "volume": 1650,
+    "turnover": 2727142
+   },
+   "unresolved_fields": [
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "open": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 1675,
+      "G_SRIJAN": 1675
+     }
+    },
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1675,
+      "G_CHUKUL": 1675,
+      "G_SRIJAN": 1675
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1650,
+      "G_CHUKUL": 1650,
+      "G_SRIJAN": 1650
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1650,
+      "G_CHUKUL": 1650,
+      "G_SRIJAN": 1650
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2727142,
+      "G_SRIJAN": 2727142
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-30-LLBS",
+   "trade_date": "2016-08-30",
+   "symbol": "LLBS",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 3245,
+    "low": 2980,
+    "close": 3215,
+    "volume": 2321,
+    "turnover": 7361130
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 3245,
+      "G_CHUKUL": 3245,
+      "G_SRIJAN": 3245
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2980,
+      "G_CHUKUL": 2980,
+      "G_SRIJAN": 2980
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 3215,
+      "G_SRIJAN": 3215
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2321,
+      "G_CHUKUL": 2321,
+      "G_SRIJAN": 2321
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 7361130,
+      "G_SRIJAN": 7361130
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-30-SKBBL",
+   "trade_date": "2016-08-30",
+   "symbol": "SKBBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 2035,
+    "low": 1970,
+    "close": 1970,
+    "volume": 2423,
+    "turnover": 4846026
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2035,
+      "G_CHUKUL": 2035,
+      "G_SRIJAN": 2035
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1970,
+      "G_CHUKUL": 1970,
+      "G_SRIJAN": 1970
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 1970,
+      "G_SRIJAN": 1970
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2423,
+      "G_CHUKUL": 2423,
+      "G_SRIJAN": 2423
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 4846026,
+      "G_SRIJAN": 4846026
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-08-31-NLG",
+   "trade_date": "2016-08-31",
+   "symbol": "NLG",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 2200,
+    "low": 2065,
+    "close": 2145,
+    "volume": 19397
+   },
+   "unresolved_fields": [
+    "open",
+    "turnover",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2200,
+      "G_CHUKUL": 2200,
+      "G_SRIJAN": 2200
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2065,
+      "G_CHUKUL": 2065,
+      "G_SRIJAN": 2065
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 2145,
+      "G_SRIJAN": 2145
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 19397,
+      "G_CHUKUL": 19397,
+      "G_SRIJAN": 19397
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-01-SHPC",
+   "trade_date": "2016-09-01",
+   "symbol": "SHPC",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 928,
+    "low": 910,
+    "close": 928,
+    "volume": 4515,
+    "turnover": 4147868
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 928,
+      "G_CHUKUL": 928,
+      "G_SRIJAN": 928
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 910,
+      "G_CHUKUL": 910,
+      "G_SRIJAN": 910
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 928,
+      "G_SRIJAN": 928
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 4515,
+      "G_CHUKUL": 4515,
+      "G_SRIJAN": 4515
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 4147868,
+      "G_SRIJAN": 4147868
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-04-BARUN",
+   "trade_date": "2016-09-04",
+   "symbol": "BARUN",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 410,
+    "low": 399,
+    "volume": 190,
+    "turnover": 77330
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 410,
+      "G_CHUKUL": 410,
+      "G_SRIJAN": 410
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 399,
+      "G_CHUKUL": 399,
+      "G_SRIJAN": 399
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 190,
+      "G_CHUKUL": 190,
+      "G_SRIJAN": 190
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 77330,
+      "G_SRIJAN": 77330
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-04-NLG",
+   "trade_date": "2016-09-04",
+   "symbol": "NLG",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "open": 2150,
+    "high": 2190,
+    "low": 2140,
+    "close": 2180,
+    "volume": 10393
+   },
+   "unresolved_fields": [
+    "turnover",
+    "txn_count"
+   ],
+   "evidence": {
+    "open": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 2150,
+      "G_SRIJAN": 2150
+     }
+    },
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2190,
+      "G_CHUKUL": 2190,
+      "G_SRIJAN": 2190
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2140,
+      "G_CHUKUL": 2140,
+      "G_SRIJAN": 2140
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 2180,
+      "G_SRIJAN": 2180
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 10393,
+      "G_CHUKUL": 10393,
+      "G_SRIJAN": 10393
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-05-NLG",
+   "trade_date": "2016-09-05",
+   "symbol": "NLG",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 2200,
+    "low": 2130,
+    "volume": 5210,
+    "turnover": 11273574
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2200,
+      "G_CHUKUL": 2200,
+      "G_SRIJAN": 2200
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2130,
+      "G_CHUKUL": 2130,
+      "G_SRIJAN": 2130
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 5210,
+      "G_CHUKUL": 5210,
+      "G_SRIJAN": 5210
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 11273574,
+      "G_SRIJAN": 11273574
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-05-SHINE",
+   "trade_date": "2016-09-05",
+   "symbol": "SHINE",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 688,
+    "low": 680,
+    "volume": 7857,
+    "turnover": 5367918
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 688,
+      "G_CHUKUL": 688,
+      "G_SRIJAN": 688
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 680,
+      "G_CHUKUL": 680,
+      "G_SRIJAN": 680
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 7857,
+      "G_CHUKUL": 7857,
+      "G_SRIJAN": 7857
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 5367918,
+      "G_SRIJAN": 5367918
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-06-FMDBL",
+   "trade_date": "2016-09-06",
+   "symbol": "FMDBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1723,
+    "low": 1700,
+    "close": 1700,
+    "volume": 750,
+    "turnover": 1289300
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1723,
+      "G_CHUKUL": 1723,
+      "G_SRIJAN": 1723
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1700,
+      "G_CHUKUL": 1700,
+      "G_SRIJAN": 1700
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 1700,
+      "G_SRIJAN": 1700
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 750,
+      "G_CHUKUL": 750,
+      "G_SRIJAN": 750
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1289300,
+      "G_SRIJAN": 1289300
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-06-SKBBL",
+   "trade_date": "2016-09-06",
+   "symbol": "SKBBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 2050,
+    "low": 1970,
+    "close": 1970,
+    "volume": 2784,
+    "turnover": 5607345
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2050,
+      "G_CHUKUL": 2050,
+      "G_SRIJAN": 2050
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1970,
+      "G_CHUKUL": 1970,
+      "G_SRIJAN": 1970
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 1970,
+      "G_SRIJAN": 1970
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2784,
+      "G_CHUKUL": 2784,
+      "G_SRIJAN": 2784
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 5607345,
+      "G_SRIJAN": 5607345
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-12-FMDBL",
+   "trade_date": "2016-09-12",
+   "symbol": "FMDBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1726,
+    "low": 1670,
+    "close": 1726,
+    "volume": 3287,
+    "turnover": 5590819
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1726,
+      "G_CHUKUL": 1726,
+      "G_SRIJAN": 1726
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1670,
+      "G_CHUKUL": 1670,
+      "G_SRIJAN": 1670
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 1726,
+      "G_SRIJAN": 1726
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 3287,
+      "G_CHUKUL": 3287,
+      "G_SRIJAN": 3287
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 5590819,
+      "G_SRIJAN": 5590819
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-12-KMCDB",
+   "trade_date": "2016-09-12",
+   "symbol": "KMCDB",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1985,
+    "low": 1910,
+    "volume": 2150,
+    "turnover": 4197820
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1985,
+      "G_CHUKUL": 1985,
+      "G_SRIJAN": 1985
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1910,
+      "G_CHUKUL": 1910,
+      "G_SRIJAN": 1910
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2150,
+      "G_CHUKUL": 2150,
+      "G_SRIJAN": 2150
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 4197820,
+      "G_SRIJAN": 4197820
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-12-MFIL",
+   "trade_date": "2016-09-12",
+   "symbol": "MFIL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "open": 424,
+    "high": 425,
+    "low": 418,
+    "volume": 2410,
+    "turnover": 1015130
+   },
+   "unresolved_fields": [
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "open": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 424,
+      "G_SRIJAN": 424
+     }
+    },
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 425,
+      "G_CHUKUL": 425,
+      "G_SRIJAN": 425
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 418,
+      "G_CHUKUL": 418,
+      "G_SRIJAN": 418
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2410,
+      "G_CHUKUL": 2410,
+      "G_SRIJAN": 2410
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1015130,
+      "G_SRIJAN": 1015130
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-14-KMCDB",
+   "trade_date": "2016-09-14",
+   "symbol": "KMCDB",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1940,
+    "low": 1900,
+    "volume": 330,
+    "turnover": 638680
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1940,
+      "G_CHUKUL": 1940,
+      "G_SRIJAN": 1940
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1900,
+      "G_CHUKUL": 1900,
+      "G_SRIJAN": 1900
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 330,
+      "G_CHUKUL": 330,
+      "G_SRIJAN": 330
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 638680,
+      "G_SRIJAN": 638680
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-14-NLG",
+   "trade_date": "2016-09-14",
+   "symbol": "NLG",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 2249,
+    "low": 2160,
+    "volume": 4495,
+    "turnover": 9951860
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2249,
+      "G_CHUKUL": 2249,
+      "G_SRIJAN": 2249
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2160,
+      "G_CHUKUL": 2160,
+      "G_SRIJAN": 2160
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 4495,
+      "G_CHUKUL": 4495,
+      "G_SRIJAN": 4495
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 9951860,
+      "G_SRIJAN": 9951860
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-21-FMDBL",
+   "trade_date": "2016-09-21",
+   "symbol": "FMDBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "open": 1570,
+    "high": 1628,
+    "low": 1500,
+    "close": 1510,
+    "volume": 530,
+    "turnover": 820080
+   },
+   "unresolved_fields": [
+    "txn_count"
+   ],
+   "evidence": {
+    "open": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 1570,
+      "G_SRIJAN": 1570
+     }
+    },
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1628,
+      "G_CHUKUL": 1628,
+      "G_SRIJAN": 1628
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1500,
+      "G_CHUKUL": 1500,
+      "G_SRIJAN": 1500
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 1510,
+      "G_SRIJAN": 1510
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 530,
+      "G_CHUKUL": 530,
+      "G_SRIJAN": 530
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 820080,
+      "G_SRIJAN": 820080
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-21-SHPC",
+   "trade_date": "2016-09-21",
+   "symbol": "SHPC",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "open": 944,
+    "high": 944,
+    "low": 931,
+    "close": 942,
+    "volume": 9982,
+    "turnover": 9327687
+   },
+   "unresolved_fields": [
+    "txn_count"
+   ],
+   "evidence": {
+    "open": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 944,
+      "G_SRIJAN": 944
+     }
+    },
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 944,
+      "G_CHUKUL": 944,
+      "G_SRIJAN": 944
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 931,
+      "G_CHUKUL": 931,
+      "G_SRIJAN": 931
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 942,
+      "G_SRIJAN": 942
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 9982,
+      "G_CHUKUL": 9982,
+      "G_SRIJAN": 9982
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 9327687,
+      "G_SRIJAN": 9327687
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-22-AHPC",
+   "trade_date": "2016-09-22",
+   "symbol": "AHPC",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 337,
+    "low": 318,
+    "close": 321,
+    "volume": 11901,
+    "turnover": 3842454
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 337,
+      "G_CHUKUL": 337,
+      "G_SRIJAN": 337
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 318,
+      "G_CHUKUL": 318,
+      "G_SRIJAN": 318
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 321,
+      "G_SRIJAN": 321
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 11901,
+      "G_CHUKUL": 11901,
+      "G_SRIJAN": 11901
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 3842454,
+      "G_SRIJAN": 3842454
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-25-API",
+   "trade_date": "2016-09-25",
+   "symbol": "API",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "open": 620,
+    "high": 622,
+    "low": 591,
+    "volume": 3455,
+    "turnover": 2075167
+   },
+   "unresolved_fields": [
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "open": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 620,
+      "G_SRIJAN": 620
+     }
+    },
+    "high": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 625
+     },
+     "all_votes": {
+      "G_FS": 622,
+      "G_CHUKUL": 625,
+      "G_SRIJAN": 622
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 608
+     },
+     "all_votes": {
+      "G_FS": 591,
+      "G_CHUKUL": 608,
+      "G_SRIJAN": 591
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 2055
+     },
+     "all_votes": {
+      "G_FS": 3455,
+      "G_CHUKUL": 2055,
+      "G_SRIJAN": 3455
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2075167,
+      "G_SRIJAN": 2075167
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-25-BARUN",
+   "trade_date": "2016-09-25",
+   "symbol": "BARUN",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 425,
+    "low": 420,
+    "volume": 40,
+    "turnover": 16950
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 431
+     },
+     "all_votes": {
+      "G_FS": 425,
+      "G_CHUKUL": 431,
+      "G_SRIJAN": 425
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 422
+     },
+     "all_votes": {
+      "G_FS": 420,
+      "G_CHUKUL": 422,
+      "G_SRIJAN": 420
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 499
+     },
+     "all_votes": {
+      "G_FS": 40,
+      "G_CHUKUL": 499,
+      "G_SRIJAN": 40
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 16950,
+      "G_SRIJAN": 16950
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-25-FMDBL",
+   "trade_date": "2016-09-25",
+   "symbol": "FMDBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1422,
+    "low": 1422,
+    "volume": 11,
+    "turnover": 15642
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 1500
+     },
+     "all_votes": {
+      "G_FS": 1422,
+      "G_CHUKUL": 1500,
+      "G_SRIJAN": 1422
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 1450
+     },
+     "all_votes": {
+      "G_FS": 1422,
+      "G_CHUKUL": 1450,
+      "G_SRIJAN": 1422
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 690
+     },
+     "all_votes": {
+      "G_FS": 11,
+      "G_CHUKUL": 690,
+      "G_SRIJAN": 11
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 15642,
+      "G_SRIJAN": 15642
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-25-HIDCL",
+   "trade_date": "2016-09-25",
+   "symbol": "HIDCL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 304,
+    "low": 289,
+    "volume": 12975,
+    "turnover": 3830920
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 307
+     },
+     "all_votes": {
+      "G_FS": 304,
+      "G_CHUKUL": 307,
+      "G_SRIJAN": 304
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 296
+     },
+     "all_votes": {
+      "G_FS": 289,
+      "G_CHUKUL": 296,
+      "G_SRIJAN": 289
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 22034
+     },
+     "all_votes": {
+      "G_FS": 12975,
+      "G_CHUKUL": 22034,
+      "G_SRIJAN": 12975
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 3830920,
+      "G_SRIJAN": 3830920
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-25-JSLBB",
+   "trade_date": "2016-09-25",
+   "symbol": "JSLBB",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "open": 1584,
+    "high": 1615,
+    "low": 1615,
+    "volume": 10,
+    "turnover": 16150
+   },
+   "unresolved_fields": [
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "open": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 1584,
+      "G_SRIJAN": 1584
+     }
+    },
+    "high": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 1584
+     },
+     "all_votes": {
+      "G_FS": 1615,
+      "G_CHUKUL": 1584,
+      "G_SRIJAN": 1615
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 1584
+     },
+     "all_votes": {
+      "G_FS": 1615,
+      "G_CHUKUL": 1584,
+      "G_SRIJAN": 1615
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 10,
+      "G_CHUKUL": 10,
+      "G_SRIJAN": 10
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 16150,
+      "G_SRIJAN": 16150
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-25-LLBS",
+   "trade_date": "2016-09-25",
+   "symbol": "LLBS",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1764,
+    "low": 1750,
+    "volume": 31,
+    "turnover": 54390
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 1795
+     },
+     "all_votes": {
+      "G_FS": 1764,
+      "G_CHUKUL": 1795,
+      "G_SRIJAN": 1764
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 1764
+     },
+     "all_votes": {
+      "G_FS": 1750,
+      "G_CHUKUL": 1764,
+      "G_SRIJAN": 1750
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 140
+     },
+     "all_votes": {
+      "G_FS": 31,
+      "G_CHUKUL": 140,
+      "G_SRIJAN": 31
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 54390,
+      "G_SRIJAN": 54390
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-25-MFIL",
+   "trade_date": "2016-09-25",
+   "symbol": "MFIL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 398,
+    "low": 391,
+    "volume": 2540,
+    "turnover": 1001480
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 408
+     },
+     "all_votes": {
+      "G_FS": 398,
+      "G_CHUKUL": 408,
+      "G_SRIJAN": 398
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 400
+     },
+     "all_votes": {
+      "G_FS": 391,
+      "G_CHUKUL": 400,
+      "G_SRIJAN": 391
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 3554
+     },
+     "all_votes": {
+      "G_FS": 2540,
+      "G_CHUKUL": 3554,
+      "G_SRIJAN": 2540
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1001480,
+      "G_SRIJAN": 1001480
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-25-NBL",
+   "trade_date": "2016-09-25",
+   "symbol": "NBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 505,
+    "low": 489,
+    "volume": 42886
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "turnover",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 520
+     },
+     "all_votes": {
+      "G_FS": 505,
+      "G_CHUKUL": 520,
+      "G_SRIJAN": 505
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 510
+     },
+     "all_votes": {
+      "G_FS": 489,
+      "G_CHUKUL": 510,
+      "G_SRIJAN": 489
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 34490
+     },
+     "all_votes": {
+      "G_FS": 42886,
+      "G_CHUKUL": 34490,
+      "G_SRIJAN": 42886
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-25-NGPL",
+   "trade_date": "2016-09-25",
+   "symbol": "NGPL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "open": 367,
+    "high": 403,
+    "low": 374,
+    "volume": 800,
+    "turnover": 321570
+   },
+   "unresolved_fields": [
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "open": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 367,
+      "G_SRIJAN": 367
+     }
+    },
+    "high": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 367
+     },
+     "all_votes": {
+      "G_FS": 403,
+      "G_CHUKUL": 367,
+      "G_SRIJAN": 403
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 367
+     },
+     "all_votes": {
+      "G_FS": 374,
+      "G_CHUKUL": 367,
+      "G_SRIJAN": 374
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 10
+     },
+     "all_votes": {
+      "G_FS": 800,
+      "G_CHUKUL": 10,
+      "G_SRIJAN": 800
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 321570,
+      "G_SRIJAN": 321570
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-25-NLG",
+   "trade_date": "2016-09-25",
+   "symbol": "NLG",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 2079,
+    "low": 1998,
+    "volume": 2501,
+    "turnover": 5051936
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 2110
+     },
+     "all_votes": {
+      "G_FS": 2079,
+      "G_CHUKUL": 2110,
+      "G_SRIJAN": 2079
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 2090
+     },
+     "all_votes": {
+      "G_FS": 1998,
+      "G_CHUKUL": 2090,
+      "G_SRIJAN": 1998
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 1951
+     },
+     "all_votes": {
+      "G_FS": 2501,
+      "G_CHUKUL": 1951,
+      "G_SRIJAN": 2501
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 5051936,
+      "G_SRIJAN": 5051936
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-25-NMB",
+   "trade_date": "2016-09-25",
+   "symbol": "NMB",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 850,
+    "low": 807,
+    "volume": 26134
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "turnover",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 870
+     },
+     "all_votes": {
+      "G_FS": 850,
+      "G_CHUKUL": 870,
+      "G_SRIJAN": 850
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 838
+     },
+     "all_votes": {
+      "G_FS": 807,
+      "G_CHUKUL": 838,
+      "G_SRIJAN": 807
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 27002
+     },
+     "all_votes": {
+      "G_FS": 26134,
+      "G_CHUKUL": 27002,
+      "G_SRIJAN": 26134
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-25-SBL",
+   "trade_date": "2016-09-25",
+   "symbol": "SBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1328,
+    "low": 1270,
+    "volume": 29013
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "turnover",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 1340
+     },
+     "all_votes": {
+      "G_FS": 1328,
+      "G_CHUKUL": 1340,
+      "G_SRIJAN": 1328
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 1320
+     },
+     "all_votes": {
+      "G_FS": 1270,
+      "G_CHUKUL": 1320,
+      "G_SRIJAN": 1270
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 20008
+     },
+     "all_votes": {
+      "G_FS": 29013,
+      "G_CHUKUL": 20008,
+      "G_SRIJAN": 29013
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-25-SHINE",
+   "trade_date": "2016-09-25",
+   "symbol": "SHINE",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "open": 640,
+    "high": 640,
+    "low": 611,
+    "volume": 6178,
+    "turnover": 3856471
+   },
+   "unresolved_fields": [
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "open": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 640,
+      "G_SRIJAN": 640
+     }
+    },
+    "high": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 674
+     },
+     "all_votes": {
+      "G_FS": 640,
+      "G_CHUKUL": 674,
+      "G_SRIJAN": 640
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 640
+     },
+     "all_votes": {
+      "G_FS": 611,
+      "G_CHUKUL": 640,
+      "G_SRIJAN": 611
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 5788
+     },
+     "all_votes": {
+      "G_FS": 6178,
+      "G_CHUKUL": 5788,
+      "G_SRIJAN": 6178
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 3856471,
+      "G_SRIJAN": 3856471
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-25-SHPC",
+   "trade_date": "2016-09-25",
+   "symbol": "SHPC",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 940,
+    "low": 901,
+    "volume": 2663,
+    "turnover": 2447435
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 935
+     },
+     "all_votes": {
+      "G_FS": 940,
+      "G_CHUKUL": 935,
+      "G_SRIJAN": 940
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 925
+     },
+     "all_votes": {
+      "G_FS": 901,
+      "G_CHUKUL": 925,
+      "G_SRIJAN": 901
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 2999
+     },
+     "all_votes": {
+      "G_FS": 2663,
+      "G_CHUKUL": 2999,
+      "G_SRIJAN": 2663
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2447435,
+      "G_SRIJAN": 2447435
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-25-SINDU",
+   "trade_date": "2016-09-25",
+   "symbol": "SINDU",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 493,
+    "low": 482,
+    "volume": 1150,
+    "turnover": 562700
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 510
+     },
+     "all_votes": {
+      "G_FS": 493,
+      "G_CHUKUL": 510,
+      "G_SRIJAN": 493
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 500
+     },
+     "all_votes": {
+      "G_FS": 482,
+      "G_CHUKUL": 500,
+      "G_SRIJAN": 482
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 989
+     },
+     "all_votes": {
+      "G_FS": 1150,
+      "G_CHUKUL": 989,
+      "G_SRIJAN": 1150
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 562700,
+      "G_SRIJAN": 562700
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-25-SKBBL",
+   "trade_date": "2016-09-25",
+   "symbol": "SKBBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1800,
+    "low": 1711,
+    "volume": 4584,
+    "turnover": 7977404
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1800,
+      "G_CHUKUL": 1800,
+      "G_SRIJAN": 1800
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 1786
+     },
+     "all_votes": {
+      "G_FS": 1711,
+      "G_CHUKUL": 1786,
+      "G_SRIJAN": 1711
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 2079
+     },
+     "all_votes": {
+      "G_FS": 4584,
+      "G_CHUKUL": 2079,
+      "G_SRIJAN": 4584
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 7977404,
+      "G_SRIJAN": 7977404
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-25-SLBBL",
+   "trade_date": "2016-09-25",
+   "symbol": "SLBBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 2810,
+    "low": 2750,
+    "volume": 783,
+    "turnover": 2172721
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 2852
+     },
+     "all_votes": {
+      "G_FS": 2810,
+      "G_CHUKUL": 2852,
+      "G_SRIJAN": 2810
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 2795
+     },
+     "all_votes": {
+      "G_FS": 2750,
+      "G_CHUKUL": 2795,
+      "G_SRIJAN": 2750
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 220
+     },
+     "all_votes": {
+      "G_FS": 783,
+      "G_CHUKUL": 220,
+      "G_SRIJAN": 783
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2172721,
+      "G_SRIJAN": 2172721
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-25-VLBS",
+   "trade_date": "2016-09-25",
+   "symbol": "VLBS",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1400,
+    "low": 1300,
+    "volume": 407,
+    "turnover": 546565
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 1415
+     },
+     "all_votes": {
+      "G_FS": 1400,
+      "G_CHUKUL": 1415,
+      "G_SRIJAN": 1400
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 1400
+     },
+     "all_votes": {
+      "G_FS": 1300,
+      "G_CHUKUL": 1400,
+      "G_SRIJAN": 1300
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": 1035
+     },
+     "all_votes": {
+      "G_FS": 407,
+      "G_CHUKUL": 1035,
+      "G_SRIJAN": 407
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 546565,
+      "G_SRIJAN": 546565
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-26-NLG",
+   "trade_date": "2016-09-26",
+   "symbol": "NLG",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 2118,
+    "low": 2077,
+    "volume": 1067,
+    "turnover": 2244288
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2118,
+      "G_CHUKUL": 2118,
+      "G_SRIJAN": 2118
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2077,
+      "G_CHUKUL": 2077,
+      "G_SRIJAN": 2077
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1067,
+      "G_CHUKUL": 1067,
+      "G_SRIJAN": 1067
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2244288,
+      "G_SRIJAN": 2244288
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-28-SHINE",
+   "trade_date": "2016-09-28",
+   "symbol": "SHINE",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 619,
+    "low": 603,
+    "volume": 7125,
+    "turnover": 4343249
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 619,
+      "G_CHUKUL": 619,
+      "G_SRIJAN": 619
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 603,
+      "G_CHUKUL": 603,
+      "G_SRIJAN": 603
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 7125,
+      "G_CHUKUL": 7125,
+      "G_SRIJAN": 7125
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 4343249,
+      "G_SRIJAN": 4343249
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-29-KMCDB",
+   "trade_date": "2016-09-29",
+   "symbol": "KMCDB",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1850,
+    "low": 1815,
+    "volume": 310,
+    "turnover": 566650
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1850,
+      "G_CHUKUL": 1850,
+      "G_SRIJAN": 1850
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1815,
+      "G_CHUKUL": 1815,
+      "G_SRIJAN": 1815
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 310,
+      "G_CHUKUL": 310,
+      "G_SRIJAN": 310
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 566650,
+      "G_SRIJAN": 566650
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-29-SBL",
+   "trade_date": "2016-09-29",
+   "symbol": "SBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1305,
+    "low": 1282,
+    "close": 1297,
+    "volume": 24084
+   },
+   "unresolved_fields": [
+    "open",
+    "turnover",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1305,
+      "G_CHUKUL": 1305,
+      "G_SRIJAN": 1305
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1282,
+      "G_CHUKUL": 1282,
+      "G_SRIJAN": 1282
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 1297,
+      "G_SRIJAN": 1297
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 24084,
+      "G_CHUKUL": 24084,
+      "G_SRIJAN": 24084
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-09-29-SHINE",
+   "trade_date": "2016-09-29",
+   "symbol": "SHINE",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 619,
+    "low": 610,
+    "volume": 5436,
+    "turnover": 3338209
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 619,
+      "G_CHUKUL": 619,
+      "G_SRIJAN": 619
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 610,
+      "G_CHUKUL": 610,
+      "G_SRIJAN": 610
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 5436,
+      "G_CHUKUL": 5436,
+      "G_SRIJAN": 5436
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 3338209,
+      "G_SRIJAN": 3338209
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-10-06-BARUN",
+   "trade_date": "2016-10-06",
+   "symbol": "BARUN",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 402,
+    "low": 394,
+    "volume": 70,
+    "turnover": 27740
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 402,
+      "G_CHUKUL": 402,
+      "G_SRIJAN": 402
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 394,
+      "G_CHUKUL": 394,
+      "G_SRIJAN": 394
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 70,
+      "G_CHUKUL": 70,
+      "G_SRIJAN": 70
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 27740,
+      "G_SRIJAN": 27740
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-10-06-MFIL",
+   "trade_date": "2016-10-06",
+   "symbol": "MFIL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "open": 420,
+    "high": 420,
+    "low": 415,
+    "volume": 5746,
+    "turnover": 2402150
+   },
+   "unresolved_fields": [
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "open": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 420,
+      "G_SRIJAN": 420
+     }
+    },
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 420,
+      "G_CHUKUL": 420,
+      "G_SRIJAN": 420
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 415,
+      "G_CHUKUL": 415,
+      "G_SRIJAN": 415
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 5746,
+      "G_CHUKUL": 5746,
+      "G_SRIJAN": 5746
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2402150,
+      "G_SRIJAN": 2402150
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-10-06-SINDU",
+   "trade_date": "2016-10-06",
+   "symbol": "SINDU",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 470,
+    "low": 463,
+    "close": 470,
+    "volume": 463,
+    "turnover": 216319
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 470,
+      "G_CHUKUL": 470,
+      "G_SRIJAN": 470
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 463,
+      "G_CHUKUL": 463,
+      "G_SRIJAN": 463
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 470,
+      "G_SRIJAN": 470
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 463,
+      "G_CHUKUL": 463,
+      "G_SRIJAN": 463
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 216319,
+      "G_SRIJAN": 216319
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-10-16-SKBBL",
+   "trade_date": "2016-10-16",
+   "symbol": "SKBBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1735,
+    "low": 1672,
+    "volume": 440,
+    "turnover": 741300
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1735,
+      "G_CHUKUL": 1735,
+      "G_SRIJAN": 1735
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1672,
+      "G_CHUKUL": 1672,
+      "G_SRIJAN": 1672
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 440,
+      "G_CHUKUL": 440,
+      "G_SRIJAN": 440
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 741300,
+      "G_SRIJAN": 741300
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-10-17-NLG",
+   "trade_date": "2016-10-17",
+   "symbol": "NLG",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 2235,
+    "low": 2170,
+    "close": 2201,
+    "volume": 4891,
+    "turnover": 10770777
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2235,
+      "G_CHUKUL": 2235,
+      "G_SRIJAN": 2235
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2170,
+      "G_CHUKUL": 2170,
+      "G_SRIJAN": 2170
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 2201,
+      "G_SRIJAN": 2201
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 4891,
+      "G_CHUKUL": 4891,
+      "G_SRIJAN": 4891
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 10770777,
+      "G_SRIJAN": 10770777
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-10-18-SHINE",
+   "trade_date": "2016-10-18",
+   "symbol": "SHINE",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 639,
+    "low": 628,
+    "close": 628,
+    "volume": 122,
+    "turnover": 76858
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 639,
+      "G_CHUKUL": 639,
+      "G_SRIJAN": 639
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 628,
+      "G_CHUKUL": 628,
+      "G_SRIJAN": 628
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 628,
+      "G_SRIJAN": 628
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 122,
+      "G_CHUKUL": 122,
+      "G_SRIJAN": 122
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 76858,
+      "G_SRIJAN": 76858
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-10-23-HIDCL",
+   "trade_date": "2016-10-23",
+   "symbol": "HIDCL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 300,
+    "low": 294,
+    "close": 300,
+    "volume": 17264,
+    "turnover": 5131367
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 300,
+      "G_CHUKUL": 300,
+      "G_SRIJAN": 300
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 294,
+      "G_CHUKUL": 294,
+      "G_SRIJAN": 294
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 300,
+      "G_SRIJAN": 300
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 17264,
+      "G_CHUKUL": 17264,
+      "G_SRIJAN": 17264
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 5131367,
+      "G_SRIJAN": 5131367
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-10-23-MFIL",
+   "trade_date": "2016-10-23",
+   "symbol": "MFIL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 418,
+    "low": 410,
+    "volume": 1780,
+    "turnover": 740370
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 418,
+      "G_CHUKUL": 418,
+      "G_SRIJAN": 418
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 410,
+      "G_CHUKUL": 410,
+      "G_SRIJAN": 410
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1780,
+      "G_CHUKUL": 1780,
+      "G_SRIJAN": 1780
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 740370,
+      "G_SRIJAN": 740370
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-10-26-MFIL",
+   "trade_date": "2016-10-26",
+   "symbol": "MFIL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 418,
+    "low": 415,
+    "close": 418,
+    "volume": 1450,
+    "turnover": 602650
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 418,
+      "G_CHUKUL": 418,
+      "G_SRIJAN": 418
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 415,
+      "G_CHUKUL": 415,
+      "G_SRIJAN": 415
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 418,
+      "G_SRIJAN": 418
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1450,
+      "G_CHUKUL": 1450,
+      "G_SRIJAN": 1450
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 602650,
+      "G_SRIJAN": 602650
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-10-27-FMDBL",
+   "trade_date": "2016-10-27",
+   "symbol": "FMDBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1400,
+    "low": 1370,
+    "volume": 500,
+    "turnover": 688800
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1400,
+      "G_CHUKUL": 1400,
+      "G_SRIJAN": 1400
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1370,
+      "G_CHUKUL": 1370,
+      "G_SRIJAN": 1370
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 500,
+      "G_CHUKUL": 500,
+      "G_SRIJAN": 500
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 688800,
+      "G_SRIJAN": 688800
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-10-27-SBL",
+   "trade_date": "2016-10-27",
+   "symbol": "SBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1050,
+    "low": 1040,
+    "close": 1047,
+    "volume": 5771,
+    "turnover": 6018303
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1050,
+      "G_CHUKUL": 1050,
+      "G_SRIJAN": 1050
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1040,
+      "G_CHUKUL": 1040,
+      "G_SRIJAN": 1040
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 1047,
+      "G_SRIJAN": 1047
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 5771,
+      "G_CHUKUL": 5771,
+      "G_SRIJAN": 5771
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 6018303,
+      "G_SRIJAN": 6018303
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-11-03-API",
+   "trade_date": "2016-11-03",
+   "symbol": "API",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 617,
+    "low": 581,
+    "volume": 1892,
+    "turnover": 1137285
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 617,
+      "G_CHUKUL": 617,
+      "G_SRIJAN": 617
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 581,
+      "G_CHUKUL": 581,
+      "G_SRIJAN": 581
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1892,
+      "G_CHUKUL": 1892,
+      "G_SRIJAN": 1892
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1137285,
+      "G_SRIJAN": 1137285
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-11-03-BARUN",
+   "trade_date": "2016-11-03",
+   "symbol": "BARUN",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "open": 385,
+    "high": 385,
+    "low": 384,
+    "volume": 310,
+    "turnover": 119340
+   },
+   "unresolved_fields": [
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "open": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 385,
+      "G_SRIJAN": 385
+     }
+    },
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 385,
+      "G_CHUKUL": 385,
+      "G_SRIJAN": 385
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 384,
+      "G_CHUKUL": 384,
+      "G_SRIJAN": 384
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 310,
+      "G_CHUKUL": 310,
+      "G_SRIJAN": 310
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 119340,
+      "G_SRIJAN": 119340
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-11-03-SKBBL",
+   "trade_date": "2016-11-03",
+   "symbol": "SKBBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1698,
+    "low": 1660,
+    "volume": 563,
+    "turnover": 941820
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1698,
+      "G_CHUKUL": 1698,
+      "G_SRIJAN": 1698
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1660,
+      "G_CHUKUL": 1660,
+      "G_SRIJAN": 1660
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 563,
+      "G_CHUKUL": 563,
+      "G_SRIJAN": 563
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 941820,
+      "G_SRIJAN": 941820
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-11-07-JSLBB",
+   "trade_date": "2016-11-07",
+   "symbol": "JSLBB",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 3055,
+    "low": 2802,
+    "close": 3050,
+    "volume": 1620,
+    "turnover": 4796230
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 3055,
+      "G_CHUKUL": 3055,
+      "G_SRIJAN": 3055
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2802,
+      "G_CHUKUL": 2802,
+      "G_SRIJAN": 2802
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 3050,
+      "G_SRIJAN": 3050
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1620,
+      "G_CHUKUL": 1620,
+      "G_SRIJAN": 1620
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 4796230,
+      "G_SRIJAN": 4796230
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-11-07-SKBBL",
+   "trade_date": "2016-11-07",
+   "symbol": "SKBBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1699,
+    "low": 1637,
+    "close": 1699,
+    "volume": 1581,
+    "turnover": 2625012
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1699,
+      "G_CHUKUL": 1699,
+      "G_SRIJAN": 1699
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1637,
+      "G_CHUKUL": 1637,
+      "G_SRIJAN": 1637
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 1699,
+      "G_SRIJAN": 1699
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1581,
+      "G_CHUKUL": 1581,
+      "G_SRIJAN": 1581
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2625012,
+      "G_SRIJAN": 2625012
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-11-08-KMCDB",
+   "trade_date": "2016-11-08",
+   "symbol": "KMCDB",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1929,
+    "low": 1820,
+    "close": 1825,
+    "volume": 2610,
+    "turnover": 4827760
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1929,
+      "G_CHUKUL": 1929,
+      "G_SRIJAN": 1929
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1820,
+      "G_CHUKUL": 1820,
+      "G_SRIJAN": 1820
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 1825,
+      "G_SRIJAN": 1825
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2610,
+      "G_CHUKUL": 2610,
+      "G_SRIJAN": 2610
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 4827760,
+      "G_SRIJAN": 4827760
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-11-09-API",
+   "trade_date": "2016-11-09",
+   "symbol": "API",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "open": 600,
+    "high": 600,
+    "low": 580,
+    "close": 580,
+    "volume": 4109,
+    "turnover": 2398298
+   },
+   "unresolved_fields": [
+    "txn_count"
+   ],
+   "evidence": {
+    "open": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 600,
+      "G_SRIJAN": 600
+     }
+    },
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 600,
+      "G_CHUKUL": 600,
+      "G_SRIJAN": 600
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 580,
+      "G_CHUKUL": 580,
+      "G_SRIJAN": 580
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 580,
+      "G_SRIJAN": 580
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 4109,
+      "G_CHUKUL": 4109,
+      "G_SRIJAN": 4109
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2398298,
+      "G_SRIJAN": 2398298
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-11-09-NBL",
+   "trade_date": "2016-11-09",
+   "symbol": "NBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 495,
+    "low": 475,
+    "volume": 15305,
+    "turnover": 7447360
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 495,
+      "G_CHUKUL": 495,
+      "G_SRIJAN": 495
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 475,
+      "G_CHUKUL": 475,
+      "G_SRIJAN": 475
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 15305,
+      "G_CHUKUL": 15305,
+      "G_SRIJAN": 15305
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 7447360,
+      "G_SRIJAN": 7447360
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-11-09-VLBS",
+   "trade_date": "2016-11-09",
+   "symbol": "VLBS",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1260,
+    "low": 1210,
+    "volume": 437,
+    "turnover": 533045
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1260,
+      "G_CHUKUL": 1260,
+      "G_SRIJAN": 1260
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1210,
+      "G_CHUKUL": 1210,
+      "G_SRIJAN": 1210
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 437,
+      "G_CHUKUL": 437,
+      "G_SRIJAN": 437
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 533045,
+      "G_SRIJAN": 533045
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-11-13-NMB",
+   "trade_date": "2016-11-13",
+   "symbol": "NMB",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 691,
+    "low": 675,
+    "volume": 27774,
+    "turnover": 18938874
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 691,
+      "G_CHUKUL": 691,
+      "G_SRIJAN": 691
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 675,
+      "G_CHUKUL": 675,
+      "G_SRIJAN": 675
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 27774,
+      "G_CHUKUL": 27774,
+      "G_SRIJAN": 27774
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 18938874,
+      "G_SRIJAN": 18938874
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-11-14-BARUN",
+   "trade_date": "2016-11-14",
+   "symbol": "BARUN",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 375,
+    "low": 374,
+    "close": 375,
+    "volume": 100,
+    "turnover": 37490
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 375,
+      "G_CHUKUL": 375,
+      "G_SRIJAN": 375
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 374,
+      "G_CHUKUL": 374,
+      "G_SRIJAN": 374
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 375,
+      "G_SRIJAN": 375
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 100,
+      "G_CHUKUL": 100,
+      "G_SRIJAN": 100
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 37490,
+      "G_SRIJAN": 37490
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-11-14-SHINE",
+   "trade_date": "2016-11-14",
+   "symbol": "SHINE",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 603,
+    "low": 585,
+    "volume": 2646,
+    "turnover": 1572128
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 603,
+      "G_CHUKUL": 603,
+      "G_SRIJAN": 603
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 585,
+      "G_CHUKUL": 585,
+      "G_SRIJAN": 585
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2646,
+      "G_CHUKUL": 2646,
+      "G_SRIJAN": 2646
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1572128,
+      "G_SRIJAN": 1572128
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-11-14-SINDU",
+   "trade_date": "2016-11-14",
+   "symbol": "SINDU",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 432,
+    "low": 431,
+    "close": 432,
+    "volume": 100,
+    "turnover": 43180
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 432,
+      "G_CHUKUL": 432,
+      "G_SRIJAN": 432
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 431,
+      "G_CHUKUL": 431,
+      "G_SRIJAN": 431
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 432,
+      "G_SRIJAN": 432
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 100,
+      "G_CHUKUL": 100,
+      "G_SRIJAN": 100
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 43180,
+      "G_SRIJAN": 43180
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-11-15-MFIL",
+   "trade_date": "2016-11-15",
+   "symbol": "MFIL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 420,
+    "low": 416,
+    "close": 420,
+    "volume": 850,
+    "turnover": 356180
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 420,
+      "G_CHUKUL": 420,
+      "G_SRIJAN": 420
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 416,
+      "G_CHUKUL": 416,
+      "G_SRIJAN": 416
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 420,
+      "G_SRIJAN": 420
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 850,
+      "G_CHUKUL": 850,
+      "G_SRIJAN": 850
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 356180,
+      "G_SRIJAN": 356180
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-11-15-VLBS",
+   "trade_date": "2016-11-15",
+   "symbol": "VLBS",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1210,
+    "low": 1174,
+    "volume": 1350,
+    "turnover": 1599620
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1210,
+      "G_CHUKUL": 1210,
+      "G_SRIJAN": 1210
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1174,
+      "G_CHUKUL": 1174,
+      "G_SRIJAN": 1174
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1350,
+      "G_CHUKUL": 1350,
+      "G_SRIJAN": 1350
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1599620,
+      "G_SRIJAN": 1599620
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-11-17-API",
+   "trade_date": "2016-11-17",
+   "symbol": "API",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 580,
+    "low": 549,
+    "volume": 2134,
+    "turnover": 1199412
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 580,
+      "G_CHUKUL": 580,
+      "G_SRIJAN": 580
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 549,
+      "G_CHUKUL": 549,
+      "G_SRIJAN": 549
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2134,
+      "G_CHUKUL": 2134,
+      "G_SRIJAN": 2134
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1199412,
+      "G_SRIJAN": 1199412
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-11-17-SKBBL",
+   "trade_date": "2016-11-17",
+   "symbol": "SKBBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 1652,
+    "low": 1579,
+    "volume": 3848,
+    "turnover": 6155188
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1652,
+      "G_CHUKUL": 1652,
+      "G_SRIJAN": 1652
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1579,
+      "G_CHUKUL": 1579,
+      "G_SRIJAN": 1579
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 3848,
+      "G_CHUKUL": 3848,
+      "G_SRIJAN": 3848
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 6155188,
+      "G_SRIJAN": 6155188
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-11-20-SHINE",
+   "trade_date": "2016-11-20",
+   "symbol": "SHINE",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "open": 555,
+    "high": 555,
+    "low": 540,
+    "volume": 1574,
+    "turnover": 858020
+   },
+   "unresolved_fields": [
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "open": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 555,
+      "G_SRIJAN": 555
+     }
+    },
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 555,
+      "G_CHUKUL": 555,
+      "G_SRIJAN": 555
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 540,
+      "G_CHUKUL": 540,
+      "G_SRIJAN": 540
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1574,
+      "G_CHUKUL": 1574,
+      "G_SRIJAN": 1574
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 858020,
+      "G_SRIJAN": 858020
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-11-21-HIDCL",
+   "trade_date": "2016-11-21",
+   "symbol": "HIDCL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 277,
+    "low": 260,
+    "close": 274,
+    "volume": 13058,
+    "turnover": 3474053
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 277,
+      "G_CHUKUL": 277,
+      "G_SRIJAN": 277
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 260,
+      "G_CHUKUL": 260,
+      "G_SRIJAN": 260
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_CHUKUL": 274,
+      "G_SRIJAN": 274
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 13058,
+      "G_CHUKUL": 13058,
+      "G_SRIJAN": 13058
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 3474053,
+      "G_SRIJAN": 3474053
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-11-21-SHINE",
+   "trade_date": "2016-11-21",
+   "symbol": "SHINE",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 540,
+    "low": 522,
+    "volume": 4699,
+    "turnover": 2491255
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 540,
+      "G_CHUKUL": 540,
+      "G_SRIJAN": 540
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 522,
+      "G_CHUKUL": 522,
+      "G_SRIJAN": 522
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 4699,
+      "G_CHUKUL": 4699,
+      "G_SRIJAN": 4699
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2491255,
+      "G_SRIJAN": 2491255
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-11-22-MFIL",
+   "trade_date": "2016-11-22",
+   "symbol": "MFIL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 400,
+    "low": 395,
+    "volume": 2786,
+    "turnover": 1107352
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 400,
+      "G_CHUKUL": 400,
+      "G_SRIJAN": 400
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 395,
+      "G_CHUKUL": 395,
+      "G_SRIJAN": 395
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 2786,
+      "G_CHUKUL": 2786,
+      "G_SRIJAN": 2786
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 1107352,
+      "G_SRIJAN": 1107352
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-11-23-GBBL",
+   "trade_date": "2016-11-23",
+   "symbol": "GBBL",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": 400,
+    "low": 380,
+    "volume": 25427,
+    "turnover": 9973581
+   },
+   "unresolved_fields": [
+    "open",
+    "close",
+    "txn_count"
+   ],
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 400,
+      "G_CHUKUL": 400,
+      "G_SRIJAN": 400
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 380,
+      "G_CHUKUL": 380,
+      "G_SRIJAN": 380
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 25427,
+      "G_CHUKUL": 25427,
+      "G_SRIJAN": 25427
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "all_votes": {
+      "G_FS": 9973581,
+      "G_SRIJAN": 9973581
+     }
+    }
+   },
+   "requires": "independent_reviewer_approval_and_release_gate",
+   "admitted_records": 0
+  }
+ ],
+ "admitted_records": 0
+}

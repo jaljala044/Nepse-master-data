@@ -1,0 +1,341 @@
+{
+ "artifact": "agent10_l5_production_consumers_2026-12-03",
+ "consumer": "Agent8 canonical_release @6ce240a7 (PR #74, vendored byte-identical) + release_gate p166.v1 + operator_sign @6ce240a7",
+ "producer": "agent10 ledger v5 @23eaa1d3",
+ "synthetic_root": "/var/folders/pr/6nq4yg0j4w7fbjwx8lr1g5d00000gn/T/a10l5_tmbwsuz_",
+ "corrections_integrated": 5,
+ "steps": {
+  "request": {
+   "request": "/var/folders/pr/6nq4yg0j4w7fbjwx8lr1g5d00000gn/T/a10l5_tmbwsuz_/root/evidence/release_gate_request_2026-12-03.json",
+   "tier_report_sha256": "61ad068d6381de945eb6c926a76cfcd1d552aebb79009b958e5c1ee70a947a0a"
+  },
+  "sign_gate": {
+   "_stdout": "signed APPROVE (release_gate_approval) -> /private/var/folders/pr/6nq4yg0j4w7fbjwx8lr1g5d00000gn/T/a10l5_tmbwsuz_/root/evidence/release_gate_approval.json\nNext: python3 tools/release_gate.py apply / apply-records, then canonical_release.py certify\n",
+   "_stderr": "",
+   "rc": 0
+  },
+  "apply": {
+   "admitted": 8,
+   "out": "/var/folders/pr/6nq4yg0j4w7fbjwx8lr1g5d00000gn/T/a10l5_tmbwsuz_/root/evidence/release_admission_2026-12-03.json",
+   "errors": [],
+   "release_state": "RELEASED"
+  },
+  "build": {
+   "counts": {
+    "admitted_matched": 8,
+    "archive_pre2011": 1,
+    "candidates_scanned": 9,
+    "canonical": 6,
+    "excluded_window_records": 1,
+    "not_admitted": 1
+   },
+   "dir": "/var/folders/pr/6nq4yg0j4w7fbjwx8lr1g5d00000gn/T/a10l5_tmbwsuz_/root/releases/generations/rel-2026-12-03",
+   "errors": [],
+   "generation_id": "rel-2026-12-03",
+   "ok": true
+  },
+  "verify": {
+   "errors": [],
+   "generation_id": "rel-2026-12-03",
+   "ok": true
+  },
+  "contract": {
+   "errors": [],
+   "ok": true,
+   "report": {
+    "checks": {
+     "approval_signature": "bound",
+     "ca_adjustment": "UNADJUSTED_raw_only",
+     "canonical/ohlcv_2016.csv": "fields_ok",
+     "canonical/ohlcv_2019.csv": "fields_ok",
+     "canonical/ohlcv_2026.csv": "fields_ok",
+     "chronology_status": "pass",
+     "dataset_scope": "pass",
+     "manifest_integrity": "pass",
+     "quarantine_preserved": "pass",
+     "source_provenance": "pass"
+    },
+    "ok": true,
+    "violations": []
+   }
+  },
+  "certify": {
+   "admitted_records": 0,
+   "blocked_records": 6,
+   "canonical_files_sha256": "976aaa061cf450cd816bb0adf99b0fffd258f9a3f550dd74ef9c83611105b0cd",
+   "dimension_counts": {
+    "UNVERIFIED": 54,
+    "VERIFIED": 12,
+    "adjusted_series=UNVERIFIED": 6,
+    "raw_price_authenticated=UNVERIFIED": 6,
+    "raw_price_eligible=UNVERIFIED": 6,
+    "source_bytes=UNVERIFIED": 6,
+    "turnover_evidence=UNVERIFIED": 6
+   },
+   "eligible_records": 0,
+   "gate_approval": {
+    "authenticated": false,
+    "authenticator": "p154_hmac+p156_keyring",
+    "errors": [
+     "operator_keyring_absent"
+    ]
+   },
+   "generated_at_utc": "2026-12-03T14:04:14.188353+00:00",
+   "generation_id": "rel-2026-12-03",
+   "generation_manifest_sha256": "bf19756cb76b2ef111242e6e835af4ae15e9c83752eb72ea6ad4dbef3a9fd4b1",
+   "kind": "canonical_record_certification",
+   "ledger": "canonical_record_certification_2026-12-03.csv",
+   "methodology_version": "release_gate.v1",
+   "notes": [
+    "ca_clearance VERIFIED only when a hash-bound corporate_action_clearance entry (payload_sha256 resolving to staged source bytes) covers the record's (security_id, trade_date) and the date is not a declared ex-date; CA_EVENT_PRESENT and uncovered records stay UNVERIFIED \u2014 the scanner CA gate stays closed without evidence",
+    "adjusted_series_eligible VERIFIED only for RAW_UNADJUSTED records inside a verified CA-free window (adjusted == raw); pending Agent-4 verified ex-date evidence for CA-affected records",
+    "price_basis RAW_UNADJUSTED: raw_price_eligible=VERIFIED only when the selected source row re-derives Decimal-exact from hash-verified bytes (observation validity); raw_price_authenticated additionally requires authenticated admission authority",
+    "source_provenance re-extracts OHLCV+volume from the original staged payload per record: MISSING_SOURCE_ROW /VALUE_MISMATCH/INCOMPLETE_EVIDENCE reject; NaN and Infinity are non-finite and rejected; turnover and transaction counts are not carried by the canonical schema and are not claimed",
+    "point_in_time requires timezone-aware available_at on/before the Nepal exchange day end (UTC+5:45); publication time is not separately recorded, acquisition (captured_at) and verification (generated_at) are never substituted for historical availability",
+    "admission_authority VERIFIED only via membership in the approval_sha256-bound approved key set AND an authenticated gate approval (hash-bound, APPROVED decision, named reviewer)",
+    "source_bytes VERIFIED only when the provenance_ref sha256 resolves to bytes present in staged source payloads; exception_ledger/nepse_official line refs without staged payloads remain UNVERIFIED",
+    "OHLCV/volume compared with exact Decimal equality (no float rounding); turnover is a separate dimension: the canonical schema carries no turnover field so SOURCE_TURNOVER_PRESENT_NOT_CARRIED means the source value exists, was re-derived Decimal-exact from hash-verified bytes and is carried in the generation-bound turnover sidecar (eligible-compatible); SOURCE_TURNOVER_MISSING means the source lacks it and blocks eligibility; UNVERIFIED means the source row itself did not verify",
+    "conflicting duplicate source rows for the same (symbol, trade_date) quarantine the record as CONFLICT_QUARANTINE; identical duplicates collapse",
+    "price_basis RAW_UNADJUSTED is authenticated: canonical row and candidate metadata must agree on raw basis AND the selected source row must verify; adjusted data relabeled raw fails authentication",
+    "point_in_time rejects naive/invalid timestamps; only timezone-aware available_at on/before trade_date end counts",
+    "eligible requires ALL dimensions; current count reflects missing CA/PIT evidence, not data defects"
+   ],
+   "ok": true,
+   "pit_rule": "point_in_time VERIFIED only when the record's available_at is on/before its trade_date; acquisition (captured_at) and verification (generated_at) timestamps are never substituted for historical availability",
+   "raw_price_eligible_records": 0,
+   "records": 6,
+   "schema_version": 1,
+   "summary_json": "canonical_record_certification_summary_2026-12-03.json",
+   "symbols_with_eligible_records": 0,
+   "turnover_sidecar": {
+    "basis": "turnover values re-derived Decimal-exact from hash-verified staged source bytes for records with source_provenance=VERIFIED; optional join for consumers \u2014 NOT a canonical-schema field; SOURCE_TURNOVER_MISSING records are absent by design",
+    "file": "canonical_record_turnover_2026-12-03.csv",
+    "records": 0
+   }
+  },
+  "bundle": {
+   "bundle": "staging_bundle_rel-2026-12-03_2026-12-03.json",
+   "dataset_admission_states": {
+    "broker_aggregates": "BLOCKED",
+    "corporate_actions": "BLOCKED",
+    "floorsheet": "BLOCKED",
+    "market_indices": "BLOCKED",
+    "sector_history": "BLOCKED",
+    "sector_indices": "BLOCKED",
+    "security_identities": "REFERENCE_BOUND"
+   },
+   "files": 11,
+   "hash_mismatches": [],
+   "ok": true
+  },
+  "acceptance": {
+   "coverage_ledger": "/private/var/folders/pr/6nq4yg0j4w7fbjwx8lr1g5d00000gn/T/a10l5_tmbwsuz_/root/evidence/release_security_coverage_2026-12-03.csv",
+   "gates": {
+    "approval_chain_valid": true,
+    "canonical_nonempty": true,
+    "dataset_admission_states": {
+     "broker_aggregates": "BLOCKED",
+     "corporate_actions": "BLOCKED",
+     "floorsheet": "BLOCKED",
+     "market_indices": "BLOCKED",
+     "sector_history": "BLOCKED",
+     "sector_indices": "BLOCKED",
+     "security_identities": "REFERENCE_BOUND"
+    },
+    "dependencies_verified": true,
+    "five_year_coverage": true,
+    "lifecycle_coverage_gt_50pct": true,
+    "no_synthetic_prices": true,
+    "scope_clean": true,
+    "three_year_coverage": true
+   },
+   "ok": true,
+   "report": "/private/var/folders/pr/6nq4yg0j4w7fbjwx8lr1g5d00000gn/T/a10l5_tmbwsuz_/root/evidence/release_acceptance_report_2026-12-03.json"
+  },
+  "gaps": {
+   "admitted_records": 0,
+   "caveats": [
+    "floorsheet evidence is bulk-candidate tape only; no_transaction_evidence_unresolved is NOT a confirmed non-trading session \u2014 a complete transaction tape is required to confirm non-trading",
+    "missing sessions are never forward-filled or synthesized",
+    "horizon windows anchor at each symbol's last observed session (delisted symbols evaluated on their own lifecycle window)"
+   ],
+   "contiguous_tail_histogram": {
+    "0": 6
+   },
+   "gap_ledger": "release_coverage_gaps_2026-12-03.csv",
+   "gap_rows": 118,
+   "generated_at_utc": "2026-12-03T14:04:15.274132+00:00",
+   "generation_id": "rel-2026-12-03",
+   "kind": "release_coverage_gap_summary",
+   "ok": true,
+   "per_horizon": {
+    "w150": {
+     "gap_dates": 23,
+     "no_transaction_evidence_unresolved": 23,
+     "symbols_deficient": 5,
+     "symbols_evaluated": 6,
+     "trade_evidence_no_canonical_row": 0
+    },
+    "w200": {
+     "gap_dates": 23,
+     "no_transaction_evidence_unresolved": 23,
+     "symbols_deficient": 5,
+     "symbols_evaluated": 6,
+     "trade_evidence_no_canonical_row": 0
+    },
+    "w252": {
+     "gap_dates": 23,
+     "no_transaction_evidence_unresolved": 23,
+     "symbols_deficient": 5,
+     "symbols_evaluated": 6,
+     "trade_evidence_no_canonical_row": 0
+    },
+    "w50": {
+     "gap_dates": 23,
+     "no_transaction_evidence_unresolved": 23,
+     "symbols_deficient": 5,
+     "symbols_evaluated": 6,
+     "trade_evidence_no_canonical_row": 0
+    },
+    "y3": {
+     "gap_dates": 13,
+     "no_transaction_evidence_unresolved": 13,
+     "symbols_deficient": 4,
+     "symbols_evaluated": 5,
+     "trade_evidence_no_canonical_row": 0
+    },
+    "y5": {
+     "gap_dates": 13,
+     "no_transaction_evidence_unresolved": 13,
+     "symbols_deficient": 4,
+     "symbols_evaluated": 5,
+     "trade_evidence_no_canonical_row": 0
+    }
+   },
+   "schema_version": 1,
+   "summary_json": "release_coverage_gap_summary_2026-12-03.json",
+   "symbols_evaluated": 6,
+   "warmup_200_contiguous_symbols": 0
+  },
+  "decision": {
+   "admitted_records": 0,
+   "class_counts": {
+    "current": 2,
+    "no_canonical_observations": 2,
+    "stale_unresolved_sessions": 2
+   },
+   "decision_date": "2026-04-28",
+   "decision_date_status": "verified_open",
+   "generated_at_utc": "2026-12-03T14:04:15.560375+00:00",
+   "generation_id": "rel-2026-12-03",
+   "kind": "release_decision_coverage",
+   "ledger": "release_decision_coverage_2026-12-03.csv",
+   "notes": [
+    "common certified decision date for ALL symbols - stale symbols cannot appear current via contiguous trailing observations",
+    "stale_missing_observations = floorsheet trade evidence exists for recent missing sessions (true gaps)",
+    "stale_unresolved_sessions = no trade evidence; likely no-trade/suspension but unconfirmed without complete transaction tape",
+    "confirmed non-trading requires a complete floorsheet tape - bulk-candidate tape is partial"
+   ],
+   "ok": true,
+   "schema_version": 1,
+   "summary_json": "release_decision_coverage_summary_2026-12-03.json",
+   "symbols_evaluated": 6
+  },
+  "activate_a": {
+   "active": "rel-2026-12-03",
+   "errors": [],
+   "ok": true,
+   "previous": null
+  },
+  "build_b": {
+   "ok": true
+  },
+  "activate_b": {
+   "active": "rel-2026-12-04",
+   "errors": [],
+   "ok": true,
+   "previous": "rel-2026-12-03"
+  },
+  "status": {
+   "current": "rel-2026-12-04",
+   "generations": [
+    {
+     "canonical": 6,
+     "generated_at_utc": "2026-12-03T14:04:13.195687+00:00",
+     "id": "rel-2026-12-03"
+    },
+    {
+     "canonical": 6,
+     "generated_at_utc": "2026-12-03T14:04:16.315841+00:00",
+     "id": "rel-2026-12-04"
+    }
+   ],
+   "previous": "rel-2026-12-03",
+   "stale_staging": []
+  },
+  "rollback": {
+   "active": "rel-2026-12-03",
+   "errors": [],
+   "ok": true,
+   "rolled_back_from": "rel-2026-12-04"
+  },
+  "status_after_rollback": {
+   "current": "rel-2026-12-03",
+   "generations": [
+    {
+     "canonical": 6,
+     "generated_at_utc": "2026-12-03T14:04:13.195687+00:00",
+     "id": "rel-2026-12-03"
+    },
+    {
+     "canonical": 6,
+     "generated_at_utc": "2026-12-03T14:04:16.315841+00:00",
+     "id": "rel-2026-12-04"
+    }
+   ],
+   "previous": "rel-2026-12-04",
+   "stale_staging": []
+  },
+  "tamper_verify": {
+   "errors": [
+    "digest_mismatch:canonical/ohlcv_2016.csv"
+   ],
+   "generation_id": "rel-2026-12-03",
+   "ok": false
+  }
+ },
+ "checks": {
+  "corrected_values_in_canonical": 5,
+  "corrected_expected": 5,
+  "session_date_alias": true,
+  "not_admitted_excluded": true,
+  "unchanged_control_present": true,
+  "excluded_window_not_canonical": true,
+  "pre2011_in_archive": true,
+  "tier_b_not_admitted": true,
+  "build_ok": true,
+  "verify_ok": true,
+  "tamper_rejected": true,
+  "certify_ran": true,
+  "bundle_ok": true,
+  "rollback_restored_previous": true,
+  "rollback_current_is_gen_a": true,
+  "real_repo_build_blocked": true
+ },
+ "all_checks_pass": true,
+ "real_repo": {
+  "build": {
+   "errors": [
+    "approval_attestation_unsupported",
+    "decision_not_approved",
+    "approval_request_mismatch",
+    "decided_at_invalid",
+    "missing_reviewer"
+   ],
+   "ok": false
+  },
+  "note": "real repo has no authenticated approval; build fails closed \u2014 unauthorized corrections cannot be admitted"
+ },
+ "admitted_records_real_repo": 0,
+ "research_only": true
+}

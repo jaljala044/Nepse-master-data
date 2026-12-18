@@ -1,0 +1,120 @@
+{
+ "task": "P219",
+ "generated": "2026-12-01",
+ "source_scores": [
+  {
+   "source": "chukul_floorsheet/bydate",
+   "classification": "INDEPENDENT_SECONDARY",
+   "lineage": "chukul_independent",
+   "authority_score": 4,
+   "independence": true,
+   "dates_2015_2026": 400
+  },
+  {
+   "source": "kaggle_floorsheet",
+   "classification": "SECONDARY_MIRROR",
+   "lineage": "merolagani_csv",
+   "authority_score": 3,
+   "independence": false,
+   "dates_2015_2026": 2538
+  },
+  {
+   "source": "rajeevpaudel_floorsheet_raw",
+   "classification": "SECONDARY_MIRROR",
+   "lineage": "merolagani_csv",
+   "authority_score": 3,
+   "independence": false,
+   "dates_2015_2026": 2401
+  },
+  {
+   "source": "hf_floorsheet",
+   "classification": "INDEPENDENT_SECONDARY",
+   "lineage": "urekmazino_hf",
+   "authority_score": 4,
+   "independence": true,
+   "dates_2015_2026": 603
+  },
+  {
+   "source": "yonepse_floorsheet_tail",
+   "classification": "INDEPENDENT_SECONDARY",
+   "lineage": "yonepse_shubhamnpk",
+   "authority_score": 4,
+   "independence": true,
+   "dates_2015_2026": 58
+  },
+  {
+   "source": "yonepse_floorsheet_gaps",
+   "classification": "INDEPENDENT_SECONDARY",
+   "lineage": "yonepse_shubhamnpk",
+   "authority_score": 4,
+   "independence": true,
+   "dates_2015_2026": 9
+  },
+  {
+   "source": "mazinod13_floorsheet",
+   "classification": "INDEPENDENT_SECONDARY",
+   "lineage": "mazinod13",
+   "authority_score": 4,
+   "independence": true,
+   "dates_2015_2026": 6
+  },
+  {
+   "source": "samir_repo_floorsheet",
+   "classification": "INDEPENDENT_SECONDARY",
+   "lineage": "samirwagle",
+   "authority_score": 4,
+   "independence": true,
+   "dates_2015_2026": 2
+  },
+  {
+   "source": "samir_floorsheet_2026-04",
+   "classification": "INDEPENDENT_SECONDARY",
+   "lineage": "samirwagle",
+   "authority_score": 4,
+   "independence": true,
+   "dates_2015_2026": 4
+  },
+  {
+   "source": "zeuton",
+   "classification": "SECONDARY_MIRROR",
+   "lineage": "nepse_history_api",
+   "authority_score": 3,
+   "independence": false,
+   "dates_2015_2026": 0
+  },
+  {
+   "source": "chukul_historydata",
+   "classification": "INDEPENDENT_SECONDARY",
+   "lineage": "chukul_independent",
+   "authority_score": 4,
+   "independence": true,
+   "dates_2015_2026": 0
+  },
+  {
+   "source": "srijan_nepse_data",
+   "classification": "SECONDARY_MIRROR",
+   "lineage": "nepse_history_api",
+   "authority_score": 3,
+   "independence": false,
+   "dates_2015_2026": 2720
+  },
+  {
+   "source": "menace_full",
+   "classification": "UNKNOWN_LINEAGE",
+   "lineage": "menace_unverified",
+   "authority_score": 1,
+   "independence": false,
+   "dates_2015_2026": 0
+  },
+  {
+   "source": "sharesansar_history",
+   "classification": "SECONDARY_MIRROR",
+   "lineage": "nepse_history_api",
+   "authority_score": 3,
+   "independence": false,
+   "dates_2015_2026": 0
+  }
+ ],
+ "note": "per-record scoring deferred; source-level only",
+ "admitted_records": 0
+}

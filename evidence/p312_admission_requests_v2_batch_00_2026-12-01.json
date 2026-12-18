@@ -1,0 +1,3052 @@
+{
+ "artifact": "p312_admission_requests_v2_batch_00",
+ "generated": "2026-12-01",
+ "batch": 0,
+ "records": 14,
+ "correction_requests": 14,
+ "validated": 14,
+ "rejected": 0,
+ "requests": [
+  {
+   "gap_id": "P266-OHV-2015-08-06-KMCDB",
+   "trade_date": "2015-08-06",
+   "symbol": "KMCDB",
+   "record_status": "VALIDATED_PARTIAL_CORRECTION",
+   "completeness": "PARTIAL_FIELD_CORRECTION",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "open": "1200",
+    "high": "1254",
+    "low": "1190",
+    "close": "1254",
+    "volume": "4194"
+   },
+   "unresolved_fields": [
+    "turnover",
+    "txn_count"
+   ],
+   "validation": {
+    "geometry": "ok",
+    "identity": "ok",
+    "session_status": "VERIFIED_OPEN"
+   },
+   "evidence": {
+    "open": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv",
+        "basis": "unadjusted",
+        "value": "1200"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-08-06.csv",
+        "basis": "unadjusted",
+        "value": "1200"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "1200"
+       }
+      ]
+     }
+    },
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-08-06.csv",
+        "basis": "raw_unadjusted",
+        "value": "1254"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv",
+        "basis": "unadjusted",
+        "value": "1254"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-08-06.csv",
+        "basis": "unadjusted",
+        "value": "1254"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "1254"
+       }
+      ]
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-08-06.csv",
+        "basis": "raw_unadjusted",
+        "value": "1190"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv",
+        "basis": "unadjusted",
+        "value": "1190"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-08-06.csv",
+        "basis": "unadjusted",
+        "value": "1190"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "1190"
+       }
+      ]
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv",
+        "basis": "unadjusted",
+        "value": "1254"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-08-06.csv",
+        "basis": "unadjusted",
+        "value": "1254"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "1254"
+       }
+      ]
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [
+      {
+       "group": "G_FS",
+       "value": "4214",
+       "reason": "floorsheet_exception_pair"
+      }
+     ],
+     "provenance": {
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv",
+        "basis": "unadjusted",
+        "value": "4194"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-08-06.csv",
+        "basis": "unadjusted",
+        "value": "4194"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "4194"
+       }
+      ]
+     }
+    }
+   },
+   "proposed_values_sha256": "a534805659d9def576dca5b34b150041b1f3f44b386b67f1a6a9b6da529101a8",
+   "evidence_sha256": "955542158895f0ae7c81f7c92e3a555f1cb2a9e843b6dd37662cd17b8cf3c3da",
+   "requires": "p150_authenticated_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2015-08-06-SHPC",
+   "trade_date": "2015-08-06",
+   "symbol": "SHPC",
+   "record_status": "VALIDATED_PARTIAL_CORRECTION",
+   "completeness": "PARTIAL_FIELD_CORRECTION",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "open": "692",
+    "high": "710",
+    "low": "678",
+    "close": "705",
+    "volume": "9790"
+   },
+   "unresolved_fields": [
+    "turnover",
+    "txn_count"
+   ],
+   "validation": {
+    "geometry": "ok",
+    "identity": "ok",
+    "session_status": "VERIFIED_OPEN"
+   },
+   "evidence": {
+    "open": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv",
+        "basis": "unadjusted",
+        "value": "692"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-08-06.csv",
+        "basis": "unadjusted",
+        "value": "692"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "692"
+       }
+      ]
+     }
+    },
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-08-06.csv",
+        "basis": "raw_unadjusted",
+        "value": "710"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv",
+        "basis": "unadjusted",
+        "value": "710"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-08-06.csv",
+        "basis": "unadjusted",
+        "value": "710"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "710"
+       }
+      ]
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-08-06.csv",
+        "basis": "raw_unadjusted",
+        "value": "678"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv",
+        "basis": "unadjusted",
+        "value": "678"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-08-06.csv",
+        "basis": "unadjusted",
+        "value": "678"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "678"
+       }
+      ]
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv",
+        "basis": "unadjusted",
+        "value": "705"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-08-06.csv",
+        "basis": "unadjusted",
+        "value": "705"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "705"
+       }
+      ]
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [
+      {
+       "group": "G_FS",
+       "value": "9808",
+       "reason": "floorsheet_exception_pair"
+      }
+     ],
+     "provenance": {
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv",
+        "basis": "unadjusted",
+        "value": "9790"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-08-06.csv",
+        "basis": "unadjusted",
+        "value": "9790"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "9790"
+       }
+      ]
+     }
+    }
+   },
+   "proposed_values_sha256": "c7c9ff5b6f7c22d3601af30ac8f4cfa5c66ba332614379e480027f70205dba0a",
+   "evidence_sha256": "c156753f579d691919e4280d95bd6a1e9131edabb6ecbbff13beb766dca53433",
+   "requires": "p150_authenticated_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2015-11-03-BARUN",
+   "trade_date": "2015-11-03",
+   "symbol": "BARUN",
+   "record_status": "VALIDATED_PARTIAL_CORRECTION",
+   "completeness": "PARTIAL_FIELD_CORRECTION",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": "378",
+    "low": "357",
+    "close": "368",
+    "volume": "620",
+    "turnover": "226400"
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "validation": {
+    "geometry": "ok",
+    "identity": "ok",
+    "session_status": "VERIFIED_OPEN"
+   },
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-11-03.csv",
+        "basis": "raw_unadjusted",
+        "value": "378"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv",
+        "basis": "unadjusted",
+        "value": "378"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-11-03.csv",
+        "basis": "unadjusted",
+        "value": "378"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "378"
+       }
+      ]
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-11-03.csv",
+        "basis": "raw_unadjusted",
+        "value": "357"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv",
+        "basis": "unadjusted",
+        "value": "357"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-11-03.csv",
+        "basis": "unadjusted",
+        "value": "357"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "357"
+       }
+      ]
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv",
+        "basis": "unadjusted",
+        "value": "368"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-11-03.csv",
+        "basis": "unadjusted",
+        "value": "368"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "368"
+       }
+      ]
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": "560"
+     },
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-11-03.csv",
+        "basis": "raw_unadjusted",
+        "value": "620"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-11-03.csv",
+        "basis": "unadjusted",
+        "value": "620"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "620"
+       }
+      ]
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-11-03.csv",
+        "basis": "raw_unadjusted",
+        "value": "226400"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-11-03.csv",
+        "basis": "unadjusted",
+        "value": "226400"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "226400"
+       }
+      ]
+     }
+    }
+   },
+   "proposed_values_sha256": "6c30634da395b66aedb35e0b98c4516dff6cbeaa5d869d6ff95e294962de2efa",
+   "evidence_sha256": "bc5ed2ebf78712104b420b8569d86d77566db509aac30ccb27b133c47d879f2c",
+   "requires": "p150_authenticated_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2015-11-03-LLBS",
+   "trade_date": "2015-11-03",
+   "symbol": "LLBS",
+   "record_status": "VALIDATED_PARTIAL_CORRECTION",
+   "completeness": "PARTIAL_FIELD_CORRECTION",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": "815",
+    "low": "815",
+    "close": "815",
+    "volume": "651",
+    "turnover": "530565"
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "validation": {
+    "geometry": "ok",
+    "identity": "ok",
+    "session_status": "VERIFIED_OPEN"
+   },
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-11-03.csv",
+        "basis": "raw_unadjusted",
+        "value": "815"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv",
+        "basis": "unadjusted",
+        "value": "815"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-11-03.csv",
+        "basis": "unadjusted",
+        "value": "815"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "815"
+       }
+      ]
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-11-03.csv",
+        "basis": "raw_unadjusted",
+        "value": "815"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv",
+        "basis": "unadjusted",
+        "value": "815"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-11-03.csv",
+        "basis": "unadjusted",
+        "value": "815"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "815"
+       }
+      ]
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv",
+        "basis": "unadjusted",
+        "value": "815"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-11-03.csv",
+        "basis": "unadjusted",
+        "value": "815"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "815"
+       }
+      ]
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": "100"
+     },
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-11-03.csv",
+        "basis": "raw_unadjusted",
+        "value": "651"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-11-03.csv",
+        "basis": "unadjusted",
+        "value": "651"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "651"
+       }
+      ]
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-11-03.csv",
+        "basis": "raw_unadjusted",
+        "value": "530565"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-11-03.csv",
+        "basis": "unadjusted",
+        "value": "530565"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "530565"
+       }
+      ]
+     }
+    }
+   },
+   "proposed_values_sha256": "53e186d7ccb271daec04de1fb1d6497bf0452b264285d34de955bd33901c84ec",
+   "evidence_sha256": "6711f7f0662f2cfd8ca37254045a159a4d7abb060a8b21dd89f93335d6ebc544",
+   "requires": "p150_authenticated_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2015-11-03-NBL",
+   "trade_date": "2015-11-03",
+   "symbol": "NBL",
+   "record_status": "VALIDATED_PARTIAL_CORRECTION",
+   "completeness": "PARTIAL_FIELD_CORRECTION",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": "261",
+    "low": "252",
+    "close": "253",
+    "volume": "10587",
+    "turnover": "2717180"
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "validation": {
+    "geometry": "ok",
+    "identity": "ok",
+    "session_status": "VERIFIED_OPEN"
+   },
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-11-03.csv",
+        "basis": "raw_unadjusted",
+        "value": "261"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv",
+        "basis": "unadjusted",
+        "value": "261"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-11-03.csv",
+        "basis": "unadjusted",
+        "value": "261"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "261"
+       }
+      ]
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-11-03.csv",
+        "basis": "raw_unadjusted",
+        "value": "252"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv",
+        "basis": "unadjusted",
+        "value": "252"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-11-03.csv",
+        "basis": "unadjusted",
+        "value": "252"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "252"
+       }
+      ]
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv",
+        "basis": "unadjusted",
+        "value": "253"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-11-03.csv",
+        "basis": "unadjusted",
+        "value": "253"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "253"
+       }
+      ]
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": "10187"
+     },
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-11-03.csv",
+        "basis": "raw_unadjusted",
+        "value": "10587"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-11-03.csv",
+        "basis": "unadjusted",
+        "value": "10587"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "10587"
+       }
+      ]
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-11-03.csv",
+        "basis": "raw_unadjusted",
+        "value": "2717180"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-11-03.csv",
+        "basis": "unadjusted",
+        "value": "2717180"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "2717180"
+       }
+      ]
+     }
+    }
+   },
+   "proposed_values_sha256": "4c5e10552f785cd9e1125cb63de68a37cf13d59be011c079df0148ca3ca33319",
+   "evidence_sha256": "38234fb8139a8ca8401867238a0db5549b07cb5a082de5e4a4fcf34aeafabdac",
+   "requires": "p150_authenticated_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2015-11-29-NMB",
+   "trade_date": "2015-11-29",
+   "symbol": "NMB",
+   "record_status": "VALIDATED_PARTIAL_CORRECTION",
+   "completeness": "PARTIAL_FIELD_CORRECTION",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": "417",
+    "low": "404",
+    "close": "415",
+    "volume": "8963",
+    "turnover": "3104379"
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "validation": {
+    "geometry": "ok",
+    "identity": "ok",
+    "session_status": "VERIFIED_OPEN"
+   },
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-11-29.csv",
+        "basis": "raw_unadjusted",
+        "value": "417"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv",
+        "basis": "unadjusted",
+        "value": "417"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-11-29.csv",
+        "basis": "unadjusted",
+        "value": "417"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "417"
+       }
+      ]
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_FS": "274"
+     },
+     "restricted_votes": [],
+     "provenance": {
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv",
+        "basis": "unadjusted",
+        "value": "404"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-11-29.csv",
+        "basis": "unadjusted",
+        "value": "404"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "404"
+       }
+      ]
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv",
+        "basis": "unadjusted",
+        "value": "415"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-11-29.csv",
+        "basis": "unadjusted",
+        "value": "415"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "415"
+       }
+      ]
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-11-29.csv",
+        "basis": "raw_unadjusted",
+        "value": "8963"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv",
+        "basis": "unadjusted",
+        "value": "8963"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-11-29.csv",
+        "basis": "unadjusted",
+        "value": "8963"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "8963"
+       }
+      ]
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2015-11-29.csv",
+        "basis": "raw_unadjusted",
+        "value": "3104379"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2015/2015-11-29.csv",
+        "basis": "unadjusted",
+        "value": "3104379"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "3104379"
+       }
+      ]
+     }
+    }
+   },
+   "proposed_values_sha256": "f92e91036448b9d8bced7fd2f45dee583fe27b9b89c07b43de51cfc94140def5",
+   "evidence_sha256": "dda36b577406f439c997085446b566e67a75f71871b8ca8a2bf509abfaf5e1d6",
+   "requires": "p150_authenticated_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-01-17-NBL",
+   "trade_date": "2016-01-17",
+   "symbol": "NBL",
+   "record_status": "VALIDATED_PARTIAL_CORRECTION",
+   "completeness": "PARTIAL_FIELD_CORRECTION",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": "335",
+    "low": "319",
+    "close": "330",
+    "volume": "170631"
+   },
+   "unresolved_fields": [
+    "open",
+    "turnover",
+    "txn_count"
+   ],
+   "validation": {
+    "geometry": "ok",
+    "identity": "ok",
+    "session_status": "VERIFIED_OPEN"
+   },
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-01-17.csv",
+        "basis": "raw_unadjusted",
+        "value": "335"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "335"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "335"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-01-17.csv",
+        "basis": "unadjusted",
+        "value": "335"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "335"
+       }
+      ]
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-01-17.csv",
+        "basis": "raw_unadjusted",
+        "value": "319"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "319"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "319"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-01-17.csv",
+        "basis": "unadjusted",
+        "value": "319"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "319"
+       }
+      ]
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "330"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "330"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-01-17.csv",
+        "basis": "unadjusted",
+        "value": "330"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "330"
+       }
+      ]
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": "156131"
+     },
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-01-17.csv",
+        "basis": "raw_unadjusted",
+        "value": "170631"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-01-17.csv",
+        "basis": "unadjusted",
+        "value": "170631"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "170631"
+       }
+      ]
+     }
+    }
+   },
+   "proposed_values_sha256": "7e06ee91d088f98a7c5a62121e1b82e9b8310ddc23bf3d5787982d3bdd058d78",
+   "evidence_sha256": "86681951f7dfda21eed01f1368e089fd1fc1c0214c6f974fed408b4c77a0f018",
+   "requires": "p150_authenticated_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-01-17-NLG",
+   "trade_date": "2016-01-17",
+   "symbol": "NLG",
+   "record_status": "VALIDATED_PARTIAL_CORRECTION",
+   "completeness": "PARTIAL_FIELD_CORRECTION",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": "810",
+    "low": "790",
+    "close": "800",
+    "volume": "1057",
+    "turnover": "842710"
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "validation": {
+    "geometry": "ok",
+    "identity": "ok",
+    "session_status": "VERIFIED_OPEN"
+   },
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-01-17.csv",
+        "basis": "raw_unadjusted",
+        "value": "810"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "810"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "810"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-01-17.csv",
+        "basis": "unadjusted",
+        "value": "810"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "810"
+       }
+      ]
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": "800"
+     },
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-01-17.csv",
+        "basis": "raw_unadjusted",
+        "value": "790"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-01-17.csv",
+        "basis": "unadjusted",
+        "value": "790"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "790"
+       }
+      ]
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "800"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "800"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-01-17.csv",
+        "basis": "unadjusted",
+        "value": "800"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "800"
+       }
+      ]
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": "357"
+     },
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-01-17.csv",
+        "basis": "raw_unadjusted",
+        "value": "1057"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-01-17.csv",
+        "basis": "unadjusted",
+        "value": "1057"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "1057"
+       }
+      ]
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-01-17.csv",
+        "basis": "raw_unadjusted",
+        "value": "842710"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-01-17.csv",
+        "basis": "unadjusted",
+        "value": "842710"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "842710"
+       }
+      ]
+     }
+    }
+   },
+   "proposed_values_sha256": "ca2e51a14f3f4738a745513702a4cff31af6a7cb498efc394d271d3058293df2",
+   "evidence_sha256": "4c5a3cf61658ba1636b45b65246d560a2b96892ede67476895fce96a6cb86538",
+   "requires": "p150_authenticated_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-05-12-FMDBL",
+   "trade_date": "2016-05-12",
+   "symbol": "FMDBL",
+   "record_status": "VALIDATED_PARTIAL_CORRECTION",
+   "completeness": "PARTIAL_FIELD_CORRECTION",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": "1377",
+    "low": "1312",
+    "close": "1350",
+    "volume": "11250",
+    "turnover": "15142795"
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "validation": {
+    "geometry": "ok",
+    "identity": "ok",
+    "session_status": "VERIFIED_OPEN"
+   },
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-05-12.csv",
+        "basis": "raw_unadjusted",
+        "value": "1377"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "1377"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "1377"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-05-12.csv",
+        "basis": "unadjusted",
+        "value": "1377"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "1377"
+       }
+      ]
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-05-12.csv",
+        "basis": "raw_unadjusted",
+        "value": "1312"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "1312"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "1312"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-05-12.csv",
+        "basis": "unadjusted",
+        "value": "1312"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "1312"
+       }
+      ]
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "1350"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "1350"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-05-12.csv",
+        "basis": "unadjusted",
+        "value": "1350"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "1350"
+       }
+      ]
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": "7000"
+     },
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-05-12.csv",
+        "basis": "raw_unadjusted",
+        "value": "11250"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-05-12.csv",
+        "basis": "unadjusted",
+        "value": "11250"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "11250"
+       }
+      ]
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-05-12.csv",
+        "basis": "raw_unadjusted",
+        "value": "15142795"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-05-12.csv",
+        "basis": "unadjusted",
+        "value": "15142795"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "15142795"
+       }
+      ]
+     }
+    }
+   },
+   "proposed_values_sha256": "8e6e8db62bd1cba21cf9b0ccaaf78ca08c3bff4bbca43051094c51d360301ed9",
+   "evidence_sha256": "f672df780fcf30662e267a9447bfc7e19e9881620566e68bcf93897100e8059e",
+   "requires": "p150_authenticated_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-05-12-LLBS",
+   "trade_date": "2016-05-12",
+   "symbol": "LLBS",
+   "record_status": "VALIDATED_PARTIAL_CORRECTION",
+   "completeness": "PARTIAL_FIELD_CORRECTION",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": "2470",
+    "low": "2445",
+    "close": "2450",
+    "volume": "518",
+    "turnover": "1269795"
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "validation": {
+    "geometry": "ok",
+    "identity": "ok",
+    "session_status": "VERIFIED_OPEN"
+   },
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": "2450"
+     },
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-05-12.csv",
+        "basis": "raw_unadjusted",
+        "value": "2470"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-05-12.csv",
+        "basis": "unadjusted",
+        "value": "2470"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "2470"
+       }
+      ]
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-05-12.csv",
+        "basis": "raw_unadjusted",
+        "value": "2445"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "2445"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "2445"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-05-12.csv",
+        "basis": "unadjusted",
+        "value": "2445"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "2445"
+       }
+      ]
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "2450"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "2450"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-05-12.csv",
+        "basis": "unadjusted",
+        "value": "2450"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "2450"
+       }
+      ]
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": "248"
+     },
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-05-12.csv",
+        "basis": "raw_unadjusted",
+        "value": "518"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-05-12.csv",
+        "basis": "unadjusted",
+        "value": "518"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "518"
+       }
+      ]
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-05-12.csv",
+        "basis": "raw_unadjusted",
+        "value": "1269795"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-05-12.csv",
+        "basis": "unadjusted",
+        "value": "1269795"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "1269795"
+       }
+      ]
+     }
+    }
+   },
+   "proposed_values_sha256": "8cb8b456b226759863811bd41434062c7efaaf8608ee34829381c96399bf3515",
+   "evidence_sha256": "c56f54cc363d2a459690fdbb8d0ad36aba3572f845659ee6fa31c66545541f00",
+   "requires": "p150_authenticated_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-06-09-NBL",
+   "trade_date": "2016-06-09",
+   "symbol": "NBL",
+   "record_status": "VALIDATED_PARTIAL_CORRECTION",
+   "completeness": "PARTIAL_FIELD_CORRECTION",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": "470",
+    "low": "461",
+    "close": "465",
+    "volume": "47011"
+   },
+   "unresolved_fields": [
+    "open",
+    "turnover",
+    "txn_count"
+   ],
+   "validation": {
+    "geometry": "ok",
+    "identity": "ok",
+    "session_status": "VERIFIED_OPEN"
+   },
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-06-09.csv",
+        "basis": "raw_unadjusted",
+        "value": "470"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "470"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "470"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-06-09.csv",
+        "basis": "unadjusted",
+        "value": "470"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "470"
+       }
+      ]
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-06-09.csv",
+        "basis": "raw_unadjusted",
+        "value": "461"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "461"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "461"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-06-09.csv",
+        "basis": "unadjusted",
+        "value": "461"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "461"
+       }
+      ]
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "465"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "465"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-06-09.csv",
+        "basis": "unadjusted",
+        "value": "465"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "465"
+       }
+      ]
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [
+      {
+       "group": "G_FS",
+       "value": "47511",
+       "reason": "floorsheet_exception_pair"
+      }
+     ],
+     "provenance": {
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "47011"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "47011"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-06-09.csv",
+        "basis": "unadjusted",
+        "value": "47011"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "47011"
+       }
+      ]
+     }
+    }
+   },
+   "proposed_values_sha256": "3e0b94f8bc6ce23999bf55869362994657a05e83d47e90acbcf22004810682be",
+   "evidence_sha256": "150ff0cf990d4354d5daf10907fb4de3b308d62c73c10d516d5f608bcedb88d9",
+   "requires": "p150_authenticated_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-07-04-NMB",
+   "trade_date": "2016-07-04",
+   "symbol": "NMB",
+   "record_status": "VALIDATED_PARTIAL_CORRECTION",
+   "completeness": "PARTIAL_FIELD_CORRECTION",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "open": "800",
+    "high": "800",
+    "low": "789",
+    "close": "790",
+    "volume": "21718"
+   },
+   "unresolved_fields": [
+    "turnover",
+    "txn_count"
+   ],
+   "validation": {
+    "geometry": "ok",
+    "identity": "ok",
+    "session_status": "VERIFIED_OPEN"
+   },
+   "evidence": {
+    "open": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "800"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "800"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-07-04.csv",
+        "basis": "unadjusted",
+        "value": "800"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "800"
+       }
+      ]
+     }
+    },
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-07-04.csv",
+        "basis": "raw_unadjusted",
+        "value": "800"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "800"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "800"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-07-04.csv",
+        "basis": "unadjusted",
+        "value": "800"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "800"
+       }
+      ]
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_FS": "587"
+     },
+     "restricted_votes": [],
+     "provenance": {
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "789"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "789"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-07-04.csv",
+        "basis": "unadjusted",
+        "value": "789"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "789"
+       }
+      ]
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "790"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "790"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-07-04.csv",
+        "basis": "unadjusted",
+        "value": "790"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "790"
+       }
+      ]
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-07-04.csv",
+        "basis": "raw_unadjusted",
+        "value": "21718"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "21718"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "21718"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-07-04.csv",
+        "basis": "unadjusted",
+        "value": "21718"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "21718"
+       }
+      ]
+     }
+    }
+   },
+   "proposed_values_sha256": "df4daf49f1214149b6aeaf5493867991ca90465380fff8475afd62bc2a3b3f05",
+   "evidence_sha256": "16946cb8db658606ff2ec90be68e15fd915c950bfccfdd68e9e5b33569d12331",
+   "requires": "p150_authenticated_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-07-25-HIDCL",
+   "trade_date": "2016-07-25",
+   "symbol": "HIDCL",
+   "record_status": "VALIDATED_PARTIAL_CORRECTION",
+   "completeness": "PARTIAL_FIELD_CORRECTION",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "open": "410",
+    "high": "432",
+    "low": "405",
+    "close": "430",
+    "volume": "45118"
+   },
+   "unresolved_fields": [
+    "turnover",
+    "txn_count"
+   ],
+   "validation": {
+    "geometry": "ok",
+    "identity": "ok",
+    "session_status": "VERIFIED_OPEN"
+   },
+   "evidence": {
+    "open": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "410"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "410"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-07-25.csv",
+        "basis": "unadjusted",
+        "value": "410"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "410"
+       }
+      ]
+     }
+    },
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-07-25.csv",
+        "basis": "raw_unadjusted",
+        "value": "432"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "432"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "432"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-07-25.csv",
+        "basis": "unadjusted",
+        "value": "432"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "432"
+       }
+      ]
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-07-25.csv",
+        "basis": "raw_unadjusted",
+        "value": "405"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "405"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "405"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-07-25.csv",
+        "basis": "unadjusted",
+        "value": "405"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "405"
+       }
+      ]
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "430"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "430"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-07-25.csv",
+        "basis": "unadjusted",
+        "value": "430"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "430"
+       }
+      ]
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [
+      {
+       "group": "G_FS",
+       "value": "45174",
+       "reason": "floorsheet_exception_pair"
+      }
+     ],
+     "provenance": {
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "45118"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "45118"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-07-25.csv",
+        "basis": "unadjusted",
+        "value": "45118"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "45118"
+       }
+      ]
+     }
+    }
+   },
+   "proposed_values_sha256": "d535de0ceadeb510c7cf42050582e6e34648349a71bc03f9c085fd153b8f752b",
+   "evidence_sha256": "d6e217af561415900bdb44190252d0e155e392bfb7919be2a5bc92a2875cf20f",
+   "requires": "p150_authenticated_approval_and_release_gate",
+   "admitted_records": 0
+  },
+  {
+   "gap_id": "P266-OHV-2016-11-08-JSLBB",
+   "trade_date": "2016-11-08",
+   "symbol": "JSLBB",
+   "record_status": "VALIDATED_PARTIAL_CORRECTION",
+   "completeness": "PARTIAL_FIELD_CORRECTION",
+   "requested_action": "ADMIT_CORRECTED_FIELD_VALUES",
+   "corrected_fields": {
+    "high": "3100",
+    "low": "2901",
+    "close": "3060",
+    "volume": "1355",
+    "turnover": "4067900"
+   },
+   "unresolved_fields": [
+    "open",
+    "txn_count"
+   ],
+   "validation": {
+    "geometry": "ok",
+    "identity": "ok",
+    "session_status": "VERIFIED_OPEN"
+   },
+   "evidence": {
+    "high": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-11-08.csv",
+        "basis": "raw_unadjusted",
+        "value": "3100"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "3100"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "3100"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-11-08.csv",
+        "basis": "unadjusted",
+        "value": "3100"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "3100"
+       }
+      ]
+     }
+    },
+    "low": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-11-08.csv",
+        "basis": "raw_unadjusted",
+        "value": "2901"
+       }
+      ],
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "2901"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "2901"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-11-08.csv",
+        "basis": "unadjusted",
+        "value": "2901"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "2901"
+       }
+      ]
+     }
+    },
+    "close": {
+     "supporting_groups": [
+      "G_CHUKUL",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_CHUKUL": [
+       {
+        "source": "chukul_historydata",
+        "artifact": "data/staging/chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv",
+        "basis": "unadjusted",
+        "value": "3060"
+       },
+       {
+        "source": "ten_year_ohlcv",
+        "artifact": "data/staging/ten_year_ohlcv/ten_year_2016.csv",
+        "basis": "unadjusted",
+        "value": "3060"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-11-08.csv",
+        "basis": "unadjusted",
+        "value": "3060"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "3060"
+       }
+      ]
+     }
+    },
+    "volume": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {
+      "G_CHUKUL": "1345"
+     },
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-11-08.csv",
+        "basis": "raw_unadjusted",
+        "value": "1355"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-11-08.csv",
+        "basis": "unadjusted",
+        "value": "1355"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "1355"
+       }
+      ]
+     }
+    },
+    "turnover": {
+     "supporting_groups": [
+      "G_FS",
+      "G_SRIJAN"
+     ],
+     "dissenting": {},
+     "restricted_votes": [],
+     "provenance": {
+      "G_FS": [
+       {
+        "source": "p213_reconstructed_ohlcv_v2",
+        "artifact": "evidence/p213_reconstructed_ohlcv_v2/2016-11-08.csv",
+        "basis": "raw_unadjusted",
+        "value": "4067900"
+       }
+      ],
+      "G_SRIJAN": [
+       {
+        "source": "srijan_nepse_data",
+        "artifact": "data/staging/srijan_nepse_data/daily/2016/2016-11-08.csv",
+        "basis": "unadjusted",
+        "value": "4067900"
+       },
+       {
+        "source": "zeuton_nepse_prices",
+        "artifact": "data/staging/zeuton/nepse_prices.csv",
+        "basis": "unadjusted",
+        "value": "4067900"
+       }
+      ]
+     }
+    }
+   },
+   "proposed_values_sha256": "9021176bb4bdfa9b32cf98881907ca72497f78174e8f89bb92210ba7358503a3",
+   "evidence_sha256": "a63704d2cefa47def57b9696fbfb386d4b093fb2aaaddbe08fccd48f3f497f82",
+   "requires": "p150_authenticated_approval_and_release_gate",
+   "admitted_records": 0
+  }
+ ],
+ "admitted_records": 0
+}

@@ -1,0 +1,34 @@
+{
+ "admitted_records": 0,
+ "blocked_records": 211311,
+ "canonical_files_sha256": "61bbf76d4a07778334a9d620375ccdad797c52a61f5ab1389aaaaea459847658",
+ "dimension_counts": {
+  "RAW_UNADJUSTED": 211311,
+  "UNVERIFIED": 717467,
+  "VERIFIED": 973021,
+  "adjusted_series=UNVERIFIED": 211311,
+  "raw_price_eligible=VERIFIED": 211311,
+  "source_bytes=UNVERIFIED": 83534,
+  "source_bytes=VERIFIED": 127777
+ },
+ "eligible_records": 0,
+ "generated_at_utc": "2026-12-02T09:18:21.360797+00:00",
+ "generation_id": "rel-2026-12-02n",
+ "generation_manifest_sha256": "f8fae8c4a45e4cbb28276b50004a5edf9850164629f21a457f842bb48680056d",
+ "kind": "canonical_record_certification",
+ "ledger": "canonical_record_certification_2026-12-02p.csv",
+ "notes": [
+  "ca_clearance UNVERIFIED for every record - no per-record corporate-action evidence exists; scanner CA gate stays closed",
+  "price_basis RAW_UNADJUSTED: raw_price_eligible=VERIFIED (valid historical observation) but adjusted_series_eligible=UNVERIFIED pending Agent-4 CA adjustment engine",
+  "admission_authority VERIFIED only via membership in the approval_sha256-bound approved key set AND an authenticated gate approval (hash-bound, APPROVED decision, named reviewer)",
+  "source_bytes VERIFIED only when the provenance_ref sha256 resolves to bytes present in staged source payloads; exception_ledger/nepse_official line refs without staged payloads remain UNVERIFIED",
+  "OHLCV/volume compared with exact Decimal equality (no float rounding); turnover/transaction counts are absent from candidate schema and not claimed",
+  "point_in_time rejects naive/invalid timestamps; only timezone-aware available_at on/before trade_date end counts",
+  "eligible requires ALL dimensions; current count reflects missing CA/PIT evidence, not data defects"
+ ],
+ "pit_rule": "point_in_time VERIFIED only when the record's available_at is on/before its trade_date; acquisition (captured_at) and verification (generated_at) timestamps are never substituted for historical availability",
+ "raw_price_eligible_records": 211311,
+ "records": 211311,
+ "schema_version": 1,
+ "symbols_with_eligible_records": 0
+}

@@ -1,0 +1,665 @@
+{
+ "acceptance_gates": {
+  "approval_chain_valid": true,
+  "canonical_nonempty": true,
+  "five_year_coverage": true,
+  "lifecycle_coverage_gt_50pct": true,
+  "no_synthetic_prices": true,
+  "scope_clean": true,
+  "three_year_coverage": true
+ },
+ "ai_training_eligibility": "blocked_pending_independent_review",
+ "backtesting_eligibility": "blocked_pending_independent_review",
+ "coverage_by_dataset": {
+  "broker_aggregates": [
+   0,
+   "unavailable"
+  ],
+  "calendar_active_sessions": 2719,
+  "corporate_actions": [
+   3,
+   "released"
+  ],
+  "floorsheet": [
+   10021,
+   "released"
+  ],
+  "market_indices": [
+   195,
+   "released"
+  ],
+  "ohlcv": 211311,
+  "sector_history": [
+   39992,
+   "released"
+  ],
+  "sector_indices": [
+   1558,
+   "released"
+  ],
+  "security_identities": [
+   281,
+   "released"
+  ],
+  "security_master": 281
+ },
+ "coverage_by_security": {
+  "lifecycle_coverage_ratio": 0.726,
+  "per_symbol": [
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "ACLBSL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "ADBL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "ALICL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "BBC",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "BFC",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "BNL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "BNT",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "BPCL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "CBBL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "CHCL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "CIT",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "CORBL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "CZBIL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "DDBL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "EBL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "EDBL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "GBIME",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "GBLBS",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "GFCL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "GILB",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "GMFIL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "HBL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "HDL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "HEI",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "HLBSL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "HLI",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "ICFC",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "IGI",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "JBBL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "JFL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "KBL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "LICN",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "LSL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "MBL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "MDB",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "MLBBL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "MNBBL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "NABBC",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "NABIL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "NFS",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "NHPC",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "NICA",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "NICL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "NIL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "NLIC",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "NLICL",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "NLO",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "NMBMF",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "NTC",
+    "warmup_200_sufficient": false
+   },
+   {
+    "coverage": 0.0,
+    "expected_sessions": 2719,
+    "max_session_gap": 0,
+    "missing": 2719,
+    "observed_sessions": 0,
+    "symbol": "NUBL",
+    "warmup_200_sufficient": false
+   }
+  ],
+  "per_symbol_truncated": true,
+  "symbols_fully_covered": 6,
+  "symbols_in_master": 281,
+  "symbols_warmup_200_sufficient": 180,
+  "symbols_with_canonical_rows": 204
+ },
+ "coverage_by_year": {
+  "2015": {
+   "records": 1446,
+   "sessions": 217
+  },
+  "2016": {
+   "records": 2987,
+   "sessions": 231
+  },
+  "2017": {
+   "records": 6888,
+   "sessions": 230
+  },
+  "2018": {
+   "records": 9795,
+   "sessions": 240
+  },
+  "2019": {
+   "records": 13711,
+   "sessions": 245
+  },
+  "2020": {
+   "records": 12204,
+   "sessions": 184
+  },
+  "2021": {
+   "records": 19251,
+   "sessions": 239
+  },
+  "2022": {
+   "records": 23890,
+   "sessions": 242
+  },
+  "2023": {
+   "records": 30346,
+   "sessions": 227
+  },
+  "2024": {
+   "records": 28344,
+   "sessions": 232
+  },
+  "2025": {
+   "records": 27654,
+   "sessions": 225
+  },
+  "2026": {
+   "records": 34795,
+   "sessions": 207
+  }
+ },
+ "duplicate_reconciliation": {
+  "conflicting": 0,
+  "groups": 37699,
+  "identical": 37699,
+  "ledger": "held/duplicate_reconciliation.json"
+ },
+ "eligible_record_counts": {
+  "archive_pre2011": 0,
+  "canonical": 211311
+ },
+ "external_dependencies": {
+  "pr35_purge_2011_2014": {
+   "artifact_sha256": null,
+   "note": "window gate + tier purges; builder enforces scope independently",
+   "ref": "chore/purge-2011-2014",
+   "sha": "502ac9117b07",
+   "status": "delivered"
+  },
+  "pr36_reconstruction_integrity": {
+   "artifact_sha256": null,
+   "ref": "p316/p320-reconstruction-integrity",
+   "sha": "da2c073a2e6e",
+   "status": "delivered"
+  },
+  "pr37_correction_staging_hardening": {
+   "artifact_sha256": null,
+   "ref": "p309/p308-hardening",
+   "sha": "88722d399026",
+   "status": "delivered"
+  },
+  "pr39_correction_pipeline_integrity": {
+   "artifact_sha256": null,
+   "ref": "p312/correction-integrity",
+   "sha": "6fe7fa0c22f2",
+   "status": "delivered"
+  },
+  "pr40_consolidated_correction": {
+   "artifact_sha256": null,
+   "ref": "p313/consolidated-correction",
+   "sha": "44d23a147b60",
+   "status": "delivered"
+  },
+  "pr41_floorsheet_broker_readiness": {
+   "artifact_sha256": null,
+   "ref": "p321/floorsheet-broker-intelligence",
+   "sha": "1c8b76d1835f",
+   "status": "delivered"
+  },
+  "pr42_unresolved_field_recovery": {
+   "artifact_sha256": null,
+   "ref": "agent6/ohlcv-evidence-recovery",
+   "sha": "c75d515339f9",
+   "status": "delivered"
+  },
+  "pr43_p165_identity_recovery": {
+   "artifact_sha256": null,
+   "ref": "agent3/p165-identity-recovery",
+   "sha": "25b0f6bc28b3",
+   "status": "delivered"
+  },
+  "pr44_p166_admission_integration": {
+   "artifact_sha256": null,
+   "contract": "p166.identity_record_approval.v1",
+   "note": "identity-domain approval contract consumed by verify_identity_approvals(); artifacts absent until merge -> security_identity dataset BLOCKED",
+   "ref": "agent3/p166-admission-integration",
+   "sha": "020bf3e23b44",
+   "status": "delivered_unmerged"
+  },
+  "scanner_contract": {
+   "artifact_sha256": "computed_at_build",
+   "ref": "evidence/p254_scanner_data_contract.json",
+   "sha": null,
+   "status": "accepted_local"
+  }
+ },
+ "failed_gates": [],
+ "generated_at_utc": "2026-12-01T21:16:28.626149+00:00",
+ "generation_id": "rel-2026-12-02h",
+ "held_record_counts": {
+  "duplicate_admitted_key": 37699,
+  "session_not_in_calendar": 15
+ },
+ "held_total": 37714,
+ "kind": "release_acceptance_report",
+ "methodology_version": "canonical-release-1.0.0",
+ "production_activation_eligibility": "blocked_no_human_release",
+ "rejected_record_counts": {
+  "excluded_window_2011_2014": 1725,
+  "not_admitted": 337092
+ },
+ "rolling_windows": {
+  "five_year": {
+   "records": 147079,
+   "sessions": 1156,
+   "start": "2021-11-27"
+  },
+  "three_year": {
+   "records": 94190,
+   "sessions": 686,
+   "start": "2023-11-27"
+  }
+ },
+ "scanner_compatibility": "see contract subcommand",
+ "schema_version": 1,
+ "scope": {
+  "active_sessions": 2719,
+  "active_start": "2015-01-01",
+  "pre2015_sessions_excluded_from_denominators": 3753
+ }
+}

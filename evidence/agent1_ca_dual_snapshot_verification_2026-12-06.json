@@ -1,0 +1,74 @@
+{
+  "schema": "nepse-agent1-ca-independent-hash-reconciliation/1",
+  "observation_date_utc": "2026-12-06",
+  "source_repo": "jaljala044/Nepse-master-data",
+  "original_ref": "b4f47a1b5",
+  "successor_ref": "282051e9b80cbfd921d9811ed455e81edd3f95d2",
+  "method": "Independently fetched each of eight committed text files via GitHub at explicit refs; SHA-256 computed directly over UTF-8 bytes, with independent RFC6234 SHA-256 implementation self-tested against 'abc'. Compared exact byte sizes and 64-digit hashes against v1 manifest, Agent10 v2 manifest, and Agent8 physical reconciliation. Originals were not mutated. GitHub readback is not a new audit of owner-local Mac bytes.",
+  "results": [
+    {
+      "path": "evidence/agent10_ca_clearance_2026-12-03.json",
+      "original": {
+        "bytes": 1244302,
+        "sha256": "a872fc0d8dc587a1974de16b61ff51be26f34fda18007165c9ab617103d5f660",
+        "match_v1": true
+      },
+      "successor": {
+        "bytes": 1775219,
+        "sha256": "83e7db07df8c6a03566e1fae6f4b6d5a93deae9f9e7afb2805cb656c5dc89250",
+        "match_v2": true
+      },
+      "disposition": "ACCEPTED_SUCCESSOR_BYTES_PRESERVE_ORIGINAL"
+    },
+    {
+      "path": "evidence/agent10_ca_clearance_2026-12-03.csv",
+      "original": {
+        "bytes": 80929,
+        "sha256": "1d886e188df56ab1437fd9375e79e39b7ae8a41952c5632b64f0935a431dfb6e",
+        "match_v1": true
+      },
+      "successor": {
+        "bytes": 85643,
+        "sha256": "5d87088a71259d8133dad2d40bdcf48c77ed1a255c8856ad4aa6cb1c74a52f24",
+        "match_v2": true
+      },
+      "disposition": "ACCEPTED_SUCCESSOR_BYTES_PRESERVE_ORIGINAL"
+    },
+    {
+      "path": "evidence/agent10_ca_workspace/p_agent4_case_verification_notes_2026-12-03.json",
+      "original": {
+        "bytes": 4170,
+        "sha256": "dbc30ddb114993559b7ad2dac32a530fcd3522929c541c06d8237565cb59f9fc",
+        "match_v1": true
+      },
+      "successor": {
+        "bytes": 4822,
+        "sha256": "34348bbfd2ee5caf8408f40fb653de254cf57ff3037aa81b600c119c1b5d3cd1",
+        "match_v2": true
+      },
+      "disposition": "ACCEPTED_SUCCESSOR_BYTES_PRESERVE_ORIGINAL"
+    },
+    {
+      "path": "evidence/agent10_ca_workspace/p_agent4_ocr_app_ca_index_2026-12-03.json",
+      "original": {
+        "bytes": 301678,
+        "sha256": "0f86a65ba93d4ff43c53ffe063b932005ccf8fbcdcb86b1a30ed6dadc484e56c",
+        "match_v1": true
+      },
+      "successor": {
+        "bytes": 464954,
+        "sha256": "f3fade403255661bdaf57b4b728af060902baa1d69e9a6a18deac901cd093a4f",
+        "match_v2": true
+      },
+      "disposition": "ACCEPTED_SUCCESSOR_BYTES_PRESERVE_ORIGINAL"
+    }
+  ],
+  "counts": {
+    "verified_original": 4,
+    "verified_successor": 4,
+    "mismatches": 0
+  },
+  "scope": "HASH_VERIFICATION_ONLY_NO_CORPORATE_ACTION_CERTIFICATION",
+  "production": "HOLD",
+  "admitted_records": 0
+}

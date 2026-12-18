@@ -1,0 +1,4888 @@
+{
+ "acquisition_dir": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/evidence/captures/p158_nepse_filing_2026-12-01/acquisition",
+ "admitted_records": 0,
+ "classification_counts": {
+  "AMBIGUOUS": 1,
+  "DIRECT_PRIMARY_EVIDENCE": 7,
+  "NO_RELEVANT_EVIDENCE": 101,
+  "PARTIAL_PRIMARY_EVIDENCE": 16,
+  "UNREADABLE_OR_INCOMPLETE": 3
+ },
+ "confidence_counts": {
+  "high": 108,
+  "low": 1,
+  "medium": 16,
+  "none": 3
+ },
+ "cross_document_conflicts": [],
+ "documents": [
+  {
+   "capture_id": "p158-a95fb208b7300b9e",
+   "classification": "AMBIGUOUS",
+   "confidence": "low",
+   "document_date": "2026-01-26",
+   "document_sha256": "fcd7a470ea890e56b7bd06fab916b4042fb2fe0ea3d06794fb0c967671fa6037",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "nded Poush 2082, has been accounted for, including approved bonus share from 21st AGM and listing of these bonus shares is under process. 4. For comparative purposes, the annualized distributable prof",
+     "keyword": "listing of",
+     "label": "listing_of",
+     "page": 1
+    }
+   ],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "0623b27527c757350603",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SADBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "Evidence is conflicting or cannot be bound to the security; manual review of the original PDF required."
+   ]
+  },
+  {
+   "capture_id": "p158-8db283694dfc0d59",
+   "classification": "PARTIAL_PRIMARY_EVIDENCE",
+   "confidence": "medium",
+   "document_date": "2025-04-24",
+   "document_sha256": "673aada6b7ef7171514019431791859b22dfa8057964961bc8076ad783fb45be",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "hare (NPR) 1,831.07 4. Analysis of Bank\u2019s Share Transaction a) The shares of the Bank are listed on Nepal Stock Exchange. The Bank\u2019s share price is determined by the market\u2019s movement and the Bank\u2019s m",
+     "keyword": "listed on Nepal Stock Exchange",
+     "label": "listed_on_exchange",
+     "page": 1
+    },
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "tal Assets Value Per Share (NPR) 1,831.07 4. Analysis of Bank\u2019s Share Transaction a) The shares of the Bank are listed on Nepal Stock Exchange. The Bank\u2019s share price is determined by the market\u2019s mov",
+     "keyword": "shares of the Bank are listed",
+     "label": "securities_listed",
+     "page": 1
+    }
+   ],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "18d579827faac623dd3c",
+   "review_status": "reviewed",
+   "supports_fact": [
+    "listed_status_statement"
+   ],
+   "symbol": "MNBBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "Document asserts a listing-related fact but no commencement/first-trading effective date; NEPSE listing record or commencement circular still required."
+   ]
+  },
+  {
+   "capture_id": "p158-d1257189b9e5bc6a",
+   "classification": "PARTIAL_PRIMARY_EVIDENCE",
+   "confidence": "medium",
+   "document_date": "2026-08-14",
+   "document_sha256": "272e800564a83a6829b29161724a33d1e730d245486bb0529bbce2fd4305c35a",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "e (NPR) 1763.19 4. Analysis of Bank\u2019s Share Transaction a) All the shares of the Bank are listed on Nepal Stock Exchange. The Bank\u2019s share price is determined by the market\u2019s movement and Bank\u2019s manag",
+     "keyword": "listed on Nepal Stock Exchange",
+     "label": "listed_on_exchange",
+     "page": 1
+    },
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "l Assets Value Per Share (NPR) 1763.19 4. Analysis of Bank\u2019s Share Transaction a) All the shares of the Bank are listed on Nepal Stock Exchange. The Bank\u2019s share price is determined by the market\u2019s mo",
+     "keyword": "shares of the Bank are listed",
+     "label": "securities_listed",
+     "page": 1
+    }
+   ],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "21d511943e3e70dee3b0",
+   "review_status": "reviewed",
+   "supports_fact": [
+    "listed_status_statement"
+   ],
+   "symbol": "MNBBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "Document asserts a listing-related fact but no commencement/first-trading effective date; NEPSE listing record or commencement circular still required."
+   ]
+  },
+  {
+   "capture_id": "p158-cfecc34adb7abec5",
+   "classification": "DIRECT_PRIMARY_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2024-05-12",
+   "document_sha256": "7a20329978009e0b423b825d26e770bbb1fab21f0b0acab04940bbea1bbfefd6",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": "2067/01/03",
+   "effective_date_basis": "verbatim_from_pdf_page_1_listed_on_exchange_context; calendar unconverted",
+   "event_date_candidates": [
+    "2067/01/03",
+    "2067/01/29"
+   ],
+   "evidence": [
+    {
+     "effective_date_raw": "2067/01/03",
+     "event_dates": [
+      "2067/01/03",
+      "2067/01/29"
+     ],
+     "excerpt": "h instances. 4. Analysis of share transaction and progress of the company The company was listed on Nepal Stock Exchange on date 2067/01/03 and started the share trading on date 2067/01/29. The detail",
+     "keyword": "listed on Nepal Stock Exchange",
+     "label": "listed_on_exchange",
+     "page": 1
+    }
+   ],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "2b760189b4aac5474c0e",
+   "review_status": "reviewed",
+   "supports_fact": [
+    "event_date_candidate",
+    "listed_status_statement"
+   ],
+   "symbol": "ALICL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "Corroborate the stated date against NEPSE official listing records before any lifecycle use."
+   ]
+  },
+  {
+   "capture_id": "p158-19f10c2f679a32fb",
+   "classification": "PARTIAL_PRIMARY_EVIDENCE",
+   "confidence": "medium",
+   "document_date": "2023-05-10",
+   "document_sha256": "8fb9e9f25ff6f636c6ebd6615774268e8d002d913d8cef0f398374049110d907",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "4 Analysis of the Microfinance\u2019s Share Transaction a) The shares of the microfinance are listed on Nepal Stock Exchange. The microfinance\u2019s share price is determined by the market\u2019s movement and micro",
+     "keyword": "listed on Nepal Stock Exchange",
+     "label": "listed_on_exchange",
+     "page": 2
+    },
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "quarterly period under review. 4 Analysis of the Microfinance\u2019s Share Transaction a) The shares of the microfinance are listed on Nepal Stock Exchange. The microfinance\u2019s share price is determined by ",
+     "keyword": "shares of the microfinance are listed",
+     "label": "securities_listed",
+     "page": 2
+    }
+   ],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "2e9ee9d69f8abd6878cf",
+   "review_status": "reviewed",
+   "supports_fact": [
+    "listed_status_statement"
+   ],
+   "symbol": "CBBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "Document asserts a listing-related fact but no commencement/first-trading effective date; NEPSE listing record or commencement circular still required."
+   ]
+  },
+  {
+   "capture_id": "p158-226f42ab97f2a365",
+   "classification": "PARTIAL_PRIMARY_EVIDENCE",
+   "confidence": "medium",
+   "document_date": "2025-08-17",
+   "document_sha256": "dc0e168e22e4ddba235b1aff882b757953f325c7f95b44421b42a250d3d136c7",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "are (NPR) 1,942.76 4. Analysis of Bank\u2019s Share Transaction a) The shares of the Bank are listed on Nepal Stock Exchange. The Bank\u2019s share price is determined by the market\u2019s movement and the Bank\u2019s ma",
+     "keyword": "listed on Nepal Stock Exchange",
+     "label": "listed_on_exchange",
+     "page": 1
+    },
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "tal Assets Value Per Share (NPR) 1,942.76 4. Analysis of Bank\u2019s Share Transaction a) The shares of the Bank are listed on Nepal Stock Exchange. The Bank\u2019s share price is determined by the market\u2019s mov",
+     "keyword": "shares of the Bank are listed",
+     "label": "securities_listed",
+     "page": 1
+    }
+   ],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "385b210a008c8d580f63",
+   "review_status": "reviewed",
+   "supports_fact": [
+    "listed_status_statement"
+   ],
+   "symbol": "MNBBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "Document asserts a listing-related fact but no commencement/first-trading effective date; NEPSE listing record or commencement circular still required."
+   ]
+  },
+  {
+   "capture_id": "p158-7e47865d5338d0ef",
+   "classification": "PARTIAL_PRIMARY_EVIDENCE",
+   "confidence": "medium",
+   "document_date": "2025-01-22",
+   "document_sha256": "5083a1cdaa02cad579f954ca602972682480d9c9f90e16867a85a5c8972a2150",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "(NPR) 1,820.62 4. Analysis of Bank\u2019s Share Transaction a) All the shares of the Bank are listed on Nepal Stock Exchange. The Bank\u2019s share price is determined by the market\u2019s movement and the Bank\u2019s ma",
+     "keyword": "listed on Nepal Stock Exchange",
+     "label": "listed_on_exchange",
+     "page": 1
+    },
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "Assets Value Per Share (NPR) 1,820.62 4. Analysis of Bank\u2019s Share Transaction a) All the shares of the Bank are listed on Nepal Stock Exchange. The Bank\u2019s share price is determined by the market\u2019s mov",
+     "keyword": "shares of the Bank are listed",
+     "label": "securities_listed",
+     "page": 1
+    }
+   ],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "550c5d7de61f5bb3a1e0",
+   "review_status": "reviewed",
+   "supports_fact": [
+    "listed_status_statement"
+   ],
+   "symbol": "MNBBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "Document asserts a listing-related fact but no commencement/first-trading effective date; NEPSE listing record or commencement circular still required."
+   ]
+  },
+  {
+   "capture_id": "p158-7286896e2984b864",
+   "classification": "PARTIAL_PRIMARY_EVIDENCE",
+   "confidence": "medium",
+   "document_date": "2022-11-06",
+   "document_sha256": "76277a3532b09c133359c62d98a00f7d7a900a70b01f3df816af1dfd3ba6c5c3",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "Analysis of the Microfinance\u2019s Share Transaction a) The shares of the microfinance are listed on Nepal Stock Exchange. The microfinance\u2019s share price is determined by the market\u2019s movement and microfi",
+     "keyword": "listed on Nepal Stock Exchange",
+     "label": "listed_on_exchange",
+     "page": 2
+    },
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "uarterly period under review. 4 Analysis of the Microfinance\u2019s Share Transaction a) The shares of the microfinance are listed on Nepal Stock Exchange. The microfinance\u2019s share price is determined by t",
+     "keyword": "shares of the microfinance are listed",
+     "label": "securities_listed",
+     "page": 2
+    }
+   ],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "567f0592bfecbd88ae8c",
+   "review_status": "reviewed",
+   "supports_fact": [
+    "listed_status_statement"
+   ],
+   "symbol": "CBBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "Document asserts a listing-related fact but no commencement/first-trading effective date; NEPSE listing record or commencement circular still required."
+   ]
+  },
+  {
+   "capture_id": "p158-7981b76a89af57c4",
+   "classification": "PARTIAL_PRIMARY_EVIDENCE",
+   "confidence": "medium",
+   "document_date": "2024-04-26",
+   "document_sha256": "3b90490ed1c68dc0fecdbace7b625c555b4580904b6c9d0bdb266ce79630768b",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "NPR) 1,770.49 4. Analysis of Bank\u2019s Share Transaction a) All the shares of the Bank are listed on Nepal Stock Exchange. The Bank\u2019s share price is determined by the market\u2019s movement and Bank\u2019s managem",
+     "keyword": "listed on Nepal Stock Exchange",
+     "label": "listed_on_exchange",
+     "page": 1
+    },
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "ssets Value Per Share (NPR) 1,770.49 4. Analysis of Bank\u2019s Share Transaction a) All the shares of the Bank are listed on Nepal Stock Exchange. The Bank\u2019s share price is determined by the market\u2019s move",
+     "keyword": "shares of  the Bank are listed",
+     "label": "securities_listed",
+     "page": 1
+    }
+   ],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "5b92bfe04d1e66c48e53",
+   "review_status": "reviewed",
+   "supports_fact": [
+    "listed_status_statement"
+   ],
+   "symbol": "MNBBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "Document asserts a listing-related fact but no commencement/first-trading effective date; NEPSE listing record or commencement circular still required."
+   ]
+  },
+  {
+   "capture_id": "p158-065105f9799810d6",
+   "classification": "DIRECT_PRIMARY_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2023-06-02",
+   "document_sha256": "30fa2edc3bf5caf2070253a428cbf76a6c796e5e0d239146f9ba36822a60f3b7",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": "2079/11/25",
+   "effective_date_basis": "verbatim_from_pdf_page_1_were_listed_context; calendar unconverted",
+   "event_date_candidates": [
+    "2079/11/25"
+   ],
+   "evidence": [
+    {
+     "effective_date_raw": "2079/11/25",
+     "event_dates": [
+      "2079/11/25"
+     ],
+     "excerpt": "7,65,03,918.49 number of shares allotted to shareholders of erstwhile Civil Bank Limited were listed on 2079/11/25. Maximum share price, minimum share price, last share price and total number of share",
+     "keyword": "were listed",
+     "label": "were_listed",
+     "page": 1
+    }
+   ],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "5ba8ba957218af0a15f4",
+   "review_status": "reviewed",
+   "supports_fact": [
+    "event_date_candidate",
+    "listing_or_commencement_statement"
+   ],
+   "symbol": "HBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "Corroborate the stated date against NEPSE official listing records before any lifecycle use."
+   ]
+  },
+  {
+   "capture_id": "p158-88b77028a9fb5766",
+   "classification": "PARTIAL_PRIMARY_EVIDENCE",
+   "confidence": "medium",
+   "document_date": "2023-02-10",
+   "document_sha256": "cb330184f5f19d194bbf5cf0bb74158b3398a0009471172ab6dba2a82bb299fa",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "4. Analysis of the Microfinance\u2019s Share Transaction a) The shares of the microfinance are listed on Nepal Stock Exchange. The microfinance\u2019s share price is determined by the market\u2019s movement and micr",
+     "keyword": "listed on Nepal Stock Exchange",
+     "label": "listed_on_exchange",
+     "page": 2
+    },
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "quarterly period under review. 4. Analysis of the Microfinance\u2019s Share Transaction a) The shares of the microfinance are listed on Nepal Stock Exchange. The microfinance\u2019s share price is determined by",
+     "keyword": "shares of the microfinance are listed",
+     "label": "securities_listed",
+     "page": 2
+    }
+   ],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "6b3a780f9279412d56e1",
+   "review_status": "reviewed",
+   "supports_fact": [
+    "listed_status_statement"
+   ],
+   "symbol": "CBBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "Document asserts a listing-related fact but no commencement/first-trading effective date; NEPSE listing record or commencement circular still required."
+   ]
+  },
+  {
+   "capture_id": "p158-307ff67eaef517a2",
+   "classification": "PARTIAL_PRIMARY_EVIDENCE",
+   "confidence": "medium",
+   "document_date": "2026-04-29",
+   "document_sha256": "f38048f48a8b7219a2392a126f1c223e4e1ba0d0f16baf810fb7354dd786a613",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "hare (NPR) 1,685.51 4. Analysis of Bank\u2019s Share Transaction a) The shares of the Bank are listed on Nepal Stock Exchange. The Bank\u2019s share price is determined by the market\u2019s movement and the Bank\u2019s m",
+     "keyword": "listed on Nepal Stock Exchange",
+     "label": "listed_on_exchange",
+     "page": 1
+    },
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "tal Assets Value Per Share (NPR) 1,685.51 4. Analysis of Bank\u2019s Share Transaction a) The shares of the Bank are listed on Nepal Stock Exchange. The Bank\u2019s share price is determined by the market\u2019s mov",
+     "keyword": "shares of the Bank are listed",
+     "label": "securities_listed",
+     "page": 1
+    }
+   ],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "7f0bde45e6df9d69eb64",
+   "review_status": "reviewed",
+   "supports_fact": [
+    "listed_status_statement"
+   ],
+   "symbol": "MNBBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "Document asserts a listing-related fact but no commencement/first-trading effective date; NEPSE listing record or commencement circular still required."
+   ]
+  },
+  {
+   "capture_id": "p158-7938bc176f9c3cff",
+   "classification": "DIRECT_PRIMARY_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2024-02-11",
+   "document_sha256": "89c8a25f96bcd5ef03477219cb53397c9fb190f1c871f396f8b9cd9f31b2166c",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": "2067/01/03",
+   "effective_date_basis": "verbatim_from_pdf_page_1_listed_on_exchange_context; calendar unconverted",
+   "event_date_candidates": [
+    "2067/01/03",
+    "2067/01/29"
+   ],
+   "evidence": [
+    {
+     "effective_date_raw": "2067/01/03",
+     "event_dates": [
+      "2067/01/03",
+      "2067/01/29"
+     ],
+     "excerpt": "h instances. 4. Analysis of share transaction and progress of the company The company was listed on Nepal Stock Exchange on date 2067/01/03 and started the share trading on date 2067/01/29. The detail",
+     "keyword": "listed on Nepal Stock Exchange",
+     "label": "listed_on_exchange",
+     "page": 1
+    }
+   ],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "8cbc242e5b726814c4da",
+   "review_status": "reviewed",
+   "supports_fact": [
+    "event_date_candidate",
+    "listed_status_statement"
+   ],
+   "symbol": "ALICL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "Corroborate the stated date against NEPSE official listing records before any lifecycle use."
+   ]
+  },
+  {
+   "capture_id": "p158-3bd5fd286b2d787f",
+   "classification": "PARTIAL_PRIMARY_EVIDENCE",
+   "confidence": "medium",
+   "document_date": "2025-11-07",
+   "document_sha256": "3b69379f555db878180ba58068665ec648393893cf36dc99f4a5ba2c9159a41b",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "hare (NPR) 1,869.19 4. Analysis of Bank\u2019s Share Transaction a) The shares of the Bank are listed on Nepal Stock Exchange. The Bank\u2019s share price is determined by the market\u2019s movement and the Bank\u2019s m",
+     "keyword": "listed on Nepal Stock Exchange",
+     "label": "listed_on_exchange",
+     "page": 1
+    },
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "tal Assets Value Per Share (NPR) 1,869.19 4. Analysis of Bank\u2019s Share Transaction a) The shares of the Bank are listed on Nepal Stock Exchange. The Bank\u2019s share price is determined by the market\u2019s mov",
+     "keyword": "shares of the Bank are listed",
+     "label": "securities_listed",
+     "page": 1
+    }
+   ],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "8d0fb7e16554f498f14e",
+   "review_status": "reviewed",
+   "supports_fact": [
+    "listed_status_statement"
+   ],
+   "symbol": "MNBBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "Document asserts a listing-related fact but no commencement/first-trading effective date; NEPSE listing record or commencement circular still required."
+   ]
+  },
+  {
+   "capture_id": "p158-1129bd8358bccd93",
+   "classification": "PARTIAL_PRIMARY_EVIDENCE",
+   "confidence": "medium",
+   "document_date": "2023-11-10",
+   "document_sha256": "29919fb35108a81e83262edb50f529b2f711eb182f3a55885e279f68d30f1fcc",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "4 Analysis of the Microfinance\u2019s Share Transaction a) The shares of the microfinance are listed on Nepal Stock Exchange. The microfinance\u2019s share price is determined by the market\u2019s movement and micro",
+     "keyword": "listed on Nepal Stock Exchange",
+     "label": "listed_on_exchange",
+     "page": 2
+    },
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "quarterly period under review. 4 Analysis of the Microfinance\u2019s Share Transaction a) The shares of the microfinance are listed on Nepal Stock Exchange. The microfinance\u2019s share price is determined by ",
+     "keyword": "shares of the microfinance are listed",
+     "label": "securities_listed",
+     "page": 2
+    }
+   ],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "8d9c7248ac46801cd347",
+   "review_status": "reviewed",
+   "supports_fact": [
+    "listed_status_statement"
+   ],
+   "symbol": "CBBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "Document asserts a listing-related fact but no commencement/first-trading effective date; NEPSE listing record or commencement circular still required."
+   ]
+  },
+  {
+   "capture_id": "p158-4eb6d715f80da51d",
+   "classification": "PARTIAL_PRIMARY_EVIDENCE",
+   "confidence": "medium",
+   "document_date": "2022-08-02",
+   "document_sha256": "3b0ec391d2c25fd11876321894dbcb8c03d8a9071ffd483c5586d0277235899d",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "4 Analysis of the Microfinance\u2019s Share Transaction a) The shares of the microfinance are listed on Nepal Stock Exchange. The microfinance\u2019s share price is determined by the market\u2019s movement and micro",
+     "keyword": "listed on Nepal Stock Exchange",
+     "label": "listed_on_exchange",
+     "page": 1
+    },
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "quarterly period under review. 4 Analysis of the Microfinance\u2019s Share Transaction a) The shares of the microfinance are listed on Nepal Stock Exchange. The microfinance\u2019s share price is determined by ",
+     "keyword": "shares of the microfinance are listed",
+     "label": "securities_listed",
+     "page": 1
+    }
+   ],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "916d0bdde32d04e947a1",
+   "review_status": "reviewed",
+   "supports_fact": [
+    "listed_status_statement"
+   ],
+   "symbol": "CBBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "Document asserts a listing-related fact but no commencement/first-trading effective date; NEPSE listing record or commencement circular still required."
+   ]
+  },
+  {
+   "capture_id": "p158-dde30f91c9aee466",
+   "classification": "DIRECT_PRIMARY_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2023-11-17",
+   "document_sha256": "a64ae4cbcf24db6f0643be4ac5cee0391eff5217fb93a425886f1f15240f2cdb",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": "2067/01/03",
+   "effective_date_basis": "verbatim_from_pdf_page_1_listed_on_exchange_context; calendar unconverted",
+   "event_date_candidates": [
+    "2067/01/03",
+    "2067/01/29"
+   ],
+   "evidence": [
+    {
+     "effective_date_raw": "2067/01/03",
+     "event_dates": [
+      "2067/01/03",
+      "2067/01/29"
+     ],
+     "excerpt": "instances. 4. Analysis of share transaction and progress of the company The company was listed on Nepal Stock Exchange on date 2067/01/03 and started the share trading on date 2067/01/29. The details ",
+     "keyword": "listed on Nepal Stock Exchange",
+     "label": "listed_on_exchange",
+     "page": 1
+    }
+   ],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "a3a81ce721a6e2e575b7",
+   "review_status": "reviewed",
+   "supports_fact": [
+    "event_date_candidate",
+    "listed_status_statement"
+   ],
+   "symbol": "ALICL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "Corroborate the stated date against NEPSE official listing records before any lifecycle use."
+   ]
+  },
+  {
+   "capture_id": "p158-7f8b9c8cc446f26c",
+   "classification": "DIRECT_PRIMARY_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2024-08-14",
+   "document_sha256": "48f91cb3527ea19f2c395dfa2eca03e231aa921760881feb7b21065f7707acc7",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": "2067/01/03",
+   "effective_date_basis": "verbatim_from_pdf_page_1_listed_on_exchange_context; calendar unconverted",
+   "event_date_candidates": [
+    "2067/01/03",
+    "2067/01/29"
+   ],
+   "evidence": [
+    {
+     "effective_date_raw": "2067/01/03",
+     "event_dates": [
+      "2067/01/03",
+      "2067/01/29"
+     ],
+     "excerpt": "h instances. 4. Analysis of share transaction and progress of the company The company was listed on Nepal Stock Exchange on date 2067/01/03 and started the share trading on date 2067/01/29. The detail",
+     "keyword": "listed on Nepal Stock Exchange",
+     "label": "listed_on_exchange",
+     "page": 1
+    }
+   ],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "b6f39af5fc50003e4d33",
+   "review_status": "reviewed",
+   "supports_fact": [
+    "event_date_candidate",
+    "listed_status_statement"
+   ],
+   "symbol": "ALICL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "Corroborate the stated date against NEPSE official listing records before any lifecycle use."
+   ]
+  },
+  {
+   "capture_id": "p158-78751528b7ebb484",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2024-04-15",
+   "document_sha256": "7689342c1c188fbe5b042404390ec6180190813ccc72a4e10d68e5b095bdedef",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Annual Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 200,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "bc907b8cac80ebc81479",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "BPCL",
+   "symbol_basis": "document_text",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "This document contains no listing/commencement statement; searched full extracted text for listing, commencement-of-trading, floor-sheet and listing-approval patterns."
+   ]
+  },
+  {
+   "capture_id": "p158-1865b67e1f510f6a",
+   "classification": "PARTIAL_PRIMARY_EVIDENCE",
+   "confidence": "medium",
+   "document_date": "2024-02-07",
+   "document_sha256": "f8ad56aab9eea7ab05ebbef9b97463c92b2f61e49acd04e1befbfe6d94ada9cb",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "Analysis of the Microfinance\u2019s Share Transaction a) The shares of the microfinance are listed on Nepal Stock Exchange. The microfinance\u2019s share price is determined by the market\u2019s movement and microfi",
+     "keyword": "listed on Nepal Stock Exchange",
+     "label": "listed_on_exchange",
+     "page": 2
+    },
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "rterly period under review. 4 Analysis of the Microfinance\u2019s Share Transaction a) The shares of the microfinance are listed on Nepal Stock Exchange. The microfinance\u2019s share price is determined by the",
+     "keyword": "shares of the microfinance are listed",
+     "label": "securities_listed",
+     "page": 2
+    }
+   ],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "cca739c5bfc809ded85c",
+   "review_status": "reviewed",
+   "supports_fact": [
+    "listed_status_statement"
+   ],
+   "symbol": "CBBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "Document asserts a listing-related fact but no commencement/first-trading effective date; NEPSE listing record or commencement circular still required."
+   ]
+  },
+  {
+   "capture_id": "p158-2c76e3caa7326e41",
+   "classification": "DIRECT_PRIMARY_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-08-17",
+   "document_sha256": "2beefc8e137ba20ffa668ec20cac31e9a3914d0e42b674c172abac724a68ed66",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": "2067/01/03",
+   "effective_date_basis": "verbatim_from_pdf_page_1_listed_on_exchange_context; calendar unconverted",
+   "event_date_candidates": [
+    "2067/01/03",
+    "2067/01/29"
+   ],
+   "evidence": [
+    {
+     "effective_date_raw": "2067/01/03",
+     "event_dates": [
+      "2067/01/03",
+      "2067/01/29"
+     ],
+     "excerpt": "h instances. 4. Analysis of share transaction and progress of the company The Company was listed on Nepal Stock Exchange on date 2067/01/03 and started the share trading on date 2067/01/29. The detail",
+     "keyword": "listed on Nepal Stock Exchange",
+     "label": "listed_on_exchange",
+     "page": 1
+    }
+   ],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "d636aca25b7f9e835c03",
+   "review_status": "reviewed",
+   "supports_fact": [
+    "event_date_candidate",
+    "listed_status_statement"
+   ],
+   "symbol": "ALICL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "Corroborate the stated date against NEPSE official listing records before any lifecycle use."
+   ]
+  },
+  {
+   "capture_id": "p158-c0eaf8f5d2d28397",
+   "classification": "DIRECT_PRIMARY_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-08-18",
+   "document_sha256": "fe1c06f4b60f5328930549afebca30254d26edf68db1e6c19981cd57c98539f7",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": "2067/01/03",
+   "effective_date_basis": "verbatim_from_pdf_page_1_listed_on_exchange_context; calendar unconverted",
+   "event_date_candidates": [
+    "2067/01/03",
+    "2067/01/29"
+   ],
+   "evidence": [
+    {
+     "effective_date_raw": "2067/01/03",
+     "event_dates": [
+      "2067/01/03",
+      "2067/01/29"
+     ],
+     "excerpt": "h instances. 4. Analysis of share transaction and progress of the company The Company was listed on Nepal Stock Exchange on date 2067/01/03 and started the share trading on date 2067/01/29. The detail",
+     "keyword": "listed on Nepal Stock Exchange",
+     "label": "listed_on_exchange",
+     "page": 1
+    }
+   ],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "da0db9c26f884c1e86ae",
+   "review_status": "reviewed",
+   "supports_fact": [
+    "event_date_candidate",
+    "listed_status_statement"
+   ],
+   "symbol": "ALICL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "Corroborate the stated date against NEPSE official listing records before any lifecycle use."
+   ]
+  },
+  {
+   "capture_id": "p158-98c8f9c03e483f40",
+   "classification": "PARTIAL_PRIMARY_EVIDENCE",
+   "confidence": "medium",
+   "document_date": "2023-08-14",
+   "document_sha256": "f6636d07f734433ca4c6cf41bbd5522f97905a6e9d512004edd7112027016668",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "'s Share Transaction - Gain/(loss) on revaluation a) The shares of the microfinance are listed on Nepal Stock Exchange. The microfinance's share price is determined by the market's movement and microf",
+     "keyword": "listed on Nepal Stock Exchange",
+     "label": "listed_on_exchange",
+     "page": 1
+    },
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "4 Analysis of the Microfinance's Share Transaction - Gain/(loss) on revaluation a) The shares of the microfinance are listed on Nepal Stock Exchange. The microfinance's share price is determined by th",
+     "keyword": "shares of the microfinance are listed",
+     "label": "securities_listed",
+     "page": 1
+    }
+   ],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "e68c81017e0cbfa24eeb",
+   "review_status": "reviewed",
+   "supports_fact": [
+    "listed_status_statement"
+   ],
+   "symbol": "CBBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "Document asserts a listing-related fact but no commencement/first-trading effective date; NEPSE listing record or commencement circular still required."
+   ]
+  },
+  {
+   "capture_id": "p158-6d096e5103c47519",
+   "classification": "PARTIAL_PRIMARY_EVIDENCE",
+   "confidence": "medium",
+   "document_date": "2024-01-23",
+   "document_sha256": "b956eeb8c60f09df928e9fe31b9e4d50076a6c63dec7d54b1ad38ca5f32cd65d",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "(NPR) 1,799.08 4. Analysis of Bank\u2019s Share Transaction a) All the shares of the Bank are listed on Nepal Stock Exchange. The Bank\u2019s share price is determined by the market\u2019s movement and Bank\u2019s manage",
+     "keyword": "listed on Nepal Stock Exchange",
+     "label": "listed_on_exchange",
+     "page": 1
+    },
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "Assets Value Per Share (NPR) 1,799.08 4. Analysis of Bank\u2019s Share Transaction a) All the shares of the Bank are listed on Nepal Stock Exchange. The Bank\u2019s share price is determined by the market\u2019s mov",
+     "keyword": "shares of the Bank are listed",
+     "label": "securities_listed",
+     "page": 1
+    }
+   ],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "ea985c86f7dcb219d8bd",
+   "review_status": "reviewed",
+   "supports_fact": [
+    "listed_status_statement"
+   ],
+   "symbol": "MNBBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "Document asserts a listing-related fact but no commencement/first-trading effective date; NEPSE listing record or commencement circular still required."
+   ]
+  },
+  {
+   "capture_id": "p158-894e00917bb688cf",
+   "classification": "PARTIAL_PRIMARY_EVIDENCE",
+   "confidence": "medium",
+   "document_date": "2026-11-03",
+   "document_sha256": "74e0325c7f34ab882408690e941c69b8673f7da4821d39e275ca5893b5901871",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "(NPR) 1,802.67 4. Analysis of Bank\u2019s Share Transaction a) All the shares of the Bank are listed on Nepal Stock Exchange. The Bank\u2019s share price is determined by the market\u2019s movement and Bank\u2019s manage",
+     "keyword": "listed on Nepal Stock Exchange",
+     "label": "listed_on_exchange",
+     "page": 1
+    },
+    {
+     "effective_date_raw": null,
+     "event_dates": [],
+     "excerpt": "Assets Value Per Share (NPR) 1,802.67 4. Analysis of Bank\u2019s Share Transaction a) All the shares of the Bank are listed on Nepal Stock Exchange. The Bank\u2019s share price is determined by the market\u2019s mov",
+     "keyword": "shares of the Bank are listed",
+     "label": "securities_listed",
+     "page": 1
+    }
+   ],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "f94e8427131ecb881645",
+   "review_status": "reviewed",
+   "supports_fact": [
+    "listed_status_statement"
+   ],
+   "symbol": "MNBBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "listing_commencement",
+   "unresolved_questions": [
+    "Document asserts a listing-related fact but no commencement/first-trading effective date; NEPSE listing record or commencement circular still required."
+   ]
+  },
+  {
+   "capture_id": "p158-570683b36399341a",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-11-24",
+   "document_sha256": "9b033a5c02b384c78362025e5e3d8c05e7a67505082ffcd9c9b98785700df6e5",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "agm",
+    "news_type": "Annual General Meeting",
+    "report_type": null
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "002bc0b642a0b162c35c",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SCB",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-6cd4c855a437b8f9",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2023-12-13",
+   "document_sha256": "d085f3c29769f87f574e1003b7abc76697f94104177964a04e274513e6b3798a",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "007afe25f46b27119e34",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SADBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-a3c7d218229223bb",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-11-17",
+   "document_sha256": "ed0c8bf43c98dd792525ed9f0b1eb2eea7fd34ed103777ed308e1c00a408a97f",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "028db423a64edc7178b8",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SRLI",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-2cde2bb40635ecf1",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-02-09",
+   "document_sha256": "b6067ababfd4420d59c68107d1a3aea7017129fc00ef5769629bc4f43622bc31",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "043e77f882602d24f204",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SWMF",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-0a9fd7e32b68a5b3",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2024-08-12",
+   "document_sha256": "6083b15277ec00ce3acbe0999e97cf8f0244beabf7ac1486bcdbb076f17f2e74",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 3,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "0458dbc9a012849a539f",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "UNL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-faccff56716650f8",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-08-14",
+   "document_sha256": "f1459760cd1d38b3c632023ff278d45ad60e4e55e83b9c2b35e0e138677e3e0b",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 3,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "04af364fe4351633964a",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SPIL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-1fe184eee29d13d6",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-04-24",
+   "document_sha256": "2467a94ffcb822d9b8ae89342bf63d85904311f77505a2c5a8bee39c4188c194",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "05de594a37e5801f13b2",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SADBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-707f4c3e01369825",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-08-11",
+   "document_sha256": "d6ccaaec1a1e261ee964b44a9facacea26090e44ac221668e2fa3e06eb04e4d0",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Annual Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "08828f3f5855ad4a0923",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "NMBMF",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-31bb00316d1eb2cb",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-08-17",
+   "document_sha256": "399deabde0d6d1f9128cdfdab0a84d3ace054e8cfc4fcdbfac41070a78bd52ab",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "09f26270002500f10fca",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SWBBL",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-79baa543a3718e03",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-01-22",
+   "document_sha256": "39a59723ef93f4f677574b9137754b5e9e706249730d17a95265ea63dcfc278b",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "0e764b25fa5e9756596c",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SADBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-62731599ee414fea",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-05-13",
+   "document_sha256": "5610096e6789f14d8fbf91dc1b7fdfcc998836d6a91df9921cacb76361abe972",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "0f41784ccbdbf0820be7",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SWMF",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-616c20bb829f898c",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-11-04",
+   "document_sha256": "30ff1fb0bde0a1bdc4173a889d15bcd13056b5d393eff9df8d2acfdca44abee3",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 8,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "14c24d132604b09e0452",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "EBL",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-3c95c28384675066",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-05-14",
+   "document_sha256": "661b5d95fa4210715762806965b41640709e362a066021568826f7873f465255",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "166552c0ffa8115ce371",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SWBBL",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-29f71d47bf6fe109",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-11-05",
+   "document_sha256": "96f1e5259fc8c8d885922e2acad8d8fcc1550f56ce516cef01b176215480afbd",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "16ed72393fbaf4248346",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "ICFC",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-82a9c290d46b9143",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2022-11-17",
+   "document_sha256": "b75bf700368d445729f68720ad498d3469b6a112d0a32333cb8880adde6378c7",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "1cc95a614ae55a8d2dac",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "NFS",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-bb54912e20b64d77",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-08-26",
+   "document_sha256": "6a36fd55644e383d7bd7d839b27bed7a5dd99c902ca0d9a6c60a5f3949e1a08e",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 22,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "200999930a1c40af1ecd",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "PRIN",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-353af7fbacac54c2",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-08-24",
+   "document_sha256": "0ba4c0b7d656369eac3d041f907a60d74f36c20e33fd9c2ae9532d23ee3a57c2",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 21,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "21efaff7a58bf521d1ad",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "PRIN",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-dfaf4807b44dd4b0",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-08-24",
+   "document_sha256": "e2a4f5d92ffba988e7a7401f3c296f9c5d67a754086e7645efee6a3a4701093a",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 21,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "235c113cc04707042a2e",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "PRIN",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-359179450d5de2f3",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2023-11-06",
+   "document_sha256": "e5489bf7d97b0be3f808e3bbc652ba993ae0f606b8616721ca5835a6e6077493",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 25,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "263849dc7486c479774a",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "HBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-fc524384b1062064",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2024-03-15",
+   "document_sha256": "350c3793cc3c63247396729a0389416355b99f5cf2331b047ddc268f2cd632fa",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "agm",
+    "news_type": "Annual General Meeting",
+    "report_type": null
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 3,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "286fcd2731605576a387",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "DDBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-f2c24f6f2264b015",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2023-12-12",
+   "document_sha256": "45468f028780a6560bc230dc54aa6756b7e9968e08804c074d5211b58eb58bbc",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Annual Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "28c548ffdf5ce62597a5",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SADBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-fa4e68bd89e6acd3",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2022-08-16",
+   "document_sha256": "e965cb7287e4515d8da6db913a8aa6cd5444ab1e06600856005072ee3adeb568",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "2b109c89261d660325f5",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "HBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-c3775f6638a2e30c",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2022-11-01",
+   "document_sha256": "69290c6646c27ef844be67b4882a0468331c6a3e26b74363b94a0f66eb2fdfb6",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "2f2763d0be9fbc7ac5df",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "NFS",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-281ba3cf4b23c838",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-08-14",
+   "document_sha256": "492228aa5a1c75fd177e2fb0c3bb526d6bebc59873d2f76bbb2fac0019a0dc4a",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "32a9a2cfe2f84e96cbf4",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SWBBL",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-db1e7d9e093f56b9",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-08-21",
+   "document_sha256": "e7b3595fd8858158fcc1cb71c8c26b2a2846bc13a779bc166066279d3496adec",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 21,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "3431ee56048df2ffe4bf",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "PRIN",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-10662d0ee533c81d",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2022-08-05",
+   "document_sha256": "82f7adc29acae99bca8fa81a9bfe9f725e979bdada1b6fe9d2c29140f8581641",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "37775d3359445bc352c5",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "NFS",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-11099c0e12447d0c",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2024-02-08",
+   "document_sha256": "bb46d48129a6b4f2c4b31172dba52643840e056dfdcc8a198474f388964714b0",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Annual Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "3988f8f1457cd707361e",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "CBBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-4ecbc6b8e2ceff01",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2024-10-24",
+   "document_sha256": "8b1d489f836bdf4b8b01d2ec0bcfb9ccbdbecb1528ce844d20a74a87a3e484c9",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "3d6971f0cf9113f76fa0",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SADBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-a9f4f18f2db9abfd",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-08-25",
+   "document_sha256": "01db747f6b59e8c7a8c6f7abfcce257a649ec265bd025ae904cc40157b1b8e52",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Annual Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 164,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "3dd111fc50d98cfc238f",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "PRIN",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-2fa17d1c053e0d86",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-01-31",
+   "document_sha256": "bd555e5df48699622d8b4f153118af02c1cf2dd668f241eebb80a0c19f435a9f",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "46a897cc160d6fad3396",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SWBBL",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-493991063e5660ec",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2023-08-08",
+   "document_sha256": "40016e4af78a7bdaaab46efe7e70f9d8b17f5e44208dce6d4255dca530352b99",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "47d84ec1aac8382106d8",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SWBBL",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-a9cf48a600a7c84b",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-08-25",
+   "document_sha256": "3841f2ccadfd72af30172eae4ccad9cd689a658468dc75c730ded4360a16d530",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Annual Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 120,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "49c95febc3e88c6ab9b9",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "PRIN",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-39ad339b35212b4d",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-04-28",
+   "document_sha256": "308292b9d0b7e7e08c55740b0ba91021ff7a7a130b264e167e998211fa23d39b",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "4ae347f301f5c4735167",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "ICFC",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-dacce34df861ff45",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2024-10-24",
+   "document_sha256": "f38c548a47d325a332b74d715cecc0d5c4e8d5dad586f7d8ae503d80d72757e3",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "4b341f7565ad39ae7f24",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SADBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-efb8b5a75577ec01",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-11-23",
+   "document_sha256": "c3e6ccf07746b1a45afe37f0ed39a4cb8757026f96a99a5459fdabc5d126e367",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "4ba123a83b000e2ca250",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "ICFC",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-0ed2ae5c97e5e4ff",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-02-12",
+   "document_sha256": "d652d2db28c2c88991503bc2d698f915c7df8297a59cec761b7d7d0c4873ee55",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "4c12953c0b013a2a61b3",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "RBCL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-3f52cc8a625d69a9",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2023-04-21",
+   "document_sha256": "71c2859e465a3579a8ef659a514dc3b6086fbc629cdfb7e84dcb13b96a07203f",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "4e0b9fcd3e0af05fe692",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "LSL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-f5f42d7801fb69da",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2024-08-12",
+   "document_sha256": "cd084ac6aef272260d4b0edb852bd1ca7b3077d0b9b5008cb10465f1d81391ac",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "6070a1738423914de80e",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SWBBL",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-ab665cae94257289",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2022-11-17",
+   "document_sha256": "a3b096fa48cac1fe22d23caf73574c827ca750955cb0597ddec28717897ac499",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "63ce03b6ffefcddcc4e8",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "NFS",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-0554f6d646e6fa29",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-02-12",
+   "document_sha256": "913c0ea71cc235ddd810ec083659607a5f493d2ade9bcba6e32b065051e8be80",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "655a9c93a345d26b268e",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "IGI",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-d1b90d0416d82f25",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-08-17",
+   "document_sha256": "c43e3863bc56694d0ecd0bb15bc85e7b91b345347c244255d3ae4f67f8dc3608",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "65bda184ea7a4693f5ab",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "HBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-c1edadd5b6d23d84",
+   "classification": "UNREADABLE_OR_INCOMPLETE",
+   "confidence": "none",
+   "document_date": "2025-11-16",
+   "document_sha256": "e87e00cd645abe9fe94798c1f82c952cff267d9898ba95026714165c2b889d46",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [
+    "garbled_text_encoding"
+   ],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "6a18dd8c1ceb2f638104",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "OHL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "Document could not be opened or text-extracted; re-acquire or OCR before review."
+   ]
+  },
+  {
+   "capture_id": "p158-6af378930d9ad7b6",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2023-11-05",
+   "document_sha256": "048dc1fcb8aa4bdf1959f8ca819cfcc5901be13521d9a235174ae0c5ec6f80eb",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "6b0bc2573500120c1f56",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "GMFIL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-2d1aac0e198c4083",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-11-12",
+   "document_sha256": "a9bad4d4747bd325587c12a510fc0e8ac6b8438d8e5089462c13beda70249f14",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "6b7a4269e8412c639b1f",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SWMF",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-612b19d879fa335c",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2023-12-12",
+   "document_sha256": "b7edb6b84787fe997c6668c0a123cf7c6f2b1394ccf0aae929c8bcef6dd39140",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "6e5d52500b10b2064508",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SADBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-6e9fc8d55250e5ee",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2024-10-17",
+   "document_sha256": "f00095089924fa26925e70eeec40b9e2a4ca6f7f320b1c4864de2cb5671998e8",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "6f686d9f3f6358c01583",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "RLFL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-b86e57d56c1f17a6",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2024-11-15",
+   "document_sha256": "26dcb9ba7eb8afd3f735bbc996c67ba9566e5e4df9868639cf7e2536876659fb",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "70c4d66971631d2de028",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SWBBL",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-999cd64c3fe3f411",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2023-12-13",
+   "document_sha256": "635373478a2fa0a724c0f9072ff40b8912fbe509a6261551277358e020abf9a2",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "763d816cb65a36e11281",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SRLI",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-5753f43f9bf39bc0",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-11-16",
+   "document_sha256": "6acd77ed96ea3708889fe7bd6beac5d93cbbc11ccdf1952d9f222e9a13b76e77",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "78124c5c8cd6879d43bb",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "IGI",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-8e5526bcc2d4a6fe",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2023-11-17",
+   "document_sha256": "e98166b089c1efc608b4e9eafe2ad72cc6001d06adf6d1cebc00d7c7983fe521",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "79ab190f8443b3a0587b",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "IGI",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-28cb97b00a9e11e9",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-05-14",
+   "document_sha256": "00a3fdc17fd8c43da59669e7f72fc0012b120a6c41e03a4e3e6376c23141666e",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "7aea5650122849ebb301",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SRLI",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-bdeafd134d0f624c",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2022-11-27",
+   "document_sha256": "82f7adc29acae99bca8fa81a9bfe9f725e979bdada1b6fe9d2c29140f8581641",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "7c0f25e31c038ab73729",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "NFS",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-db78dbadf3e49366",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2024-02-12",
+   "document_sha256": "2cbb59ac0832fb7be796776171d8a33bb0177efa8e93a44ff3213a559f5e1fe2",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "7cb0d8c1597bc7a1496f",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SRLI",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-bfbdcbc402916f09",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2024-12-10",
+   "document_sha256": "8e586c65c12ec7be92565fe8ff44ca6e0f3c17966b0acb0ce8819e909cb456ae",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "7d609462d580ef7ffbac",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "HBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-6a2ae7f68d5be83a",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-08-13",
+   "document_sha256": "e4840262b500580791617d056aef7731b14ed9d212522499b58a3ca8b8ba1ef6",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "7d6a52fefd73bd601b09",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SWMF",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-065ff1bc68e9079b",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-11-16",
+   "document_sha256": "14dedc71136fd5b98903de45ba059d59aaef1c2b32dd80e9a26e7d7e24f257a8",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "7dedb6096abeb819d193",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SRLI",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-c1fafdc50a2a9645",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-11-10",
+   "document_sha256": "663c0d4fff6275f3f20950a25941cc5967bb7c138f3e374662c4d31031c08988",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "808af883ffa2f0861bff",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SADBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-3a3eb7e472a0dd0d",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2024-08-14",
+   "document_sha256": "62e10ebf72219494fbf4cb1ccd82e9c85918dd02d97bdf8edc4616870a51fc14",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "848f27027386bb833cbc",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "NIL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-0dd0969bb2ee4a37",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-02-10",
+   "document_sha256": "6f18edf5be597a0f3b6e84ac3a87d1cafedbc8bbd7e3573dc3787a3060e7545d",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "8687ef4ef7ab517d7ec7",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SRLI",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-6819a6e91504cee8",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-08-17",
+   "document_sha256": "2ed5c12c5c4c7b2e4c72e337cf713875c2617e880a72e03a9d7899a682a7300b",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "880b1e4514778b87cdef",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SRLI",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-eef63fdae533b9e3",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2022-11-17",
+   "document_sha256": "a75c997997d9e664dee1ae1600f2146b474d342c0c66a1c82567d2e2ccd7397f",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "8b08035a864239eca825",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "NFS",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-832fd426b13fbb08",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-05-06",
+   "document_sha256": "9bf4f7bd186436f2681e748367fa79824303f861fcd391369a682b781f76e7ef",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "8b1ff886cefafbdf273b",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "HBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-4af1a0fb07a3370e",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-05-11",
+   "document_sha256": "3eaf528a463d9e7d26fc99e22c71604ad2dbdfc4e4394bd1b296c6792e4b769d",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "8cc3ef8c28130b7977dd",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "IGI",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-6608ea1eef34b1e6",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-08-24",
+   "document_sha256": "a104acc5e331343d14c7390dc71d7c02365de3ec37af3eb12b8aa095a6cac811",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 21,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "906351a532a6be0720e9",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "PRIN",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-26d8bfff5e3734d5",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2023-06-02",
+   "document_sha256": "1c9ad384df36312b00691603e110f80a96a6f52ca1c011b256e5cc29ce99ffe6",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "97065f11af18a2a68b05",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "HBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-d32603153880f328",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2024-04-24",
+   "document_sha256": "17bcb0a5e0b4d7ff7999b399231593db168f06b3b9766dd5c32b63a02fe8f1f5",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "9aa45e25f221d2a1f086",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SWBBL",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-a67a3c3ea0974b5a",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2024-02-06",
+   "document_sha256": "7815ef1eb3cf3a031415551dfda6a7122a0d8cbd18720955ed02405755cd67ff",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "9df37a3b148c3370b1c3",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SWBBL",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-c6567ca9ad5bb220",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2022-11-17",
+   "document_sha256": "36b0d2029058535e389d6e6f628253bbb67db7fe0ee9b6a2b4717cb2a2557934",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "a759eedfde1a23d82e71",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "NFS",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-a611925652c25722",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-02-12",
+   "document_sha256": "45738eee35e730439bc502788b0666748d0cbf974a77b57c7afa605676c9f8fa",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "aacc73d56f57e3fee404",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SRLI",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-6817cebaaaff0cf5",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-08-17",
+   "document_sha256": "af192ffaadaa7fb159bdad0e0635f4a8b8595dfcdedfe5738abcf586b6cc5b00",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "ad24be11c3d755164ef5",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "IGI",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-83979c7a937f6441",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2024-08-13",
+   "document_sha256": "c19379f5013a172c1d71900a40af10cc1d320cdd7f94229836685fd2fa37f32a",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Annual Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "ad81a57a415b55fbc0e5",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "NMBMF",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-53aea853af5b352c",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2024-05-19",
+   "document_sha256": "5fc751e66db46bb17e382f3da27d7e0e66c8c7fff4b04650b5094a59f6d984ad",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "b147c0a1630726ae757d",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SADBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-1842515511b8a1e4",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-02-10",
+   "document_sha256": "e0df3b86a4784df152d96e94ce8ecb8c2c4009b437fc72a01c5ca99fb9f0a51a",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 3,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "b4746f9288761bd2e717",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SPIL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-cdad41702b244c80",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2024-11-15",
+   "document_sha256": "b8ccc12cc6025530cde51c968f861478e75ffaf4f94b39937822b224c6152d66",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "b9b6cd2d21f31652724a",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "NIL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-9fa4b208ba9b60c1",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-11-13",
+   "document_sha256": "1d7e8851a1d16f25918c07654091d98a2a827b5fd7e97071bc9c96820a6d6da7",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "bd763e505174c1af1281",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SWBBL",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-7c4eb9387b8639fb",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-08-14",
+   "document_sha256": "d98977bac0e80029644befc678005e9e6160d3b403175b7a9a695dc53c179de5",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "bfe03672cd5c3318161a",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "HBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-91773f10a78fc571",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-07-22",
+   "document_sha256": "de61ff65b26b57fe299bf98c88067e6d122a10b15c8fe3db57d0ced9f1c07086",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "c12f39ca2c3805f1c8f2",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SADBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-959316d7eb003441",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-08-21",
+   "document_sha256": "fd15259186ff6ffefd94d15c891aa7837bc311db829f734351fc517d77eb30dc",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 21,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "c37657b2663f0b2dd430",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "PRIN",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-1c38a2d664c30b34",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-12-24",
+   "document_sha256": "667a2ebd47099b84d19d67f37ccab6df6cf34a22dc84fe37c45652ed854077e8",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "agm",
+    "news_type": "Annual General Meeting",
+    "report_type": null
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "c449b280b0c8e5a79a60",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SWMF",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-b773f41e03018cb6",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-11-14",
+   "document_sha256": "3e09e124c8cbe5a1b70f575cc47ccd03b5fcf4a1d33206f8e545f06a9b57398a",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 3,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "c5a8828ec44d0e75c04e",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "UNL",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-98c285d28a43d46d",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2024-04-24",
+   "document_sha256": "a35b087f9d31767d3a2edf74686288c2f31c96026e9aa3916a08063bd2a6b3a3",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "c8aaa6045768ee93e09a",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "NABBC",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-c0b0971412457761",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-05-11",
+   "document_sha256": "01bd3d95c607d3f2d499d1642efd78a54190fcd5253b9d4aca5bc716f67959ff",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "c8e0cb2a1f5a49d379a6",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "IGI",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-52fb383744d9a9b5",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-05-08",
+   "document_sha256": "0e174a4ace5e04ae981319624b0f3baa39e7a51fb372f0993bb3a7a862e0873d",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 3,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "c94394bcf023778187d9",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SPIL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-3bed6b2fa9c65462",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-05-14",
+   "document_sha256": "6d126058473d0ca937593c0b71f1896a762c5fe455e86d386b07ab1059cadca8",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "c97073fa3ec8c6b14e68",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "PRIN",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-f7de0786f72b35a7",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2022-08-11",
+   "document_sha256": "542f07ca01b23340a4c9aad4373e4044bddb21056b0a023339ea2309efb77931",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "ce32e98cefde1c817d4d",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SADBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-384b7ccbb3a7788f",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2023-11-10",
+   "document_sha256": "955b12b92761a4362f9829d6c5bbb0b75e7831b7776a3b99a193b3c9e05bbf79",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "cef508ed1686c890e551",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SWBBL",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-cc07339cd837162d",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-08-14",
+   "document_sha256": "3376538458a1a5195913f2321724017d9c3afd3a291b3b2d54086c2e787f3ff6",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "d2d50da90248edac84bd",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "BNL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-64fe328d3140c284",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2022-11-17",
+   "document_sha256": "597386b51ed786afbce811f8117e1fa9ee5e3337f8e80dfff5f0c53712a4a15e",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "d606bc5b9ab26ee5908f",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "NFS",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-8e8f79a8ee0d3e94",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2023-02-01",
+   "document_sha256": "303bbdfc69d2931e8d30d0d0db03be4140f5d527b6becc3d685508d6c9f6d8d5",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "agm",
+    "news_type": "Annual General Meeting",
+    "report_type": null
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "d7e45a46ca39b01eb84b",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SALICO",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-4a371e9e3d15960e",
+   "classification": "UNREADABLE_OR_INCOMPLETE",
+   "confidence": "none",
+   "document_date": "2026-11-03",
+   "document_sha256": "5bb209b37fd6d395b5f22cb2709953280dcbb6fc878b3f171b11a7d02973a637",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [
+    "garbled_text_encoding"
+   ],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "db4c0b8855ca2a69dc8a",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "EDBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "Document could not be opened or text-extracted; re-acquire or OCR before review."
+   ]
+  },
+  {
+   "capture_id": "p158-8be0c6d6d3effdda",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-12-01",
+   "document_sha256": "f67228b584d82210db81140f317c1f3a678a298a499bf0979c5f9e8906772164",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "dd443d1eb25484d99127",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "LICN",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-bcb33eb81bfd1b24",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2023-12-13",
+   "document_sha256": "0e7f1b2070f5718d89efe2502c65d5991f6086d46b5abcede1736936b3b9509d",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "e2f7afcd549718c46315",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SRLI",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-2b11bd6a892abdf4",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-08-04",
+   "document_sha256": "7381dceec0c776997daeab8bc534415dee6ad7f368b90aca35fc5940bf28dd2a",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "e35cc0ba106272281169",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "ICFC",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-6cf3a23d17f6c326",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2025-06-26",
+   "document_sha256": "ac49f559b69b6e32691792b6ef39bed13f15ee253442640170d7857e5ee65afe",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "e4f8e815c95c5737e002",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "ICFC",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-4205204f275c0b73",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-08-24",
+   "document_sha256": "08caf6c77148164b67608833e381a1446722383ce60f2d7c2a664d8a703ea4be",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 21,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "ecc020a8d89fc474862f",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "PRIN",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-471d2750589c0089",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2024-08-14",
+   "document_sha256": "c6374de200b47c273faf462841634b6fdaea47821445325c8346b2670f9cc81f",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "ef1320a960c244bcebcb",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SRLI",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-703f572e0fc726f3",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2022-12-04",
+   "document_sha256": "54da367012f8feea8573a7238011f68b2bb1c96ebe7809cb7ff0c90c3879993e",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "f1b574779965c3993dca",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SADBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-9c9af135f5ab958d",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2023-03-10",
+   "document_sha256": "f2f4acc1d38c178c6623c0f315fb1832d10799a34d25012b7c42b7b1c6599986",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "f4c556a9efbe9576c39a",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SADBL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-70a9e2554f22b72f",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2022-11-17",
+   "document_sha256": "a211c48687ce8a6e4bfc3ac818eb776236c69b24a42c8695edcc7d3e2c1c60d7",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "f7a40452466b6ae32be0",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "NFS",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-4059260d8929a50a",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2024-08-12",
+   "document_sha256": "2a25aa718595f47f983421634d738f3db186c2f06c6c4d52de2a51b880f4c37f",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "f97b2c8057dedbc16d9d",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "IGI",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-c8664ae2ed02caac",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-02-02",
+   "document_sha256": "8c5b1d01fce750e5b59858f5e9446e7d2e5657b7364ccda3d2ce2c81ed4117f4",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "fb933d28f7664b96cce7",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "ICFC",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  },
+  {
+   "capture_id": "p158-97ae1af79ce5988a",
+   "classification": "UNREADABLE_OR_INCOMPLETE",
+   "confidence": "none",
+   "document_date": "2026-08-14",
+   "document_sha256": "9e4babdfa8d7e40da0f699b05cc62bfb538fbfdb7df55bd517fc99f003fb2e6d",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [
+    "garbled_text_encoding"
+   ],
+   "pages": 1,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "feb8a48ba86f6f71558f",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "OHL",
+   "symbol_basis": "queue_metadata",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "Document could not be opened or text-extracted; re-acquire or OCR before review."
+   ]
+  },
+  {
+   "capture_id": "p158-5251069dbe73d826",
+   "classification": "NO_RELEVANT_EVIDENCE",
+   "confidence": "high",
+   "document_date": "2026-08-17",
+   "document_sha256": "9c642b09e22faebe1b3494bd6be01ddf6aa96c6674f00d8f8886579118a60d18",
+   "document_type": {
+    "document_type": 54,
+    "endpoint": "reports",
+    "news_type": null,
+    "report_type": "Quarterly Report"
+   },
+   "effective_date": null,
+   "effective_date_basis": null,
+   "event_date_candidates": [],
+   "evidence": [],
+   "isin_values_found": [],
+   "issuing_authority": "not_stated_in_extracted_text (NEPSE filing; issuer per symbol metadata only)",
+   "notes": [],
+   "pages": 2,
+   "pages_truncated": false,
+   "payload_hash_verified": true,
+   "payload_present": true,
+   "reference_id": "fee40221bf64785a64a8",
+   "review_status": "reviewed",
+   "supports_fact": [],
+   "symbol": "SCB",
+   "symbol_basis": "document_text",
+   "target_category": "isin_identity",
+   "unresolved_questions": [
+    "This document contains no ISIN identifier or ISIN-labelled statement; searched full extracted text for ISIN labels, ISIN-formatted values and identification-number phrasing."
+   ]
+  }
+ ],
+ "documents_reviewed": 128,
+ "generated_at": "2026-12-01T19:57:41.192940+00:00",
+ "methodology": "Deterministic keyword/regex evidence extraction over full pypdf page text (max 250 pages); payload SHA-256 and byte size re-verified before review; dates recorded verbatim and never calendar-converted; classification rules are fixed in tools/p164_listing_isin_review.py. Document review only \u2014 no lifecycle, identity or admission adjudication.",
+ "payloads_hash_verified": 128,
+ "queue_ledger_generated_at": "2026-12-01T15:58:04+00:00",
+ "queue_source": "evidence/p162_document_review_queue.json",
+ "review_stamp": "2026-12-01",
+ "review_version": "p164.v1",
+ "target_categories": [
+  "listing_commencement",
+  "isin_identity"
+ ],
+ "targets_expected": 128,
+ "unresolved_facts": [
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "BNL"
+  },
+  {
+   "fact": "listing_commencement_date",
+   "needed": "NEPSE listing approval / commencement circular or official listing record stating the effective date",
+   "status": "unresolved",
+   "symbol": "BPCL"
+  },
+  {
+   "fact": "listing_commencement_date",
+   "needed": "NEPSE listing approval / commencement circular or official listing record stating the effective date",
+   "status": "unresolved",
+   "symbol": "CBBL"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "CBBL"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "DDBL"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "EBL"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "EDBL"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "GMFIL"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "HBL"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "ICFC"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "IGI"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "LICN"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "LSL"
+  },
+  {
+   "fact": "listing_commencement_date",
+   "needed": "NEPSE listing approval / commencement circular or official listing record stating the effective date",
+   "status": "unresolved",
+   "symbol": "MNBBL"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "NABBC"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "NFS"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "NIL"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "NMBMF"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "OHL"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "PRIN"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "RBCL"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "RLFL"
+  },
+  {
+   "fact": "listing_commencement_date",
+   "needed": "NEPSE listing approval / commencement circular or official listing record stating the effective date",
+   "status": "unresolved",
+   "symbol": "SADBL"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "SADBL"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "SALICO"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "SCB"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "SPIL"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "SRLI"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "SWBBL"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "SWMF"
+  },
+  {
+   "fact": "isin_assignment_or_value",
+   "needed": "official ISIN allocation/assignment record or security-master entry for the symbol",
+   "status": "unresolved",
+   "symbol": "UNL"
+  }
+ ]
+}

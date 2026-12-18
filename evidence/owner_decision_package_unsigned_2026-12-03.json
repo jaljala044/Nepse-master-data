@@ -1,0 +1,4102 @@
+{
+ "schema": "nepse-owner-decision-package/1",
+ "kind": "owner_decision_package",
+ "generated_at_utc": "2026-12-03T13:50:11.908996+00:00",
+ "admitted_records": 0,
+ "status": "UNSIGNED_PENDING_OWNER_REVIEW",
+ "signed": false,
+ "counts": {
+  "review_ready_packages": 146,
+  "unresolved": 2,
+  "total_decisions": 148,
+  "default_defer": 148
+ },
+ "batches_consumed": [
+  "review_packages_batch10_latest.json",
+  "review_packages_batch11_latest.json",
+  "review_packages_batch12_latest.json",
+  "review_packages_batch13_latest.json",
+  "review_packages_batch14_latest.json",
+  "review_packages_batch15_latest.json",
+  "review_packages_batch2_latest.json",
+  "review_packages_batch3_latest.json",
+  "review_packages_batch4_latest.json",
+  "review_packages_batch5_latest.json",
+  "review_packages_batch6_latest.json",
+  "review_packages_batch7_latest.json",
+  "review_packages_batch8_latest.json",
+  "review_packages_batch9_latest.json",
+  "review_packages_latest.json"
+ ],
+ "duplicate_policy_review": {
+  "category": "DUPLICATE_POLICY_REVIEW",
+  "note": "sign via review_queue.py sign --request-id __duplicate_policy__",
+  "request": "__duplicate_policy__"
+ },
+ "decisions": [
+  {
+   "request_id": "p165-037f64c2749ef7f0",
+   "security_id": "188",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE204A00005",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-0da1778ae1e2dc7a",
+   "security_id": "704",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE266A00004",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-0f3d9bf6f0186524",
+   "security_id": "587",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE224A00003",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-13fae99122dce52f",
+   "security_id": "274",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE051A00000",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-1610f77e7b524aab",
+   "security_id": "263",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE126A00000",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-2bb92203ca4b7945",
+   "security_id": "166",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE110A00004",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-300853b65342564a",
+   "security_id": "194",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE144A00003",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-3eba2c50feb1a28a",
+   "security_id": "185",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE214A00004",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-4233ef57a548e25d",
+   "security_id": "186",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE205A00002",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-4f65e2cd9cfcf7f7",
+   "security_id": "183",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE207A00008",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-4f65e9482dc57b32",
+   "security_id": "385",
+   "field": "share_trading_commencement",
+   "event_semantics": "first_share_trading_commencement",
+   "original_value": null,
+   "proposed_value": {
+    "ad_date": "2010-05-12",
+    "bs_date_verbatim": "2067/01/29",
+    "conversion_method": "nepali-datetime",
+    "conversion_verified": false
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "7a20329978009e0b423b825d26e770bbb1fab21f0b0acab04940bbea1bbfefd6"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-54989f153d560410",
+   "security_id": "177",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE213A00006",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-64a442ebabcf2fc3",
+   "security_id": "5982",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE382A00009",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-67cd90f6677e08a9",
+   "security_id": "273",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE128A00006",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-6a176e7c77f4f3fb",
+   "security_id": "164",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE046A00000",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-70e7aaf603fc7d63",
+   "security_id": "134",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE019A00007",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-71719514761035cb",
+   "security_id": "182",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE211A00000",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-8c205a6a2e4d5ce7",
+   "security_id": "385",
+   "field": "listing_on_nepse",
+   "event_semantics": "exchange_listing_effective_date",
+   "original_value": null,
+   "proposed_value": {
+    "ad_date": "2010-04-16",
+    "bs_date_verbatim": "2067/01/03",
+    "conversion_method": "nepali-datetime",
+    "conversion_verified": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "7a20329978009e0b423b825d26e770bbb1fab21f0b0acab04940bbea1bbfefd6"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-8cd1cfe4189a83b6",
+   "security_id": "472",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE093A00002",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-9c9248e91397f57c",
+   "security_id": "195",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE172A00004",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-b1a44a12124a2522",
+   "security_id": "137",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE016A00003",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-b7b0f671e830f014",
+   "security_id": "219",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE188A00000",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-c0adde555193bc02",
+   "security_id": "706",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE262A00003",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-c0ba3b0dfd658860",
+   "security_id": "149",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE167A00004",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-cc6e8dbf86eb6fc5",
+   "security_id": "172",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE076A00007",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-d25c7f17f106bb29",
+   "security_id": "141",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE004A00009",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-e4e3087557f09c5d",
+   "security_id": "133",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE033A00008",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-ef7573d77e9ced2f",
+   "security_id": "184",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE199A00007",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-f45a958efde0d4db",
+   "security_id": "268",
+   "field": "isin",
+   "event_semantics": "isin_assignment_evidence_binding",
+   "original_value": null,
+   "proposed_value": {
+    "isin": "NPE102A00001",
+    "isin_effective_date": null,
+    "iso6166_check_digit_valid": true
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-00ee5158c4b5cc44",
+   "security_id": "9138",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE427A35008",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-05fb3b0905e7ab19",
+   "security_id": "2902",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE359A35003",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-0925eee0e0761f96",
+   "security_id": "9351",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE481A35013",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-0a25e3d64c64a4a5",
+   "security_id": "9269",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE409A35014",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-0c9960bcf82744a7",
+   "security_id": "5984",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE004A11014",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-10668c272c2f62b3",
+   "security_id": "9286",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE097A11000",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-107fd02a61e8367b",
+   "security_id": "2862",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "D",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE313A35018",
+    "lifecycle_state_candidate": "delisted_candidate"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-1195360eeea57221",
+   "security_id": "9197",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE304A11000",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-146dac31043cfd0c",
+   "security_id": "9211",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE007A11058",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-1a93d9e5112f2e89",
+   "security_id": "9349",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE310A35030",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-1fa77e7b17b2687f",
+   "security_id": "9355",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE004A11022",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-225e1484edf51124",
+   "security_id": "2879",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE004A11006",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-23d19ac800001b11",
+   "security_id": "8023",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE388A35002",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-2648066eaea6cd3d",
+   "security_id": "4959",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE026A11009",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-2bf2924d6bcc0a96",
+   "security_id": "2866",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE024A11004",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-2e8df0a06d5e227f",
+   "security_id": "9299",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE025A11043",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-3011829c44f3f541",
+   "security_id": "9141",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE369A11003",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-352769988912bd01",
+   "security_id": "9241",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE373A35020",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-386e1679d6d4e151",
+   "security_id": "2885",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE021A11000",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-38b82f689b4adb46",
+   "security_id": "2834",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "D",
+    "instrument_class": "debenture",
+    "isin": "NPE014A11005",
+    "lifecycle_state_candidate": "delisted_candidate"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-3c3bf4f4061ed3fb",
+   "security_id": "8098",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE009A11039",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-3dac77e5ac28bd86",
+   "security_id": "2886",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE001A11002",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-41e2255ebdb54012",
+   "security_id": "8020",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE061A11006",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-43978e1a5948669b",
+   "security_id": "8109",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE032A11023",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-449ef16db483c6fe",
+   "security_id": "9245",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE473A35002",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-462fbd2502f8738c",
+   "security_id": "8003",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE383A11004",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-46e484313d3c41ad",
+   "security_id": "9248",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE475A35007",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-4e2f9ac4d2a246af",
+   "security_id": "9198",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE359A35011",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-4eeff0b506383e12",
+   "security_id": "9178",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE381A35015",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-4f7264f7ac1eab8e",
+   "security_id": "2932",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE137A11004",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-50efa0ddbbc1cf31",
+   "security_id": "2877",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE351A35000",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-52a67eb30d04fba4",
+   "security_id": "8074",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE373A35012",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-53dbc3ecbf05e26e",
+   "security_id": "2922",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE032A11015",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-5985d7ddc2d8de25",
+   "security_id": "259",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "S",
+    "instrument_class": "ordinary_equity",
+    "isin": "NPE120A00003",
+    "lifecycle_state_candidate": "suspended_candidate"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "07f2d609755b0aa0df80d2c22779b73a6cb7076870752e0a4f5cf394d30a3f65",
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-5c3b1cf094bbde95",
+   "security_id": "8024",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE341A35019",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-5d58c10f02fe5757",
+   "security_id": "9331",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "preference_share",
+    "isin": "NPE009A55002",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-5d5a3c5a75e11460",
+   "security_id": "4948",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE068A11001",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-5f266247ecdc95c8",
+   "security_id": "9238",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE025A11035",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-621655113ae1cadd",
+   "security_id": "2923",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE310A35014",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-673116564f33f017",
+   "security_id": "8106",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE409A35006",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-6b72f453308d1617",
+   "security_id": "9312",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE500A35002",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-6ddaadfab3e6e3a5",
+   "security_id": "9177",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE033A11005",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-6ef718d2554fdb3d",
+   "security_id": "9243",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE028A11054",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-6f4ae3b1204b0810",
+   "security_id": "8043",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE012A11009",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-70c85a13629640e8",
+   "security_id": "9335",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "preference_share",
+    "isin": "NPE024A55001",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-7beba145d24671bd",
+   "security_id": "2882",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE128A11003",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-7eb8c0022aee7cb4",
+   "security_id": "8110",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE007A11041",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-81bb06202717ae97",
+   "security_id": "9290",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE490A35006",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-8216d99a206f510d",
+   "security_id": "2892",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE025A11019",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-823d9770f60bea37",
+   "security_id": "9289",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE007A11066",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-858854eea7e4d078",
+   "security_id": "2854",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE013A11007",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-8b79d0ee040cf93b",
+   "security_id": "8004",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE017A11016",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-8d49224d5dd20a8d",
+   "security_id": "8044",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE016A11026",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-8f759a74eba68c25",
+   "security_id": "9304",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE313A35034",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-907eb33f6c346ab3",
+   "security_id": "2890",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE007A11033",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-9134c5b26ee5c4f8",
+   "security_id": "2883",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE124A11002",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-917f7318e585d25b",
+   "security_id": "6984",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE031A11009",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-9376ec28bf505974",
+   "security_id": "9137",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE019A11012",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-937d7afe4a81792f",
+   "security_id": "9182",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE347A35016",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-93d2b1250bc81c01",
+   "security_id": "4968",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE381A35007",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-9415059136fa99de",
+   "security_id": "9354",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE031A11033",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-9423e7f9a51f023d",
+   "security_id": "230",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "S",
+    "instrument_class": "ordinary_equity",
+    "isin": "NPE187A00002",
+    "lifecycle_state_candidate": "suspended_candidate"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "07f2d609755b0aa0df80d2c22779b73a6cb7076870752e0a4f5cf394d30a3f65",
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-9921bc7b95d0f55d",
+   "security_id": "7985",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE024A11012",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-9bb611055f5ac73d",
+   "security_id": "9255",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE016A11059",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-9bf2803175855bb4",
+   "security_id": "9259",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE481A35005",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-9c4c5b5ce3bb29ca",
+   "security_id": "4961",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE003A11024",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-9c79efc9aaa8867a",
+   "security_id": "4969",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE075A11006",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-9d7ef50bea0e8113",
+   "security_id": "9139",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE310A35022",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-9f9a2ae2d43b000a",
+   "security_id": "9261",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE369A11011",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-a080c6e9e33a25b2",
+   "security_id": "2933",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE373A35004",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-a0a959c0161008d4",
+   "security_id": "9152",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE016A11042",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-a0bab06d11a31eb2",
+   "security_id": "9191",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE313A35026",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-a150fa653398d2b8",
+   "security_id": "2889",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE011A11001",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-a2c039c35e5c3faa",
+   "security_id": "8030",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE001A11036",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-a2e43f60a6e67694",
+   "security_id": "9231",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE011A11019",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-a445efc1491a5379",
+   "security_id": "9221",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE466A35006",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-aa22963adacc2592",
+   "security_id": "2825",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE029A11037",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-abd18697bcb9b304",
+   "security_id": "9154",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE351A35026",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-b1042804a88e0553",
+   "security_id": "9220",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE021A11026",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-b5091f9e817ff3af",
+   "security_id": "2878",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE014A11013",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-b5f1c51d06f69c0c",
+   "security_id": "2937",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE351A35018",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-b94cb68fa02d72c2",
+   "security_id": "2912",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE009A11021",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-be4ac7ac43838316",
+   "security_id": "9348",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE347A35024",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-bfa618cf7580c8a9",
+   "security_id": "9264",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE383A11012",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-c3e57d17ff0003f5",
+   "security_id": "9257",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE479A35009",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-c64354602a171afb",
+   "security_id": "8029",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE001A11028",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-c953c0d72311c93c",
+   "security_id": "8033",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE053A11003",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-ca4fb670c411a085",
+   "security_id": "9168",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE017A11024",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-cd87090286f8805b",
+   "security_id": "2835",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE341A35001",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-cf24a3a470300803",
+   "security_id": "6985",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE093A11009",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-d003abf416f8082f",
+   "security_id": "9358",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE473A35010",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-d21f3cc3e433fde5",
+   "security_id": "2931",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE028A11047",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-d227edccc2cf4c18",
+   "security_id": "9333",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "preference_share",
+    "isin": "NPE032A55004",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-d2b26eae771f7d04",
+   "security_id": "8027",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE025A11027",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-d5275f6d386fed92",
+   "security_id": "2859",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE347A35008",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-d6d36f178cb9c503",
+   "security_id": "9136",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE003A11032",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-dc4be771c608f74b",
+   "security_id": "9302",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE381A35023",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-dd1bb55ea833fc20",
+   "security_id": "9326",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "preference_share",
+    "isin": "NPE025A55008",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-ded654403dffb64d",
+   "security_id": "9271",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE009A11047",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-e76c6c19f8f1503c",
+   "security_id": "9328",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "preference_share",
+    "isin": "NPE068A55008",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-ea556f833693aaff",
+   "security_id": "8097",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE031A11017",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-eb1b1fb503376da7",
+   "security_id": "2781",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "S",
+    "instrument_class": "ordinary_equity",
+    "isin": "NPE314A00002",
+    "lifecycle_state_candidate": "suspended_candidate"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "07f2d609755b0aa0df80d2c22779b73a6cb7076870752e0a4f5cf394d30a3f65",
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-eb7803a3306c1759",
+   "security_id": "4960",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE001A11010",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-ec43cc61681d07da",
+   "security_id": "2873",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "D",
+    "instrument_class": "debenture",
+    "isin": "NPE019A11004",
+    "lifecycle_state_candidate": "delisted_candidate"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-ef1a15e58f38d05e",
+   "security_id": "2770",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE307A35002",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-f2badd110288e4d3",
+   "security_id": "2936",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE027A11007",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-f2e625dbf91cd890",
+   "security_id": "2780",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "D",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE313A35000",
+    "lifecycle_state_candidate": "delisted_candidate"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-f4a798f4d47d203d",
+   "security_id": "2828",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE032A11007",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-f4c60254d1a8f215",
+   "security_id": "9350",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "mutual_fund",
+    "isin": "NPE359A35029",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-f59928ed49fcac8a",
+   "security_id": "2869",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "D",
+    "instrument_class": "debenture",
+    "isin": "NPE029A11029",
+    "lifecycle_state_candidate": "delisted_candidate"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-f607d6678d84a146",
+   "security_id": "9249",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE128A11011",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-f96c1f068e3ee2ef",
+   "security_id": "8119",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE016A11034",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-f9cde5de010c6735",
+   "security_id": "8127",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE021A11018",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-faed71ef2ff50fe0",
+   "security_id": "9195",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE112A11007",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-fca957c9592d94e3",
+   "security_id": "428",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "S",
+    "instrument_class": "ordinary_equity",
+    "isin": "NPE070A00000",
+    "lifecycle_state_candidate": "suspended_candidate"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "07f2d609755b0aa0df80d2c22779b73a6cb7076870752e0a4f5cf394d30a3f65",
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-ff67cacdc35245ce",
+   "security_id": "8116",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE031A11025",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p168-ffd178c6aac96fb9",
+   "security_id": "9327",
+   "field": "security_identity",
+   "event_semantics": "security_identity_classification",
+   "original_value": null,
+   "proposed_value": {
+    "active_status": "A",
+    "instrument_class": "debenture",
+    "isin": "NPE128A11029",
+    "lifecycle_state_candidate": "active_unconfirmed_eligibility"
+   },
+   "recommended_decision": "DEFER",
+   "decision_status": "UNSIGNED_PENDING_OWNER_REVIEW",
+   "evidence_sha256": [
+    "8ce294643680974b1d2db439570c21438358c51f310d2e1e2a7029fbbe3a76d1",
+    "97cd756271c8c428ea4342876781d07c35fb3ef4820560bbd0efe769eddacda2",
+    "9e127f33c3d4fb02ab7cbf428c3aa66338e7d07d18e08a6a5d1dbd7480e7464e"
+   ],
+   "restrictions": [],
+   "reviewer_must_verify": [
+    "resolved source bytes actually state the proposed value",
+    "security_id/symbol binding is correct",
+    "effective-date boundaries vs lifecycle window",
+    "no conflicting observation in evidence",
+    "restrictions acceptable for research use"
+   ]
+  },
+  {
+   "request_id": "p165-977a2e617a984c74",
+   "security_id": null,
+   "field": null,
+   "event_semantics": null,
+   "original_value": null,
+   "proposed_value": null,
+   "recommended_decision": "DEFER",
+   "decision_status": "UNRESOLVED_UNRESOLVED_CHRONOLOGY",
+   "unresolved_category": "UNRESOLVED_CHRONOLOGY",
+   "evidence_sha256": [
+    "df54c460643a73c53c7e20ade2c61b49681d731cbdc9882137383fd11ded1d9e"
+   ],
+   "restrictions": [
+    "DO_NOT_APPROVE_WITHOUT_NEW_EVIDENCE"
+   ],
+   "reviewer_must_verify": [
+    "new independent evidence resolving the unresolved chronology"
+   ]
+  },
+  {
+   "request_id": "p168-7e65116348d03232",
+   "security_id": null,
+   "field": null,
+   "event_semantics": null,
+   "original_value": null,
+   "proposed_value": null,
+   "recommended_decision": "DEFER",
+   "decision_status": "UNRESOLVED_UNRESOLVED_IDENTITY",
+   "unresolved_category": "UNRESOLVED_IDENTITY",
+   "evidence_sha256": [
+    "df54c460643a73c53c7e20ade2c61b49681d731cbdc9882137383fd11ded1d9e"
+   ],
+   "restrictions": [
+    "DO_NOT_APPROVE_WITHOUT_NEW_EVIDENCE"
+   ],
+   "reviewer_must_verify": [
+    "new independent evidence resolving the unresolved identity"
+   ]
+  }
+ ],
+ "owner_instructions": {
+  "procedure": "docs/OWNER_RELEASE_CHECKLIST.md + docs/OPERATOR_SIGNING.md",
+  "per_case": [
+   "inspect source_evidence resolved bytes",
+   "compare original_value vs proposed_value",
+   "check corporate-action implications",
+   "record APPROVE/REJECT/DEFER + rationale + reviewer",
+   "sign via tools/operator_sign.py sign-record with --expires-at (mandatory)",
+   "revocation: evidence/release_gate_revocations.json or approval revoked flag"
+  ],
+  "defaults": "every undecided case remains DEFER; REVIEW_READY is NOT approval",
+  "prohibitions": [
+   "no agent may generate owner keys or sign approvals",
+   "no approval without external keyring + expiry",
+   "unresolved cases require NEW evidence first"
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "admitted_records": 0,
+ "attempts": [
+  {
+   "detail": "scanned Nepali-language interim financial statements; Vision OCR output remained encoding-garbled at 200/300 dpi \u2014 no ISIN or listing fact could be verified against source pages",
+   "document_sha256": "e87e00cd645abe9fe94798c1f82c952cff267d9898ba95026714165c2b889d46",
+   "reference_id": "6a18dd8c1ceb2f638104",
+   "result": "still_unreadable",
+   "symbol": "OHL"
+  },
+  {
+   "detail": "scanned Nepali-language interim financial statements; Vision OCR output remained encoding-garbled at 200/300 dpi \u2014 no ISIN or listing fact could be verified against source pages",
+   "document_sha256": "5bb209b37fd6d395b5f22cb2709953280dcbb6fc878b3f171b11a7d02973a637",
+   "reference_id": "db4c0b8855ca2a69dc8a",
+   "result": "still_unreadable",
+   "symbol": "EDBL"
+  },
+  {
+   "detail": "scanned Nepali-language interim financial statements; Vision OCR output remained encoding-garbled at 200/300 dpi \u2014 no ISIN or listing fact could be verified against source pages",
+   "document_sha256": "9e4babdfa8d7e40da0f699b05cc62bfb538fbfdb7df55bd517fc99f003fb2e6d",
+   "reference_id": "feb8a48ba86f6f71558f",
+   "result": "still_unreadable",
+   "symbol": "OHL"
+  }
+ ],
+ "documents": 3,
+ "generated_at": "2026-12-01T20:36:26.670988+00:00",
+ "method": "macOS Vision OCR via tools/cdsc_pdf_ocr.swift at 200 and 300 dpi on the original payloads; original SHA-256 preserved (payloads untouched).",
+ "ocr_version": "p165.v1",
+ "recovered_facts": 0
+}

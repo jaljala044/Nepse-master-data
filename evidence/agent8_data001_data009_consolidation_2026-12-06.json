@@ -1,0 +1,107 @@
+{
+  "admitted_records": 0,
+  "alt": {
+    "affected_keys": "only SHIVM 2025-07-27 rounding row depended on chukul; hf+kaggle agree",
+    "corrupt_detail": "JSON parse fails at char 24326144 (truncated)",
+    "corrupt_file": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/chukul_floorsheet/bydate/2025-07-27.json",
+    "disposition": "ALTERNATE_CAPTURES_AVAILABLE; corrupt file preserved in place",
+    "hf_2025_07_27": true,
+    "kaggle_2025_07_27": true,
+    "monthly_2025_07_27": false
+  },
+  "ca_pit": {
+    "agent10_restriction_ledger": "consumed into rel-2026-12-05a (T05)",
+    "corporate_action_evidence": {
+      "exists": true,
+      "subdirs": [
+        ".github",
+        "__pycache__",
+        "calendar",
+        "docs",
+        "evidence",
+        "evidence_nsfilter",
+        "fixtures",
+        "manifests",
+        "nepse_historical_validation",
+        "partially_verified",
+        "quarantine",
+        "reports",
+        "schemas",
+        "security_master",
+        "tests",
+        "tools",
+        "verified"
+      ],
+      "worktree": "/Volumes/Untitled 2/NEPSE RAW DATA/Nepse Elite V3.01/md-ca-evidence"
+    },
+    "l4_official_today_price": "official daily PIT summaries staged (70 files, 2025-12\u21922026-07)",
+    "unresolved_hash_mismatches": "4 cases = ACCEPTED_SUCCESSOR_BYTES; both byte versions preserved (L5 T06 evidence)"
+  },
+  "inventory": {
+    "duplicate_files": 302226,
+    "duplicate_groups": 43836,
+    "note": "proposal only; NO deletion performed; owner approval required",
+    "potential_recoverable_logical_bytes_corrected": 92464782045,
+    "previous_report_value_bug": "SUM(size)*(count-1) inflated ~10.4x; fixed in drive_inventory.py",
+    "quarantine_proposal": "/Volumes/Untitled 2/NEPSE/storage-audit/quarantine_proposal.json",
+    "sqlite_integrity_check": "ok",
+    "total_files": 335239,
+    "total_logical_bytes": 144078045664
+  },
+  "out_dir": "/Volumes/Untitled 2/NEPSE/release-assets/generations/rel-2026-12-07a-data001-successor",
+  "turnover": {
+    "agent3_overlay_sha256": "4c5e84ecf74d097a578f6a1bd2c54c66a1f5eb6e39b7324db486395202809b9a",
+    "blocker_register": "211,311 keys: 83,533 PASS / 127,778 HOLD",
+    "candidate_chain": [
+      "rel-2026-12-06a",
+      "rel-2026-12-06b",
+      "rel-2026-12-06c"
+    ],
+    "package": "/Volumes/Untitled 2/NEPSE/release-assets/generations/rel-2026-12-06c-turnover-evidence/",
+    "status": "RECONCILED_RESEARCH_ONLY"
+  },
+  "verification": {
+    "certification_ledger": {
+      "path": "/Users/mac/Desktop/Nepse Elite V3.01/md-agent8-release/evidence/canonical_record_certification_2026-12-05a.csv",
+      "rows": 211311,
+      "sha256": "cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31"
+    },
+    "dedup_history": {
+      "path": "/Users/mac/Desktop/Nepse Elite V3.01/md-agent8-release/evidence/agent8_deduplicated_research_history_2026-12-04.csv",
+      "rows": 177974,
+      "sha256": "142c320fd8ae917e67197900a9399e836b36493626b1b23f56bbef7962badcec"
+    },
+    "floorsheet_restricted_detail": {
+      "dates": {
+        "2024-03-10": 304,
+        "2024-08-01": 332
+      },
+      "policy": "RESEARCH_ONLY preserved",
+      "total_rows": 636,
+      "unique_keys": 636
+    },
+    "floorsheet_restricted_rows": 636,
+    "membership": {},
+    "turnover_sidecar": {
+      "path": "/Users/mac/Desktop/Nepse Elite V3.01/md-agent8-release/evidence/canonical_record_turnover_2026-12-05a.csv",
+      "rows": 83534,
+      "sha256": "ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1"
+    }
+  },
+  "zip": {
+    "newer_zip": {
+      "bytes": 48052318,
+      "delta_vs_prior": "+2026_11_18.csv; all 934 shared entries CRC-identical",
+      "entries": 935,
+      "path": "/Volumes/Untitled 2/NEPSE RAW DATA/nepse_data_all (1).zip",
+      "sha256": "31d36727832b274d95e3570ebfbf491ec045a5f9790f524ba6ce0c45b82ae78a"
+    },
+    "preservation": "both retained; newer is strict superset",
+    "prior_zip": {
+      "bytes": 47995562,
+      "entries": 934,
+      "path": "/Volumes/Untitled 2/NEPSE RAW DATA/nepse_data_all.zip",
+      "sha256": "d36f0831ab2e23165a17310724a83b65e777d17d3601ef70a5619d6e97081ae4"
+    }
+  }
+}

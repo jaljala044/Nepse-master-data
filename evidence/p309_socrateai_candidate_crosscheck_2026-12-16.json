@@ -1,0 +1,27 @@
+{
+  "artifact": "P309_SOCRATEAI_THIRD_SOURCE_CROSSCHECK",
+  "p306_source_commit": "b624c3c65d000793675816e09a8e609ab20562be",
+  "p306_selected_gap_ids": 14,
+  "p306_selected_field_rows": 16,
+  "source_repository": "socrateai-official/nepse-open-data",
+  "source_commit_sha": "30de6352e254d19c7fd5758225c625ed4999dbbb",
+  "retrieval_date_utc": "2026-12-16",
+  "counts": {
+    "selected_gap_ids": 14,
+    "selected_field_rows": 16,
+    "source_dates": 9,
+    "source_data_rows": 603,
+    "rows_match_recon": 13,
+    "rows_match_control": 2,
+    "rows_match_srijan": 12,
+    "rows_match_proposal": 2,
+    "rows_match_neither": 1,
+    "proposal_mismatches_vs_p306_majority": 10,
+    "all_source_files_clean": true
+  },
+  "lineage_independence": "NOT_ESTABLISHED",
+  "vote_eligible": false,
+  "admitted_records": 0,
+  "production_activation": false,
+  "interpretation": "SocrateAI daily OHLCV is an additional third-party cross-check only. It is not treated as an independent vote until upstream lineage is documented. 13 fields match P213 reconstruction values, 2 match Chukul/Srijan control values, and one NMB low value (2015-11-29) matches neither. This does not authorize choosing a winner."
+}

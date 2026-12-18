@@ -1,0 +1,14 @@
+{
+ "artifact": "p323_reconciliation_residual_ledger",
+ "generated_at": "2026-12-03T07:37:07+00:00",
+ "methodology_version": "p323-v1",
+ "diff_dates_in": 851,
+ "ledger_rows": 851,
+ "category_counts": {
+  "SOURCE_DIFF_ELIGIBLE_BASIS": 384,
+  "SOURCE_DIFF_GROSS_BASIS": 63,
+  "MATCH_GROSS_WITHIN_0.1PCT": 404
+ },
+ "note": "residuals are NOT forced to zero; recon-v2 is same-lineage OHLCV reconstruction, not an independent control",
+ "admitted_records": 0
+}

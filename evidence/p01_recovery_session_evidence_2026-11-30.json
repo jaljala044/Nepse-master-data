@@ -1,0 +1,148 @@
+{
+ "kind": "p01_recovery_session_evidence",
+ "stamp": "2026-11-30",
+ "provenance_note": "All sources are secondary archives or mirrors of exchange-published data. HF index files mirror NEPSE's own index endpoint responses; srijan daily is a community OHLCV archive; kaggle floorsheet is a mirror of NEPSE contract tape. None is an authenticated primary capture. admitted_records=0.",
+ "dates": {
+  "2016-04-05": {
+   "question": "SKDBL executed first trade (backlog item 3)",
+   "hf_nepse_index": {
+    "open": "1362.53",
+    "high": "1375.27",
+    "low": "1362.43",
+    "close": "1375.26",
+    "field_986217": "equals srijan total share volume 986,217 (volume semantics in 2016 capture)"
+   },
+   "srijan_session": {
+    "symbols": 124,
+    "volume": 986217,
+    "turnover": 547101606
+   },
+   "skdbl_first_bar": {
+    "date": "2016-04-05",
+    "symbol": "SKDBL",
+    "open": "0",
+    "high": "316",
+    "low": "316",
+    "close": "316",
+    "volume": "10",
+    "turnover": "3160"
+   },
+   "socrateai_agreement": "SocrateAI MIT archive (commit 70324524) SAPDBL row @316 vol 10 \u2014 identical values to srijan SKDBL bar (anastomotic ticker label)",
+   "identity_continuity": {
+    "skdbl_first": "2016-04-05",
+    "skdbl_last": "2019-11-20",
+    "sapdbl_first": "2019-10-01",
+    "sapdbl_last": "2026-11-27",
+    "overlap_window": "2019-10-01..2019-11-20 both tickers print ~119-141 range",
+    "skdbl_gap": "no SKDBL bars 2019-01-17..2019-10-31; SAPDBL begins 2019-10-01"
+   },
+   "assessment": "Executed first trade corroborated by TWO independent archives (srijan SKDBL bar + SocrateAI SAPDBL row, identical O/H/L/C/V). Exchange record itself not captured; classification remains archive-tier."
+  },
+  "2016-09-03": {
+   "question": "proposed Saturday non-session",
+   "finding": "srijan daily file dated 2016-09-03 is MISLABELED 2016-09-04 data: all 141 symbols common to both the file and the 2016-09-04 floorsheet match contract-volume exactly (141/141); only 2/132 match the 2016-09-05 floorsheet. This explains the missing srijan 2016-09-04 file and the reported 'Saturday duplicate' anomaly.",
+   "implication": "no real 2016-09-03 session evidence exists in local archives; Saturday non-session hypothesis strengthened (still pending independent review per fail-closed rule)",
+   "verification": "volume-level join srijan 2016-09-03 vs kaggle floorsheet 2016_09_04: 141/141 exact; vs 2016_09_05: 2/132"
+  },
+  "2016-09-04": {
+   "question": "110-contract floorsheet shortfall, five securities (backlog item 2)",
+   "reported_transactions": 9082,
+   "rows_present": 8972,
+   "missing_ids_in_seq_range": 121,
+   "upstream_note": "rajeevpaudel discrepancies.csv: 'grid rendered 8972 rows vs 9082 reported \u2014 known upstream row-numbering gaps, not a scraping error'",
+   "gap_analysis": "missing transaction IDs diffuse across full session; window attribution concentrates on NIB/NBB \u2014 the day's highest-frequency symbols; consistent with NEPSE grid rendering loss interleaved through active tape, not a per-symbol data gap",
+   "alternative_lineages": "none \u2014 rajeevpaudel raw file empty for this date; srijan lacks 2016-09-04; chukul 2016 coverage partial (63 syms); hf/chukul_floorsheet start 2024/2023",
+   "assessment": "authoritative scope explanation = upstream grid row-numbering gaps; original contracts unrecoverable from available evidence; per-symbol completeness unverifiable",
+   "srijan_note": "srijan archive labels this session as 2016-09-03 (date-shift defect); chukul labels it correctly as 2016-09-04",
+   "five_security_localization": {
+    "symbols": [
+     "NGBBL",
+     "RMFL",
+     "SKDBL",
+     "TDBL",
+     "TNBL"
+    ],
+    "provider_contracts": {
+     "NGBBL": 26,
+     "RMFL": 1,
+     "SKDBL": 23,
+     "TDBL": 53,
+     "TNBL": 7,
+     "total": 110
+    },
+    "archive_contracts": "0 for all five (PR #511 residuals CSV)",
+    "floorsheet_check": "all five have ZERO rows in kaggle floorsheet on 2016-09-04 AND on adjacent sessions 2016-08-31/09-01/09-05/09-06, 2017-06-15, 2019-01-15; 0 hits in 40-file random sample across all years -> systematically outside floorsheet tape scope, not a date-specific scrape gap",
+    "srijan_check": "srijan file mislabeled 2016-09-03 (=real 2016-09-04) shows volumes matching provider_quantity EXACTLY for all five (TDBL 12730, RMFL 10, NGBBL 13039, SKDBL 1484, TNBL 1530)",
+    "identity": "none of the five appear in the current 281-equity classification snapshot; srijan history shows TNBL 2011-2019, TDBL 2012-2017, NGBBL 2015-2018, RMFL 2015-2018, SKDBL 2016-2019 (=SAPDBL successor); absent from chukul OHLCV too",
+    "conclusion": "the 110-contract shortfall is NOT missing rows inside the tape \u2014 it is five instruments entirely outside the equity floorsheet scrape scope (likely non-equity/odd-lot instruments). Provider + srijan OHLCV confirm they traded on 2016-09-04. Authoritative scope explanation achieved at archive tier."
+   }
+  },
+  "2017-03-06": {
+   "question": "primary controls \u2014 authenticated activity and turnover (backlog item 4)",
+   "hf_nepse_index": {
+    "open": "1354.34",
+    "high": "1371.53",
+    "low": "1353.47",
+    "close": "1358.41",
+    "turnover_values": "732656000"
+   },
+   "hf_close_agrees_with": [
+    "SocrateAI index close 1358.41",
+    "Artha Bazar report 1358.41",
+    "TUCL thesis 1358.41"
+   ],
+   "srijan_session": {
+    "symbols": 140,
+    "volume": 1252821,
+    "turnover": 655004593
+   },
+   "turnover_figures": {
+    "arthabazar_report": 747300000,
+    "hf_index_field": 732656000,
+    "srijan_archive_sum": 655004593,
+    "note": "three distinct bases; conflict unresolved"
+   },
+   "assessment": "session existence + index close triple-corroborated; turnover remains three-way conflict \u2014 primary daywise summary still required"
+  },
+  "2017-10-17": {
+   "question": "primary controls (backlog item 5)",
+   "hf_nepse_index": {
+    "open": "1564.90",
+    "high": "1573.91",
+    "low": "1552.12",
+    "close": "1559.18",
+    "turnover_values": "554140032"
+   },
+   "hf_ohlc_agrees_with": [
+    "SocrateAI index file",
+    "Scribd table (shared lineage suspected)"
+   ],
+   "srijan_session": {
+    "symbols": 161,
+    "volume": 1386049,
+    "turnover": 608300270
+   },
+   "turnover_figures": {
+    "arthabazar_report": 612092451,
+    "hf_index_field": 554140032,
+    "srijan_archive_sum": 608300270
+   },
+   "assessment": "session existence corroborated; Scribd/SocrateAI share NEPSE-index-feed lineage (identical 554,140,032 field) \u2014 not independent; turnover conflict open"
+  }
+ },
+ "inputs": {
+  "hf_index_files": {
+   "2016-04-05": "f5a15e4835c578a4f4f1ea11d1804b10558454f248a33379a696cb309fa67149",
+   "2017-03-06": "388bb4a9356f65f56fbf9326a61f94330c96739f8b5ef155815976277c8d10d6",
+   "2017-10-17": "bdb338990cf641dfdf0be3d48c93db78ab2764c649308c8d0fa7228a948ec76c"
+  },
+  "srijan_files": {
+   "2016-04-05": "4fa830e4ba11146d30cee94920ade4be935b8ef2ed6dd61bb8a1de18d32f9cc3",
+   "2017-03-06": "23fb63fc353f394ff70bb8a70ea785d3515abd50b189454f14762233d30906fb",
+   "2017-10-17": "227c80feef00802bebc3c53c59685571fd3876e5e96781357d59428aff16cc92"
+  },
+  "floorsheet_2016_09_04": "5e884cf2c1a4cd0fe9fe28b23c53411707bd43ed3898cd101dfca66572f7efec",
+  "discrepancies_csv": "nepse-elite-ai-scanner-pro:data/raw/acquired/rajeevpaudel-nepse-history/data/discrepancies.csv"
+ },
+ "admitted_records": 0
+}

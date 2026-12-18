@@ -1,0 +1,29 @@
+{
+ "artifact": "p316_acquisition_report",
+ "generated": "2026-12-02",
+ "scope": {
+  "start": "2017-01-01",
+  "sessions": 2271,
+  "first": "2017-01-01",
+  "last": "2026-11-27",
+  "zero_bar_sessions": 5
+ },
+ "universe": {
+  "pairs_evaluated": 376827,
+  "missing_pairs": 2323
+ },
+ "results": {
+  "recovery_candidates": 0,
+  "unresolved_pairs": 2323,
+  "field_status_counts": {
+   "UNRESOLVED_SINGLE_SOURCE": 5582,
+   "CANDIDATE_CONSENSUS": 8348,
+   "NO_EVIDENCE": 8
+  }
+ },
+ "source_errors": [],
+ "sources_hashed": 4687,
+ "staging_root": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging",
+ "admitted_records": 0,
+ "production_activation": false
+}

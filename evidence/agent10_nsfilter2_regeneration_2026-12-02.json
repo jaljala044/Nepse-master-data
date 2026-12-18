@@ -1,0 +1,62 @@
+{
+ "artifact": "agent10_nsfilter2_regeneration_2026-12-02",
+ "producer": {
+  "tool": "tools/build_security_master.py --require-open-session --include-chukul",
+  "head": "0ee83efd25bc056b0871c2b25c96594ab36208ab"
+ },
+ "inputs": {
+  "repeat_candidates": "data/artifacts/repeat_14985599288/repeated_adjacent_ohlcv_candidates.csv",
+  "conflict_keys": "evidence/cross_source_agreement_2026-11-29.csv",
+  "chukul_raw": "scanner data/evidence/raw/chukul/historydata/2026-11-29/symbols (281 payloads, 0 skipped)",
+  "official_raw": "scanner data/evidence/raw/nepse/price-volume-history/2026-11-29 (366 days, capture-report sha-pinned)"
+ },
+ "outputs": {
+  "dir": "evidence_nsfilter2/",
+  "candidate_rows": 429457,
+  "non_session_rows_dropped": {
+   "sharesansar_history": 79430,
+   "chukul_history": 390,
+   "nepse_official": 0
+  }
+ },
+ "exact_comparison_vs_canonical": {
+  "sharesansar_history": {
+   "removed": 79430,
+   "added": 0,
+   "shared": 155577,
+   "value_diffs": 0
+  },
+  "chukul_history": {
+   "removed": 390,
+   "added": 0,
+   "shared": 272551,
+   "value_diffs": 0
+  },
+  "exception_ledger": {
+   "removed": 0,
+   "added": 0,
+   "shared": 1329,
+   "value_diffs": 0
+  },
+  "nepse_official": {
+   "removed": 0,
+   "added": 0,
+   "shared": 78565,
+   "value_diffs": 0
+  },
+  "evidence_feeds": "lifecycle/sessions/exceptions/repeats byte-identical"
+ },
+ "vs_nsfilter1": "sharesansar+chukul candidate sha256 identical to evidence_nsfilter generation (deterministic)",
+ "calendar": {
+  "sessions_rows": 6969,
+  "filter": "VERIFIED_OPEN/VERIFIED_EXCEPTIONAL_OPEN"
+ },
+ "duplicate_conflicting_keys": "0 added keys; official feed contributes no non-session rows (exchange only publishes trading days)",
+ "tier_note": "admission rerun on nsfilter2 not executed here; prior shadow run showed Tier A/B sets identical, Tier D -78,923",
+ "artifact_hashes": {
+  "nsf2_manifest": "d590c2fb97ac63e1b7017bc27da6fd267c0954957144f06d1499fad3faaa1137",
+  "official_candidates": "fa114c77419da7fa4fc251d6c3c956d1acfb115e38fffb5281f90dab2c288b66"
+ },
+ "canonical_untouched": true,
+ "admitted_records": 0
+}

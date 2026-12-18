@@ -1,0 +1,36 @@
+{
+ "artifact": "l4_t11_turnover_reader_qualification_2026-12-03",
+ "contract": "nepse-turnover-reader/1",
+ "admitted_records": 0,
+ "upgrades": [
+  "--certified mode: REQUIRES --expected-sha256 + --eligible-ledger; missing expected hash is rejection not skip",
+  "--expected-ledger-sha256: altered certification ledgers rejected",
+  "session-key validation: trade_date must be real ISO calendar date",
+  "security identity: empty symbol/security_id rejected",
+  "duplicate keys still hard-rejected (conflict impossible)",
+  "non-eligible rows excluded from index entirely (never zero-filled)"
+ ],
+ "live_verification": {
+  "eligible_bundle_d": "VERIFIED lookup TEST|1|2015-01-01=50000 rows=1 (ledger+sidecar sha256 authenticated)",
+  "staging_bundle_c": "MISSING for same key \u2014 non-eligible excluded correctly",
+  "certified_no_expected_sha": "REJECT certified_mode_requires_expected_sha256",
+  "tampered_ledger_sha": "REJECT ledger_sha256_mismatch",
+  "altered_sidecar": "REJECT sidecar_sha256_mismatch"
+ },
+ "consumer_shas": {
+  "staging_release_refresh.py": "agent9 /private/tmp/agent9-wt @ f014989c \u2014 imports sidecar as typed table canonical_record_turnover (verified L2/L3 + T09)",
+  "canonical_history_consumer.py": "scanner-a3-wt @ 23c1b9bf \u2014 hash-verifies sidecar inside payload_sha256 set; no turnover query surface (adoption pending Agent-3)",
+  "agent6_market_intelligence": "agent6/market-intelligence-integration @ 3cc0fe53 \u2014 INDEPENDENT adoption: consumed 83,534-row sidecar + P341 corroboration, 100% join match, 0 dupes/conflicts",
+  "agent5": "d80bf55b broker intelligence \u2014 no turnover sidecar surface (pending)",
+  "agent10": "23eaa1d3/0fd0d7b0 ledger v5 \u2014 corrections pipeline, turnover fields carried as proposed repairs (pending release gate)"
+ },
+ "database_readback": "DuckDB typed table canonical_record_turnover imported + verify-db OK (L2 evidence t01_t02 + T09 corroboration table)",
+ "api_readback": "no scanner API turnover endpoint exists at inspected heads \u2014 documented gap, Agent-5/6/9 pending",
+ "missing_turnover": "127,777 SOURCE_TURNOVER_MISSING remain absent \u2014 never zero-filled",
+ "financial": {
+  "development_usd": 0,
+  "operating_usd": 0,
+  "paid_services": "NONE",
+  "production_ai": "DISABLED"
+ }
+}

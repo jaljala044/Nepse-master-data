@@ -1,0 +1,86 @@
+{
+ "artifact": "g13_lifecycle_reassessment",
+ "generated": "2026-12-04",
+ "admitted_records": 0,
+ "eligible_records_assessed": 8014,
+ "derivation": "P350 7,574 + P355 440 ZERO_DIST upgrades = 8,014",
+ "lifecycle_dimension": {
+  "before": {
+   "UNVERIFIED": 4619,
+   "VERIFIED": 3395
+  },
+  "after": {
+   "VERIFIED_LISTED_OBSERVED": 8013,
+   "UNVERIFIED": 1
+  },
+  "upgrade_rule": "EQ + official listing_date<=trade_date + snapshot A -> VERIFIED_LISTED_OBSERVED"
+ },
+ "unchanged_gates": {
+  "suspension_clearance": "UNVERIFIED (agent4 ledger UNVERIFIED_OCR_REVIEW; no intervals)",
+  "ca_clearance": "667 restricted unchanged (agent10 DECLARED_UNATTESTED only)",
+  "point_in_time": "unchanged",
+  "owner_authorization": "NOT_GRANTED",
+  "production_admission": "BLOCKED"
+ },
+ "non_equity_or_unlisted_records": 1,
+ "identity_conflicts": [],
+ "identity_conflict_count": 0,
+ "traded_evidence": {
+  "traded_rows_verified": 8013,
+  "traded_rows_missing": 1,
+  "candidate_sha256_by_date": {
+   "2026-08-27": "e84acbb78c76bd5f8c6cba4f2cbfd62471cd37ea17c0480db62d1ffd9e548952",
+   "2026-08-31": "819059b3511b3e19d0e54df42a494addb27ce8d6fe5414adefa122ee8ff47583",
+   "2026-09-01": "7bd0cf284317b971ef2301415d3cf6dbde49c5481aa4e321e3d413213c98fc4f",
+   "2026-09-02": "6813e6905bb0812b838cb661ec7204463609f73f2cbc14e4d5d7eaf6dc3a970e",
+   "2026-09-03": "bfeaf68278b50679e58a7b69ce386698225eb3050ad1ffc797b79e895ff2d75b",
+   "2026-09-07": "17c2e5064d0ee4f7fb7be02d357a3292d358beb97865be9c63813cdb5f016382",
+   "2026-09-09": "80bb966e6e0f24744b0e702b658e15ce3f14d51a4795d525e1e5c02b2cc6f4de",
+   "2026-09-14": "2d88697321ff4758a9cc4e5fd6b901a838a004c5e7d793367558f91a97c967b2",
+   "2026-09-15": "322d776c7f0630f61a9e71907bdf93cc1b2fe53b0fd7279f404669fb8419cc5c",
+   "2026-09-16": "4aa3465613b0acf308a75e8ecb1bbd24100ae7705e6ce0427d9bb35f470d468f",
+   "2026-09-22": "121e00d889d150b82eedb6aa7c971685a280508c347b7cc31e2903b26a01c393",
+   "2026-09-23": "8bd6259a5ba10e1882ebfa331ad13b269a8a1deeca337403331801447ac09739",
+   "2026-09-24": "eb1e810b538216f2126717e5f9228c23f9914effa8591f38839357cc60a6f2e5",
+   "2026-09-28": "965783f0475c3ba12581a70d3bd9198e292e3f50be857f0d2060018701e81e04",
+   "2026-09-29": "6343f90aabe5ce282328a425ff437df1858614df7ef62bb057f879d174217e9d",
+   "2026-09-30": "8736799f845be8164a5276855a226194fcd10bcabad6215e262c262aa057da12",
+   "2026-10-01": "9f3db87e23854dac55c40c4452cb8725d0fa8ef78e77ed87f8aa4bd4611a0cc7",
+   "2026-10-02": "1a2fb113a1d9179b95f98c9da6b6db876bb0d1581bf7406bb156242463a129f2",
+   "2026-10-05": "f1b411e3979463e800b43ba93afb56654dae513568c5e612f14342bb844bd914",
+   "2026-10-06": "70f6f7e8c61c0345f796460773082dbb8a7dbfaa19c77edba88e947f67d9d32f",
+   "2026-10-12": "425a5849477c4836936f7970db22c6f3713183aa9bfef9f1d1cf75bafb7839c1",
+   "2026-10-13": "24b9ed6fcfb95f88d66a1da55b8e9b946b01483b4f802659b747cbe4c69c24f6",
+   "2026-10-14": "78c16cb0bde24687e916cc8ca0d8fb0d38f31cadfe9f3352b64725027a629d4c",
+   "2026-10-15": "e70364aad6fc18c18388105b8283553bed6faeafc87bc6664893d2892ab983c9",
+   "2026-10-16": "a6c66be9911de4d4795e4fd42d3379a1a7afd793ab2e83fc1cea8e6d4925ad63",
+   "2026-10-26": "6e68e9b3beaf734537938b03fbba2ef00e00845904cdf9b7dadcd94c5e004f1a",
+   "2026-10-27": "fbe59a80f8fde5e69a5123fe3beff5555d459fcf14bb0e511572d28f25b28348",
+   "2026-10-28": "3c09a6c0b023d8c721fce918f3a9cb3436cc65d0bd90a258f8b06a4b8935ac82",
+   "2026-10-29": "23941f67a7af569601a64136b218d41c2f28684a8a0dd81c28cb7ae0797a9767",
+   "2026-10-30": "ddef8ca5e6cea5364bb692fc49ee3b2a68ba6cad3963ba3d53082654ab71a0be",
+   "2026-11-02": "6fc0f011dc1c7f8a30870133299e73aea7bb0506545ce04ce26bbb46e511c4d3",
+   "2026-11-03": "69d09dca7539a53130b16134bea173fdb25767221bc946741bd897ee60457ba0",
+   "2026-11-05": "aec6ad1e4b86733e4e4407ce3610b40851d9b0c32cd64307a7ca340b3e9daf8d",
+   "2026-11-06": "2f16000e2964add99ea11f690275af87c45bbcc9c833e5d17eb17792b0dca1d6",
+   "2026-11-13": "17584cce7b4c3368a91b45e2a40069dfe9276acd4c3df4bb962f29e9e94a7125",
+   "2026-11-17": "7da36fcab5fe178e83a4cfee98d3da568bf3ccaf4a06feddf77300163c40d61b",
+   "2026-11-18": "0e16ec66d1db009019ebc9a2a631867375c088e5950f5287ce7c56cf56ff5621",
+   "2026-11-19": "b8b0680a2cfe861d787fb6b13a92f0e5626e61b0ef9875907931bae2cb98c6ba",
+   "2026-11-20": "5cc1da92b493db72c2631a41798078f67912272925c04528bc9194090e7f7211",
+   "2026-11-23": "65d2644cfa62ad5b244b51a35767a17c2027147edb6ae00714f8b4d318c0f5ba",
+   "2026-11-24": "8679a3dd0e9c2b6420d01efeaef6490144fe6728c59bd25b1449de1dbc25964c",
+   "2026-11-25": "612e01232c8dd26996a969f2ccd8ba996e53ae886e808fcff432f9652319edd1",
+   "2026-11-26": "c06435a6e618afb5eadc180dbe6b7a14204181ad56fd93ede3eec485567dc94d",
+   "2026-11-27": "04a5f2505cd23729a8b1b25c823b7aaa4455a513d700129d35d8d24531091498"
+  },
+  "semantics": "VERIFIED_LISTED_OBSERVED requires a TRADED candidate row with bound evidence sha256 on the record's own trading_date"
+ },
+ "symbols_still_unverified": [
+  "BENH"
+ ],
+ "financial": {
+  "budget_usd": 0
+ },
+ "status": "READY_FOR_INDEPENDENT_REVIEW"
+}

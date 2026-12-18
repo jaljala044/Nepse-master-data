@@ -1,0 +1,44 @@
+{
+ "artifact": "p329_footprint_qualification",
+ "generated_utc": "2026-12-03T14:05:07+00:00",
+ "methodology_version": "p325-p332-v1",
+ "checks": {
+  "broker_window_rows": 93,
+  "windows_present": [
+   "1D",
+   "1M",
+   "1W",
+   "1Y",
+   "2Y",
+   "3M",
+   "6M"
+  ],
+  "windows_missing": [],
+  "window_fields_per_broker": [
+   "net_turnover",
+   "turnover",
+   "combined_participation_pct",
+   "active_days",
+   "sessions_expected",
+   "sessions_missing",
+   "missing_source_dates",
+   "broker_inactive_dates",
+   "completeness"
+  ],
+  "footprint_brokers": 93,
+  "concentration": {
+   "top5_share_pct": "21.70",
+   "top10_share_pct": "35.00",
+   "top25_share_pct": "62.96"
+  },
+  "identity_status": "UNVERIFIED_CODE_ONLY \u2014 no beneficial ownership, operator identity or manipulation claims"
+ },
+ "gaps": {
+  "broker_rotation": "BLOCKED_EXTERNAL \u2014 no effective-dated symbol\u2192sector master",
+  "unusual_pattern_diagnostics": "PARTIAL \u2014 streaks/concentration emitted; no manipulation claims",
+  "corrected_history_windows": "PARTIAL \u2014 P324 corrected aggregates cover 32 T22 dates; full-history windows use P322/P323 baseline with documented restrictions"
+ },
+ "missing_evidence_semantics": "null not zero/neutral \u2014 verified in scanner consumer evidence",
+ "admitted_records": 0,
+ "production_activation": false
+}

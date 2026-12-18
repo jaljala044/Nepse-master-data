@@ -1,0 +1,78 @@
+{
+ "artifact": "p_agent4_agent10_review_pages",
+ "generated": "2026-12-03",
+ "agent": 4,
+ "task": "priority notice images for Agent 10 adjudication",
+ "pages": [
+  {
+   "file": "gmfil_proposal_bonus_dividend_p1.jpg",
+   "sha256": "904773053e58f6c1337901305f23829f5b5dc8d87bc5ba8e9774c07867d16bed",
+   "bytes": 720948
+  },
+  {
+   "file": "gmfil_revised_bonus_dividend_p1.jpg",
+   "sha256": "a92e031a518b9db306dc3b6f3c37f0a412488d91b372dbbd50783c717155b831",
+   "bytes": 790652
+  },
+  {
+   "file": "klbsl_final_mou_corruptdate_p1.png",
+   "sha256": "164aa20d93238b03be8ab897a7dfc53349f5e8af1ec61a513bb5a4688cf21d6b",
+   "bytes": 1731652
+  },
+  {
+   "file": "klbsl_mou_signing_p1.png",
+   "sha256": "9be1e111e4ae651de0059e79c429da01f057141b59962c078159a44d66819fd8",
+   "bytes": 2062851
+  },
+  {
+   "file": "nimb_integrated_ops_p1.png",
+   "sha256": "a56760e6b7291937d721daac683517e1b37a9809250efad78a64fac864be039c",
+   "bytes": 1235257
+  },
+  {
+   "file": "nimb_swap_ratio_p2.png",
+   "sha256": "f71a646c87d1a4c957e66139ec29f8e9e0333dd660d8817de5a6f36f227f0986",
+   "bytes": 1884308
+  }
+ ],
+ "bindings": [
+  {
+   "file": "gmfil_revised_bonus_dividend_p1.jpg",
+   "capture_id": "ca-369bf23eda4829e5",
+   "dispute": "revised bonus 650% vs 700% + dividend 0.34 vs 0.37 digit conflicts",
+   "doc_sha256": "see p_agent4_ca_notice_ocr_register"
+  },
+  {
+   "file": "gmfil_proposal_bonus_dividend_p1.jpg",
+   "capture_id": "ca-87e15ab6b06be22d",
+   "dispute": "original proposal terms (७.०० vs ၇၀၀ प्रतिशत)",
+   "doc_sha256": "see p_agent4_ca_notice_ocr_register"
+  },
+  {
+   "file": "nimb_swap_ratio_p2.png",
+   "doc": "56523",
+   "dispute": "share swap ratio १:०.१० direction + digits",
+   "source_pdf": "evidence/captures/p_agent4_merger_docs_recovered_2026-12-03/56523_788eae525be447f1.pdf"
+  },
+  {
+   "file": "nimb_integrated_ops_p1.png",
+   "doc": "58574",
+   "dispute": "integrated ops start BS 2079/09/27",
+   "source_pdf": "evidence/captures/p_agent4_merger_docs_recovered_2026-12-03/58574_e4d208c8f5789613.pdf"
+  },
+  {
+   "file": "klbsl_final_mou_corruptdate_p1.png",
+   "doc": "66007",
+   "dispute": "OCR-corrupted MOU date 2050/93/95 (INVALID_BS_DATE)",
+   "source_pdf": "evidence/captures/p_agent4_merger_docs_recovered_2026-12-03/66007_8ca56cd7235f46bd.pdf"
+  },
+  {
+   "file": "klbsl_mou_signing_p1.png",
+   "doc": "64670",
+   "dispute": "MOU signing BS 2080/04/09 verify",
+   "source_pdf": "evidence/captures/p_agent4_merger_docs_recovered_2026-12-03/64670_a6315b418bdf1213.pdf"
+  }
+ ],
+ "note": "NIMB (56523 p2 ratio line, 58574 ops date) and KLBSL (66007 corrupted date) source PDFs are committed under evidence/captures/p_agent4_merger_docs_recovered_2026-12-03/ — re-render at 200dpi for page review. Images are OCR-render derivatives, not originals.",
+ "admitted_records": 0
+}

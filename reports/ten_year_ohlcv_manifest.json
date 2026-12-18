@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-11-29",
+  "start_date": "2016-01-01",
+  "end_date": "2026-11-27",
+  "output_dir": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/ten_year_ohlcv",
+  "chukul_rows": 390340,
+  "srijan_rows": 562284,
+  "zeuton_rows": 480393,
+  "merged_rows": 566719,
+  "fill_rows": 176379,
+  "adjusted_covered_rows": 480393,
+  "year_partitions": {
+    "2016": 31076,
+    "2017": 34848,
+    "2018": 38787,
+    "2019": 41418,
+    "2020": 34351,
+    "2021": 52755,
+    "2022": 55448,
+    "2023": 61966,
+    "2024": 73029,
+    "2025": 71741,
+    "2026": 71300
+  },
+  "note": "primary=chukul unadjusted, fill=srijan then zeuton; adjusted OHLC from zeuton adj_* where available; all UNVERIFIED_SOURCE_ONLY"
+}

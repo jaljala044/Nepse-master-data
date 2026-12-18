@@ -1,0 +1,38 @@
+{
+ "artifact": "p167_secondary_probe_manifest",
+ "captures": [
+  {
+   "source": "secondary_probe",
+   "name": "chukul_home.html",
+   "url": "https://www.chukul.com",
+   "retrieved_at": "2026-12-02T02:45:38.604712+00:00",
+   "http_status": 200,
+   "note": "merolagani /stocks returned ASP.NET 404 page body; sharehub/chukul JS shells",
+   "bytes": 8961,
+   "sha256": "1c00ee34493a4f9f1d7855f712e33b59a343c9d36f0dc8c302ad6346fc5541f4",
+   "path": "evidence/p167_security_master_acquisition/raw/secondary/chukul_home.html"
+  },
+  {
+   "source": "secondary_probe",
+   "name": "merolagani_stocks.html",
+   "url": "https://www.merolagani.com/stocks",
+   "retrieved_at": "2026-12-02T02:45:38.605828+00:00",
+   "http_status": 200,
+   "note": "merolagani /stocks returned ASP.NET 404 page body; sharehub/chukul JS shells",
+   "bytes": 687,
+   "sha256": "a9b91710869b6517c7dca4fe0c9c1f2912ed8d504e4fb8b50a24fe2c8a844def",
+   "path": "evidence/p167_security_master_acquisition/raw/secondary/merolagani_stocks.html"
+  },
+  {
+   "source": "secondary_probe",
+   "name": "sharehub_home.html",
+   "url": "https://www.sharehubnepal.com",
+   "retrieved_at": "2026-12-02T02:45:38.633554+00:00",
+   "http_status": 200,
+   "note": "merolagani /stocks returned ASP.NET 404 page body; sharehub/chukul JS shells",
+   "bytes": 1047039,
+   "sha256": "96e6833e8177587f22fa3aca6300fa4efb7599f8bb4a5396a8f2803ed594cac5",
+   "path": "evidence/p167_security_master_acquisition/raw/secondary/sharehub_home.html"
+  }
+ ]
+}

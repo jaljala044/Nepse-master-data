@@ -1,0 +1,23 @@
+{
+ "artifact": "p_agent4_blockers_2026-12-02",
+ "generated": "2026-12-02-round3",
+ "t06_devanagari_ocr": {
+  "status": "BLOCKED_NO_PERMITTED_ENGINE",
+  "detail": "978 no_text_layer P158 PDFs + 29 scanned merger PDFs; feasibility re-tested: no brew/macports/conda/nix/node; torch-dependent OCR (easyocr/surya/doctr/kraken) has no cp315 wheels; tesseract binary unavailable; pip-only path exhausted; paid APIs prohibited; macOS Vision lacks Devanagari; custom-font mojibake PDFs require glyph-level font decoding (unresolved)",
+  "evidence": "pip torch download -> No matching distribution; kraken requires torch<1.11; environment check 2026-12-02"
+ },
+ "t09_june26_quarantine": {
+  "status": "NOT_LOCATED",
+  "detail": "Agent-1 P318 and Agent-8 release workflow artifacts for the June 26 2026 canonical gap (189 securities) not found on fetched branches in this pass; CA restrictions for those securities cannot be individually cleared without the blocker register"
+ },
+ "admitted_records": 0,
+ "t05_predecessor_ratios": {
+  "status": "PARTIAL_MILESTONES_ONLY",
+  "detail": "11/21 predecessors have dated merger milestone headlines from NEPSE company-news; merger ratio/ex-date documents are scanned Devanagari PDFs (39 acquired, sha256-preserved) pending OCR or CDSC/SEBON/NRB notices"
+ },
+ "t01_june26_quarantine": {
+  "status": "RESOLVED_INPUTS_LOCATED",
+  "detail": "Agent-1 P318@673045ad + Agent-8@24ce3587 + Agent-7@d2536fd7 fetched; 189 priority-tail CA decisions emitted (150 clear/19 window/14 conflict/6 coverage)"
+ },
+ "blockers": []
+}

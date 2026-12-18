@@ -1,0 +1,72 @@
+{
+ "artifact": "p357_latest_session_certification",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "scope": "sessions 2026-11-29..2026-12-03",
+ "session_states": {
+  "2026-11-29": {
+   "calendar_status": "NOT_IN_CALENDAR",
+   "session_finality": "HISTORICAL_COMPLETE",
+   "session_class": "MISSING_EVIDENCE",
+   "nepse_official_today_price": "INVALID_PAYLOAD",
+   "sharesansar_history": "OK",
+   "yonepse_floorsheet": "PROVIDER_OUTAGE"
+  },
+  "2026-11-30": {
+   "calendar_status": "verified_open",
+   "session_finality": "HISTORICAL_COMPLETE",
+   "session_class": "CONFIRMED_TRADING",
+   "nepse_official_today_price": "OK",
+   "sharesansar_history": "OK",
+   "yonepse_floorsheet": "OK"
+  },
+  "2026-12-01": {
+   "calendar_status": "verified_open",
+   "session_finality": "HISTORICAL_COMPLETE",
+   "session_class": "CONFIRMED_TRADING",
+   "nepse_official_today_price": "OK",
+   "sharesansar_history": "OK",
+   "yonepse_floorsheet": "OK"
+  },
+  "2026-12-02": {
+   "calendar_status": "verified_open",
+   "session_finality": "HISTORICAL_COMPLETE",
+   "session_class": "CONFIRMED_TRADING",
+   "nepse_official_today_price": "OK",
+   "sharesansar_history": "OK",
+   "yonepse_floorsheet": "OK"
+  },
+  "2026-12-03": {
+   "calendar_status": "verified_open",
+   "session_finality": "VERIFIED_POST_CLOSE",
+   "session_class": "CONFIRMED_TRADING",
+   "nepse_official_today_price": "OK",
+   "sharesansar_history": "OK",
+   "yonepse_floorsheet": "OK"
+  }
+ },
+ "nov29_resolution_attempts": [
+  {
+   "at": "2026-12-03T11:50Z",
+   "official": "INVALID_PAYLOAD empty content[]",
+   "sharesansar": "OK 0 rows",
+   "yonepse": "PROVIDER_OUTAGE"
+  },
+  {
+   "at": "2026-12-03T17:30Z",
+   "official": "INVALID_PAYLOAD empty content[]",
+   "sharesansar": "OK fetched=278 rows=0 (no symbol has 11-29 bars)",
+   "yonepse": "PROVIDER_OUTAGE"
+  }
+ ],
+ "nov29_status": "MISSING_EVIDENCE / NOT_IN_CALENDAR / HISTORICAL_COMPLETE \u2014 remains unresolved; no holiday assumption; all 3 sources retried",
+ "dec03_finality": "VERIFIED_POST_CLOSE \u2014 intraday revisions r1-r3 preserved separately; post-close completeness verified before finalization (P348 gate)",
+ "calendar_owner": "Agent-6 calendar unchanged; verified_open rows for 11-30..12-03 stand on official payload sha256s",
+ "intraday_partial_files": "rejected \u2014 INCOMPLETE_SESSION excluded from bundles until VERIFIED_POST_CLOSE",
+ "generations_preserved": "all prior raw revisions + reports retained",
+ "financial": {
+  "budget_usd": 0,
+  "paid_services": "NONE"
+ },
+ "status": "BLOCKED_EXTERNAL (11-29 only); other sessions VERIFIED_COMPLETE"
+}

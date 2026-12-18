@@ -1,0 +1,26 @@
+{
+ "artifact": "p324_residual_txn_classification",
+ "generated_utc": "2026-12-03T11:56:48+00:00",
+ "methodology_version": "p324-v1",
+ "diff_dates": 851,
+ "category_counts": {
+  "GENUINE_UNRESOLVED_SOURCE_DIFFERENCE": 6,
+  "ODD_LOT_DIFFERENCES": 65,
+  "ELIGIBILITY_EXCLUSIONS": 96,
+  "CROSS_SOURCE_TXN_DIFFERENCE": 684
+ },
+ "p323_category_transitions": {
+  "SOURCE_DIFF_ELIGIBLE_BASIS->GENUINE_UNRESOLVED_SOURCE_DIFFERENCE": 6,
+  "SOURCE_DIFF_ELIGIBLE_BASIS->ODD_LOT_DIFFERENCES": 64,
+  "SOURCE_DIFF_ELIGIBLE_BASIS->ELIGIBILITY_EXCLUSIONS": 47,
+  "SOURCE_DIFF_GROSS_BASIS->ELIGIBILITY_EXCLUSIONS": 47,
+  "tolerance_match->ELIGIBILITY_EXCLUSIONS": 2,
+  "tolerance_match->CROSS_SOURCE_TXN_DIFFERENCE": 401,
+  "SOURCE_DIFF_GROSS_BASIS->CROSS_SOURCE_TXN_DIFFERENCE": 16,
+  "SOURCE_DIFF_ELIGIBLE_BASIS->CROSS_SOURCE_TXN_DIFFERENCE": 267,
+  "tolerance_match->ODD_LOT_DIFFERENCES": 1
+ },
+ "note": "categories are evidence labels, not forced reconciliation; GENUINE_UNRESOLVED remains open",
+ "admitted_records": 0,
+ "production_activation": false
+}

@@ -1,0 +1,147 @@
+{
+ "artifact": "agent10_ca_certification_manifest_2026-12-03",
+ "generated": "2026-12-03",
+ "agent": 10,
+ "files": {
+  "tools/agent10_ca_clearance.py": {
+   "path": "tools/agent10_ca_clearance.py",
+   "sha256": "bbab49bd131cad1c094de1c3c3323d731c91e27007a708b80fe594988f7ce9f8"
+  },
+  "tools/agent10_ca_certification.py": {
+   "path": "tools/agent10_ca_certification.py",
+   "sha256": "978cb017a0a55b2b337c2d38bd8499ec949bf980986d53518cfe6209b7f86763"
+  },
+  "tools/agent10_adjustment_safety.py": {
+   "path": "tools/agent10_adjustment_safety.py",
+   "sha256": "7af64ced2d776fcd3969816561c2b92539d862b503ae72e696ea64d6fd993106"
+  },
+  "test_agent10_ca_clearance.py": {
+   "path": "test_agent10_ca_clearance.py",
+   "sha256": "2d2f91115e72f28c9b24ec57d2080300640bea179273a3bcb888150a3ab9a070"
+  },
+  "test_agent10_ca_certification.py": {
+   "path": "test_agent10_ca_certification.py",
+   "sha256": "58ef58a39c36341cd8df403179fcd6588b5526fe8d45eb6b8fb1f6b8a6081b3c"
+  },
+  "test_agent10_adjustment_safety.py": {
+   "path": "test_agent10_adjustment_safety.py",
+   "sha256": "5d412d7b97f46f32976d69209d175d748f85b698716a918a46135d3d6e71fbca"
+  },
+  "docs/AGENT10_CA_CERTIFICATION_CLOSURE_2026-12-03.md": {
+   "path": "docs/AGENT10_CA_CERTIFICATION_CLOSURE_2026-12-03.md",
+   "sha256": "61a5509f1998f81a8a824fba31a021982cf9cef47317ac0315e897fd58e6a1c9"
+  },
+  "docs/AGENT10_CA_FACTUAL_CLEARANCE_2026-12-03.md": {
+   "path": "docs/AGENT10_CA_FACTUAL_CLEARANCE_2026-12-03.md",
+   "sha256": "868eb0638461220efdc02a6fd11a2f9ae0a0b5b21ad53e32546b34bd52ac2410"
+  },
+  "evidence/agent10_ca_adjudication_2026-12-03.csv": {
+   "path": "evidence/agent10_ca_adjudication_2026-12-03.csv",
+   "sha256": "151491e9ee314efe9e420f65634526212e835e2540c3b1aa1e2acac1adec1fc5"
+  },
+  "evidence/agent10_ca_adjudication_2026-12-03.json": {
+   "path": "evidence/agent10_ca_adjudication_2026-12-03.json",
+   "sha256": "47ed02a4503134117d92f5ce9aa14a3b98e452ef143613d3e79ac3eb3cbb1bb6"
+  },
+  "evidence/agent10_ca_adjudication_manifest_2026-12-03.json": {
+   "path": "evidence/agent10_ca_adjudication_manifest_2026-12-03.json",
+   "sha256": "43dcc7744fa151e94e40522f1fdc5701febec759df860ccc3f2b350ebfef7cbe"
+  },
+  "evidence/agent10_ca_certification_closure_2026-12-03.json": {
+   "path": "evidence/agent10_ca_certification_closure_2026-12-03.json",
+   "sha256": "cc5e0ba4793e1f0d954aca84aef1a497b4bb96d9a1db1c0477f9ffe3bcff7d33"
+  },
+  "evidence/agent10_ca_certification_register_2026-12-03.csv": {
+   "path": "evidence/agent10_ca_certification_register_2026-12-03.csv",
+   "sha256": "2e8aeb195bbcb434049272cbdd36ba3f75cbf2177da9a8843a4a2a5713e39c18"
+  },
+  "evidence/agent10_ca_certification_register_2026-12-03.json": {
+   "path": "evidence/agent10_ca_certification_register_2026-12-03.json",
+   "sha256": "033bde63cbb215afb3ba14026e022274da9fcc27b09353a364d3f43d90f1f386"
+  },
+  "evidence/agent10_ca_clearance_2026-12-03.csv": {
+   "path": "evidence/agent10_ca_clearance_2026-12-03.csv",
+   "sha256": "5360a0022f575ca42be1f9cfc68b0c48fb368938fb262884c1b50bf116adf518"
+  },
+  "evidence/agent10_ca_clearance_2026-12-03.json": {
+   "path": "evidence/agent10_ca_clearance_2026-12-03.json",
+   "sha256": "e90d37505b9332cd975dd0593481725e1c8c4b84c04bf59c2e5b57ace7f6dc14"
+  },
+  "evidence/agent10_ca_clearance_manifest_2026-12-03.json": {
+   "path": "evidence/agent10_ca_clearance_manifest_2026-12-03.json",
+   "sha256": "e7c565febc5d5b2a444ee1bbbafe8747a74dd47e2004255d93d79d5e048bc960"
+  },
+  "evidence/agent10_ca_discrepancy_register_2026-12-03.csv": {
+   "path": "evidence/agent10_ca_discrepancy_register_2026-12-03.csv",
+   "sha256": "9f15ff88eaa95d8de91cd90bf54c7726fb7ca9d84837c8185679af9a003bb63d"
+  },
+  "evidence/agent10_ca_discrepancy_register_2026-12-03.json": {
+   "path": "evidence/agent10_ca_discrepancy_register_2026-12-03.json",
+   "sha256": "ab04624fa60235572d2411eaf3bc01156cca424585bd0c56693d22c025020a21"
+  },
+  "evidence/agent10_ca_merger_ratio_investigation_2026-12-03.json": {
+   "path": "evidence/agent10_ca_merger_ratio_investigation_2026-12-03.json",
+   "sha256": "89b90e9d2e48741bb5cb3526cacd925814049f398fcd92c2311bf55e0760c883"
+  },
+  "evidence/agent10_ca_merger_reconciliation_2026-12-03.csv": {
+   "path": "evidence/agent10_ca_merger_reconciliation_2026-12-03.csv",
+   "sha256": "9dfd9dc69f14a83ab6f3f592b2149c9a9ede97106f19b3896aac35cb48c48edf"
+  },
+  "evidence/agent10_ca_merger_recovery_2026-12-03.csv": {
+   "path": "evidence/agent10_ca_merger_recovery_2026-12-03.csv",
+   "sha256": "ef791ecebbe6c83ab2fd3b018b9e89da0dcadb21add6896dfe3f9bacde8647c5"
+  },
+  "evidence/agent10_ca_primary_recovery_2026-12-03.json": {
+   "path": "evidence/agent10_ca_primary_recovery_2026-12-03.json",
+   "sha256": "2cd80976f3b96453e3176d20d473a5d50f0f13ed74e2e06ff2963e15a2680236"
+  },
+  "evidence/agent10_ca_primary_recovery_manifest_2026-12-03.json": {
+   "path": "evidence/agent10_ca_primary_recovery_manifest_2026-12-03.json",
+   "sha256": "ca6b927963a86acaafd2df448bedf07096f59e8d82ce3a151b48227c3123b79c"
+  },
+  "evidence/agent10_ca_timeline_join_2026-12-03.csv": {
+   "path": "evidence/agent10_ca_timeline_join_2026-12-03.csv",
+   "sha256": "a3c51a9b4d7540d88e1710e45cf0dc23c36958fc3cc4d00760f52fed225806c3"
+  },
+  "evidence/agent10_ca_verification_manifest_2026-12-03.json": {
+   "path": "evidence/agent10_ca_verification_manifest_2026-12-03.json",
+   "sha256": "fe1bf4f774f69e0b7ba7c52f23002c73aae9b935d4410afc8b1746b65a3515de"
+  },
+  "evidence/agent10_ca_zero_distribution_review_2026-12-03.csv": {
+   "path": "evidence/agent10_ca_zero_distribution_review_2026-12-03.csv",
+   "sha256": "2930b7882d4f05d33c86746426e46c682270d07b0236d551a69e92d8b93d30b3"
+  },
+  "evidence/agent10_ca_zero_distribution_review_2026-12-03.json": {
+   "path": "evidence/agent10_ca_zero_distribution_review_2026-12-03.json",
+   "sha256": "c6fcbd50d7f5dabb71758a6d643b2e647c261e4f51be8864bc9a43846d5cb7e8"
+  },
+  "evidence/agent10_ca_workspace/review_pages/gmfil_proposal_bonus_dividend_p1.jpg": {
+   "path": "evidence/agent10_ca_workspace/review_pages/gmfil_proposal_bonus_dividend_p1.jpg",
+   "sha256": "904773053e58f6c1337901305f23829f5b5dc8d87bc5ba8e9774c07867d16bed"
+  },
+  "evidence/agent10_ca_workspace/review_pages/gmfil_revised_bonus_dividend_p1.jpg": {
+   "path": "evidence/agent10_ca_workspace/review_pages/gmfil_revised_bonus_dividend_p1.jpg",
+   "sha256": "a92e031a518b9db306dc3b6f3c37f0a412488d91b372dbbd50783c717155b831"
+  },
+  "evidence/agent10_ca_workspace/review_pages/klbsl_final_mou_corruptdate_p1.png": {
+   "path": "evidence/agent10_ca_workspace/review_pages/klbsl_final_mou_corruptdate_p1.png",
+   "sha256": "164aa20d93238b03be8ab897a7dfc53349f5e8af1ec61a513bb5a4688cf21d6b"
+  },
+  "evidence/agent10_ca_workspace/review_pages/klbsl_mou_signing_p1.png": {
+   "path": "evidence/agent10_ca_workspace/review_pages/klbsl_mou_signing_p1.png",
+   "sha256": "9be1e111e4ae651de0059e79c429da01f057141b59962c078159a44d66819fd8"
+  },
+  "evidence/agent10_ca_workspace/review_pages/manifest.json": {
+   "path": "evidence/agent10_ca_workspace/review_pages/manifest.json",
+   "sha256": "94f0c3f07e5dd138557c59cf8b122fc7e18a830a55c916c5408315a28c1bf433"
+  },
+  "evidence/agent10_ca_workspace/review_pages/nimb_integrated_ops_p1.png": {
+   "path": "evidence/agent10_ca_workspace/review_pages/nimb_integrated_ops_p1.png",
+   "sha256": "a56760e6b7291937d721daac683517e1b37a9809250efad78a64fac864be039c"
+  },
+  "evidence/agent10_ca_workspace/review_pages/nimb_swap_ratio_p2.png": {
+   "path": "evidence/agent10_ca_workspace/review_pages/nimb_swap_ratio_p2.png",
+   "sha256": "f71a646c87d1a4c957e66139ec29f8e9e0333dd660d8817de5a6f36f227f0986"
+  }
+ }
+}

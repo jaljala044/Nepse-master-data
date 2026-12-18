@@ -1,0 +1,15 @@
+{
+ "task": "T05_five_bad_records",
+ "generated": "2026-12-01",
+ "records": 9,
+ "findings": [
+  "NIFRA 2021-02-24: 5 contracts rate=0.0 amount=0.0 (zero-price prints) Transact.No 2021022405000946-950",
+  "KBL 2021-08-25: empty Rate/Quantity Transact.No 2021082501008492",
+  "KRBL 2024-12-01 chukul: rate=0.0 transaction 2024120103027414 id 40262391",
+  "BHCL 2026-01-26: empty Rate/Quantity Transact.No 2026012601024117",
+  "NIBLGF 2026-04-29 hf: rate=0.00 contract_no 2026042901000179 (mutual fund)"
+ ],
+ "recovery": "zero-price/empty records cannot be recovered \u2014 excluded from aggregates (bad_rows counter); values NOT fabricated",
+ "ledger": "evidence/t05_bad_records_ledger.csv",
+ "admitted_records": 0
+}

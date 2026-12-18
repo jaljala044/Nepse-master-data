@@ -1,0 +1,30 @@
+{
+ "task": "T04_32_session_recovery",
+ "generated": "2026-12-01",
+ "sessions": 32,
+ "recovered": 0,
+ "attempts": [
+  {
+   "source": "ShareSansarScraper (omitnomis.github.io)",
+   "result": "archive covers 2024-03-04..2026-12-01 only (943 files); zero of 32 dates present"
+  },
+  {
+   "source": "nepalstock.com.np api/nots/security-floorsheet",
+   "result": "UNAUTHORIZED ACCESS \u2014 auth required; no bypass attempted"
+  },
+  {
+   "source": "HF urekmazino69 floorsheet dataset",
+   "result": "coverage 2024-01-02..2026-08-26 only"
+  },
+  {
+   "source": "kaggle_floorsheet (already staged)",
+   "result": "exhausted in prior sessions"
+  },
+  {
+   "source": "chukul bydate",
+   "result": "coverage starts 2023-01-01; gaps are 2015-2020"
+  }
+ ],
+ "disposition": "all 32 remain NO_LOCAL_SOURCE",
+ "admitted_records": 0
+}

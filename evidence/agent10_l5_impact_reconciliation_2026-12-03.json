@@ -1,0 +1,163 @@
+{
+ "artifact": "agent10_l5_impact_reconciliation_2026-12-03",
+ "review_ready": 1418,
+ "staged_pending_approval": 1397,
+ "reject_invalid_geometry": 21,
+ "incomplete_evidence": 65,
+ "reference_only_pre2015": 6,
+ "identity": "REVIEW_READY keys == staged keys + geometry rejected keys (exact set equality)",
+ "staged_eq_rr_minus_geom": true,
+ "geom_subset_of_review_ready": true,
+ "disjoint_staged_geom": true,
+ "excluded_keys": [
+  {
+   "symbol": "AHPC",
+   "trade_date": "2015-12-06",
+   "affected_field": "close",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "disposition": "REJECT_INVALID_GEOMETRY"
+  },
+  {
+   "symbol": "AHPC",
+   "trade_date": "2015-12-06",
+   "affected_field": "high",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "disposition": "REJECT_INVALID_GEOMETRY"
+  },
+  {
+   "symbol": "AHPC",
+   "trade_date": "2015-12-06",
+   "affected_field": "low",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "disposition": "REJECT_INVALID_GEOMETRY"
+  },
+  {
+   "symbol": "AHPC",
+   "trade_date": "2019-09-19",
+   "affected_field": "open",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "disposition": "REJECT_INVALID_GEOMETRY"
+  },
+  {
+   "symbol": "AHPC",
+   "trade_date": "2020-01-16",
+   "affected_field": "open",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "disposition": "REJECT_INVALID_GEOMETRY"
+  },
+  {
+   "symbol": "MERO",
+   "trade_date": "2017-04-27",
+   "affected_field": "close",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "disposition": "REJECT_INVALID_GEOMETRY"
+  },
+  {
+   "symbol": "MERO",
+   "trade_date": "2017-04-27",
+   "affected_field": "high",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "disposition": "REJECT_INVALID_GEOMETRY"
+  },
+  {
+   "symbol": "MERO",
+   "trade_date": "2017-04-27",
+   "affected_field": "low",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "disposition": "REJECT_INVALID_GEOMETRY"
+  },
+  {
+   "symbol": "MERO",
+   "trade_date": "2017-04-27",
+   "affected_field": "open",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "disposition": "REJECT_INVALID_GEOMETRY"
+  },
+  {
+   "symbol": "MERO",
+   "trade_date": "2017-05-22",
+   "affected_field": "close",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "disposition": "REJECT_INVALID_GEOMETRY"
+  },
+  {
+   "symbol": "MERO",
+   "trade_date": "2017-05-22",
+   "affected_field": "high",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "disposition": "REJECT_INVALID_GEOMETRY"
+  },
+  {
+   "symbol": "MERO",
+   "trade_date": "2017-05-22",
+   "affected_field": "low",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "disposition": "REJECT_INVALID_GEOMETRY"
+  },
+  {
+   "symbol": "MERO",
+   "trade_date": "2017-05-22",
+   "affected_field": "open",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "disposition": "REJECT_INVALID_GEOMETRY"
+  },
+  {
+   "symbol": "MERO",
+   "trade_date": "2018-01-09",
+   "affected_field": "close",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "disposition": "REJECT_INVALID_GEOMETRY"
+  },
+  {
+   "symbol": "MERO",
+   "trade_date": "2018-01-09",
+   "affected_field": "high",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "disposition": "REJECT_INVALID_GEOMETRY"
+  },
+  {
+   "symbol": "MERO",
+   "trade_date": "2018-01-09",
+   "affected_field": "low",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "disposition": "REJECT_INVALID_GEOMETRY"
+  },
+  {
+   "symbol": "SKBBL",
+   "trade_date": "2015-04-22",
+   "affected_field": "close",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "disposition": "REJECT_INVALID_GEOMETRY"
+  },
+  {
+   "symbol": "SKBBL",
+   "trade_date": "2015-04-22",
+   "affected_field": "high",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "disposition": "REJECT_INVALID_GEOMETRY"
+  },
+  {
+   "symbol": "SKBBL",
+   "trade_date": "2015-04-22",
+   "affected_field": "low",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "disposition": "REJECT_INVALID_GEOMETRY"
+  },
+  {
+   "symbol": "SPDL",
+   "trade_date": "2020-07-27",
+   "affected_field": "open",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "disposition": "REJECT_INVALID_GEOMETRY"
+  },
+  {
+   "symbol": "SPDL",
+   "trade_date": "2020-08-05",
+   "affected_field": "open",
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "disposition": "REJECT_INVALID_GEOMETRY"
+  }
+ ],
+ "admitted_records": 0,
+ "research_only": true
+}

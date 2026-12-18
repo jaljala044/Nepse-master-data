@@ -1,0 +1,38 @@
+{
+ "admitted_records": 0,
+ "canonical_generation": "rel-2026-12-02k",
+ "classes": {
+  "complete_consensus": {
+   "canonical_overlap": 0,
+   "new_per_year": {
+    "2020": 118,
+    "2024": 13113,
+    "2025": 14920,
+    "2026": 7376
+   },
+   "new_vs_canonical": 35527,
+   "pairs": 35527
+  },
+  "unresolved_or_partial": {
+   "canonical_overlap": 0,
+   "new_per_year": {
+    "2018": 654,
+    "2020": 42,
+    "2021": 211,
+    "2024": 4554,
+    "2025": 4358,
+    "2026": 2092
+   },
+   "new_vs_canonical": 11911,
+   "pairs": 11911
+  }
+ },
+ "generated_at_utc": "2026-12-02T00:00:00+00:00",
+ "kind": "p315_candidate_reconciliation_v2",
+ "note": "35,527 record_candidates are field-level consensus records; 47,438 evaluated symbol-date pairs split into complete-consensus vs unresolved/partial - not all are complete candles",
+ "source_artifact": "evidence/p315_recovery_candidates_2026-12-01.csv",
+ "source_artifact_sha256": "7119c2a6d1e6d8add71d46672fa86214e26b120042fbbdb5e64de7b71b2e29de",
+ "source_branch": "agent1/historical-ohlcv-acquisition-2017-onward",
+ "source_head": "c12b383ce1f55852248bb86e2cdbcec28dc5fc79",
+ "supersedes": "p315_candidate_reconciliation_2026-12-02.json"
+}

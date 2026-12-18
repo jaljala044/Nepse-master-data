@@ -1,0 +1,118 @@
+{
+ "artifact": "p_agent4_consumer_integration",
+ "generated": "2026-12-02",
+ "agent": 4,
+ "task": "T04/C35",
+ "engine_version": "p167ca.v1",
+ "live_demo": {
+  "bars_file": "verified/ohlcv/by_symbol/AHL.csv",
+  "bars_sha256": "99f7716aef65abe6bb4afbf1663e4909d641288c7a6b9dfba0f4bd913f4af7da",
+  "bars_rows": 694,
+  "decision_cutoff": "2026-12-02T00:00:00+00:00",
+  "eligible_event": {
+   "label": "signed_synthetic_demo",
+   "factor_authority": "THEORETICAL",
+   "note": "ephemeral demo key \u2014 proves gate mechanics, NOT a real approval"
+  },
+  "blocked_event": {
+   "label": "DECLARED_UNATTESTED_no_approval"
+  },
+  "authentication": {
+   "decision_cutoff": "2026-12-02T00:00:00+00:00",
+   "decision_cutoff_utc": "2026-12-02T00:00:00+00:00",
+   "events_authenticated": 1,
+   "events_rejected": 1,
+   "rejected": [
+    {
+     "symbol": "AHL",
+     "event_type": "BONUS",
+     "effective_date": "2024-06-16",
+     "reasons": [
+      "C26:missing_or_wrong_approval_kind"
+     ]
+    }
+   ],
+   "theoretical_factor_events": [
+    {
+     "symbol": "AHL",
+     "event_date": "2024-06-16"
+    }
+   ],
+   "cancelled_or_superseded_preserved": []
+  },
+  "rows_adjusted": 265,
+  "rows_rejected": {
+   "bad_dates_or_availability": 0,
+   "missing_availability_timestamp": 0,
+   "missing_security_identity": 0,
+   "invalid_ohlc_geometry": 0,
+   "source_id_without_verified_bytes": 0,
+   "unbound_provenance": 0
+  },
+  "pit_rows_dropped": 0,
+  "unresolved_boundaries": [
+   {
+    "symbol": "AHL",
+    "adjusted_eligibility": "BLOCKED_UNRESOLVED_EVENTS",
+    "had_authenticated_event": true
+   }
+  ],
+  "sample_adjusted_row": {
+   "security_id": "9150",
+   "symbol": "AHL",
+   "trade_date": "2023-03-23",
+   "open": "239.0400",
+   "high": "262.8800",
+   "low": "239.0400",
+   "close": "262.8800",
+   "volume": "3220",
+   "price_basis": "raw",
+   "candidate_set": "chukul_history",
+   "source_id": "chukul_historydata_2026-11-29",
+   "provenance_ref": "61426016dd96a04755d62411bd243de1abd9ce5be5d8bfc1c5fccf9c3c581a5d:AHL.json",
+   "tier": "A_VERIFIED_PENDING_RELEASE",
+   "reasons": "independent_release_gate_not_implemented|quarantine_scope_independent_acceptance_required",
+   "ato_classification": "",
+   "verification_status": "A_VERIFIED_PENDING_RELEASE",
+   "available_at": "2026-11-29T00:00:00+00:00",
+   "source_bytes": {
+    "path": "verified/ohlcv/by_symbol/AHL.csv",
+    "sha256": "99f7716aef65abe6bb4afbf1663e4909d641288c7a6b9dfba0f4bd913f4af7da"
+   },
+   "open_raw": "298.8",
+   "high_raw": "328.6",
+   "low_raw": "298.8",
+   "close_raw": "328.6",
+   "adjustment_factor_cum": "0.8",
+   "adjustment_events": "BONUS@2024-06-16",
+   "factor_authority": "THEORETICAL",
+   "identity_binding": "security_id",
+   "adjusted_eligibility": "BLOCKED_UNRESOLVED_EVENTS"
+  },
+  "raw_preserved": true
+ },
+ "consumer_contracts": {
+  "agent2_scanner_indicators": {
+   "may_use": "adjusted research overlay from C26-C29 authenticated events only",
+   "must_not": "authorize BUY on THEORETICAL-factor overlays or unresolved-boundary symbols; overwrite raw",
+   "artifact": "tools/p_agent4_authenticated_adjustment.py"
+  },
+  "agent3_backtesting": {
+   "may_use": "as_of reconstruction requires decision_cutoff + publication_date<=cutoff; strict_pit drops future rows",
+   "must_not": "leak events published after cutoff"
+  },
+  "agent7_price_basis": {
+   "may_use": "field clearance RAW_COMPARABLE = raw-vs-raw only",
+   "artifact": "evidence/p_agent4_field_correction_clearance_v4_2026-12-02.json"
+  },
+  "agent8_record_certification": {
+   "may_use": "hash-bound inputs + operator keyring approvals (P154 scheme, p167ca.v1)",
+   "input_hashes": {
+    "june26_clearance": "23c1c0d14a505d3d20592cfc18c1811b6c320d78d721f4dbe344f8f64f24af1c",
+    "field_clearance": "9cfe37b804757fab9824c0223ec4aa53f7a20f075f0f0d9a64f86307b6e99584",
+    "consolidated_events": "6bd0e03280bf85bbfd10df63870f631cab06d17045e132f62978e60b13ba129b"
+   }
+  }
+ },
+ "admitted_records": 0
+}

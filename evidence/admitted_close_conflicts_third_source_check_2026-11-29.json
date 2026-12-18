@@ -1,0 +1,63 @@
+{
+  "kind": "admitted_close_conflicts_third_source_check",
+  "stamp": "2026-11-29",
+  "scope": "4 admitted keys where nepse_official close differs from sharesansar_history",
+  "keys": [
+    {
+      "symbol": "AHPC",
+      "trade_date": "2026-07-17",
+      "official_close": 272.0,
+      "sharesansar_close": 271.9,
+      "zeuton_close": 271.9,
+      "srijan_close": 271.9,
+      "hf_floorsheet_last_rates": [
+        "272.00",
+        "272.00"
+      ],
+      "verdict": "OFFICIAL_CORROBORATED_BY_FLOORsheet_LAST_PRINT"
+    },
+    {
+      "symbol": "SABBL",
+      "trade_date": "2026-07-17",
+      "official_close": 914.0,
+      "sharesansar_close": 902.0,
+      "zeuton_close": 902.0,
+      "srijan_close": 902.0,
+      "hf_floorsheet_last_rates": [
+        "913.00",
+        "914.00"
+      ],
+      "verdict": "OFFICIAL_CORROBORATED_BY_FLOORsheet_LAST_PRINT"
+    },
+    {
+      "symbol": "BUNGAL",
+      "trade_date": "2026-08-27",
+      "official_close": 542.9,
+      "sharesansar_close": 540.0,
+      "zeuton_close": 540.0,
+      "srijan_close": 540.0,
+      "yonepse_last_rate_by_contract_seq": 532.0,
+      "yonepse_hl": [
+        515.0,
+        549.0
+      ],
+      "verdict": "OFFICIAL_UNCORROBORATED_3_ARCHIVES_AGREE_DIFFERENT"
+    },
+    {
+      "symbol": "UMHL",
+      "trade_date": "2026-08-27",
+      "official_close": 559.9,
+      "sharesansar_close": 560.0,
+      "zeuton_close": 560.0,
+      "srijan_close": 560.0,
+      "yonepse_last_rate_by_contract_seq": 556.0,
+      "yonepse_hl": [
+        551.5,
+        564.8
+      ],
+      "verdict": "OFFICIAL_UNCORROBORATED_3_ARCHIVES_AGREE_DIFFERENT"
+    }
+  ],
+  "note": "For the two 2026-07-17 keys the HF floorsheet last-trade prints corroborate nepse_official closes (272.00/914.00). For the two 2026-08-27 keys (past HF floorsheet coverage) three independent archives agree on a different close than official; yonepse tape confirms H/L but last-rate is inconclusive for close. NEPSE_OFFICIAL_WINS remains the standing policy, but the 2026-08-27 keys warrant primary settlement-price verification before consumers rely on the official close.",
+  "admitted_records_changed": 0
+}

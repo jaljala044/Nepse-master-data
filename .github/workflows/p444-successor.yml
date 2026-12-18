@@ -1,0 +1,42 @@
+name: P4.44 physical successor reconciliation
+on:
+  pull_request:
+    paths:
+      - tools/reconcile_p444_successor.py
+      - test_reconcile_p444_successor.py
+      - evidence/p444_successor/**
+      - .github/workflows/p444-successor.yml
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: jaljala044/nepse-smc-data
+          ref: 5d8ef37375b1cf10005c7db2fe6b23fbb39a8873
+          path: .p444-calendar
+          persist-credentials: false
+      - name: Regression and deterministic physical replay
+        run: |
+          set -euo pipefail
+          python3 -m unittest test_reconcile_p444_successor -v
+          calendar=.p444-calendar/reference/nepse_canonical_session_calendar_2025-2026.csv
+          input=evidence/p444_successor/original-matrix.csv.gz
+          for output in p444-a p444-b; do
+            python3 -m tools.reconcile_p444_successor --matrix "$input" --calendar "$calendar" --output "$RUNNER_TEMP/$output"
+          done
+          diff -r "$RUNNER_TEMP/p444-a" "$RUNNER_TEMP/p444-b"
+          cmp evidence/p444_successor/manifest.json "$RUNNER_TEMP/p444-a/manifest.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: p444-successor-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/p444-a/
+          if-no-files-found: error
+          retention-days: 30

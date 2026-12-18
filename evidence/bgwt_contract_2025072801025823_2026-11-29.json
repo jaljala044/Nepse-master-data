@@ -1,0 +1,20 @@
+{
+ "kind": "bgwt_contract_lookup",
+ "stamp": "2026-11-29",
+ "contract_no": "2025072801025823",
+ "symbol": "BGWT",
+ "date": "2025-07-28",
+ "floorsheet_source": "HF urekmazino69 floorsheet/2025-07-28.csv.gz",
+ "buyer_broker": "54",
+ "seller_broker": "48",
+ "quantity": 1,
+ "rate": "925.00",
+ "amount": "925.00",
+ "day_context": {
+  "bgwt_contracts": 194,
+  "bgwt_total_qty": 14028,
+  "typical_rate_range": "940.00-945.00"
+ },
+ "verdict": "ODD_LOT_REGULAR_FLOOR \u2014 qty=1 (<10 board lot) trade at 925.00 vs ~942 session typical; regular-floor contract, not ATO/auction crossing; explains isolated outlier prints in exception analysis",
+ "admitted_records": 0
+}

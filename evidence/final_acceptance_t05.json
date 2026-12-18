@@ -1,0 +1,66 @@
+{
+ "task": "FINAL_ACCEPTANCE_T05_INTEGRATION",
+ "generated": "2026-12-02",
+ "branch": "t05_final_integration",
+ "base": "ac8283913e8411487f7606f1cc3431bbdb199a99",
+ "resolution_matrix": {
+  "R62_A": "RESOLVED \u2014 missing manifest -> MANIFEST_MISSING reject",
+  "R62_B": "RESOLVED \u2014 decision date preceding candle session -> REJECTED_DECISION_BEFORE_SESSION",
+  "R62_C": "RESOLVED \u2014 most-recent confirmed swing is reference (older 120 superseded by newer 110); broken levels not re-emitted",
+  "R62_D": "RESOLVED \u2014 sweeps in ambiguous intervals removed; empty result preserved (fallback bug fixed)",
+  "R62_E": "RESOLVED \u2014 candle input changes -> file sha256 mismatch -> CANDLE_HASH_MISMATCH",
+  "R62_F": "RESOLVED \u2014 producer_module_sha256 vs consumer_module_sha256 distinct values recorded",
+  "R62_G": "RESOLVED \u2014 missing/invalid coverage -> T13_BAD_COVERAGE / NO_T13_ROW",
+  "T01_identity": "RECOVERED \u2014 2,313,342 apostrophe-quoted contract IDs restored (chukul-corroborated); 0 invalid records remain; 4,443 dup-contracts remain Agent5",
+  "T02_coverage": "207/207 pairs now emit candles (was 176); hf timestamped files = exactly 176 (8 partial remain restricted); no new eligible pairs exist",
+  "R28-R61": "preserved \u2014 all prior resolutions carried forward"
+ },
+ "candidate_dispositions": {
+  "VERIFIED_OC": 68683,
+  "RESTRICTED_OC_MISMATCH": 2172,
+  "RESTRICTED_NO_REFERENCE": 31,
+  "total": 70886,
+  "undispositioned": 0
+ },
+ "ledger": {
+  "rows": 70886,
+  "symbol_rows": 70886,
+  "pair_rows": 0,
+  "methodology": "t13-strict-timestamp-2.1.0",
+  "sha256": "0a8c3937122f70306e70d9638f9ce0b7a0b3184f7f0a635c1f4d6d61f7e500f7"
+ },
+ "t17_candles": {
+  "files": 207,
+  "pairs_done": 207,
+  "manifest_sha256": "18124d5a38a6d0ce78142c0c780e6130690ca8a787f648ba502459d301162eef"
+ },
+ "rejection_verification": {
+  "checks": 231,
+  "rejected": 231,
+  "leaks": 0
+ },
+ "consumers": {
+  "agent2_smc": "INTEGRATION_PASS @336fcff4 (40 real bars)",
+  "agent3_backtest": "INTEGRATION_PASS @cc69617d",
+  "agent8_canonical": "INTEGRATION_PASS rejection-path @298479f1 \u2014 forged admission refused",
+  "agent9_app": "PARTIAL \u2014 runtime_generation 13/13",
+  "agent11_qa": "45/45"
+ },
+ "inventories": {
+  "REVIEW_READY": 68683,
+  "INCOMPLETE_EVIDENCE": 2203,
+  "QUARANTINED": 0,
+  "RESTRICTED_CHRONOLOGY": 0,
+  "RESEARCH_ONLY": "non-timestamped reconstructions unchanged"
+ },
+ "tests": {
+  "test_t14_v3": "28/28",
+  "test_t13_strict": "19/19",
+  "test_t12_timestamp": "7/7",
+  "test_t09_regression": "10/10",
+  "test_t08_t09_consumers": "12/12"
+ },
+ "status": "READY_FOR_INDEPENDENT_REVIEW",
+ "admitted_records": 0,
+ "implementation_frozen": true
+}

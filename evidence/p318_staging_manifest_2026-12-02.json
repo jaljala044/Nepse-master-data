@@ -1,0 +1,24 @@
+{
+ "artifact": "p318_staging_manifest",
+ "generated": "2026-12-02",
+ "staging_dir": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/p318_priority_2026-12-02",
+ "inputs_dir": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/p317_inputs",
+ "external_inputs": {
+  "agent8_p95": {
+   "branch": "agent8/canonical-release",
+   "commit": "aedcd08a6e27da24484915c792d4b7933f19ce7b"
+  },
+  "agent3_p170": "vendored evidence/p170_*_2026-12-02.json @ca3ea601"
+ },
+ "artifacts": {
+  "p318_certified_field_requests_2026-12-02.json": "e22827a2fe1155e6717324ccc292d1d836b145e72e4b9bbc769ac2d0451844b3",
+  "p318_june26_record_decisions_2026-12-02.json": "7cc259d333ce1bd0f1ee0d0de154d457f2972b1114e0f27f001325688b8a65aa",
+  "p318_p170_symbol_groups_2026-12-02.json": "609f1ad6e8b58b6432e0ca0bdb164a70e7d5fc51795a0a00f503d4a891146891",
+  "p318_rejected_field_requests_2026-12-02.json": "0913a0af571f678a7f1455e61f555d4bdec866719ba4017d3f33fa4509947e8a",
+  "p318_repeat_rootcause_detail_2026-12-02.csv": "ffd9aef6d1c16e2bf3b41db7ce86b7c960ef323fd54988f9504b8508ea2116d4",
+  "p318_w200_probe_detail_2026-12-02.json": "3f3d143cfa6febcffc6433d08a7218b53eca1a8040046c25620592e7cbf71413",
+  "inputs/p95_boundary_recovery_2026-12-02k.csv": "edb1de64ed8347dd42d05492cb31c643817ec848ac8ba9cd1dbf81f58176d958",
+  "inputs/p95_boundary_summary_2026-12-02k.json": "78a7fedcc8ff3f8eded2fd122eed5536756be85c0d37ec4db892076eb5e192bc"
+ },
+ "admitted_records": 0
+}

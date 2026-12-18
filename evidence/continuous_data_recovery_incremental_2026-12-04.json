@@ -1,0 +1,72 @@
+{
+ "artifact": "continuous_data_recovery_incremental_2026-12-04",
+ "generated": "2026-12-04",
+ "admitted_records": 0,
+ "baseline": "PR #78 @ 6d7aa84f (CI 47202173598 success)",
+ "items": {
+  "1_archive_access": {
+   "status": "VERIFIED",
+   "detail": "fresh extraction of a01_staging_captures_2026-12-03.tar.gz to /tmp/g_reloc \u2014 632/632 manifest sha256 MATCH, 0 missing; read-only, no credentials",
+   "package_sha256": "3355ceb24f2619cb3bb563f0661c1313b1bf7ea22ba05e88513d88c1b4ad63d3"
+  },
+  "2_daily_acquisition": {
+   "status": "OK",
+   "detail": "run --incremental executed; all sources OK 11-30..12-03; checkpoint 2026-12-03; retry_queue retains only 2026-11-29 (genuinely missing)"
+  },
+  "3_agent8_generation": {
+   "status": "COORDINATED",
+   "detail": "agent8/l4-canonical-release-integration @280ba7c6 produced rel-2026-12-03w (dataset d893e3d3\u2026) and rel-2026-12-03x (bad7df3c\u2026); my g04 turnover fill targets their declared 'Dec sessions pending next-gen sidecar' gap",
+   "heads": {
+    "agent8": "280ba7c6",
+    "agent5": "222bc2ea",
+    "agent6_l4": "f1daba64",
+    "agent10_ca": "3d586234",
+    "agent11_p322qa": "80650a19"
+   }
+  },
+  "4_turnover_gaps": {
+   "status": "DELIVERED",
+   "detail": "g04_turnover_sidecar_gap_fill: 1,426 rows for 2026-11-30/12-01/12-02/12-03 from official totalTradedValue (P344-verified basis), per-row evidence_sha256 to staged payload revisions incl. 12-03.r3",
+   "files": [
+    "evidence/g04_turnover_sidecar_gap_fill_2026-12-04.csv",
+    "evidence/g04_turnover_sidecar_gap_fill_2026-12-04.json"
+   ]
+  },
+  "5_ohlcv_112_and_715": {
+   "status": "COORDINATED",
+   "detail": "agent6 f1daba64 gap_separation: 112 missing-OHLCV = same 112 turnover-UNAVAILABLE verified_open sessions (2024 dates); agent5 222bc2ea p334 tuple-equivalence follow-up; recovery owned by Agents 5/6 \u2014 Agent-1 cohort (44 sessions 2026-08-27+) unaffected",
+   "owners": {
+    "missing_ohlcv": "Agent-5/6",
+    "truncation_715": "Agent-5"
+   }
+  },
+  "6_sid_pseudo_keys": {
+   "status": "RESOLVED",
+   "detail": "g06_sid_pseudo_key_resolution: ALL 120 unique security_ids resolved via official NEPSE securityId->symbol (unambiguous across all staged payloads); classes: DEBENTURE 56, OTHER_NON_EQUITY 42, MUTUAL_FUND 22 \u2014 non-equity, remain RESTRICTED",
+   "file": "evidence/g06_sid_pseudo_key_resolution_2026-12-04.json",
+   "tool": "tools/g06_sid_resolution.py"
+  },
+  "7_ca_suspension_incremental": {
+   "status": "CONSUMED",
+   "detail": "agent10 ca-evidence-verification @3d586234: 11 'corroborated' candidates adjudicated \u2014 HDL FALSE_POSITIVE template, CHCL/EBL/GMFIL proposals-only/no ex-dates; merger-ratio investigation all UNVERIFIED_OCR_REVIEW; agent10 v5 ledger is price-adjustment scope, no CA/suspension change"
+  },
+  "8_ca667_reassessment": {
+   "status": "NO_PROMOTION",
+   "detail": "agent10 ca667_relevance_map binds all 70 restricted symbols to agent4 DECLARED_UNATTESTED events \u2014 identifies windows, does NOT clear; 667 remain restricted (619 NONZERO_DISTRIBUTION + 48 UNCERTAIN); 8,014 factual candidates unchanged pending suspension/lifecycle/PIT/owner dimensions"
+  },
+  "9_h_register": {
+   "status": "BLOCKED_EXTERNAL",
+   "detail": "searched agent11 branches (p322-qa, l5-masterdata-qa, a8-qa, l5-a7-qa) \u2014 no H-register artifact; H01-H33/H73-H79/H84/H92 remain undefined in committed artifacts; submitted to Agent-11, nothing invented"
+  },
+  "10_agent11_submission": {
+   "status": "THIS_ARTIFACT",
+   "detail": "incremental evidence + exact heads + hashes committed to PR #78"
+  }
+ },
+ "financial": {
+  "budget_usd": 0,
+  "paid_services": "NONE",
+  "production_ai": "DISABLED"
+ },
+ "status": "READY_FOR_INDEPENDENT_REVIEW"
+}

@@ -1,0 +1,48 @@
+{
+ "task": "T26_conflict_quarantine_integration",
+ "methodology": "t13-strict-timestamp-2.3.0 / t17-t13-candles-1.1.0",
+ "populations": {
+  "normalized_records": 2405047,
+  "direct_corroborated": 2388779,
+  "conflicting_quarantined": 16268,
+  "timestamped_subset": 2313342,
+  "untimestamped_subset": 91705,
+  "agent5_duplicate_contract_records": 4443,
+  "overlap_resolution": "ALL 16,268 CONFLICT records are inside the timestamped subset; all 91,705 untimestamped records are DIRECT; the 4,443 duplicate-contract records are a separate Agent-5 population (not part of T22 normalization set)"
+ },
+ "enforcement": {
+  "t13_ledger": "conflict cids yield invalid reason t22_conflict_quarantined (16,268 counted); per-symbol decisions recomputed \u2014 VERIFIED_OC 68,683->67,434",
+  "t17_candles": "iter_valid_txs skips conflict cids before aggregation; 165 pairs regenerated (3 conflict dates + 162 identity-unresolved pairs)",
+  "broker_summaries": "hf branch skips conflict cids \u2014 verified 2025-12-01: 5,298/60,620 rows skipped, 55,322 remain (=DIRECT count)",
+  "smc_consumer": "t14 compute_features consumes only T17 candles -> quarantined txs cannot influence BOS/CHoCH/FVG/sweeps/volume",
+  "canonical_eligibility": "RESTRICTED_* decisions fail t13_eligible -> canonical/research consumers reject"
+ },
+ "quarantine_evidence": "evidence/t22_contract_id_transfer/*.csv.gz preserves every original observation (original repr, fields, corroboration=CONFLICT)",
+ "decision_counts": {
+  "VERIFIED_OC": 67434,
+  "RESTRICTED_OC_MISMATCH": 2148,
+  "RESTRICTED_NO_REFERENCE": 30,
+  "RESTRICTED_IDENTITY_UNRESOLVED": 500,
+  "RESTRICTED_PARTIAL_COVERAGE": 766,
+  "RESTRICTED_PAIR_INTEGRITY": 3
+ },
+ "inventories": {
+  "REVIEW_READY": 67434,
+  "INCOMPLETE_EVIDENCE": 3444,
+  "RESTRICTED_CHRONOLOGY": 3
+ },
+ "broker_impact_2025": {
+  "conflict_txs": 16268,
+  "qty": "4207931",
+  "amount": "1464350707.16",
+  "distinct_brokers": 91,
+  "note": "would-have-been-misattributed turnover now excluded; run: tools/build_broker_summaries.py --year 2025"
+ },
+ "artifact_hashes": {
+  "ledger": "59ff0dce7a86f758a4bbe3b69d68b3fc369174800a6affe5a5261e0532cbe6c2",
+  "t17_manifest": "b0325fea18201ae3f1fd4e60972b65ed2fe70c592159bfae4bd6e57e8e0632be",
+  "t22_summary": "ffb28355769c85119adb1b750c0c1322190b7f29a43a562b81ead54a38d5d318"
+ },
+ "status": "INTEGRATION_PASS",
+ "admitted_records": 0
+}

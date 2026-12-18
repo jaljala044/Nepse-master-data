@@ -1,0 +1,28 @@
+{
+ "artifact": "p_agent4_adjustment_consumer_test_2026-12-02",
+ "task": "T10",
+ "generated": "2026-12-02",
+ "method": "backward_adjust() applied to 565 verified daily bars (LBBL,DORDI,BNHC, 2024-12..2026-03) using 3 curated verified events",
+ "result": {
+  "bars_in": 565,
+  "rows_adjusted": 208,
+  "raw_preserved": true,
+  "sample": [
+   {
+    "symbol": "BNHC",
+    "trade_date": "2025-11-30",
+    "close": 268.9494,
+    "close_raw": 452.0,
+    "factor": 0.5950209046
+   }
+  ]
+ },
+ "guarantees": [
+  "raw OHLCV columns preserved as *_raw",
+  "adjusted values never overwrite raw",
+  "HOLD events never applied",
+  "as_of leakage guard verified by tests"
+ ],
+ "consumer_note": "Agents 1/2/3/7/8 may consume adjusted series ONLY as research overlays; canonical raw bars unchanged",
+ "admitted_records": 0
+}

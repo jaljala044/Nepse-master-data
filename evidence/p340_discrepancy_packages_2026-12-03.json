@@ -1,0 +1,1451 @@
+{
+ "artifact": "p340_remaining_price_discrepancies",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "odd_lot_validation": {
+  "explained_observations": 2185,
+  "excluded_trade_qty_range": [
+   1.0,
+   9.0
+  ],
+  "all_qty_below_10": true,
+  "equity_semantics_verified": 2152,
+  "non_equity_or_unlisted_empirical_only": 33,
+  "non_equity_symbols": [
+   "CBLD88",
+   "CCBD88",
+   "EBLD85",
+   "EBLD86",
+   "EBLD91",
+   "GBBD85",
+   "GBIMESY2",
+   "GWFD83",
+   "HEIP",
+   "HIDCLP",
+   "ICFCD83",
+   "ICFCD89",
+   "KBLD86",
+   "LSD92",
+   "LVF2",
+   "NBLD82",
+   "NBLD85",
+   "NICAD2091",
+   "NIFRAUR85/86"
+  ],
+  "downgrade_note": "symbols absent from equity security master have unverified lot sizes; qty<10 exclusion reconciles empirically but does NOT establish the official rule for those categories -> treated as unresolved for admission purposes",
+  "fields": {
+   "low": 2064,
+   "high": 121
+  }
+ },
+ "residual_hl_conflicts": {
+  "observations": 119,
+  "unique_symbol_dates": 78,
+  "detail": [
+   {
+    "date": "2026-08-27",
+    "symbol": "MSLB",
+    "field": "high",
+    "official": "1224.0",
+    "tape": "1214.0",
+    "excluded_qtys": [
+     10.0
+    ],
+    "adjusted_extreme": 1214.0
+   },
+   {
+    "date": "2026-08-31",
+    "symbol": "NMBMF",
+    "field": "high",
+    "official": "590.0",
+    "tape": "589.0",
+    "excluded_qtys": [
+     10.0
+    ],
+    "adjusted_extreme": 589.0
+   },
+   {
+    "date": "2026-09-02",
+    "symbol": "LBLD88",
+    "field": "low",
+    "official": "1125.0",
+    "tape": "1122.0",
+    "excluded_qtys": [
+     5.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-09-02",
+    "symbol": "GWFD83",
+    "field": "low",
+    "official": "1016.0",
+    "tape": "1046.0",
+    "excluded_qtys": [
+     10.0,
+     1.0
+    ],
+    "adjusted_extreme": 1046.0
+   },
+   {
+    "date": "2026-09-02",
+    "symbol": "EBLD85",
+    "field": "low",
+    "official": "1147.0",
+    "tape": "1090.0",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-09-02",
+    "symbol": "LBLD88",
+    "field": "high",
+    "official": "1125.0",
+    "tape": "1122.0",
+    "excluded_qtys": [
+     5.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-09-02",
+    "symbol": "EBLD85",
+    "field": "high",
+    "official": "1147.0",
+    "tape": "1090.0",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-09-03",
+    "symbol": "NMFBS",
+    "field": "low",
+    "official": "1097.6",
+    "tape": "1080.3",
+    "excluded_qtys": [
+     3.0
+    ],
+    "adjusted_extreme": 1102.0
+   },
+   {
+    "date": "2026-09-03",
+    "symbol": "ICFCD83",
+    "field": "high",
+    "official": "843.2",
+    "tape": "868.4",
+    "excluded_qtys": [
+     1.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-09-03",
+    "symbol": "KBLD86",
+    "field": "low",
+    "official": "1110.0",
+    "tape": "1143.3",
+    "excluded_qtys": [
+     8.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-09-03",
+    "symbol": "MERO",
+    "field": "high",
+    "official": "609.8",
+    "tape": "609.0",
+    "excluded_qtys": [
+     55.0
+    ],
+    "adjusted_extreme": 609.0
+   },
+   {
+    "date": "2026-09-03",
+    "symbol": "ICFCD83",
+    "field": "low",
+    "official": "843.2",
+    "tape": "868.4",
+    "excluded_qtys": [
+     1.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-09-03",
+    "symbol": "LICN",
+    "field": "high",
+    "official": "759.8",
+    "tape": "755.0",
+    "excluded_qtys": [
+     1240.0,
+     10.0,
+     50.0
+    ],
+    "adjusted_extreme": 755.0
+   },
+   {
+    "date": "2026-09-03",
+    "symbol": "KBLD86",
+    "field": "high",
+    "official": "1110.0",
+    "tape": "1143.3",
+    "excluded_qtys": [
+     8.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-09-07",
+    "symbol": "CBLD88",
+    "field": "low",
+    "official": "1160.6",
+    "tape": "1165.7",
+    "excluded_qtys": [
+     8.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-09-07",
+    "symbol": "CBLD88",
+    "field": "high",
+    "official": "1160.6",
+    "tape": "1165.7",
+    "excluded_qtys": [
+     8.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-09-09",
+    "symbol": "BOKD86",
+    "field": "low",
+    "official": "1053.1",
+    "tape": "1084.6",
+    "excluded_qtys": [
+     1.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-09-09",
+    "symbol": "EBLD85",
+    "field": "high",
+    "official": "1151.4",
+    "tape": "1123.0",
+    "excluded_qtys": [
+     13.0
+    ],
+    "adjusted_extreme": 1123.0
+   },
+   {
+    "date": "2026-09-09",
+    "symbol": "CBLD88",
+    "field": "low",
+    "official": "1165.7",
+    "tape": "1200.0",
+    "excluded_qtys": [
+     8.0
+    ],
+    "adjusted_extreme": 1210.0
+   },
+   {
+    "date": "2026-09-09",
+    "symbol": "BOKD86",
+    "field": "high",
+    "official": "1053.1",
+    "tape": "1084.6",
+    "excluded_qtys": [
+     1.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-09-16",
+    "symbol": "GBBD85",
+    "field": "low",
+    "official": "1055.1",
+    "tape": "1055.0",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-09-16",
+    "symbol": "GBBD85",
+    "field": "high",
+    "official": "1055.1",
+    "tape": "1055.0",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-09-16",
+    "symbol": "ICFCD83",
+    "field": "high",
+    "official": "868.4",
+    "tape": "921.2",
+    "excluded_qtys": [
+     1.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-09-16",
+    "symbol": "ICFCD83",
+    "field": "low",
+    "official": "868.4",
+    "tape": "894.4",
+    "excluded_qtys": [
+     1.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-09-22",
+    "symbol": "GBBD85",
+    "field": "high",
+    "official": "1055.0",
+    "tape": "1057.0",
+    "excluded_qtys": [
+     5.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-09-22",
+    "symbol": "GBBD85",
+    "field": "low",
+    "official": "1055.0",
+    "tape": "1057.0",
+    "excluded_qtys": [
+     5.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-09-22",
+    "symbol": "EBLD85",
+    "field": "low",
+    "official": "1105.1",
+    "tape": "1138.2",
+    "excluded_qtys": [
+     5.0
+    ],
+    "adjusted_extreme": 1153.0
+   },
+   {
+    "date": "2026-09-23",
+    "symbol": "EBLD85",
+    "field": "low",
+    "official": "1160.0",
+    "tape": "1103.0",
+    "excluded_qtys": [
+     3.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-09-23",
+    "symbol": "NESDO",
+    "field": "high",
+    "official": "1350.0",
+    "tape": "1331.0",
+    "excluded_qtys": [
+     11.0
+    ],
+    "adjusted_extreme": 1331.0
+   },
+   {
+    "date": "2026-09-23",
+    "symbol": "EBLD85",
+    "field": "high",
+    "official": "1160.0",
+    "tape": "1103.0",
+    "excluded_qtys": [
+     3.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-09-24",
+    "symbol": "EBLD85",
+    "field": "high",
+    "official": "1103.0",
+    "tape": "1136.0",
+    "excluded_qtys": [
+     3.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-09-24",
+    "symbol": "ICFCD83",
+    "field": "low",
+    "official": "921.2",
+    "tape": "967.2",
+    "excluded_qtys": [
+     1.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-09-24",
+    "symbol": "EBLD85",
+    "field": "low",
+    "official": "1103.0",
+    "tape": "1136.0",
+    "excluded_qtys": [
+     3.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-09-24",
+    "symbol": "HLBSL",
+    "field": "low",
+    "official": "865.2",
+    "tape": "840.0",
+    "excluded_qtys": [
+     2.0,
+     1.0
+    ],
+    "adjusted_extreme": 865.6
+   },
+   {
+    "date": "2026-09-24",
+    "symbol": "ICFCD83",
+    "field": "high",
+    "official": "921.2",
+    "tape": "967.2",
+    "excluded_qtys": [
+     1.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-09-28",
+    "symbol": "GBBD85",
+    "field": "low",
+    "official": "1050.0",
+    "tape": "1055.0",
+    "excluded_qtys": [
+     5.0
+    ],
+    "adjusted_extreme": 1062.0
+   },
+   {
+    "date": "2026-09-28",
+    "symbol": "KBLD90",
+    "field": "low",
+    "official": "1301.6",
+    "tape": "1340.0",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": 1460.0
+   },
+   {
+    "date": "2026-09-29",
+    "symbol": "HLBSL",
+    "field": "high",
+    "official": "878.9",
+    "tape": "870.0",
+    "excluded_qtys": [
+     237.0
+    ],
+    "adjusted_extreme": 870.0
+   },
+   {
+    "date": "2026-10-01",
+    "symbol": "BNL",
+    "field": "high",
+    "official": "14100.0",
+    "tape": "13677.0",
+    "excluded_qtys": [
+     6.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-01",
+    "symbol": "ICFCD83",
+    "field": "high",
+    "official": "1085.0",
+    "tape": "1055.0",
+    "excluded_qtys": [
+     9.0,
+     6.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-01",
+    "symbol": "KMCDB",
+    "field": "high",
+    "official": "811.9",
+    "tape": "808.9",
+    "excluded_qtys": [
+     10.0
+    ],
+    "adjusted_extreme": 808.9
+   },
+   {
+    "date": "2026-10-01",
+    "symbol": "BNL",
+    "field": "low",
+    "official": "14100.0",
+    "tape": "13677.0",
+    "excluded_qtys": [
+     6.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-01",
+    "symbol": "ICFCD83",
+    "field": "low",
+    "official": "1085.0",
+    "tape": "1055.0",
+    "excluded_qtys": [
+     9.0,
+     6.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-06",
+    "symbol": "CIZBD90",
+    "field": "low",
+    "official": "1225.0",
+    "tape": "1235.0",
+    "excluded_qtys": [
+     7.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-06",
+    "symbol": "ANLB",
+    "field": "high",
+    "official": "4924.0",
+    "tape": "4899.8",
+    "excluded_qtys": [
+     10.0
+    ],
+    "adjusted_extreme": 4899.8
+   },
+   {
+    "date": "2026-10-06",
+    "symbol": "CIZBD90",
+    "field": "high",
+    "official": "1225.0",
+    "tape": "1245.0",
+    "excluded_qtys": [
+     5.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-06",
+    "symbol": "HPPL",
+    "field": "low",
+    "official": "380.0",
+    "tape": "381.0",
+    "excluded_qtys": [
+     100.0
+    ],
+    "adjusted_extreme": 381.0
+   },
+   {
+    "date": "2026-10-12",
+    "symbol": "FMDBLP",
+    "field": "high",
+    "official": "403.0",
+    "tape": "170.0",
+    "excluded_qtys": [
+     97972.0
+    ],
+    "adjusted_extreme": 170.0
+   },
+   {
+    "date": "2026-10-12",
+    "symbol": "CIZBD90",
+    "field": "high",
+    "official": "1227.0",
+    "tape": "1230.0",
+    "excluded_qtys": [
+     7.0
+    ],
+    "adjusted_extreme": 1225.0
+   },
+   {
+    "date": "2026-10-12",
+    "symbol": "FMDBLP",
+    "field": "low",
+    "official": "403.0",
+    "tape": "170.0",
+    "excluded_qtys": [
+     97972.0
+    ],
+    "adjusted_extreme": 170.0
+   },
+   {
+    "date": "2026-10-13",
+    "symbol": "NHDL",
+    "field": "high",
+    "official": "639.0",
+    "tape": "638.0",
+    "excluded_qtys": [
+     13.0,
+     16.0
+    ],
+    "adjusted_extreme": 638.0
+   },
+   {
+    "date": "2026-10-14",
+    "symbol": "NICD88",
+    "field": "high",
+    "official": "1111.0",
+    "tape": "1100.5",
+    "excluded_qtys": [
+     5.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-14",
+    "symbol": "EBLD86",
+    "field": "high",
+    "official": "1102.0",
+    "tape": "1100.0",
+    "excluded_qtys": [
+     8.0
+    ],
+    "adjusted_extreme": 1090.1
+   },
+   {
+    "date": "2026-10-14",
+    "symbol": "KBLD86",
+    "field": "low",
+    "official": "1175.0",
+    "tape": "1194.7",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-14",
+    "symbol": "NICD88",
+    "field": "low",
+    "official": "1111.0",
+    "tape": "1100.5",
+    "excluded_qtys": [
+     5.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-14",
+    "symbol": "KBLD86",
+    "field": "high",
+    "official": "1175.0",
+    "tape": "1194.7",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-15",
+    "symbol": "KBLD86",
+    "field": "low",
+    "official": "1194.7",
+    "tape": "1215.0",
+    "excluded_qtys": [
+     5.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-15",
+    "symbol": "CCBD88",
+    "field": "low",
+    "official": "1230.0",
+    "tape": "1266.9",
+    "excluded_qtys": [
+     5.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-15",
+    "symbol": "KBLD86",
+    "field": "high",
+    "official": "1194.7",
+    "tape": "1226.0",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-15",
+    "symbol": "CBLD88",
+    "field": "low",
+    "official": "1255.0",
+    "tape": "1290.0",
+    "excluded_qtys": [
+     5.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-15",
+    "symbol": "CBLD88",
+    "field": "high",
+    "official": "1255.0",
+    "tape": "1290.0",
+    "excluded_qtys": [
+     5.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-15",
+    "symbol": "CCBD88",
+    "field": "high",
+    "official": "1230.0",
+    "tape": "1284.9",
+    "excluded_qtys": [
+     5.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-16",
+    "symbol": "PBD85",
+    "field": "low",
+    "official": "1115.0",
+    "tape": "1147.0",
+    "excluded_qtys": [
+     1.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-16",
+    "symbol": "KBLD89",
+    "field": "low",
+    "official": "1325.0",
+    "tape": "1360.0",
+    "excluded_qtys": [
+     1.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-16",
+    "symbol": "NBLD87",
+    "field": "high",
+    "official": "1109.1",
+    "tape": "1142.0",
+    "excluded_qtys": [
+     1.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-16",
+    "symbol": "SBID2090",
+    "field": "high",
+    "official": "1190.0",
+    "tape": "1155.0",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-16",
+    "symbol": "CCBD88",
+    "field": "low",
+    "official": "1284.9",
+    "tape": "1299.9",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-16",
+    "symbol": "PBD88",
+    "field": "high",
+    "official": "1248.0",
+    "tape": "1260.0",
+    "excluded_qtys": [
+     1.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-16",
+    "symbol": "KBLD86",
+    "field": "low",
+    "official": "1226.0",
+    "tape": "1230.0",
+    "excluded_qtys": [
+     5.0
+    ],
+    "adjusted_extreme": 1248.9
+   },
+   {
+    "date": "2026-10-16",
+    "symbol": "NIMBD90",
+    "field": "high",
+    "official": "1240.0",
+    "tape": "1300.0",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-16",
+    "symbol": "PBD88",
+    "field": "low",
+    "official": "1248.0",
+    "tape": "1260.0",
+    "excluded_qtys": [
+     1.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-16",
+    "symbol": "NBLD87",
+    "field": "low",
+    "official": "1109.1",
+    "tape": "1142.0",
+    "excluded_qtys": [
+     1.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-16",
+    "symbol": "PBD85",
+    "field": "high",
+    "official": "1115.0",
+    "tape": "1147.0",
+    "excluded_qtys": [
+     1.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-16",
+    "symbol": "SBLD89",
+    "field": "high",
+    "official": "1455.0",
+    "tape": "1412.0",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-16",
+    "symbol": "MLBLD89",
+    "field": "low",
+    "official": "1300.0",
+    "tape": "1338.0",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-16",
+    "symbol": "MLBLD89",
+    "field": "high",
+    "official": "1300.0",
+    "tape": "1338.0",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-16",
+    "symbol": "SBID2090",
+    "field": "low",
+    "official": "1190.0",
+    "tape": "1155.0",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-16",
+    "symbol": "GBBD85",
+    "field": "high",
+    "official": "1095.0",
+    "tape": "1102.9",
+    "excluded_qtys": [
+     1.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-16",
+    "symbol": "NIMBD90",
+    "field": "low",
+    "official": "1240.0",
+    "tape": "1277.0",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-16",
+    "symbol": "GBBD85",
+    "field": "low",
+    "official": "1095.0",
+    "tape": "1102.9",
+    "excluded_qtys": [
+     1.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-16",
+    "symbol": "KBLD89",
+    "field": "high",
+    "official": "1325.0",
+    "tape": "1360.0",
+    "excluded_qtys": [
+     1.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-16",
+    "symbol": "CCBD88",
+    "field": "high",
+    "official": "1284.9",
+    "tape": "1299.9",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-16",
+    "symbol": "SBLD89",
+    "field": "low",
+    "official": "1455.0",
+    "tape": "1370.0",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-26",
+    "symbol": "HEIP",
+    "field": "high",
+    "official": "315.4",
+    "tape": "306.0",
+    "excluded_qtys": [
+     7.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-26",
+    "symbol": "NIMBD90",
+    "field": "low",
+    "official": "1300.0",
+    "tape": "1338.0",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-26",
+    "symbol": "HEIP",
+    "field": "low",
+    "official": "315.4",
+    "tape": "306.0",
+    "excluded_qtys": [
+     7.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-26",
+    "symbol": "NIMBD90",
+    "field": "high",
+    "official": "1300.0",
+    "tape": "1338.0",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-26",
+    "symbol": "SBID2090",
+    "field": "high",
+    "official": "1155.0",
+    "tape": "1121.0",
+    "excluded_qtys": [
+     17.0,
+     8.0
+    ],
+    "adjusted_extreme": 1121.0
+   },
+   {
+    "date": "2026-10-27",
+    "symbol": "LICN",
+    "field": "high",
+    "official": "806.0",
+    "tape": "800.0",
+    "excluded_qtys": [
+     207.0,
+     35.0,
+     200.0,
+     50.0
+    ],
+    "adjusted_extreme": 800.0
+   },
+   {
+    "date": "2026-10-27",
+    "symbol": "EBLD85",
+    "field": "low",
+    "official": "1120.0",
+    "tape": "1068.0",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-27",
+    "symbol": "CIZBD86",
+    "field": "low",
+    "official": "1155.0",
+    "tape": "1189.0",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-27",
+    "symbol": "ACLBSL",
+    "field": "low",
+    "official": "841.1",
+    "tape": "820.0",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": 842.0
+   },
+   {
+    "date": "2026-10-27",
+    "symbol": "CIZBD86",
+    "field": "high",
+    "official": "1155.0",
+    "tape": "1189.0",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-27",
+    "symbol": "EBLD85",
+    "field": "high",
+    "official": "1120.0",
+    "tape": "1068.0",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-28",
+    "symbol": "NMBUR93/94",
+    "field": "high",
+    "official": "926.8",
+    "tape": "983.2",
+    "excluded_qtys": [
+     1.0
+    ],
+    "adjusted_extreme": 926.3
+   },
+   {
+    "date": "2026-10-30",
+    "symbol": "CIZBD90",
+    "field": "high",
+    "official": "1279.0",
+    "tape": "1278.7",
+    "excluded_qtys": [
+     5.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-30",
+    "symbol": "CIZBD86",
+    "field": "low",
+    "official": "1189.0",
+    "tape": "1157.0",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-30",
+    "symbol": "CIZBD90",
+    "field": "low",
+    "official": "1279.0",
+    "tape": "1278.7",
+    "excluded_qtys": [
+     5.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-10-30",
+    "symbol": "CIZBD86",
+    "field": "high",
+    "official": "1189.0",
+    "tape": "1157.0",
+    "excluded_qtys": [
+     2.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-11-02",
+    "symbol": "GBILD84/85",
+    "field": "low",
+    "official": "1106.0",
+    "tape": "1119.0",
+    "excluded_qtys": [
+     25.0
+    ],
+    "adjusted_extreme": 1119.0
+   },
+   {
+    "date": "2026-11-02",
+    "symbol": "ANLB",
+    "field": "high",
+    "official": "4928.0",
+    "tape": "4896.4",
+    "excluded_qtys": [
+     10.0
+    ],
+    "adjusted_extreme": 4896.4
+   },
+   {
+    "date": "2026-11-05",
+    "symbol": "DLBS",
+    "field": "high",
+    "official": "1060.0",
+    "tape": "1050.0",
+    "excluded_qtys": [
+     30.0,
+     10.0
+    ],
+    "adjusted_extreme": 1050.0
+   },
+   {
+    "date": "2026-11-05",
+    "symbol": "CBLD88",
+    "field": "high",
+    "official": "1227.0",
+    "tape": "1260.0",
+    "excluded_qtys": [
+     4.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-11-05",
+    "symbol": "CBLD88",
+    "field": "low",
+    "official": "1227.0",
+    "tape": "1260.0",
+    "excluded_qtys": [
+     4.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-11-06",
+    "symbol": "KMCDB",
+    "field": "low",
+    "official": "775.0",
+    "tape": "752.0",
+    "excluded_qtys": [
+     4.0
+    ],
+    "adjusted_extreme": 775.1
+   },
+   {
+    "date": "2026-11-13",
+    "symbol": "GBILD86/87",
+    "field": "low",
+    "official": "1134.0",
+    "tape": "1125.0",
+    "excluded_qtys": [
+     4.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-11-13",
+    "symbol": "GBILD86/87",
+    "field": "high",
+    "official": "1134.0",
+    "tape": "1125.0",
+    "excluded_qtys": [
+     4.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-11-17",
+    "symbol": "ICFCD83",
+    "field": "low",
+    "official": "1032.0",
+    "tape": "1040.0",
+    "excluded_qtys": [
+     9.0
+    ],
+    "adjusted_extreme": 1042.0
+   },
+   {
+    "date": "2026-11-17",
+    "symbol": "MLBSL",
+    "field": "low",
+    "official": "1010.0",
+    "tape": "1008.0",
+    "excluded_qtys": [
+     1.0
+    ],
+    "adjusted_extreme": 1012.1
+   },
+   {
+    "date": "2026-11-18",
+    "symbol": "MATRI",
+    "field": "high",
+    "official": "705.0",
+    "tape": "700.0",
+    "excluded_qtys": [
+     28.0
+    ],
+    "adjusted_extreme": 700.0
+   },
+   {
+    "date": "2026-11-18",
+    "symbol": "GBILD84/85",
+    "field": "high",
+    "official": "1115.0",
+    "tape": "1100.0",
+    "excluded_qtys": [
+     1.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-11-18",
+    "symbol": "GBILD84/85",
+    "field": "low",
+    "official": "1115.0",
+    "tape": "1100.0",
+    "excluded_qtys": [
+     1.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-11-20",
+    "symbol": "KBLD86",
+    "field": "low",
+    "official": "1123.2",
+    "tape": "1156.7",
+    "excluded_qtys": [
+     5.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-11-20",
+    "symbol": "KBLD86",
+    "field": "high",
+    "official": "1123.2",
+    "tape": "1156.7",
+    "excluded_qtys": [
+     5.0
+    ],
+    "adjusted_extreme": null
+   },
+   {
+    "date": "2026-11-23",
+    "symbol": "NBLD87",
+    "field": "high",
+    "official": "1134.0",
+    "tape": "1120.0",
+    "excluded_qtys": [
+     5.0
+    ],
+    "adjusted_extreme": 1115.7
+   },
+   {
+    "date": "2026-11-24",
+    "symbol": "JSLBB",
+    "field": "low",
+    "official": "870.0",
+    "tape": "844.0",
+    "excluded_qtys": [
+     1.0
+    ],
+    "adjusted_extreme": 870.1
+   },
+   {
+    "date": "2026-11-24",
+    "symbol": "GBBD85",
+    "field": "low",
+    "official": "1050.2",
+    "tape": "1066.0",
+    "excluded_qtys": [
+     1.0
+    ],
+    "adjusted_extreme": 1070.0
+   },
+   {
+    "date": "2026-11-24",
+    "symbol": "KPCL",
+    "field": "low",
+    "official": "469.2",
+    "tape": "470.0",
+    "excluded_qtys": [
+     310.0,
+     1000.0
+    ],
+    "adjusted_extreme": 470.0
+   },
+   {
+    "date": "2026-11-27",
+    "symbol": "ICFCD89",
+    "field": "high",
+    "official": "1165.0",
+    "tape": "1145.0",
+    "excluded_qtys": [
+     20.0
+    ],
+    "adjusted_extreme": 1145.0
+   }
+  ],
+  "status": "PRESERVED_UNRESOLVED \u2014 candidates: auction prices absent from txn tape or chukul coverage gaps; no replacement values manufactured"
+ },
+ "sef2_price_basis": [
+  {
+   "date": "2026-08-27",
+   "symbol": "SEF2",
+   "official": 9.1,
+   "history": 9.14,
+   "tape_last": 9.14,
+   "last_txn_qty": 50,
+   "verdict": "ODD_LOT_PRICE_BASIS \u2014 official close = last regular-lot trade; tape last txn qty50@9.14"
+  }
+ ],
+ "sef2_note": "official close = last regular-lot trade; tape last txn qty50@9.14 \u2014 last-trade ordering is INFERRED chronology, not authenticated exchange timestamps",
+ "gcil_aggregate_conflict": [
+  {
+   "date": "2026-09-16",
+   "symbol": "GCIL",
+   "fields": {
+    "volume": [
+     39187,
+     39199
+    ],
+    "turnover": [
+     14834281.0,
+     14838865.0
+    ],
+    "txn_count": [
+     194,
+     195
+    ]
+   },
+   "adjudication": "official excludes exactly ONE tape transaction (\u0394 qty=12 @382 amt=4584; 3 candidate txns match \u2014 ambiguous which); OFFICIAL_EXCLUDES_ONE_TAPE_TXN, preserved"
+  }
+ ],
+ "close_price_conflicts": {
+  "count": 5,
+  "results": [
+   {
+    "date": "2026-08-27",
+    "symbol": "BUNGAL",
+    "official": 542.9,
+    "history": 540.0,
+    "tape_last": 542.9,
+    "verdict": "OFFICIAL_CONFIRMED_TAPE"
+   },
+   {
+    "date": "2026-08-27",
+    "symbol": "UMHL",
+    "official": 559.9,
+    "history": 560.0,
+    "tape_last": 559.9,
+    "verdict": "OFFICIAL_CONFIRMED_TAPE"
+   },
+   {
+    "date": "2026-11-18",
+    "symbol": "CFCL",
+    "official": 589.9,
+    "history": 636.0,
+    "tape_last": 589.9,
+    "verdict": "OFFICIAL_CONFIRMED_TAPE"
+   },
+   {
+    "date": "2026-11-18",
+    "symbol": "GBILD84/85",
+    "official": 1100.0,
+    "history": 1115.0,
+    "tape_last": 1100.0,
+    "verdict": "OFFICIAL_CONFIRMED_TAPE"
+   },
+   {
+    "date": "2026-08-27",
+    "symbol": "SEF2",
+    "official": 9.1,
+    "history": 9.14,
+    "tape_last": 9.14,
+    "last_txn_qty": 50,
+    "verdict": "ODD_LOT_PRICE_BASIS \u2014 official close = last regular-lot trade; tape last txn qty50@9.14"
+   }
+  ],
+  "chronology_caveat": "tape_last values are inferred last-transaction proxies"
+ },
+ "corrected_closing_observations": "none \u2014 no values replaced"
+}

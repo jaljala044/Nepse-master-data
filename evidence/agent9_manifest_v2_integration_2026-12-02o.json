@@ -1,0 +1,50 @@
+{
+ "admitted_records": 0,
+ "bundle": "evidence/staging_bundle_rel-2026-12-02n_2026-12-02n.json",
+ "bundle_schema": "nepse-release-manifest/2",
+ "consumer": "scanner-pro scripts/staging_release_refresh.py",
+ "kind": "agent9_manifest_v2_integration",
+ "real_bundle_dry_run": {
+  "rc": 0,
+  "stderr": "",
+  "stdout": "DRY-RUN OK: staging_bundle_rel-2026-12-02n_2026-12-02n files=21 rows=338493 blocked_datasets=['broker_aggregates'] admitted=0"
+ },
+ "rejection_cases": [
+  {
+   "case": "self_activation_allowed",
+   "first_line": "REJECT: self_activation ALLOWED \u2014 forbidden",
+   "rc": 2
+  },
+  {
+   "case": "gate_not_required",
+   "first_line": "REJECT: release gate not marked required \u2014 refusing",
+   "rc": 2
+  },
+  {
+   "case": "admitted_no_gate",
+   "first_line": "REJECT: admitted_records=5 but no --release-gate-evidence supplied",
+   "rc": 2
+  },
+  {
+   "case": "forbidden_state",
+   "first_line": "REJECT: dataset floorsheet state ADMITTED attempts promotion",
+   "rc": 2
+  },
+  {
+   "case": "missing_dataset_sha",
+   "first_line": "REJECT: missing dataset_sha256",
+   "rc": 2
+  },
+  {
+   "case": "bad_bundle_id",
+   "first_line": "REJECT: bad bundle_id: 'evil_bundle'",
+   "rc": 2
+  }
+ ],
+ "schema_version": 1,
+ "summary": {
+  "all_rejections_enforced": true,
+  "dry_run_accepted": true,
+  "note": "consumer unchanged; schema v2 fields consumed natively (dataset_sha256, files[], activation, dataset_admission_states)"
+ }
+}

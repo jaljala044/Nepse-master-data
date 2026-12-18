@@ -1,0 +1,34 @@
+{
+ "artifact": "p323_identifier_integrity",
+ "generated_at": "2026-12-03T07:13:14+00:00",
+ "methodology_version": "p323-v1",
+ "broker_code_scan": {
+  "daily_rows_scanned": 161868,
+  "non_canonical_codes": {},
+  "non_canonical_total": 0
+ },
+ "norm_code_v2_rules": {
+  "INT": "preserved",
+  "FLOAT_ZERO": "strip .0 tail",
+  "SCIENTIFIC_REJECTED": "never expanded",
+  "UNSUPPORTED_PRESERVED": "kept raw, stays ineligible"
+ },
+ "collision_policy": "distinct raw forms collapsing to one code are flagged; float-zero variants of the same integer are accepted as same-entity serialization",
+ "duplicate_controls": {
+  "identical_groups": 2421,
+  "conflicting_groups_quarantined": 5624,
+  "identical_groups_with_field_diffs": 0,
+  "oversized_groups_not_quarantined": 0,
+  "keep_first_rule": "first row of IDENTICAL group kept, rest excluded with reason; CONFLICTING groups lose ALL rows"
+ },
+ "rounding_controls": {
+  "rounding_pending_rows": 520,
+  "rows_outside_research_tier": 0,
+  "verified_aggregates_excluded": true
+ },
+ "unsupported_dealer_ids_observed": {
+  "D01": 36031
+ },
+ "unsupported_dealer_id_count": 1,
+ "admitted_records": 0
+}

@@ -1,0 +1,28 @@
+{
+ "artifact": "p_agent4_independent_review_package_2026-12-02",
+ "task": "T11",
+ "generated": "2026-12-02",
+ "for": "ChatGPT Work independent review",
+ "contents": {
+  "normalized_events": "evidence/p_agent4_ca_events_normalized_2026-12-02.jsonl (794 records, DECLARED_UNATTESTED)",
+  "reconciliation": "evidence/p_agent4_ca_reconciliation_2026-12-02.json (21 multi-record groups: 6 repeated, 15 revised/conflicting)",
+  "consolidated": "evidence/p_agent4_ca_consolidated_events_2026-12-02.json",
+  "raw_payloads": "evidence/captures/p_agent4_nepse_app_ca_2026-12-02/ (sha256 per file in fetch_ledger.jsonl)",
+  "pdf_audit": "evidence/p_agent4_ca_pdf_extraction.jsonl (2780 dispositions)",
+  "price_basis": "evidence/p_agent4_price_basis_decisions_2026-12-02.json (291 decisions, binds agent6 sha256 d82c4621)",
+  "adjustment": "tools/p_agent4_backward_adjustment.py + evidence/p_agent4_adjustment_consumer_test_2026-12-02.json",
+  "nmb": "evidence/p_agent4_t07_nmb_discrepancy_decision_2026-12-02.json (scope-exclusion INFERRED)",
+  "predecessors": "evidence/p_agent4_predecessor_ca_dispositions_2026-12-02.json (21 HOLD)",
+  "disputed": [
+   "15 REVISED_OR_CONFLICTING_PROPOSAL symbol+FY groups",
+   "222 CA_FY_WINDOW_OVERLAP restrictions",
+   "2 NMB OHLC-scope anomalies",
+   "978 no_text_layer PDFs"
+  ],
+  "effective_dates": "453 AGM bookCloseDates + agmDates for 77 cohort; none verified as ex-dates",
+  "adjustment_calculations": "3 curated verified events only; all others HOLD",
+  "outstanding_restrictions": "units unnormalized (percent-candidate), ex-dates unverified for pending-291 symbols, Devanagari corpus unextracted"
+ },
+ "no_self_approval": true,
+ "admitted_records": 0
+}
