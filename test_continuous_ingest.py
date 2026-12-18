@@ -178,7 +178,8 @@ class TestTapeAggregation(unittest.TestCase):
             [1, 100, 1, 2, 10, 50.0, 500.0, "10:00:00"],  # dup contract
             [2, 100, 3, 4, 5, 50.0, 250.0, "10:01:00"]])
         recs, st = ci.aggregate_floorsheet_tape(p, "2026-12-01")
-        self.assertEqual(st["dup_contracts"], 1)
+        self.assertEqual(st["IDENTICAL_DUPLICATE"], 1)
+        self.assertTrue(st["disposition_reconciled"])
         r = recs[0]
         self.assertEqual(r["volume"], "15")   # 10+5, not 25
         self.assertEqual(r["turnover"], "750")
@@ -189,8 +190,7 @@ class TestTapeAggregation(unittest.TestCase):
             [1, 100, 1, 2, 10.5, 50.0, 525.0, "10:00:00"],
             [2, 100, 3, 4, 5, 50.0, 250.0, "10:01:00"]])
         recs, st = ci.aggregate_floorsheet_tape(p, "2026-12-01")
-        self.assertEqual(st["nonintegral_qty"], 1)
-        self.assertEqual(st["invalid_txns"], 1)
+        self.assertEqual(st["INVALID_TXN_FIELD"], 1)
         # invalid txn contributes NOTHING: only txn 2 aggregates
         self.assertEqual(recs[0]["volume"], "5")
         self.assertEqual(recs[0]["turnover"], "250")
@@ -200,7 +200,7 @@ class TestTapeAggregation(unittest.TestCase):
         p = self._payload([
             [1, 100, 1, 2, 10, 50.0, 999.0, "10:00:00"]])
         recs, st = ci.aggregate_floorsheet_tape(p, "2026-12-01")
-        self.assertEqual(st["arith_mismatch"], 1)
+        self.assertEqual(st["INVALID_TXN_ARITHMETIC"], 1)
 
 
 class TestNumericStrictness(unittest.TestCase):
@@ -425,15 +425,14 @@ class TestTxnPolicy(unittest.TestCase):
         recs, st = ci.aggregate_floorsheet_tape(
             self._p([[1, 100, 1, 2, 10, 100.0, 1000.0, "10:00:00"]]),
             "d")
-        self.assertEqual(st["invalid_txns"], 0)
+        self.assertEqual(st["ACCEPTED"], 1)
         self.assertEqual(recs[0]["volume"], "10")
 
     def test_invalid_amount_excluded_everywhere(self):
         recs, st = ci.aggregate_floorsheet_tape(
             self._p([[1, 100, 1, 2, 10, 100.0, 900.0, "10:00:00"]]),
             "d")
-        self.assertEqual(st["invalid_txns"], 1)
-        self.assertEqual(st["arith_mismatch"], 1)
+        self.assertEqual(st["INVALID_TXN_ARITHMETIC"], 1)
         self.assertEqual(recs, [])  # contributes to NOTHING
 
     def test_conflicting_duplicate_quarantined(self):
@@ -443,7 +442,7 @@ class TestTxnPolicy(unittest.TestCase):
                      [1, 100, 1, 2, 10, 101.0, 1010.0, "10:00:01"]]),
             "d")
         self.assertEqual(st["conflict_contracts"], 1)
-        self.assertEqual(st["conflict_txns"], 2)
+        self.assertEqual(st["CONFLICTING_DUPLICATE"], 2)
         self.assertEqual(recs, [])
 
     def test_missing_contract_id_restricted(self):
@@ -451,7 +450,7 @@ class TestTxnPolicy(unittest.TestCase):
         p = {"columns": ["stockId", "qty", "rate", "amount"],
              "transactions": [[100, 10, 100.0, 1000.0]]}
         recs, st = ci.aggregate_floorsheet_tape(p, "d")
-        self.assertEqual(st["restricted_no_contract_id"], 1)
+        self.assertEqual(st["RESTRICTED_NO_CONTRACT_ID"], 1)
         self.assertEqual(recs, [])
 
 
@@ -468,3 +467,63 @@ class TestDateValidation(unittest.TestCase):
         # NOT_IN_CALENDAR must not produce NON_TRADING state
         cal_status = "NOT_IN_CALENDAR"
         self.assertFalse(cal_status.startswith("verified_closed"))
+
+
+class TestP322Dispositions(unittest.TestCase):
+    """T01 acceptance A-H."""
+
+    def _p(self, txns, cols=None):
+        return {"columns": cols or ["contractId", "stockId", "buyer",
+                                    "seller", "qty", "rate", "amount",
+                                    "time"],
+                "transactions": txns}
+
+    def test_rounding_deviation_restricted(self):
+        # amount 1000.01 vs 10*100=1000 -> restricted, not accepted
+        recs, st = ci.aggregate_floorsheet_tape(
+            self._p([[1, 100, 1, 2, 10, 100.0, 1000.01, "10:00:00"]]),
+            "d")
+        self.assertEqual(st["RESTRICTED_ROUNDING_REVIEW"], 1)
+        self.assertEqual(recs, [])
+
+    def test_buyer_difference_is_conflict(self):
+        recs, st = ci.aggregate_floorsheet_tape(
+            self._p([[1, 100, 1, 2, 10, 100.0, 1000.0, "10:00:00"],
+                     [1, 100, 9, 2, 10, 100.0, 1000.0, "10:00:00"]]),
+            "d")
+        self.assertEqual(st["conflict_contracts"], 1)
+        self.assertEqual(recs, [])
+
+    def test_zero_qty_excluded(self):
+        recs, st = ci.aggregate_floorsheet_tape(
+            self._p([[1, 100, 1, 2, 0, 100.0, 0.0, "10:00:00"]]),
+            "d")
+        self.assertEqual(st["EXCLUDED_ZERO_QTY"], 1)
+        self.assertEqual(recs, [])
+
+    def test_malformed_row_disposition_and_reconcile(self):
+        recs, st = ci.aggregate_floorsheet_tape(
+            self._p([[1, 100, 1, 2, 10, 100.0],   # short row
+                     [2, 100, 1, 2, 10, 100.0, 1000.0, "10:00:00"]]),
+            "d")
+        self.assertTrue(st["disposition_reconciled"])
+        self.assertEqual(st["input_transactions"], 2)
+        self.assertEqual(st["ACCEPTED"], 1)
+
+    def test_incremental_dry_run_no_writes(self):
+        tmp = tempfile.TemporaryDirectory()
+        old = (ci.STG, ci.RAW, ci.CAND)
+        ci.STG = Path(tmp.name); ci.RAW = ci.STG / "raw"
+        ci.CAND = ci.STG / "candidates"
+        try:
+            before = set(ci.STG.rglob("*")) if ci.STG.exists() else set()
+            ci.run_incremental(target="2026-12-01", cal=CAL,
+                               dry_run=True, max_days=2)
+            after = set(ci.STG.rglob("*")) if ci.STG.exists() else set()
+            self.assertEqual(before, after)
+        finally:
+            ci.STG, ci.RAW, ci.CAND = old
+            tmp.cleanup()
+
+    def test_empty_calendar_stale(self):
+        self.assertTrue(ci._calendar_staleness({})["stale"])
