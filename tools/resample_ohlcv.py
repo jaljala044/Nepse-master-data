@@ -13,9 +13,13 @@ are correct. Rows failing OHLC geometry are counted and skipped.
 import argparse
 import csv
 import json
+import sys
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from history_boundary import record_in_window, EXCLUDED_LABEL
 
 ROOT = Path(__file__).resolve().parent.parent
 IN_GLOBS = [("verified/ohlcv/daily", "verified/ohlcv/weekly",
@@ -50,12 +54,15 @@ def run(root):
             continue
         wk_acc = {}
         mo_acc = {}
-        skipped = rows = 0
+        skipped = rows = excluded = 0
         for p in sorted(src.glob("*.csv")):
             with p.open(newline="", encoding="utf-8-sig") as f:
                 for r in csv.DictReader(f):
                     rows += 1
                     d = r["trade_date"]
+                    if record_in_window(d):
+                        excluded += 1
+                        continue
                     key = (r["security_id"], r["symbol"], r["price_basis"],
                            r["candidate_set"])
                     v = valid(r["open"], r["high"], r["low"], r["close"])
@@ -82,6 +89,8 @@ def run(root):
         counts_m = _write(root / mo_dir / mo_name, mo_acc)
         totals[src_dir] = {"rows_in": rows,
                            "invalid_ohlc_skipped": skipped,
+                           "excluded_pre_2015": excluded,
+                           "excluded_label": EXCLUDED_LABEL,
                            "weekly_rows": counts_w, "monthly_rows": counts_m}
     (root / "reports/resample_summary.json").write_text(
         json.dumps({"kind": "ohlcv_resample", "totals": totals,

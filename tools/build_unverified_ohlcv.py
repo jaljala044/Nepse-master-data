@@ -19,8 +19,12 @@ must be unique.
 """
 import csv
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from history_boundary import record_in_window, EXCLUDED_LABEL
 
 ROOT = Path(__file__).resolve().parent.parent
 AAB = ROOT / "data/staging/aabishkar2"
@@ -56,7 +60,7 @@ def emit(rows_by_year):
 
 def main():
     rows_by_year = defaultdict(list)
-    n_aab = n_men = 0
+    n_aab = n_men = n_excluded = 0
     seen = set()  # (symbol, trade_date) cross-source dedup; menace first
 
     for p in sorted(MEN.glob("*.csv")):
@@ -68,6 +72,9 @@ def main():
                 o, h, l, c = (_f(r.get("open")), _f(r.get("high")),
                               _f(r.get("low")), _f(r.get("close")))
                 if not d or not sym or None in (o, h, l, c):
+                    continue
+                if record_in_window(d):
+                    n_excluded += 1
                     continue
                 k = (sym, d)
                 if k in seen:
@@ -90,6 +97,9 @@ def main():
                               _f(r.get("low")), _f(r.get("close")))
                 if not d or None in (o, h, l, c):
                     continue
+                if record_in_window(d):
+                    n_excluded += 1
+                    continue
                 k = (sym, d)
                 if k in seen:
                     continue
@@ -107,6 +117,8 @@ def main():
         "generated_at": "2026-11-29",
         "aabishkar2_rows": n_aab,
         "menace_rows": n_men,
+        "excluded_pre_2015": n_excluded,
+        "excluded_label": EXCLUDED_LABEL,
         "total_rows": n_aab + n_men,
         "year_partitions": counts,
         "output_dir": str(OUT_DIR),
