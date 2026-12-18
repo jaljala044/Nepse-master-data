@@ -71,6 +71,12 @@ WORD_BS = re.compile(
     r"(?<![\d०-९])([१२३४५६७८९०]{4})\s*(?:साल|सन्)?\s+"
     r"([^\d०-९,।\n]{2,25}?)\s+([१२३४५६७८९०]{1,2})\s*गते")
 
+# fused OCR form: year+month run together then separator+day,
+# e.g. "२०७८१२।२०" = 2078/12/20 (separator lost between Y and M)
+FUSED_BS = re.compile(
+    r"(?<![\d०-९])([१२३४५६७८९०]{4})([१२३४५६७८९०]{2})"
+    r"\s*[।\./\-]\s*([१२३४५६७८९०]{2})(?![\d०-९])")
+
 
 def month_name_to_num(token: str):
     t = token.strip()
@@ -154,6 +160,15 @@ def extract_doc_dates(pages: dict[int, str]):
                 d = base.deva_to_arabic(m.group(3))
                 if mo:
                     hits.append((m.start(), y, f"{mo:02d}", d))
+            for m in FUSED_BS.finditer(line):
+                y = int(base.deva_to_arabic(m.group(1)))
+                # fused form is OCR-degraded; only trust it for
+                # plausible BS years (AD-shaped 20xx would mislead)
+                if not (2050 <= y <= 2100):
+                    continue
+                hits.append((m.start(), str(y),
+                             base.deva_to_arabic(m.group(2)),
+                             base.deva_to_arabic(m.group(3))))
             hits.sort()
             seen_bs = set()
             for _, ys, mos, ds in hits:

@@ -79,8 +79,8 @@ class RecoveryArtifact(unittest.TestCase):
 
     def test_dates_filled(self):
         mr = self.d["merger_recovery"]
-        self.assertEqual(mr["upstream_missing_date_now_filled"], 27)
-        self.assertEqual(mr["docs_with_extracted_dates"], 36)
+        self.assertEqual(mr["upstream_missing_date_now_filled"], 28)
+        self.assertEqual(mr["docs_with_extracted_dates"], 37)
 
     def test_no_inferred_clearance(self):
         self.assertEqual(self.d["admitted_records"], 0)

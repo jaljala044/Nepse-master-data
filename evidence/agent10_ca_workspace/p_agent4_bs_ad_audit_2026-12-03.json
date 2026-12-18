@@ -7,7 +7,8 @@
  "distinct_bs_dates": 267,
  "flag_counts": {
   "OUT_OF_EXPECTED_RANGE": 1,
-  "AMBIGUOUS_BS_VS_AD": 81,
+  "AMBIGUOUS_BS_VS_AD": 75,
+  "AD_CONFIRMED_NOT_BS": 6,
   "INVALID_BS_DATE": 13
  },
  "conversions": [
@@ -54,7 +55,7 @@
     "p_agent4_merger_structured_evidence_2026-12-03.json"
    ],
    "explicit_bs_field": false,
-   "flag": "AMBIGUOUS_BS_VS_AD"
+   "flag": "AD_CONFIRMED_NOT_BS"
   },
   {
    "bs": "2022-03-15",
@@ -73,7 +74,7 @@
     "p_agent4_suspension_resumption_ledger_2026-12-03.json"
    ],
    "explicit_bs_field": false,
-   "flag": "AMBIGUOUS_BS_VS_AD"
+   "flag": "AD_CONFIRMED_NOT_BS"
   },
   {
    "bs": "2022-04-03",
@@ -82,7 +83,7 @@
     "p_agent4_merger_structured_evidence_2026-12-03.json"
    ],
    "explicit_bs_field": false,
-   "flag": "AMBIGUOUS_BS_VS_AD"
+   "flag": "AD_CONFIRMED_NOT_BS"
   },
   {
    "bs": "2022-12-27",
@@ -109,7 +110,7 @@
     "p_agent4_merger_structured_evidence_2026-12-03.json"
    ],
    "explicit_bs_field": false,
-   "flag": "AMBIGUOUS_BS_VS_AD"
+   "flag": "AD_CONFIRMED_NOT_BS"
   },
   {
    "bs": "2023-01-06",
@@ -154,7 +155,7 @@
     "p_agent4_merger_structured_evidence_2026-12-03.json"
    ],
    "explicit_bs_field": false,
-   "flag": "AMBIGUOUS_BS_VS_AD"
+   "flag": "AD_CONFIRMED_NOT_BS"
   },
   {
    "bs": "2023-02-01",
@@ -208,7 +209,7 @@
     "p_agent4_merger_structured_evidence_2026-12-03.json"
    ],
    "explicit_bs_field": false,
-   "flag": "AMBIGUOUS_BS_VS_AD"
+   "flag": "AD_CONFIRMED_NOT_BS"
   },
   {
    "bs": "2023-05-23",
@@ -2556,7 +2557,7 @@
     "p_agent4_merger_structured_evidence_2026-12-03.json"
    ],
    "explicit_bs_field": false,
-   "flag": "AMBIGUOUS_BS_VS_AD"
+   "flag": "AD_CONFIRMED_NOT_BS"
   },
   {
    "bs": "2022-03-15",
@@ -2575,7 +2576,7 @@
     "p_agent4_suspension_resumption_ledger_2026-12-03.json"
    ],
    "explicit_bs_field": false,
-   "flag": "AMBIGUOUS_BS_VS_AD"
+   "flag": "AD_CONFIRMED_NOT_BS"
   },
   {
    "bs": "2022-04-03",
@@ -2584,7 +2585,7 @@
     "p_agent4_merger_structured_evidence_2026-12-03.json"
    ],
    "explicit_bs_field": false,
-   "flag": "AMBIGUOUS_BS_VS_AD"
+   "flag": "AD_CONFIRMED_NOT_BS"
   },
   {
    "bs": "2022-12-27",
@@ -2611,7 +2612,7 @@
     "p_agent4_merger_structured_evidence_2026-12-03.json"
    ],
    "explicit_bs_field": false,
-   "flag": "AMBIGUOUS_BS_VS_AD"
+   "flag": "AD_CONFIRMED_NOT_BS"
   },
   {
    "bs": "2023-01-06",
@@ -2656,7 +2657,7 @@
     "p_agent4_merger_structured_evidence_2026-12-03.json"
    ],
    "explicit_bs_field": false,
-   "flag": "AMBIGUOUS_BS_VS_AD"
+   "flag": "AD_CONFIRMED_NOT_BS"
   },
   {
    "bs": "2023-02-01",
@@ -2710,7 +2711,7 @@
     "p_agent4_merger_structured_evidence_2026-12-03.json"
    ],
    "explicit_bs_field": false,
-   "flag": "AMBIGUOUS_BS_VS_AD"
+   "flag": "AD_CONFIRMED_NOT_BS"
   },
   {
    "bs": "2023-05-23",
