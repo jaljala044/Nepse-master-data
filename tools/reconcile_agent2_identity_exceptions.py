@@ -18,7 +18,7 @@ INPUTS = {
     "calendar": (BASE/"calendar_review_exception_register.csv", "530b3a0415eb2262a46ba8af548c4a4956079fbe2780cfe732b033adb1c029b2"),
     "archive": (BASE/"original_recovery_artifact_16026473973.zip", "2dace52126729886ef6640d833c71a2c6c41ae1fc4a80bd546f664c4cd257a9f"),
 }
-SWEEP = Path("evidence/p131_lifecycle_first_trade_sweep_2026-11-30/symbol_level_first_trade_sweep.csv")
+SWEEP = Path("evidence/p131_lifecycle_first_trade_sweep_2026-11-30/pinned_agent2_75da8a320c078b4b948a37232dec57aa34a161d4.csv")
 SWEEP_BLOB = "75da8a320c078b4b948a37232dec57aa34a161d4"
 
 def sha(raw):
