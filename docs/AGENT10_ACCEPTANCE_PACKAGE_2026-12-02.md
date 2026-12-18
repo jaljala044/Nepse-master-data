@@ -1,5 +1,30 @@
 # Agent 10 — acceptance package (N01–N26, round 3 final)
 
+## Round 4 + targeted-acceptance addendum (2026-12-03)
+
+Branch `agent10/final-authenticated-correction-integration`, draft PR #67.
+Details: `AGENT10_A95_TRANSFER_2026-12-03.md`,
+`AGENT10_AGENT11_SUBMISSION_2026-12-03.md`,
+`evidence/agent10_invalid_geometry_dispositions_2026-12-03.{csv,json}`.
+
+- **T01:** vendored Agent 8 authenticated verifier @ `7291ce1`;
+  12/12 mandatory gate cases pass (`test_agent10_authenticated_gate.py`);
+  real-repo `canonical_release build` fails closed — legacy 213,051 keys
+  cannot influence corrections.
+- **Ledger v5** (`agent10_ledger_v5_provenance.py`): per-field value
+  re-verification with unadjusted-series identity; PRIMARY 1,430 /
+  REBIND 58 / VALUE_UNVERIFIED 1 (SKBBL pre-2015). Consumer v3 → v5:
+  dispositions unchanged (1,397 / 21 / 65 / 6).
+- **66 missing originals:** Agent 1's 15,424 observations are all 2026
+  sessions — zero overlap with 2014–2020 unresolved dates; permanent
+  restriction documented (`AGENT10_ROUND3_DISPOSITIONS_2026-12-02.md`).
+- **21 invalid geometry:** all `ORIGINAL_CANDLE_INVALID`; no invented values.
+- **Synthetic v5 integration:** `agent10_synthetic_v5_integration.py` —
+  synthetic repo + keyring through vendored release_gate/operator_sign/
+  canonical_release; all checks PASS (see evidence JSON).
+- Upstream defects reported: `operator_sign keygen` `--scope` crash;
+  sign-gate refuses past `--expires-at`.
+
 ## Round 3 addendum
 
 Branch head: `2dc8bd34` (+ docs commit). Base merged through
@@ -286,3 +311,110 @@ python3 tools/release_gate.py request --root . --stamp 2026-11-29 \
 4. Official OHLC backfill beyond ~12-month endpoint cap.
 5. Human merge decisions on PRs #469, #476, #549, #554 and master-data
    PRs #45/#48/#50/#54/#55.
+
+---
+
+## ROUND 4 ADDENDUM — 2026-12-03 (branch agent10/final-authenticated-correction-integration)
+
+### T01 — authenticated admission verifier (Agent 8 PR #62 successor
+`7291ce41` on `agent8/first-authenticated-release-readiness`, A77–A87)
+
+Vendored byte-identical verifier snapshot: `tests/vendor_agent8_ce766ce1/tools/`
+(release_gate, operator_sign, p150/p154/p156/p166) — refreshed to
+`7291ce41` (hardened signing: mandatory future `--expires-at`,
+keyring-bound key ids, APPROVE/REJECT/DEFER decision records).
+Upstream defect persists: `keygen` crashes when `--scope` omitted
+(`None.split`) — worked around in tests, reported for Agent 8.
+
+`test_agent10_authenticated_gate.py` — **12/12 PASS**, all mandatory cases
+executed against the real verifier with synthetic keys only:
+
+| Case | Result |
+|---|---|
+| missing approval | `approval_unreadable`, admitted=0 |
+| pending/plaintext APPROVED | `unsigned_approval_not_accepted` |
+| forged signature | `invalid_signature` |
+| expired (hand-signed past `expires_at`; A77+ CLI refuses at sign time) | `approval_expired` |
+| revoked (payload sha in revocations file) | `approval_revoked` |
+| out-of-scope signer key | `sign-gate` refuses before writing |
+| missing keyring | `operator_keyring_absent` |
+| valid sig on unrelated record slot | `record_sha256_mismatch`, only true record released |
+| wrong evidence hash in record approval | `evidence_sha256_mismatch_stale_approval` |
+| valid synthetic gate approval | admitted=3, RELEASED |
+| valid synthetic per-record approvals | admitted=3, all RELEASED |
+
+**Legacy-keys proof:** `canonical_release.py build` against the real repo
+(@ `7291ce41`) rejects the legacy 213,051-key admission chain:
+`approval_attestation_unsupported, decision_not_approved,
+approval_request_mismatch, decided_at_invalid, missing_reviewer` →
+`ok:false`. Unauthorized legacy keys cannot influence canonical
+corrections. Rehearsal (synthetic end-to-end) all steps PASS —
+`evidence/agent10_canonical_rehearsal_7291ce41_2026-12-03.json`
+(earlier `..._ce766ce1_...` rehearsal also PASS).
+
+### T02 — missing original values (66)
+
+Agent 1's recovery (`agent1/p333-p337-final-data-reconciliation` @ d5328ac9):
+15,424 official observations across 44 sessions — **all in 2026** (official
+API ~12-month retention). The 66 missing originals are 2014–2020 →
+**zero overlap** (`evidence/agent10_missing_original_value_disposition_2026-12-03.{json,csv}`).
+Root cause is structural, not missing bytes: the bound original feed
+(`ohlcv_exception_recovery_ledger`) schema carries OHLC only — no
+volume/turnover columns exist to recover. Permanent evidence restriction
+recorded per record.
+
+### T03 — 21 invalid-geometry corrections
+
+`tools/agent10_geometry_dispositions.py` →
+`evidence/agent10_invalid_geometry_dispositions_2026-12-03.{csv,json}`.
+All 21 rejects share cause `ORIGINAL_CANDLE_INVALID`: the bound
+exception-ledger original candle itself violates geometry (e.g. AHPC
+2015-12-06 open=280 > high=279; MERO 2017-04-27 low=1230 > open=1206).
+Proposed values are not the cause; no high/low invented; candles left
+unchanged. Per-record audit fields: security id, date, original OHLC,
+proposed value, reconstructed OHLC, lineage, raw hashes, price basis,
+CA restrictions, violation, disposition.
+
+### T04 — ledger v4 + integrity audit
+
+`tools/agent10_integrity_audit.py` →
+`evidence/agent10_integrity_audit_v4_2026-12-03.json`. Found and fixed a
+real binding defect: **36 rows** bound the ADJUSTED merolagani series
+(`*_adj1.json`) while proposed values match only the UNADJUSTED series
+(`*_adj0.json`) — hash agreement had masked it. `tools/agent10_ledger_v4_rebind.py`
+rebound those rows (v3 preserved; counts unchanged: 1,418 REVIEW_READY /
+65 INCOMPLETE / 6 REFERENCE_ONLY).
+
+Post-repair audit of all 1,489 rows:
+- original bindings: 1,488 verified raw, 0 hash/value mismatches, 1 unresolved
+- replacement: 1,489 VERIFIED_BYTES, **0 value mismatches**
+- value extraction: 1,430 primary VALUE_MATCH / 58 supporting-source /
+  1 not-extractable (field absent from bound artifact type)
+- dispositions reconcile exactly: staged 1,397 / geometry 21 /
+  incomplete 65 / pre-2015 6
+- nsfilter2 integrity re-verified: manifest feeds + all candidate/source
+  file sha256 (`agent10_nsfilter2_integrity_2026-12-03.json`)
+
+### T05 — downstream consumer execution
+
+- `canonical_release.py rehearsal` @ ce766ce1: build/verify/contract/
+  scope/pre2011/activate/rollback/tamper-detect/build-blocked-no-approval
+  all PASS (synthetic, temp dir).
+- Correction consumer v3 on ledger v4: identical gate dispositions
+  (1,397 staged pending approval; zero admitted).
+- Broader scanner consumers (broker intelligence, sector calc, backtest,
+  app readback) require admitted canonical data — BLOCKED_EXTERNAL on
+  human release-gate approval; staged research records intentionally
+  cannot flow downstream.
+
+### Tests (round 4)
+
+`python3 -m unittest test_agent10_correction_gates test_agent10_authenticated_gate`
+→ **25/25 PASS**. Full suite result recorded at commit time.
+
+### Statuses
+
+T01 INTEGRATION_PASS (synthetic) · T02 VERIFIED_COMPLETE (evidence-bound
+disposition) · T03 READY_FOR_INDEPENDENT_REVIEW · T04
+READY_FOR_INDEPENDENT_REVIEW · T05 PARTIAL (rehearsal + gate consumers
+executed; production-path consumers blocked on approval).

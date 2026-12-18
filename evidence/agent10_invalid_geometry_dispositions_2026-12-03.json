@@ -1,0 +1,787 @@
+{
+ "artifact": "agent10_invalid_geometry_dispositions_2026-12-03",
+ "ledger": "evidence/agent10_correction_request_ledger_v4_2026-12-03.csv",
+ "consumer": "tools/agent10_downstream_consumer_v3.py",
+ "geometry_rejects": 21,
+ "disposition_counts": {
+  "STAGED_PENDING_APPROVAL": 1397,
+  "REJECT_INVALID_GEOMETRY": 21,
+  "INCOMPLETE_EVIDENCE": 65,
+  "REFERENCE_ONLY": 6
+ },
+ "cause_counts": {
+  "ORIGINAL_CANDLE_INVALID": 21
+ },
+ "records": [
+  {
+   "security_id": "360",
+   "symbol": "AHPC",
+   "trade_date": "2015-12-06",
+   "affected_field": "close",
+   "original_ohlc": {
+    "open": "280.0",
+    "high": "279.0",
+    "low": "270.0",
+    "close": "270.0"
+   },
+   "original_candle_feed": "exception_ledger",
+   "original_candle_violations": [
+    "high_below_open_or_close"
+   ],
+   "proposed_value": "270",
+   "reconstructed_ohlc": {
+    "open": "280.0",
+    "high": "279",
+    "low": "270",
+    "close": "270"
+   },
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "replacement_source_hash": "a6a4f207f4ab282155d9b69cf5f88319a3753022b2f33d83d49440ca6ac0d168",
+   "original_source_hash": "d65d53b57e711edef70f0e1d3592e853ba647b4b08afaeb95b4ef2856d766c58",
+   "price_basis": "unadjusted",
+   "corporate_action_restrictions": "none_known",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "confidence": "VERIFIED_FIELD_LEVEL",
+   "population": "fail72_verified_fields",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "note": "no high/low invented; candle left unchanged"
+  },
+  {
+   "security_id": "360",
+   "symbol": "AHPC",
+   "trade_date": "2015-12-06",
+   "affected_field": "high",
+   "original_ohlc": {
+    "open": "280.0",
+    "high": "279.0",
+    "low": "270.0",
+    "close": "270.0"
+   },
+   "original_candle_feed": "exception_ledger",
+   "original_candle_violations": [
+    "high_below_open_or_close"
+   ],
+   "proposed_value": "279",
+   "reconstructed_ohlc": {
+    "open": "280.0",
+    "high": "279",
+    "low": "270",
+    "close": "270"
+   },
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "replacement_source_hash": "a6a4f207f4ab282155d9b69cf5f88319a3753022b2f33d83d49440ca6ac0d168",
+   "original_source_hash": "d65d53b57e711edef70f0e1d3592e853ba647b4b08afaeb95b4ef2856d766c58",
+   "price_basis": "unadjusted",
+   "corporate_action_restrictions": "none_known",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "confidence": "VERIFIED_FIELD_LEVEL",
+   "population": "fail72_verified_fields",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "note": "no high/low invented; candle left unchanged"
+  },
+  {
+   "security_id": "360",
+   "symbol": "AHPC",
+   "trade_date": "2015-12-06",
+   "affected_field": "low",
+   "original_ohlc": {
+    "open": "280.0",
+    "high": "279.0",
+    "low": "270.0",
+    "close": "270.0"
+   },
+   "original_candle_feed": "exception_ledger",
+   "original_candle_violations": [
+    "high_below_open_or_close"
+   ],
+   "proposed_value": "270",
+   "reconstructed_ohlc": {
+    "open": "280.0",
+    "high": "279",
+    "low": "270",
+    "close": "270"
+   },
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "replacement_source_hash": "a6a4f207f4ab282155d9b69cf5f88319a3753022b2f33d83d49440ca6ac0d168",
+   "original_source_hash": "d65d53b57e711edef70f0e1d3592e853ba647b4b08afaeb95b4ef2856d766c58",
+   "price_basis": "unadjusted",
+   "corporate_action_restrictions": "none_known",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "confidence": "VERIFIED_FIELD_LEVEL",
+   "population": "fail72_verified_fields",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "note": "no high/low invented; candle left unchanged"
+  },
+  {
+   "security_id": "360",
+   "symbol": "AHPC",
+   "trade_date": "2019-09-19",
+   "affected_field": "open",
+   "original_ohlc": {
+    "open": "102.0",
+    "high": "99.0",
+    "low": "100.0",
+    "close": "99.0"
+   },
+   "original_candle_feed": "exception_ledger",
+   "original_candle_violations": [
+    "high_below_low",
+    "high_below_open_or_close",
+    "low_above_open_or_close"
+   ],
+   "proposed_value": "102",
+   "reconstructed_ohlc": {
+    "open": "102",
+    "high": "99.0",
+    "low": "100.0",
+    "close": "99.0"
+   },
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "replacement_source_hash": "510b6b03de63e225bf66852e214344cb2bf787c3df9769e93d4de1a352285443",
+   "original_source_hash": "d65d53b57e711edef70f0e1d3592e853ba647b4b08afaeb95b4ef2856d766c58",
+   "price_basis": "unadjusted",
+   "corporate_action_restrictions": "none_known",
+   "geometry_violation": [
+    "high_below_low",
+    "high_below_open_or_close",
+    "low_above_open_or_close"
+   ],
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "confidence": "VERIFIED_FIELD_LEVEL",
+   "population": "fail72_verified_fields",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "note": "no high/low invented; candle left unchanged"
+  },
+  {
+   "security_id": "360",
+   "symbol": "AHPC",
+   "trade_date": "2020-01-16",
+   "affected_field": "open",
+   "original_ohlc": {
+    "open": "97.0",
+    "high": "99.0",
+    "low": "100.0",
+    "close": "100.0"
+   },
+   "original_candle_feed": "exception_ledger",
+   "original_candle_violations": [
+    "high_below_low",
+    "high_below_open_or_close",
+    "low_above_open_or_close"
+   ],
+   "proposed_value": "97",
+   "reconstructed_ohlc": {
+    "open": "97",
+    "high": "99.0",
+    "low": "100.0",
+    "close": "100.0"
+   },
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "replacement_source_hash": "510b6b03de63e225bf66852e214344cb2bf787c3df9769e93d4de1a352285443",
+   "original_source_hash": "d65d53b57e711edef70f0e1d3592e853ba647b4b08afaeb95b4ef2856d766c58",
+   "price_basis": "unadjusted",
+   "corporate_action_restrictions": "none_known",
+   "geometry_violation": [
+    "high_below_low",
+    "high_below_open_or_close",
+    "low_above_open_or_close"
+   ],
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "confidence": "VERIFIED_FIELD_LEVEL",
+   "population": "fail72_verified_fields",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "note": "no high/low invented; candle left unchanged"
+  },
+  {
+   "security_id": "1741",
+   "symbol": "MERO",
+   "trade_date": "2017-04-27",
+   "affected_field": "close",
+   "original_ohlc": {
+    "open": "1206.0",
+    "high": "1326.0",
+    "low": "1230.0",
+    "close": "1326.0"
+   },
+   "original_candle_feed": "exception_ledger",
+   "original_candle_violations": [
+    "low_above_open_or_close"
+   ],
+   "proposed_value": "1352",
+   "reconstructed_ohlc": {
+    "open": "1230",
+    "high": "1326",
+    "low": "1230",
+    "close": "1352"
+   },
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "replacement_source_hash": "b523bdd1206607dc067424c72a1c916299e762e8fa062b42dd8fd65047f848e1",
+   "original_source_hash": "d65d53b57e711edef70f0e1d3592e853ba647b4b08afaeb95b4ef2856d766c58",
+   "price_basis": "unadjusted",
+   "corporate_action_restrictions": "none_known",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "confidence": "VERIFIED_FIELD_LEVEL",
+   "population": "fail72_verified_fields",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "note": "no high/low invented; candle left unchanged"
+  },
+  {
+   "security_id": "1741",
+   "symbol": "MERO",
+   "trade_date": "2017-04-27",
+   "affected_field": "high",
+   "original_ohlc": {
+    "open": "1206.0",
+    "high": "1326.0",
+    "low": "1230.0",
+    "close": "1326.0"
+   },
+   "original_candle_feed": "exception_ledger",
+   "original_candle_violations": [
+    "low_above_open_or_close"
+   ],
+   "proposed_value": "1326",
+   "reconstructed_ohlc": {
+    "open": "1230",
+    "high": "1326",
+    "low": "1230",
+    "close": "1352"
+   },
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "replacement_source_hash": "b523bdd1206607dc067424c72a1c916299e762e8fa062b42dd8fd65047f848e1",
+   "original_source_hash": "d65d53b57e711edef70f0e1d3592e853ba647b4b08afaeb95b4ef2856d766c58",
+   "price_basis": "unadjusted",
+   "corporate_action_restrictions": "none_known",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "confidence": "VERIFIED_FIELD_LEVEL",
+   "population": "fail72_verified_fields",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "note": "no high/low invented; candle left unchanged"
+  },
+  {
+   "security_id": "1741",
+   "symbol": "MERO",
+   "trade_date": "2017-04-27",
+   "affected_field": "low",
+   "original_ohlc": {
+    "open": "1206.0",
+    "high": "1326.0",
+    "low": "1230.0",
+    "close": "1326.0"
+   },
+   "original_candle_feed": "exception_ledger",
+   "original_candle_violations": [
+    "low_above_open_or_close"
+   ],
+   "proposed_value": "1230",
+   "reconstructed_ohlc": {
+    "open": "1230",
+    "high": "1326",
+    "low": "1230",
+    "close": "1352"
+   },
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "replacement_source_hash": "b523bdd1206607dc067424c72a1c916299e762e8fa062b42dd8fd65047f848e1",
+   "original_source_hash": "d65d53b57e711edef70f0e1d3592e853ba647b4b08afaeb95b4ef2856d766c58",
+   "price_basis": "unadjusted",
+   "corporate_action_restrictions": "none_known",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "confidence": "VERIFIED_FIELD_LEVEL",
+   "population": "fail72_verified_fields",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "note": "no high/low invented; candle left unchanged"
+  },
+  {
+   "security_id": "1741",
+   "symbol": "MERO",
+   "trade_date": "2017-04-27",
+   "affected_field": "open",
+   "original_ohlc": {
+    "open": "1206.0",
+    "high": "1326.0",
+    "low": "1230.0",
+    "close": "1326.0"
+   },
+   "original_candle_feed": "exception_ledger",
+   "original_candle_violations": [
+    "low_above_open_or_close"
+   ],
+   "proposed_value": "1230",
+   "reconstructed_ohlc": {
+    "open": "1230",
+    "high": "1326",
+    "low": "1230",
+    "close": "1352"
+   },
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "replacement_source_hash": "b523bdd1206607dc067424c72a1c916299e762e8fa062b42dd8fd65047f848e1",
+   "original_source_hash": "d65d53b57e711edef70f0e1d3592e853ba647b4b08afaeb95b4ef2856d766c58",
+   "price_basis": "unadjusted",
+   "corporate_action_restrictions": "none_known",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "confidence": "VERIFIED_FIELD_LEVEL",
+   "population": "fail72_verified_fields",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "note": "no high/low invented; candle left unchanged"
+  },
+  {
+   "security_id": "1741",
+   "symbol": "MERO",
+   "trade_date": "2017-05-22",
+   "affected_field": "close",
+   "original_ohlc": {
+    "open": "2550.0",
+    "high": "2805.0",
+    "low": "2601.0",
+    "close": "2805.0"
+   },
+   "original_candle_feed": "exception_ledger",
+   "original_candle_violations": [
+    "low_above_open_or_close"
+   ],
+   "proposed_value": "2861",
+   "reconstructed_ohlc": {
+    "open": "2601",
+    "high": "2805",
+    "low": "2601",
+    "close": "2861"
+   },
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "replacement_source_hash": "b523bdd1206607dc067424c72a1c916299e762e8fa062b42dd8fd65047f848e1",
+   "original_source_hash": "d65d53b57e711edef70f0e1d3592e853ba647b4b08afaeb95b4ef2856d766c58",
+   "price_basis": "unadjusted",
+   "corporate_action_restrictions": "none_known",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "confidence": "VERIFIED_FIELD_LEVEL",
+   "population": "fail72_verified_fields",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "note": "no high/low invented; candle left unchanged"
+  },
+  {
+   "security_id": "1741",
+   "symbol": "MERO",
+   "trade_date": "2017-05-22",
+   "affected_field": "high",
+   "original_ohlc": {
+    "open": "2550.0",
+    "high": "2805.0",
+    "low": "2601.0",
+    "close": "2805.0"
+   },
+   "original_candle_feed": "exception_ledger",
+   "original_candle_violations": [
+    "low_above_open_or_close"
+   ],
+   "proposed_value": "2805",
+   "reconstructed_ohlc": {
+    "open": "2601",
+    "high": "2805",
+    "low": "2601",
+    "close": "2861"
+   },
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "replacement_source_hash": "b523bdd1206607dc067424c72a1c916299e762e8fa062b42dd8fd65047f848e1",
+   "original_source_hash": "d65d53b57e711edef70f0e1d3592e853ba647b4b08afaeb95b4ef2856d766c58",
+   "price_basis": "unadjusted",
+   "corporate_action_restrictions": "none_known",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "confidence": "VERIFIED_FIELD_LEVEL",
+   "population": "fail72_verified_fields",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "note": "no high/low invented; candle left unchanged"
+  },
+  {
+   "security_id": "1741",
+   "symbol": "MERO",
+   "trade_date": "2017-05-22",
+   "affected_field": "low",
+   "original_ohlc": {
+    "open": "2550.0",
+    "high": "2805.0",
+    "low": "2601.0",
+    "close": "2805.0"
+   },
+   "original_candle_feed": "exception_ledger",
+   "original_candle_violations": [
+    "low_above_open_or_close"
+   ],
+   "proposed_value": "2601",
+   "reconstructed_ohlc": {
+    "open": "2601",
+    "high": "2805",
+    "low": "2601",
+    "close": "2861"
+   },
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "replacement_source_hash": "b523bdd1206607dc067424c72a1c916299e762e8fa062b42dd8fd65047f848e1",
+   "original_source_hash": "d65d53b57e711edef70f0e1d3592e853ba647b4b08afaeb95b4ef2856d766c58",
+   "price_basis": "unadjusted",
+   "corporate_action_restrictions": "none_known",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "confidence": "VERIFIED_FIELD_LEVEL",
+   "population": "fail72_verified_fields",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "note": "no high/low invented; candle left unchanged"
+  },
+  {
+   "security_id": "1741",
+   "symbol": "MERO",
+   "trade_date": "2017-05-22",
+   "affected_field": "open",
+   "original_ohlc": {
+    "open": "2550.0",
+    "high": "2805.0",
+    "low": "2601.0",
+    "close": "2805.0"
+   },
+   "original_candle_feed": "exception_ledger",
+   "original_candle_violations": [
+    "low_above_open_or_close"
+   ],
+   "proposed_value": "2601",
+   "reconstructed_ohlc": {
+    "open": "2601",
+    "high": "2805",
+    "low": "2601",
+    "close": "2861"
+   },
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "replacement_source_hash": "b523bdd1206607dc067424c72a1c916299e762e8fa062b42dd8fd65047f848e1",
+   "original_source_hash": "d65d53b57e711edef70f0e1d3592e853ba647b4b08afaeb95b4ef2856d766c58",
+   "price_basis": "unadjusted",
+   "corporate_action_restrictions": "none_known",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "confidence": "VERIFIED_FIELD_LEVEL",
+   "population": "fail72_verified_fields",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "note": "no high/low invented; candle left unchanged"
+  },
+  {
+   "security_id": "1741",
+   "symbol": "MERO",
+   "trade_date": "2018-01-09",
+   "affected_field": "close",
+   "original_ohlc": {
+    "open": "1365.0",
+    "high": "1380.0",
+    "low": "1377.0",
+    "close": "1380.0"
+   },
+   "original_candle_feed": "exception_ledger",
+   "original_candle_violations": [
+    "low_above_open_or_close"
+   ],
+   "proposed_value": "1380",
+   "reconstructed_ohlc": {
+    "open": "1365.0",
+    "high": "1380",
+    "low": "1377",
+    "close": "1380"
+   },
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "replacement_source_hash": "18dcb004e992c1313f240bfb158564e72582aecd5bb4f298dcc0a651dfafab37",
+   "original_source_hash": "d65d53b57e711edef70f0e1d3592e853ba647b4b08afaeb95b4ef2856d766c58",
+   "price_basis": "unadjusted",
+   "corporate_action_restrictions": "none_known",
+   "geometry_violation": [
+    "low_above_open_or_close"
+   ],
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "confidence": "VERIFIED_FIELD_LEVEL",
+   "population": "fail72_verified_fields",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "note": "no high/low invented; candle left unchanged"
+  },
+  {
+   "security_id": "1741",
+   "symbol": "MERO",
+   "trade_date": "2018-01-09",
+   "affected_field": "high",
+   "original_ohlc": {
+    "open": "1365.0",
+    "high": "1380.0",
+    "low": "1377.0",
+    "close": "1380.0"
+   },
+   "original_candle_feed": "exception_ledger",
+   "original_candle_violations": [
+    "low_above_open_or_close"
+   ],
+   "proposed_value": "1380",
+   "reconstructed_ohlc": {
+    "open": "1365.0",
+    "high": "1380",
+    "low": "1377",
+    "close": "1380"
+   },
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "replacement_source_hash": "18dcb004e992c1313f240bfb158564e72582aecd5bb4f298dcc0a651dfafab37",
+   "original_source_hash": "d65d53b57e711edef70f0e1d3592e853ba647b4b08afaeb95b4ef2856d766c58",
+   "price_basis": "unadjusted",
+   "corporate_action_restrictions": "none_known",
+   "geometry_violation": [
+    "low_above_open_or_close"
+   ],
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "confidence": "VERIFIED_FIELD_LEVEL",
+   "population": "fail72_verified_fields",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "note": "no high/low invented; candle left unchanged"
+  },
+  {
+   "security_id": "1741",
+   "symbol": "MERO",
+   "trade_date": "2018-01-09",
+   "affected_field": "low",
+   "original_ohlc": {
+    "open": "1365.0",
+    "high": "1380.0",
+    "low": "1377.0",
+    "close": "1380.0"
+   },
+   "original_candle_feed": "exception_ledger",
+   "original_candle_violations": [
+    "low_above_open_or_close"
+   ],
+   "proposed_value": "1377",
+   "reconstructed_ohlc": {
+    "open": "1365.0",
+    "high": "1380",
+    "low": "1377",
+    "close": "1380"
+   },
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "replacement_source_hash": "18dcb004e992c1313f240bfb158564e72582aecd5bb4f298dcc0a651dfafab37",
+   "original_source_hash": "d65d53b57e711edef70f0e1d3592e853ba647b4b08afaeb95b4ef2856d766c58",
+   "price_basis": "unadjusted",
+   "corporate_action_restrictions": "none_known",
+   "geometry_violation": [
+    "low_above_open_or_close"
+   ],
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "confidence": "VERIFIED_FIELD_LEVEL",
+   "population": "fail72_verified_fields",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "note": "no high/low invented; candle left unchanged"
+  },
+  {
+   "security_id": "574",
+   "symbol": "SKBBL",
+   "trade_date": "2015-04-22",
+   "affected_field": "close",
+   "original_ohlc": {
+    "open": "1466.0",
+    "high": "1460.0",
+    "low": "1452.0",
+    "close": "1460.0"
+   },
+   "original_candle_feed": "exception_ledger",
+   "original_candle_violations": [
+    "high_below_open_or_close"
+   ],
+   "proposed_value": "1460",
+   "reconstructed_ohlc": {
+    "open": "1466.0",
+    "high": "1460",
+    "low": "1452",
+    "close": "1460"
+   },
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "replacement_source_hash": "32d47056ede66e95a204722d22df1e8c0e890a94616dba82e4028d625b69af69",
+   "original_source_hash": "d65d53b57e711edef70f0e1d3592e853ba647b4b08afaeb95b4ef2856d766c58",
+   "price_basis": "unadjusted",
+   "corporate_action_restrictions": "none_known",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "confidence": "VERIFIED_FIELD_LEVEL",
+   "population": "fail72_verified_fields",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "note": "no high/low invented; candle left unchanged"
+  },
+  {
+   "security_id": "574",
+   "symbol": "SKBBL",
+   "trade_date": "2015-04-22",
+   "affected_field": "high",
+   "original_ohlc": {
+    "open": "1466.0",
+    "high": "1460.0",
+    "low": "1452.0",
+    "close": "1460.0"
+   },
+   "original_candle_feed": "exception_ledger",
+   "original_candle_violations": [
+    "high_below_open_or_close"
+   ],
+   "proposed_value": "1460",
+   "reconstructed_ohlc": {
+    "open": "1466.0",
+    "high": "1460",
+    "low": "1452",
+    "close": "1460"
+   },
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "replacement_source_hash": "32d47056ede66e95a204722d22df1e8c0e890a94616dba82e4028d625b69af69",
+   "original_source_hash": "d65d53b57e711edef70f0e1d3592e853ba647b4b08afaeb95b4ef2856d766c58",
+   "price_basis": "unadjusted",
+   "corporate_action_restrictions": "none_known",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "confidence": "VERIFIED_FIELD_LEVEL",
+   "population": "fail72_verified_fields",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "note": "no high/low invented; candle left unchanged"
+  },
+  {
+   "security_id": "574",
+   "symbol": "SKBBL",
+   "trade_date": "2015-04-22",
+   "affected_field": "low",
+   "original_ohlc": {
+    "open": "1466.0",
+    "high": "1460.0",
+    "low": "1452.0",
+    "close": "1460.0"
+   },
+   "original_candle_feed": "exception_ledger",
+   "original_candle_violations": [
+    "high_below_open_or_close"
+   ],
+   "proposed_value": "1452",
+   "reconstructed_ohlc": {
+    "open": "1466.0",
+    "high": "1460",
+    "low": "1452",
+    "close": "1460"
+   },
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "replacement_source_hash": "32d47056ede66e95a204722d22df1e8c0e890a94616dba82e4028d625b69af69",
+   "original_source_hash": "d65d53b57e711edef70f0e1d3592e853ba647b4b08afaeb95b4ef2856d766c58",
+   "price_basis": "unadjusted",
+   "corporate_action_restrictions": "none_known",
+   "geometry_violation": [
+    "high_below_open_or_close"
+   ],
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "confidence": "VERIFIED_FIELD_LEVEL",
+   "population": "fail72_verified_fields",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "note": "no high/low invented; candle left unchanged"
+  },
+  {
+   "security_id": "2759",
+   "symbol": "SPDL",
+   "trade_date": "2020-07-27",
+   "affected_field": "open",
+   "original_ohlc": {
+    "open": "101.0",
+    "high": "99.0",
+    "low": "100.0",
+    "close": "100.0"
+   },
+   "original_candle_feed": "exception_ledger",
+   "original_candle_violations": [
+    "high_below_low",
+    "high_below_open_or_close"
+   ],
+   "proposed_value": "101",
+   "reconstructed_ohlc": {
+    "open": "101",
+    "high": "99.0",
+    "low": "100.0",
+    "close": "100.0"
+   },
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "replacement_source_hash": "49cbd5920c2541359de61e67b23c127d45fce1aa133c7baaf4ac8778926291f4",
+   "original_source_hash": "d65d53b57e711edef70f0e1d3592e853ba647b4b08afaeb95b4ef2856d766c58",
+   "price_basis": "unadjusted",
+   "corporate_action_restrictions": "none_known",
+   "geometry_violation": [
+    "high_below_low",
+    "high_below_open_or_close"
+   ],
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "confidence": "VERIFIED_FIELD_LEVEL",
+   "population": "fail72_verified_fields",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "note": "no high/low invented; candle left unchanged"
+  },
+  {
+   "security_id": "2759",
+   "symbol": "SPDL",
+   "trade_date": "2020-08-05",
+   "affected_field": "open",
+   "original_ohlc": {
+    "open": "96.0",
+    "high": "99.0",
+    "low": "100.0",
+    "close": "98.0"
+   },
+   "original_candle_feed": "exception_ledger",
+   "original_candle_violations": [
+    "high_below_low",
+    "low_above_open_or_close"
+   ],
+   "proposed_value": "96",
+   "reconstructed_ohlc": {
+    "open": "96",
+    "high": "99.0",
+    "low": "100.0",
+    "close": "98.0"
+   },
+   "source_lineage": "INDEPENDENT_PAIR_OR_FLOORSHEET",
+   "replacement_source_hash": "49cbd5920c2541359de61e67b23c127d45fce1aa133c7baaf4ac8778926291f4",
+   "original_source_hash": "d65d53b57e711edef70f0e1d3592e853ba647b4b08afaeb95b4ef2856d766c58",
+   "price_basis": "unadjusted",
+   "corporate_action_restrictions": "none_known",
+   "geometry_violation": [
+    "high_below_low",
+    "low_above_open_or_close"
+   ],
+   "violation_cause": "ORIGINAL_CANDLE_INVALID",
+   "confidence": "VERIFIED_FIELD_LEVEL",
+   "population": "fail72_verified_fields",
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "note": "no high/low invented; candle left unchanged"
+  }
+ ],
+ "admitted_records": 0,
+ "research_only": true
+}
