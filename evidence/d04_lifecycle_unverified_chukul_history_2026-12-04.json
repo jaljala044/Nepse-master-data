@@ -1,0 +1,47 @@
+{
+ "admitted_records": 0,
+ "artifact": "d04_lifecycle_unverified_chukul_history",
+ "cohort": {
+  "definition": "segment_eligibility_2026-11-29 lifecycle_status=unverified equities",
+  "max_rows_per_symbol": 112,
+  "min_rows_per_symbol": 5,
+  "nabil_rows": 112,
+  "rows": 8467,
+  "symbols": 77
+ },
+ "coverage": {
+  "date_max": "2025-11-27",
+  "date_min": "2024-03-07"
+ },
+ "financial": {
+  "budget_usd": 0,
+  "paid_services": "NONE",
+  "production_ai": "DISABLED"
+ },
+ "generated": "2026-12-04",
+ "output": {
+  "path": "evidence/d04_lifecycle_unverified_chukul_history_2026-12-04.csv",
+  "rows": 8467,
+  "sha256": "f298b40d2fddb0ecbe926ea82cdc93dfcf73abeefd0b367a7c878bbb242025b4"
+ },
+ "semantics": "Research-only history for lifecycle-unverified equities; not canonical, not admitted, does not clear lifecycle/certification gates.",
+ "sources": {
+  "recovered_ohlcv": {
+   "path": "evidence/agent6_chukul_historydata_recovered_ohlcv_2026-12-03.csv",
+   "sha256": "c8066bc21652004a7eee4c9ea900c7173ee8a19146ccd050ed8e1eb6258c0bfa"
+  },
+  "recovery_manifest": {
+   "path": "evidence/agent6_chukul_historydata_recovery_manifest_2026-12-03.json",
+   "sha256": "3ec94fb398e8fe9a1d578997e733ca458be5c20c5b2b1e17c14a5c449d671a94"
+  },
+  "security_master": {
+   "path": "security_master/security_master.csv",
+   "sha256": "78d92c65705aa1c4616f139f231aca7746c19071d2df4363f7656d965029cfc8"
+  },
+  "segment_eligibility": {
+   "path": "evidence/segment_eligibility_2026-11-29.csv",
+   "sha256": "afdc596ed8db3d2380484f468c11422f2760ffcc171c7c465b5b233d7ccb1d93"
+  }
+ },
+ "status": "READY_FOR_INDEPENDENT_REVIEW"
+}

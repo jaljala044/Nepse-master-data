@@ -1,0 +1,39 @@
+{
+ "admitted_records": 0,
+ "artifact": "agent10_ca_clearance_events",
+ "event_decision_counts": {
+  "PARTIALLY_CORROBORATED_EVENT": 179,
+  "PENDING_OCR_EVENT": 618,
+  "VERIFIED_DISTRIBUTION_EVENT": 27,
+  "ZERO_DISTRIBUTION_EVENT": 77
+ },
+ "event_kind_counts": {
+  "agm": 534,
+  "dividend": 367
+ },
+ "events": 901,
+ "generated": "2026-12-04",
+ "input": {
+  "path": "evidence/agent10_ca_clearance_2026-12-03.json",
+  "sha256": "a872fc0d8dc587a1974de16b61ff51be26f34fda18007165c9ab617103d5f660"
+ },
+ "output": {
+  "path": "evidence/agent10_ca_clearance_events_2026-12-03.csv",
+  "rows": 901,
+  "sha256": "176bbc056bc589e1a0eebf33a8d5fd35506372c605fac3b376e80dd46ea079a1"
+ },
+ "record_decision_counts": {
+  "PARTIALLY_CORROBORATED_EVENT": 148,
+  "PENDING_OCR_EVENT": 437,
+  "VERIFIED_DISTRIBUTION_EVENT": 27,
+  "ZERO_DISTRIBUTION_EVENT": 55
+ },
+ "records": 667,
+ "restrictions": [
+  "research_only; admitted_records=0",
+  "unresolved merger ratios and identity restrictions preserved",
+  "no filing association promoted to certified effective event"
+ ],
+ "semantics": "VERIFIED_DISTRIBUTION_EVENT is a factual distribution-event clearance only; it is not a certified effective corporate action and does not clear admission restrictions",
+ "status": "READY_FOR_INDEPENDENT_REVIEW"
+}

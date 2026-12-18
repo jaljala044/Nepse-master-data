@@ -1,0 +1,626 @@
+{
+ "artifact": "agent6_nonuniverse_history_provenance",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "symbols": 77,
+ "total_bars": 159442,
+ "note": "every nonuniverse history row binds to raw chukul_historydata payload sha256; trading_date derived from bar timestamp per AGENTS.md UTC+1 rule",
+ "symbols_detail": {
+  "ACLBSL": {
+   "source_file": "data/staging/chukul_historydata/ACLBSL.json",
+   "sha256": "f87137a1732a47a41770f07ed5e9bc9deb5e3660b4421b3fd2f12cf5addb94f5",
+   "bars": 1403,
+   "ts_min": 1795716900.0,
+   "ts_max": 1595960100.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "ADBL": {
+   "source_file": "data/staging/chukul_historydata/ADBL.json",
+   "sha256": "4647a9cf16d52a4a7fb848ad6b8127fceb917b859e49a3126e8e445d35075b0d",
+   "bars": 2709,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "ALICL": {
+   "source_file": "data/staging/chukul_historydata/ALICL.json",
+   "sha256": "c5d82ec23f75c9d681f11d961cd7903f1ea6c0b4951a0d27393626480d8d6067",
+   "bars": 2705,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "BBC": {
+   "source_file": "data/staging/chukul_historydata/BBC.json",
+   "sha256": "c019e0f6d0eb74d34b3d385501686c93c1ea7aa979aeb8d016897e4fa51f0bc8",
+   "bars": 1761,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "BFC": {
+   "source_file": "data/staging/chukul_historydata/BFC.json",
+   "sha256": "0dcce26ba78be5eaacc0291aa2526793f942a213081b81305acef1609572c629",
+   "bars": 1884,
+   "ts_min": 1795716900.0,
+   "ts_max": 1508004900.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "BNL": {
+   "source_file": "data/staging/chukul_historydata/BNL.json",
+   "sha256": "f9076b5150c98683b39d36949ffd5065ba8c1991da2ce01e8687688c44aea788",
+   "bars": 434,
+   "ts_min": 1795371300.0,
+   "ts_max": 1479147300.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "BNT": {
+   "source_file": "data/staging/chukul_historydata/BNT.json",
+   "sha256": "06d6f57a8c3b2d4c0e5616e6ff39b77a4bb31dcda06b79755e97ccaef935160b",
+   "bars": 1992,
+   "ts_min": 1795716900.0,
+   "ts_max": 1422814500.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "BPCL": {
+   "source_file": "data/staging/chukul_historydata/BPCL.json",
+   "sha256": "0f9e2e5986b02b05a22cfecae58f28ae18f10d21658126d2581710ccf631a66d",
+   "bars": 2663,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "CBBL": {
+   "source_file": "data/staging/chukul_historydata/CBBL.json",
+   "sha256": "3f097751e7d44c2628c395cd0c76084c0900a4b1a9fd0147991d40530a1eb751",
+   "bars": 2692,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "CHCL": {
+   "source_file": "data/staging/chukul_historydata/CHCL.json",
+   "sha256": "5a18e90db2292d7311e642fcded04dbde74b4ed1fd0e83f248b12e0fbdf75dfe",
+   "bars": 2713,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "CIT": {
+   "source_file": "data/staging/chukul_historydata/CIT.json",
+   "sha256": "bb554f05c1fe48fec947119c182412ff633860f3f2aea274b0dabfd2683d11f3",
+   "bars": 2554,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "CORBL": {
+   "source_file": "data/staging/chukul_historydata/CORBL.json",
+   "sha256": "af6b60585f9cc43baca49a2326d230685deab484303550869d3b02e493083722",
+   "bars": 1774,
+   "ts_min": 1795716900.0,
+   "ts_max": 1522174500.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "CZBIL": {
+   "source_file": "data/staging/chukul_historydata/CZBIL.json",
+   "sha256": "3f38ce0099807012508b633c54c9824fc93707e7666f16d06c8f9a74e7ae63ad",
+   "bars": 2710,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "DDBL": {
+   "source_file": "data/staging/chukul_historydata/DDBL.json",
+   "sha256": "45f3a8eef7911106d915d2e76fb37b2dfd4f294b3b9fabf8557e971716f3e783",
+   "bars": 2653,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "EBL": {
+   "source_file": "data/staging/chukul_historydata/EBL.json",
+   "sha256": "cb843f59e361e8c723ffa416a0234b9faedabe8d4f737a2aea86d16c6da0eaf9",
+   "bars": 2714,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "EDBL": {
+   "source_file": "data/staging/chukul_historydata/EDBL.json",
+   "sha256": "cdb3bec23aeaf53a6b44ff5bf4d13db4236417f91eaf832c2021b48e1822a883",
+   "bars": 2499,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "GBIME": {
+   "source_file": "data/staging/chukul_historydata/GBIME.json",
+   "sha256": "55ee8815cea861cc64f7b4a620356de007595b9ef3ceea6e07da2daf138a98c2",
+   "bars": 2437,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "GBLBS": {
+   "source_file": "data/staging/chukul_historydata/GBLBS.json",
+   "sha256": "e9d35764f81014ae4dfb1de720d849cade27c6b21c60ee8e989d86f930dce7e2",
+   "bars": 1919,
+   "ts_min": 1795716900.0,
+   "ts_max": 1524939300.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "GFCL": {
+   "source_file": "data/staging/chukul_historydata/GFCL.json",
+   "sha256": "cff5d991c3f4590117573d8a0433fd27cf0c87de0fbec518a5e3bc3ced89a6e9",
+   "bars": 2456,
+   "ts_min": 1795716900.0,
+   "ts_max": 1422296100.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "GILB": {
+   "source_file": "data/staging/chukul_historydata/GILB.json",
+   "sha256": "3977793084a79ef097a0137b556ab1c096018f55162ad8a66663305b1b285401",
+   "bars": 1979,
+   "ts_min": 1795716900.0,
+   "ts_max": 1518286500.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "GMFIL": {
+   "source_file": "data/staging/chukul_historydata/GMFIL.json",
+   "sha256": "9663a6e5a86daf40bb577dff06b6cdcee8ea0e2ade8428d59e48d7e9564b0384",
+   "bars": 2219,
+   "ts_min": 1795716900.0,
+   "ts_max": 1422123300.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "HBL": {
+   "source_file": "data/staging/chukul_historydata/HBL.json",
+   "sha256": "a23dd8b5f4696048e999c47e1285f8f4bd8c381ede48d940b7110c06f1bad54c",
+   "bars": 2456,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "HDL": {
+   "source_file": "data/staging/chukul_historydata/HDL.json",
+   "sha256": "cec5955f4af3e41f095e2f0f5f8db1533ba7866dceb098c9227c9e9ac0c9e34b",
+   "bars": 2182,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420395300.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "HEI": {
+   "source_file": "data/staging/chukul_historydata/HEI.json",
+   "sha256": "fe3b30f470e29723356e377b663d83d5ad44483bed5f4586a5fe77069b5bf871",
+   "bars": 979,
+   "ts_min": 1795716900.0,
+   "ts_max": 1660068900.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "HLBSL": {
+   "source_file": "data/staging/chukul_historydata/HLBSL.json",
+   "sha256": "8cf800a48d37a5c7e84db3b463d295a7b18db44db6bc4f7b2783afc7e381c70a",
+   "bars": 2121,
+   "ts_min": 1795716900.0,
+   "ts_max": 1496168100.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "HLI": {
+   "source_file": "data/staging/chukul_historydata/HLI.json",
+   "sha256": "a76cd2b64b47ffd09b3f844912c9ae86788aad01d0b17843c569bf2bab949f4b",
+   "bars": 780,
+   "ts_min": 1795716900.0,
+   "ts_max": 1687371300.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "ICFC": {
+   "source_file": "data/staging/chukul_historydata/ICFC.json",
+   "sha256": "a7e6435434891a4b05bfbe9ce7b8006c999f20cc16b0bb6f536cabbbcce15862",
+   "bars": 2606,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "IGI": {
+   "source_file": "data/staging/chukul_historydata/IGI.json",
+   "sha256": "94a2c7c43abc514041dfd09dbd1aa7f241f15be8d9c0555fc5208c37d7715ff2",
+   "bars": 1995,
+   "ts_min": 1795716900.0,
+   "ts_max": 1512843300.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "JBBL": {
+   "source_file": "data/staging/chukul_historydata/JBBL.json",
+   "sha256": "a2feb64ad2db240de4c93fc322d8efc4e97e3bbafd3cf28e8cbaff696d7188dc",
+   "bars": 2498,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "JFL": {
+   "source_file": "data/staging/chukul_historydata/JFL.json",
+   "sha256": "17a9a1bea320b215933a97272d48f87784d7d20d52157fdff4863b918bab4ffe",
+   "bars": 2493,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "KBL": {
+   "source_file": "data/staging/chukul_historydata/KBL.json",
+   "sha256": "c11184f9894ba831152d80776e193bfd92f83d7c59d9f555515c1dbca1f1825a",
+   "bars": 2499,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "LICN": {
+   "source_file": "data/staging/chukul_historydata/LICN.json",
+   "sha256": "84ae372571f8b411d19b588f290c6db070164ca9acafbaf342d4ab6305363186",
+   "bars": 2685,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "LSL": {
+   "source_file": "data/staging/chukul_historydata/LSL.json",
+   "sha256": "8b69a15282b2995ad810b7718365fdba8386da16856d08a80e496899271bc30d",
+   "bars": 734,
+   "ts_min": 1795716900.0,
+   "ts_max": 1693160100.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "MBL": {
+   "source_file": "data/staging/chukul_historydata/MBL.json",
+   "sha256": "f517d98da3bcab80a2c041bd05d3c24cc163cf189184f9c956ab2b973228da6d",
+   "bars": 2522,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "MDB": {
+   "source_file": "data/staging/chukul_historydata/MDB.json",
+   "sha256": "e7d3414830f2f912dd23954fb50c25206db13d55b11a47e40f951553cbb4765e",
+   "bars": 2631,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "MLBBL": {
+   "source_file": "data/staging/chukul_historydata/MLBBL.json",
+   "sha256": "d544c2f0454d582892053531e312ace58b8ad3b0c091d4debd33c1e76917d851",
+   "bars": 2346,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "MNBBL": {
+   "source_file": "data/staging/chukul_historydata/MNBBL.json",
+   "sha256": "50371c17342c7210d6f43ed1f66d0da6ec6b2ba903c415bfb38522ca9a69b706",
+   "bars": 2700,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "NABBC": {
+   "source_file": "data/staging/chukul_historydata/NABBC.json",
+   "sha256": "bbc8c2594a3e869c2bc8a4a491cab0f3f5c715b1b35f4b98c7e3a6f77430b50f",
+   "bars": 1388,
+   "ts_min": 1795716900.0,
+   "ts_max": 1606932900.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "NABIL": {
+   "source_file": "data/staging/chukul_historydata/NABIL.json",
+   "sha256": "7ab35c9a0e4d908cb1c9b7c87ae01f492ee9337beca317895399ed921d66ccbd",
+   "bars": 1677,
+   "ts_min": 1795716900.0,
+   "ts_max": 1562004900.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "NFS": {
+   "source_file": "data/staging/chukul_historydata/NFS.json",
+   "sha256": "e476811331c3190c1f76731cdaace9f0b047fac6437a7e81dbe26edeb0de6bc7",
+   "bars": 1549,
+   "ts_min": 1795716900.0,
+   "ts_max": 1576520100.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "NHPC": {
+   "source_file": "data/staging/chukul_historydata/NHPC.json",
+   "sha256": "5c863ecae470171f1aeae488e24d57cf5ce1dcb76a9349d043af86de586bede2",
+   "bars": 2688,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "NICA": {
+   "source_file": "data/staging/chukul_historydata/NICA.json",
+   "sha256": "8631f3edb73251f8645301c8548a29d836f7e6362c92cca6e3df673fd63a81c8",
+   "bars": 2712,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "NICL": {
+   "source_file": "data/staging/chukul_historydata/NICL.json",
+   "sha256": "35d874ecac09bae410b393d6ca49b67c812ef9d065da0a9a344ef694f9cffb1c",
+   "bars": 1484,
+   "ts_min": 1795716900.0,
+   "ts_max": 1595096100.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "NIL": {
+   "source_file": "data/staging/chukul_historydata/NIL.json",
+   "sha256": "d55d35d5a67d2771268941dad0df03a187b47f34020ae2df88d9fccfaddd6e6f",
+   "bars": 2637,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "NLIC": {
+   "source_file": "data/staging/chukul_historydata/NLIC.json",
+   "sha256": "8986abed589e3a4822c0291384295fed30f9e010481985fc5bc87fc1109d7191",
+   "bars": 2699,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "NLICL": {
+   "source_file": "data/staging/chukul_historydata/NLICL.json",
+   "sha256": "96f03d17d2a7f2459013abacf3993c439986f4687994dc19a6c89301c2b65652",
+   "bars": 2706,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "NLO": {
+   "source_file": "data/staging/chukul_historydata/NLO.json",
+   "sha256": "d9c93d575c4931603e705d98dae41ff637765ca1cbfca8ab9f2d641ee46b8e09",
+   "bars": 71,
+   "ts_min": 1790705700.0,
+   "ts_max": 1420395300.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "NMBMF": {
+   "source_file": "data/staging/chukul_historydata/NMBMF.json",
+   "sha256": "9ec6011bc96a90f12c15749eea8ed909380bf26bb9ba107e23b6b22ff34ae526",
+   "bars": 2323,
+   "ts_min": 1795716900.0,
+   "ts_max": 1463422500.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "NTC": {
+   "source_file": "data/staging/chukul_historydata/NTC.json",
+   "sha256": "d1000ff3f3f8313af8983c3f01076867b391690ad62f788d1f12167440cc7a97",
+   "bars": 2703,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "NUBL": {
+   "source_file": "data/staging/chukul_historydata/NUBL.json",
+   "sha256": "e0deb2cb29848466ed8cf07c89c6a0f525127f1c8a70706963decf3753efb7aa",
+   "bars": 2647,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "OHL": {
+   "source_file": "data/staging/chukul_historydata/OHL.json",
+   "sha256": "69871207aab8c1fcb0f4dfd9f525234e69e860a1ca5753da0ec2982161b2873e",
+   "bars": 2604,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "PCBL": {
+   "source_file": "data/staging/chukul_historydata/PCBL.json",
+   "sha256": "1208bb4a5b829b007976925af37ed8a62b26eb33c896bfd476e8c5ee888a2542",
+   "bars": 2709,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "PFL": {
+   "source_file": "data/staging/chukul_historydata/PFL.json",
+   "sha256": "12dccefa5f1268beb1d96a21caa537db5146a32f7aee1ce15a0eff947fd15c68",
+   "bars": 2474,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420308900.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "PMLI": {
+   "source_file": "data/staging/chukul_historydata/PMLI.json",
+   "sha256": "8efc4c7269bf60bdddb8582e8c221309504516f060be3a4367d8cc6383ff43b5",
+   "bars": 670,
+   "ts_min": 1795716900.0,
+   "ts_max": 1702923300.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "PRIN": {
+   "source_file": "data/staging/chukul_historydata/PRIN.json",
+   "sha256": "7a402cab683d016a47ed13f3a295a8a740203c306df1015aaf17716c5bd10cf3",
+   "bars": 2472,
+   "ts_min": 1795716900.0,
+   "ts_max": 1433355300.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "PROFL": {
+   "source_file": "data/staging/chukul_historydata/PROFL.json",
+   "sha256": "3746ea0f28d90c686176d73fd24902469f520566adf5132966d03d2cd8b0125c",
+   "bars": 2196,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "RBCL": {
+   "source_file": "data/staging/chukul_historydata/RBCL.json",
+   "sha256": "4a41dab1f7132d187b5855d2a8907838d031a36df93626ea52bc76cafb714549",
+   "bars": 2324,
+   "ts_min": 1795716900.0,
+   "ts_max": 1434996900.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "RIDI": {
+   "source_file": "data/staging/chukul_historydata/RIDI.json",
+   "sha256": "5eaf441fac9eaf509b9fc61fe5fc70269662b736bc8d0771cd4bf53330d3ac59",
+   "bars": 968,
+   "ts_min": 1795716900.0,
+   "ts_max": 1660500900.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "RLFL": {
+   "source_file": "data/staging/chukul_historydata/RLFL.json",
+   "sha256": "d7e5d1eb41e6b1c681ac7b1cd2b3b8bbaaf7a7473988f704e0dc25238b38b31f",
+   "bars": 2464,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420395300.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "SADBL": {
+   "source_file": "data/staging/chukul_historydata/SADBL.json",
+   "sha256": "908873b3caf219eee71f118eebc7c4dec17bbbaaa1831a2fd28d1070a3e043ef",
+   "bars": 2655,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "SALICO": {
+   "source_file": "data/staging/chukul_historydata/SALICO.json",
+   "sha256": "e676cdeba7ff37b1cba830072d2348ff2121c5ec5793413b20937480db0b0a5e",
+   "bars": 806,
+   "ts_min": 1795716900.0,
+   "ts_max": 1684088100.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "SANIMA": {
+   "source_file": "data/staging/chukul_historydata/SANIMA.json",
+   "sha256": "bff1234d88dbdf3dd2ba05c09a706f2a54a828b5be966e309004cf7eb0d2a38b",
+   "bars": 2712,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "SBI": {
+   "source_file": "data/staging/chukul_historydata/SBI.json",
+   "sha256": "ed6a75afb162faebe9cf168a0fc04b97bd1890524a76a13739d0f59bcee2f9ad",
+   "bars": 2710,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "SCB": {
+   "source_file": "data/staging/chukul_historydata/SCB.json",
+   "sha256": "0f9c94fc9fa4bd1d2b50826724c9420b3e35a0659d3997cefc404f71ad60fde4",
+   "bars": 2712,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "SGIC": {
+   "source_file": "data/staging/chukul_historydata/SGIC.json",
+   "sha256": "adb579b1383f6ba188b901b04c473a5488410d418583100f17da0da9ed05bf10",
+   "bars": 879,
+   "ts_min": 1795716900.0,
+   "ts_max": 1674411300.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "SHL": {
+   "source_file": "data/staging/chukul_historydata/SHL.json",
+   "sha256": "4bbf8cf091ca915e399b392050aaa35267fa1ad103ceb448ea48caa7e61e1880",
+   "bars": 2669,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "SICL": {
+   "source_file": "data/staging/chukul_historydata/SICL.json",
+   "sha256": "a45df35b5afaac6594dd84f30ebacb7af145f34ab0af23853d1273218208406f",
+   "bars": 2673,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "SJLIC": {
+   "source_file": "data/staging/chukul_historydata/SJLIC.json",
+   "sha256": "a43f94df417bcd42e5b8d96a23c974a8adca5a3eb16c378afefa1e883524f6fc",
+   "bars": 877,
+   "ts_min": 1795716900.0,
+   "ts_max": 1674584100.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "SPIL": {
+   "source_file": "data/staging/chukul_historydata/SPIL.json",
+   "sha256": "7859d9ed77d32bbf088005ab51c05ddbb2ee712b52f24bd85c85e8e447277d7e",
+   "bars": 834,
+   "ts_min": 1795716900.0,
+   "ts_max": 1680545700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "SRLI": {
+   "source_file": "data/staging/chukul_historydata/SRLI.json",
+   "sha256": "fce5cb0089a94b25f6f2235b91fd99ba985fef1b3a12e581f3ae6cc1940604ad",
+   "bars": 802,
+   "ts_min": 1795716900.0,
+   "ts_max": 1684606500.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "STC": {
+   "source_file": "data/staging/chukul_historydata/STC.json",
+   "sha256": "3653b667f433e03548aad40373fb754daffdad784f8cdab22faa61fa4ee3c108",
+   "bars": 1637,
+   "ts_min": 1795716900.0,
+   "ts_max": 1425233700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "SWBBL": {
+   "source_file": "data/staging/chukul_historydata/SWBBL.json",
+   "sha256": "ccb8d702827f26c7172438e49a24f48f971616b6a23af1a8644da4477565b698",
+   "bars": 2662,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "SWMF": {
+   "source_file": "data/staging/chukul_historydata/SWMF.json",
+   "sha256": "6c2545182148ed575b7faa06b0d57f2fed82f8013ac3d264f2dad662a8cfba71",
+   "bars": 1047,
+   "ts_min": 1795716900.0,
+   "ts_max": 1652292900.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "TRH": {
+   "source_file": "data/staging/chukul_historydata/TRH.json",
+   "sha256": "677d50c6800e5e4ec05121508280add4b2f4f6a4eaba40c0cd76b1090a29ff67",
+   "bars": 2519,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420049700.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "UAIL": {
+   "source_file": "data/staging/chukul_historydata/UAIL.json",
+   "sha256": "fd0399a1399bdc54a30d9f76df3fd2e21b4b5c51955de43b14f4eea0d0d8b22f",
+   "bars": 764,
+   "ts_min": 1795716900.0,
+   "ts_max": 1689531300.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "UNL": {
+   "source_file": "data/staging/chukul_historydata/UNL.json",
+   "sha256": "fe2b74217add1d126b5fbf759f14b01d95462fc81c6f015f6fe6aed0d6989722",
+   "bars": 1779,
+   "ts_min": 1795716900.0,
+   "ts_max": 1420654500.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  },
+  "USLB": {
+   "source_file": "data/staging/chukul_historydata/USLB.json",
+   "sha256": "14ef50b1090778645e9af12c0413b37b2c04b130f2e9d2dde149a5f7895498a4",
+   "bars": 1443,
+   "ts_min": 1795716900.0,
+   "ts_max": 1598811300.0,
+   "ts_to_trading_date_rule": "UTC timestamp +1 day (18:15 UTC bars = next-day 00:15 NPT session)"
+  }
+ }
+}

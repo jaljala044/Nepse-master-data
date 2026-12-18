@@ -583,5 +583,76 @@ class A76GenerationPreservation(GateFixture):
             self.assertIn("certification_summary_absent", b["errors"])
 
 
+class S01LegacyApprovalBoundary(unittest.TestCase):
+    """S01: the single pre-attestation owner approval is accepted ONLY
+    for byte-exact historical reconstruction — same approval bytes AND
+    same admission artifact bytes. Altered admissions, expanded scope
+    or any other plaintext approval are rejected."""
+
+    REAL_APPROVAL = ROOT / "evidence" / "release_gate_approval.json"
+    REAL_ADMISSION = ROOT / "evidence" / \
+        "release_admission_2026-11-29.json"
+
+    def _root(self, td, admission_obj):
+        ev = Path(td) / "evidence"
+        ev.mkdir(parents=True, exist_ok=True)
+        (ev / "release_gate_approval.json").write_bytes(
+            self.REAL_APPROVAL.read_bytes())
+        # request + tier report artifacts the chain inspects
+        for name in ("release_gate_request_2026-11-29.json",
+                     "exception_admission_tiers_2026-11-29.json"):
+            src = ROOT / "evidence" / name
+            if src.exists():
+                (ev / name).write_bytes(src.read_bytes())
+        ap = ev / "release_admission_x.json"
+        ap.write_text(json.dumps(admission_obj))
+        return Path(td), ap
+
+    def test_exact_historical_pair_accepted_as_hash_binding(self):
+        with tempfile.TemporaryDirectory() as td:
+            adm_obj = json.loads(self.REAL_ADMISSION.read_text())
+            root, ap = self._root(td, adm_obj)
+            # admission bytes must equal the pinned historical digest —
+            # rewrite identically is not possible via json round-trip,
+            # so copy the real artifact instead.
+            ap.write_bytes(self.REAL_ADMISSION.read_bytes())
+            errors, ctx = cr.verify_admission_chain(root, ap)
+            self.assertEqual(errors, [])
+            self.assertTrue(ctx["legacy_plaintext_approval"])
+
+    def test_altered_admission_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            adm_obj = json.loads(self.REAL_ADMISSION.read_text())
+            adm_obj["keys"] = adm_obj["keys"][:1]  # scope reduction
+            root, ap = self._root(td, adm_obj)
+            errors, _ = cr.verify_admission_chain(root, ap)
+            self.assertIn("approval_attestation_unsupported", errors)
+
+    def test_admission_with_expanded_keys_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            adm_obj = json.loads(self.REAL_ADMISSION.read_text())
+            adm_obj["keys"] = adm_obj["keys"] + [
+                ["FAKE", "2020-01-01", "raw"]]
+            root, ap = self._root(td, adm_obj)
+            errors, _ = cr.verify_admission_chain(root, ap)
+            self.assertIn("approval_attestation_unsupported", errors)
+
+    def test_gate_verifier_requires_pinned_admission(self):
+        # verify_release_gate_approval reads the fixed GATE_ADMISSION
+        # path; with only the approval file present it fails closed.
+        with tempfile.TemporaryDirectory() as td:
+            ev = Path(td) / "evidence"
+            ev.mkdir(parents=True)
+            (ev / "release_gate_approval.json").write_bytes(
+                self.REAL_APPROVAL.read_bytes())
+            (ev / "release_admission_2026-11-29.json").write_text(
+                json.dumps({"kind": "release_admission",
+                            "tier_report_sha256": "0" * 64,
+                            "approval_sha256": sha(
+                                ev / "release_gate_approval.json")}))
+            res = cr.verify_release_gate_approval(Path(td))
+            self.assertFalse(res["authenticated"])
+
+
 if __name__ == "__main__":
     unittest.main()

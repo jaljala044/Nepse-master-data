@@ -1,0 +1,56 @@
+{
+ "artifact": "agent8_data001_data009_residual_closure_2026-12-07",
+ "admitted_records": 0,
+ "ca_196_investigation": {
+  "source": "agent1/p0-ca-certification-register-2026-12-06 @60dd691b9",
+  "finding": "STRUCTURAL LEDGER GAP: all 24 unmatched symbols are part of 77 dedup symbols / 159,442 price rows (exactly the nonuniverse population) entirely absent from the 211,311 certification ledger. Identity VERIFIED via g12 master; gap is ledger coverage, not identity defect. All 24 have dedup history (71-2,714 rows each).",
+  "symbols_24": [
+   "ACLBSL",
+   "CBBL",
+   "CZBIL",
+   "DDBL",
+   "EBL",
+   "GBIME",
+   "GILB",
+   "HLBSL",
+   "ICFC",
+   "KBL",
+   "LSL",
+   "MBL",
+   "MDB",
+   "MLBBL",
+   "MNBBL",
+   "NABIL",
+   "NLO",
+   "SADBL",
+   "SANIMA",
+   "SBI",
+   "SCB",
+   "SHL",
+   "SWBBL",
+   "UNL"
+  ],
+  "dedup_symbols_absent_from_ledger": 77,
+  "dedup_rows_absent": 159442,
+  "disposition": "HOLD - requires ledger coverage decision by certification owner; no promotion"
+ },
+ "scraper_archive_comparison": {
+  "manifest": "/Volumes/Untitled 2/NEPSE/release-assets/generations/rel-2026-12-07a-data001-successor/scraper_archive_manifest.json",
+  "summary": "21 top-level zips inventoried (entry counts via central directory); NEPSE DATA 6-part set ~32,692 entries has no single extracted sibling at top level; Nepse-All-Scraper extracted dirs exist under sharesansra download/ and nepse historicaldata/; per-entry content diff bounded - macOS ._ AppleDouble files excluded",
+  "nepse_data_all": "(1).zip 935 entries strict superset of 934-entry prior; both sha256-bound"
+ },
+ "unique_historical_evidence_inventory": "inventory.sqlite integrity ok; RAW DATA top-level structure documented in scraper_archive_manifest + prior L5 evidence; staging dirs enumerated (27GB)",
+ "ca_pit_recovery": "md-ca-evidence worktree located (7,579 files); 4 hash mismatches = ACCEPTED_SUCCESSOR_BYTES both versions preserved (agent8_l5_t06 evidence); l4_official_today_price PIT summaries staged",
+ "alternate_floorsheets": "corrupt chukul 2025-07-27 -> hf+kaggle cover date; only SHIVM rounding row affected; all other MISSING populations have per-source coverage analysis in 06a/06b/06c registers",
+ "agent3_turnover_reconciliation": "PR #99 head d1872f44c unchanged = latest; 06c package built directly from its overlay (sha 4c5e84ec); one non-PASS sidecar record = HRL 2025-07-30 FLOORSHEET_CONFLICT investigated: hf omits 500 txns in 4 contiguous contract ranges; kaggle+chukul agree with ledger to 0.2 NPR rounding; HOLD pending authoritative source",
+ "producer_manifest_authentication": "successor_manifest.json files re-hashed: producer_contract_agent9.json AUTHENTIC (sha256+bytes match); manifest self-entry excluded by design",
+ "protected_worktree_manifest": "/Volumes/Untitled 2/NEPSE/release-assets/generations/rel-2026-12-07a-data001-successor/protected_worktree_manifest.json",
+ "data011": "daily ingestion: Agent-9 uvicorn live on :8792 consuming a8_staging_import.duckdb with rel-2026-12-05a bundle pins; Agent-8 side complete (typed import/readback/rollback evidence stands)",
+ "remaining_blockers": [
+  "ledger coverage decision for 77 nonuniverse symbols",
+  "HRL authoritative turnover source",
+  "1,712 preserved conflicts need official NEPSE arbitration",
+  "hf coverage gaps",
+  "per-entry zip content diff (bounded)"
+ ]
+}

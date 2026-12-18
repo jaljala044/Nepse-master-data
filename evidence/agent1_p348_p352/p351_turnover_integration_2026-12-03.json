@@ -1,0 +1,70 @@
+{
+ "artifact": "p351_turnover_integration",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "producer_heads": {
+  "agent8_pr71": "17c16877",
+  "agent1_branch": "agent1/p348-p352-data-certification"
+ },
+ "canonical_population": {
+  "records": 211311,
+  "date_range": [
+   "2015-01-01",
+   "2026-11-27"
+  ],
+  "source_turnover_missing": 127777,
+  "present_not_carried": 83534,
+  "cert_csv": "pr71:evidence/canonical_record_certification_v.csv"
+ },
+ "overlap_with_recovered_population": {
+  "recovered_dates": 44,
+  "recovered_symbols": 435,
+  "missing_turnover_overlap": 0,
+  "present_not_carried_overlap": 8947,
+  "note": "present_not_carried overlap == the 8,947 corroborated records already consumed by P344 consumer verification (0 problems)"
+ },
+ "incremental_recovery": {
+  "missing_turnover_recoverable": 0,
+  "reason": "127,777 SOURCE_TURNOVER_MISSING records lie outside the 44 recoverable dates/symbols; no new authorized source covers them",
+  "single_source_remaining": 74587,
+  "single_source_status": "RESTRICTED \u2014 single-source turnover is never promoted"
+ },
+ "new_turnover_evidence_handoff": {
+  "sessions": {
+   "2026-11-30": {
+    "candidate_rows": 716,
+    "rows_with_turnover": 716,
+    "evidence": "official today-price totalTradedValue + floorsheet tape turnover"
+   },
+   "2026-12-01": {
+    "candidate_rows": 700,
+    "rows_with_turnover": 700,
+    "evidence": "official today-price totalTradedValue + floorsheet tape turnover"
+   },
+   "2026-12-02": {
+    "candidate_rows": 732,
+    "rows_with_turnover": 732,
+    "evidence": "official today-price totalTradedValue + floorsheet tape turnover"
+   },
+   "2026-12-03": {
+    "candidate_rows": 704,
+    "rows_with_turnover": 704,
+    "evidence": "official today-price totalTradedValue + floorsheet tape turnover"
+   }
+  },
+  "total_rows_with_turnover": 2852,
+  "consumer": "Agent-8 next canonical generation",
+  "note": "official exchange turnover; producer does not self-admit"
+ },
+ "other_dependencies": {
+  "agent5_33_source_difference_dates": "p346 packaged; no new evidence -> preserved",
+  "119_unresolved_price_discrepancies": "p340 packages preserved; no new txn evidence",
+  "sfcl_recovery": "Agent-7 VERIFIED_OC resolves intraday identity layer; SFCL absent from this daily population (delisted pre-window)",
+  "calendar_index": "44 dates verified_open (P343); Agent-6 index dependency unchanged"
+ },
+ "methodology": "no zero-fill; raw values kept separate from adjusted; source-lineage independence verified per record",
+ "financial": {
+  "expenditure_usd": 0,
+  "paid_services": "NONE"
+ }
+}

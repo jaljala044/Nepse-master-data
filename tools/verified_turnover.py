@@ -27,7 +27,9 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 import sys
+from datetime import date
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
@@ -50,11 +52,27 @@ def _dec(v):
     return d if d.is_finite() else None
 
 
+_ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _valid_session_date(s: str) -> bool:
+    """trade_date must be a real ISO calendar date (session key)."""
+    if not _ISO_DATE.match(s):
+        return False
+    try:
+        y, m, d = (int(x) for x in s.split("-"))
+        date(y, m, d)
+        return True
+    except ValueError:
+        return False
+
+
 class VerifiedTurnover:
     """Hash-verified, duplicate-free, Decimal-exact turnover index."""
 
     def __init__(self, sidecar: Path, expected_sha256: str = None,
-                 eligible_keys: set = None):
+                 eligible_keys: set = None,
+                 require_certified: bool = False):
         self.path = Path(sidecar)
         self.errors = []
         self.rows = 0
@@ -63,9 +81,16 @@ class VerifiedTurnover:
             raise ValueError(f"sidecar_missing:{self.path}")
         actual = sha256_file(self.path)
         self.sha256 = actual
+        # T11: certified consumption REQUIRES an authenticated expected
+        # hash — a missing expected hash is a rejection, not a skip.
+        if require_certified and not expected_sha256:
+            raise ValueError("certified_mode_requires_expected_sha256")
         if expected_sha256 and actual != expected_sha256:
             raise ValueError(
                 f"sidecar_sha256_mismatch:{actual}!={expected_sha256}")
+        if require_certified and eligible_keys is None:
+            raise ValueError(
+                "certified_mode_requires_eligible_ledger")
         seen = set()
         with open(self.path, newline="",
                   encoding="utf-8-sig") as f:
@@ -75,9 +100,15 @@ class VerifiedTurnover:
                     "trade_date", "turnover"} <= set(rdr.fieldnames):
                 raise ValueError("sidecar_missing_columns")
             for r in rdr:
-                k = (str(r.get("symbol", "")).strip().upper(),
-                     str(r.get("security_id", "")).strip(),
-                     str(r.get("trade_date", "")).strip())
+                sym = str(r.get("symbol", "")).strip().upper()
+                sid = str(r.get("security_id", "")).strip()
+                tdate = str(r.get("trade_date", "")).strip()
+                k = (sym, sid, tdate)
+                # security identity + session-key validation
+                if not sym or not sid:
+                    raise ValueError(f"empty_identity:{k}")
+                if not _valid_session_date(tdate):
+                    raise ValueError(f"invalid_session_date:{k}")
                 if k in seen:
                     raise ValueError(f"duplicate_key:{k}")
                 seen.add(k)
@@ -106,8 +137,16 @@ class VerifiedTurnover:
         return v
 
 
-def eligible_keys_from_ledger(ledger: Path) -> set:
-    """(symbol, trade_date) keys whose certification row is ELIGIBLE."""
+def eligible_keys_from_ledger(ledger: Path,
+                              expected_sha256: str = None) -> set:
+    """(symbol, trade_date) keys whose certification row is ELIGIBLE.
+    When ``expected_sha256`` is supplied the ledger bytes must match —
+    an altered certification ledger is rejected, never trusted."""
+    if expected_sha256 is not None:
+        actual = sha256_file(Path(ledger))
+        if actual != expected_sha256:
+            raise ValueError(
+                f"ledger_sha256_mismatch:{actual}!={expected_sha256}")
     out = set()
     with open(ledger, newline="",
               encoding="utf-8-sig") as f:
@@ -125,16 +164,24 @@ def main() -> int:
     ap.add_argument("--eligible-ledger", default=None,
                     help="certification ledger; restricts the index "
                          "to ELIGIBLE rows only")
+    ap.add_argument("--expected-ledger-sha256", default=None,
+                    help="authenticated sha256 of the certification "
+                         "ledger — altered ledgers are rejected")
+    ap.add_argument("--certified", action="store_true",
+                    help="certified consumption: REQUIRES "
+                         "--expected-sha256 and --eligible-ledger; "
+                         "missing expected hashes are rejected")
     ap.add_argument("--symbol")
     ap.add_argument("--security-id")
     ap.add_argument("--trade-date")
     args = ap.parse_args()
     try:
-        ekeys = (eligible_keys_from_ledger(args.eligible_ledger)
-                 if args.eligible_ledger else None)
+        ekeys = (eligible_keys_from_ledger(
+            args.eligible_ledger, args.expected_ledger_sha256)
+            if args.eligible_ledger else None)
         vt = VerifiedTurnover(args.sidecar, args.expected_sha256,
-                              ekeys)
-    except ValueError as e:
+                              ekeys, require_certified=args.certified)
+    except (ValueError, OSError) as e:
         print(json.dumps({"ok": False, "contract": CONTRACT,
                           "error": str(e)}))
         return 2

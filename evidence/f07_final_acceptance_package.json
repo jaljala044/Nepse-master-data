@@ -1,0 +1,139 @@
+{
+ "task": "f07_final_acceptance_package",
+ "branch": "agent7/l5-historical-intraday-qualification",
+ "baseline_pr": 79,
+ "frozen_baseline": "0f583a65e846b2274ccd48b26c1181bcecf9fba0",
+ "methodologies": {
+  "t13_ledger": "t13-strict-timestamp-2.6.2",
+  "t17_candles": "t17-t13-candles-1.3.1"
+ },
+ "requirement_matrix": {
+  "F01_reproducible_t25": {
+   "status": "VERIFIED_COMPLETE",
+   "evidence": "evidence/t25_hf_chukul_txn_equivalence.json",
+   "result": "29 exact + 3 rounding = 32 dates, all_ok, hash-bound input"
+  },
+  "F02_transaction_completeness": {
+   "status": "VERIFIED_COMPLETE",
+   "evidence": "t25+t26",
+   "result": "223,244/223,244 cids covered; 96 truncated kaggle, 9 corrupt chukul, 1,785 single-source, hf complete"
+  },
+  "F03_candle_impact": {
+   "status": "VERIFIED_COMPLETE",
+   "evidence": "evidence/t30_candle_impact.json + t24",
+   "result": "zero impact proven; 16,268 conflicts preserved"
+  },
+  "F04_pit_identity": {
+   "status": "VERIFIED_COMPLETE",
+   "evidence": "t27 + ledger 2.6.1",
+   "result": "instrument-type defect found & fixed (13,140 obs restricted); injectivity proven; annotation separated from eligibility"
+  },
+  "F05_p313_handoff": {
+   "status": "READY_FOR_INDEPENDENT_REVIEW",
+   "evidence": "t28 + tests/test_t28_chronology_regression.py",
+   "result": "regression added; owner patches still required for original 2 failures"
+  },
+  "F06_intraday_consumers": {
+   "status": "PARTIAL",
+   "evidence": "t18+t23+t24",
+   "result": "agent2 INTEGRATION_PASS; scanner eval 8/10 PARTIAL; PWA rendering BLOCKED_EXTERNAL(agent9); 1m UNAVAILABLE | final rerun on 1.3.0: rejection 841/841, t23 8/10 PARTIAL, t24 207/207"
+  },
+  "F07_acceptance": {
+   "status": "READY_FOR_INDEPENDENT_REVIEW",
+   "evidence": "this file | P0 alignment: QA-A7-01/02 closed, G12 conflict documented, Agent6/9 coordination recorded"
+  },
+  "patch_addendum": "identity patch 2.6.1/1.3.0 delivered: RESTRICTED_INSTRUMENT_TYPE_UNKNOWN=996, default-Equity removed, promoter-share substitution prevented"
+ },
+ "final_counts": {
+  "VERIFIED_OC": 53143,
+  "RESTRICTED_NON_EQUITY_INSTRUMENT": 13509,
+  "RESTRICTED_INSTRUMENT_TYPE_UNKNOWN": 996,
+  "RESTRICTED_INSTRUMENT_TYPE_CONFLICT": 286,
+  "RESTRICTED_OC_MISMATCH": 2148,
+  "RESTRICTED_PARTIAL_COVERAGE": 766,
+  "RESTRICTED_NO_REFERENCE": 30,
+  "RESTRICTED_NO_VALID_TRANSACTIONS": 8,
+  "RESTRICTED_PAIR_INTEGRITY": 3
+ },
+ "tests": "89/89 unittest OK; T-suite green",
+ "rejection_verification": "t18: 1041/1041 rejected, 0 leaks (post-2.6.2)",
+ "producer_commits": {
+  "t13_ledger": "tools/t13_security_ledger.py @ HEAD",
+  "t17_candles": "tools/t17_t13_candles.py @ HEAD",
+  "t25": "tools/t25_hf_chukul_txn_equivalence.py",
+  "t26": "tools/t26_truncation_audit.py",
+  "t30": "tools/t30_candle_impact.py"
+ },
+ "consumer_commits": {
+  "agent2_smc": "336fcff47f3a0abed3f53fa0269b39cf11f5e983",
+  "agent3_gate": "cc69617d",
+  "agent5_pr72": "d80bf55b47f103b25c4444a8d3f9c05bea15266e",
+  "agent8_pr45": "298479f1"
+ },
+ "artifact_hashes": {
+  "t25_hf_chukul_txn_equivalence": "387e259d33429b60e52d681b2a200bce28f28cea354d22a435ee3db234cbf401",
+  "t26_truncation_audit": "57511f377ad2c54eb7e609b527fbf5638af3f1b56d46e91aa41f3449bb709b15",
+  "t27_pit_identity_validation": "6bc14d2d1c1da8fc26b88eb26345660fbc30c9ecf8efda6d26c552a449eb491e",
+  "t28_p313_failure_disposition": "ce540a19568d31c79f7cedd55a54a8adb07bcc8f9de932ff5af9ae483738bb12",
+  "t29_l5_qualification_matrix": "ceaaab0cad372cb21766db237c5a91c0ba36200143e744006352282e82ba5bf3",
+  "t30_candle_impact": "7d8ab844d340c69ab0a8ec1b26f6ed1bd485e6fec21d90269cc0dc60930a7652",
+  "final_identity_acceptance_r85_r89": "7738210f2bbd98023fae482a8e75c309352a60d38522bbe0851d29ea200e9c78",
+  "t31_agent5_truncation_coordination": "ca0cdc1d0d2492b293d461c9e723c4d64ae445957aeb48736eb538c9cb2fc4d2",
+  "t24_independent_candle_ref": "89e364128caea1d4c8edd5e23f566f4bbde9bbdb21566ebe85b85fcfa6534401",
+  "t18_integration_evidence": "88271bdb82ecb08ec165c654dafac3bf63ee9a338985480674c8d397233bdac4",
+  "t19_admission_inventory": "31bc4b9641b00b0f857d3f0b69a3fc02332f9ea5f0cc9c8a07395b4436240eb1",
+  "t32_final_identity_alignment": "4bf431e948286680f688f0968c0485e57af1492ffccf35c3d437403e645e7c07",
+  "t13_ledger_hash_recipe": "328a855d840ef66272fef49015e6c6e280847becaf0823c157872e3ad81d8167",
+  "t13_ledger_2_6_2": "100d523ee0a0470481a9a88d3134accde4ef8ec148444d369d61d186650d569a",
+  "t17_candles_checkpoint": "223356fa0290106eec7edc866c7eecd665956a396bf5f7825116cef4ea902cf4",
+  "t33_agent9_candle_render_contract": "d370955ea71b9bbf84b1f155669dc11909055e6c5f572de2b1560a2742e786b7",
+  "agent1_g12_security_master": "2c36de08c359322a9c6e0276110fa25362c4337e31e6990cc86734eaff1af5f2",
+  "t13_ledger_summary": "63a30fc6b1b0053ef8307f91186f80c5e157247bb8b12e1d9df9e43690034b53",
+  "t17_intraday_manifest": "714d5136e3e0789cab9c4ac2c061c31b704a76fababb0896989dd1ea89f513af"
+ },
+ "hashes_extra": {
+  "ledger": "c31cfbacf54e5d2a9bc28791458f44e4b96f2266779535491d2ecbea8ac9f7d6",
+  "t17_manifest": "19b0ed7e1959215621b5aa62d492eba48e766c9d463c2a1647778f360591a455",
+  "missing_tx_input": "cb08dca4475ddae7e7510d8470c3f42e3704dc5f9728e78b24d967dd1eada913",
+  "t20_disposition_ledger": "629123520d314a1a228eecc20a793931bd4200a4a9ca51f0fc152c338487c6ed"
+ },
+ "p313_disposition": "2 pre-existing failures owner-blocked; regression coverage added; assertions not weakened",
+ "pit_restrictions": "non-equity instruments restricted regardless of OC match; unresolved identities (SFCLP) preserved; retrospective identity is annotation only",
+ "blockers": {
+  "agent9_pwa": "intraday endpoint rendering not executed - BLOCKED_EXTERNAL",
+  "p313_owner_patches": "awaiting P311/P313 owners",
+  "agent11": "independent acceptance pending"
+ },
+ "admitted_records": 0,
+ "production_ai_recommendations": "DISABLED",
+ "financial": {
+  "additional_development": "$0",
+  "monthly_operating": "$0",
+  "paid_services": "NONE"
+ },
+ "qa_closure": {
+  "QA-A7-01": "t20_disposition_ledger.json annotated superseded; t13 ledger 2.6.2 authoritative via t13_ledger_parts + checkpoint canonical hashes",
+  "QA-A7-02": "evidence/t13_ledger_hash_recipe.json documents sorted-concat recipe; gzip mtime non-reproducibility explained; per-part hashes canonical",
+  "SFCL_WNLB_conflict": "Agent1 G12 (PR#85 @9de9ea77) classifies SFCL/WNLB NON_EQUITY_OTHER vs listing-register Equity -> RESTRICTED_INSTRUMENT_TYPE_CONFLICT (286 obs) pending adjudication; fail-closed, cannot enter equity analysis; handoff contract evidence/t33_agent9_candle_render_contract.json"
+ },
+ "t17_reconciliation": {
+  "before": {
+   "methodology": "t17-t13-candles-1.3.0",
+   "VERIFIED_OC_incl_conflict": 53429
+  },
+  "after": {
+   "methodology": "t17-t13-candles-1.3.1",
+   "VERIFIED_OC": 53143,
+   "RESTRICTED_INSTRUMENT_TYPE_CONFLICT": 286
+  },
+  "pairs_regenerated": 166,
+  "pairs_untouched": 41,
+  "sfcl_wnlb_rows_in_candles": 0,
+  "t24": {
+   "pairs": 207,
+   "mismatched": 0,
+   "adversarial": "A-F pass"
+  },
+  "resumability": "checkpoint rerun no-op verified"
+ }
+}

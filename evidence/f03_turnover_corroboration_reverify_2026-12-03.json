@@ -1,0 +1,31 @@
+{
+ "schema": "nepse-turnover-corroboration-verify/1",
+ "ok": true,
+ "errors": [],
+ "sidecar": {
+  "path": "evidence/canonical_record_turnover_2026-12-03w.csv",
+  "sha256": "ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1",
+  "rows": 83534
+ },
+ "corroboration": {
+  "path": "evidence/agent1_p341/p341_agent8_turnover_corroboration_2026-12-03.csv",
+  "sha256": "161b91f94679669edf6548cd55d3c1b6bfa3978615156d1ac8af3238371fccce",
+  "rows": 8947,
+  "expected_sha256": "161b91f94679669edf6548cd55d3c1b6bfa3978615156d1ac8af3238371fccce"
+ },
+ "joined_exact": 8947,
+ "mismatched": 0,
+ "missing_key": 0,
+ "non_exact_verdicts": 0,
+ "duplicate_keys": {
+  "sidecar": 0,
+  "corroboration": 0
+ },
+ "coverage": {
+  "corroborated_rows": 8947,
+  "sidecar_total": 83534,
+  "uncorroborated_sidecar_rows": 74587,
+  "note": "uncorroborated rows retain single-source turnover evidence; SOURCE_TURNOVER_MISSING records (127,777) remain absent \u2014 never zero-filled"
+ },
+ "admitted_records": 0
+}

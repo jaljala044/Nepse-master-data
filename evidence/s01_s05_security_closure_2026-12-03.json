@@ -1,0 +1,43 @@
+{
+ "artifact": "s01_s05_security_acceptance_closure_2026-12-03",
+ "generated_at_utc": "2026-12-03T20:47:18.133155+00:00",
+ "admitted_records": 0,
+ "production_ai_recommendations": "DISABLED",
+ "financial": {
+  "development_usd": 0,
+  "operating_usd": 0,
+  "paid_services": "NONE"
+ },
+ "S01_legacy_approval_trust_boundary": {
+  "change": "legacy plaintext acceptance now requires BOTH (a) approval file sha256 in LEGACY_PRE_ATTESTATION_APPROVAL_SHA256 AND equal to adm.approval_sha256 AND (b) admission artifact sha256 in LEGACY_PRE_ATTESTATION_ADMISSION_SHA256 (852b1896... = release_admission_2026-11-29.json). Scoped to historical research reconstruction of exactly one frozen admission.",
+  "authenticator_label": "sha256_frozen_in_admission_artifact_HASH_BINDING_ONLY \u2014 explicitly NOT cryptographic owner authentication",
+  "new_admissions": "release_gate.py apply/apply-records still require p166.v1 attestation; production_activation bundles rejected by contract (production_activation_flagged)",
+  "revocation": "verified by approval file sha256, payload sha256 and request_sha256(tier digest) binding; release_gate_revocations.json honored in verify_release_gate_approval",
+  "tests": "S01LegacyApprovalBoundary 4/4: exact historical pair accepted as hash-binding; altered admission rejected; expanded-keys admission rejected; gate verifier fails closed without pinned admission. A70 plaintext-rejection suite still green (121 tests total OK).",
+  "agent11_note": "legacy exception is hash-pinned to two exact artifacts; altered admission/scope-expansion/expired/revoked/missing-keyring cases covered by tests + fail-closed design"
+ },
+ "S02_generation_integrity": {
+  "original_rel_2026_12_02n": "RESTORED byte-identical from /tmp/p327-payload-s (all 21 manifest files re-hashed vs original manifest f8fae8c4...; verify ok). Original artifacts immutable again; session_date absent as originally built.",
+  "new_generation": "rel-2026-12-03w \u2014 DISTINCT generation identity for materially changed payload (session_date added). Same deterministic counts (211311 canonical).",
+  "recoverability": "original generation dir + old bundle manifests (staging_bundle_rel-2026-12-02n_2026-12-02{r,s}) + payload overlays committed under evidence/; old payload bytes verified against manifest f8fae8c4",
+  "row_reconciliation": "consumer dry-run rows=633339 vs contract CSV rows=633338: +1 is certification summary JSON counted as 1 row by producer count_rows; CSV data rows identical (633338). Not a discrepancy.",
+  "superseded": "staging_bundle_rel-2026-12-02n_2026-12-03w (F01 intermediate, same gen-id in-place rebuild) is SUPERSEDED \u2014 its payload_roots now resolve to restored original bytes and it correctly fails hash verification; retained as evidence only"
+ },
+ "S03_independent_bundle_acceptance": {
+  "bundle": "evidence/staging_bundle_rel-2026-12-03w_2026-12-03x.json",
+  "bundle_sha256": "2bae54bd147b1e9702828dd132ac74b5f4cd034a6a8006b25dd5cb476bbc27db",
+  "dataset_sha256": "bad7df3ccfb7cb95b788caace3dc4e50423c052ee8be1aebb81d973646b6a0bd",
+  "payload_aggregate_sha256": "31e8db32ac5b09e207634bfddad2e5c0245a8bf94bb52569563d6f4534b64b63",
+  "files": 24,
+  "csv_rows": 633338,
+  "verification": {
+   "bundle_contract": "ok=true 24 files 633338 rows, session_date aliases verified on all 12 OHLCV files",
+   "certification": "211311 records all BLOCKED, 0 eligible; turnover sidecar 83534",
+   "agent9_consumer": "agent8/s03-staging-undeclared-guard @1b676164 (base agent9/full-system-release-integration@c73ef4bc): DRY-RUN OK -> IMPORTED+ACTIVATED 21 tables -> VERIFY-OK -> typed readback (211311 canonical incl session_date, 211311 cert BLOCKED, 83534 turnover) -> tamper REJECT -> undeclared_payload REJECT -> substituted manifest REJECT; 45/45 consumer tests",
+   "agent3_consumer": "agent8/s03-history-undeclared-guard @54900e68 (base agent3/l5-historical-portfolio-validation@06fc76f2): inspect_release_bundle verified_payload_files=24, no undeclared_payload on real layout; status BLOCKED with honest reasons no_eligible_records + gate:unsigned_approval (agent-3 requires p166.v1 \u2014 legacy correctly not accepted there); undeclared_payload guard verified live; 23/23 consumer tests",
+   "undeclared_rejection": "implemented in BOTH consumers (previously producer-validator only): agent9 1b676164, agent3 54900e68 \u2014 handoff branches for owner merge"
+  }
+ },
+ "S04_application_handoff": "Agent-9 owns dashboard consolidation + browser qualification (PR #565); Agent-8 added no duplicate implementation; consumer guard branches handed to consumer owners",
+ "S05_freeze": "implementation frozen after this evidence; no new features; awaiting Agent-11 acceptance"
+}

@@ -1,0 +1,82 @@
+{
+ "admitted_records": 0,
+ "artifact": "agent8_l5_physical_protection_storage_qualification",
+ "benchmark_host": {
+  "cpu": "Intel Core i7-4870HQ x86_64",
+  "duckdb": "2.0.1",
+  "macos": "12.7.6 (21H1320)",
+  "model": "MacBook Pro 2015 15-inch",
+  "note": "corrects earlier Apple Silicon description in acceptance artifact",
+  "payload_fs": "exfat /Volumes/Untitled 2",
+  "python": "3.15.2"
+ },
+ "external_expenditure_usd": 0,
+ "generated_at_utc": "2026-12-05",
+ "release_restrictions": "admitted_records=0; production AI/BUY DISABLED; release HOLD; $0 expenditure; no deletion/quarantine/format/partition changes performed",
+ "t01_physical_source_verification": {
+  "databases": [
+   "/Volumes/Untitled 2/NEPSE/Temp/a8_staging_import.duckdb (196MB, active=05a)",
+   "/Volumes/Untitled 2/NEPSE/Temp/a8_staging_fresh.duckdb (176MB, fresh-import acceptance)"
+  ],
+  "generated_artifacts": "4/4 OK (ca_clearance events+manifest, deduplicated history+manifest)",
+  "manifest_bound_files": "89/89 OK \u2014 52 hash-bound inputs + 37 generation payload files, all sha256 match, zero missing/changed",
+  "missing_or_changed": "NONE among manifest-bound files",
+  "previous_generation_04a": "27/27 merged payload files sha256-verified OK",
+  "raw_staging": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging = 27GB present",
+  "worktrees": "all present (md-agent8-release, Nepse-master-data, scanner-pro, scanner-a8-typed, a11-matrix-wt, md-a10-ca-wt)"
+ },
+ "t02_external_storage_compliance": {
+  "active_processes": "no active writers on copied trees at copy time; DBs verified quiescent",
+  "finding_exfat": "/Volumes/Untitled 2 is exFAT (not APFS) \u2014 no clonefile, no per-file allocation queries; large-file copies verified by sha256",
+  "migration_candidates_not_yet_copied": [
+   {
+    "artifact": "Nepse-master-data/data/staging (27GB raw producer evidence)",
+    "reason": "large; producer pipelines may hold open references; requires coordinated window",
+    "status": "IDENTIFIED_NOT_MIGRATED"
+   },
+   {
+    "artifact": "staging DuckDB databases",
+    "status": "already on external drive; not migrated (no need; not actively written during verification)"
+   }
+  ],
+  "migrations_completed": [
+   {
+    "artifact": "releases/generations/rel-2026-12-04a + rel-2026-12-05a payload trees",
+    "from": "Desktop md-agent8-release (gitignored, ~594MB)",
+    "original": "PRESERVED on Desktop pending owner authorization",
+    "to": "/Volumes/Untitled 2/NEPSE/release-assets/generations/",
+    "verify": "62/62 files sha256 byte-identical"
+   },
+   {
+    "artifact": "p335_recovered_broker_symbol_daily_2026-12-03.csv.gz (225,700,478 bytes)",
+    "from": "GitHub release asset p335-symbol-daily-archive",
+    "original": "n/a (downloaded copy; GitHub asset is the canonical distribution)",
+    "to": "/Volumes/Untitled 2/NEPSE/release-assets/",
+    "verify": "sha256 c0982a4d\u2026fb89844 EXACT MATCH declared"
+   }
+  ],
+  "stale_mirror_warning": "/Volumes/Untitled 2/NEPSE/md-agent8-release is a divergent stale mirror (~6,835 dirty files) \u2014 do NOT treat as backup; authoritative worktree is Desktop"
+ },
+ "t03_storage_audit_scanner": "BLOCKED_PACKAGE_NOT_DELIVERED \u2014 ChatGPT Agent-1 T13 scanner package not present under /Volumes/Untitled 2/NEPSE/tools/storage-audit/ or any authorized location at check time; install dir prepared empty. Agent-8 fallback resumable scanner delivered at /Volumes/Untitled 2/NEPSE/storage-audit/drive_inventory.py (SQLite-resumable, exclusion+protected-manifest aware, quarantine-proposal only, no deletion) \u2014 execution declined at prompt; awaiting owner direction",
+ "t04_external_inventory": "NOT_EXECUTED \u2014 full-disk duplicate scan requires multi-hour USB I/O on ~370GB used; scanner prepared but run not authorized in-session; no partial inventory exists to report",
+ "t05_release_asset_recovery": {
+  "agent7_intraday_1m": "BLOCKED_EXTERNAL \u2014 Agent-7 methodology t17 BUCKETS=(5,15,30,60); 1m explicitly UNAVAILABLE by design (t29_l5_qualification_matrix); zero 1m files on producer branch; no physical payload exists to recover",
+  "legacy_broker_aggregates": "BLOCKED \u2014 legacy producer unavailable per bundle restriction; P346 payloads (broker_daily_p346 56,957 rows + broker_window_p346 93 rows) delivered RESEARCH_ONLY",
+  "p335_broker_daily": "present+verified locally evidence/p335_recovered_broker_daily_2026-12-03.csv.gz sha 81a1cac5\u2026",
+  "p335_symbol_daily": "RECOVERED \u2014 225,700,478 bytes staged at /Volumes/Untitled 2/NEPSE/release-assets/, sha256 exact match c0982a4d\u2026fb89844; independent offsite copy on GitHub release asset",
+  "security_identities": "PRESENT \u2014 effective_dated_security_master 942 rows REFERENCE_BOUND hash b494ce27\u2026; identity_admission_state=BLOCKED_APPROVAL pending signed P166 approvals"
+ },
+ "t06_ca_hash_mismatch_recovery": "see evidence/agent8_l5_t06_ca_hash_mismatch_recovery_2026-12-05.json \u2014 all four mismatches resolved ACCEPTED_SUCCESSOR_BYTES; both byte versions physically preserved and verified",
+ "t07_benchmark_correction": "APPLIED \u2014 acceptance artifact corrected to Intel x86_64 host; no benchmark rerun needed",
+ "t08_backup_readiness": {
+  "checksum_bound_inventory": "protected manifest updated with external_staged_copies + l5_addendum",
+  "independent_backup_exists": {
+   "27GB_raw_staging": "NO \u2014 Desktop only; RAW DATA copy holds only 709MB subset",
+   "generation_payload_trees_12-04a_12-05a": "NO \u2014 gitignored; copies exist only on the SAME physical exFAT disk (Desktop worktree + release-assets/) \u2014 NOT independent DR",
+   "git_committed_evidence_manifests": "YES \u2014 GitHub remote (offsite)",
+   "p335_symbol_daily": "YES \u2014 GitHub release asset (offsite) + staged local copy",
+   "staging_duckdb_dbs": "NO \u2014 single copies under Temp/ on external disk"
+  },
+  "recommendation": "owner decision needed for independent backup of ~1.2GB release payload trees + DuckDB evidence; second disk or cloud upload required for true DR"
+ }
+}
