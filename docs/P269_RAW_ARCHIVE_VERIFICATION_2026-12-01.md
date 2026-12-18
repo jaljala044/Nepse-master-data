@@ -8,7 +8,7 @@ Research-only. `admitted_records=0`, `production_activation=false`. Staged raw f
 
 Tracking issue #16 asks for two works over the 13 P267 dates:
 
-- **Work A** — the six P267 `PARTIAL` Kaggle floorsheets: re-hash bytes, verify schema/columns, row counts, embedded dates, numeric fields, `qty*rate≈amount` arithmetic, contract-ID duplicates/ordering, broker-code syntax, symbol coverage, and reconcile per-symbol aggregates to the P213 v2 derived OHLCV.
+- **Work A** — the six P267 `PARTIAL` Kaggle floorsheets: re-hash bytes, verify schema/columns, row counts, embedded dates, numeric fields, `qty*rate≈amount` arithmetic, contract-ID duplicates and file-order `#` monotonicity, broker-code syntax, symbol coverage, and reconcile per-symbol aggregates to the P213 v2 derived OHLCV.
 - **Work B** — the seven P267 `NOT_FOUND` dates: search the mounted archive, the `NEPSE Historical Floorsheet.zip` central directory, other local mirror roots, and ZIP snapshots for filename or content matches under alternate date formats.
 
 ## Evidence artifacts
@@ -17,14 +17,14 @@ Tracking issue #16 asks for two works over the 13 P267 dates:
 - `evidence/p269_candidate_ledger_2026-12-01.csv` — 13-row candidate ledger.
 - `evidence/p269_sha256_verification_2026-12-01.csv` — SHA-256/byte verification for the six Work-A files.
 - `tools/p269_raw_archive_verification.py` — reproducible verifier/searcher (`run` / `validate`).
-- `test_p269_raw_archive_verification.py` — 8 regression tests.
+- `test_p269_raw_archive_verification.py` — regression tests for historical evidence and scanner behavior.
 
 ## Work A — six PARTIAL files
 
 All six files exist under the mounted Kaggle archive
 `data/staging/kaggle_floorsheet/NEPSE_data/2015/` and match the P267 manifest,
 the P131 floorsheet hash manifest, and the historical floorsheet manifest on
-SHA-256, byte count, and row count. Header is the expected Kaggle schema
+SHA-256 and row count; byte counts match P267 and the historical manifest only (P131 has no byte-count field). Header is the expected Kaggle schema
 (`#, Transact. No., Symbol, Buyer, Seller, Quantity, Rate, Amount, Date`).
 
 | Date | Rows | SHA-256 | Arithmetic | Contract-ID dup | Broker syntax | P213 reconcile | P269 disposition |
@@ -49,7 +49,7 @@ Notes:
   exception ledger and as a `CONTRACT_ROW_EXCEPTION`/`QUARANTINED_EXCEPTION` in
   P266. The raw bytes are verified; the known row exception is preserved, not
   repaired.
-- `Transact. No.`/`#` ordering was checked as file-order monotonic; contract
+- Only `#` was checked for file-order monotonicity; contract-ID monotonicity was not checked, and contract
   identifiers were **not** used to infer execution sequence (per assignment).
 - No amount-arithmetic mismatches, malformed numerics, duplicate contract IDs,
   embedded-date mismatches, or short rows were found in any of the six files.
@@ -62,7 +62,7 @@ All seven dates are `VERIFIED_OPEN` trading sessions in the committed calendar
 They are therefore **not** classifiable as confirmed no-trade days.
 
 Search scope: filename search across the Elite `data/staging/` tree, the master
-`data/staging/nepse_floorsheet_monthly`, the master repo root, and 18 ZIP
+`data/staging/nepse_floorsheet_monthly`, the master repo root, and 17 listed ZIP
 central directories; content scan of the Kaggle `NEPSE_data` tree; alternate
 date tokens (`YYYY_MM_DD`, `YYYY-MM-DD`, `YYYYMMDD`, `DD-MM-YYYY`, `DD/MM/YYYY`,
 `MM-DD-YYYY`, `YYYY.MM.DD`, etc.).
@@ -91,7 +91,7 @@ Candidate detail:
   (per-symbol OHLCV, e.g. 92–146 rows) and `hf_indices/<date>.csv.gz` (sector
   index rows). These are not floorsheet contract evidence and were not used to
   infer floorsheets.
-- **0 ZIP central-directory hits** across all 18 archives, including
+- **0 ZIP central-directory hits** across the 17 ZIP paths listed in the historical JSON, including
   `NEPSE Historical Floorsheet.zip` (2,678 entries).
 - **0 floorsheet transaction rows** recovered for any of the seven dates.
 
@@ -102,7 +102,7 @@ classified as confirmed closed sessions with missing files, nor as no-trade.
 ## Distinctions required by the assignment
 
 - **Raw-byte integrity** — established for the six Work-A files via SHA-256/byte
-  match against three independent manifests.
+  hash and row-count comparisons against three manifests, and byte counts against two. These are not proof of independent source lineage.
 - **Arithmetic validity** — `quantity*rate ≈ amount` held for every parsed row;
   no malformed numerics.
 - **Same-source reconciliation** — per-symbol aggregates match P213 v2 exactly;
@@ -127,3 +127,7 @@ classified as confirmed closed sessions with missing files, nor as no-trade.
 - The seven floorsheet gaps remain open pending an independent transaction-level
   source; the rajeevpaudel header-only placeholders are queued for review as
   possible failed captures rather than evidence.
+
+## Versioned rerun (2026-12-17)
+
+The historical report records desktop roots and 17 ZIP paths; it does not cover the external drive. The corrected scanner requires a new `--output-dir` and rejects missing requested roots and invalid ZIPs. Candidate counts are date-bound and not unique-contract certification. A physical rerun against the actual archive remains required.
