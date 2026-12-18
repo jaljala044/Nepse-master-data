@@ -1,0 +1,17 @@
+{
+ "artifact": "p_agent4_engine_research_rehearsal",
+ "generated": "2026-12-03",
+ "agent": 4,
+ "task": "T05",
+ "engine": "tools/p_agent4_authenticated_adjustment.py @ frozen 52e02cb6 (unchanged)",
+ "command": "python3 tools/p_agent4_authenticated_adjustment.py --events /private/tmp/rehearsal_events.json --decision-cutoff 2026-12-03T00:00:00+00:00 --check",
+ "input": "12 real consolidated CA records (bonus/rights/cash-dividend/AGM) wrapped in engine schema WITHOUT signed approvals \u2014 verification_status DECLARED_UNATTESTED preserved",
+ "expected": "0 authenticated (fail-closed: missing signed approval)",
+ "actual": {
+  "events": 12,
+  "authenticated": 0,
+  "admitted_records": 0
+ },
+ "result": "PASS \u2014 consumer rejection path verified end-to-end; zero real authenticated events remains correct",
+ "admitted_records": 0
+}
