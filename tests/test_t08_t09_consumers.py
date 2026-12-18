@@ -9,7 +9,8 @@ import t01_full_eligibility_gate as G
 class GateFailClosed(unittest.TestCase):
     def setUp(self):
         self.idmap,self.lstate,_=G.load_p168()
-        self.ctx={"calendar":G.load_calendar(),"idmap":self.idmap,"lstate":self.lstate,
+         # Explicit synthetic session for gate unit tests; production calendar is qualified separately.
+        self.ctx={"calendar":{"2026-08-26"},"idmap":self.idmap,"lstate":self.lstate,
                   "recon_index":{},"t05_contracts":{}}
     def row(self,**kw):
         r={"date":"2026-08-26","symbol":"NABIL","source":"hf","chronology":"FILE_ORDER_ONLY",
