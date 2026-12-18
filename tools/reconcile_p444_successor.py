@@ -17,7 +17,7 @@ P131 = Path("evidence/p131_lifecycle_first_trade_sweep_2026-11-30/symbol_level_f
 PINS = {
     "matrix": MATRIX_SHA,
     "g12": "b494ce2795bec026a3922b0d4099c6ccb7b786be8ea7c82d4fe439efaa329daa",
-    "p131": "cfba6da28a8558a43a3aca0264e0683e8b601557ea071893e56ee05481a65ffa",
+    "p131": "deadec6c9c5388440b14ac9dba0108c19dbbdb498a855ae23fafaf5f997793f3",
     "calendar": "d87de76c8ac0118e09a96d7b247330a320f4cfbd4854b32e62fe2309a9ceba50",
 }
 BASELINE = "49b9e8bf41611386372569fa4f5df5d51050f506"
