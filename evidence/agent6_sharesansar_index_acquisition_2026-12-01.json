@@ -1,0 +1,37 @@
+{
+ "artifact": "agent6_sharesansar_index_acquisition",
+ "generated": "2026-12-01",
+ "endpoint": "https://www.sharesansar.com/index-history-data",
+ "method": "public GET, DataTables serverSide, monthly chunks (range cap ~1 month), 0.4s rate limit, resume-safe",
+ "raw_dir": "data/staging/sharesansar_index_history",
+ "chunks_fetched": 81,
+ "records_total": 821,
+ "records_new_vs_research_view": 0,
+ "gap_pairs_targeted": 365,
+ "overlap_keys": 821,
+ "overlap_agree": 818,
+ "overlap_disagree": 3,
+ "disagree_sample": [
+  [
+   "2020-07-26",
+   "Hotels And Tourism Index",
+   1696.27,
+   1671.05
+  ],
+  [
+   "2018-07-18",
+   "Life Insurance",
+   6057.69,
+   6048.54
+  ],
+  [
+   "2018-11-06",
+   "Manufacturing And Processing",
+   0.0,
+   2274.06
+  ]
+ ],
+ "lineage": "ShareSansar republication of NEPSE index values \u2014 independent publication path, secondary authority; values agree with hf_indices/menace on overlap (reported above)",
+ "field_semantics": "turnover = index turnover_value (NPR); per_change/change_ = index point/percent change",
+ "admitted_records": 0
+}

@@ -105,8 +105,7 @@ class TestPortableManifest(unittest.TestCase):
             self.skipTest("no repo file to test")
         rel = target["logical_id"][5:]
         fp = ROOT / rel
-        if not fp.exists():
-            self.skipTest(f"referenced producer file not vendored: {rel}")
+        self.assertTrue(fp.exists())
         actual = hashlib.sha256(fp.read_bytes()).hexdigest()
         self.assertEqual(actual, target["sha256"],
                          "committed artifact bytes diverged from manifest")
