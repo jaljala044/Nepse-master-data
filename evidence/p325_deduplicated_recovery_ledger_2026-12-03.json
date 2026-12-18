@@ -1,0 +1,351 @@
+{
+ "artifact": "p325_deduplicated_recovery_ledger",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "sources": {
+  "agent7_gap_inventory": "agent7-wt@b177fafb evidence/t03_gap_inventory.csv (76 missing sessions)",
+  "agent6_field_candidates": "evidence/agent6_unresolved_field_recovery_2026-12-01.json (291)",
+  "agent10_correction_requests": "agent10-wt evidence/agent10_correction_request_ledger_v2_2026-12-02 (1489)",
+  "agent8_coverage_gaps": "evidence/p317_agent8_gap_reconciliation_2026-12-02.json (w200: 411 no_evidence pairs)",
+  "p267_partial_sessions": "evidence/p267_gap_ledger.csv (7 FS_DATE_MISSING PARTIAL)"
+ },
+ "session_recovery": {
+  "agent7_missing_total": 76,
+  "no_local_source_dates": [
+   "2015-06-01",
+   "2016-02-21",
+   "2016-04-05",
+   "2016-08-08",
+   "2016-08-09",
+   "2016-08-10",
+   "2016-09-03",
+   "2016-11-30",
+   "2017-01-11",
+   "2017-02-01",
+   "2017-02-14",
+   "2017-03-05",
+   "2017-03-06",
+   "2017-03-23",
+   "2017-03-29",
+   "2017-04-04",
+   "2017-04-11",
+   "2017-04-13",
+   "2017-07-18",
+   "2017-07-19",
+   "2017-08-31",
+   "2017-10-17",
+   "2018-01-28",
+   "2018-04-04",
+   "2018-08-22",
+   "2018-11-11",
+   "2019-01-14",
+   "2019-01-22",
+   "2019-09-12",
+   "2020-07-26",
+   "2020-08-26",
+   "2020-08-30"
+  ],
+  "source_available_dates": [
+   "2026-08-27",
+   "2026-08-31",
+   "2026-09-01",
+   "2026-09-02",
+   "2026-09-03",
+   "2026-09-07",
+   "2026-09-09",
+   "2026-09-14",
+   "2026-09-15",
+   "2026-09-16",
+   "2026-09-22",
+   "2026-09-23",
+   "2026-09-24",
+   "2026-09-28",
+   "2026-09-29",
+   "2026-09-30",
+   "2026-10-01",
+   "2026-10-02",
+   "2026-10-05",
+   "2026-10-06",
+   "2026-10-12",
+   "2026-10-13",
+   "2026-10-14",
+   "2026-10-15",
+   "2026-10-16",
+   "2026-10-26",
+   "2026-10-27",
+   "2026-10-28",
+   "2026-10-29",
+   "2026-10-30",
+   "2026-11-02",
+   "2026-11-03",
+   "2026-11-05",
+   "2026-11-06",
+   "2026-11-13",
+   "2026-11-17",
+   "2026-11-18",
+   "2026-11-19",
+   "2026-11-20",
+   "2026-11-23",
+   "2026-11-24",
+   "2026-11-25",
+   "2026-11-26",
+   "2026-11-27"
+  ],
+  "agent1_official_recovered": {
+   "2026-08-27": {
+    "status": "OK",
+    "rows": 348,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-08-31": {
+    "status": "OK",
+    "rows": 347,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-09-01": {
+    "status": "OK",
+    "rows": 341,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-09-02": {
+    "status": "OK",
+    "rows": 354,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-09-03": {
+    "status": "OK",
+    "rows": 346,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-09-07": {
+    "status": "OK",
+    "rows": 352,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-09-09": {
+    "status": "OK",
+    "rows": 352,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-09-14": {
+    "status": "OK",
+    "rows": 336,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-09-15": {
+    "status": "OK",
+    "rows": 347,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-09-16": {
+    "status": "OK",
+    "rows": 350,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-09-22": {
+    "status": "OK",
+    "rows": 356,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-09-23": {
+    "status": "OK",
+    "rows": 352,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-09-24": {
+    "status": "OK",
+    "rows": 356,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-09-28": {
+    "status": "OK",
+    "rows": 357,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-09-29": {
+    "status": "OK",
+    "rows": 363,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-09-30": {
+    "status": "OK",
+    "rows": 352,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-10-01": {
+    "status": "OK",
+    "rows": 353,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-10-02": {
+    "status": "OK",
+    "rows": 356,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-10-05": {
+    "status": "OK",
+    "rows": 359,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-10-06": {
+    "status": "OK",
+    "rows": 359,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-10-12": {
+    "status": "OK",
+    "rows": 354,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-10-13": {
+    "status": "OK",
+    "rows": 351,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-10-14": {
+    "status": "OK",
+    "rows": 354,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-10-15": {
+    "status": "OK",
+    "rows": 349,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-10-16": {
+    "status": "OK",
+    "rows": 348,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-10-26": {
+    "status": "OK",
+    "rows": 341,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-10-27": {
+    "status": "OK",
+    "rows": 360,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-10-28": {
+    "status": "OK",
+    "rows": 348,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-10-29": {
+    "status": "OK",
+    "rows": 350,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-10-30": {
+    "status": "OK",
+    "rows": 348,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-11-02": {
+    "status": "OK",
+    "rows": 343,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-11-03": {
+    "status": "OK",
+    "rows": 349,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-11-05": {
+    "status": "OK",
+    "rows": 349,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-11-06": {
+    "status": "OK",
+    "rows": 336,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-11-13": {
+    "status": "OK",
+    "rows": 335,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-11-17": {
+    "status": "OK",
+    "rows": 353,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-11-18": {
+    "status": "OK",
+    "rows": 347,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-11-19": {
+    "status": "OK",
+    "rows": 347,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-11-20": {
+    "status": "OK",
+    "rows": 352,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-11-23": {
+    "status": "OK",
+    "rows": 360,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-11-24": {
+    "status": "OK",
+    "rows": 350,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-11-25": {
+    "status": "OK",
+    "rows": 356,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-11-26": {
+    "status": "OK",
+    "rows": 355,
+    "class": "CONFIRMED_TRADING"
+   },
+   "2026-11-27": {
+    "status": "OK",
+    "rows": 353,
+    "class": "CONFIRMED_TRADING"
+   }
+  },
+  "agent1_official_recovered_count": 44,
+  "note": "44 SOURCE_AVAILABLE_NOT_RECONSTRUCTED dates acquired via official today-price API into continuous_ingest staging (raw bytes + manifest + candidates). Chronology reconstruction remains Agent-7 scope."
+ },
+ "partial_sessions_2015_2016": {
+  "dates": [
+   "2015-06-01",
+   "2016-02-21",
+   "2016-04-05",
+   "2016-08-08",
+   "2016-08-09",
+   "2016-08-10",
+   "2016-11-30"
+  ],
+  "status": "BLOCKED_NO_TAPE_ANY_ARCHIVE",
+  "evidence": "p267_gap_ledger.csv: daily OHLCV exists via srijan/nepse-history single lineage; rajevpaudel/kaggle/nepse_historical floorsheet files for these dates are header-only (verified 2026-12-03); official today-price API rejects pre-2026 dates (HTTP 500 'Searched Date is not valid'); yonepse gap archives do not cover 2015-2016",
+  "disposition": "PRESERVE_UNRESOLVED \u2014 no estimation, no forward-fill"
+ },
+ "unresolved_field_candidates": {
+  "count": 291,
+  "breakdown": {
+   "turnover": 119,
+   "close": 172
+  },
+  "owner": "Agent-6 derived; Agent-10 ledger v2 holds deduplicated correction requests (1489, all PROPOSED_*/CONFLICT_QUARANTINE gates, admitted_records=0)",
+  "agent1_action": "deduplicated into this ledger; no re-derivation; unresolved values preserved"
+ },
+ "official_api_window": {
+  "finding": "getPriceVolumeHistory serves 2026 dates only (2026-02-01:329 rows ... 2026-11-27:353); 2025-06-02 and earlier -> HTTP 500 'Searched Date is not valid'; 2026-01-15/2026-03-02 return empty content[] (non-trading or out-of-window \u2014 NOT certified closure)",
+  "impact": "official OHLCV backfill possible for 2026 sessions only; 2015-2016 official recovery BLOCKED_EXTERNAL"
+ },
+ "w200_indicator_eligibility": {
+  "agent8_w200_no_evidence_pairs": 411,
+  "note": "continuous 200-session eligibility blocked by missing sessions; recovered 44 official sessions reduce but do not eliminate gaps; per-symbol contiguous-tail assessment is Agent-7/8 scope"
+ },
+ "deduplication": "agent10 ledger v2 already deduplicates raw proposals (1592->1489, 0 conflict-quarantined keys); agent1 session recovery targets dates absent from all other ledgers; no overlapping requests created"
+}

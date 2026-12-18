@@ -184,8 +184,23 @@ def _paths():
         d.mkdir(parents=True, exist_ok=True)
 
 
+def _safe_component(value, name):
+    """Reject path-unsafe source/day components (D-P322-01)."""
+    s = str(value)
+    if not s or s in (".", "..") or "/" in s or "\\" in s or \
+            "\x00" in s or s.startswith("."):
+        raise ValueError(f"unsafe {name} component: {value!r}")
+    return s
+
+
 def _raw_path(source, day):
-    return RAW / source / f"{day}.json"
+    source = _safe_component(source, "source")
+    day = _safe_component(day, "day")
+    p = (RAW / source / f"{day}.json").resolve()
+    raw_root = RAW.resolve()
+    if raw_root not in p.parents:
+        raise ValueError(f"raw path escapes store: {p}")
+    return p
 
 
 def _atomic_write(path, data: bytes):
@@ -254,37 +269,40 @@ def verify_stored(source=None, day=None):
                 if rec.get("bytes") is None or \
                         not isinstance(rec.get("bytes"), int):
                     raise ValueError("missing/invalid byte length")
-                # path escape: manifest file must live under raw store
-                rp = Path(rec["file"])
-                if rp.is_absolute() and RAW.exists() and \
-                        not str(rp).startswith(str(RAW)):
+                # path escape: resolved manifest file must live under
+                # the raw store (relative entries anchor at STG)
+                rp = _resolve_manifest_path(rec["file"])
+                if RAW.exists() and \
+                        str(RAW.resolve()) not in \
+                        [str(rp), *[str(a) for a in rp.parents]]:
                     raise ValueError("path escape")
             except Exception:  # noqa: BLE001
                 malformed += 1
                 problems.append({"manifest_line": ln,
                                  "error": "malformed_record"})
                 continue
-            prev = manifest.get(rec["file"])
+            key = str(_resolve_manifest_path(rec["file"]))
+            prev = manifest.get(key)
             if prev is not None and \
                     (prev.get("sha256") != rec["sha256"] or
                      prev.get("bytes") != rec.get("bytes")):
                 problems.append({"file": rec["file"],
                                  "error": "conflicting_manifest_records"})
                 continue
-            manifest[rec["file"]] = rec
+            manifest[key] = rec
     else:
         problems.append({"error": "manifest_missing"})
     # expected files
     files = []
     if source:
-        base = RAW / source
+        base = RAW / _safe_component(source, "source")
         files = sorted(base.glob(f"{day}*.json")) if day else \
             sorted(base.glob("*.json"))
     elif RAW.exists():
         files = sorted(RAW.glob("*/*.json"))
     seen = set()
     for p in files:
-        sp = str(p)
+        sp = str(p.resolve())
         seen.add(sp)
         rec = manifest.get(sp)
         if rec is None:
@@ -309,9 +327,33 @@ def verify_stored(source=None, day=None):
     return problems
 
 
+def _manifest_rel(path):
+    """Portable manifest path: relative to STG when inside it, else
+    absolute (P326 — staging copies must remain verifiable)."""
+    p = Path(path)
+    try:
+        return str(p.resolve().relative_to(STG.resolve()))
+    except ValueError:
+        return str(p)
+
+
+def _resolve_manifest_path(file_field):
+    """Resolve a manifest 'file' entry to an absolute path. Relative
+    entries are anchored at STG; '../' escapes are rejected."""
+    p = Path(file_field)
+    if p.is_absolute():
+        return p
+    resolved = (STG / p).resolve()
+    stg_root = STG.resolve()
+    if stg_root not in resolved.parents and resolved != stg_root:
+        raise ValueError(f"manifest path escapes staging root: {file_field}")
+    return resolved
+
+
 def _append_manifest(source, day, path, digest, meta, status="OK"):
     mf = STG / "manifest.jsonl"
-    rec = {"source": source, "date": day, "file": str(path),
+    rec = {"source": source, "date": day,
+           "file": _manifest_rel(path),
            "sha256": digest, "bytes": path.stat().st_size,
            "status": status, "retrieved_at": now_utc(), **meta}
     with open(mf, "a", encoding="utf-8") as f:

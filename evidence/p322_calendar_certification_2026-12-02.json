@@ -1,8 +1,8 @@
 {
- "artifact": "p322_calendar_certification_evidence",
+ "artifact": "p324_calendar_certification_evidence",
  "generated_at": "2026-12-02",
  "admitted_records": 0,
- "note": "Observed trading activity is NOT independently certified calendar status. No session auto-certified. Restrictions preserved.",
+ "note": "Observed trading activity is NOT independently certified calendar status. No session auto-certified. Restrictions preserved. P324: 11-27 bound (VERIFIED_OPEN); per-date symbol-set discrepancies computed; HTTP404/empty NEVER treated as closure. P324: symbol namespaces reconciled via security master (SID->symbol).",
  "dates": {
   "2026-11-29": {
    "calendar_status": "NOT_IN_CALENDAR",
@@ -173,6 +173,34 @@
     "AWAITING_CALENDAR_OWNER_CERTIFICATION"
    ],
    "floorsheet_transaction_count_raw": 48001
+  },
+  "2026-11-27": {
+   "calendar_status": "VERIFIED_OPEN",
+   "session_class": "MISSING_EVIDENCE",
+   "retrieved_at": "2026-12-02T09:04:49.292170+00:00",
+   "raw_artifacts": [
+    {
+     "source": "nepse_official_today_price",
+     "file": "2026-11-27.json",
+     "sha256": "5b894104a2b37da7c86e63ae960fe956558d0714f59ecb3bf689407dc7d8449b",
+     "bytes": 182699,
+     "retrieved_at": "2026-12-02T08:56:41.815586+00:00",
+     "status": "OK"
+    },
+    {
+     "source": "yonepse_floorsheet",
+     "file": "2026-11-27.json",
+     "sha256": "9a9fb1c7eeb529c9243bdabf2bc3227b0d7467375e5531ef0c516077624095a4",
+     "bytes": 2486274,
+     "retrieved_at": "2026-12-02T09:01:51.552437+00:00",
+     "status": "OK"
+    }
+   ],
+   "candidate_rows": null,
+   "calendar_decision_proposal": "ALREADY_CERTIFIED_OPEN",
+   "restrictions": [
+    "AWAITING_AGENT6_ADJUDICATION"
+   ]
   }
  },
  "transaction_disposition_ledgers": {
@@ -212,5 +240,37 @@
    "input_transactions": 42821,
    "tape_rows": 353
   }
- }
+ },
+ "supersedes": "p322_calendar_certification_2026-12-02.json",
+ "official_vs_floorsheet_discrepancies": {
+  "2026-11-27": {
+   "official_symbols": 353,
+   "tape_symbols": 353,
+   "only_official": [],
+   "only_tape": [],
+   "symbol_sets_equal": true
+  },
+  "2026-11-30": {
+   "official_symbols": 358,
+   "tape_symbols": 358,
+   "only_official": [],
+   "only_tape": [],
+   "symbol_sets_equal": true
+  },
+  "2026-12-01": {
+   "official_symbols": 350,
+   "tape_symbols": 350,
+   "only_official": [],
+   "only_tape": [],
+   "symbol_sets_equal": true
+  },
+  "2026-12-02": {
+   "official_symbols": 366,
+   "tape_symbols": 366,
+   "only_official": [],
+   "only_tape": [],
+   "symbol_sets_equal": true
+  }
+ },
+ "symbol_mapping": "nepse_client.getSecurityIDKeyMap (574 instruments) SID->symbol"
 }
