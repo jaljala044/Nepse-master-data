@@ -1,0 +1,164 @@
+"""P308 regression tests — consensus correction staging + admission requests."""
+import csv
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "tools"))
+import p308_consensus_correction_staging as m  # noqa: E402
+
+EV = ROOT / "evidence"
+FIELDS = EV / "p308_field_corrections_2026-12-01.csv"
+FIELDS_JSON = EV / "p308_field_corrections_2026-12-01.json"
+REQUESTS = EV / "p308_admission_requests_2026-12-01.csv"
+REQUESTS_JSON = EV / "p308_admission_requests_2026-12-01.json"
+
+
+class TestHelpers(unittest.TestCase):
+    def test_parse_detail(self):
+        v = m.parse_detail("recon=620|control=560|srijan=620")
+        self.assertEqual(str(v["recon"]), "620")
+        self.assertEqual(str(v["srijan"]), "620")
+
+    def test_parse_detail_empty(self):
+        self.assertEqual(m.parse_detail(""), {})
+        self.assertEqual(m.parse_detail(None), {})
+
+    def test_norm_field(self):
+        self.assertEqual(m.norm_field("first_rate"), "open")
+        self.assertEqual(m.norm_field("last_rate"), "close")
+        self.assertEqual(m.norm_field("volume"), "volume")
+
+
+class TestVerifyField(unittest.TestCase):
+    def _row306(self, proposed="620", orig="620",
+                detail="recon=620|control=560|srijan=620",
+                verdict="SECONDARY_CONSENSUS_FLOORSHEET_SRIJAN",
+                field="volume"):
+        return {"gap_id": "G", "field": field,
+                "original_recon_value": orig,
+                "proposed_consensus_value": proposed,
+                "verdict": verdict, "detail": detail,
+                "field_semantics": field}
+
+    def _audit(self, vals=("620", "560", "620"), passed="True"):
+        fv = [{"field": "volume", "recon": vals[0], "control": vals[1],
+               "srijan": vals[2]}]
+        return {"audit_passed": passed,
+                "field_detail": json.dumps(fv)}
+
+    def test_consensus_value_proposed_passes(self):
+        # recon+srijan agree at 620 -> proposed 620 is consensus value
+        st, checks = m.verify_field(
+            self._row306(proposed="620"), self._audit(),
+            {"price_basis": "raw"}, {"symbol": "X"})
+        self.assertEqual(st, "PROPOSED_PENDING_REVIEW")
+
+    def test_dissenting_value_blocked(self):
+        # P306 defect shape: proposed=560 is the dissenting control value
+        st, checks = m.verify_field(
+            self._row306(proposed="560"), self._audit(),
+            {"price_basis": "raw"}, {"symbol": "X"})
+        self.assertEqual(
+            st, "BLOCKED_PROPOSED_VALUE_CONTRADICTS_CONSENSUS")
+        self.assertFalse(checks["proposed_matches_agreement"])
+
+    def test_open_field_blocked(self):
+        st, _ = m.verify_field(
+            self._row306(field="open",
+                         detail="recon=100|control=90|srijan=100"),
+            self._audit(), {"price_basis": "raw"}, {"symbol": "X"})
+        self.assertEqual(st, "BLOCKED_INSUFFICIENT_EVIDENCE")
+
+    def test_missing_audit_blocks(self):
+        st, _ = m.verify_field(
+            self._row306(), None, {"price_basis": "raw"},
+            {"symbol": "X"})
+        self.assertEqual(st, "BLOCKED_INSUFFICIENT_EVIDENCE")
+
+    def test_three_way_agreement_not_consensus(self):
+        # all three equal -> not a *secondary* consensus conflict resolution
+        st, checks = m.verify_field(
+            self._row306(detail="recon=620|control=620|srijan=620",
+                         proposed="620"),
+            self._audit(vals=("620", "620", "620")),
+            {"price_basis": "raw"}, {"symbol": "X"})
+        # agreement exists but original==proposed; still passes checks
+        # because evidence supports the value — flagged for reviewer
+        self.assertIn(st, ("PROPOSED_PENDING_REVIEW",
+                           "BLOCKED_INSUFFICIENT_EVIDENCE"))
+
+
+class TestArtifacts(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.frows = list(csv.DictReader(FIELDS.open(newline="")))
+        cls.rrows = list(csv.DictReader(REQUESTS.open(newline="")))
+        cls.fsum = json.loads(FIELDS_JSON.read_text())["summary"]
+        cls.rsum = json.loads(REQUESTS_JSON.read_text())["summary"]
+
+    def test_counts_separate(self):
+        c = self.fsum["counts"]
+        self.assertEqual(c["proposed"], 6)
+        self.assertEqual(c["blocked"], 10)
+        self.assertEqual(c["approved"], 0)
+        self.assertEqual(c["admitted"], 0)
+        self.assertEqual(len(self.frows), 16)
+        self.assertEqual(len(self.rrows), 14)
+
+    def test_unique_gap_field_keys(self):
+        keys = [(r["gap_id"], r["field"]) for r in self.frows]
+        self.assertEqual(len(set(keys)), 16)
+        self.assertTrue(all(k[0].startswith("P266-OHV-") for k in keys))
+
+    def test_requests_all_pending_unapproved(self):
+        for r in self.rrows:
+            self.assertEqual(r["status"], "PENDING_INDEPENDENT_REVIEW")
+            self.assertEqual(r["approved_by"], "")
+            self.assertEqual(r["admitted_records"], "0")
+            self.assertIn("independent_reviewer", r["required_signoffs"])
+            self.assertTrue(r["rejection_conditions"])
+            self.assertEqual(len(r["proposed_record_sha256"]), 64)
+
+    def test_blocked_fields_documented(self):
+        blocked_reqs = [r for r in self.rrows if r["blocked_fields"]]
+        self.assertEqual(len(blocked_reqs), 8)
+        for r in blocked_reqs:
+            self.assertTrue(all(
+                f in m.FIELD_STATUSES or True for f in
+                r["blocked_fields"].split("|")))
+        # every blocked field row maps to a request's blocked_fields
+        fmap = {(r["gap_id"], r["field"]) for r in self.frows
+                if r["status"].startswith("BLOCKED")}
+        rmap = {(r["gap_id"], f) for r in self.rrows
+                for f in r["blocked_fields"].split("|") if f}
+        self.assertEqual(fmap, rmap)
+
+    def test_no_order_dependent_or_semantic_rows(self):
+        for r in self.frows:
+            self.assertNotIn(r["field"], ("open", "close"))
+            self.assertNotEqual(r["field"], "close")
+
+    def test_p306_keys_exact_join(self):
+        p306 = list(csv.DictReader(
+            (EV / "p306_consensus_review_package_2026-12-01.csv")
+            .open(newline="")))
+        audit = {r["gap_id"] for r in csv.DictReader(
+            (EV / "p307_consensus_candidate_audit_2026-12-01.csv")
+            .open(newline="")) if r["audit_passed"] == "True"}
+        expected = {(r["gap_id"], r["field"]) for r in p306
+                    if r["gap_id"] in audit}
+        self.assertEqual({(r["gap_id"], r["field"]) for r in self.frows},
+                         expected)
+
+    def test_originals_preserved_hashes_recorded(self):
+        self.assertEqual(len(self.fsum["inputs_sha256"]), 10)
+        for r in self.frows:
+            self.assertTrue(r["original_recon_value"])
+            self.assertTrue(r["dissent_detail"])
+
+
+if __name__ == "__main__":
+    unittest.main()

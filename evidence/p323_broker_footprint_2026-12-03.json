@@ -1,0 +1,20 @@
+{
+ "artifact": "p323_broker_footprint",
+ "generated_at": "2026-12-03T07:13:20+00:00",
+ "methodology_version": "p323-v1",
+ "anchor_date": "2026-11-27",
+ "brokers": 93,
+ "market_turnover_micro": 8191406937172890000,
+ "concentration": {
+  "top5_share_pct": "21.70",
+  "top10_share_pct": "35.00",
+  "top25_share_pct": "62.96"
+ },
+ "identity_status": "UNVERIFIED_CODE_ONLY \u2014 no beneficial ownership, operator identity or manipulation claims",
+ "confidence_rule": "HIGH >=95% 1Y session coverage, MEDIUM >0, else LOW",
+ "outputs": {
+  "p323_broker_footprint_2026-12-03.csv": "95b86ec17ed845c1cf0dfbe6fffd9bdcfc3135bebe4771f61e3bb975fc3dba2c"
+ },
+ "admitted_records": 0,
+ "production_activation": false
+}
