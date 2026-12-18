@@ -25,6 +25,11 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch pinned P168 evidence commit
+        run: |
+          git fetch --no-tags --depth=1 origin 6ea551a289460552162a918f2b740c260204378b
+          git cat-file -e 6ea551a289460552162a918f2b740c260204378b:evidence/p168_security_identities.json
+          git cat-file -e 6ea551a289460552162a918f2b740c260204378b:evidence/p168_lifecycle_universe.json
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
