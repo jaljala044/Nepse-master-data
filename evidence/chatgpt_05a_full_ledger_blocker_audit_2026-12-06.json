@@ -1,0 +1,72 @@
+{
+  "schema": "nepse-certification-blocker-audit-evidence/1",
+  "observation_date_utc": "2026-12-05",
+  "source_repo": "jaljala044/Nepse-master-data",
+  "source_commit": "eada8daa72dad532a770e9542dbf4fce6c507669",
+  "ledger_path": "evidence/bundle_payload_staging_bundle_rel-2026-12-05a_2026-12-05a/certification/canonical_record_certification_2026-12-05a.csv",
+  "ledger_sha256": "cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31",
+  "ledger_bytes": 37756231,
+  "method": "Independently fetched complete ledger with connected GitHub tool; counted every CSV row and unique symbol-security_id-date key; independently recomputed SHA-256 from full ASCII byte stream; matched declared manifest SHA-256 and byte count. No files or eligibility records modified.",
+  "rows": 211311,
+  "unique_keys": 211311,
+  "duplicate_keys": 0,
+  "symbols": 204,
+  "earliest_trade_date": "2015-01-01",
+  "latest_trade_date": "2026-11-27",
+  "eligible_records": 0,
+  "blocked_records": 211311,
+  "dimensions": {
+    "identity_VERIFIED": 211311,
+    "lifecycle_VERIFIED": 211311,
+    "session_VERIFIED": 211311,
+    "source_bytes_VERIFIED": 211311,
+    "source_provenance_VERIFIED": 211311,
+    "price_basis_RAW_UNADJUSTED": 211311,
+    "admission_authority_VERIFIED_IN_LEDGER_ONLY": 211311,
+    "raw_price_eligible_VERIFIED": 211311,
+    "raw_price_authenticated_VERIFIED": 211311,
+    "ca_clearance_UNVERIFIED": 211311,
+    "point_in_time_UNVERIFIED": 211311,
+    "adjusted_series_eligible_UNVERIFIED": 211311,
+    "turnover_SOURCE_TURNOVER_MISSING": 127777,
+    "turnover_SOURCE_TURNOVER_PRESENT_NOT_CARRIED": 83534
+  },
+  "exact_blocker_cohorts": [
+    {
+      "blockers": [
+        "ca_clearance_UNVERIFIED",
+        "point_in_time_UNVERIFIED",
+        "adjusted_series_eligible_UNVERIFIED",
+        "turnover_SOURCE_TURNOVER_MISSING"
+      ],
+      "records": 127777
+    },
+    {
+      "blockers": [
+        "ca_clearance_UNVERIFIED",
+        "point_in_time_UNVERIFIED",
+        "adjusted_series_eligible_UNVERIFIED"
+      ],
+      "records": 83534
+    }
+  ],
+  "year_counts": {
+    "2015": 1446,
+    "2016": 2987,
+    "2017": 6888,
+    "2018": 9795,
+    "2019": 13711,
+    "2020": 12204,
+    "2021": 19251,
+    "2022": 23890,
+    "2023": 30346,
+    "2024": 28344,
+    "2025": 27654,
+    "2026": 34795
+  },
+  "interpretation": "There are zero cohorts with one remaining observed blocker. The missing turnover cohort has four observed blockers; sidecar-present cohort has three. Dimensions overlap and must not be summed. An admission_authority VERIFIED field in this ledger is not evidence of currently authorized owner-signed production admission.",
+  "admitted_records": 0,
+  "production_activation": "HOLD",
+  "quality": "HIGH for the exact committed ledger contents and its declared SHA binding; UNKNOWN for absent independent corporate-action, PIT and owner-signed evidence",
+  "source_provenance": "GitHub committed certification ledger; NOT a live NEPSE market-data certification"
+}
