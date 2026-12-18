@@ -1,0 +1,27 @@
+{
+ "artifact": "p318_june26_decisions",
+ "generated": "2026-12-02",
+ "session": "2026-06-26",
+ "agent8_p95_source": {
+  "branch": "agent8/canonical-release",
+  "commit": "aedcd08a6e27da24484915c792d4b7933f19ce7b",
+  "artifact": "evidence/p95_boundary_recovery_2026-12-02k.csv"
+ },
+ "symbols_evaluated": 359,
+ "official_observations": 359,
+ "sharesansar_observations": 274,
+ "priority_95_tail_symbols": 189,
+ "decision_class_counts": {
+  "TAPE_PARTIAL_MATCH_HLV": 74,
+  "TAPE_CONFIRMS_PUBLISHED": 267,
+  "TAPE_REFUTES_PUBLISHED": 18
+ },
+ "request_type_counts": {
+  "HOLD": 74,
+  "ADMISSION_CANDIDATE": 267,
+  "CORRECTION_CANDIDATE": 18
+ },
+ "root_cause": "repeats_quarantine_match = upstream repeated_adjacent_ohlcv_candidates rule (scanner-pro#14985599288): identical OHLCV on adjacent accepted sessions flagged CANDIDATE_REQUIRES_TRADE_EVIDENCE; tape adjudication now distinguishes genuine repeat from stale carry",
+ "admitted_records": 0,
+ "detail_artifact": "p318_june26_record_decisions_2026-12-02.json"
+}

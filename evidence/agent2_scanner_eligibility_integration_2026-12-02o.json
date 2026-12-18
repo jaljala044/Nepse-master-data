@@ -1,0 +1,80 @@
+{
+ "admitted_records": 0,
+ "cases": [
+  {
+   "case": "real_canonical_rows_no_reviewed_evidence",
+   "rejected": true,
+   "result": "PASS_REJECTED",
+   "rows": 3,
+   "sample_errors": [
+    "2026-01-04:security_identity_unverified",
+    "2026-01-04:equity_lifecycle_unverified",
+    "2026-01-04:session_unverified",
+    "2026-01-04:source_provenance_unverified"
+   ]
+  },
+  {
+   "case": "synthetic_fully_evidenced_fixture",
+   "errors": [],
+   "result": "PASS_ACCEPTED"
+  },
+  {
+   "case": "unsupported_missing_ca_clearance",
+   "errors": [
+    "2026-01-05:corporate_action_clearance_unverified"
+   ],
+   "rejected": true,
+   "result": "PASS_REJECTED"
+  },
+  {
+   "case": "unsupported_unverified_price_basis",
+   "errors": [
+    "2026-01-05:price_basis_unverified"
+   ],
+   "rejected": true,
+   "result": "PASS_REJECTED"
+  },
+  {
+   "case": "unsupported_future_availability",
+   "errors": [
+    "2026-01-05:availability_unverified_or_future"
+   ],
+   "rejected": true,
+   "result": "PASS_REJECTED"
+  },
+  {
+   "case": "unsupported_value_mismatch",
+   "errors": [
+    "2026-01-05:reviewed_values_mismatch"
+   ],
+   "rejected": true,
+   "result": "PASS_REJECTED"
+  },
+  {
+   "case": "unsupported_non_equity",
+   "errors": [
+    "2026-01-05:equity_lifecycle_unverified"
+   ],
+   "rejected": true,
+   "result": "PASS_REJECTED"
+  },
+  {
+   "case": "unsupported_unapproved_source",
+   "errors": [
+    "2026-01-05:source_provenance_unverified"
+   ],
+   "rejected": true,
+   "result": "PASS_REJECTED"
+  }
+ ],
+ "consumer": "nepse-elite-ai-scanner-pro backend/app/scanner_eligibility.assess",
+ "fixtures": "synthetic labelled test rows only - no real data promoted",
+ "kind": "agent2_scanner_eligibility_integration",
+ "schema_version": 1,
+ "summary": {
+  "all_behave_correctly": true,
+  "cases": 8,
+  "note": "real canonical rows have no reviewed manifest entries; certification ledger reports 0 eligible; BUY remains disabled",
+  "real_records_eligible": 0
+ }
+}

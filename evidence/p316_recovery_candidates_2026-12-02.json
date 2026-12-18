@@ -1,0 +1,31 @@
+{
+ "artifact": "p316_recovery_candidates",
+ "generated": "2026-12-02",
+ "methodology_version": "p316_recovery_v2",
+ "approval_contract": "p150.approval.v1",
+ "staging_manifest": "evidence/p316_staging_manifest_2026-12-02.json",
+ "year_shards": {
+  "2017": "p316_recovery_candidates_2017_2026-12-02.json",
+  "2018": "p316_recovery_candidates_2018_2026-12-02.json",
+  "2019": "p316_recovery_candidates_2019_2026-12-02.json",
+  "2020": "p316_recovery_candidates_2020_2026-12-02.json",
+  "2021": "p316_recovery_candidates_2021_2026-12-02.json",
+  "2026": "p316_recovery_candidates_2026_2026-12-02.json"
+ },
+ "gate_request_shards": {
+  "2017": "p316_gate_requests_2017_2026-12-02.json",
+  "2018": "p316_gate_requests_2018_2026-12-02.json",
+  "2019": "p316_gate_requests_2019_2026-12-02.json",
+  "2020": "p316_gate_requests_2020_2026-12-02.json",
+  "2021": "p316_gate_requests_2021_2026-12-02.json",
+  "2026": "p316_gate_requests_2026_2026-12-02.json"
+ },
+ "record_candidates": 0,
+ "missing_pairs": 2323,
+ "field_status_counts": {
+  "UNRESOLVED_SINGLE_SOURCE": 5582,
+  "CANDIDATE_CONSENSUS": 8348,
+  "NO_EVIDENCE": 8
+ },
+ "admitted_records": 0
+}

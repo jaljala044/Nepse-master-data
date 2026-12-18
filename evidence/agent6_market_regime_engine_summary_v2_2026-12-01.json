@@ -1,0 +1,40 @@
+{
+ "artifact": "agent6_market_regime_engine",
+ "version": "v2-math-acceptance",
+ "generated": "2026-12-01",
+ "baseline_commit": "74a5d00f42fc16c0712cc35635bf3d57588dd950",
+ "defects_resolved": "M45-M53 (engine math), M54-M56 (risk gates)",
+ "T02_breadth_v2": {
+  "rows": 2561,
+  "file": "agent6_breadth_intelligence_v2_2026-12-01.csv"
+ },
+ "T05_rotation_v2": {
+  "rows": 35412,
+  "file": "agent6_sector_rotation_intelligence_v2_2026-12-01.csv"
+ },
+ "T03_T04_regime_v2_1": {
+  "rows": 2721,
+  "file": "agent6_market_regime_v2_2026-12-01.csv"
+ },
+ "T06_risk_v2": {
+  "rows": 2695,
+  "file": "agent6_market_risk_dashboard_v2_2026-12-01.csv"
+ },
+ "T07_exposure_v2": {
+  "rows": 2695,
+  "file": "agent6_market_exposure_rules_v2_2026-12-01.csv"
+ },
+ "T08_stability_v2": {
+  "MARKDOWN": 873,
+  "BULL": 791,
+  "CORRECTION": 557,
+  "SIDEWAYS": 325,
+  "MARKUP": 58,
+  "UNSCORED_INSUFFICIENT_INPUTS": 49,
+  "ACCUMULATION": 42,
+  "DISTRIBUTION": 26
+ },
+ "api": "agent6_market_intelligence_api_v2.json",
+ "v1_outputs_preserved": true,
+ "admitted_records": 0
+}

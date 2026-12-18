@@ -1,0 +1,44 @@
+{
+ "admitted_records": 0,
+ "blocking_dimensions": [
+  "ca_clearance=UNVERIFIED (no per-record CA evidence)",
+  "price_basis=RAW_UNADJUSTED (not approved adjusted basis)"
+ ],
+ "buy_signals": "DISABLED - scanner assess() rejects every row; no evidence combination currently yields eligibility",
+ "certification_ledger": "evidence/canonical_record_certification_2026-12-02n.csv",
+ "certification_ledger_sha256": "8152cb0ceca0bdb4a602bd08536d12b2651b9bfb3733510a989b084096f82c84",
+ "consumer": "nepse-elite-ai-scanner-pro backend/app/scanner_eligibility.assess",
+ "dimension_counts": {
+  "admission_authority=VERIFIED": 211311,
+  "ca_clearance=UNVERIFIED": 211311,
+  "eligible=BLOCKED": 211311,
+  "identity=VERIFIED": 211311,
+  "lifecycle=VERIFIED": 211311,
+  "point_in_time=VERIFIED": 211311,
+  "price_basis=RAW_UNADJUSTED": 211311,
+  "session=VERIFIED": 211311,
+  "source_provenance=VERIFIED": 211311
+ },
+ "eligible_records": 0,
+ "eligible_symbols": 0,
+ "generation_id": "rel-2026-12-02m",
+ "kind": "scanner_record_eligibility_manifest",
+ "records": 211311,
+ "schema_version": 1,
+ "symbols": 204,
+ "warmup_coverage": {
+  "note": "0 because no record is evidence-eligible; canonical (uncertified) contiguous coverage reported separately in release_security_coverage",
+  "w150": {
+   "symbols_with_150_eligible_contiguous": 0
+  },
+  "w200": {
+   "symbols_with_200_eligible_contiguous": 0
+  },
+  "w252": {
+   "symbols_with_252_eligible_contiguous": 0
+  },
+  "w50": {
+   "symbols_with_50_eligible_contiguous": 0
+  }
+ }
+}

@@ -1,0 +1,188 @@
+{
+ "acceptance_gates": {
+  "approval_chain_valid": true,
+  "canonical_nonempty": true,
+  "five_year_coverage": true,
+  "lifecycle_coverage_gt_50pct": true,
+  "no_synthetic_prices": true,
+  "scope_clean": true,
+  "three_year_coverage": true
+ },
+ "ai_training_eligibility": "blocked_pending_independent_review",
+ "backtesting_eligibility": "blocked_pending_independent_review",
+ "coverage_by_dataset": {
+  "calendar": 6472,
+  "floorsheet": "referenced_not_emitted",
+  "ohlcv": 211311,
+  "security_master": 281
+ },
+ "coverage_by_security": {
+  "distinct_symbols": 204,
+  "lifecycle_coverage_ratio": 0.726
+ },
+ "coverage_by_year": {
+  "1997": {
+   "records": 0,
+   "sessions": 105
+  },
+  "1998": {
+   "records": 0,
+   "sessions": 191
+  },
+  "1999": {
+   "records": 0,
+   "sessions": 218
+  },
+  "2000": {
+   "records": 0,
+   "sessions": 188
+  },
+  "2001": {
+   "records": 0,
+   "sessions": 190
+  },
+  "2002": {
+   "records": 0,
+   "sessions": 192
+  },
+  "2003": {
+   "records": 0,
+   "sessions": 195
+  },
+  "2004": {
+   "records": 0,
+   "sessions": 191
+  },
+  "2005": {
+   "records": 0,
+   "sessions": 224
+  },
+  "2006": {
+   "records": 0,
+   "sessions": 224
+  },
+  "2007": {
+   "records": 0,
+   "sessions": 232
+  },
+  "2008": {
+   "records": 0,
+   "sessions": 226
+  },
+  "2009": {
+   "records": 0,
+   "sessions": 233
+  },
+  "2010": {
+   "records": 0,
+   "sessions": 228
+  },
+  "2011": {
+   "records": 0,
+   "sessions": 229
+  },
+  "2012": {
+   "records": 0,
+   "sessions": 230
+  },
+  "2013": {
+   "records": 0,
+   "sessions": 230
+  },
+  "2014": {
+   "records": 0,
+   "sessions": 227
+  },
+  "2015": {
+   "records": 1446,
+   "sessions": 217
+  },
+  "2016": {
+   "records": 2987,
+   "sessions": 231
+  },
+  "2017": {
+   "records": 6888,
+   "sessions": 230
+  },
+  "2018": {
+   "records": 9795,
+   "sessions": 240
+  },
+  "2019": {
+   "records": 13711,
+   "sessions": 245
+  },
+  "2020": {
+   "records": 12204,
+   "sessions": 184
+  },
+  "2021": {
+   "records": 19251,
+   "sessions": 239
+  },
+  "2022": {
+   "records": 23890,
+   "sessions": 242
+  },
+  "2023": {
+   "records": 30346,
+   "sessions": 227
+  },
+  "2024": {
+   "records": 28344,
+   "sessions": 232
+  },
+  "2025": {
+   "records": 27654,
+   "sessions": 225
+  },
+  "2026": {
+   "records": 34795,
+   "sessions": 207
+  }
+ },
+ "eligible_record_counts": {
+  "archive_pre2011": 0,
+  "canonical": 211311
+ },
+ "external_dependencies": {
+  "pr35_purge_2011_2014": "chore/purge-2011-2014@502ac911",
+  "pr36_reconstruction_integrity": "p316/p320-reconstruction-integrity",
+  "pr37_correction_staging_hardening": "p309/p308-hardening",
+  "pr39_correction_pipeline_integrity": "p312/correction-integrity",
+  "pr40_consolidated_correction": "p313/consolidated-correction",
+  "pr41_floorsheet_broker_readiness": "p321/floorsheet-broker-intelligence",
+  "pr42_unresolved_field_recovery": "agent6/ohlcv-evidence-recovery",
+  "scanner_contract": "evidence/p254_scanner_data_contract.json"
+ },
+ "failed_gates": [],
+ "generated_at_utc": "2026-12-01T20:56:52.711631+00:00",
+ "generation_id": "rel-2026-12-02",
+ "held_record_counts": {
+  "duplicate_admitted_key": 37699,
+  "session_not_in_calendar": 15
+ },
+ "held_total": 37714,
+ "kind": "release_acceptance_report",
+ "methodology_version": "canonical-release-1.0.0",
+ "production_activation_eligibility": "blocked_no_human_release",
+ "rejected_record_counts": {
+  "excluded_window_2011_2014": 1725,
+  "not_admitted": 337092
+ },
+ "rolling_windows": {
+  "five_year": {
+   "records": 147079,
+   "sessions": 1156,
+   "start": "2021-11-27"
+  },
+  "three_year": {
+   "records": 94190,
+   "sessions": 686,
+   "start": "2023-11-27"
+  }
+ },
+ "scanner_compatibility": "see contract subcommand",
+ "schema_version": 1
+}

@@ -142,8 +142,24 @@ def _check_decision_log(root: Path, stamp: str, expected_states: dict):
     return problems, states
 
 
+def _operator_keyring(trusted_keys):
+    """Approval-signature keyring for record-approval verification.
+    Same trust model as release_gate: explicit path or
+    NEPSE_OPERATOR_KEYRING; empty ring -> every signature check
+    fails closed."""
+    import os
+    path = trusted_keys or os.environ.get("NEPSE_OPERATOR_KEYRING")
+    if not path:
+        return {}
+    try:
+        return _p156.load_keyring(str(path))
+    except Exception:
+        return {}
+
+
 def audit(root: Path, report_path: str | None = None,
-          check_log: bool = True) -> dict:
+          check_log: bool = True, trusted_keys=None) -> dict:
+    keyring = _operator_keyring(trusted_keys)
     root = Path(root)
     out = {
         "audit_version": AUDIT_VERSION,
@@ -264,7 +280,7 @@ def audit(root: Path, report_path: str | None = None,
             else:
                 referenced.add(rsha)
                 perr, _ = _rg.verify_record_approval(
-                    root, rsha, esha, request)
+                    root, rsha, esha, request, keyring=keyring)
                 if perr:
                     rec["reasons"].extend(f"approval:{e}" for e in perr)
             # 5. decision-log agreement
@@ -339,10 +355,12 @@ def _find_report_for_replay(root: Path, stamp: str | None):
     return _find_report(root, None)
 
 
-def replay(root: Path, stamp: str | None = None) -> dict:
+def replay(root: Path, stamp: str | None = None,
+           trusted_keys=None) -> dict:
     """Deterministic reconstruction: recompute every record decision from
     preserved artifacts, verify the decision log, and diff against the
     committed report. Read-only."""
+    keyring = _operator_keyring(trusted_keys)
     root = Path(root)
 
     def _out(status, **kw):
@@ -379,7 +397,7 @@ def replay(root: Path, stamp: str | None = None) -> dict:
         esha = _rg.record_evidence_sha256(
             src, request, request.get("tier_report_sha256"))
         perr, _ = _rg.verify_record_approval(
-            root, rsha, esha, request)
+            root, rsha, esha, request, keyring=keyring)
         expected = "RELEASED" if not perr else "BLOCKED_APPROVAL"
         reconstructed.append({
             "key": src["key"], "record_sha256": rsha,
@@ -496,13 +514,18 @@ def main() -> int:
         else:
             sp.add_argument("--stamp", default=None)
         sp.add_argument("--out", default=None)
+        sp.add_argument("--trusted-keys", default=None,
+                        help="operator keyring for approval signature "
+                             "verification (or NEPSE_OPERATOR_KEYRING)")
         sp.set_defaults(fn=audit if name == "audit" else replay)
     args = ap.parse_args()
     if args.cmd == "audit":
         result = audit(Path(args.root), args.report,
-                       check_log=not args.no_log)
+                       check_log=not args.no_log,
+                       trusted_keys=args.trusted_keys)
     else:
-        result = replay(Path(args.root), args.stamp)
+        result = replay(Path(args.root), args.stamp,
+                        trusted_keys=args.trusted_keys)
     text = json.dumps(result, indent=1, sort_keys=True) + "\n"
     if args.out:
         Path(args.out).write_text(text)
