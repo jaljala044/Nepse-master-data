@@ -49,6 +49,7 @@
   "2026-11-26",
   "2026-11-27"
  ],
+ "ca_coverage": "AVAILABLE",
  "records": [
   {
    "date": "2026-08-27",
@@ -2765,8 +2766,9 @@
    "date": "2026-08-27",
    "symbol": "SEF2",
    "security_id": "9348",
-   "inventory": "RESTRICTED_PRICE_BASIS",
+   "inventory": "CONFLICT_QUARANTINE",
    "reasons": [
+    "oddlot_semantics_unverified_non_equity",
     "p333_adjudicated"
    ],
    "evidence_sha256": "7bfd1309d845cad0de7d55780f51ee79e4d095b64d7b340b32701d3e311407dc"
@@ -4445,8 +4447,9 @@
    "date": "2026-08-31",
    "symbol": "HIDCLP",
    "security_id": "8111",
-   "inventory": "RESTRICTED_PRICE_BASIS",
+   "inventory": "CONFLICT_QUARANTINE",
    "reasons": [
+    "oddlot_semantics_unverified_non_equity",
     "tape_restricted_price_basis"
    ],
    "evidence_sha256": "6db36d2747021262fcc245dcead09995de4efa3671f0da53e7b2fa1e10a1f973"
@@ -5375,8 +5378,9 @@
    "date": "2026-08-31",
    "symbol": "NICAD2091",
    "security_id": "9266",
-   "inventory": "RESTRICTED_PRICE_BASIS",
+   "inventory": "CONFLICT_QUARANTINE",
    "reasons": [
+    "oddlot_semantics_unverified_non_equity",
     "tape_restricted_price_basis"
    ],
    "evidence_sha256": "6db36d2747021262fcc245dcead09995de4efa3671f0da53e7b2fa1e10a1f973"
@@ -11337,8 +11341,9 @@
    "date": "2026-09-02",
    "symbol": "HIDCLP",
    "security_id": "8111",
-   "inventory": "RESTRICTED_PRICE_BASIS",
+   "inventory": "CONFLICT_QUARANTINE",
    "reasons": [
+    "oddlot_semantics_unverified_non_equity",
     "tape_restricted_price_basis"
    ],
    "evidence_sha256": "e2116797b25c9be462d5ed81fb89951233b384d21fb827e91608b748591099ab"
@@ -18370,8 +18375,9 @@
    "date": "2026-09-07",
    "symbol": "HIDCLP",
    "security_id": "8111",
-   "inventory": "RESTRICTED_PRICE_BASIS",
+   "inventory": "CONFLICT_QUARANTINE",
    "reasons": [
+    "oddlot_semantics_unverified_non_equity",
     "tape_restricted_price_basis"
    ],
    "evidence_sha256": "2b7862cb8ab61adcb5c492121b65e4d0562ee8cb9062300657957bbb9bd4c20e"
@@ -28742,8 +28748,9 @@
    "date": "2026-09-15",
    "symbol": "HIDCLP",
    "security_id": "8111",
-   "inventory": "RESTRICTED_PRICE_BASIS",
+   "inventory": "CONFLICT_QUARANTINE",
    "reasons": [
+    "oddlot_semantics_unverified_non_equity",
     "tape_restricted_price_basis"
    ],
    "evidence_sha256": "1c3520739a8ac35e8ec885be7e663dc086d4d21413d8ce5d967b49814ac96568"
@@ -29152,8 +29159,9 @@
    "date": "2026-09-15",
    "symbol": "LVF2",
    "security_id": "9198",
-   "inventory": "RESTRICTED_PRICE_BASIS",
+   "inventory": "CONFLICT_QUARANTINE",
    "reasons": [
+    "oddlot_semantics_unverified_non_equity",
     "tape_restricted_price_basis"
    ],
    "evidence_sha256": "1c3520739a8ac35e8ec885be7e663dc086d4d21413d8ce5d967b49814ac96568"
@@ -32193,8 +32201,9 @@
    "date": "2026-09-16",
    "symbol": "HIDCLP",
    "security_id": "8111",
-   "inventory": "RESTRICTED_PRICE_BASIS",
+   "inventory": "CONFLICT_QUARANTINE",
    "reasons": [
+    "oddlot_semantics_unverified_non_equity",
     "tape_restricted_price_basis"
    ],
    "evidence_sha256": "123824a2fdc9b8a6bdeeb61a051183d5a84ed4998f89ff3ef3e9651bb4af8b24"
@@ -35714,8 +35723,9 @@
    "date": "2026-09-22",
    "symbol": "HIDCLP",
    "security_id": "8111",
-   "inventory": "RESTRICTED_PRICE_BASIS",
+   "inventory": "CONFLICT_QUARANTINE",
    "reasons": [
+    "oddlot_semantics_unverified_non_equity",
     "tape_restricted_price_basis"
    ],
    "evidence_sha256": "1f08d06c1519efa727b1249df6769ffbae2bc62105aa6e813bd6c88c60dfeb67"
@@ -40595,8 +40605,9 @@
    "date": "2026-09-23",
    "symbol": "PBD93",
    "security_id": "9354",
-   "inventory": "RESTRICTED_PRICE_BASIS",
+   "inventory": "CONFLICT_QUARANTINE",
    "reasons": [
+    "oddlot_semantics_unverified_non_equity",
     "tape_restricted_price_basis"
    ],
    "evidence_sha256": "e3f864984d571b454a943ae90be0a838ebe13270b54a047181dd3cd643f8e8f7"
@@ -53609,8 +53620,9 @@
    "date": "2026-09-30",
    "symbol": "ICFCD83",
    "security_id": "2882",
-   "inventory": "RESTRICTED_PRICE_BASIS",
+   "inventory": "CONFLICT_QUARANTINE",
    "reasons": [
+    "oddlot_semantics_unverified_non_equity",
     "tape_restricted_price_basis"
    ],
    "evidence_sha256": "c5b06b566d58c9360bb6162bbaf4a4e597ca23bea81830e8590a9e67e052aeda"
@@ -60571,8 +60583,9 @@
    "date": "2026-10-02",
    "symbol": "HEIP",
    "security_id": "700",
-   "inventory": "RESTRICTED_PRICE_BASIS",
+   "inventory": "CONFLICT_QUARANTINE",
    "reasons": [
+    "oddlot_semantics_unverified_non_equity",
     "tape_restricted_price_basis"
    ],
    "evidence_sha256": "5f93f558219a2fbd881224517a8402246368a4a08a81c2b312eb15db70a29cd4"
@@ -60611,8 +60624,9 @@
    "date": "2026-10-02",
    "symbol": "HIDCLP",
    "security_id": "8111",
-   "inventory": "RESTRICTED_PRICE_BASIS",
+   "inventory": "CONFLICT_QUARANTINE",
    "reasons": [
+    "oddlot_semantics_unverified_non_equity",
     "tape_restricted_price_basis"
    ],
    "evidence_sha256": "5f93f558219a2fbd881224517a8402246368a4a08a81c2b312eb15db70a29cd4"
@@ -63791,8 +63805,9 @@
    "date": "2026-10-05",
    "symbol": "EBLD85",
    "security_id": "8119",
-   "inventory": "RESTRICTED_PRICE_BASIS",
+   "inventory": "CONFLICT_QUARANTINE",
    "reasons": [
+    "oddlot_semantics_unverified_non_equity",
     "tape_restricted_price_basis"
    ],
    "evidence_sha256": "45d4b797f05eb1aadcddce54496578c8f46091fabcc7feb698130ee508642bba"
@@ -67542,8 +67557,9 @@
    "date": "2026-10-06",
    "symbol": "GBIMESY2",
    "security_id": "9269",
-   "inventory": "RESTRICTED_PRICE_BASIS",
+   "inventory": "CONFLICT_QUARANTINE",
    "reasons": [
+    "oddlot_semantics_unverified_non_equity",
     "tape_restricted_price_basis"
    ],
    "evidence_sha256": "5fb37962ed572abc7ed610791384942df246222ee3f27656fbbc743a74d249c7"
@@ -88849,6 +88865,7 @@
    "security_id": "700",
    "inventory": "CONFLICT_QUARANTINE",
    "reasons": [
+    "oddlot_semantics_unverified_non_equity",
     "p333_adjudicated",
     "tape_restricted_price_basis"
    ],
@@ -107624,8 +107641,9 @@
    "date": "2026-11-02",
    "symbol": "PBD93",
    "security_id": "9354",
-   "inventory": "RESTRICTED_PRICE_BASIS",
+   "inventory": "CONFLICT_QUARANTINE",
    "reasons": [
+    "oddlot_semantics_unverified_non_equity",
     "tape_restricted_price_basis"
    ],
    "evidence_sha256": "575724b46f9b86a29cc9e6231f84a1c0469bf5fd8292a69415906193b6d0f23f"
@@ -107824,8 +107842,9 @@
    "date": "2026-11-02",
    "symbol": "RBCLPO",
    "security_id": "634",
-   "inventory": "RESTRICTED_PRICE_BASIS",
+   "inventory": "CONFLICT_QUARANTINE",
    "reasons": [
+    "oddlot_semantics_unverified_non_equity",
     "tape_restricted_price_basis"
    ],
    "evidence_sha256": "575724b46f9b86a29cc9e6231f84a1c0469bf5fd8292a69415906193b6d0f23f"
@@ -113685,8 +113704,9 @@
    "date": "2026-11-05",
    "symbol": "LSD92",
    "security_id": "9355",
-   "inventory": "RESTRICTED_PRICE_BASIS",
+   "inventory": "CONFLICT_QUARANTINE",
    "reasons": [
+    "oddlot_semantics_unverified_non_equity",
     "tape_restricted_price_basis"
    ],
    "evidence_sha256": "8040f80dfbfc7cdc2a0aae4207621f095456142d351cd3d54559e66ab3d89c81"
@@ -135909,8 +135929,9 @@
    "date": "2026-11-20",
    "symbol": "SHINED",
    "security_id": "9286",
-   "inventory": "RESTRICTED_PRICE_BASIS",
+   "inventory": "CONFLICT_QUARANTINE",
    "reasons": [
+    "oddlot_semantics_unverified_non_equity",
     "tape_restricted_price_basis"
    ],
    "evidence_sha256": "9a644c28d45388989a9d7cb9fff21b5bfe37404bef084ab0682bcdbe6a0b9585"
@@ -149983,8 +150004,9 @@
    "date": "2026-11-26",
    "symbol": "SBID83",
    "security_id": "8110",
-   "inventory": "RESTRICTED_PRICE_BASIS",
+   "inventory": "CONFLICT_QUARANTINE",
    "reasons": [
+    "oddlot_semantics_unverified_non_equity",
     "tape_restricted_price_basis"
    ],
    "evidence_sha256": "0b5ebdd35f8862916d2ea45f70479f5fb4c0c3a74938998c06011d4c270f5f9a"
@@ -154335,8 +154357,8 @@
   "official_records": 15424,
   "by_inventory": {
    "REVIEW_READY": 11743,
-   "RESTRICTED_PRICE_BASIS": 3548,
-   "CONFLICT_QUARANTINE": 58,
+   "RESTRICTED_PRICE_BASIS": 3528,
+   "CONFLICT_QUARANTINE": 78,
    "INCOMPLETE_EVIDENCE": 75
   }
  }

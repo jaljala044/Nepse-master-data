@@ -693,7 +693,8 @@ def fetch_yonepse_floorsheet(day):
     # rate,amount,time), not OHLCV bars. We do NOT reconstruct candles
     # here (Agent-7 owns chronology); we emit order-independent tape
     # aggregates H/L/V/T/txn_count only, flagged FLOOR_TAPE_FIELDS_ONLY.
-    recs, tst = aggregate_floorsheet_tape(payload, day)
+    recs, tst = aggregate_floorsheet_tape(
+        payload, day, quarantined_sids=load_external_quarantine(day))
     if recs is None:
         return {"records": [], "raw_bytes": body,
                 "tape_symbols": 0}, {
@@ -718,11 +719,46 @@ def fetch_yonepse_floorsheet(day):
         "sha256": sha256_bytes(body)}
 
 
-def aggregate_floorsheet_tape(payload, day):
+EXTERNAL_QUARANTINE_FILE = os.environ.get(
+    "NEPSE_TXN_QUARANTINE_FILE", "")
+
+
+def load_external_quarantine(day):
+    """H-J: security_ids under external transaction quarantine for
+    `day`. Optional JSON file: {"<date>": ["<security_id>", ...]} or
+    list of {"date","security_id"} / {"trade_date","security_id"}.
+    Absent/unreadable -> empty set (internal conflict quarantine in
+    aggregate_floorsheet_tape still applies)."""
+    if not EXTERNAL_QUARANTINE_FILE:
+        return set()
+    try:
+        d = json.loads(Path(EXTERNAL_QUARANTINE_FILE).read_text())
+    except Exception:  # noqa: BLE001
+        return set()
+    out = set()
+    if isinstance(d, dict):
+        for k in (day, day.replace("-", "")):
+            out.update(str(s) for s in d.get(k, []))
+    elif isinstance(d, list):
+        for r in d:
+            if isinstance(r, dict) and str(
+                    r.get("date") or r.get("trade_date") or ""
+                    )[:10] == day:
+                sid = r.get("security_id") or r.get("stockId")
+                if sid is not None:
+                    out.add(str(sid))
+    return out
+
+
+def aggregate_floorsheet_tape(payload, day, quarantined_sids=None):
     """Contract-deduplicated tape aggregation -> per-symbol
     order-independent H/L/V/T/txn_count. Returns (recs, stats) or
     (None, {}) for non-tape payloads. Dedup key = contractId
-    (provisional pending Agent-5 canonical contract-dedup module)."""
+    (provisional pending Agent-5 canonical contract-dedup module).
+    `quarantined_sids`: security_ids under external (e.g. Agent-7/Agent-5)
+    quarantine for this date — their transactions contribute NOTHING
+    to verified aggregates (H-J)."""
+    quarantined_sids = {str(s) for s in (quarantined_sids or ())}
     txns = payload.get("transactions") if isinstance(payload, dict) \
         else None
     if not isinstance(txns, list):
@@ -768,6 +804,9 @@ def aggregate_floorsheet_tape(payload, day):
         cid = t[i_cid] if i_cid is not None and i_cid < len(t) else None
         if cid is None:
             disp["RESTRICTED_NO_CONTRACT_ID"] += 1
+            continue
+        if str(t[i_sid]) in quarantined_sids:
+            disp["EXTERNAL_QUARANTINE"] += 1
             continue
         if cid in conflict_cids:
             disp["CONFLICTING_DUPLICATE"] += 1
@@ -1009,6 +1048,15 @@ def normalize_records(source, raw_items, day, prev_bars=None,
             row["flags"].append("SOURCE_DATE_MISMATCH")
             flags["SOURCE_DATE_MISMATCH"] = \
                 flags.get("SOURCE_DATE_MISMATCH", 0) + 1
+        elif not src_date and (source == "sharesansar_history" or
+                               any(k in it for k in
+                                   ("businessDate", "d", "date",
+                                    "trading_date"))):
+            # H-E: record types that carry per-row dates must have
+            # one; missing -> incomplete evidence, never assumed
+            row["flags"].append("MISSING_BUSINESS_DATE")
+            flags["MISSING_BUSINESS_DATE"] = \
+                flags.get("MISSING_BUSINESS_DATE", 0) + 1
         # ---- validation / quarantine flags (review, not auto-reject)
         o, h, l, c = (dec(vals[k]) for k in
                       ("open", "high", "low", "close"))
@@ -1030,6 +1078,21 @@ def normalize_records(source, raw_items, day, prev_bars=None,
             row["flags"].append("NONINTEGRAL_VOLUME")
             flags["NONINTEGRAL_VOLUME"] = \
                 flags.get("NONINTEGRAL_VOLUME", 0) + 1
+        # H-C: negative turnover is impossible evidence -> quarantine
+        tnv = dec(vals["turnover"]) if vals["turnover"] is not None \
+            else None
+        if tnv is not None and tnv < 0:
+            row["flags"].append("NEGATIVE_TURNOVER")
+            flags["NEGATIVE_TURNOVER"] = \
+                flags.get("NEGATIVE_TURNOVER", 0) + 1
+        # H-D: txn_count must be a nonnegative integer
+        tcn = dec(vals["txn_count"]) \
+            if vals["txn_count"] is not None else None
+        if vals["txn_count"] is not None and (
+                tcn is None or tcn != tcn.to_integral_value() or tcn < 0):
+            row["flags"].append("INVALID_TXN_COUNT")
+            flags["INVALID_TXN_COUNT"] = \
+                flags.get("INVALID_TXN_COUNT", 0) + 1
         # ---- duplicate key handling: preserve conflicts
         key = (sym, day)
         prior = by_key.get(key)
@@ -1057,7 +1120,9 @@ def normalize_records(source, raw_items, day, prev_bars=None,
             flags["REVIEW_IDENTICAL_ADJACENT"] = \
                 flags.get("REVIEW_IDENTICAL_ADJACENT", 0) + 1
         hard = {"INVALID_GEOMETRY", "NONPOSITIVE_PRICE",
-                "NEGATIVE_VOLUME", "NONINTEGRAL_VOLUME",
+                "NEGATIVE_VOLUME", "NEGATIVE_TURNOVER",
+                "NONINTEGRAL_VOLUME", "INVALID_TXN_COUNT",
+                "MISSING_BUSINESS_DATE",
                 "CONFLICTING_DUPLICATE_QUARANTINED",
                 "SOURCE_DATE_MISMATCH"}
         row["trading_status"] = "QUARANTINED" if hard & \
@@ -1610,7 +1675,9 @@ def rebuild_day(day, cal=None):
         if src == "nepse_official_today_price":
             items = payload.get("content") or []
         elif src == "yonepse_floorsheet":
-            recs, _st = aggregate_floorsheet_tape(payload, day)
+            recs, _st = aggregate_floorsheet_tape(
+                payload, day,
+                quarantined_sids=load_external_quarantine(day))
             items = recs or []
         elif src == "sharesansar_history":
             continue  # per-symbol files; handled by reconcile

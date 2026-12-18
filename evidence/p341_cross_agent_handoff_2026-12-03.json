@@ -1,0 +1,92 @@
+{
+ "artifact": "p341_cross_agent_handoff",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "producer": {
+  "branch": "agent1/p338-p342-final-acceptance",
+  "recovered_sessions": 44
+ },
+ "agent10_missing_original_values": {
+  "artifact": "/private/tmp/agent10-wt/evidence/agent10_missing_original_value_disposition_2026-12-03.json",
+  "sha256": "c96ffed1ee341cdc8a727ceeda63942a538e62cc0abd85ab2b525ca8ffa379f2",
+  "missing": 66,
+  "by_field": {
+   "turnover": 60,
+   "volume": 6
+  },
+  "overlap_with_agent1_scope": 0,
+  "disposition": "ZERO overlap \u2014 all 66 records are 2014-2020 exception_ledger keys whose source feed lacks volume/turnover columns; permanent restriction stands, nothing fabricated"
+ },
+ "agent8_turnover_present_not_carried": {
+  "inventory_rows": 83534,
+  "inventory_sha256": "ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1",
+  "overlap_in_44_sessions": 8947,
+  "exact_agree": 8947,
+  "conflicts": 0,
+  "no_official_row": 0,
+  "corroboration_csv": "p341_agent8_turnover_corroboration_2026-12-03.csv",
+  "corroboration_csv_sha256": "161b91f94679669edf6548cd55d3c1b6bfa3978615156d1ac8af3238371fccce",
+  "consumer_note": "8,947 records now carry dual-source turnover evidence (Agent-8 inventory + hash-bound official payload); conflicts preserved, none manufactured"
+ },
+ "agent6_calendar_index_dependencies": {
+  "uncovered_session_dates": [
+   "2026-11-29",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02"
+  ],
+  "evidence": [
+   "evidence/p322_calendar_certification_2026-12-02.json",
+   "evidence/p324_calendar_evidence_2026-12-02.json",
+   "evidence/p337_continuity_readiness_2026-12-03.json"
+  ],
+  "index_data": "nepse_live_snapshot probed; no systematic index acquisition \u2014 index values remain an Agent-6 dependency"
+ },
+ "agent5_source_difference_dates": {
+  "dates": [
+   "2026-08-27",
+   "2026-08-31",
+   "2026-09-02",
+   "2026-09-03",
+   "2026-09-07",
+   "2026-09-09",
+   "2026-09-16",
+   "2026-09-22",
+   "2026-09-23",
+   "2026-09-24",
+   "2026-09-28",
+   "2026-09-29",
+   "2026-10-01",
+   "2026-10-06",
+   "2026-10-12",
+   "2026-10-13",
+   "2026-10-14",
+   "2026-10-15",
+   "2026-10-16",
+   "2026-10-26",
+   "2026-10-27",
+   "2026-10-28",
+   "2026-10-30",
+   "2026-11-02",
+   "2026-11-05",
+   "2026-11-06",
+   "2026-11-13",
+   "2026-11-17",
+   "2026-11-18",
+   "2026-11-20",
+   "2026-11-23",
+   "2026-11-24",
+   "2026-11-27"
+  ],
+  "evidence": [
+   "evidence/p333_price_discrepancy_adjudication_2026-12-03.json",
+   "evidence/p328_recovered_session_reconciliation_2026-12-03.json"
+  ],
+  "note": "119 residual H/L observations + GCIL aggregate + SEF2 basis preserved unresolved in p340 packages"
+ },
+ "consumer_execution": {
+  "agent9": "8f77d6fe \u2014 orchestrator rc=0, rollback verified",
+  "agent8": "ce766ce1 \u2014 rel-2026-12-02n bundle s consumed",
+  "evidence": "evidence/p337_continuity_readiness_2026-12-03.json"
+ }
+}
