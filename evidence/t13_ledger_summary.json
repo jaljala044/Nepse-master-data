@@ -1,0 +1,17 @@
+{
+ "task": "T13_security_ledger",
+ "methodology": "t13-strict-timestamp-2.1.0",
+ "pairs": 207,
+ "ledger_rows": 70886,
+ "symbol_rows": 70886,
+ "pair_rows": 0,
+ "decision_counts": {
+  "VERIFIED_OC": 68683,
+  "RESTRICTED_OC_MISMATCH": 2172,
+  "RESTRICTED_NO_REFERENCE": 31
+ },
+ "invalid_by_reason": {},
+ "candidate_rows": 70886,
+ "note": "per-symbol decisions; open/close=first/last EXECUTED prices, not official OC; session-level agreement never promotes",
+ "admitted_records": 0
+}
