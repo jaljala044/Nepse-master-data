@@ -32,7 +32,7 @@ P168_COMMIT="6ea551a289460552162a918f2b740c260204378b"
 
 def _git_show(path):
     return subprocess.run(["git","show",f"{P168_COMMIT}:{path}"],cwd=ROOT,
-                          capture_output=True,text=True).stdout
+                          capture_output=True,text=True,check=True).stdout
 
 def load_p168():
     """symbol -> list of identity records (all_symbols + canonical)."""
