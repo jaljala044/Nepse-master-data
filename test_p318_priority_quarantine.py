@@ -103,11 +103,8 @@ class TestP318Certification(unittest.TestCase):
                            d["certified"])
 
     def test_certified_have_provenance(self):
-        p = Path("/Users/mac/Desktop/Nepse Elite V3.01/"
-                 "Nepse-master-data/data/staging/p318_priority_2026-12-02/"
-                 "p318_certified_field_requests_2026-12-02.json")
-        if not p.exists():
-            self.skipTest("staging outside checkout")
+        p = Path(__file__).resolve().parent / "evidence/p_agent4_june26_inputs/p318_certified_field_requests_2026-12-02.json"
+        self.assertTrue(p.is_file(), f"Missing tracked evidence: {p}")
         reqs = json.loads(p.read_text())["requests"]
         self.assertTrue(all(r["provenance_level"] for r in reqs))
         self.assertTrue(all(r["bound_artifacts"] for r in reqs))

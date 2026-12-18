@@ -99,6 +99,8 @@ class TestP316Completeness(unittest.TestCase):
         # zero candidates -> empty request lists are still valid
         staging = Path(self.stageman["staging_dir"])
         if not staging.exists():
+            staging = Path(__file__).resolve().parent / "data/staging" / staging.name
+        if not staging.exists():
             self.skipTest("staged artifacts live outside the repo checkout")
         checked = 0
         for r in csv.DictReader(open(GATEIDX, newline="")):
