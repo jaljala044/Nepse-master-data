@@ -165,15 +165,6 @@ class EligibilityDiagnosticTests(unittest.TestCase):
         self.assertEqual(rows[0]["turnover_recovery_cohort"], "MULTI_SOURCE_EXACT_CANDIDATE_NOT_IMPORTED")
         self.assertIn("TURNOVER:MULTI_SOURCE_CANDIDATE_NOT_IMPORTED", rows[0]["blockers"])
 
-    def test_missing_conflicting_sources_beat_candidate_cohort(self):
-        overlay = [{"symbol": "AAA", "security_id": "1", "trade_date": "2025-01-02",
-                    "turnover_status": "MISSING", "floorsheet_sources": "chukul;hf",
-                    "floorsheet_candidate": "100", "floorsheet_detail": "chukul=100;hf=101",
-                    "sidecar_sha256": "abc"}]
-        rows, _ = diagnose(ledger(), [], overlay, gates())
-        self.assertEqual(rows[0]["turnover_recovery_cohort"], "MULTI_SOURCE_CONFLICT_REVIEW")
-        self.assertIn("TURNOVER:MULTI_SOURCE_CONFLICT", rows[0]["blockers"])
-
     def test_missing_conflicting_sources_are_separated(self):
         overlay = [{"symbol": "AAA", "security_id": "1", "trade_date": "2025-01-02",
                     "turnover_status": "MISSING", "floorsheet_sources": "chukul;hf",
@@ -212,6 +203,36 @@ class EligibilityDiagnosticTests(unittest.TestCase):
             source.write_text("evidence")
             with self.assertRaisesRegex(ValueError, "aliases ledger input"):
                 validate_report_targets({"ledger": source}, source, root / "reports" / "summary.json")
+
+    def test_manifest_named_source_cannot_be_overwritten_by_cli_output(self):
+        import json
+        from tools.historical_gap_audit import turnover_candidates as tc
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "source.csv"
+            original = b"symbol,security_id,trade_date,amount,low,high,volume\nAAA,1,2025-01-02,100,9,11,10\n"
+            source.write_bytes(original)
+            manifest = root / "manifest.json"
+            manifest.write_text(json.dumps({"schema": "nepse-turnover-input/v1", "sources": [{
+                "id": "manifest", "path": source.name,
+                "sha256": hashlib.sha256(original).hexdigest(), "rows": 1,
+                "columns": {name: name for name in tc.FIELDS},
+                "lineage": "fixture", "basis": "RAW_UNADJUSTED", "coverage": "partial",
+                "kind": "direct", "cohort": "primary", "revision": "none",
+            }]}))
+            argv = ["diagnostic"]
+            for name in ("ledger", "turnover", "overlay", "blockers", "ca-evidence"):
+                argv.extend(["--" + name, str(root / (name + ".csv")), "--" + name + "-sha256", "0" * 64])
+            argv.extend(["--candidate-manifest", str(manifest),
+                         "--candidate-manifest-sha256", hashlib.sha256(manifest.read_bytes()).hexdigest(),
+                         "--candidate-output-dir", str(root / "candidate-report"),
+                         "--output", str(source), "--summary", str(root / "summary.json")])
+            with patch("sys.argv", argv), patch.object(diagnostic, "load_verified_input") as load:
+                with self.assertRaisesRegex(ValueError, "aliases candidate_source_0 input"):
+                    diagnostic.main()
+                load.assert_not_called()
+            self.assertEqual(source.read_bytes(), original)
+            self.assertFalse((root / "candidate-report").exists())
 
     def test_report_targets_reject_symlink_alias(self):
         with tempfile.TemporaryDirectory() as tmp:
