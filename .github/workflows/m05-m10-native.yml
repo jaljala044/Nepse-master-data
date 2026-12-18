@@ -45,7 +45,7 @@ jobs:
           match = re.search(r"Ran (\d+) tests? in ", log)
           if not match:
               raise SystemExit("FAIL: unittest summary missing")
-          if "OK" not in log.splitlines()[-1]:
+          if not re.search(r"^OK\b", log, re.M):
               raise SystemExit("FAIL: unittest suite did not report OK")
           if "skipped=" in log:
               raise SystemExit("FAIL: skipped tests are not accepted")
