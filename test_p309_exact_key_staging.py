@@ -1,5 +1,8 @@
 import csv
+import hashlib
 import json
+import os
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -121,19 +124,26 @@ class TestP309ExactKeyStaging(unittest.TestCase):
             st.apply_corrections(nested, self.rows)
         self.assertTrue(st.verify(self.out)["ok"])
 
-    def _dead_capture(self, name=".run.rollback-99999999-0123456789abcdef",
-                      authorized=True):
-        staging = self.root / "data" / "staging"
-        capture = staging / name
-        if authorized:
-            capture.with_name(capture.name + ".authorized").write_text(
-                json.dumps({"pid": 99999999}) + "\n", encoding="utf-8")
-        return capture
+    def _dead_capture(self, name=".run.rollback-99999999-0123456789abcdef"):
+        return self.root / "data" / "staging" / name
+
+    def _authorize_capture(self, capture, **overrides):
+        info = capture.stat()
+        manifest = capture / st.MANIFEST_NAME
+        record = {"pid": 99999999, "inode": info.st_ino,
+                  "device": info.st_dev,
+                  "manifest_sha256": hashlib.sha256(
+                      manifest.read_bytes() if manifest.exists() else b"").hexdigest()}
+        record.update(overrides)
+        marker = capture.with_name(capture.name + ".authorized")
+        marker.write_text(json.dumps(record) + "\n", encoding="utf-8")
+        return marker
 
     def test_recover_removes_verified_capture(self):
         st.apply_corrections(self.out, self.rows)
         capture = self._dead_capture()
         self.out.rename(capture)
+        self._authorize_capture(capture)
         result = st.recover(capture)
         self.assertTrue(result["ok"], result)
         self.assertFalse(capture.exists())
@@ -142,12 +152,107 @@ class TestP309ExactKeyStaging(unittest.TestCase):
 
     def test_recover_refuses_capture_without_authorization(self):
         st.apply_corrections(self.out, self.rows)
-        capture = self._dead_capture(authorized=False)
+        capture = self._dead_capture()
         self.out.rename(capture)
         result = st.recover(capture)
         self.assertFalse(result["ok"])
         self.assertIn("not deletion-authorized", result["reason"])
         self.assertTrue((capture / st.MANIFEST_NAME).exists())
+
+    def test_rollback_marker_sync_failure_restores_publication(self):
+        st.apply_corrections(self.out, self.rows)
+        original = self.out.stat().st_ino
+        with patch.object(st.os, "fsync", side_effect=OSError("marker sync failed")):
+            result = st.rollback(self.out)
+        self.assertFalse(result["ok"], result)
+        self.assertIn("marker sync failed", result["reason"])
+        self.assertIn("publication restored", result["reason"])
+        self.assertEqual(self.out.stat().st_ino, original)
+        self.assertTrue(st.verify(self.out)["ok"])
+        self.assertEqual(list(self.out.parent.glob(".run.rollback-*")), [])
+
+    def test_rollback_marker_creation_failure_restores_publication(self):
+        st.apply_corrections(self.out, self.rows)
+        with patch.object(st.tempfile, "mkstemp", side_effect=OSError("marker create failed")):
+            result = st.rollback(self.out)
+        self.assertFalse(result["ok"], result)
+        self.assertIn("marker create failed", result["reason"])
+        self.assertTrue(st.verify(self.out)["ok"])
+
+    def test_rollback_marker_failure_preserves_capture_on_restore_collision(self):
+        st.apply_corrections(self.out, self.rows)
+
+        def reserve_public_then_fail(*args):
+            self.out.mkdir()
+            (self.out / "foreign").write_text("keep", encoding="utf-8")
+            raise OSError("marker publish failed")
+
+        with patch.object(st, "_write_recovery_authorization",
+                          side_effect=reserve_public_then_fail):
+            result = st.rollback(self.out)
+        self.assertFalse(result["ok"], result)
+        captures = list(self.out.parent.glob(".run.rollback-*"))
+        self.assertEqual(len(captures), 1)
+        self.assertIn(str(captures[0]), result["reason"])
+        self.assertIn("marker publish failed", result["reason"])
+        self.assertTrue(st.verify(captures[0], _internal=True)["ok"])
+        self.assertEqual((self.out / "foreign").read_text(), "keep")
+
+    def test_recover_refuses_mismatched_authorization_fields(self):
+        st.apply_corrections(self.out, self.rows)
+        capture = self._dead_capture()
+        self.out.rename(capture)
+        for field, value in (("pid", 99999998), ("inode", -1),
+                             ("device", -1), ("manifest_sha256", "0" * 64),
+                             ("manifest_sha256", None)):
+            with self.subTest(field=field, value=value):
+                self._authorize_capture(capture, **{field: value})
+                result = st.recover(capture)
+                self.assertFalse(result["ok"], result)
+                self.assertTrue(st.verify(capture, _internal=True)["ok"])
+
+    def test_recover_refuses_valid_replacement_with_stale_authorization(self):
+        st.apply_corrections(self.out, self.rows)
+        capture = self._dead_capture()
+        self.out.rename(capture)
+        self._authorize_capture(capture)
+        original = self.root / "original-capture"
+        capture.rename(original)
+        shutil.copytree(original, capture)
+        self.assertTrue(st.verify(capture, _internal=True)["ok"])
+        result = st.recover(capture)
+        self.assertFalse(result["ok"], result)
+        self.assertIn("inode mismatch", result["reason"])
+        self.assertTrue((capture / st.MANIFEST_NAME).exists())
+        self.assertTrue((original / st.MANIFEST_NAME).exists())
+
+    def test_recover_directory_fd_does_not_unlink_replacement_files(self):
+        st.apply_corrections(self.out, self.rows)
+        capture = self._dead_capture()
+        self.out.rename(capture)
+        self._authorize_capture(capture)
+        replacement = self.root / "replacement"
+        shutil.copytree(capture, replacement)
+        (replacement / "foreign").write_text("keep", encoding="utf-8")
+        original = self.root / "original-capture"
+        real_unlink = os.unlink
+        swapped = False
+
+        def swap_before_unlink(path, *args, **kwargs):
+            nonlocal swapped
+            if kwargs.get("dir_fd") is not None and not swapped:
+                swapped = True
+                capture.rename(original)
+                replacement.rename(capture)
+            return real_unlink(path, *args, **kwargs)
+
+        with patch.object(st.os, "unlink", side_effect=swap_before_unlink):
+            result = st.recover(capture)
+        self.assertTrue(swapped)
+        self.assertFalse(result["ok"], result)
+        self.assertTrue((capture / st.MANIFEST_NAME).exists())
+        self.assertTrue((capture / "2020-01-01.csv").exists())
+        self.assertEqual((capture / "foreign").read_text(), "keep")
 
     def test_recover_refuses_live_owner_pid(self):
         import os
@@ -164,6 +269,7 @@ class TestP309ExactKeyStaging(unittest.TestCase):
         partial = self._dead_capture()
         partial.mkdir()
         (partial / "stray.csv").write_text("x", encoding="utf-8")
+        self._authorize_capture(partial)
         result = st.recover(partial)
         self.assertFalse(result["ok"])
         self.assertEqual(result.get("path"), str(partial))
@@ -184,6 +290,7 @@ class TestP309ExactKeyStaging(unittest.TestCase):
             ".foo.p309-exact-key-x.rollback-99999999-0123456789abcdef")
         capture.mkdir()
         (capture / "stray.csv").write_text("x", encoding="utf-8")
+        self._authorize_capture(capture)
         result = st.recover(capture)
         self.assertFalse(result["ok"])
         self.assertEqual(result.get("mode"), "rollback_capture")

@@ -17,6 +17,7 @@ import json
 import os
 import re
 import shutil
+import stat
 import sys
 import tempfile
 from collections import Counter
@@ -615,13 +616,56 @@ def verify(out_dir: Path, _internal: bool = False):
         return {"ok": False, "reason": str(exc), "problems": []}
 
 
+def _write_recovery_authorization(authorized: Path, payload: dict):
+    """Publish a complete, synced marker exclusively; partial writes cannot authorize."""
+    fd, pending_name = tempfile.mkstemp(
+        prefix=authorized.name + ".pending-", dir=authorized.parent)
+    pending = Path(pending_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            stream.write(json.dumps(payload, sort_keys=True) + "\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        # Hard-link publication is atomic and refuses any existing name.
+        # The pending name is never recognized as an authorization marker.
+        os.link(pending, authorized)
+    finally:
+        try:
+            pending.unlink()
+        except OSError as exc:
+            print(f"authorization temporary file preserved at {pending}: {exc}",
+                  file=sys.stderr)
+
+
+def _identity(info):
+    return (info.st_dev, info.st_ino)
+
+
+def _require_capture_identity(target: Path, fd: int):
+    current = target.lstat()
+    _require(stat.S_ISDIR(current.st_mode)
+             and _identity(current) == _identity(os.fstat(fd)),
+             "capture changed during recovery")
+
+
+def _read_regular_at(name, dir_fd=None):
+    """Read a regular, non-symlink file, optionally relative to a held directory."""
+    fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
+                 dir_fd=dir_fd)
+    with os.fdopen(fd, "rb") as stream:
+        info = os.fstat(stream.fileno())
+        _require(stat.S_ISREG(info.st_mode), "unsafe recovery file")
+        return stream.read(), info
+
+
 def rollback(out_dir: Path):
     """Remove only the verified publication instance; never touch a replacement."""
     try:
         target = _safe_out_dir(out_dir)
         # Bind to the directory instance before verification so a replacement
         # published mid-check can never be mistaken for the verified bundle.
-        instance_ino = target.stat().st_ino
+        instance = target.stat()
+        instance_ino = instance.st_ino
         audit = verify(target)
         _require(audit["ok"], "refusing rollback: staging verification failed")
         _require(target.stat().st_ino == instance_ino,
@@ -660,7 +704,8 @@ def rollback(out_dir: Path):
         # The inode binding does not cover in-place edits: re-verify the
         # captured bundle at its private path before deleting any bytes.
         captured = verify(trash, _internal=True)
-        if not captured["ok"]:
+        if (not captured["ok"]
+                or _identity(trash.lstat()) != _identity(instance)):
             try:
                 _rename_noreplace(trash, target)
             except OSError:
@@ -674,13 +719,27 @@ def rollback(out_dir: Path):
         # Captures preserved for restoration never receive this marker, so
         # --recover cannot delete a bundle the rollback did not authorize.
         authorized = trash.with_name(trash.name + ".authorized")
-        with authorized.open("x", encoding="utf-8") as stream:
-            stream.write(json.dumps({
+        try:
+            _write_recovery_authorization(authorized, {
                 "pid": os.getpid(), "inode": instance_ino,
-                "manifest_sha256": audit["manifest_sha256"],
-            }, sort_keys=True) + "\n")
-            stream.flush()
-            os.fsync(stream.fileno())
+                "device": instance.st_dev,
+                "manifest_sha256": captured["manifest_sha256"],
+            })
+        except (OSError, ValueError) as exc:
+            # No complete marker was published. Never delete a capture
+            # after an authorization failure; restore without replacement
+            # if the verified instance and public name still allow it.
+            try:
+                _require(_identity(trash.lstat()) == _identity(instance),
+                         "capture identity changed before restoration")
+                _rename_noreplace(trash, target)
+            except (OSError, ValueError) as restore_error:
+                raise StagingError(
+                    f"rollback authorization failed: {exc}; capture preserved "
+                    f"at {trash}; restoration refused: {restore_error}") from exc
+            raise StagingError(
+                f"rollback authorization failed: {exc}; publication restored "
+                f"at {target}") from exc
         try:
             for item in manifest["files"]:
                 (trash / item["output"]).unlink()
@@ -714,6 +773,7 @@ def recover(out_dir: Path):
       incomplete or tampered captures are kept and reported for operator
       review rather than treated as published bundles.
     """
+    capture_path = None
     try:
         name = Path(os.path.abspath(out_dir.expanduser())).name
         capture_match = RESIDUE_CAPTURE_RE.fullmatch(name)
@@ -724,6 +784,7 @@ def recover(out_dir: Path):
                  "recovery target must be a .p309-exact-key-* or .rollback-* residue")
         # Residue names embed the owning pid; a live owner means active work.
         owner_pid = int((capture_match or temp_match).group(1))
+        _require(owner_pid > 0, "invalid residue owner pid")
         try:
             os.kill(owner_pid, 0)
         except ProcessLookupError:
@@ -740,44 +801,78 @@ def recover(out_dir: Path):
         if is_temp:
             shutil.rmtree(target)
             return {"ok": True, "removed": str(target), "mode": "apply_temp"}
-        # Only captures the rollback itself authorized for deletion may be
-        # removed here; a capture held for restoration has no sidecar.
+        # Bind both authorization and cleanup to the opened directory.
+        # The sidecar is evidence of authorization, not merely a flag.
+        capture_path = str(target)
         authorized = target.with_name(target.name + ".authorized")
         _require(authorized.is_file() and not authorized.is_symlink(),
                  "capture is not deletion-authorized; preserved for operator review")
-        instance_ino = target.stat().st_ino
-        audit = verify(target, _internal=True)
-        _require(target.stat().st_ino == instance_ino,
-                 "capture changed during verification")
-        if not audit["ok"]:
-            return {"ok": False, "mode": "rollback_capture",
-                    "reason": "capture failed verification; preserved for "
-                              "operator review",
-                    "path": str(target)}
-        manifest_bytes = (target / MANIFEST_NAME).read_bytes()
-        _require(hashlib.sha256(manifest_bytes).hexdigest()
-                 == audit["manifest_sha256"],
-                 "capture manifest changed after verification")
-        manifest = json.loads(manifest_bytes.decode("utf-8"))
-        for item in manifest["files"]:
-            path = target / item["output"]
-            _require(path.parent == target and not path.is_symlink()
-                     and path.is_file(), "refusing recovery: unsafe output path")
-            # Bind deletion to the verified bytes, not just the path.
-            _require(hashlib.sha256(path.read_bytes()).hexdigest()
-                     == item["output_sha256"],
-                     "refusing recovery: capture content changed after verification")
-        for item in manifest["files"]:
-            (target / item["output"]).unlink()
-        (target / MANIFEST_NAME).unlink()
-        target.rmdir()
+        capture_fd = os.open(target, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
         try:
-            authorized.unlink()
+            instance = os.fstat(capture_fd)
+            _require_capture_identity(target, capture_fd)
+            marker_bytes, marker_info = _read_regular_at(authorized)
+            marker = json.loads(marker_bytes.decode("utf-8"))
+            _require(isinstance(marker, dict), "invalid recovery authorization")
+            _require(type(marker.get("pid")) is int
+                     and marker["pid"] == owner_pid,
+                     "recovery authorization pid mismatch")
+            _require(type(marker.get("inode")) is int
+                     and marker["inode"] == instance.st_ino,
+                     "recovery authorization inode mismatch")
+            # Older valid sidecars do not carry a device number; newly
+            # generated ones bind both parts of the directory identity.
+            if "device" in marker:
+                _require(type(marker["device"]) is int
+                         and marker["device"] == instance.st_dev,
+                         "recovery authorization device mismatch")
+            manifest_pin = marker.get("manifest_sha256")
+            _require(isinstance(manifest_pin, str)
+                     and re.fullmatch(r"[0-9a-f]{64}", manifest_pin),
+                     "invalid recovery authorization manifest hash")
+            audit = verify(target, _internal=True)
+            _require_capture_identity(target, capture_fd)
+            _require(audit["ok"],
+                     "capture failed verification; preserved for operator review")
+            _require(manifest_pin == audit["manifest_sha256"],
+                     "recovery authorization manifest hash mismatch")
+            manifest_bytes, _ = _read_regular_at(MANIFEST_NAME, capture_fd)
+            _require(hashlib.sha256(manifest_bytes).hexdigest() == manifest_pin,
+                     "capture manifest changed after verification")
+            manifest = json.loads(manifest_bytes.decode("utf-8"))
+            names = [item["output"] for item in manifest["files"]]
+            _require(len(set(names)) == len(names)
+                     and set(os.listdir(capture_fd)) == set(names) | {MANIFEST_NAME},
+                     "capture directory contents changed after verification")
+            for item in manifest["files"]:
+                name = item["output"]
+                _require(Path(name).name == name and name not in ("", ".", ".."),
+                         "refusing recovery: unsafe output path")
+                data, _ = _read_regular_at(name, capture_fd)
+                _require(hashlib.sha256(data).hexdigest() == item["output_sha256"],
+                         "refusing recovery: capture content changed after verification")
+            _require_capture_identity(target, capture_fd)
+            # Relative unlinks cannot be redirected to a replacement at
+            # the public capture pathname, even after the identity check.
+            for name in names:
+                os.unlink(name, dir_fd=capture_fd)
+            os.unlink(MANIFEST_NAME, dir_fd=capture_fd)
+            _require_capture_identity(target, capture_fd)
+            target.rmdir()
+        finally:
+            os.close(capture_fd)
+        try:
+            if _identity(authorized.lstat()) == _identity(marker_info):
+                authorized.unlink()
         except OSError:
             pass
         return {"ok": True, "removed": str(target), "mode": "verified_capture"}
     except (OSError, ValueError, KeyError, TypeError) as exc:
-        return {"ok": False, "reason": str(exc)}
+        result = {"ok": False, "reason": str(exc)}
+        if capture_path is not None:
+            result.update(mode="rollback_capture", path=capture_path)
+        return result
+
 
 
 def main():
