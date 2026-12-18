@@ -30,7 +30,7 @@ CKPT=EV/"t17_candles_checkpoint.json"
 CLS=EV/"t05_chronology_classification_v2.csv"
 LEDGER=EV/"t13_security_eligibility_ledger.csv.gz"
 BUCKETS=(5,15,30,60)
-METHODOLOGY="t17-t13-candles-1.0.0"
+METHODOLOGY="t17-t13-candles-1.1.0"
 
 def sha(p):
     try:return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -43,11 +43,13 @@ def iter_valid_txs(date,source,eligible_syms):
     """Yield normalized txs for eligible symbols only; skip invalid+rounding."""
     if source=="hf":
         p=ROOT/"data/staging/hf_floorsheet"/f"{date}.csv.gz"
+        cq=T13.conflict_cids(date)
         with gzip.open(p,"rt",newline="") as f:
             for r in csv.DictReader(f):
                 sym=r.get("stock_symbol")
                 if sym not in eligible_syms:continue
                 ok,why,rd,n=T13.validate_tx(r)
+                if ok and n is not None and n[2] in cq:continue  # T22-CONFLICT quarantine
                 if ok and n is not None and n[9]==0:yield sym,n
     elif source=="yonepse_tail":
         p=ROOT/"data/staging/yonepse_floorsheet_tail"/f"{date}.json"

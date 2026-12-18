@@ -17,7 +17,26 @@ import re, json, hashlib
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
+ROOT=Path(__file__).resolve().parent.parent
 TS_RE=re.compile(r"^(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,6}))?$")
+
+_CONFLICT_CACHE={}
+def conflict_cids(date):
+    """T22-CONFLICT contract ids for a date (normalized repr). These hf rows
+    normalize to a contract id whose chukul transaction carries DIFFERENT
+    content — quarantined from all eligible aggregates; originals preserved
+    in evidence/t22_contract_id_transfer/."""
+    if date in _CONFLICT_CACHE:return _CONFLICT_CACHE[date]
+    p=ROOT/"evidence/t22_conflict_index.json"
+    s=set()
+    if p.exists():
+        try:s=set(json.loads(p.read_text()).get(date,[]))
+        except Exception:s=set()
+    _CONFLICT_CACHE[date]=s
+    return s
+
+def is_conflict_quarantined(date,cid):
+    return bool(cid) and cid in conflict_cids(date)
 
 # NEPSE continuous-session envelope (Asia/Kathmandu). Bounds are configurable;
 # observed hf envelope is 10:45:00-14:59:59.978736. Phase boundaries

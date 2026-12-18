@@ -26,7 +26,7 @@ CLS=EV/"t05_chronology_classification_v2.csv"
 CAND=EV/"t05_oc_promotion_candidates.csv.gz"
 OUT=EV/"t13_security_eligibility_ledger.csv.gz"
 CKPT=EV/"t13_ledger_checkpoint.json"
-METHODOLOGY_VERSION="t13-strict-timestamp-2.1.0"
+METHODOLOGY_VERSION="t13-strict-timestamp-2.3.0"
 SRC_SHA={"hf":lambda d: sha(ROOT/"data/staging/hf_floorsheet"/f"{d}.csv.gz"),
          "yonepse_tail":lambda d: sha(ROOT/"data/staging/yonepse_floorsheet_tail"/f"{d}.json"),
          "mazinod13":lambda d: sha(ROOT/"data/staging/mazinod13_floorsheet"/f"{d}.csv")}
@@ -49,9 +49,15 @@ def iter_txs(date,source):
     if source=="hf":
         p=ROOT/"data/staging/hf_floorsheet"/f"{date}.csv.gz"
         with gzip.open(p,"rt",newline="") as f:
+            cq=T.conflict_cids(date)
             for r in csv.DictReader(f):
                 ok,why,rd,n=T.validate_tx(r)
-                yield (n,None,r.get("stock_symbol")) if ok else (None,why,r.get("stock_symbol"))
+                if ok and n is not None and n[2] in cq:
+                    # T22-CONFLICT: normalized id matches a chukul transaction
+                    # with different content -> quarantined, counted as invalid
+                    yield (None,"t22_conflict_quarantined",r.get("stock_symbol"))
+                else:
+                    yield (n,None,r.get("stock_symbol")) if ok else (None,why,r.get("stock_symbol"))
     elif source=="yonepse_tail":
         p=ROOT/"data/staging/yonepse_floorsheet_tail"/f"{date}.json"
         j=json.loads(p.read_text());cols=j["columns"];tx=j["transactions"]
@@ -141,6 +147,10 @@ def process_pair(date,source):
         elif not rec["ref_open"]: rec["decision"]="RESTRICTED_NO_REFERENCE";rec["restrictions"]="missing_reference_bars"
         elif not rec["open_match"] or not rec["close_match"]:
             rec["decision"]="RESTRICTED_OC_MISMATCH";rec["restrictions"]="first_last_exec_differs_from_reference"
+        elif not rec["security_id"]:
+            # R80-R82: unresolved security identity cannot bind to canonical
+            # security master -> restricted even when OC verifies
+            rec["decision"]="RESTRICTED_IDENTITY_UNRESOLVED";rec["restrictions"]="no_security_master_mapping"
         else: rec["decision"]="VERIFIED_OC"
         out[sym]=rec
     # pair-level integrity row when invalids exist or nothing emitted

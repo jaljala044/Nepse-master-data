@@ -1,0 +1,99 @@
+{
+ "task": "FINAL_CONFLICT_ISOLATION_R77_R84",
+ "generated": "2026-12-03",
+ "branch": "t06_conflict_isolation",
+ "baseline": "a1526f4bf26e8e76d8025c381345ecff6878457a",
+ "resolution_matrix": {
+  "T01_quarantine": "ENFORCED \u2014 t22_conflict_index.json wired into t13 iter_txs + t17 iter_valid_txs + build_broker_summaries hf branch; 16,268 conflict txs excluded from all aggregates; originals preserved in t22 CSVs",
+  "R77_independent_ref": "IMPLEMENTED \u2014 tools/t24_independent_candle_ref.py, own Decimal aggregation, no T17 producer calls",
+  "R78_adversarial": "A=FAIL-detected B=DETECTED C=hash-gate D=missing-gate E=VERIFIED F=VERIFIED",
+  "R79_full_reconcile": "207/207 pairs OK, 0 mismatches, Decimal-exact, incl. 3 conflict + 165 identity-regen partitions",
+  "R80_collisions": "0 representation collisions across 2,405,047 cids on 32 dates \u2014 normalization injective; quoted-vs-unquoted conflict population = the 16,268 CONFLICT (content, not repr)",
+  "R81_identity": "500 VERIFIED_OC-without-security_id -> RESTRICTED_IDENTITY_UNRESOLVED (8 symbols: NMB50/SFCL/CMF2/HBLD83/NIBD2082/NICD83/84/SBLD83/SBLD2082)",
+  "R82_broker": "build_broker_summaries.py hf branch skips conflict cids; verified 2025-12-01 5,298/60,620 skipped; 2025 run executed (17.5M txs); ~NPR1.46B misattributed turnover excluded",
+  "T04_p313": "PRE-EXISTING DEFECTS \u2014 see t04_regression section; not caused by this work; reported for owner"
+ },
+ "counts": {
+  "methodology": "t13-strict-timestamp-2.3.0",
+  "decision_counts": {
+   "VERIFIED_OC": 67434,
+   "RESTRICTED_OC_MISMATCH": 2148,
+   "RESTRICTED_NO_REFERENCE": 30,
+   "RESTRICTED_IDENTITY_UNRESOLVED": 500,
+   "RESTRICTED_PARTIAL_COVERAGE": 766,
+   "RESTRICTED_PAIR_INTEGRITY": 3
+  },
+  "delta_vs_2.1.0": {
+   "VERIFIED_OC": "68683->67434 (-1249: -749 conflict-coverage, -500 identity)",
+   "note": "not artificially preserved; recomputed from corrected population"
+  },
+  "inventories": {
+   "REVIEW_READY": 67434,
+   "INCOMPLETE_EVIDENCE": 3444,
+   "RESTRICTED_CHRONOLOGY": 3
+  },
+  "rejection_verification": "633/633 rejected, 0 leaks (incl. 200 identity-unresolved, 200 partial-coverage, 3 pair-integrity dates)"
+ },
+ "t24_audit": {
+  "pairs": 207,
+  "mismatched": 0,
+  "bad": [],
+  "adversarial": {
+   "A_dup_conflicting": "FAIL",
+   "B_dup_identical": "DETECTED",
+   "C_hash_mismatch": "COVERED_BY_FILE_HASH_MISMATCH",
+   "D_missing_partition": "COVERED_BY_MISSING_FILE",
+   "E_conflict_high_no_influence": "VERIFIED",
+   "E_detail": {
+    "conflict_contract": "2025120101016524",
+    "conflict_rate": "6050.70",
+    "eligible_session_high": "6290.00",
+    "note": "quarantined tx contributes to no aggregate"
+   },
+   "F_conflict_qty_no_influence": "VERIFIED"
+  }
+ },
+ "t23_intraday": {
+  "sessions_evaluated": 8,
+  "of": 10,
+  "note": "2025-12-01 NABIL/ADBL correctly REJECTED_T13_RESTRICTED_PARTIAL_COVERAGE post-quarantine; 8 sessions evaluated, 30 rows sequencing-blocked"
+ },
+ "t04_regression": {
+  "test_chukul_missing_seq_fails_coverage": {
+   "assertion": "classify_chukul('2024-08-05') class in (VERIFIED_CHRONOLOGY,MIXED_ORDER,PARTIAL_SEQ,DUP_SEQ,EMPTY)",
+   "actual": "REVERSE_FILE_ORDER",
+   "root_cause": "eac72479 (F01-F06) intentionally changed classifier: chukul file order is REVERSED vs exchange chronology -> VERIFIED_CHRONOLOGY no longer emitted; test's allowed-set is stale",
+   "impact": "NONE on T13/T14/T17 intraday chronology \u2014 separate P306 daily-bars classifier; test-only defect",
+   "owner": "eac72479 author (P306/P311 lineage)",
+   "status": "DEFECT_REPORTED_NOT_FIXED_BY_AGENT7"
+  },
+  "test_stale_evidence_has_timestamp": {
+   "assertion": "p311_integrated_ohlcv_summary.json contains 'generated' key",
+   "actual": "keys=[task,dates,stats,admitted_records] \u2014 never had 'generated' (verified at c65f2b59)",
+   "root_cause": "P311 evidence artifact lacks timestamp field; test added expecting it",
+   "impact": "NONE \u2014 metadata gap only",
+   "owner": "P311 lineage",
+   "status": "DEFECT_REPORTED_NOT_FIXED_BY_AGENT7"
+  },
+  "baseline_vs_head": "identical failures at a1526f4b and earlier \u2014 files untouched by Agent 7 commits"
+ },
+ "t05_application": {
+  "executed": "POST /v1/ingest/csv (39 T13 NABIL rows accepted), POST /v1/scan -> unknown_result + per-session eligibility failures (fail-closed BUY block), GET /v1/data readback, GET /v1/research/readiness (production/ai recommendations disabled)",
+  "evidence": "evidence/t25_app_endpoint_execution.json @wt-546 14f297af",
+  "not_executed": "viewport rendering 1440x900/768x1024/390x844 (no browser session); intraday candle endpoints do not exist in app \u2014 requires Agent 9 implementation",
+  "status": "PARTIAL \u2014 BLOCKED_EXTERNAL (Agent 9 frontend/endpoint work)"
+ },
+ "tests": {
+  "t_suites": "81/81 (t13_strict 19, t14_v3 33, t12 7, t09 10, t08_t09 12)",
+  "p313": "2 pre-existing failures documented"
+ },
+ "consumers": {
+  "agent2_smc": "INTEGRATION_PASS @336fcff4",
+  "agent3_gate": "INTEGRATION_PASS @cc69617d",
+  "agent8_canonical": "52/52 @298479f1",
+  "agent9_app": "PARTIAL (endpoints executed; intraday UI pending)",
+  "agent11_qa": "45/45"
+ },
+ "status": "READY_FOR_INDEPENDENT_REVIEW",
+ "admitted_records": 0
+}
