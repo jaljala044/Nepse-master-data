@@ -1,0 +1,25 @@
+{
+ "artifact": "p330_shared_evidence_consumer_acceptance",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "shared_staging": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/data/staging/continuous_ingest",
+ "verifier": "tools/p330_shared_staging_verify.py (stdlib-only, manifest-driven, environment-independent)",
+ "environments": {
+  "agent6": "/private/tmp/agent6-wt @ 96265d39 \u2014 VERIFIED 334/334 records, 0 problems",
+  "agent8": "md-agent8-release @ 3167343c \u2014 VERIFIED 334/334, 0 problems",
+  "agent10": "/private/tmp/agent10-wt @ 5ad5c2f7 \u2014 VERIFIED 334/334, 0 problems; data -> main-checkout symlink resolves staging; official candidate regeneration inputs present at raw/nepse_official_today_price/*.json + candidates/*.json",
+  "agent11": "master-p322-wt @ d81368ae \u2014 VERIFIED 334/334, 0 problems; PLUS independent per-contract disposition audit already executed on real payloads (commit 2621bab1: 178,438 txns all ACCEPTED reconciled)"
+ },
+ "coverage": [
+  "artifact accessibility",
+  "sha256",
+  "byte lengths",
+  "relative paths (STG-anchored, escape-rejected)",
+  "manifest completeness (unmanifested=fail)",
+  "conflicting records=fail"
+ ],
+ "transaction_dispositions": "state.json + report_*.json + candidates/*.json present and verified; per-contract audit by Agent-11",
+ "calendar_evidence": "evidence/p322_calendar_certification_2026-12-02.json (P324-extended) committed \u2014 git-accessible to all consumers",
+ "historical_recovery_inputs": "44 recovered official sessions raw+candidates in shared staging; p325 deduplicated ledger committed",
+ "note": "foreign-worktree verification complemented by per-environment runs from all four consumer worktrees; Agent-10 regeneration execution itself remains Agent-10 scope"
+}

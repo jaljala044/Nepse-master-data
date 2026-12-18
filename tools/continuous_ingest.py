@@ -223,11 +223,38 @@ def _lock():
     return fh
 
 
+KNOWN_SOURCES = {"nepse_official_today_price", "sharesansar_history",
+                 "yonepse_floorsheet"}  # run_day-acquirable sources
+
+_DATE_RE = __import__("re").compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def validate_day(day):
+    """H80-B/C: require a real ISO calendar date before any fetch or
+    filesystem mutation."""
+    s = str(day)
+    if not _DATE_RE.match(s):
+        raise ValueError(f"invalid trading date: {day!r}")
+    try:
+        __import__("datetime").date.fromisoformat(s)
+    except ValueError:
+        raise ValueError(f"impossible trading date: {day!r}")
+    return s
+
+
+def validate_sources(sources):
+    """H80-A: reject unknown source identifiers before any mutation."""
+    unknown = [s for s in sources if s not in KNOWN_SOURCES]
+    if unknown:
+        raise ValueError(f"unknown sources: {unknown}")
+    return list(sources)
+
+
 def store_raw(source, day, body: bytes, meta):
     """Persist EXACT original response bytes once; verify hash on
     re-run; preserve revisions. Returns (path, sha256, skipped)."""
+    p = _raw_path(source, day)   # validates components BEFORE mkdir
     _paths()
-    p = _raw_path(source, day)
     p.parent.mkdir(parents=True, exist_ok=True)
     digest = sha256_bytes(body)
     if p.exists() and p.stat().st_size > 0:
@@ -1157,6 +1184,8 @@ def run_day(day, cal=None, sources=None, sharesansar_limit=None,
     """Acquire all configured sources for one date. Returns report.
     dry_run performs fetches but writes NOTHING (no raw, manifest,
     checkpoint, freshness, state, candidates or report)."""
+    day = validate_day(day)
+    sources = validate_sources(sources) if sources else sources
     cal = cal if cal is not None else load_calendar()
     lockfh = _lock() if (lock and not dry_run) else None
     try:
@@ -1514,6 +1543,7 @@ def rebuild_day(day, cal=None):
     raw bytes — zero network. Repairs legacy encoding mismatches,
     then verifies hashes before use."""
     cal = cal if cal is not None else load_calendar()
+    day = validate_day(day)
     repairs = repair_encoding_mismatches()
     mism = verify_stored()
     if mism:
@@ -1766,11 +1796,13 @@ def main(argv=None):
         print(json.dumps(run_live(), indent=2, default=str)[:4000])
         return 0
     if args.cmd == "verify":
+        if args.date: validate_day(args.date)
         mm = verify_stored(args.source, args.date)
         print(json.dumps({"mismatches": mm,
                           "verified": len(mm) == 0}, indent=2))
         return 0 if not mm else 1
     if args.cmd == "bundle":
+        validate_day(args.date)
         print(json.dumps(export_staging_bundle(args.date), indent=2))
         return 0
     if args.cmd == "rebuild":
@@ -1781,6 +1813,7 @@ def main(argv=None):
         print(json.dumps(status(), indent=2, default=str)[:8000])
         return 0
     if args.cmd == "reconcile":
+        validate_day(args.date)
         print(json.dumps(reconcile_day(args.date), indent=2,
                          default=str)[:12000])
         return 0

@@ -564,3 +564,67 @@ class TestP326Portability(unittest.TestCase):
             self.assertEqual(ci.verify_stored(), [])
         finally:
             ci.STG, ci.RAW, ci.CAND = old_stg, old_stg/"raw", old_stg/"candidates"
+
+
+class TestH80H83SecurityAcceptance(unittest.TestCase):
+    """P331 — cases A-F. Only reproduced defects patched."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.old = (ci.STG, ci.RAW, ci.CAND)
+        ci.STG = Path(self.tmp.name) / "staging"
+        ci.RAW = ci.STG / "raw"; ci.CAND = ci.STG / "candidates"
+
+    def tearDown(self):
+        ci.STG, ci.RAW, ci.CAND = self.old
+        self.tmp.cleanup()
+
+    # A. unknown source rejected before filesystem mutation
+    def test_unknown_source_rejected_no_mutation(self):
+        with self.assertRaises(ValueError):
+            ci.run_day("2026-12-01", cal={}, sources=["evil_source"],
+                       dry_run=True, lock=False)
+        self.assertFalse(ci.STG.exists())
+
+    # B. impossible date rejected
+    def test_impossible_date_rejected(self):
+        for bad in ("2026-02-30", "2026-13-01", "not-a-date"):
+            with self.assertRaises(ValueError):
+                ci.run_day(bad, cal={}, sources=[], dry_run=True,
+                           lock=False)
+
+    # C. non-ISO date rejected
+    def test_non_iso_date_rejected(self):
+        for bad in ("12/01/2026", "20261201", "2026-1-1", " 2026-12-01"):
+            with self.assertRaises(ValueError):
+                ci.validate_day(bad)
+        self.assertEqual(ci.validate_day("2026-12-01"), "2026-12-01")
+
+    # D. symlinked source dir cannot escape raw root
+    def test_symlink_source_dir_containment(self):
+        outside = Path(self.tmp.name) / "outside"
+        outside.mkdir()
+        ci._paths()
+        link = ci.RAW / "sneaky"
+        link.symlink_to(outside, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            ci.store_raw("sneaky", "2026-12-01", b"{}", {})
+        self.assertEqual(list(outside.iterdir()), [])
+
+    # E. invalid input + nonexistent staging: no mutation at all
+    def test_invalid_input_no_staging_created(self):
+        with self.assertRaises(ValueError):
+            ci.store_raw("../escape", "2026-12-01", b"{}", {})
+        self.assertFalse(ci.STG.exists())
+
+    # F. revision path containment + manifest equivalence
+    def test_revision_containment_and_manifest(self):
+        p1, d1, _ = ci.store_raw("src", "2026-12-01", b'{"a":1}', {})
+        p2, d2, _ = ci.store_raw("src", "2026-12-01", b'{"a":2}', {})
+        self.assertTrue(str(p2.resolve()).startswith(str(ci.RAW.resolve())))
+        recs = [json.loads(l) for l in
+                (ci.STG / "manifest.jsonl").read_text().splitlines()]
+        files = {r["file"] for r in recs}
+        self.assertTrue(any(".r1.json" in f for f in files))
+        # both revisions verify
+        self.assertEqual(ci.verify_stored(), [])
