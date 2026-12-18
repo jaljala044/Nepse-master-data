@@ -29,7 +29,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install pinned test dependencies
-        run: python -m pip install duckdb==1.4.3 jsonschema
+        run: python -m pip install duckdb==1.4.3 jsonschema 'nepali-datetime==1.0.8.5' 'pypdf==7.1.0'
       - name: Record DuckDB version
         run: python -c "import duckdb; print('DuckDB', duckdb.__version__)"
       - name: Run repository schema and native DuckDB tests
