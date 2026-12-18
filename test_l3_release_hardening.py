@@ -154,6 +154,28 @@ class TestBundleContract(unittest.TestCase):
             r = bc.validate_bundle(m, p)
             self.assertTrue(r["ok"], r["errors"])
 
+    def test_empty_turnover_sidecar_preserves_schema_without_eligible_rows(self):
+        rel = "certification/canonical_record_turnover_t.csv"
+        for eligible, columns, expected in (
+            (0, bc.TURNOVER_REQUIRED, []),
+            (1, bc.TURNOVER_REQUIRED, ["turnover_empty_with_eligible_records"]),
+            (0, ["symbol"], ["turnover_missing_columns"]),
+        ):
+            with self.subTest(eligible=eligible, columns=columns), tempfile.TemporaryDirectory() as td:
+                def mutate(man, payload, root):
+                    fp = payload / rel
+                    _write_csv(fp, columns, [])
+                    digest = sha(fp)
+                    item = next(x for x in man["files"] if x["path"] == rel)
+                    item.update(sha256=digest, bytes=fp.stat().st_size, rows=0)
+                    man["payload_sha256"][rel] = digest
+                    man["record_eligibility"].update(
+                        eligible_records=eligible, turnover_sidecar_sha256=digest,
+                    )
+                manifest, payload = make_bundle(td, mutate)
+                result = bc.validate_bundle(manifest, payload)
+                self.assertEqual([e.split(":", 1)[0] for e in result["errors"]], expected)
+
     def test_unsupported_schema_rejected(self):
         with tempfile.TemporaryDirectory() as td:
             def m(man, p, root):
@@ -512,11 +534,15 @@ class TestTurnoverCorroborationPackage(unittest.TestCase):
              a8="10.5", off="10.5", v="EXACT_AGREE", sha=None):
         return (f"{sym},{sid},{d},{a8},{off},{sha or self.SHA},{v}\n")
 
-    def _handoff(self, td, sha=None, exact=1):
+    def _handoff(self, td, sha=None, exact=1, include_hash=True):
         p = Path(td) / "handoff.json"
-        p.write_text(json.dumps({"agent8_turnover_present_not_carried": {
-            "corroboration_csv_sha256": sha,
-            "exact_agree": exact}}))
+        values = {"exact_agree": exact}
+        if include_hash:
+            import hashlib
+            values["corroboration_csv_sha256"] = sha or hashlib.sha256(
+                (Path(td) / "corr.csv").read_bytes()
+            ).hexdigest()
+        p.write_text(json.dumps({"agent8_turnover_present_not_carried": values}))
         return p
 
     def _write(self, td, content):
@@ -542,6 +568,23 @@ class TestTurnoverCorroborationPackage(unittest.TestCase):
             ho = self._handoff(td, sha="0" * 64, exact=1)
             with self.assertRaises(SystemExit):
                 pk.validate_corroboration(csv_p, ho)
+
+    def test_handoff_must_bind_input_bytes(self):
+        import tools.package_turnover_corroboration as pk
+        with tempfile.TemporaryDirectory() as td:
+            csv_p = self._write(td, self._csv([self._row()]))
+            ho = self._handoff(td, include_hash=False)
+            with self.assertRaisesRegex(SystemExit, "corroboration_handoff_sha256_missing"):
+                pk.validate_corroboration(csv_p, ho)
+
+    def test_impossible_turnover_is_not_exact_agreement(self):
+        import tools.package_turnover_corroboration as pk
+        for value in ("Infinity", "-0.01", "sNaN"):
+            with self.subTest(value=value), tempfile.TemporaryDirectory() as td:
+                csv_p = self._write(td, self._csv([self._row(a8=value, off=value)]))
+                ho = self._handoff(td)
+                with self.assertRaisesRegex(SystemExit, "corroboration_exact_agree_violation"):
+                    pk.validate_corroboration(csv_p, ho)
 
     def test_duplicate_key_rejected(self):
         import tools.package_turnover_corroboration as pk  # noqa
