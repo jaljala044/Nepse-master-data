@@ -85,8 +85,13 @@ class TestP309ExactKeyStaging(unittest.TestCase):
         self.assertTrue(st.verify(self.out)["ok"])
 
         first_hash = manifest["files"][0]["output_sha256"]
+        published_ino = self.out.stat().st_ino
         replay = st.apply_corrections(self.out, self.rows)
         self.assertEqual(replay["files"][0]["output_sha256"], first_hash)
+        # Idempotent replay must return the verified manifest without
+        # replacing the published directory instance.
+        self.assertEqual(self.out.stat().st_ino, published_ino)
+        self.assertTrue(st.verify(self.out)["ok"])
 
         result = st.rollback(self.out)
         self.assertTrue(result["ok"], result)
@@ -116,17 +121,47 @@ class TestP309ExactKeyStaging(unittest.TestCase):
             st.apply_corrections(nested, self.rows)
         self.assertTrue(st.verify(self.out)["ok"])
 
+    def _dead_capture(self, name=".run.rollback-99999999-0123456789abcdef",
+                      authorized=True):
+        staging = self.root / "data" / "staging"
+        capture = staging / name
+        if authorized:
+            capture.with_name(capture.name + ".authorized").write_text(
+                json.dumps({"pid": 99999999}) + "\n", encoding="utf-8")
+        return capture
+
     def test_recover_removes_verified_capture(self):
         st.apply_corrections(self.out, self.rows)
-        capture = self.root / "data" / "staging" / ".run.rollback-123-0123456789abcdef"
+        capture = self._dead_capture()
         self.out.rename(capture)
         result = st.recover(capture)
         self.assertTrue(result["ok"], result)
         self.assertFalse(capture.exists())
+        self.assertFalse(capture.with_name(
+            capture.name + ".authorized").exists())
+
+    def test_recover_refuses_capture_without_authorization(self):
+        st.apply_corrections(self.out, self.rows)
+        capture = self._dead_capture(authorized=False)
+        self.out.rename(capture)
+        result = st.recover(capture)
+        self.assertFalse(result["ok"])
+        self.assertIn("not deletion-authorized", result["reason"])
+        self.assertTrue((capture / st.MANIFEST_NAME).exists())
+
+    def test_recover_refuses_live_owner_pid(self):
+        import os
+        staging = self.root / "data" / "staging"
+        temp = staging / f".p309-exact-key-{os.getpid()}-deadbeef"
+        temp.mkdir()
+        result = st.recover(temp)
+        self.assertFalse(result["ok"])
+        self.assertIn("alive", result["reason"])
+        self.assertTrue(temp.is_dir())
 
     def test_recover_preserves_unverified_capture(self):
         staging = self.root / "data" / "staging"
-        partial = staging / ".run.rollback-123-0123456789abcdef"
+        partial = self._dead_capture()
         partial.mkdir()
         (partial / "stray.csv").write_text("x", encoding="utf-8")
         result = st.recover(partial)
@@ -145,7 +180,8 @@ class TestP309ExactKeyStaging(unittest.TestCase):
 
     def test_recover_capture_inheriting_temp_marker_still_verifies(self):
         staging = self.root / "data" / "staging"
-        capture = staging / ".foo.p309-exact-key-x.rollback-1-0123456789abcdef"
+        capture = self._dead_capture(
+            ".foo.p309-exact-key-x.rollback-99999999-0123456789abcdef")
         capture.mkdir()
         (capture / "stray.csv").write_text("x", encoding="utf-8")
         result = st.recover(capture)
@@ -154,7 +190,7 @@ class TestP309ExactKeyStaging(unittest.TestCase):
         self.assertTrue((capture / "stray.csv").exists())
 
     def test_recover_removes_apply_temp_residue(self):
-        temp = self.root / "data" / "staging" / ".p309-exact-key-abc123"
+        temp = self.root / "data" / "staging" / ".p309-exact-key-99999999-deadbeef"
         temp.mkdir()
         (temp / "partial.csv").write_text("x", encoding="utf-8")
         result = st.recover(temp)
