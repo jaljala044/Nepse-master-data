@@ -5,12 +5,15 @@ import hashlib
 import io
 import json
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
 from tools import p309_consensus_correction_staging as admission
+from tools import p308_consensus_correction_staging as legacy
 
 EV = Path(__file__).resolve().parent / "evidence"
 BUNDLE = EV / "p309_run_2026-12-17_ci50114361497"
@@ -28,6 +31,26 @@ class P309LegacyCoverageTests(unittest.TestCase):
         for name, digest in LEGACY_SHA256.items():
             with self.subTest(name=name):
                 self.assertEqual(hashlib.sha256((EV / name).read_bytes()).hexdigest(), digest)
+
+    def test_legacy_entrypoints_refuse_without_writing_evidence(self):
+        before = {name: hashlib.sha256((EV / name).read_bytes()).hexdigest()
+                  for name in LEGACY_SHA256}
+        with self.assertRaisesRegex(RuntimeError, "P308 staging/validation is retired"):
+            legacy.run()
+        with redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(legacy.validate(), 1)
+        self.assertIn("P308 staging/validation is retired", out.getvalue())
+        for command in ("run", "validate"):
+            with self.subTest(command=command):
+                result = subprocess.run(
+                    [sys.executable, str(EV.parent / "tools" /
+                     "p308_consensus_correction_staging.py"), command],
+                    capture_output=True, text=True, check=False)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("P308 staging/validation is retired", result.stderr)
+        self.assertEqual({name: hashlib.sha256((EV / name).read_bytes()).hexdigest()
+                          for name in LEGACY_SHA256}, before)
+        self.assertEqual(before, LEGACY_SHA256)
 
     def test_control_row_value_disagreement_blocks_at_field_level(self):
         row = {"field": "volume", "detail": "recon=620|control=560|srijan=620",
