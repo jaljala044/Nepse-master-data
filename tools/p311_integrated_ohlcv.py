@@ -4,6 +4,7 @@ open/close ONLY for VERIFIED_CHRONOLOGY; everything else HOLD.
 high/low/volume/turnover/txn_count always computed where inputs valid.
 Output: evidence/p311_chronology_ohlcv/<date>.csv (new versioned dir; p296 preserved)."""
 import csv, json, gzip
+from datetime import datetime, timezone
 from pathlib import Path
 from decimal import Decimal
 from collections import defaultdict
@@ -184,7 +185,8 @@ def main():
         ckpt.write_text(json.dumps({"completed":sorted(done),
             "cls_sha256":CLS_SHA,"input_hashes":input_hashes,
             "stats":dict(stats)}))
-    summ={"task":"P311_P312","dates":len(dates),"stats":dict(stats),"admitted_records":0}
+    summ={"task":"P311_P312","generated":datetime.now(timezone.utc).isoformat(),
+          "dates":len(dates),"stats":dict(stats),"admitted_records":0}
     (EV/"p311_integrated_ohlcv_summary.json").write_text(json.dumps(summ,indent=1))
     print(json.dumps(summ,indent=1))
 

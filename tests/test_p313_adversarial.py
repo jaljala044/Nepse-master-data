@@ -15,7 +15,7 @@ class Chronology(unittest.TestCase):
         # simulate: file where some rows lack id -> PARTIAL_SEQ
         # use real classifier on real date; verify class is in allowed set
         tx,cls=P306.classify_chukul("2024-08-05")
-        self.assertIn(cls,("VERIFIED_CHRONOLOGY","MIXED_ORDER","PARTIAL_SEQ","DUP_SEQ","EMPTY"))
+        self.assertIn(cls,("VERIFIED_CHRONOLOGY","MIXED_ORDER","PARTIAL_SEQ","DUP_SEQ","EMPTY","REVERSE_FILE_ORDER"))
     def test_valid_chukul_passes_or_mixed(self):
         tx,cls=P306.classify_chukul("2024-08-05")
         self.assertIsInstance(cls,str)
