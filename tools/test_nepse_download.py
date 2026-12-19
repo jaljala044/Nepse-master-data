@@ -1,5 +1,4 @@
 import pathlib
-import shutil
 import subprocess
 import tempfile
 import unittest
@@ -15,7 +14,9 @@ class DownloadTests(unittest.TestCase):
         self.root = self.base / "Evidence proof " / "Desktop"
         self.root.mkdir(parents=True)
         self.script = self.base / "download.sh"
-        self.script.write_text(SCRIPT.replace("/Volumes/Untitled 2/Evidence proof /Desktop/", str(self.root) + "/"))
+        self.test_source = SCRIPT.replace("/Volumes/Untitled 2", str(self.base))
+        # Synthetic mount substitution only; exercise the real exclusive rename.
+        self.script.write_text(self.test_source.replace("os.path.ismount(volume)", "volume.is_dir()"))
         self.bin = self.base / "bin"
         self.bin.mkdir()
         self.curl = self.bin / "curl"
@@ -60,6 +61,33 @@ printf "synthetic evidence" > "$out"
         self.curl.write_text("#!/bin/bash\nexit 22\n")
         self.assertNotEqual(self.run_download().returncode, 0)
         self.assertEqual(list(self.root.iterdir()), [])
+
+    def simulate_collision(self, command):
+        with self.curl.open("a") as f:
+            f.write(command + "\n")
+
+    def test_unmounted_volume_rejected(self):
+        self.script.write_text(self.test_source)
+        self.assertNotEqual(self.run_download().returncode, 0)
+        self.assertEqual(list(self.root.iterdir()), [])
+
+    def test_directory_collision_during_transfer(self):
+        self.simulate_collision('mkdir "$(dirname "$(dirname "$out")")/archive.zip"')
+        self.assertNotEqual(self.run_download().returncode, 0)
+        self.assertEqual(list((self.root / "archive.zip").iterdir()), [])
+
+    def test_symlink_collision_during_transfer(self):
+        elsewhere = self.base / "outside"
+        elsewhere.mkdir()
+        self.simulate_collision('ln -s "' + str(elsewhere) + '" "$(dirname "$(dirname "$out")")/archive.zip"')
+        self.assertNotEqual(self.run_download().returncode, 0)
+        self.assertEqual(list(elsewhere.iterdir()), [])
+        self.assertTrue((self.root / "archive.zip").is_symlink())
+
+    def test_file_collision_during_transfer(self):
+        self.simulate_collision('printf original > "$(dirname "$(dirname "$out")")/archive.zip"')
+        self.assertNotEqual(self.run_download().returncode, 0)
+        self.assertEqual((self.root / "archive.zip").read_text(), "original")
 
 if __name__ == "__main__":
     unittest.main()
