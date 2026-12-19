@@ -76,28 +76,29 @@
  },
  "per_date_disposition": {
   "2015-02-18": {
-   "bars_accepted": 153,
-   "control_symbols_without_bar": 2,
+   "bars_accepted": 155,
+   "control_symbols_without_bar": 0,
    "decision": "STAGED_RESTRICTED",
    "floorsheet_controls": 150,
    "gap_need": "ohlcv",
-   "note": "bars extracted under cross-payload signature consensus + floorsheet arbitration; admitted_records=0"
+   "note": "final P267 extraction: floorsheet arbitration and recon-v2 recovery; all floorsheet-controlled symbol-dates have bars; admitted_records=0"
   },
   "2015-02-26": {
-   "bars_accepted": 134,
-   "control_symbols_without_bar": 3,
+   "bars_accepted": 137,
+   "control_symbols_without_bar": 0,
    "decision": "STAGED_RESTRICTED",
    "floorsheet_controls": 134,
    "gap_need": "ohlcv",
-   "note": "bars extracted under cross-payload signature consensus + floorsheet arbitration; admitted_records=0"
+   "note": "final P267 extraction: floorsheet arbitration and recon-v2 recovery; all floorsheet-controlled symbol-dates have bars; admitted_records=0",
+   "resolution": "CHCL/PRVU resolved by floorsheet-derived recon-v2 arbitration"
   },
   "2015-05-25": {
-   "bars_accepted": 48,
-   "control_symbols_without_bar": 2,
+   "bars_accepted": 50,
+   "control_symbols_without_bar": 0,
    "decision": "STAGED_RESTRICTED",
    "floorsheet_controls": 49,
    "gap_need": "ohlcv",
-   "note": "bars extracted under cross-payload signature consensus + floorsheet arbitration; admitted_records=0"
+   "note": "final P267 extraction: floorsheet arbitration and recon-v2 recovery; all floorsheet-controlled symbol-dates have bars; admitted_records=0"
   },
   "2015-06-01": {
    "consistency": "agrees_with_P271_bounded_search",
@@ -111,7 +112,7 @@
    "decision": "STAGED_RESTRICTED",
    "floorsheet_controls": 111,
    "gap_need": "ohlcv",
-   "note": "bars extracted under cross-payload signature consensus + floorsheet arbitration; admitted_records=0"
+   "note": "final P267 extraction: floorsheet arbitration and recon-v2 recovery; all floorsheet-controlled symbol-dates have bars; admitted_records=0"
   },
   "2015-12-06": {
    "bars_accepted": 116,
@@ -119,15 +120,15 @@
    "decision": "STAGED_RESTRICTED",
    "floorsheet_controls": 112,
    "gap_need": "ohlcv",
-   "note": "bars extracted under cross-payload signature consensus + floorsheet arbitration; admitted_records=0"
+   "note": "final P267 extraction: floorsheet arbitration and recon-v2 recovery; all floorsheet-controlled symbol-dates have bars; admitted_records=0"
   },
   "2015-12-27": {
-   "bars_accepted": 127,
-   "control_symbols_without_bar": 2,
+   "bars_accepted": 129,
+   "control_symbols_without_bar": 0,
    "decision": "STAGED_RESTRICTED",
    "floorsheet_controls": 123,
    "gap_need": "ohlcv",
-   "note": "bars extracted under cross-payload signature consensus + floorsheet arbitration; admitted_records=0"
+   "note": "final P267 extraction: floorsheet arbitration and recon-v2 recovery; all floorsheet-controlled symbol-dates have bars; admitted_records=0"
   },
   "2016-02-21": {
    "consistency": "agrees_with_P271_bounded_search",
@@ -166,7 +167,7 @@
    "note": "floorsheet files present but zero records for date; no qualifying transaction rows in any mounted archive"
   }
  },
- "phase2_note": "Updated after Phase-2 arbitration tiers (floorsheet-derived OHLC + recon_v2 recovery bars): CHCL/PRVU resolved, 7 floorsheet-derived bars added, 0 conflicts remain. See p266_phase2_adjudication_2026-12-17.",
+ "phase2_note": "Final Phase-2 arbitration resolves CHCL/PRVU and adds seven floorsheet-derived recon-v2 bars; 702 bars, 679 controls, zero unresolved floorsheet-controlled symbol-date bars. Residual P266 adjudications remain restricted.",
  "production_activation": false,
  "scan": {
   "candidate_bytes": 4526278539,
