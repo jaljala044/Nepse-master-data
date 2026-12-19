@@ -619,7 +619,7 @@ def verify(out_dir: Path, _internal: bool = False):
 def _write_recovery_authorization(authorized: Path, payload: dict):
     """Publish a complete, synced marker exclusively; partial writes cannot authorize."""
     fd, pending_name = tempfile.mkstemp(
-        prefix=authorized.name + ".pending-", dir=authorized.parent)
+        prefix=".p309-auth-", dir=authorized.parent)
     pending = Path(pending_name)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as stream:
@@ -789,6 +789,9 @@ def recover(out_dir: Path):
             os.kill(owner_pid, 0)
         except ProcessLookupError:
             pass
+        except OverflowError:
+            raise StagingError(
+                f"recovery refused: invalid residue owner pid {owner_pid}")
         except PermissionError:
             raise StagingError(
                 f"recovery refused: residue owner pid {owner_pid} exists")
@@ -867,7 +870,7 @@ def recover(out_dir: Path):
         except OSError:
             pass
         return {"ok": True, "removed": str(target), "mode": "verified_capture"}
-    except (OSError, ValueError, KeyError, TypeError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, OverflowError) as exc:
         result = {"ok": False, "reason": str(exc)}
         if capture_path is not None:
             result.update(mode="rollback_capture", path=capture_path)
