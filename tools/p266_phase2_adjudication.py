@@ -141,16 +141,20 @@ def _verified_p267_date_bars(date, summary):
             if (manifest.get("summary") != summary
                     or json.loads(P267_SUMMARY.read_text()) != summary):
                 return 0
-            for key, path in (
-                    ("bars_csv_sha256", P267_BARS),
-                    ("controls_csv_sha256", P267_CONTROLS),
-                    ("conflicts_csv_sha256", P267_CONFLICTS),
-                    ("mismatches_csv_sha256", P267_MISMATCHES)):
+            actual_evidence = {}
+            for label, key, path in (
+                    ("bars", "bars_csv_sha256", P267_BARS),
+                    ("controls", "controls_csv_sha256", P267_CONTROLS),
+                    ("conflicts", "conflicts_csv_sha256", P267_CONFLICTS),
+                    ("mismatches", "mismatches_csv_sha256", P267_MISMATCHES)):
                 if not path.is_file():
                     return 0
                 digest = hashlib.sha256(path.read_bytes()).hexdigest()
                 if manifest.get(key) != digest:
                     return 0
+                actual_evidence[label] = digest
+            if summary.get("evidence_sha256") != actual_evidence:
+                return 0
             actual = con.execute(
                 "SELECT COUNT(*) FROM recovered_bars WHERE trade_date=?",
                 (date,)).fetchone()[0]
