@@ -142,14 +142,18 @@ class TestP267StagingEvidence(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)
             saved = (m.P267_DB, m.P267_SUMMARY, m.P267_BARS,
-                     m.P267_CONTROLS)
+                     m.P267_CONTROLS, m.P267_CONFLICTS, m.P267_MISMATCHES)
             m.P267_DB = td / "p267.sqlite"
             m.P267_SUMMARY = td / "summary.json"
             m.P267_BARS = td / "bars.csv"
             m.P267_CONTROLS = td / "controls.csv"
+            m.P267_CONFLICTS = td / "conflicts.csv"
+            m.P267_MISMATCHES = td / "mismatches.csv"
             try:
                 m.P267_BARS.write_text("date,symbol\\n2015-01-01,TEST\\n")
                 m.P267_CONTROLS.write_text("date,symbol\\n2015-01-01,TEST\\n")
+                m.P267_CONFLICTS.write_text("date,symbol\\n")
+                m.P267_MISMATCHES.write_text("date,symbol\\n")
                 summary = {"per_date": {"2015-01-01": {"bars": 1}}}
                 m.P267_SUMMARY.write_text(json.dumps(summary))
                 manifest = {
@@ -157,6 +161,10 @@ class TestP267StagingEvidence(unittest.TestCase):
                         m.P267_BARS.read_bytes()).hexdigest(),
                     "controls_csv_sha256": hashlib.sha256(
                         m.P267_CONTROLS.read_bytes()).hexdigest(),
+                    "conflicts_csv_sha256": hashlib.sha256(
+                        m.P267_CONFLICTS.read_bytes()).hexdigest(),
+                    "mismatches_csv_sha256": hashlib.sha256(
+                        m.P267_MISMATCHES.read_bytes()).hexdigest(),
                     "summary": summary,
                 }
                 with closing(sqlite3.connect(str(m.P267_DB))) as con:
@@ -177,7 +185,8 @@ class TestP267StagingEvidence(unittest.TestCase):
                     m._verified_p267_date_bars("2015-01-01", summary), 0)
             finally:
                 (m.P267_DB, m.P267_SUMMARY, m.P267_BARS,
-                 m.P267_CONTROLS) = saved
+                 m.P267_CONTROLS, m.P267_CONFLICTS,
+                 m.P267_MISMATCHES) = saved
 
 
 class TestStageVerifyRollback(unittest.TestCase):
