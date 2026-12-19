@@ -162,7 +162,7 @@ def extract_bars(path: Path, top_dir: str, want: str,
                 low = {f.lower(): f for f in (reader.fieldnames or [])}
                 date_f = None
                 for cand in ("trade_date", "published_date", "date",
-                             "time"):
+                             "time", "d"):
                     if cand in low:
                         date_f = low[cand]
                         break
@@ -699,6 +699,10 @@ def cmd_stage(args) -> int:
              json.dumps({"bars_csv_sha256": _sha256_file(BARS_CSV),
                          "controls_csv_sha256":
                              _sha256_file(CONTROLS_CSV),
+                         "conflicts_csv_sha256":
+                             _sha256_file(CONFLICTS_CSV),
+                         "mismatches_csv_sha256":
+                             _sha256_file(MISMATCH_CSV),
                          "summary": summary}, sort_keys=True)))
         con.commit()
     os.replace(tmp_db, db)
@@ -769,6 +773,10 @@ def cmd_verify(args) -> int:
                  "bars evidence digest mismatch")
         _require(manifest.get("controls_csv_sha256") ==
                  _sha256_file(CONTROLS_CSV), "controls evidence digest mismatch")
+        _require(manifest.get("conflicts_csv_sha256") ==
+                 _sha256_file(CONFLICTS_CSV), "conflicts evidence digest mismatch")
+        _require(manifest.get("mismatches_csv_sha256") ==
+                 _sha256_file(MISMATCH_CSV), "mismatches evidence digest mismatch")
         _require(manifest.get("summary") == json.loads(SUMMARY_JSON.read_text()),
                  "staging summary mismatch")
     print(f"verify OK: {len(exp_bars)} bars, {len(exp_ctl)} controls, "
