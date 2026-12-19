@@ -39,7 +39,7 @@ Disposition: `CANDIDATE_CHANGE_TO_CONTROL`, status `NUMERICALLY_VERIFIED`.
   distinction and a third-source disagreement, not an erroneous transaction.
   The raw tape print remains unchanged. A separate reconstructed daily-bar
   copy may stage low=404.0 with an explicit
-  `OFFICIAL_DAILY_BAR_EXCLUDES_VALID_FLOORSHEET_PRINT` basis label; this is
+  `OFFICIAL_DAILY_BAR_LOW_EXCLUDES_VALID_FLOORSHEET_PRINT` basis label; this is
   still research-only and source-lineage acceptance remains outstanding.
 - **2016-07-04 NMB:** the floorsheet low is 587.0 and the proposed official
   daily low is 789.0, but turnover is 17,094,639 versus official API
@@ -85,7 +85,7 @@ The research-only staging utility has been hardened after code review:
 - Recovery: `--recover --out <path>` finishes cleanup of tool-owned residue. `.p309-exact-key-*` apply temps are removed; `.*.rollback-*` captures are removed only when they re-verify completely — unverified residue is preserved and reported, never treated as a published bundle.
 - Matching is by exact date/symbol/field keys, including safe handling if multiple fields for one symbol occur on a date.
 
-Regression tests cover apply/readback, replay, output tampering, pending-row exclusion, symlink/dot-prefix/nested-destination rejection, preservation of existing destinations, interrupted-write cleanup, concurrent-publisher adoption, rollback instance binding, captured-bundle re-verification and residue recovery. Tests use isolated temporary fixtures. Filesystem durability and rename fault cases patch `os.fsync` and `_rename_noreplace` to inject failures/races; verification is patched where a test simulates a concurrent change. They do not certify the external archive files. The hardened utility has since been executed against the pinned local P213 sources: five files published (four corrected dates plus the held 2016-07-04 NMB bar at 587.0), readback verification, idempotent replay and rollback all pass, and the canonical bundle at `data/staging/p309_exact_key_corrections_2026-12-17/` re-verifies byte-identically. No canonical admission or production activation is authorized.
+Regression tests cover apply/readback, replay, output tampering, pending-row exclusion, symlink/dot-prefix/nested-destination rejection, preservation of existing destinations, interrupted-write cleanup, concurrent-publisher adoption, rollback instance binding, captured-bundle re-verification and residue recovery. Tests use isolated temporary fixtures. Filesystem durability and rename fault cases patch `os.fsync` and `_rename_noreplace` to inject failures/races; verification is patched where a test simulates a concurrent change. They do not certify the external archive files. The 2026-12-17 execution against pinned local P213 sources (four corrected dates plus the held 2016-07-04 NMB bar at 587.0) predates the retained-capture contract and is evidence only for that earlier revision. Exact-head CI validates the current non-destructive behavior on isolated fixtures; rollback/recovery against the owner archive has not been run, and physical cleanup remains pending operator-controlled review. No canonical admission or production activation is authorized.
 
 ## Non-destructive rollback/recovery contract (2026-12-19)
 
