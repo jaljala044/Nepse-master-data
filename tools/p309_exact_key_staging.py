@@ -549,10 +549,12 @@ def apply_corrections(out_dir: Path, rows):
             os.close(fd)
         try:
             _rename_noreplace(temp_dir, target)
-        except OSError:
-            # A concurrent publisher reserved the name first, or the target
-            # appeared between the existence check and the rename. Adopt the
-            # winner's output only when it verifies completely.
+        except OSError as rename_exc:
+            # Only an explicit destination collision can mean another
+            # publisher won the no-replace race. Surface I/O, permission,
+            # unsupported-platform and other failures unchanged.
+            if rename_exc.errno != errno.EEXIST:
+                raise
             existing = verify(target)
             _require(existing["ok"],
                      "concurrent staging publication failed verification")
