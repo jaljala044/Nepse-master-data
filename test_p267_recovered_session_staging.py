@@ -150,7 +150,7 @@ class TestStageVerifyRollback(unittest.TestCase):
                 w.writeheader()
                 w.writerows(rows)
         (td / m.SUMMARY_JSON.name).write_text(json.dumps(
-            {"bars_accepted": 1}))
+            {"bars_accepted": 1, "floorsheet_controls": 1}))
 
     def test_stage_verify_and_rollback(self):
         with tempfile.TemporaryDirectory() as td:
