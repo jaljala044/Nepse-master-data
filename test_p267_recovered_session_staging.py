@@ -132,10 +132,10 @@ class TestDecimalAndGeometry(unittest.TestCase):
         import hashlib
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "bars.csv"
-            raw = b"trade_date,symbol,close\\n2015-02-18,ADBL,10\\n"
+            raw = b"trade_date,symbol,close\n2015-02-18,ADBL,10\n"
             p.write_bytes(raw)
             rows, digest = m._read_csv_snapshot(p)
-            p.write_bytes(b"trade_date,symbol,close\\n2015-02-18,ADBL,99\\n")
+            p.write_bytes(b"trade_date,symbol,close\n2015-02-18,ADBL,99\n")
             self.assertEqual(digest, hashlib.sha256(raw).hexdigest())
             self.assertEqual(rows[0]["close"], "10")
 
