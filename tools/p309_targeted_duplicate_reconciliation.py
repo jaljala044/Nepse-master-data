@@ -5,8 +5,10 @@ Never modifies source files or admits records.
 import argparse
 import csv
 import json
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 from pathlib import Path
+import re
 
 TARGETS = {
     ("2015-08-06", "KMCDB"): (4214, 4194, 79, 78),
@@ -14,6 +16,22 @@ TARGETS = {
     ("2016-06-09", "NBL"): (47511, 47011, 65, 63),
     ("2016-07-25", "HIDCL"): (45174, 45118, 248, 247),
 }
+
+NUMBER_RE = re.compile(r"^[+-]?(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\\.[0-9]+)?$")
+
+
+def parse_number(value):
+    text = str(value).strip()
+    if not NUMBER_RE.fullmatch(text):
+        raise ValueError("invalid numeric grouping: " + text)
+    try:
+        result = Decimal(text.replace(",", ""))
+    except InvalidOperation as exc:
+        raise ValueError("invalid numeric value: " + text) from exc
+    if not result.is_finite():
+        raise ValueError("non-finite numeric value: " + text)
+    return result
+
 
 def reconcile(rows):
     groups = {key: [] for key in TARGETS}
@@ -29,10 +47,12 @@ def reconcile(rows):
         raw_volume = 0
         for r in trades:
             cid = r["contract_id"].strip()
-            q, rate, amount = map(Decimal, (r["quantity"], r["rate"], r["amount"]))
+            q, rate, amount = (parse_number(r[name])
+                              for name in ("quantity", "rate", "amount"))
             if (not cid or not r["buyer"].strip() or not r["seller"].strip()
                     or not all(v.is_finite() and v > 0 for v in (q, rate, amount))
-                    or q != q.to_integral_value() or q * rate != amount):
+                    or q != q.to_integral_value()
+                    or Fraction(q) * Fraction(rate) != Fraction(amount)):
                 raise ValueError(f"Invalid transaction {key}: {cid}")
             signature = (r["buyer"].strip(), r["seller"].strip(), q, rate, amount)
             raw_volume += int(q)
@@ -80,7 +100,7 @@ def read_rows(stream):
             raise ValueError("Malformed transaction row")
         normalized = {field: row[name].strip() for field, name in mapping.items()}
         for field in ("quantity", "rate", "amount"):
-            normalized[field] = normalized[field].replace(",", "")
+            parse_number(normalized[field])
         yield normalized
 
 
