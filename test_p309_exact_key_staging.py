@@ -641,6 +641,18 @@ class TestP309ExactKeyStaging(unittest.TestCase):
         # The edited bundle was restored, not deleted.
         self.assertTrue((self.out / "2020-01-01.csv").exists())
 
+    def test_non_collision_rename_error_is_not_masked_as_race(self):
+        with patch.object(
+                st, "_rename_noreplace",
+                side_effect=OSError(5, "simulated rename I/O failure")), \
+             patch.object(
+                st, "verify",
+                side_effect=AssertionError("winner verification must not run")):
+            with self.assertRaisesRegex(OSError, "simulated rename I/O failure"):
+                st.apply_corrections(self.out, self.rows)
+        self.assertFalse(self.out.exists())
+        self.assertEqual(list(self.out.parent.glob(".p309-exact-key-*")), [])
+
     def test_concurrent_mkdir_loser_adopts_verified_output(self):
         first = st.apply_corrections(self.out, self.rows)
         real_exists = Path.exists
