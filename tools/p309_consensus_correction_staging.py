@@ -682,10 +682,24 @@ def validate_output_bindings(frows, rrows, field_doc, request_doc,
             problems.append("invalid field status " + row["gap_id"])
         if norm_field(row["field"]) in ORDER_DEPENDENT:
             problems.append("order-dependent staged " + row["gap_id"])
+    correction_status = {(row["gap_id"], norm_field(row["field"])): row["status"]
+                         for row in frows}
     for row in rrows:
         if row["status"] != "BLOCKED_SOURCE_VERIFICATION" or row["approved_by"] != "":
             problems.append("unsafe request status " + row["gap_id"])
-        problems.extend(validate_blocked_payload(row, json.loads(row["proposed_record"])))
+        if row.get("required_signoffs") != "independent_reviewer+release_gate_owner":
+            problems.append("invalid required signoffs " + row["gap_id"])
+        rejection_conditions = row.get("rejection_conditions")
+        if not isinstance(rejection_conditions, str) or not rejection_conditions.strip():
+            problems.append("missing rejection conditions " + row["gap_id"])
+        payload = json.loads(row["proposed_record"])
+        problems.extend(validate_blocked_payload(row, payload))
+        if isinstance(payload, dict) and isinstance(payload.get("fields"), dict):
+            for (gap, field_name), expected_status in correction_status.items():
+                if gap == row["gap_id"]:
+                    payload_status = payload["fields"].get(field_name, {}).get("status")
+                    if payload_status != expected_status:
+                        problems.append("request payload status mismatch " + gap + " " + field_name)
     return problems
 
 
