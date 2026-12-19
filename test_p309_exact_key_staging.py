@@ -399,13 +399,15 @@ class TestP309ExactKeyStaging(unittest.TestCase):
         self.assertEqual(result.get("mode"), "rollback_capture")
         self.assertTrue((capture / "stray.csv").exists())
 
-    def test_recover_removes_apply_temp_residue(self):
+    def test_recover_retains_unverified_apply_temp_residue(self):
         temp = self.root / "data" / "staging" / ".p309-exact-key-99999999-deadbeef"
         temp.mkdir()
         (temp / "partial.csv").write_text("x", encoding="utf-8")
         result = st.recover(temp)
         self.assertTrue(result["ok"], result)
-        self.assertFalse(temp.exists())
+        self.assertEqual(result["mode"], "unverified_apply_temp_retained")
+        self.assertTrue(temp.exists())
+        self.assertTrue((temp / "partial.csv").exists())
 
     def test_recover_rejects_public_path(self):
         result = st.recover(self.out)
@@ -449,6 +451,16 @@ class TestP309ExactKeyStaging(unittest.TestCase):
                 st.apply_corrections(self.out, self.rows)
         self.assertTrue(self.out.is_dir())
         self.assertEqual(list(self.out.iterdir()), [])
+
+    def test_cli_rejects_conflicting_operation_flags(self):
+        with patch.object(st.sys, "argv", ["tool", "--verify", "--rollback"]):
+            with self.assertRaises(SystemExit):
+                st.main()
+
+    def test_newline_publication_name_uses_recoverable_capture_name(self):
+        target = self.root / "data" / "staging" / "bad\\nname"
+        self.assertTrue(st.RESIDUE_CAPTURE_RE.fullmatch(
+            st._rollback_capture_path(target).name))
 
     def test_git_blob_sha1_uses_git_nul_header(self):
         path = self.root / "blob.txt"
