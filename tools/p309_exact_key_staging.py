@@ -11,6 +11,7 @@ import argparse
 import csv
 import ctypes
 import ctypes.util
+import errno
 import hashlib
 import io
 import json
@@ -469,12 +470,10 @@ def _render_outputs(rows, inputs):
 
 
 def _rename_noreplace(src: Path, dst: Path) -> None:
-    """Atomically rename src to dst, failing if dst exists in any form.
+    """Atomically rename src to dst, refusing platforms without no-replace support.
 
-    POSIX rename(2) silently replaces an existing *empty* directory, which
-    would let a publisher take a name reserved by another process. Use the
-    platform no-replace primitives where available; elsewhere fall back to
-    rename(2) (the post-publish verification still applies).
+    A plain rename can replace an empty destination directory. Publication,
+    rollback capture and restoration all require an exclusive primitive.
     """
     src_b = os.fsencode(str(src))
     dst_b = os.fsencode(str(dst))
@@ -501,7 +500,9 @@ def _rename_noreplace(src: Path, dst: Path) -> None:
             err = ctypes.get_errno()
             raise OSError(err, os.strerror(err), str(src), str(dst))
         return
-    os.rename(src, dst)
+    raise OSError(errno.ENOTSUP,
+                  "exclusive no-replace rename is unavailable on this platform",
+                  str(src), str(dst))
 
 
 def apply_corrections(out_dir: Path, rows):
@@ -514,6 +515,8 @@ def apply_corrections(out_dir: Path, rows):
         _require(existing["ok"], "existing staging directory is not a valid idempotent replay")
         # Return the recomputed manifest that verification proved identical
         # to the published one, not a later unverified pathname read.
+        manifest["_publication_action"] = "reused"
+        manifest["_durability_confirmed"] = None
         return manifest
 
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -537,14 +540,13 @@ def apply_corrections(out_dir: Path, rows):
             stream.write(json.dumps(manifest, sort_keys=True, indent=1) + "\n")
             stream.flush()
             os.fsync(stream.fileno())
+        # The complete directory entry set must be durable before the
+        # atomic publication; failure here leaves only private temp residue.
+        fd = os.open(temp_dir, os.O_RDONLY)
         try:
-            fd = os.open(temp_dir, os.O_RDONLY)
-            try:
-                os.fsync(fd)
-            finally:
-                os.close(fd)
-        except OSError:
-            pass
+            os.fsync(fd)
+        finally:
+            os.close(fd)
         try:
             _rename_noreplace(temp_dir, target)
         except OSError:
@@ -554,17 +556,22 @@ def apply_corrections(out_dir: Path, rows):
             existing = verify(target)
             _require(existing["ok"],
                      "concurrent staging publication failed verification")
+            manifest["_publication_action"] = "reused"
+            manifest["_durability_confirmed"] = None
             return manifest
         # The manifest is inside the renamed tree, so the publish is already
         # atomic; fsync the parent so the new name survives a crash.
+        durability_confirmed = True
         try:
             fd = os.open(target.parent, os.O_RDONLY)
             try:
                 os.fsync(fd)
             finally:
                 os.close(fd)
-        except OSError:
-            pass
+        except OSError as sync_exc:
+            durability_confirmed = False
+            print(f"warning: publication is visible but parent-directory "
+                  f"durability was not confirmed: {sync_exc}", file=sys.stderr)
         # Re-check that the published tree still sits under the same staging
         # parent that passed _safe_out_dir; a swapped ancestor fails closed.
         _require(target.parent.stat().st_ino == parent_ino,
@@ -572,6 +579,8 @@ def apply_corrections(out_dir: Path, rows):
         published = _safe_out_dir(target)
         _require(published == target or published.resolve() == target.resolve(),
                  "published path failed containment re-check")
+        manifest["_publication_action"] = "published"
+        manifest["_durability_confirmed"] = durability_confirmed
     finally:
         if temp_dir.exists() and not temp_dir.is_symlink():
             try:
@@ -663,9 +672,10 @@ def _rollback_capture_path(target: Path) -> Path:
     suffix = f".rollback-{os.getpid()}-{os.urandom(8).hex()}"
     name = f".{target.name}{suffix}"
     limit = os.pathconf(target.parent, "PC_NAME_MAX")
-    if limit != -1 and len(os.fsencode(name + ".authorized")) > limit:
-        # Preserve the existing residue grammar and PID/token identity without
-        # embedding a potentially NAME_MAX-sized publication basename.
+    if (not RESIDUE_CAPTURE_RE.fullmatch(name)
+            or (limit != -1 and len(os.fsencode(name + ".authorized")) > limit)):
+        # Preserve the residue grammar even when a short public basename
+        # contains characters (for example newline) excluded by the parser.
         name = f".p309-capture{suffix}"
     _require(limit == -1 or len(os.fsencode(name + ".authorized")) <= limit,
              "filesystem cannot accommodate rollback capture authorization")
@@ -810,8 +820,12 @@ def recover(out_dir: Path):
         _require(target.is_dir() and not target.is_symlink(),
                  "recovery target is not a directory")
         if is_temp:
-            shutil.rmtree(target)
-            return {"ok": True, "removed": str(target), "mode": "apply_temp"}
+            # A PID-shaped name is not proof that this process created the
+            # directory. Retain it for operator-controlled cleanup rather
+            # than recursively deleting a same-UID writer's directory.
+            return {"ok": True, "retained_residue": str(target),
+                    "mode": "unverified_apply_temp_retained",
+                    "physical_cleanup_pending": True}
         # Bind authorization and verification to the opened directory.
         # The sidecar is evidence of authorization, not merely a flag.
         capture_path = str(target)
@@ -886,10 +900,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--disposition", type=Path, default=DISPOSITION)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
-    parser.add_argument("--verify", action="store_true")
-    parser.add_argument("--rollback", action="store_true")
-    parser.add_argument("--recover", action="store_true",
-                        help="clean apply temp residue or verify and retain a rollback capture")
+    operation = parser.add_mutually_exclusive_group()
+    operation.add_argument("--verify", action="store_true")
+    operation.add_argument("--rollback", action="store_true")
+    operation.add_argument("--recover", action="store_true",
+                           help="verify and retain recovery residue for operator review")
     parser.add_argument("--tape-map", action="append", default=[], metavar="RECORDED=LOCAL",
                         help="remap a recorded raw-tape path to a local mount; "
                              "repeatable. SHA-256 pins remain authoritative.")
@@ -916,8 +931,13 @@ def main():
             return 0 if result["ok"] else 1
         rows = load_dispositions(DISPOSITION)
         manifest = apply_corrections(args.out, rows)
+        published = manifest.get("_publication_action") == "published"
         print(json.dumps({
-            "ok": True, "files_written": len(manifest["files"]),
+            "ok": True,
+            "publication_action": manifest.get("_publication_action", "unknown"),
+            "durability_confirmed": manifest.get("_durability_confirmed"),
+            "files_written": len(manifest["files"]) if published else 0,
+            "files_reused": 0 if published else len(manifest["files"]),
             "changed_rows": sum(len(f["changed_rows"]) for f in manifest["files"]),
             "held": manifest["held"], "out": str(args.out),
             "admitted_records": 0,
