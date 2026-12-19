@@ -688,63 +688,62 @@ def cmd_stage(args) -> int:
     tmp_db = Path(tmp_name)
     try:
         with closing(sqlite3.connect(str(tmp_db))) as con:
-        con.execute("""CREATE TABLE recovered_bars(
-            trade_date TEXT NOT NULL, symbol TEXT NOT NULL,
-            open TEXT, high TEXT, low TEXT, close TEXT,
-            volume TEXT, turnover TEXT, prev_close TEXT,
-            geometry_class TEXT NOT NULL,
-            open_carry_verified INTEGER NOT NULL
-                CHECK(open_carry_verified IN (0,1)),
-            resolution TEXT NOT NULL,
-            payloads TEXT NOT NULL,
-            PRIMARY KEY(trade_date, symbol))""")
-        con.execute("""CREATE TABLE floorsheet_controls(
-            trade_date TEXT NOT NULL, symbol TEXT NOT NULL,
-            txn_count INTEGER NOT NULL, shares TEXT, turnover TEXT,
-            PRIMARY KEY(trade_date, symbol))""")
-        con.execute("""CREATE TABLE symbol_conflicts(
-            trade_date TEXT NOT NULL, symbol TEXT NOT NULL,
-            field TEXT NOT NULL, conflict_values TEXT, payloads TEXT)""")
-        con.execute("""CREATE TABLE control_mismatches(
-            trade_date TEXT NOT NULL, symbol TEXT NOT NULL,
-            field TEXT NOT NULL, class TEXT NOT NULL,
-            bar_value TEXT, floorsheet_value TEXT)""")
-        con.execute("""CREATE TABLE release_scope(
-            scope TEXT, admitted INTEGER CHECK(admitted=0),
-            production_activation INTEGER CHECK(production_activation=0),
-            source_manifest TEXT)""")
-        con.executemany(
-            "INSERT INTO recovered_bars VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
-            [(r["trade_date"], r["symbol"], r["open"], r["high"],
-              r["low"], r["close"], r["volume"], r["turnover"],
-              r.get("prev_close", ""), r["geometry_class"],
-              int(r["open_carry_verified"]), r["resolution"],
-              r["payloads"])
-             for r in bars])
-        con.executemany(
-            "INSERT INTO floorsheet_controls VALUES(?,?,?,?,?)",
-            [(r["trade_date"], r["symbol"], int(r["txn_count"]),
-              r["shares"], r["turnover"]) for r in controls])
-        con.executemany(
-            "INSERT INTO symbol_conflicts VALUES(?,?,?,?,?)",
-            [(c["trade_date"], c["symbol"], c["field"],
-              c["values"], c["payloads"]) for c in conflicts])
-        con.executemany(
-            "INSERT INTO control_mismatches VALUES(?,?,?,?,?,?)",
-            [(m["trade_date"], m["symbol"], m["field"], m["class"],
-              m["bar_value"], m["floorsheet_value"])
-             for m in mismatches])
-        con.execute(
-            "INSERT INTO release_scope VALUES(?,?,?,?)",
-            ("RESTRICTED_STAGING_ONLY", 0, 0,
-             json.dumps({"bars_csv_sha256": _sha256_file(BARS_CSV),
-                         "controls_csv_sha256":
-                             _sha256_file(CONTROLS_CSV),
-                         "conflicts_csv_sha256":
-                             _sha256_file(CONFLICTS_CSV),
-                         "mismatches_csv_sha256":
-                             _sha256_file(MISMATCH_CSV),
-                         "summary": summary}, sort_keys=True)))
+            con.execute("""CREATE TABLE recovered_bars(
+                trade_date TEXT NOT NULL, symbol TEXT NOT NULL,
+                open TEXT, high TEXT, low TEXT, close TEXT,
+                volume TEXT, turnover TEXT, prev_close TEXT,
+                geometry_class TEXT NOT NULL,
+                open_carry_verified INTEGER NOT NULL
+                    CHECK(open_carry_verified IN (0,1)),
+                resolution TEXT NOT NULL,
+                payloads TEXT NOT NULL,
+                PRIMARY KEY(trade_date, symbol))""")
+            con.execute("""CREATE TABLE floorsheet_controls(
+                trade_date TEXT NOT NULL, symbol TEXT NOT NULL,
+                txn_count INTEGER NOT NULL, shares TEXT, turnover TEXT,
+                PRIMARY KEY(trade_date, symbol))""")
+            con.execute("""CREATE TABLE symbol_conflicts(
+                trade_date TEXT NOT NULL, symbol TEXT NOT NULL,
+                field TEXT NOT NULL, conflict_values TEXT, payloads TEXT)""")
+            con.execute("""CREATE TABLE control_mismatches(
+                trade_date TEXT NOT NULL, symbol TEXT NOT NULL,
+                field TEXT NOT NULL, class TEXT NOT NULL,
+                bar_value TEXT, floorsheet_value TEXT)""")
+            con.execute("""CREATE TABLE release_scope(
+                scope TEXT, admitted INTEGER CHECK(admitted=0),
+                production_activation INTEGER CHECK(production_activation=0),
+                source_manifest TEXT)""")
+            con.executemany(
+                "INSERT INTO recovered_bars VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                [(r["trade_date"], r["symbol"], r["open"], r["high"],
+                  r["low"], r["close"], r["volume"], r["turnover"],
+                  r.get("prev_close", ""), r["geometry_class"],
+                  int(r["open_carry_verified"]), r["resolution"],
+                  r["payloads"])
+                 for r in bars])
+            con.executemany(
+                "INSERT INTO floorsheet_controls VALUES(?,?,?,?,?)",
+                [(r["trade_date"], r["symbol"], int(r["txn_count"]),
+                  r["shares"], r["turnover"]) for r in controls])
+            con.executemany(
+                "INSERT INTO symbol_conflicts VALUES(?,?,?,?,?)",
+                [(r["trade_date"], r["symbol"], r["field"],
+                  r["values"], r["payloads"]) for r in conflicts])
+            con.executemany(
+                "INSERT INTO control_mismatches VALUES(?,?,?,?,?,?)",
+                [(r["trade_date"], r["symbol"], r["field"], r["class"],
+                  r["bar_value"], r["floorsheet_value"])
+                 for r in mismatches])
+            con.execute(
+                "INSERT INTO release_scope VALUES(?,?,?,?)",
+                ("RESTRICTED_STAGING_ONLY", 0, 0,
+                 json.dumps({
+                     "bars_csv_sha256": bars_sha,
+                     "controls_csv_sha256": controls_sha,
+                     "conflicts_csv_sha256": conflicts_sha,
+                     "mismatches_csv_sha256": mismatches_sha,
+                     "summary": summary,
+                 }, sort_keys=True)))
             con.commit()
         os.replace(tmp_db, db)
     finally:
@@ -753,7 +752,6 @@ def cmd_stage(args) -> int:
           f"{len(conflicts)} conflicts, {len(mismatches)} mismatches "
           f"-> {db}")
     return 0
-
 
 def _sha256_file(path: Path) -> str:
     h = hashlib.sha256()
