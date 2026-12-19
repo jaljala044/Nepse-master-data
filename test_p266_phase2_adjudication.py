@@ -154,7 +154,17 @@ class TestP267StagingEvidence(unittest.TestCase):
                 m.P267_CONTROLS.write_text("date,symbol\n2015-01-01,TEST\n")
                 m.P267_CONFLICTS.write_text("date,symbol\n")
                 m.P267_MISMATCHES.write_text("date,symbol\n")
-                summary = {"per_date": {"2015-01-01": {"bars": 1}}}
+                evidence_hashes = {
+                    "bars": hashlib.sha256(m.P267_BARS.read_bytes()).hexdigest(),
+                    "controls": hashlib.sha256(
+                        m.P267_CONTROLS.read_bytes()).hexdigest(),
+                    "conflicts": hashlib.sha256(
+                        m.P267_CONFLICTS.read_bytes()).hexdigest(),
+                    "mismatches": hashlib.sha256(
+                        m.P267_MISMATCHES.read_bytes()).hexdigest(),
+                }
+                summary = {"per_date": {"2015-01-01": {"bars": 1}},
+                           "evidence_sha256": evidence_hashes}
                 m.P267_SUMMARY.write_text(json.dumps(summary))
                 manifest = {
                     "bars_csv_sha256": hashlib.sha256(
