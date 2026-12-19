@@ -618,6 +618,12 @@ def cmd_extract(args) -> int:
                              if c["trade_date"] == d)}
             for d in RECOVERED_DATES},
     }
+    summary["evidence_sha256"] = {
+        "bars": _sha256_file(BARS_CSV),
+        "controls": _sha256_file(CONTROLS_CSV),
+        "conflicts": _sha256_file(CONFLICTS_CSV),
+        "mismatches": _sha256_file(MISMATCH_CSV),
+    }
     SUMMARY_JSON.write_text(json.dumps(summary, indent=1,
                                        sort_keys=True) + "\n")
     print(json.dumps(summary, indent=1, sort_keys=True))
@@ -642,6 +648,14 @@ def cmd_stage(args) -> int:
              "summary/bar evidence count mismatch")
     _require(summary.get("floorsheet_controls") == len(controls),
              "summary/control evidence count mismatch")
+    evidence_hashes = {
+        "bars": _sha256_file(BARS_CSV),
+        "controls": _sha256_file(CONTROLS_CSV),
+        "conflicts": _sha256_file(CONFLICTS_CSV),
+        "mismatches": _sha256_file(MISMATCH_CSV),
+    }
+    _require(summary.get("evidence_sha256") == evidence_hashes,
+             "evidence set is stale or mixed across extraction runs")
     db.parent.mkdir(parents=True, exist_ok=True)
     tmp_db = db.with_name(db.name + ".building")
     if tmp_db.exists():
