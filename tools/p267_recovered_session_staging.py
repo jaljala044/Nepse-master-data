@@ -118,6 +118,19 @@ def _open_text(path: Path, expected_sha256: str | None = None):
                             errors="replace", newline="")
 
 
+def _normalize_date(value: str) -> str:
+    """Normalize supported archive date tokens to YYYY-MM-DD."""
+    from datetime import datetime
+    raw = str(value or "").strip()[:10]
+    for fmt in ("%Y-%m-%d", "%Y/%m/%d", "%d/%m/%Y",
+                "%d-%m-%Y", "%Y%m%d"):
+        try:
+            return datetime.strptime(raw, fmt).date().isoformat()
+        except ValueError:
+            continue
+    return ""
+
+
 def _symbol_from_name(path: Path, top_dir: str) -> str:
     name = path.name
     stem = (name[:-7] if name.lower().endswith(".csv.gz")
@@ -443,7 +456,8 @@ def cmd_extract(args) -> int:
         h_ok = h is not None and l is not None and h >= l
         if positive and h_ok and h >= max(o, c) and l <= min(o, c):
             geom = "strict"
-        elif positive and h_ok and (o > h or o < l):
+        elif (positive and h_ok and l <= c <= h
+              and (o > h or o < l)):
             # NEPSE-history-API open-carry: open equals the previous
             # session close and falls outside [low, high].
             geom = "open_out_of_range"
@@ -488,7 +502,8 @@ def cmd_extract(args) -> int:
         h_ok = h is not None and l is not None and h >= l
         if positive and h_ok and h >= max(o, c) and l <= min(o, c):
             geom = "strict"
-        elif positive and h_ok and (o > h or o < l):
+        elif (positive and h_ok and l <= c <= h
+              and (o > h or o < l)):
             geom = "open_out_of_range"
         else:
             geom = "defect"
@@ -623,10 +638,15 @@ def cmd_stage(args) -> int:
     mismatches = list(csv.DictReader(MISMATCH_CSV.open(newline="")))
     summary = json.loads(SUMMARY_JSON.read_text())
 
+    _require(summary.get("bars_accepted") == len(bars),
+             "summary/bar evidence count mismatch")
+    _require(summary.get("floorsheet_controls") == len(controls),
+             "summary/control evidence count mismatch")
     db.parent.mkdir(parents=True, exist_ok=True)
-    if db.exists():
-        db.unlink()
-    with closing(sqlite3.connect(str(db))) as con:
+    tmp_db = db.with_name(db.name + ".building")
+    if tmp_db.exists():
+        tmp_db.unlink()
+    with closing(sqlite3.connect(str(tmp_db))) as con:
         con.execute("""CREATE TABLE recovered_bars(
             trade_date TEXT NOT NULL, symbol TEXT NOT NULL,
             open TEXT, high TEXT, low TEXT, close TEXT,
@@ -681,6 +701,7 @@ def cmd_stage(args) -> int:
                              _sha256_file(CONTROLS_CSV),
                          "summary": summary}, sort_keys=True)))
         con.commit()
+    os.replace(tmp_db, db)
     print(f"staged {len(bars)} bars, {len(controls)} controls, "
           f"{len(conflicts)} conflicts, {len(mismatches)} mismatches "
           f"-> {db}")
@@ -725,15 +746,31 @@ def cmd_verify(args) -> int:
              r["shares"], r["turnover"]) for r in controls)
         _require(got_ctl == exp_ctl, "control read-back mismatch")
         got_conf = con.execute(
-            "SELECT COUNT(*) FROM symbol_conflicts").fetchone()[0]
-        _require(got_conf == len(conflicts), "conflict count mismatch")
+            "SELECT trade_date,symbol,field,conflict_values,payloads "
+            "FROM symbol_conflicts ORDER BY trade_date,symbol,field,"
+            "conflict_values,payloads").fetchall()
+        exp_conf = sorted((r["trade_date"], r["symbol"], r["field"],
+                           r["values"], r["payloads"]) for r in conflicts)
+        _require(got_conf == exp_conf, "conflict read-back mismatch")
         got_mm = con.execute(
-            "SELECT COUNT(*) FROM control_mismatches").fetchone()[0]
-        _require(got_mm == len(mismatches), "mismatch count mismatch")
+            "SELECT trade_date,symbol,field,class,bar_value,floorsheet_value "
+            "FROM control_mismatches ORDER BY trade_date,symbol,field,class,"
+            "bar_value,floorsheet_value").fetchall()
+        exp_mm = sorted((r["trade_date"], r["symbol"], r["field"],
+                         r["class"], r["bar_value"], r["floorsheet_value"])
+                        for r in mismatches)
+        _require(got_mm == exp_mm, "mismatch read-back mismatch")
         scope = con.execute("SELECT * FROM release_scope").fetchall()
         _require(len(scope) == 1
                  and scope[0][1] == 0 and scope[0][2] == 0,
                  "release scope gate violated")
+        manifest = json.loads(scope[0][3])
+        _require(manifest.get("bars_csv_sha256") == _sha256_file(BARS_CSV),
+                 "bars evidence digest mismatch")
+        _require(manifest.get("controls_csv_sha256") ==
+                 _sha256_file(CONTROLS_CSV), "controls evidence digest mismatch")
+        _require(manifest.get("summary") == json.loads(SUMMARY_JSON.read_text()),
+                 "staging summary mismatch")
     print(f"verify OK: {len(exp_bars)} bars, {len(exp_ctl)} controls, "
           f"{got_conf} conflicts, {got_mm} mismatches; "
           "admitted=0 production_activation=0")
