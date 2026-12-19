@@ -676,7 +676,8 @@ def _rollback_capture_path(target: Path) -> Path:
             or (limit != -1 and len(os.fsencode(name + ".authorized")) > limit)):
         # Preserve the residue grammar even when a short public basename
         # contains characters (for example newline) excluded by the parser.
-        name = f".p309-capture{suffix}"
+        target_key = hashlib.sha256(os.fsencode(target.name)).hexdigest()[:16]
+        name = f".p309-capture-{target_key}{suffix}"
     _require(limit == -1 or len(os.fsencode(name + ".authorized")) <= limit,
              "filesystem cannot accommodate rollback capture authorization")
     return target.with_name(name)
@@ -686,6 +687,18 @@ def rollback(out_dir: Path):
     """Unpublish a verified bundle by capture; retain all captured bytes."""
     try:
         target = _safe_out_dir(out_dir)
+        # A prior rollback capture binds an interrupted withdrawal to the
+        # original publication. Do not let a retry withdraw a successor that
+        # has since been published at the same public path.
+        target_key = hashlib.sha256(os.fsencode(target.name)).hexdigest()[:16]
+        prefixes = (f".{target.name}.rollback-",
+                    f".p309-capture-{target_key}.rollback-")
+        prior_captures = [p for p in target.parent.iterdir()
+                          if any(p.name.startswith(prefix) for prefix in prefixes)]
+        _require(not prior_captures,
+                 "refusing rollback: prior capture for this publication path "
+                 "requires operator review: " +
+                 ", ".join(p.name for p in prior_captures))
         # Bind to the directory instance before verification so a replacement
         # published mid-check can never be mistaken for the verified bundle.
         instance = target.stat()
