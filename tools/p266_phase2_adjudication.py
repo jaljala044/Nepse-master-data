@@ -138,7 +138,8 @@ def _verified_p267_date_bars(date, summary):
             if (len(scope) != 1 or scope[0][0] != 0 or scope[0][1] != 0):
                 return 0
             manifest = json.loads(scope[0][2])
-            if manifest.get("summary") != summary:
+            if (manifest.get("summary") != summary
+                    or json.loads(P267_SUMMARY.read_text()) != summary):
                 return 0
             for key, path in (
                     ("bars_csv_sha256", P267_BARS),
