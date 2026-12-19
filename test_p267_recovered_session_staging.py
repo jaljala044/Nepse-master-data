@@ -67,7 +67,7 @@ class TestDecimalAndGeometry(unittest.TestCase):
         import hashlib
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "ADBL.csv"
-            raw = b"date,open,high,low,close\\n2015-02-18,1,2,1,2\\n"
+            raw = b"date,open,high,low,close\n2015-02-18,1,2,1,2\n"
             p.write_bytes(raw)
             with m._open_text(p, hashlib.sha256(raw).hexdigest()) as fh:
                 self.assertIn("2015-02-18", fh.read())
@@ -193,9 +193,9 @@ class TestStageVerifyRollback(unittest.TestCase):
                 td = Path(td)
                 saved = (m.BARS_CSV, m.CONTROLS_CSV, m.CONFLICTS_CSV,
                          m.MISMATCH_CSV, m.SUMMARY_JSON)
-                m.BARS_CSV, m.CONTROLS_CSV = td / m.BARS_CSV.name, \\
+                m.BARS_CSV, m.CONTROLS_CSV = td / m.BARS_CSV.name, \
                     td / m.CONTROLS_CSV.name
-                m.CONFLICTS_CSV, m.MISMATCH_CSV = \\
+                m.CONFLICTS_CSV, m.MISMATCH_CSV = \
                     td / m.CONFLICTS_CSV.name, td / m.MISMATCH_CSV.name
                 m.SUMMARY_JSON = td / m.SUMMARY_JSON.name
                 try:
