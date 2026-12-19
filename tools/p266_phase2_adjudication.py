@@ -43,6 +43,9 @@ INV_CSV = EVID / "p266_gap_inventory_2015_2016_2026-12-01.csv"
 RECON_DIR = EVID / "p213_reconstructed_ohlcv_v2"
 VERIFIED_DIR = ROOT / "verified" / "ohlcv" / "daily"
 P267_SUMMARY = EVID / "p267_recovered_session_staging_2026-12-01.json"
+P267_DB = ROOT / "data" / "p267_recovered_sessions.sqlite"
+P267_BARS = EVID / "p267_recovered_bars_2026-12-01.csv"
+P267_CONTROLS = EVID / "p267_floorsheet_controls_2026-12-01.csv"
 P128_DISPO = EVID / "p128_p267_owner_rescan_disposition_2026-12-17.json"
 EXC_CSV = EVID / "p131_contract_exception_ledger_2026-11-30" / \
     "exception_rows.csv"
@@ -113,6 +116,41 @@ def _load_verified(dates):
     for s in by_sym:
         by_sym[s].sort()
     return by_key, by_sym
+
+
+def _verified_p267_date_bars(date, summary):
+    """Return staged bar count only when the matching P267 DB is verified."""
+    expected = (summary.get("per_date") or {}).get(date) or {}
+    expected_bars = expected.get("bars", 0)
+    if not isinstance(expected_bars, int) or expected_bars <= 0:
+        return 0
+    if not P267_DB.is_file() or not P267_SUMMARY.is_file():
+        return 0
+    import hashlib
+    try:
+        with closing(sqlite3.connect(
+                f"{P267_DB.resolve().as_uri()}?mode=ro", uri=True)) as con:
+            scope = con.execute(
+                "SELECT admitted,production_activation,source_manifest "
+                "FROM release_scope").fetchall()
+            if (len(scope) != 1 or scope[0][0] != 0 or scope[0][1] != 0):
+                return 0
+            manifest = json.loads(scope[0][2])
+            if manifest.get("summary") != summary:
+                return 0
+            for key, path in (("bars_csv_sha256", P267_BARS),
+                              ("controls_csv_sha256", P267_CONTROLS)):
+                if not path.is_file():
+                    return 0
+                digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                if manifest.get(key) != digest:
+                    return 0
+            actual = con.execute(
+                "SELECT COUNT(*) FROM recovered_bars WHERE trade_date=?",
+                (date,)).fetchone()[0]
+            return actual if actual == expected_bars else 0
+    except (OSError, sqlite3.Error, ValueError, TypeError):
+        return 0
 
 
 def _prev_close(by_key, by_sym, symbol, date):
@@ -226,8 +264,8 @@ def cmd_run(args) -> int:
         if P267_SUMMARY.is_file() else {}
     p128 = json.loads(P128_DISPO.read_text()) \
         if P128_DISPO.is_file() else {}
-    ses_bars = {d: v.get("bars", 0)
-                for d, v in (p267.get("per_date") or {}).items()}
+    ses_bars = {d: _verified_p267_date_bars(d, p267)
+                for d in (p267.get("per_date") or {})}
     fs_not_found = {d for d, v in
                     (p128.get("per_date_disposition") or {}).items()
                     if v.get("decision") == "NOT_FOUND"}
@@ -250,10 +288,16 @@ def cmd_run(args) -> int:
             else:
                 verdict, detail = "NEEDS_REVIEW", "no rescan record"
         elif cat == "SESSION_NO_BARS":
-            verdict = "STAGED_RESTRICTED_P267"
-            detail = (f"{ses_bars.get(r['trade_date'], '?')} bars in "
-                      "data/p267_recovered_sessions.sqlite; "
-                      "admitted_records=0")
+            staged_bars = ses_bars.get(r["trade_date"], 0)
+            if staged_bars > 0:
+                verdict = "STAGED_RESTRICTED_P267"
+                detail = (f"{staged_bars} bars read-back verified in "
+                          "data/p267_recovered_sessions.sqlite; "
+                          "admitted_records=0")
+            else:
+                verdict, detail = (
+                    "NEEDS_REVIEW",
+                    "P267 staging database/evidence-set read-back not verified")
         elif cat == "CALENDAR_PHANTOM_DATE":
             verdict = "PHANTOM_CONFIRMED_EXCLUDE"
             detail = ("chukul phantom bars on non-session date; "
