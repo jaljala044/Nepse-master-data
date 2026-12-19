@@ -117,9 +117,13 @@ No canonical data, source pins, scoring or admission gates are changed.
 Rollback uses a bounded `.p309-capture.rollback-<pid>-<token>` fallback
 when the publication-derived capture fails the recovery-name grammar or the
 authorization sidecar exceeds the filesystem component limit (measured in
-encoded bytes). This also covers short publication names containing newlines.
-Existing long-name publications can be withdrawn without changing the recovery
-residue grammar.
+encoded bytes). The bounded name includes a hash of the public basename so a
+retry can identify the original withdrawal. A retained capture blocks another
+rollback at that public path until an operator reviews/disposes of the prior
+capture; this prevents a retry from withdrawing a successor publication.
+This also covers short publication names containing newlines. Existing
+long-name publications can be withdrawn without changing the recovery residue
+grammar.
 
 Apply-temp recovery no longer recursively deletes a PID-shaped directory:
 the name alone does not prove ownership. Unverified apply residue is retained
