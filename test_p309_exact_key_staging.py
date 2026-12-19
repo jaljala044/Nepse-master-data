@@ -504,6 +504,49 @@ class TestP309ExactKeyStaging(unittest.TestCase):
         self.assertFalse(self.out.exists())
         self.assertEqual(list(self.out.parent.glob(".p309-exact-key-*")), [])
 
+    def test_directory_sync_failure_prevents_publication(self):
+        import os
+        real_fsync = os.fsync
+        calls = {"n": 0}
+
+        def flaky(fd):
+            calls["n"] += 1
+            if calls["n"] == 3:  # CSV, manifest, then private directory
+                raise OSError("simulated private-directory sync failure")
+            return real_fsync(fd)
+
+        with patch("os.fsync", flaky):
+            with self.assertRaisesRegex(OSError, "private-directory"):
+                st.apply_corrections(self.out, self.rows)
+        self.assertFalse(self.out.exists())
+
+    def test_parent_sync_failure_is_reported_after_atomic_publication(self):
+        import os
+        real_fsync = os.fsync
+        calls = {"n": 0}
+
+        def flaky(fd):
+            calls["n"] += 1
+            if calls["n"] == 4:  # CSV, manifest, private dir, public parent
+                raise OSError("simulated parent sync failure")
+            return real_fsync(fd)
+
+        with patch("os.fsync", flaky):
+            manifest = st.apply_corrections(self.out, self.rows)
+        self.assertEqual(manifest["_publication_action"], "published")
+        self.assertFalse(manifest["_durability_confirmed"])
+        self.assertTrue(st.verify(self.out)["ok"])
+
+    def test_unsupported_platform_refuses_nonexclusive_rename(self):
+        src = self.root / "data" / "staging" / ".source"
+        dst = self.root / "data" / "staging" / "destination"
+        src.mkdir()
+        with patch.object(st.sys, "platform", "win32"):
+            with self.assertRaises(OSError):
+                st._rename_noreplace(src, dst)
+        self.assertTrue(src.is_dir())
+        self.assertFalse(dst.exists())
+
     def test_held_key_ships_unchanged_source_copy(self):
         fields = ["date", "symbol", "low", "volume"]
         with (self.recon / "2016-07-04.csv").open("w", newline="", encoding="utf-8") as f:
