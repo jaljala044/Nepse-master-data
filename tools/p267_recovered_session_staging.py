@@ -22,7 +22,9 @@ import argparse
 import csv
 import gzip
 import hashlib
+import io
 import json
+import re
 import os
 import sqlite3
 import sys
@@ -79,40 +81,55 @@ def _dec(v):
 
 
 def _resolve(path_label: str) -> Path | None:
-    """Map a candidates-CSV path label to a real file."""
-    if path_label.startswith("mirror:"):
-        # mirror:<checkout>/data/staging/<rel>
-        parts = path_label.split("/", 2)
-        if len(parts) < 3:
+    """Resolve scanner labels without allowing paths outside staging roots."""
+    match = re.fullmatch(r"mirror:([^/]+)/data/staging/(.+)", path_label)
+    if match:
+        checkout, rel = match.groups()
+        roots = [root for root in STAGING_ROOTS
+                 if root.parent.parent.name == checkout]
+    else:
+        marker = "data/staging/"
+        if marker not in path_label or not STAGING_ROOTS:
             return None
-        label_checkout = parts[1]
-        rel = parts[2].split("data/staging/", 1)[-1]
-        for root in STAGING_ROOTS:
-            if root.parent.parent.name == label_checkout:
-                p = root / rel
-                return p if p.is_file() else None
+        rel = path_label.split(marker, 1)[1]
+        roots = [STAGING_ROOTS[0]]
+    relative = Path(rel)
+    if relative.is_absolute() or ".." in relative.parts:
         return None
-    p = STAGING_ROOTS[0] / path_label.split("data/staging/", 1)[-1]
-    return p if p.is_file() else None
+    for root in roots:
+        candidate = (root / relative).resolve()
+        try:
+            candidate.relative_to(root.resolve())
+        except ValueError:
+            continue
+        if candidate.is_file():
+            return candidate
+    return None
 
 
-def _open_text(path: Path):
-    if path.suffix.lower() == ".gz":
-        return gzip.open(path, "rt", encoding="utf-8-sig",
-                         errors="replace", newline="")
-    return path.open(newline="", encoding="utf-8-sig",
-                     errors="replace")
+def _open_text(path: Path, expected_sha256: str | None = None):
+    """Parse the exact bytes whose digest was recorded by the scanner."""
+    raw = path.read_bytes()
+    if expected_sha256 and hashlib.sha256(raw).hexdigest() != expected_sha256:
+        raise ValueError(f"payload SHA-256 changed since scan: {path}")
+    if path.name.lower().endswith(".gz"):
+        raw = gzip.decompress(raw)
+    return io.TextIOWrapper(io.BytesIO(raw), encoding="utf-8-sig",
+                            errors="replace", newline="")
 
 
 def _symbol_from_name(path: Path, top_dir: str) -> str:
-    stem = path.stem
+    name = path.name
+    stem = (name[:-7] if name.lower().endswith(".csv.gz")
+            else path.stem)
     for suffix in ("_unadjusted", "_adjusted"):
         if stem.endswith(suffix):
             stem = stem[: -len(suffix)]
     return stem
 
 
-def extract_bars(path: Path, top_dir: str, want: str):
+def extract_bars(path: Path, top_dir: str, want: str,
+                 expected_sha256: str | None = None):
     """Return {symbol: {field: Decimal|None}} for unadjusted bar rows.
 
     Only sources in BAR_SOURCES are parsed; each yields at most one row
@@ -126,7 +143,7 @@ def extract_bars(path: Path, top_dir: str, want: str):
     if name.endswith("_adjusted.csv") or name.endswith("_adjusted.csv.gz"):
         return {}, "adjusted_series"
     try:
-        with _open_text(path) as fh:
+        with _open_text(path, expected_sha256) as fh:
             if name.endswith(".csv") or name.endswith(".csv.gz"):
                 reader = csv.DictReader(fh)
                 low = {f.lower(): f for f in (reader.fieldnames or [])}
@@ -153,7 +170,7 @@ def extract_bars(path: Path, top_dir: str, want: str):
                                            "menace") else None)
                 prev_close = {}
                 for r in reader:
-                    dv = str(r.get(date_f) or "").strip()[:10]
+                    dv = _normalize_date(r.get(date_f))
                     sym = (r.get(sym_f) or "").strip() if sym_f else ""
                     sym = sym or file_sym or ""
                     if not sym:
@@ -182,22 +199,24 @@ def extract_bars(path: Path, top_dir: str, want: str):
     return out, ""
 
 
-def extract_floorsheet_totals(path: Path, want: str):
+def extract_floorsheet_totals(path: Path, want: str,
+                              expected_sha256: str | None = None):
     """Per-symbol (txn_count, sum_qty, sum_amount) for one floorsheet."""
     totals = defaultdict(lambda: [0, Decimal(0), Decimal(0)])
     try:
-        with _open_text(path) as fh:
+        with _open_text(path, expected_sha256) as fh:
             reader = csv.DictReader(fh)
             low = {f.lower(): f for f in (reader.fieldnames or [])}
             sym_f = low.get("symbol") or low.get("scrip")
             q_f = low.get("quantity") or low.get("qty")
             a_f = low.get("amount") or low.get("turnover")
-            d_f = low.get("date") or low.get("trade_date")
-            if not (sym_f and q_f and a_f):
+            d_f = (low.get("date") or low.get("trade_date")
+                   or low.get("published_date") or low.get("time"))
+            if not (sym_f and q_f and a_f and d_f):
                 return None, "missing_columns"
             for r in reader:
                 if d_f:
-                    dv = str(r.get(d_f) or "").strip()[:10]
+                    dv = _normalize_date(r.get(d_f))
                     if dv != want:
                         continue
                 sym = (r.get(sym_f) or "").strip()
@@ -230,12 +249,12 @@ def cmd_extract(args) -> int:
         if (r["kind"] != "floorsheet" or r["top_dir"] not in FLOOR_SOURCES
                 or r["rows_for_date"] in ("-1", "0")):
             continue
-        floor_payloads.setdefault(r["sha256"], r)
+        floor_payloads.setdefault((r["sha256"], r["date"]), r)
     controls = {}   # date -> symbol -> (count, qty, amount)
     contested = set()  # keys whose floorsheet payloads disagree
     control_payloads = defaultdict(set)
     control_conflicts = []
-    for sha, r in sorted(floor_payloads.items()):
+    for (sha, _date), r in sorted(floor_payloads.items()):
         p = _resolve(r["path"])
         if p is None:
             control_conflicts.append({"trade_date": r["date"],
@@ -244,7 +263,8 @@ def cmd_extract(args) -> int:
                                       "values": r["path"],
                                       "payloads": ""})
             continue
-        totals, err = extract_floorsheet_totals(p, r["date"])
+        totals, err = extract_floorsheet_totals(
+            p, r["date"], expected_sha256=sha)
         if totals is None:
             control_conflicts.append({"trade_date": r["date"],
                                       "symbol": "*",
@@ -308,7 +328,8 @@ def cmd_extract(args) -> int:
         if p is None:
             skipped["unresolved_path"] += 1
             continue
-        parsed, err = extract_bars(p, r["top_dir"], want_date)
+        parsed, err = extract_bars(
+            p, r["top_dir"], want_date, expected_sha256=sha)
         if err:
             skipped[err] += 1
             continue
