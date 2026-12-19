@@ -341,7 +341,9 @@ class TestP309ExactKeyStaging(unittest.TestCase):
                 self.assertTrue(result["ok"], result)
                 capture = Path(result["retained_capture"])
                 self.assertFalse(target.exists())
-                self.assertTrue(capture.name.startswith(".p309-capture.rollback-"))
+                expected_key = hashlib.sha256(os.fsencode(target.name)).hexdigest()[:16]
+                self.assertTrue(capture.name.startswith(
+                    f".p309-capture-{expected_key}.rollback-"))
                 marker = capture.with_name(capture.name + ".authorized")
                 self.assertLessEqual(len(os.fsencode(marker.name)), limit)
                 self.assertTrue(marker.is_file())
