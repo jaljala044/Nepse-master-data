@@ -138,7 +138,7 @@ class TestContractAdjudication(unittest.TestCase):
 
 
 class TestP267StagingEvidence(unittest.TestCase):
-    def test_session_is_staged_only_with_verified_database_and_manifest(self):
+    def test_session_requires_complete_database_and_evidence_readback(self):
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)
             saved = (m.P267_DB, m.P267_SUMMARY, m.P267_BARS,
@@ -150,31 +150,34 @@ class TestP267StagingEvidence(unittest.TestCase):
             m.P267_CONFLICTS = td / "conflicts.csv"
             m.P267_MISMATCHES = td / "mismatches.csv"
             try:
-                m.P267_BARS.write_text("date,symbol\n2015-01-01,TEST\n")
-                m.P267_CONTROLS.write_text("date,symbol\n2015-01-01,TEST\n")
-                m.P267_CONFLICTS.write_text("date,symbol\n")
-                m.P267_MISMATCHES.write_text("date,symbol\n")
+                m.P267_BARS.write_text(
+                    "trade_date,symbol,open,high,low,close,volume,turnover,prev_close,geometry_class,open_carry_verified,resolution,payloads\\n"
+                    "2015-01-01,TEST,100,110,95,105,1000,105000,95,strict,0,unanimous,aa\\n")
+                m.P267_CONTROLS.write_text(
+                    "trade_date,symbol,txn_count,shares,turnover\\n"
+                    "2015-01-01,TEST,10,1000,105000\\n")
+                m.P267_CONFLICTS.write_text(
+                    "trade_date,symbol,field,values,payloads\\n"
+                    "2015-01-01,TEST,close,104|105,aa|bb\\n")
+                m.P267_MISMATCHES.write_text(
+                    "trade_date,symbol,field,class,bar_value,floorsheet_value\\n"
+                    "2015-01-01,TEST,volume,odd_lot_suspect,1001,1000\\n")
                 evidence_hashes = {
                     "bars": hashlib.sha256(m.P267_BARS.read_bytes()).hexdigest(),
-                    "controls": hashlib.sha256(
-                        m.P267_CONTROLS.read_bytes()).hexdigest(),
-                    "conflicts": hashlib.sha256(
-                        m.P267_CONFLICTS.read_bytes()).hexdigest(),
-                    "mismatches": hashlib.sha256(
-                        m.P267_MISMATCHES.read_bytes()).hexdigest(),
+                    "controls": hashlib.sha256(m.P267_CONTROLS.read_bytes()).hexdigest(),
+                    "conflicts": hashlib.sha256(m.P267_CONFLICTS.read_bytes()).hexdigest(),
+                    "mismatches": hashlib.sha256(m.P267_MISMATCHES.read_bytes()).hexdigest(),
                 }
-                summary = {"per_date": {"2015-01-01": {"bars": 1}},
-                           "evidence_sha256": evidence_hashes}
+                summary = {
+                    "per_date": {"2015-01-01": {"bars": 1, "controls": 1}},
+                    "evidence_sha256": evidence_hashes,
+                }
                 m.P267_SUMMARY.write_text(json.dumps(summary))
                 manifest = {
-                    "bars_csv_sha256": hashlib.sha256(
-                        m.P267_BARS.read_bytes()).hexdigest(),
-                    "controls_csv_sha256": hashlib.sha256(
-                        m.P267_CONTROLS.read_bytes()).hexdigest(),
-                    "conflicts_csv_sha256": hashlib.sha256(
-                        m.P267_CONFLICTS.read_bytes()).hexdigest(),
-                    "mismatches_csv_sha256": hashlib.sha256(
-                        m.P267_MISMATCHES.read_bytes()).hexdigest(),
+                    "bars_csv_sha256": evidence_hashes["bars"],
+                    "controls_csv_sha256": evidence_hashes["controls"],
+                    "conflicts_csv_sha256": evidence_hashes["conflicts"],
+                    "mismatches_csv_sha256": evidence_hashes["mismatches"],
                     "summary": summary,
                 }
                 with closing(sqlite3.connect(str(m.P267_DB))) as con:
@@ -183,16 +186,38 @@ class TestP267StagingEvidence(unittest.TestCase):
                                 "source_manifest TEXT)")
                     con.execute("INSERT INTO release_scope VALUES(0,0,?)",
                                 (json.dumps(manifest),))
-                    con.execute("CREATE TABLE recovered_bars("
-                                "trade_date TEXT, symbol TEXT)")
-                    con.execute("INSERT INTO recovered_bars VALUES(?,?)",
-                                ("2015-01-01", "TEST"))
+                    con.execute("""CREATE TABLE recovered_bars(
+                        trade_date TEXT,symbol TEXT,open TEXT,high TEXT,low TEXT,
+                        close TEXT,volume TEXT,turnover TEXT,prev_close TEXT,
+                        geometry_class TEXT,open_carry_verified INTEGER,
+                        resolution TEXT,payloads TEXT)""")
+                    con.execute("INSERT INTO recovered_bars VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                                ("2015-01-01","TEST","100","110","95","105",
+                                 "1000","105000","95","strict",0,"unanimous","aa"))
+                    con.execute("""CREATE TABLE floorsheet_controls(
+                        trade_date TEXT,symbol TEXT,txn_count INTEGER,shares TEXT,turnover TEXT)""")
+                    con.execute("INSERT INTO floorsheet_controls VALUES(?,?,?,?,?)",
+                                ("2015-01-01","TEST",10,"1000","105000"))
+                    con.execute("""CREATE TABLE symbol_conflicts(
+                        trade_date TEXT,symbol TEXT,field TEXT,conflict_values TEXT,payloads TEXT)""")
+                    con.execute("INSERT INTO symbol_conflicts VALUES(?,?,?,?,?)",
+                                ("2015-01-01","TEST","close","104|105","aa|bb"))
+                    con.execute("""CREATE TABLE control_mismatches(
+                        trade_date TEXT,symbol TEXT,field TEXT,class TEXT,
+                        bar_value TEXT,floorsheet_value TEXT)""")
+                    con.execute("INSERT INTO control_mismatches VALUES(?,?,?,?,?,?)",
+                                ("2015-01-01","TEST","volume","odd_lot_suspect","1001","1000"))
                     con.commit()
-                self.assertEqual(
-                    m._verified_p267_date_bars("2015-01-01", summary), 1)
-                m.P267_CONTROLS.write_text("tampered")
-                self.assertEqual(
-                    m._verified_p267_date_bars("2015-01-01", summary), 0)
+                self.assertEqual(m._verified_p267_date_bars("2015-01-01", summary), 1)
+                with closing(sqlite3.connect(str(m.P267_DB))) as con:
+                    con.execute("UPDATE recovered_bars SET close='999'")
+                    con.commit()
+                self.assertEqual(m._verified_p267_date_bars("2015-01-01", summary), 0)
+                with closing(sqlite3.connect(str(m.P267_DB))) as con:
+                    con.execute("UPDATE recovered_bars SET close='105'")
+                    con.execute("DELETE FROM floorsheet_controls")
+                    con.commit()
+                self.assertEqual(m._verified_p267_date_bars("2015-01-01", summary), 0)
             finally:
                 (m.P267_DB, m.P267_SUMMARY, m.P267_BARS,
                  m.P267_CONTROLS, m.P267_CONFLICTS,
