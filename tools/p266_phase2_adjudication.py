@@ -46,6 +46,8 @@ P267_SUMMARY = EVID / "p267_recovered_session_staging_2026-12-01.json"
 P267_DB = ROOT / "data" / "p267_recovered_sessions.sqlite"
 P267_BARS = EVID / "p267_recovered_bars_2026-12-01.csv"
 P267_CONTROLS = EVID / "p267_floorsheet_controls_2026-12-01.csv"
+P267_CONFLICTS = EVID / "p267_recovered_conflicts_2026-12-01.csv"
+P267_MISMATCHES = EVID / "p267_bar_control_mismatches_2026-12-01.csv"
 P128_DISPO = EVID / "p128_p267_owner_rescan_disposition_2026-12-17.json"
 EXC_CSV = EVID / "p131_contract_exception_ledger_2026-11-30" / \
     "exception_rows.csv"
@@ -138,8 +140,11 @@ def _verified_p267_date_bars(date, summary):
             manifest = json.loads(scope[0][2])
             if manifest.get("summary") != summary:
                 return 0
-            for key, path in (("bars_csv_sha256", P267_BARS),
-                              ("controls_csv_sha256", P267_CONTROLS)):
+            for key, path in (
+                    ("bars_csv_sha256", P267_BARS),
+                    ("controls_csv_sha256", P267_CONTROLS),
+                    ("conflicts_csv_sha256", P267_CONFLICTS),
+                    ("mismatches_csv_sha256", P267_MISMATCHES)):
                 if not path.is_file():
                     return 0
                 digest = hashlib.sha256(path.read_bytes()).hexdigest()
