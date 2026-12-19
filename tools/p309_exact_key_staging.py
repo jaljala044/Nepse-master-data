@@ -619,7 +619,7 @@ def verify(out_dir: Path, _internal: bool = False):
 def _write_recovery_authorization(authorized: Path, payload: dict):
     """Publish a complete, synced marker exclusively; partial writes cannot authorize."""
     fd, pending_name = tempfile.mkstemp(
-        prefix=authorized.name + ".pending-", dir=authorized.parent)
+        prefix=".p309-auth-pending-", dir=authorized.parent)
     pending = Path(pending_name)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as stream:
@@ -658,8 +658,22 @@ def _read_regular_at(name, dir_fd=None):
         return stream.read(), info
 
 
+def _rollback_capture_path(target: Path) -> Path:
+    """Choose a capture whose authorization sidecar fits the filesystem."""
+    suffix = f".rollback-{os.getpid()}-{os.urandom(8).hex()}"
+    name = f".{target.name}{suffix}"
+    limit = os.pathconf(target.parent, "PC_NAME_MAX")
+    if limit != -1 and len(os.fsencode(name + ".authorized")) > limit:
+        # Preserve the existing residue grammar and PID/token identity without
+        # embedding a potentially NAME_MAX-sized publication basename.
+        name = f".p309-capture{suffix}"
+    _require(limit == -1 or len(os.fsencode(name + ".authorized")) <= limit,
+             "filesystem cannot accommodate rollback capture authorization")
+    return target.with_name(name)
+
+
 def rollback(out_dir: Path):
-    """Remove only the verified publication instance; never touch a replacement."""
+    """Unpublish a verified bundle by capture; retain all captured bytes."""
     try:
         target = _safe_out_dir(out_dir)
         # Bind to the directory instance before verification so a replacement
@@ -668,7 +682,7 @@ def rollback(out_dir: Path):
         instance_ino = instance.st_ino
         audit = verify(target)
         _require(audit["ok"], "refusing rollback: staging verification failed")
-        _require(target.stat().st_ino == instance_ino,
+        _require(_identity(target.stat()) == _identity(instance),
                  "refusing rollback: publication instance changed during verification")
         manifest_bytes = (target / MANIFEST_NAME).read_bytes()
         _require(hashlib.sha256(manifest_bytes).hexdigest()
@@ -679,18 +693,15 @@ def rollback(out_dir: Path):
             path = target / item["output"]
             _require(path.parent == target and not path.is_symlink() and path.is_file(),
                      "refusing rollback: unsafe output path")
-        # Atomically capture the verified instance under a private name before
-        # deleting anything. Deletion is then bound to exactly the bundle that
-        # passed verification: a concurrently republished directory at the
-        # original path is a different inode and is never touched.
-        trash = target.with_name(
-            f".{target.name}.rollback-{os.getpid()}-{os.urandom(8).hex()}")
+        # Atomically unpublish under a reserved name, without replacing any
+        # existing capture. The original public path can be republished.
+        trash = _rollback_capture_path(target)
         # Re-check identity immediately before the capture so the window
         # between verification and rename stays minimal.
-        _require(target.stat().st_ino == instance_ino,
+        _require(_identity(target.stat()) == _identity(instance),
                  "refusing rollback: publication instance changed before capture")
-        os.rename(target, trash)
-        if trash.stat().st_ino != instance_ino:
+        _rename_noreplace(target, trash)
+        if _identity(trash.lstat()) != _identity(instance):
             # A different directory was captured; restore it untouched. If the
             # public name was reserved meanwhile, never overwrite the
             # reservation: preserve the captured bundle and report its path.
@@ -702,7 +713,7 @@ def rollback(out_dir: Path):
                     f"captured bundle preserved at {trash}")
             raise StagingError("refusing rollback: publication instance changed")
         # The inode binding does not cover in-place edits: re-verify the
-        # captured bundle at its private path before deleting any bytes.
+        # captured bundle at its private path before authorizing retention.
         captured = verify(trash, _internal=True)
         if (not captured["ok"]
                 or _identity(trash.lstat()) != _identity(instance)):
@@ -714,10 +725,9 @@ def rollback(out_dir: Path):
                     f"preserved at {trash}")
             raise StagingError(
                 "refusing rollback: captured bundle failed re-verification")
-        # Mark the capture as deletion-authorized only after it passed both
-        # the instance binding and the captured-content re-verification.
-        # Captures preserved for restoration never receive this marker, so
-        # --recover cannot delete a bundle the rollback did not authorize.
+        # Record the verified capture identity and manifest pin only after
+        # instance binding and re-verification. Keep the legacy sidecar
+        # name for compatibility; it no longer authorizes automatic deletion.
         authorized = trash.with_name(trash.name + ".authorized")
         try:
             _write_recovery_authorization(authorized, {
@@ -740,38 +750,37 @@ def rollback(out_dir: Path):
             raise StagingError(
                 f"rollback authorization failed: {exc}; publication restored "
                 f"at {target}") from exc
+        # Same-UID writers can mutate files or swap names after any check.
+        # Never unlink captured evidence or rmdir a possibly replaced name.
+        # The public name is already withdrawn; retain bytes and marker for
+        # operator-controlled disposal in an exclusively owned workspace.
         try:
-            for item in manifest["files"]:
-                (trash / item["output"]).unlink()
-            (trash / MANIFEST_NAME).unlink()
-            trash.rmdir()
-        except OSError as exc:
-            # Residue remains under the private .rollback name only; it cannot
-            # block a fresh publication at the original path, and the path is
-            # reported so operators can identify it for recovery.
+            _require(_identity(trash.lstat()) == _identity(instance),
+                     "capture identity changed after authorization")
+            retained = verify(trash, _internal=True)
+            _require(retained["ok"] and retained["manifest_sha256"] == captured["manifest_sha256"],
+                     "capture changed after authorization")
+            _require(_identity(trash.lstat()) == _identity(instance),
+                     "capture identity changed after verification")
+        except (OSError, ValueError) as exc:
             raise StagingError(
-                f"rollback interrupted; residue preserved at {trash}: {exc}")
-        try:
-            authorized.unlink()
-        except OSError:
-            pass
-        return {"ok": True, "removed": str(target),
+                f"rollback capture requires operator review at {trash}: {exc}") from exc
+        return {"ok": True, "unpublished": str(target),
+                "retained_capture": str(trash), "physical_cleanup_pending": True,
                 "sources_verified_unmodified": len(manifest["files"])}
     except (OSError, ValueError, KeyError, TypeError) as exc:
         return {"ok": False, "reason": str(exc)}
 
 
 def recover(out_dir: Path):
-    """Finish cleanup of tool-owned residue; never deletes unverified content.
+    """Inspect rollback captures without deleting them; clean apply temp residue.
 
     Two residue classes exist after an interrupted operation:
     - ``.p309-exact-key-*`` apply working dirs: never published, always safe
       to remove.
-    - ``.*.rollback-*`` rollback captures: only a capture carrying the
-      ``.authorized`` sidecar written after instance binding and captured
-      re-verification may be removed; captures preserved for restoration,
-      incomplete or tampered captures are kept and reported for operator
-      review rather than treated as published bundles.
+    - ``.*.rollback-*`` rollback captures: verify authorization and contents,
+      then retain all bytes and report the capture for operator-controlled
+      disposal. Incomplete or tampered captures are refused and retained.
     """
     capture_path = None
     try:
@@ -787,6 +796,8 @@ def recover(out_dir: Path):
         _require(owner_pid > 0, "invalid residue owner pid")
         try:
             os.kill(owner_pid, 0)
+        except OverflowError:
+            raise StagingError("invalid residue owner pid") from None
         except ProcessLookupError:
             pass
         except PermissionError:
@@ -801,7 +812,7 @@ def recover(out_dir: Path):
         if is_temp:
             shutil.rmtree(target)
             return {"ok": True, "removed": str(target), "mode": "apply_temp"}
-        # Bind both authorization and cleanup to the opened directory.
+        # Bind authorization and verification to the opened directory.
         # The sidecar is evidence of authorization, not merely a flag.
         capture_path = str(target)
         authorized = target.with_name(target.name + ".authorized")
@@ -811,7 +822,7 @@ def recover(out_dir: Path):
         try:
             instance = os.fstat(capture_fd)
             _require_capture_identity(target, capture_fd)
-            marker_bytes, marker_info = _read_regular_at(authorized)
+            marker_bytes, _ = _read_regular_at(authorized)
             marker = json.loads(marker_bytes.decode("utf-8"))
             _require(isinstance(marker, dict), "invalid recovery authorization")
             _require(type(marker.get("pid")) is int
@@ -852,21 +863,17 @@ def recover(out_dir: Path):
                 _require(hashlib.sha256(data).hexdigest() == item["output_sha256"],
                          "refusing recovery: capture content changed after verification")
             _require_capture_identity(target, capture_fd)
-            # Relative unlinks cannot be redirected to a replacement at
-            # the public capture pathname, even after the identity check.
-            for name in names:
-                os.unlink(name, dir_fd=capture_fd)
-            os.unlink(MANIFEST_NAME, dir_fd=capture_fd)
-            _require_capture_identity(target, capture_fd)
-            target.rmdir()
+            # Descriptor-relative checks establish the inspected snapshot,
+            # not exclusive ownership. Neither unlink nor rmdir is safe
+            # against a same-UID concurrent writer. Preserve the entire
+            # capture and authorization marker; report verification only.
         finally:
             os.close(capture_fd)
-        try:
-            if _identity(authorized.lstat()) == _identity(marker_info):
-                authorized.unlink()
-        except OSError:
-            pass
-        return {"ok": True, "removed": str(target), "mode": "verified_capture"}
+        return {"ok": True, "retained_capture": str(target),
+                "mode": "verified_capture_retained",
+                "verification_scope": "observed_snapshot_only",
+                "physical_cleanup_pending": True,
+                "manifest_sha256": manifest_pin}
     except (OSError, ValueError, KeyError, TypeError) as exc:
         result = {"ok": False, "reason": str(exc)}
         if capture_path is not None:
@@ -882,7 +889,7 @@ def main():
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--rollback", action="store_true")
     parser.add_argument("--recover", action="store_true",
-                        help="clean up .p309-exact-key-* or .rollback-* residue")
+                        help="clean apply temp residue or verify and retain a rollback capture")
     parser.add_argument("--tape-map", action="append", default=[], metavar="RECORDED=LOCAL",
                         help="remap a recorded raw-tape path to a local mount; "
                              "repeatable. SHA-256 pins remain authoritative.")

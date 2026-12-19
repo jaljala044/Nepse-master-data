@@ -78,7 +78,8 @@ class TestP309ExactKeyStaging(unittest.TestCase):
 
     def test_apply_verify_idempotent_replay_and_rollback(self):
         manifest = st.apply_corrections(self.out, self.rows)
-        staged = list(csv.DictReader((self.out / "2020-01-01.csv").open()))
+        with (self.out / "2020-01-01.csv").open() as stream:
+            staged = list(csv.DictReader(stream))
         self.assertEqual(staged[0]["low"], "2.0")
         self.assertEqual(staged[1]["low"], "5.0")
         self.assertEqual(staged[0]["turnover"], "100.0")
@@ -99,6 +100,9 @@ class TestP309ExactKeyStaging(unittest.TestCase):
         result = st.rollback(self.out)
         self.assertTrue(result["ok"], result)
         self.assertFalse(self.out.exists())
+        capture = Path(result["retained_capture"])
+        self.assertTrue(result["physical_cleanup_pending"])
+        self.assertTrue(st.verify(capture, _internal=True)["ok"])
         self.assertTrue((self.recon / "2020-01-01.csv").exists())
 
     def test_verify_detects_output_tampering(self):
@@ -139,16 +143,18 @@ class TestP309ExactKeyStaging(unittest.TestCase):
         marker.write_text(json.dumps(record) + "\n", encoding="utf-8")
         return marker
 
-    def test_recover_removes_verified_capture(self):
+    def test_recover_retains_verified_capture(self):
         st.apply_corrections(self.out, self.rows)
         capture = self._dead_capture()
         self.out.rename(capture)
         self._authorize_capture(capture)
         result = st.recover(capture)
         self.assertTrue(result["ok"], result)
-        self.assertFalse(capture.exists())
-        self.assertFalse(capture.with_name(
-            capture.name + ".authorized").exists())
+        self.assertTrue(capture.exists())
+        self.assertTrue(capture.with_name(capture.name + ".authorized").exists())
+        self.assertTrue(result["physical_cleanup_pending"])
+        self.assertEqual(result["mode"], "verified_capture_retained")
+        self.assertTrue(st.verify(capture, _internal=True)["ok"])
 
     def test_recover_refuses_capture_without_authorization(self):
         st.apply_corrections(self.out, self.rows)
@@ -226,33 +232,130 @@ class TestP309ExactKeyStaging(unittest.TestCase):
         self.assertTrue((capture / st.MANIFEST_NAME).exists())
         self.assertTrue((original / st.MANIFEST_NAME).exists())
 
-    def test_recover_directory_fd_does_not_unlink_replacement_files(self):
+    def test_recover_does_not_unlink_or_rmdir_capture(self):
+        st.apply_corrections(self.out, self.rows)
+        capture = self._dead_capture()
+        self.out.rename(capture)
+        marker = self._authorize_capture(capture)
+        before = {p.name: p.read_bytes() for p in capture.iterdir()}
+        with patch.object(st.os, "unlink") as unlink, patch.object(Path, "rmdir") as rmdir:
+            result = st.recover(capture)
+        self.assertTrue(result["ok"], result)
+        unlink.assert_not_called()
+        rmdir.assert_not_called()
+        self.assertEqual(before, {p.name: p.read_bytes() for p in capture.iterdir()})
+        self.assertTrue(marker.exists())
+
+    def test_recover_preserves_edit_after_final_hash_read(self):
         st.apply_corrections(self.out, self.rows)
         capture = self._dead_capture()
         self.out.rename(capture)
         self._authorize_capture(capture)
-        replacement = self.root / "replacement"
-        shutil.copytree(capture, replacement)
-        (replacement / "foreign").write_text("keep", encoding="utf-8")
-        original = self.root / "original-capture"
-        real_unlink = os.unlink
-        swapped = False
-
-        def swap_before_unlink(path, *args, **kwargs):
-            nonlocal swapped
-            if kwargs.get("dir_fd") is not None and not swapped:
-                swapped = True
-                capture.rename(original)
-                replacement.rename(capture)
-            return real_unlink(path, *args, **kwargs)
-
-        with patch.object(st.os, "unlink", side_effect=swap_before_unlink):
+        real_read = st._read_regular_at
+        def edit_after_read(name, dir_fd=None):
+            result = real_read(name, dir_fd)
+            if name == "2020-01-01.csv":
+                (capture / name).write_bytes(b"new evidence")
+            return result
+        with patch.object(st, "_read_regular_at", side_effect=edit_after_read):
             result = st.recover(capture)
-        self.assertTrue(swapped)
+        self.assertTrue(result["ok"], result)
+        self.assertTrue(result["physical_cleanup_pending"])
+        self.assertEqual((capture / "2020-01-01.csv").read_bytes(), b"new evidence")
+
+    def test_recover_refuses_empty_replacement_before_return(self):
+        st.apply_corrections(self.out, self.rows)
+        capture = self._dead_capture()
+        self.out.rename(capture)
+        self._authorize_capture(capture)
+        original = self.root / "original-capture"
+        real_check = st._require_capture_identity
+        calls = 0
+        def swap_on_final_check(target, fd):
+            nonlocal calls
+            calls += 1
+            if calls == 3:
+                capture.rename(original)
+                capture.mkdir()
+            return real_check(target, fd)
+        with patch.object(st, "_require_capture_identity", side_effect=swap_on_final_check):
+            result = st.recover(capture)
         self.assertFalse(result["ok"], result)
-        self.assertTrue((capture / st.MANIFEST_NAME).exists())
-        self.assertTrue((capture / "2020-01-01.csv").exists())
-        self.assertEqual((capture / "foreign").read_text(), "keep")
+        self.assertTrue(capture.is_dir())
+        self.assertEqual(list(capture.iterdir()), [])
+        self.assertTrue((original / st.MANIFEST_NAME).exists())
+
+    def test_rollback_preserves_capture_replaced_during_authorization(self):
+        st.apply_corrections(self.out, self.rows)
+        original = self.root / "original-capture"
+        real_write = st._write_recovery_authorization
+        def swap_after_marker(marker, payload):
+            real_write(marker, payload)
+            capture = marker.with_name(marker.name.removesuffix(".authorized"))
+            capture.rename(original)
+            capture.mkdir()
+            (capture / "foreign").write_text("keep")
+        with patch.object(st, "_write_recovery_authorization", side_effect=swap_after_marker):
+            result = st.rollback(self.out)
+        self.assertFalse(result["ok"], result)
+        self.assertTrue((original / st.MANIFEST_NAME).exists())
+        captures = [p for p in self.out.parent.glob(".run.rollback-*") if p.is_dir()]
+        self.assertEqual(len(captures), 1)
+        self.assertEqual((captures[0] / "foreign").read_text(), "keep")
+
+    def test_rollback_retains_edit_during_authorization(self):
+        st.apply_corrections(self.out, self.rows)
+        real_write = st._write_recovery_authorization
+        def edit_after_marker(marker, payload):
+            real_write(marker, payload)
+            capture = marker.with_name(marker.name.removesuffix(".authorized"))
+            (capture / "2020-01-01.csv").write_bytes(b"new evidence")
+        with patch.object(st, "_write_recovery_authorization", side_effect=edit_after_marker):
+            result = st.rollback(self.out)
+        self.assertFalse(result["ok"], result)
+        captures = [p for p in self.out.parent.glob(".run.rollback-*") if p.is_dir()]
+        self.assertEqual(len(captures), 1)
+        self.assertEqual((captures[0] / "2020-01-01.csv").read_bytes(), b"new evidence")
+        self.assertTrue((captures[0] / st.MANIFEST_NAME).exists())
+
+    def test_rollback_long_publication_name(self):
+        self.out = self.out.with_name("x" * 200)
+        st.apply_corrections(self.out, self.rows)
+        with patch.object(st.os, "getpid", return_value=12345):
+            result = st.rollback(self.out)
+        self.assertTrue(result["ok"], result)
+        self.assertTrue(Path(result["retained_capture"]).exists())
+        self.assertFalse(self.out.exists())
+
+    def test_rollback_filename_at_filesystem_limit(self):
+        limit = os.pathconf(self.out.parent, "PC_NAME_MAX")
+        if limit < 80 or limit > 4096:
+            self.skipTest("filesystem has no practical component limit")
+        for basename in ("x" * limit, "é" * (limit // 2)):
+            with self.subTest(basename=basename[:5]):
+                target = self.out.with_name(basename)
+                st.apply_corrections(target, self.rows)
+                self.assertTrue(st.verify(target)["ok"])
+                with patch.object(st.os, "getpid", return_value=99999999):
+                    result = st.rollback(target)
+                self.assertTrue(result["ok"], result)
+                capture = Path(result["retained_capture"])
+                self.assertFalse(target.exists())
+                self.assertTrue(capture.name.startswith(".p309-capture.rollback-"))
+                marker = capture.with_name(capture.name + ".authorized")
+                self.assertLessEqual(len(os.fsencode(marker.name)), limit)
+                self.assertTrue(marker.is_file())
+                recovered = st.recover(capture)
+                self.assertTrue(recovered["ok"], recovered)
+                self.assertTrue(capture.is_dir())
+
+    def test_recover_refuses_overflow_pid(self):
+        temp = self.out.parent / ".p309-exact-key-999999999999-deadbeef"
+        temp.mkdir()
+        result = st.recover(temp)
+        self.assertFalse(result["ok"], result)
+        self.assertIn("invalid residue owner pid", result["reason"])
+        self.assertTrue(temp.is_dir())
 
     def test_recover_refuses_live_owner_pid(self):
         import os
@@ -420,7 +523,7 @@ class TestP309ExactKeyStaging(unittest.TestCase):
     def test_rollback_binds_deletion_to_verified_instance(self):
         import os
         st.apply_corrections(self.out, self.rows)
-        real_rename = os.rename
+        real_rename = st._rename_noreplace
 
         def swap_then_rename(src, dst):
             if Path(src) == self.out and ".rollback-" in str(dst):
@@ -431,7 +534,7 @@ class TestP309ExactKeyStaging(unittest.TestCase):
                 (self.out / "foreign").write_text("x", encoding="utf-8")
             return real_rename(src, dst)
 
-        with patch("os.rename", swap_then_rename):
+        with patch.object(st, "_rename_noreplace", swap_then_rename):
             result = st.rollback(self.out)
         self.assertFalse(result["ok"], result)
         # The foreign replacement was restored untouched; the verified
