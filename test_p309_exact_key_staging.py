@@ -459,8 +459,27 @@ class TestP309ExactKeyStaging(unittest.TestCase):
 
     def test_newline_publication_name_uses_recoverable_capture_name(self):
         target = self.root / "data" / "staging" / "bad\\nname"
-        self.assertTrue(st.RESIDUE_CAPTURE_RE.fullmatch(
-            st._rollback_capture_path(target).name))
+        capture = st._rollback_capture_path(target)
+        self.assertTrue(st.RESIDUE_CAPTURE_RE.fullmatch(capture.name))
+        expected_key = __import__("hashlib").sha256(
+            os.fsencode(target.name)).hexdigest()[:16]
+        self.assertTrue(capture.name.startswith(f".p309-capture-{expected_key}.rollback-"))
+
+    def test_retry_cannot_withdraw_successor_after_prior_capture(self):
+        st.apply_corrections(self.out, self.rows)
+        first = st.rollback(self.out)
+        self.assertTrue(first["ok"], first)
+        original_capture = Path(first["retained_capture"])
+        self.assertTrue(original_capture.is_dir())
+        # A new publication may occupy the now-vacant public name.
+        st.apply_corrections(self.out, self.rows)
+        successor_inode = self.out.stat().st_ino
+        retry = st.rollback(self.out)
+        self.assertFalse(retry["ok"])
+        self.assertIn("prior capture for this publication path", retry["reason"])
+        self.assertTrue(self.out.is_dir())
+        self.assertEqual(self.out.stat().st_ino, successor_inode)
+        self.assertTrue(original_capture.is_dir())
 
     def test_git_blob_sha1_uses_git_nul_header(self):
         path = self.root / "blob.txt"
