@@ -113,3 +113,8 @@ cannot supply exclusive filesystem control over a hostile same-UID writer.
   Unrepresentable residue PIDs are refused with a JSON error.
 
 No canonical data, source pins, scoring or admission gates are changed.
+
+Rollback uses a bounded `.p309-capture.rollback-<pid>-<token>` fallback
+when the publication-derived capture or authorization sidecar exceeds the
+filesystem component limit (measured in encoded bytes). Existing long-name
+publications can be withdrawn without changing the recovery residue grammar.

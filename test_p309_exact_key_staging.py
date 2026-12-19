@@ -327,6 +327,28 @@ class TestP309ExactKeyStaging(unittest.TestCase):
         self.assertTrue(Path(result["retained_capture"]).exists())
         self.assertFalse(self.out.exists())
 
+    def test_rollback_filename_at_filesystem_limit(self):
+        limit = os.pathconf(self.out.parent, "PC_NAME_MAX")
+        if limit < 80 or limit > 4096:
+            self.skipTest("filesystem has no practical component limit")
+        for basename in ("x" * limit, "é" * (limit // 2)):
+            with self.subTest(basename=basename[:5]):
+                target = self.out.with_name(basename)
+                st.apply_corrections(target, self.rows)
+                self.assertTrue(st.verify(target)["ok"])
+                with patch.object(st.os, "getpid", return_value=99999999):
+                    result = st.rollback(target)
+                self.assertTrue(result["ok"], result)
+                capture = Path(result["retained_capture"])
+                self.assertFalse(target.exists())
+                self.assertTrue(capture.name.startswith(".p309-capture.rollback-"))
+                marker = capture.with_name(capture.name + ".authorized")
+                self.assertLessEqual(len(os.fsencode(marker.name)), limit)
+                self.assertTrue(marker.is_file())
+                recovered = st.recover(capture)
+                self.assertTrue(recovered["ok"], recovered)
+                self.assertTrue(capture.is_dir())
+
     def test_recover_refuses_overflow_pid(self):
         temp = self.out.parent / ".p309-exact-key-999999999999-deadbeef"
         temp.mkdir()

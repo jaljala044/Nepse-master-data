@@ -658,6 +658,20 @@ def _read_regular_at(name, dir_fd=None):
         return stream.read(), info
 
 
+def _rollback_capture_path(target: Path) -> Path:
+    """Choose a capture whose authorization sidecar fits the filesystem."""
+    suffix = f".rollback-{os.getpid()}-{os.urandom(8).hex()}"
+    name = f".{target.name}{suffix}"
+    limit = os.pathconf(target.parent, "PC_NAME_MAX")
+    if limit != -1 and len(os.fsencode(name + ".authorized")) > limit:
+        # Preserve the existing residue grammar and PID/token identity without
+        # embedding a potentially NAME_MAX-sized publication basename.
+        name = f".p309-capture{suffix}"
+    _require(limit == -1 or len(os.fsencode(name + ".authorized")) <= limit,
+             "filesystem cannot accommodate rollback capture authorization")
+    return target.with_name(name)
+
+
 def rollback(out_dir: Path):
     """Unpublish a verified bundle by capture; retain all captured bytes."""
     try:
@@ -681,8 +695,7 @@ def rollback(out_dir: Path):
                      "refusing rollback: unsafe output path")
         # Atomically unpublish under a reserved name, without replacing any
         # existing capture. The original public path can be republished.
-        trash = target.with_name(
-            f".{target.name}.rollback-{os.getpid()}-{os.urandom(8).hex()}")
+        trash = _rollback_capture_path(target)
         # Re-check identity immediately before the capture so the window
         # between verification and rename stays minimal.
         _require(_identity(target.stat()) == _identity(instance),
