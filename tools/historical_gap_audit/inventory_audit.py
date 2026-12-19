@@ -10,8 +10,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hga_lib import (AUDIT_WT, INPUTS, INVENTORY_SQLITE, MD_REPO, NEPSE,
-                     OUT, RAW_DATA, git, read_csv, sha256_file, write_csv,
-                     write_json)
+                     OUT, RAW_DATA, STORAGE_AUDIT, git, read_csv, sha256_file,
+                     write_csv, write_json)
 
 DATA_EXT = {
     ".csv", ".json", ".jsonl", ".sqlite", ".sqlite3", ".db", ".duckdb",

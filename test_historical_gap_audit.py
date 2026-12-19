@@ -258,6 +258,46 @@ class TestPortability(unittest.TestCase):
         expected_evidence = os.path.join(root, "evidence")
         self.assertEqual(out, [expected_evidence] * 6 + [root])
 
+    def test_stage_modules_bind_all_hga_lib_constants(self):
+        # Regression: inventory_audit referenced STORAGE_AUDIT without
+        # importing it, crashing main() with NameError only at run time.
+        import ast
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                        "tools", "historical_gap_audit"))
+        import hga_lib
+        lib_names = {n for n in dir(hga_lib) if n.isupper()}
+        audit_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                 "tools", "historical_gap_audit")
+        stages = [n for n in os.listdir(audit_dir)
+                  if n.endswith(".py") and n != "hga_lib.py" and n != "run_all.sh"]
+        for name in sorted(stages):
+            path = os.path.join(audit_dir, name)
+            with open(path, encoding="utf-8") as f:
+                tree = ast.parse(f.read(), filename=path)
+            bound = set()
+            loaded = set()
+            for node in ast.walk(tree):
+                if isinstance(node, ast.ImportFrom):
+                    bound.update(a.name for a in node.names)
+                elif isinstance(node, ast.Import):
+                    bound.update(a.asname or a.name.split(".")[0] for a in node.names)
+                elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef,
+                                       ast.ClassDef)):
+                    bound.add(node.name)
+                elif isinstance(node, ast.Name):
+                    if isinstance(node.ctx, ast.Load):
+                        loaded.add(node.id)
+                    else:
+                        bound.add(node.id)
+                elif isinstance(node, (ast.arg,)):
+                    bound.add(node.arg)
+                elif isinstance(node, ast.ExceptHandler) and node.name:
+                    bound.add(node.name)
+            unbound = {n for n in loaded
+                       if n.isupper() and n in lib_names and n not in bound}
+            self.assertEqual(unbound, set(),
+                             f"{name} uses hga_lib constants without importing them")
+
     def test_audit_modules_have_no_machine_absolute_paths(self):
         audit_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                  "tools", "historical_gap_audit")
