@@ -132,10 +132,14 @@ def _verified_p267_date_bars(date, summary):
     if not P267_DB.is_file() or not P267_SUMMARY.is_file() or not all(p.is_file() for p in paths):
         return 0
     import hashlib
+import io
 
-    def rows_for(path):
-        with path.open("r", newline="", encoding="utf-8-sig") as stream:
-            return [row for row in csv.DictReader(stream) if row.get("trade_date") == date]
+    def read_snapshot(path):
+        raw = path.read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        rows = list(csv.DictReader(io.StringIO(
+            raw.decode("utf-8-sig"), newline="")))
+        return digest, rows
 
     try:
         evidence = {
@@ -144,13 +148,19 @@ def _verified_p267_date_bars(date, summary):
             "conflicts": (P267_CONFLICTS, "conflicts_csv_sha256"),
             "mismatches": (P267_MISMATCHES, "mismatches_csv_sha256"),
         }
-        actual_evidence = {
-            label: hashlib.sha256(path.read_bytes()).hexdigest()
+        snapshots = {
+            label: read_snapshot(path)
             for label, (path, _) in evidence.items()
+        }
+        actual_evidence = {
+            label: snapshot[0] for label, snapshot in snapshots.items()
         }
         if summary.get("evidence_sha256") != actual_evidence:
             return 0
-        expected_rows = {label: rows_for(path) for label, (path, _) in evidence.items()}
+        expected_rows = {
+            label: [row for row in snapshot[1] if row.get("trade_date") == date]
+            for label, snapshot in snapshots.items()
+        }
         with closing(sqlite3.connect(
                 f"{P267_DB.resolve().as_uri()}?mode=ro", uri=True)) as con:
             scope = con.execute(
