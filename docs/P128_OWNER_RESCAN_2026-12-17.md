@@ -67,6 +67,10 @@ Residuals (fail-closed, documented in
 - `python3 -m unittest test_p267_recovered_session_staging` — OK.
 - `stage` + `verify`: read-back of all 702 bars / 679 controls /
   conflicts / mismatches matches the evidence CSVs value-for-value;
+- Extraction summary SHA-256 pins all four generated CSVs as one evidence
+  generation; staging rejects mixed or stale outputs before database publish.
+- The staging database is built at a temporary path and atomically replaced
+  only after the complete restricted database transaction commits.
   `release_scope` CHECK pins admitted=0 / production_activation=0.
 - Rollback: DB is a derived artifact; deleting it loses nothing
   (regenerable from evidence CSVs + archives).
