@@ -63,6 +63,24 @@ class TestDecimalAndGeometry(unittest.TestCase):
             self.assertEqual(bars, {})
             self.assertEqual(err, "adjusted_series")
 
+    def test_scanner_digest_is_bound_to_parsed_bytes(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "ADBL.csv"
+            raw = b"date,open,high,low,close\\n2015-02-18,1,2,1,2\\n"
+            p.write_bytes(raw)
+            with m._open_text(p, hashlib.sha256(raw).hexdigest()) as fh:
+                self.assertIn("2015-02-18", fh.read())
+            with self.assertRaises(ValueError):
+                m._open_text(p, "0" * 64)
+
+    def test_compressed_symbol_and_date_normalization(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "ADBL.csv.gz"
+            self.assertEqual(m._symbol_from_name(p, "aabishkar2"), "ADBL")
+        self.assertEqual(m._normalize_date("18/02/2015"), "2015-02-18")
+        self.assertEqual(m._normalize_date("2015-02-18T00:00:00"), "2015-02-18")
+
     def test_extract_bars_menace_unadjusted_column_names(self):
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "ADBL_unadjusted.csv"
@@ -117,10 +135,16 @@ class TestStageVerifyRollback(unittest.TestCase):
                   "turnover"], controls),
                 (m.CONFLICTS_CSV.name,
                  ["trade_date", "symbol", "field", "values",
-                  "payloads"], []),
+                  "payloads"],
+                 [{"trade_date": "2015-02-18", "symbol": "ADBL",
+                   "field": "close", "values": "473|474",
+                   "payloads": "aa|bb"}]),
                 (m.MISMATCH_CSV.name,
                  ["trade_date", "symbol", "field", "class",
-                  "bar_value", "floorsheet_value"], [])):
+                  "bar_value", "floorsheet_value"],
+                 [{"trade_date": "2015-02-18", "symbol": "ADBL",
+                   "field": "volume", "class": "odd_lot_suspect",
+                   "bar_value": "101", "floorsheet_value": "100"}])):
             with (td / name).open("w", newline="") as fh:
                 w = csv.DictWriter(fh, fieldnames=fields)
                 w.writeheader()
@@ -158,6 +182,34 @@ class TestStageVerifyRollback(unittest.TestCase):
             finally:
                 m.BARS_CSV, m.CONTROLS_CSV, m.CONFLICTS_CSV, \
                     m.MISMATCH_CSV, m.SUMMARY_JSON = saved
+
+    def test_verify_rejects_tampered_diagnostics(self):
+        for table, statement in (
+                ("symbol_conflicts",
+                 "UPDATE symbol_conflicts SET conflict_values='tampered'"),
+                ("control_mismatches",
+                 "UPDATE control_mismatches SET class='material'")):
+            with self.subTest(table=table), tempfile.TemporaryDirectory() as td:
+                td = Path(td)
+                saved = (m.BARS_CSV, m.CONTROLS_CSV, m.CONFLICTS_CSV,
+                         m.MISMATCH_CSV, m.SUMMARY_JSON)
+                m.BARS_CSV, m.CONTROLS_CSV = td / m.BARS_CSV.name, \\
+                    td / m.CONTROLS_CSV.name
+                m.CONFLICTS_CSV, m.MISMATCH_CSV = \\
+                    td / m.CONFLICTS_CSV.name, td / m.MISMATCH_CSV.name
+                m.SUMMARY_JSON = td / m.SUMMARY_JSON.name
+                try:
+                    self._fixture_csvs(td)
+                    db = td / "staging.sqlite"
+                    m.cmd_stage(argparse_ns(db=str(db)))
+                    with closing(sqlite3.connect(str(db))) as con:
+                        con.execute(statement)
+                        con.commit()
+                    with self.assertRaises(ValueError):
+                        m.cmd_verify(argparse_ns(db=str(db)))
+                finally:
+                    (m.BARS_CSV, m.CONTROLS_CSV, m.CONFLICTS_CSV,
+                     m.MISMATCH_CSV, m.SUMMARY_JSON) = saved
 
     def test_verify_rejects_tampered_db(self):
         with tempfile.TemporaryDirectory() as td:
