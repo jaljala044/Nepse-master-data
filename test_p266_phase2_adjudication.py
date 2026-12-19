@@ -5,6 +5,7 @@ Synthetic fixtures only — adjudication logic is exercised directly
 without touching the committed evidence files.
 """
 import csv
+import hashlib
 import json
 import sqlite3
 import sys
@@ -134,6 +135,49 @@ class TestContractAdjudication(unittest.TestCase):
             actual_value="CONTRACT_ID_DUPLICATE at row ",
             symbol=""), {})
         self.assertEqual(v, "DUPLICATE_CONTRACT_QUARANTINED")
+
+
+class TestP267StagingEvidence(unittest.TestCase):
+    def test_session_is_staged_only_with_verified_database_and_manifest(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            saved = (m.P267_DB, m.P267_SUMMARY, m.P267_BARS,
+                     m.P267_CONTROLS)
+            m.P267_DB = td / "p267.sqlite"
+            m.P267_SUMMARY = td / "summary.json"
+            m.P267_BARS = td / "bars.csv"
+            m.P267_CONTROLS = td / "controls.csv"
+            try:
+                m.P267_BARS.write_text("date,symbol\\n2015-01-01,TEST\\n")
+                m.P267_CONTROLS.write_text("date,symbol\\n2015-01-01,TEST\\n")
+                summary = {"per_date": {"2015-01-01": {"bars": 1}}}
+                m.P267_SUMMARY.write_text(json.dumps(summary))
+                manifest = {
+                    "bars_csv_sha256": hashlib.sha256(
+                        m.P267_BARS.read_bytes()).hexdigest(),
+                    "controls_csv_sha256": hashlib.sha256(
+                        m.P267_CONTROLS.read_bytes()).hexdigest(),
+                    "summary": summary,
+                }
+                with closing(sqlite3.connect(str(m.P267_DB))) as con:
+                    con.execute("CREATE TABLE release_scope("
+                                "admitted INTEGER, production_activation INTEGER, "
+                                "source_manifest TEXT)")
+                    con.execute("INSERT INTO release_scope VALUES(0,0,?)",
+                                (json.dumps(manifest),))
+                    con.execute("CREATE TABLE recovered_bars("
+                                "trade_date TEXT, symbol TEXT)")
+                    con.execute("INSERT INTO recovered_bars VALUES(?,?)",
+                                ("2015-01-01", "TEST"))
+                    con.commit()
+                self.assertEqual(
+                    m._verified_p267_date_bars("2015-01-01", summary), 1)
+                m.P267_CONTROLS.write_text("tampered")
+                self.assertEqual(
+                    m._verified_p267_date_bars("2015-01-01", summary), 0)
+            finally:
+                (m.P267_DB, m.P267_SUMMARY, m.P267_BARS,
+                 m.P267_CONTROLS) = saved
 
 
 class TestStageVerifyRollback(unittest.TestCase):
