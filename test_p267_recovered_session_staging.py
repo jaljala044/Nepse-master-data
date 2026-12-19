@@ -149,8 +149,15 @@ class TestStageVerifyRollback(unittest.TestCase):
                 w = csv.DictWriter(fh, fieldnames=fields)
                 w.writeheader()
                 w.writerows(rows)
-        (td / m.SUMMARY_JSON.name).write_text(json.dumps(
-            {"bars_accepted": 1, "floorsheet_controls": 1}))
+        evidence_hashes = {
+            "bars": m._sha256_file(td / m.BARS_CSV.name),
+            "controls": m._sha256_file(td / m.CONTROLS_CSV.name),
+            "conflicts": m._sha256_file(td / m.CONFLICTS_CSV.name),
+            "mismatches": m._sha256_file(td / m.MISMATCH_CSV.name),
+        }
+        (td / m.SUMMARY_JSON.name).write_text(json.dumps({
+            "bars_accepted": 1, "floorsheet_controls": 1,
+            "evidence_sha256": evidence_hashes}))
 
     def test_stage_verify_and_rollback(self):
         with tempfile.TemporaryDirectory() as td:
@@ -210,6 +217,26 @@ class TestStageVerifyRollback(unittest.TestCase):
                 finally:
                     (m.BARS_CSV, m.CONTROLS_CSV, m.CONFLICTS_CSV,
                      m.MISMATCH_CSV, m.SUMMARY_JSON) = saved
+
+    def test_stage_rejects_mixed_evidence_set(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            saved = (m.BARS_CSV, m.CONTROLS_CSV, m.CONFLICTS_CSV,
+                     m.MISMATCH_CSV, m.SUMMARY_JSON)
+            m.BARS_CSV, m.CONTROLS_CSV = td / m.BARS_CSV.name, \\
+                td / m.CONTROLS_CSV.name
+            m.CONFLICTS_CSV, m.MISMATCH_CSV = \\
+                td / m.CONFLICTS_CSV.name, td / m.MISMATCH_CSV.name
+            m.SUMMARY_JSON = td / m.SUMMARY_JSON.name
+            try:
+                self._fixture_csvs(td)
+                with m.CONFLICTS_CSV.open("a") as fh:
+                    fh.write("2015-02-18,ADBL,volume,100|101,aa|bb\\n")
+                with self.assertRaises(ValueError):
+                    m.cmd_stage(argparse_ns(db=str(td / "staging.sqlite")))
+            finally:
+                (m.BARS_CSV, m.CONTROLS_CSV, m.CONFLICTS_CSV,
+                 m.MISMATCH_CSV, m.SUMMARY_JSON) = saved
 
     def test_verify_rejects_tampered_db(self):
         with tempfile.TemporaryDirectory() as td:
