@@ -117,6 +117,45 @@ class TestDecimalAndGeometry(unittest.TestCase):
                              (1, Decimal("10"), Decimal("3000")))
 
 
+    def test_resolved_symlink_keeps_original_symbol_filename(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "payload.csv"
+            _write_csv(p, ["date", "open", "high", "low", "close", "volume"],
+                       [["2015-02-18", "1", "2", "1", "2", "5"]])
+            bars, err = m.extract_bars(
+                p, "aabishkar2", "2015-02-18", source_name="ADBL.csv")
+            self.assertEqual(err, "")
+            self.assertIn("ADBL", bars)
+            self.assertNotIn("payload", bars)
+
+    def test_stage_hashes_the_exact_bytes_it_parses(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "bars.csv"
+            raw = b"trade_date,symbol,close\\n2015-02-18,ADBL,10\\n"
+            p.write_bytes(raw)
+            rows, digest = m._read_csv_snapshot(p)
+            p.write_bytes(b"trade_date,symbol,close\\n2015-02-18,ADBL,99\\n")
+            self.assertEqual(digest, hashlib.sha256(raw).hexdigest())
+            self.assertEqual(rows[0]["close"], "10")
+
+    def test_scanner_date_formats_and_ambiguous_locale_dates(self):
+        self.assertEqual(m._normalize_date("02/18/2015"), "2015-02-18")
+        self.assertEqual(m._normalize_date("2015.02.18"), "2015-02-18")
+        self.assertEqual(m._normalize_date("18_02_2015"), "2015-02-18")
+        self.assertEqual(m._normalize_date("02_18_2015"), "2015-02-18")
+        self.assertEqual(m._normalize_date("06/12/2015"), "")
+
+    def test_floorsheet_date_column_d_is_supported(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "d_column.csv"
+            _write_csv(p, ["symbol", "quantity", "amount", "d"],
+                       [["ADBL", "5", "50", "2015-02-18"]])
+            totals, err = m.extract_floorsheet_totals(p, "2015-02-18")
+            self.assertEqual(err, "")
+            self.assertEqual(totals["ADBL"], (1, Decimal("5"), Decimal("50")))
+
+
 class TestStageVerifyRollback(unittest.TestCase):
     def _fixture_csvs(self, td: Path):
         bars = [{"trade_date": "2015-02-18", "symbol": "ADBL",
@@ -172,9 +211,13 @@ class TestStageVerifyRollback(unittest.TestCase):
             try:
                 self._fixture_csvs(td)
                 db = td / "staging.sqlite"
+                building_sentinel = db.with_name(db.name + ".building")
+                building_sentinel.write_text("another invocation owns this file")
                 self.assertEqual(m.cmd_stage(
                     argparse_ns(db=str(db))), 0)
                 self.assertTrue(db.is_file())
+                self.assertEqual(building_sentinel.read_text(),
+                                 "another invocation owns this file")
                 self.assertEqual(m.cmd_verify(
                     argparse_ns(db=str(db))), 0)
                 # release gate: admitted/production_activation pinned 0
