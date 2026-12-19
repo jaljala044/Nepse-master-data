@@ -151,17 +151,17 @@ class TestP267StagingEvidence(unittest.TestCase):
             m.P267_MISMATCHES = td / "mismatches.csv"
             try:
                 m.P267_BARS.write_text(
-                    "trade_date,symbol,open,high,low,close,volume,turnover,prev_close,geometry_class,open_carry_verified,resolution,payloads\\n"
-                    "2015-01-01,TEST,100,110,95,105,1000,105000,95,strict,0,unanimous,aa\\n")
+                    "trade_date,symbol,open,high,low,close,volume,turnover,prev_close,geometry_class,open_carry_verified,resolution,payloads\n"
+                    "2015-01-01,TEST,100,110,95,105,1000,105000,95,strict,0,unanimous,aa\n")
                 m.P267_CONTROLS.write_text(
-                    "trade_date,symbol,txn_count,shares,turnover\\n"
-                    "2015-01-01,TEST,10,1000,105000\\n")
+                    "trade_date,symbol,txn_count,shares,turnover\n"
+                    "2015-01-01,TEST,10,1000,105000\n")
                 m.P267_CONFLICTS.write_text(
-                    "trade_date,symbol,field,values,payloads\\n"
-                    "2015-01-01,TEST,close,104|105,aa|bb\\n")
+                    "trade_date,symbol,field,values,payloads\n"
+                    "2015-01-01,TEST,close,104|105,aa|bb\n")
                 m.P267_MISMATCHES.write_text(
-                    "trade_date,symbol,field,class,bar_value,floorsheet_value\\n"
-                    "2015-01-01,TEST,volume,odd_lot_suspect,1001,1000\\n")
+                    "trade_date,symbol,field,class,bar_value,floorsheet_value\n"
+                    "2015-01-01,TEST,volume,odd_lot_suspect,1001,1000\n")
                 evidence_hashes = {
                     "bars": hashlib.sha256(m.P267_BARS.read_bytes()).hexdigest(),
                     "controls": hashlib.sha256(m.P267_CONTROLS.read_bytes()).hexdigest(),
