@@ -25,10 +25,13 @@ activation, original archives read-only.
 
 ## Dispositions (13 dates)
 
-- 6 OHLCV dates → `STAGED_RESTRICTED`: 693 bars accepted
-  (153 / 134 / 48 / 115 / 116 / 127 per date), 679 floorsheet
-  controls, 94 bars resolved by floorsheet arbitration, 0 material
-  control mismatches, 12 sub-1-NPR rounding diffs.
+- 6 OHLCV dates → `STAGED_RESTRICTED`: **702 bars accepted**
+  (155 / 137 / 50 / 115 / 116 / 129 per date), 679 floorsheet
+  controls, 94 bars resolved by floorsheet arbitration, 2 additional
+  archive conflicts resolved by floorsheet-derived OHLC, and 7 bars
+  recovered from P213 reconstruction v2. All floorsheet-controlled
+  symbol-dates have bars; 0 material control mismatches, 12 sub-1-NPR
+  rounding diffs and 4 odd-lot suspects remain documented.
 - 7 floorsheet dates → `NOT_FOUND` confirmed: floorsheet files exist
   but contain zero records for the date. Consistent with the P271
   independent bounded search (`NOT_FOUND_WITHIN_SEARCH_SCOPE`) and
@@ -46,12 +49,13 @@ are dropped as untrusted. Remaining ambiguities fail closed.
 Residuals (fail-closed, documented in
 `evidence/p267_recovered_conflicts_2026-12-01.csv`):
 
-- `2015-02-26 CHCL`, `2015-02-26 PRVU`: two bar signatures, no unique
-  floorsheet match (CHCL volume 1676 vs 5670 vs control 5640;
-  PRVU 27430 vs 88605 vs control 88594).
-- 9 control symbols have floorsheet evidence but no accepted bar in
-  any archive (HBDL ×2, NIBSF1, JEFL, NBBL, CVMF, GBBLPO, plus the
-  two conflicted above).
+- The former `2015-02-26 CHCL` and `PRVU` archive-signature conflicts
+  were resolved using transaction-derived OHLC from P213 reconstruction
+  v2, with the open-carry exception checked per payload.
+- Seven additional control symbols with no archive bar (HBDL ×2,
+  NIBSF1, JEFL, NBBL, CVMF, GBBLPO) were recovered from P213
+  reconstruction v2. No floorsheet-controlled symbol-date remains
+  without a bar.
 - `prev_close` divergence inside a signature is recorded as
   informational (`prev_close_divergence`), never a bar conflict —
   phantom rows in some archives shift file-order predecessors. The
@@ -61,8 +65,8 @@ Residuals (fail-closed, documented in
 ## Verification
 
 - `python3 -m unittest test_p267_recovered_session_staging` — OK.
-- `stage` + `verify`: read-back of all 693 bars / 679 controls /
-  conflicts / mismatches matches the evidence CSVs byte-for-value;
+- `stage` + `verify`: read-back of all 702 bars / 679 controls /
+  conflicts / mismatches matches the evidence CSVs value-for-value;
   `release_scope` CHECK pins admitted=0 / production_activation=0.
 - Rollback: DB is a derived artifact; deleting it loses nothing
   (regenerable from evidence CSVs + archives).
