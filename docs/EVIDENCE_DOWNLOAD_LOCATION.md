@@ -38,3 +38,27 @@ because their old Desktop path is absent.
   Existing qualification, independent review and release gates remain unchanged.
   Production HOLD; AI/BUY disabled; canonical admissions zero unless separately
   authorized under the existing release policy.
+
+## Operational download command
+
+Use the shared helper from this repository's checkout (the URL must be an
+authorized HTTPS source, and the filename must be a single basename):
+
+```bash
+bash tools/nepse-download.sh 'https://provider.example/authorized-export' 'export.csv'
+```
+
+The helper writes its temporary payload on the external archive, refuses a
+missing destination, an existing filename, HTTP, unsafe filenames and failed
+or empty transfers, then publishes with no-clobber move and prints SHA-256.
+Check existing evidence by content/source before invoking it; matching filenames
+are guarded automatically, different names are not automatically deduplicated.
+Retain the retrieval time, publisher and source reference in the existing
+provenance ledger. Do not include credentials in URLs or logs.
+
+For browser downloads, choose the exact archive location in the Save dialog;
+do not change unrelated personal browser downloads. The helper is not a global
+browser setting.
+
+Run `python3 tools/test_nepse_download.py` for isolated, synthetic transfer tests.
+The tests do not access external network or the owner's actual volume.
