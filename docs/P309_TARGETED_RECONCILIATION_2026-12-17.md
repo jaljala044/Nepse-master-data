@@ -85,7 +85,7 @@ The research-only staging utility has been hardened after code review:
 - Recovery: `--recover --out <path>` finishes cleanup of tool-owned residue. `.p309-exact-key-*` apply temps are removed; `.*.rollback-*` captures are removed only when they re-verify completely — unverified residue is preserved and reported, never treated as a published bundle.
 - Matching is by exact date/symbol/field keys, including safe handling if multiple fields for one symbol occur on a date.
 
-Regression tests cover apply/readback, replay, output tampering, pending-row exclusion, symlink/dot-prefix/nested-destination rejection, preservation of existing destinations, interrupted-write cleanup, concurrent-publisher adoption, rollback instance binding, captured-bundle re-verification and residue recovery. These tests use isolated temporary fixtures and mock only the pinned-input acquisition boundary; they do not certify the external archive files. The hardened utility has since been executed against the pinned local P213 sources: five files published (four corrected dates plus the held 2016-07-04 NMB bar at 587.0), readback verification, idempotent replay and rollback all pass, and the canonical bundle at `data/staging/p309_exact_key_corrections_2026-12-17/` re-verifies byte-identically. No canonical admission or production activation is authorized.
+Regression tests cover apply/readback, replay, output tampering, pending-row exclusion, symlink/dot-prefix/nested-destination rejection, preservation of existing destinations, interrupted-write cleanup, concurrent-publisher adoption, rollback instance binding, captured-bundle re-verification and residue recovery. Tests use isolated temporary fixtures. Filesystem durability and rename fault cases patch `os.fsync` and `_rename_noreplace` to inject failures/races; verification is patched where a test simulates a concurrent change. They do not certify the external archive files. The hardened utility has since been executed against the pinned local P213 sources: five files published (four corrected dates plus the held 2016-07-04 NMB bar at 587.0), readback verification, idempotent replay and rollback all pass, and the canonical bundle at `data/staging/p309_exact_key_corrections_2026-12-17/` re-verifies byte-identically. No canonical admission or production activation is authorized.
 
 ## Non-destructive rollback/recovery contract (2026-12-19)
 
@@ -115,6 +115,12 @@ cannot supply exclusive filesystem control over a hostile same-UID writer.
 No canonical data, source pins, scoring or admission gates are changed.
 
 Rollback uses a bounded `.p309-capture.rollback-<pid>-<token>` fallback
-when the publication-derived capture or authorization sidecar exceeds the
-filesystem component limit (measured in encoded bytes). Existing long-name
-publications can be withdrawn without changing the recovery residue grammar.
+when the publication-derived capture fails the recovery-name grammar or the
+authorization sidecar exceeds the filesystem component limit (measured in
+encoded bytes). This also covers short publication names containing newlines.
+Existing long-name publications can be withdrawn without changing the recovery
+residue grammar.
+
+Apply-temp recovery no longer recursively deletes a PID-shaped directory:
+the name alone does not prove ownership. Unverified apply residue is retained
+and reported for operator-controlled cleanup in an exclusively owned workspace.
