@@ -796,11 +796,11 @@ def rollback(out_dir: Path):
 
 
 def recover(out_dir: Path):
-    """Inspect rollback captures without deleting them; clean apply temp residue.
+    """Inspect rollback captures and apply-temp residue without deleting.
 
     Two residue classes exist after an interrupted operation:
-    - ``.p309-exact-key-*`` apply working dirs: never published, always safe
-      to remove.
+    - ``.p309-exact-key-*`` apply working dirs: never published, but a
+      PID-shaped name alone does not prove ownership, so retain for review.
     - ``.*.rollback-*`` rollback captures: verify authorization and contents,
       then retain all bytes and report the capture for operator-controlled
       disposal. Incomplete or tampered captures are refused and retained.
