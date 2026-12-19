@@ -223,15 +223,15 @@ class TestStageVerifyRollback(unittest.TestCase):
             td = Path(td)
             saved = (m.BARS_CSV, m.CONTROLS_CSV, m.CONFLICTS_CSV,
                      m.MISMATCH_CSV, m.SUMMARY_JSON)
-            m.BARS_CSV, m.CONTROLS_CSV = td / m.BARS_CSV.name, \\
+            m.BARS_CSV, m.CONTROLS_CSV = td / m.BARS_CSV.name, \
                 td / m.CONTROLS_CSV.name
-            m.CONFLICTS_CSV, m.MISMATCH_CSV = \\
+            m.CONFLICTS_CSV, m.MISMATCH_CSV = \
                 td / m.CONFLICTS_CSV.name, td / m.MISMATCH_CSV.name
             m.SUMMARY_JSON = td / m.SUMMARY_JSON.name
             try:
                 self._fixture_csvs(td)
                 with m.CONFLICTS_CSV.open("a") as fh:
-                    fh.write("2015-02-18,ADBL,volume,100|101,aa|bb\\n")
+                    fh.write("2015-02-18,ADBL,volume,100|101,aa|bb\n")
                 with self.assertRaises(ValueError):
                     m.cmd_stage(argparse_ns(db=str(td / "staging.sqlite")))
             finally:
