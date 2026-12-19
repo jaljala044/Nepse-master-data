@@ -86,3 +86,30 @@ The research-only staging utility has been hardened after code review:
 - Matching is by exact date/symbol/field keys, including safe handling if multiple fields for one symbol occur on a date.
 
 Regression tests cover apply/readback, replay, output tampering, pending-row exclusion, symlink/dot-prefix/nested-destination rejection, preservation of existing destinations, interrupted-write cleanup, concurrent-publisher adoption, rollback instance binding, captured-bundle re-verification and residue recovery. These tests use isolated temporary fixtures and mock only the pinned-input acquisition boundary; they do not certify the external archive files. The hardened utility has since been executed against the pinned local P213 sources: five files published (four corrected dates plus the held 2016-07-04 NMB bar at 587.0), readback verification, idempotent replay and rollback all pass, and the canonical bundle at `data/staging/p309_exact_key_corrections_2026-12-17/` re-verifies byte-identically. No canonical admission or production activation is authorized.
+
+## Non-destructive rollback/recovery contract (2026-12-19)
+
+This supersedes the earlier automatic deletion steps for rollback captures.
+A same-UID writer can replace directory entries or modify an already-open file
+after a hash check. Directory descriptors, advisory locks and an extra stat
+cannot supply exclusive filesystem control over a hostile same-UID writer.
+
+- Rollback atomically withdraws the verified publication using a no-replace
+  capture, validates its identity and bytes and retains the entire bundle and
+  authorization marker. It reports `unpublished`, `retained_capture` and
+  `physical_cleanup_pending: true`; it does not report physical deletion.
+  The public path may subsequently be reused for a fresh publication.
+- Recovery validates a dead owner's marker, directory identity, manifest pin
+  and payload bytes as before. A successful result reports
+  `mode: verified_capture_retained` and `verification_scope: observed_snapshot_only`.
+  This is not a guarantee against edits after verification. Tampering or
+  replacement detected during checks is refused; all evidence is retained.
+- Physical disposal is intentionally outside the automatic capture workflow.
+  It requires an operator-controlled, exclusively owned workspace; never use
+  a recovery marker alone as authority to delete records. Captures consume
+  storage until the operator disposes of them. The apply-temp cleanup behavior
+  is unchanged and is outside this capture-specific contract.
+- Pending authorization markers use short same-directory temporary names.
+  Unrepresentable residue PIDs are refused with a JSON error.
+
+No canonical data, source pins, scoring or admission gates are changed.
