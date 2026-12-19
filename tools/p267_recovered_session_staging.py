@@ -591,7 +591,7 @@ def cmd_extract(args) -> int:
         "candidates_csv": str(cand_path),
         "recovered_dates": RECOVERED_DATES,
         "distinct_bar_payloads": len({s for s, _ in bar_payloads}),
-        "distinct_floor_payloads": len(floor_payloads),
+        "distinct_floor_payloads": len({sha for sha, _ in floor_payloads}),
         "bars_accepted": len(accepted),
         "bars_floorsheet_arbitrated": n_arbitrated,
         "bars_floorsheet_derived_ohlc": n_recon_arb,
