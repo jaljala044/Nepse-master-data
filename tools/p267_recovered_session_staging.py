@@ -28,6 +28,7 @@ import re
 import os
 import sqlite3
 import sys
+import tempfile
 from collections import Counter, defaultdict
 from contextlib import closing
 from decimal import Decimal, InvalidOperation
@@ -119,22 +120,32 @@ def _open_text(path: Path, expected_sha256: str | None = None):
 
 
 def _normalize_date(value: str) -> str:
-    """Normalize supported archive date tokens to YYYY-MM-DD."""
+    """Match the scanner's date formats; ambiguous locale dates fail closed."""
     from datetime import datetime
     raw = str(value or "").strip()[:10]
-    for fmt in ("%Y-%m-%d", "%Y/%m/%d", "%d/%m/%Y",
-                "%d-%m-%Y", "%Y%m%d"):
+    if len(raw) == 10 and raw[4] == "-" and raw[7] == "-":
         try:
-            return datetime.strptime(raw, fmt).date().isoformat()
+            return datetime.strptime(raw, "%Y-%m-%d").date().isoformat()
+        except ValueError:
+            return ""
+    parsed = set()
+    for fmt in ("%d-%m-%Y", "%d/%m/%Y", "%m-%d-%Y", "%m/%d/%Y",
+                "%Y.%m.%d", "%d_%m_%Y", "%m_%d_%Y",
+                "%Y/%m/%d", "%Y%m%d"):
+        try:
+            parsed.add(datetime.strptime(raw, fmt).date().isoformat())
         except ValueError:
             continue
-    return ""
+    return next(iter(parsed)) if len(parsed) == 1 else ""
 
 
-def _symbol_from_name(path: Path, top_dir: str) -> str:
-    name = path.name
+def _symbol_from_name(path: Path, top_dir: str,
+                     source_name: str | None = None) -> str:
+    # Use the scanner's original filename for identity. The resolved object
+    # path may be a content-addressed symlink target with an unrelated name.
+    name = source_name or path.name
     stem = (name[:-7] if name.lower().endswith(".csv.gz")
-            else path.stem)
+            else Path(name).stem)
     for suffix in ("_unadjusted", "_adjusted"):
         if stem.endswith(suffix):
             stem = stem[: -len(suffix)]
@@ -142,7 +153,8 @@ def _symbol_from_name(path: Path, top_dir: str) -> str:
 
 
 def extract_bars(path: Path, top_dir: str, want: str,
-                 expected_sha256: str | None = None):
+                 expected_sha256: str | None = None,
+                 source_name: str | None = None):
     """Return {symbol: {field: Decimal|None}} for unadjusted bar rows.
 
     Only sources in BAR_SOURCES are parsed; each yields at most one row
@@ -178,7 +190,7 @@ def extract_bars(path: Path, top_dir: str, want: str,
                     return {}, "no_ohlc_columns"
                 # menace column order is open,close,high,low — DictReader
                 # resolves by name so this is safe regardless.
-                file_sym = (_symbol_from_name(path, top_dir)
+                file_sym = (_symbol_from_name(path, top_dir, source_name)
                             if top_dir in ("aabishkar2", "ibliss",
                                            "menace") else None)
                 prev_close = {}
@@ -223,8 +235,11 @@ def extract_floorsheet_totals(path: Path, want: str,
             sym_f = low.get("symbol") or low.get("scrip")
             q_f = low.get("quantity") or low.get("qty")
             a_f = low.get("amount") or low.get("turnover")
-            d_f = (low.get("date") or low.get("trade_date")
-                   or low.get("published_date") or low.get("time"))
+            d_f = next((f for f in (reader.fieldnames or [])
+                        if f.lower() in ("date", "trade_date", "published_date", "time", "d")), None)
+            if d_f is None:
+                d_f = next((f for f in (reader.fieldnames or [])
+                            if "date" in f.lower() or f.lower() == "time"), None)
             if not (sym_f and q_f and a_f and d_f):
                 return None, "missing_columns"
             for r in reader:
@@ -342,7 +357,8 @@ def cmd_extract(args) -> int:
             skipped["unresolved_path"] += 1
             continue
         parsed, err = extract_bars(
-            p, r["top_dir"], want_date, expected_sha256=sha)
+            p, r["top_dir"], want_date, expected_sha256=sha,
+            source_name=Path(r["path"]).name)
         if err:
             skipped[err] += 1
             continue
@@ -635,32 +651,43 @@ def _require(cond, reason):
         raise ValueError(reason)
 
 
+def _read_csv_snapshot(path: Path):
+    """Return parsed rows and digest from one immutable byte snapshot."""
+    raw = path.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    rows = list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline="")))
+    return rows, digest
+
+
 def cmd_stage(args) -> int:
     """Install extracted bars/controls into the restricted SQLite DB."""
     db = Path(args.db)
-    bars = list(csv.DictReader(BARS_CSV.open(newline="")))
-    controls = list(csv.DictReader(CONTROLS_CSV.open(newline="")))
-    conflicts = list(csv.DictReader(CONFLICTS_CSV.open(newline="")))
-    mismatches = list(csv.DictReader(MISMATCH_CSV.open(newline="")))
-    summary = json.loads(SUMMARY_JSON.read_text())
+    bars, bars_sha = _read_csv_snapshot(BARS_CSV)
+    controls, controls_sha = _read_csv_snapshot(CONTROLS_CSV)
+    conflicts, conflicts_sha = _read_csv_snapshot(CONFLICTS_CSV)
+    mismatches, mismatches_sha = _read_csv_snapshot(MISMATCH_CSV)
+    summary_raw = SUMMARY_JSON.read_bytes()
+    summary = json.loads(summary_raw.decode("utf-8-sig"))
 
     _require(summary.get("bars_accepted") == len(bars),
              "summary/bar evidence count mismatch")
     _require(summary.get("floorsheet_controls") == len(controls),
              "summary/control evidence count mismatch")
     evidence_hashes = {
-        "bars": _sha256_file(BARS_CSV),
-        "controls": _sha256_file(CONTROLS_CSV),
-        "conflicts": _sha256_file(CONFLICTS_CSV),
-        "mismatches": _sha256_file(MISMATCH_CSV),
+        "bars": bars_sha,
+        "controls": controls_sha,
+        "conflicts": conflicts_sha,
+        "mismatches": mismatches_sha,
     }
     _require(summary.get("evidence_sha256") == evidence_hashes,
              "evidence set is stale or mixed across extraction runs")
     db.parent.mkdir(parents=True, exist_ok=True)
-    tmp_db = db.with_name(db.name + ".building")
-    if tmp_db.exists():
-        tmp_db.unlink()
-    with closing(sqlite3.connect(str(tmp_db))) as con:
+    tmp_fd, tmp_name = tempfile.mkstemp(
+        prefix=f".{db.name}.", suffix=".building", dir=str(db.parent))
+    os.close(tmp_fd)
+    tmp_db = Path(tmp_name)
+    try:
+        with closing(sqlite3.connect(str(tmp_db))) as con:
         con.execute("""CREATE TABLE recovered_bars(
             trade_date TEXT NOT NULL, symbol TEXT NOT NULL,
             open TEXT, high TEXT, low TEXT, close TEXT,
@@ -718,8 +745,10 @@ def cmd_stage(args) -> int:
                          "mismatches_csv_sha256":
                              _sha256_file(MISMATCH_CSV),
                          "summary": summary}, sort_keys=True)))
-        con.commit()
-    os.replace(tmp_db, db)
+            con.commit()
+        os.replace(tmp_db, db)
+    finally:
+        tmp_db.unlink(missing_ok=True)
     print(f"staged {len(bars)} bars, {len(controls)} controls, "
           f"{len(conflicts)} conflicts, {len(mismatches)} mismatches "
           f"-> {db}")
