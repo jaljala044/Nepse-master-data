@@ -63,9 +63,8 @@ publish atomically, and leave every source file unchanged.
   aggregates (`turnover`, `txn_count`) remain unchanged.
 - The 2016-07-04 NMB low must remain 587.0 in the staging output.
 - `--verify` and `--rollback` must recompute trusted inputs and fail closed;
-  rollback may remove only verified files owned by this staging run.
-- Current corrected-tool verification, idempotent replay and rollback are
-  PENDING. No canonical admission or production activation.
+  rollback withdraws by no-replace capture and retains the verified bundle for operator-controlled disposal; it does not automatically delete captured files.
+- The earlier corrected-tool run predates the retained-capture contract and is not evidence of current owner-archive rollback/recovery. No canonical admission or production activation.
 
 ## Counts
 
@@ -81,8 +80,8 @@ The research-only staging utility has been hardened after code review:
 - Disposition, P306/P307, P272/P301, P309 result JSON and five P213 daily source files are pinned before staging. The validator binds all six exact target keys to their source-row evidence, validates duplicate-contract details and NMB price-basis/turnover controls, and requires exactly five eligible rows while retaining the 2016-07-04 NMB low as held.
 - Output paths are checked lexically before resolution so symlink destinations are rejected. Destinations must be direct, non-dot-prefixed children of `data/staging`; dot-prefixed names are reserved for in-flight working directories and rollback captures.
 - Publication builds the complete bundle (manifest last) in a private `.p309-exact-key-*` sibling and publishes with an atomic no-replace rename (`renamex_np(RENAME_EXCL)`/`renameat2(RENAME_NOREPLACE)`), so an interrupted apply never leaves a partial directory at the destination and a concurrently appearing destination — including an empty directory — fails closed into winner verification.
-- Verification recomputes the expected outputs from pinned inputs rather than trusting the manifest. Rollback binds deletion to the verified instance: it captures the directory inode before verification, re-verifies the captured bundle at its private `.rollback-*` name, and removes only verified files. Restoration uses no-replace semantics and reports any preserved residue path.
-- Recovery: `--recover --out <path>` finishes cleanup of tool-owned residue. `.p309-exact-key-*` apply temps are removed; `.*.rollback-*` captures are removed only when they re-verify completely — unverified residue is preserved and reported, never treated as a published bundle.
+- Verification recomputes the expected outputs from pinned inputs rather than trusting the manifest. Rollback binds deletion to the verified instance: it captures the directory inode before verification, re-verifies the captured bundle at its private `.rollback-*` name, and retains the verified capture and authorization marker; it does not automatically delete captured files. Restoration uses no-replace semantics and reports any preserved residue path.
+- Recovery: `--recover --out <path>` verifies and retains rollback captures. PID-shaped apply-temp residue is also retained because its name does not prove tool ownership; recovery does not recursively delete it.
 - Matching is by exact date/symbol/field keys, including safe handling if multiple fields for one symbol occur on a date.
 
 Regression tests cover apply/readback, replay, output tampering, pending-row exclusion, symlink/dot-prefix/nested-destination rejection, preservation of existing destinations, interrupted-write cleanup, concurrent-publisher adoption, rollback instance binding, captured-bundle re-verification and residue recovery. Tests use isolated temporary fixtures. Filesystem durability and rename fault cases patch `os.fsync` and `_rename_noreplace` to inject failures/races; verification is patched where a test simulates a concurrent change. They do not certify the external archive files. The 2026-12-17 execution against pinned local P213 sources (four corrected dates plus the held 2016-07-04 NMB bar at 587.0) predates the retained-capture contract and is evidence only for that earlier revision. Exact-head CI validates the current non-destructive behavior on isolated fixtures; rollback/recovery against the owner archive has not been run, and physical cleanup remains pending operator-controlled review. No canonical admission or production activation is authorized.
