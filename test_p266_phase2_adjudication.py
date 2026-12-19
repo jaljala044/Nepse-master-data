@@ -150,10 +150,10 @@ class TestP267StagingEvidence(unittest.TestCase):
             m.P267_CONFLICTS = td / "conflicts.csv"
             m.P267_MISMATCHES = td / "mismatches.csv"
             try:
-                m.P267_BARS.write_text("date,symbol\\n2015-01-01,TEST\\n")
-                m.P267_CONTROLS.write_text("date,symbol\\n2015-01-01,TEST\\n")
-                m.P267_CONFLICTS.write_text("date,symbol\\n")
-                m.P267_MISMATCHES.write_text("date,symbol\\n")
+                m.P267_BARS.write_text("date,symbol\n2015-01-01,TEST\n")
+                m.P267_CONTROLS.write_text("date,symbol\n2015-01-01,TEST\n")
+                m.P267_CONFLICTS.write_text("date,symbol\n")
+                m.P267_MISMATCHES.write_text("date,symbol\n")
                 summary = {"per_date": {"2015-01-01": {"bars": 1}}}
                 m.P267_SUMMARY.write_text(json.dumps(summary))
                 manifest = {
