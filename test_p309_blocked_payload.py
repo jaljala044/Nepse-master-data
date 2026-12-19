@@ -24,6 +24,8 @@ class BlockedPayloadTests(unittest.TestCase):
         self.request = {k: self.payload[k] for k in ("gap_id", "symbol", "trade_date", "security_id")}
         self.request["request_id"] = "P309-AR-" + self.payload["gap_id"].split("-", 2)[-1]
         self.request["blocked_fields"] = "|".join(self.payload["fields"])
+        self.request["required_signoffs"] = "independent_reviewer+release_gate_owner"
+        self.request["rejection_conditions"] = "reject if independent evidence fails"
 
     def check(self, payload, rehash=True):
         request = dict(self.request, proposed_record_sha256=sha256_obj(self.payload))
@@ -102,7 +104,9 @@ class BlockedPayloadTests(unittest.TestCase):
                      admitted_records=0, dissent_detail=source["detail"])
         del field["detail"]
         request = dict(self.request, status="BLOCKED_SOURCE_VERIFICATION", approved_by="",
-                       admitted_records=0, proposed_record=p, proposed_record_sha256=sha256_obj(p))
+                       admitted_records=0, proposed_record=p, proposed_record_sha256=sha256_obj(p),
+                       required_signoffs="independent_reviewer+release_gate_owner",
+                       rejection_conditions="reject if evidence conflicts")
         for key, source_path in (
             ("p306_package_sha256", staging.P306_CSV),
             ("p307_audit_sha256", staging.P307_AUDIT),
@@ -132,6 +136,16 @@ class BlockedPayloadTests(unittest.TestCase):
                                             [{"gap_id": "G1", "security_id": "1"}], {"G1"})
         fc, rc = [csv_row(field)], [csv_row(request)]
         self.assertEqual(check(fc, rc, fd, rd), [])
+        for key, value in (("required_signoffs", ""), ("required_signoffs", "owner"),
+                           ("rejection_conditions", "")):
+            altered = copy.deepcopy(rd)
+            altered["requests"][0][key] = value
+            self.assertTrue(check(fc, [csv_row(altered["requests"][0])], fd, altered))
+        altered = copy.deepcopy(rd)
+        altered["requests"][0]["proposed_record"]["fields"]["volume"]["status"] = "BLOCKED_IDENTITY"
+        payload = altered["requests"][0]["proposed_record"]
+        altered["requests"][0]["proposed_record_sha256"] = sha256_obj(payload)
+        self.assertTrue(check(fc, [csv_row(altered["requests"][0])], fd, altered))
         false_claims = {
             "fields_verified_from_pinned_sources": 16,
             "source_lineages_independently_established": 14,
