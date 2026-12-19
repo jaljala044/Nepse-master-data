@@ -1,4 +1,5 @@
 import unittest
+from decimal import Decimal
 from tools.p309_targeted_duplicate_reconciliation import reconcile, TARGETS
 
 def trade(date, symbol, cid, quantity, rate=10):
@@ -40,6 +41,24 @@ class TestTargetedReconciliation(unittest.TestCase):
         rows[0]["amount"] = "1"
         with self.assertRaisesRegex(ValueError, "Invalid transaction"):
             reconcile(rows)
+
+    def test_decimal_product_is_exact_beyond_context_precision(self):
+        row = trade("2015-08-06", "KMCDB", "precise", 2)
+        row.update(quantity="2", rate="1.0000000000000000000000000001",
+                   amount="2.0000000000000000000000000002")
+        self.assertEqual(reconcile([row])[0]["status"], "HOLD")
+
+    def test_malformed_thousands_grouping_is_rejected(self):
+        rows = fixtures()
+        rows[0]["quantity"] = "2,0"
+        with self.assertRaisesRegex(ValueError, "invalid numeric grouping"):
+            reconcile(rows)
+
+    def test_valid_thousands_grouping_is_accepted_by_parser(self):
+        from tools.p309_targeted_duplicate_reconciliation import parse_number
+        self.assertEqual(parse_number("1,234.50"), Decimal("1234.50"))
+        with self.assertRaisesRegex(ValueError, "invalid numeric grouping"):
+            parse_number("12,34")
 
     def test_non_target_ignored(self):
         rows = fixtures()
