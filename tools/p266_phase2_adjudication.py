@@ -28,6 +28,7 @@ Usage:
 """
 import argparse
 import csv
+import io
 import json
 import sqlite3
 import sys
@@ -132,7 +133,6 @@ def _verified_p267_date_bars(date, summary):
     if not P267_DB.is_file() or not P267_SUMMARY.is_file() or not all(p.is_file() for p in paths):
         return 0
     import hashlib
-import io
 
     def read_snapshot(path):
         raw = path.read_bytes()
