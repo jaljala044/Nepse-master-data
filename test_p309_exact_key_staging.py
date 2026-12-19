@@ -1,4 +1,5 @@
 import csv
+import io
 import hashlib
 import json
 import os
@@ -674,17 +675,26 @@ class TestP309ExactKeyStaging(unittest.TestCase):
     def test_pinned_disposition_rows_must_match_pinned_bytes(self):
         self._write_disp([self._disp_row()])
         rows = st.load_dispositions(self.disposition)
-        # Simulate a writer changing the register after the hash check: the
-        # validator must parse and compare the pinned buffer, not re-read the path.
-        self._write_disp([self._disp_row(candidate_value="9.9")])
-        pinned_bytes = self.disposition.read_bytes()
+        # Keep the caller's original register on disk. The mocked pinned
+        # snapshot is deliberately different, so a regression that reopens
+        # the path instead of parsing the verified buffer would miss the
+        # mismatch and fail this assertion.
+        pinned_stream = io.StringIO(newline="")
+        fields = list(rows[0])
+        writer = csv.DictWriter(pinned_stream, fieldnames=fields)
+        writer.writeheader()
+        writer.writerow(self._disp_row(candidate_value="9.9"))
+        pinned_bytes = pinned_stream.getvalue().encode("utf-8")
+        self.assertNotEqual(pinned_bytes, self.disposition.read_bytes())
         self.inputs_patch.stop()
         try:
             with patch.object(st, "_read_pinned_bytes",
                               side_effect=lambda path, pin, label:
                               pinned_bytes if label == "disposition" else b""), \
                  patch.object(st, "P213_BLOB_PINS", {}):
-                with self.assertRaises(st.StagingError):
+                with self.assertRaisesRegex(
+                        st.StagingError,
+                        "caller disposition rows differ from pinned disposition file"):
                     st.verify_pinned_inputs(rows)
         finally:
             self.inputs_patch.start()
