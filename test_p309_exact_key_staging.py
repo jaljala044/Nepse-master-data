@@ -460,7 +460,7 @@ class TestP309ExactKeyStaging(unittest.TestCase):
                 st.main()
 
     def test_newline_publication_name_uses_recoverable_capture_name(self):
-        target = self.root / "data" / "staging" / "bad\\nname"
+        target = self.root / "data" / "staging" / "bad\nname"
         capture = st._rollback_capture_path(target)
         self.assertTrue(st.RESIDUE_CAPTURE_RE.fullmatch(capture.name))
         expected_key = __import__("hashlib").sha256(
