@@ -9,7 +9,15 @@ packages) is:
 
 ```bash
 export NEPSE_EVIDENCE_DIR="/Volumes/Untitled 2/Evidence proof /Desktop/"
-test -d "$NEPSE_EVIDENCE_DIR" && test -w "$NEPSE_EVIDENCE_DIR"
+python3 - <<'PY'
+import os
+from pathlib import Path
+v = Path("/Volumes/Untitled 2")
+p = Path(os.environ["NEPSE_EVIDENCE_DIR"])
+assert os.path.ismount(v) and v.resolve(strict=True) == v
+assert p.resolve(strict=True) == p and p.is_dir() and os.access(p, os.W_OK)
+assert p.stat().st_dev == v.stat().st_dev
+PY
 ```
 
 The directory component `Evidence proof ` ends with one literal space.
@@ -21,19 +29,26 @@ because their old Desktop path is absent.
 - Select this directory as the browser download destination (or use an explicit
   output directory in CLI downloads) **before** collecting project files.
   Do not use `~/Desktop`, `~/Downloads` or a repository as an archival destination.
-- Verify the mounted directory exists and is writable before downloading. If not,
-  stop that acquisition and request access to the designated directory; do not
-  create a similarly named fallback or silently save project downloads elsewhere.
 - Preserve raw bytes, publisher/source, retrieval timestamp, filename, size and
   SHA-256. Check existing hashes before collecting duplicates; never silently
   overwrite an original or conflicting version.
-- External/hosted agents must not pretend the Mac volume is mounted. For approved
-  transient CI/test staging, use only authorized private storage and existing
-  manifest-bound inputs; the owner archive remains the final destination for new
-  downloadable project artifacts. Do not publish private evidence, secrets or
-  raw restricted payloads to GitHub. Keep runtime caches, source checkouts,
-  dependencies and existing required test-staging layouts separate from archival
-  downloads. Do not relocate canonical databases or rewrite pinned manifests.
+- Mac operators: before each browser or CLI acquisition, verify the designated
+  volume is actually mounted (not merely a writable directory), and verify
+  the archive is on that volume. The shared helper enforces this for HTTPS
+  downloads. If unavailable, stop that Mac acquisition; no fallback.
+- Hosted jobs: new ad-hoc evidence acquisition must wait for an approved
+  owner-archive handoff; a hosted runner must not claim the Mac volume is
+  mounted. Existing manifest-bound CI/test staging remains permitted.
+  Existing separately authorized public-source automated capture workflows
+  may continue their established, rights-approved public evidence publication
+  paths; this is not permission to publish private/restricted raw evidence,
+  expand collection, or create a new archival destination. For example,
+  `capture-nepse-daily-security-prices.yml` retains its existing public
+  capture contract only where redistribution rights have already been
+  established. Otherwise stop the acquisition/publication. Do not change
+  independently owned capture workflows under this documentation change.
+- Keep runtime caches, source repositories, dependencies and existing test staging
+  separate from archival downloads; do not relocate canonical databases or rewrite pinned manifests.
 - Archive integrity is not source certification or permission to admit records.
   Existing qualification, independent review and release gates remain unchanged.
   Production HOLD; AI/BUY disabled; canonical admissions zero unless separately
@@ -50,7 +65,11 @@ bash tools/nepse-download.sh 'https://provider.example/authorized-export' 'expor
 
 The helper writes its temporary payload on the external archive, refuses a
 missing destination, an existing filename, HTTP, unsafe filenames and failed
-or empty transfers, then publishes with no-clobber move and prints SHA-256.
+or empty transfers, then uses the OS's exclusive exact-path rename (macOS RENAME_EXCL;
+Linux RENAME_NOREPLACE for supported test environments), rejects file/directory/
+symlink collisions, and verifies the published SHA-256 before reporting success.
+Python 3 and curl are required. The command fails closed if exclusive publication
+is not available.
 Check existing evidence by content/source before invoking it; matching filenames
 are guarded automatically, different names are not automatically deduplicated.
 Retain the retrieval time, publisher and source reference in the existing
