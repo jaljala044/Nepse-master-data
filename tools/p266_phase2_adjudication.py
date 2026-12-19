@@ -121,15 +121,36 @@ def _load_verified(dates):
 
 
 def _verified_p267_date_bars(date, summary):
-    """Return staged bar count only when the matching P267 DB is verified."""
+    """Return staged bar count only after full evidence/database read-back."""
     expected = (summary.get("per_date") or {}).get(date) or {}
     expected_bars = expected.get("bars", 0)
-    if not isinstance(expected_bars, int) or expected_bars <= 0:
+    expected_controls = expected.get("controls", 0)
+    if (not isinstance(expected_bars, int) or expected_bars <= 0
+            or not isinstance(expected_controls, int) or expected_controls < 0):
         return 0
-    if not P267_DB.is_file() or not P267_SUMMARY.is_file():
+    paths = (P267_BARS, P267_CONTROLS, P267_CONFLICTS, P267_MISMATCHES)
+    if not P267_DB.is_file() or not P267_SUMMARY.is_file() or not all(p.is_file() for p in paths):
         return 0
     import hashlib
+
+    def rows_for(path):
+        with path.open("r", newline="", encoding="utf-8-sig") as stream:
+            return [row for row in csv.DictReader(stream) if row.get("trade_date") == date]
+
     try:
+        evidence = {
+            "bars": (P267_BARS, "bars_csv_sha256"),
+            "controls": (P267_CONTROLS, "controls_csv_sha256"),
+            "conflicts": (P267_CONFLICTS, "conflicts_csv_sha256"),
+            "mismatches": (P267_MISMATCHES, "mismatches_csv_sha256"),
+        }
+        actual_evidence = {
+            label: hashlib.sha256(path.read_bytes()).hexdigest()
+            for label, (path, _) in evidence.items()
+        }
+        if summary.get("evidence_sha256") != actual_evidence:
+            return 0
+        expected_rows = {label: rows_for(path) for label, (path, _) in evidence.items()}
         with closing(sqlite3.connect(
                 f"{P267_DB.resolve().as_uri()}?mode=ro", uri=True)) as con:
             scope = con.execute(
@@ -139,29 +160,65 @@ def _verified_p267_date_bars(date, summary):
                 return 0
             manifest = json.loads(scope[0][2])
             if (manifest.get("summary") != summary
-                    or json.loads(P267_SUMMARY.read_text()) != summary):
+                    or json.loads(P267_SUMMARY.read_text(encoding="utf-8")) != summary):
                 return 0
-            actual_evidence = {}
-            for label, key, path in (
-                    ("bars", "bars_csv_sha256", P267_BARS),
-                    ("controls", "controls_csv_sha256", P267_CONTROLS),
-                    ("conflicts", "conflicts_csv_sha256", P267_CONFLICTS),
-                    ("mismatches", "mismatches_csv_sha256", P267_MISMATCHES)):
-                if not path.is_file():
-                    return 0
-                digest = hashlib.sha256(path.read_bytes()).hexdigest()
-                if manifest.get(key) != digest:
-                    return 0
-                actual_evidence[label] = digest
-            if summary.get("evidence_sha256") != actual_evidence:
+            if any(manifest.get(key) != actual_evidence[label]
+                   for label, (_, key) in evidence.items()):
                 return 0
-            actual = con.execute(
-                "SELECT COUNT(*) FROM recovered_bars WHERE trade_date=?",
-                (date,)).fetchone()[0]
-            return actual if actual == expected_bars else 0
-    except (OSError, sqlite3.Error, ValueError, TypeError):
-        return 0
 
+            bars_expected = sorted(
+                (r["trade_date"], r["symbol"], r["open"], r["high"], r["low"],
+                 r["close"], r["volume"], r["turnover"], r.get("prev_close", ""),
+                 r["geometry_class"], int(r["open_carry_verified"]),
+                 r["resolution"], r["payloads"])
+                for r in expected_rows["bars"])
+            bars_actual = con.execute(
+                """SELECT trade_date,symbol,open,high,low,close,volume,turnover,
+                          prev_close,geometry_class,open_carry_verified,
+                          resolution,payloads
+                   FROM recovered_bars WHERE trade_date=? ORDER BY symbol""",
+                (date,)).fetchall()
+            if (len(bars_expected) != expected_bars
+                    or bars_actual != bars_expected):
+                return 0
+
+            controls_expected = sorted(
+                (r["trade_date"], r["symbol"], int(r["txn_count"]),
+                 r["shares"], r["turnover"])
+                for r in expected_rows["controls"])
+            controls_actual = con.execute(
+                """SELECT trade_date,symbol,txn_count,shares,turnover
+                   FROM floorsheet_controls WHERE trade_date=? ORDER BY symbol""",
+                (date,)).fetchall()
+            if (len(controls_expected) != expected_controls
+                    or controls_actual != controls_expected):
+                return 0
+
+            conflicts_expected = sorted(
+                (r["trade_date"], r["symbol"], r["field"], r["values"], r["payloads"])
+                for r in expected_rows["conflicts"])
+            conflicts_actual = con.execute(
+                """SELECT trade_date,symbol,field,conflict_values,payloads
+                   FROM symbol_conflicts WHERE trade_date=?
+                   ORDER BY symbol,field,conflict_values,payloads""",
+                (date,)).fetchall()
+            if conflicts_actual != conflicts_expected:
+                return 0
+
+            mismatches_expected = sorted(
+                (r["trade_date"], r["symbol"], r["field"], r["class"],
+                 r["bar_value"], r["floorsheet_value"])
+                for r in expected_rows["mismatches"])
+            mismatches_actual = con.execute(
+                """SELECT trade_date,symbol,field,class,bar_value,floorsheet_value
+                   FROM control_mismatches WHERE trade_date=?
+                   ORDER BY symbol,field,class,bar_value,floorsheet_value""",
+                (date,)).fetchall()
+            if mismatches_actual != mismatches_expected:
+                return 0
+            return len(bars_actual)
+    except (OSError, csv.Error, sqlite3.Error, ValueError, TypeError, KeyError):
+        return 0
 
 def _prev_close(by_key, by_sym, symbol, date):
     dates = [d for d in by_sym.get(symbol, []) if d < date]
