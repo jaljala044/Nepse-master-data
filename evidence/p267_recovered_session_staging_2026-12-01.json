@@ -12,9 +12,39 @@
  "control_rounding_diffs": 12,
  "distinct_bar_payloads": 163,
  "distinct_floor_payloads": 12,
- "evidence_sha256": {},
  "floorsheet_controls": 679,
- "per_date": {},
+ "per_date": {
+  "2015-02-18": {
+   "bars": 155,
+   "conflicts": 0,
+   "controls": 150
+  },
+  "2015-02-26": {
+   "bars": 137,
+   "conflicts": 0,
+   "controls": 134
+  },
+  "2015-05-25": {
+   "bars": 50,
+   "conflicts": 0,
+   "controls": 49
+  },
+  "2015-07-26": {
+   "bars": 115,
+   "conflicts": 0,
+   "controls": 111
+  },
+  "2015-12-06": {
+   "bars": 116,
+   "conflicts": 0,
+   "controls": 112
+  },
+  "2015-12-27": {
+   "bars": 129,
+   "conflicts": 0,
+   "controls": 123
+  }
+ },
  "production_activation": false,
  "recovered_dates": [
   "2015-02-18",
@@ -25,5 +55,11 @@
   "2015-12-27"
  ],
  "skipped_payloads": {},
- "symbols_conflicted": 0
+ "symbols_conflicted": 0,
+ "evidence_sha256": {
+  "bars": "a241f66933f1dd1495d7a4f8f2ba8998545ab87589afbf4416896a90b70d6747",
+  "controls": "f759f076c45ddf9acefd4325fa3ad80e2eca9ff5987ddb2fd83e1138517e1c75",
+  "conflicts": "b9255045af15df72e5289c6f6588530fe531fa14884cdf9edc8a4551b5ad726e",
+  "mismatches": "e3fe753a31413f2f8fb1fd5a6bc5bd4a00087786949dfcf61a77572ab6ceb866"
+ }
 }
