@@ -473,6 +473,44 @@ def run():
     return summary
 
 
+def validate_request_payload(request, payload, field_rows):
+    """Reject actionable, fallback or mismatched fields in a correction payload."""
+    if not isinstance(payload, dict) or not isinstance(payload.get("fields"), dict):
+        return [f"invalid payload {request['gap_id']}"]
+    errors = []
+    gap = request["gap_id"]
+    for key in ("gap_id", "symbol", "trade_date", "security_id"):
+        if payload.get(key) != request.get(key):
+            errors.append(f"payload identity mismatch {gap}:{key}")
+    fields = payload["fields"]
+    request_rows = [row for row in field_rows if row["gap_id"] == gap]
+    staged = {row["field"] for row in request_rows}
+    derived = {row["field"] for row in request_rows
+               if row["status"].startswith("BLOCKED")}
+    declared = set(filter(None, request["blocked_fields"].split("|")))
+    payload_blocked = {
+        field for field, item in fields.items()
+        if isinstance(item, dict)
+        and str(item.get("status", "")).startswith("BLOCKED")
+    }
+    if derived != staged:
+        errors.append(f"unblocked staged field {gap}")
+    if declared != derived:
+        errors.append(f"blocked membership mismatch {gap}")
+    if set(fields) != staged:
+        errors.append(f"payload field set mismatch {gap}")
+    if payload_blocked != derived:
+        errors.append(f"payload blocked status mismatch {gap}")
+    for field in staged | payload_blocked:
+        item = fields.get(field)
+        if (not isinstance(item, dict) or "proposed_value" not in item
+                or item.get("proposed_value") is not None
+                or item.get("status") not in FIELD_STATUSES
+                or not item.get("status", "").startswith("BLOCKED")
+                or item.get("basis") != "BLOCKED_EVIDENCE_ONLY"):
+            errors.append(f"blocked value leakage {gap}:{field}")
+    return errors
+
 def validate():
     problems = []
     try:
@@ -498,36 +536,7 @@ def validate():
                 raise ValueError("payload root must be an object")
             if sha256_obj(payload) != r["proposed_record_sha256"]:
                 problems.append(f"payload hash mismatch {r['gap_id']}")
-            payload_fields = payload.get("fields")
-            if not isinstance(payload_fields, dict):
-                raise ValueError("payload fields must be an object")
-            request_rows = [row for row in frows
-                            if row["gap_id"] == r["gap_id"]]
-            staged_fields = {row["field"] for row in request_rows}
-            derived = {row["field"] for row in request_rows
-                       if row["status"].startswith("BLOCKED")}
-            declared = set(filter(None, r["blocked_fields"].split("|")))
-            payload_blocked = {
-                field for field, item in payload_fields.items()
-                if isinstance(item, dict)
-                and str(item.get("status", "")).startswith("BLOCKED")
-            }
-            if derived != staged_fields:
-                problems.append(f"unblocked staged field {r['gap_id']}")
-            if declared != derived:
-                problems.append(f"blocked membership mismatch {r['gap_id']}")
-            if set(payload_fields) != staged_fields:
-                problems.append(f"payload field set mismatch {r['gap_id']}")
-            if payload_blocked != derived:
-                problems.append(f"payload blocked status mismatch {r['gap_id']}")
-            for field in staged_fields | payload_blocked:
-                item = payload_fields.get(field)
-                if (not isinstance(item, dict)
-                        or "proposed_value" not in item
-                        or item.get("proposed_value") is not None
-                        or not str(item.get("status", "")).startswith("BLOCKED")
-                        or item.get("basis") != "BLOCKED_EVIDENCE_ONLY"):
-                    problems.append(f"blocked value leakage {r['gap_id']}:{field}")
+            problems.extend(validate_request_payload(r, payload, frows))
         except (KeyError, TypeError, ValueError, json.JSONDecodeError):
             problems.append(f"invalid payload {r['gap_id']}")
         if r["status"] != "PENDING_INDEPENDENT_REVIEW":
