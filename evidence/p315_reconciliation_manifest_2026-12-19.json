@@ -1,0 +1,79 @@
+{
+ "admitted_records": 0,
+ "artifact": "p315_row_reconciliation",
+ "counts": {
+  "admitted_records": 0,
+  "agent6_candidates": 291,
+  "approved_fields": 0,
+  "approved_records": 0,
+  "candidate_verification": {
+   "VERIFIED_MATCH": 184,
+   "VERIFIED_TOLERANCE_MATCH": 107
+  },
+  "dependency_acceptance_artifacts_found": 0,
+  "field_rows": 9464,
+  "field_status_counts": {
+   "CORRECTED": 7543,
+   "OPEN_WITHHELD_CONTESTED_SEMANTICS": 2,
+   "OPTIONAL_UNAVAILABLE": 1352,
+   "PENDING_DEPENDENCY": 291,
+   "UNRESOLVED": 276
+  },
+  "gap_records": 1352
+ },
+ "dependency_trace": {
+  "HOLD_CHRONOLOGY_AND_CLOSE_SEMANTICS": {
+   "fields": 172,
+   "owners": [
+    "agent7_chronology",
+    "agent4_price_basis"
+   ],
+   "producer_artifacts": {
+    "agent4_price_basis": "NONE \u2014 p301 ca_basis=UNRESOLVED_NO_EXDATE_EVIDENCE; p302 ex_dates_extracted=0",
+    "agent7_chronology": "PR #36 p316/p320-reconstruction-integrity head ea1fabce \u2014 OPEN, 0 reviews"
+   }
+  },
+  "HOLD_DEDUP_AND_ROUNDING_VALIDATION": {
+   "fields": 119,
+   "owners": [
+    "agent5_dedup",
+    "agent4_price_basis"
+   ],
+   "producer_artifacts": {
+    "agent4_price_basis": "NONE \u2014 same CA ex-date gap",
+    "agent5_dedup": "NONE FOUND \u2014 no accepted dedup/rounding acceptance artifact binds the Agent-6 v1 package sha256"
+   }
+  }
+ },
+ "generated": "2026-12-19",
+ "inputs": {
+  "agent6_candidates": "d82c4621e8db2737f0b063714eed617788a58af8fb8e1bc7c3cb4af37947dc49",
+  "agent6_handoff": "cc4897d62794487eb672de55da3299d1674ddbc334f2203a1a1d2e7f0f92e7ce",
+  "p313_field_outcomes": "397f5efcf8422d15f3fb9fed82d64efbbf308c8f825b8c28f85209b988383106",
+  "p314_acceptance_requests": "45559aa07d259bb1ecf1da57d4fd1db64f2822a74bfbd4d51cc542d598a36049",
+  "p314_field_outcomes": "b48207f4133d94300c53b54d1c13a024e980edc7db3f129537fa7dcfa8e87d08"
+ },
+ "methodology_version": "p315_reconciliation_v1",
+ "outputs": {
+  "reconciliation_csv": "p315_correction_reconciliation_2026-12-19.csv",
+  "reconciliation_csv_sha256": "0026ae8006f43b49b785841dfabbd53586a19578c6cf5676b3b88cdb2d83d1c3"
+ },
+ "production_activation": false,
+ "restrictions": [
+  "review-only reconciliation; no canonical admission",
+  "PENDING_DEPENDENCY fields remain pending \u2014 this artifact verifies evidence, it does not accept dependencies",
+  "admitted_records=0, production HOLD, AI/BUY disabled"
+ ],
+ "staging_verification": {
+  "files_hashed": 162,
+  "files_missing": [],
+  "hash_mismatches": [],
+  "staging_root": "/Volumes/Untitled 2/NEPSE/Nepse-master-data/data/staging"
+ },
+ "supersedes_chain": {
+  "p307_pr33": "preserved historical version (1,352 requests)",
+  "p312_v2": "superseded by p313",
+  "p313_pr40": "consolidated package",
+  "p314": "final dependency-aware field outcomes"
+ }
+}
