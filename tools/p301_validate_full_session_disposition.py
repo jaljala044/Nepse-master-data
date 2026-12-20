@@ -18,6 +18,7 @@ if not __debug__:
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "evidence"
+RECON_OUTPUT_DIRECTORY = Path("evidence/p296_chronology_ohlcv")
 EXPECTED_STATUSES = {
     "VERIFIED_OPEN",
     "PROJECT_ACCEPTED_OPEN",
@@ -77,6 +78,20 @@ def verify_input_pins(root: Path, input_pins: dict) -> dict[str, str]:
     return verified
 
 
+def verify_recon_output(root: Path, date: str, row: dict[str, str]) -> None:
+    relative_path = RECON_OUTPUT_DIRECTORY / f"{date}.csv"
+    assert row["recon_output_path"] == relative_path.as_posix(), (
+        f"{date}: output path does not match ledger date"
+    )
+    path = root / relative_path
+    assert path.is_file(), f"{date}: missing pinned P296 output"
+    data = path.read_bytes()
+    assert len(data) == int(row["recon_output_bytes"]), f"{date}: output byte-size mismatch"
+    assert git_blob_sha1(data) == row["recon_output_git_blob_sha1"], (
+        f"{date}: output Git blob SHA-1 mismatch"
+    )
+
+
 def validate(root: Path = ROOT) -> dict:
     evidence = root / "evidence"
     manifest_path = evidence / "p301_full_session_disposition_2026-12-16.json"
@@ -97,7 +112,7 @@ def validate(root: Path = ROOT) -> dict:
     missing_map = {row["date"]: row for row in missing_source}
     ledger_map = {row["date"]: row for row in ledger}
     extra_dates = set(pit["extra_recon"])
-    recon_dir = evidence / "p296_chronology_ohlcv"
+    recon_dir = root / RECON_OUTPUT_DIRECTORY
     recon_files = {
         path.stem: path for path in recon_dir.glob("*.csv")
         if len(path.stem) == 10
@@ -129,11 +144,7 @@ def validate(root: Path = ROOT) -> dict:
         assert row["admitted_records"] == "0", f"{date}: unexpected admission"
         assert "NO_TRADE" not in row["disposition"], f"{date}: unsupported no-trade disposition"
         if date in expected_recon:
-            path = root / row["recon_output_path"]
-            assert path.is_file(), f"{date}: missing pinned P296 output"
-            data = path.read_bytes()
-            assert len(data) == int(row["recon_output_bytes"]), f"{date}: output byte-size mismatch"
-            assert git_blob_sha1(data) == row["recon_output_git_blob_sha1"], f"{date}: output Git blob SHA-1 mismatch"
+            verify_recon_output(root, date, row)
             assert row["disposition"] == "RECON_OUTPUT_PRESENT"
             assert row["source_symbol_coverage_status"] == "SEE_P296_OUTPUT_ROWS"
         else:
@@ -154,10 +165,7 @@ def validate(root: Path = ROOT) -> dict:
                 assert row["disposition"] == "MISSING_RECON_OUTPUT_DAILY_BAR_PATH_INDICATED"
 
     for row in extras:
-        path = root / row["recon_output_path"]
-        data = path.read_bytes()
-        assert len(data) == int(row["recon_output_bytes"])
-        assert git_blob_sha1(data) == row["recon_output_git_blob_sha1"]
+        verify_recon_output(root, row["date"], row)
         assert row["disposition"] == "EXTRA_RECON_DATE_REVIEW_REQUIRED"
         assert row["admitted_records"] == "0"
 
