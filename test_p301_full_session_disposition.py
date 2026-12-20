@@ -9,6 +9,7 @@ from tools.p301_validate_full_session_disposition import (
     git_blob_sha1,
     validate,
     verify_input_pins,
+    verify_recon_output,
 )
 
 
@@ -87,6 +88,23 @@ class P301FullSessionDispositionTests(unittest.TestCase):
         )
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("refuses Python -O/-OO", result.stderr)
+
+    def test_recon_output_must_match_ledger_date_even_when_bytes_match_pin(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            relative_path = Path("evidence/p296_chronology_ohlcv/2026-01-01.csv")
+            output = root / relative_path
+            output.parent.mkdir(parents=True)
+            data = b"symbol,close\nNABIL,100\n"
+            output.write_bytes(data)
+            row = {
+                "recon_output_path": relative_path.as_posix(),
+                "recon_output_bytes": str(len(data)),
+                "recon_output_git_blob_sha1": git_blob_sha1(data),
+            }
+            verify_recon_output(root, "2026-01-01", row)
+            with self.assertRaisesRegex(AssertionError, "output path does not match ledger date"):
+                verify_recon_output(root, "2026-01-02", row)
 
     def test_no_canonical_admission(self):
         result = validate(ROOT)
