@@ -1,0 +1,447 @@
+{
+  "source_url": "https://www.kaggle.com/api/v1/datasets/download/tekraj123/nepse-ohlcv-and-nepali-news/nepse_20261128_1910.dump?datasetVersionNumber=1",
+  "etag": "\"b465951e0664bca63ce7224b525388a2\"",
+  "tables": {
+    "market_index_daily": {
+      "start": 337329,
+      "end_exclusive": 1358229,
+      "copy_lines": 44688,
+      "compressed_payload_sha256": "7ac54a438bb83801faca8f36f33c2df086f65c89e236bdfd948b67c070113cf8"
+    },
+    "market_trade": {
+      "start": 337232934,
+      "end_exclusive": 2377858696,
+      "copy_lines": 99144635,
+      "compressed_payload_sha256": "1cf5a9caa2c499ce330bbcf2f7ddf694ecfa935237706d0abcb127b6580e8848",
+      "selected_record_count": 0,
+      "dates_scanned": [
+        "2020-07-26",
+        "2020-08-26",
+        "2020-08-30"
+      ],
+      "final_stream_verified": true,
+      "copy_lines_note": "Newline count in the decompressed COPY payload, including format framing; not an exact count of data rows."
+    }
+  },
+  "four_priority_dates": [
+    {
+      "date": "2019-09-12",
+      "control": {
+        "shares": 1556790,
+        "contracts": 6594,
+        "symbols": 168,
+        "turnover_reported": "376100000",
+        "turnover_resolution": "100000",
+        "publisher": "ShareSansar",
+        "url": "https://www.sharesansar.com/newsdetail/the-week-of-loss-comes-to-an-end-with-nepse-falling-to-115788-points-promoter-shares-of-laxmi-bank-worth-rs470-crore-traded"
+      },
+      "state": "HOLD_CONTROL_ONLY",
+      "metrics": null,
+      "pinned_index_archive": {
+        "url": "https://huggingface.co/datasets/urekmazino69/Nepse-floorsheet-and-indices/resolve/11ef83a9c3cdbe78112f0245451cdc52bdb1a8f0/indices/2019-09-12.csv.gz",
+        "sha256": "a901ade14d371da5c055b8ebfe9e0e50a5b34e0f521286eee3f8e1e6f9505af5",
+        "index_close": "1157.88",
+        "turnover_npr": "376184480.00",
+        "volume_raw": "0",
+        "contract_count_raw": "0",
+        "volume_and_count_status": "RAW_ZERO_CONTRADICTS_POSITIVE_SESSION_REPORT_TREAT_AS_UNAVAILABLE"
+      },
+      "floorsheet_verified": false,
+      "no_trade_inferred": false
+    },
+    {
+      "date": "2020-07-26",
+      "control": {
+        "shares": 4500603,
+        "contracts": null,
+        "symbols": 190,
+        "turnover_reported": "1942679380",
+        "turnover_resolution": "1",
+        "publisher": "Nepalpatra",
+        "url": "https://nepalpatra.com/108522/"
+      },
+      "state": "HOLD_CONTROL_ONLY",
+      "metrics": null,
+      "pinned_index_archive": {
+        "url": "https://huggingface.co/datasets/urekmazino69/Nepse-floorsheet-and-indices/resolve/11ef83a9c3cdbe78112f0245451cdc52bdb1a8f0/indices/2020-07-26.csv.gz",
+        "sha256": "4a1eb815daa0f9fa635bffcd381de043f43c7e81334a107005a68b74b8a192d2",
+        "index_close": "1465.10",
+        "turnover_npr": "1942679424.00",
+        "volume_raw": "0",
+        "contract_count_raw": "0",
+        "volume_and_count_status": "RAW_ZERO_CONTRADICTS_POSITIVE_SESSION_REPORT_TREAT_AS_UNAVAILABLE"
+      },
+      "floorsheet_verified": false,
+      "no_trade_inferred": false
+    },
+    {
+      "date": "2020-08-26",
+      "control": {
+        "shares": 5882101,
+        "contracts": 34620,
+        "symbols": 186,
+        "turnover_reported": "2650000000",
+        "turnover_resolution": "10000000",
+        "publisher": "ShareSansar",
+        "url": "https://www.sharesansar.com/newsdetail/nepse-gains-2110-points-to-close-at-146204-massive-turnover-of-rs-265-arba-with-equally-impressive-5882-lakhs-traded-shares-2020-08-26"
+      },
+      "state": "HOLD_CONTROL_ONLY",
+      "metrics": null,
+      "pinned_index_archive": {
+        "url": "https://huggingface.co/datasets/urekmazino69/Nepse-floorsheet-and-indices/resolve/11ef83a9c3cdbe78112f0245451cdc52bdb1a8f0/indices/2020-08-26.csv.gz",
+        "sha256": "a61d64895ea6c20164cc226d3e9c3b3a6663ed36faa4f97f8c5f1dfeb93c9576",
+        "index_close": "1462.03",
+        "turnover_npr": "2656163840.00",
+        "volume_raw": "0",
+        "contract_count_raw": "0",
+        "volume_and_count_status": "RAW_ZERO_CONTRADICTS_POSITIVE_SESSION_REPORT_TREAT_AS_UNAVAILABLE"
+      },
+      "floorsheet_verified": false,
+      "no_trade_inferred": false
+    },
+    {
+      "date": "2020-08-30",
+      "control": {
+        "shares": 3685963,
+        "contracts": 33973,
+        "symbols": 186,
+        "turnover_reported": "1610000000",
+        "turnover_resolution": "10000000",
+        "publisher": "ShareSansar",
+        "url": "https://www.sharesansar.com/newsdetail/with-161-arba-turnover-nepse-gains-464-points-to-close-at-146267-nric-with-highest-turnover-and-shares-traded-2020-08-30"
+      },
+      "state": "HOLD_CONTROL_ONLY",
+      "metrics": null,
+      "pinned_index_archive": {
+        "url": "https://huggingface.co/datasets/urekmazino69/Nepse-floorsheet-and-indices/resolve/11ef83a9c3cdbe78112f0245451cdc52bdb1a8f0/indices/2020-08-30.csv.gz",
+        "sha256": "ee1955a665425dcd9c61711f960b0a9785b39bc3cfc425b9bbc35f332d59a333",
+        "index_close": "1462.67",
+        "turnover_npr": "1614554240.00",
+        "volume_raw": "0",
+        "contract_count_raw": "0",
+        "volume_and_count_status": "RAW_ZERO_CONTRADICTS_POSITIVE_SESSION_REPORT_TREAT_AS_UNAVAILABLE"
+      },
+      "floorsheet_verified": false,
+      "no_trade_inferred": false
+    }
+  ],
+  "combined_trade_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "extracted_index_rows_sha256": "b136a596b9b8940acd58867334360375280d4958cf70aa7c6a7a579c59c7bb14",
+  "archive_index_controls": [
+    {
+      "index": "NEPSE",
+      "date": "2020-07-26",
+      "open": "1445.60254",
+      "high": "1465.33",
+      "low": "1444.51",
+      "close": "1465.10925",
+      "volume": "\\N",
+      "turnover": "1915600000",
+      "trade_count": "\\N",
+      "source": "merolagani",
+      "updated_at": "2026-11-28 19:05:12.892508"
+    },
+    {
+      "index": "NEPSE",
+      "date": "2020-08-26",
+      "open": "1445.47192",
+      "high": "1471.66",
+      "low": "1444.87",
+      "close": "1462.03943",
+      "volume": "\\N",
+      "turnover": "2615480000",
+      "trade_count": "\\N",
+      "source": "merolagani",
+      "updated_at": "2026-11-28 19:05:12.892508"
+    },
+    {
+      "index": "NEPSE",
+      "date": "2020-08-30",
+      "open": "1459.17",
+      "high": "1462.67",
+      "low": "1444.92",
+      "close": "1462.67",
+      "volume": "\\N",
+      "turnover": "1614554240",
+      "trade_count": "\\N",
+      "source": "merolagani",
+      "updated_at": "2026-11-28 19:05:12.892508"
+    }
+  ],
+  "sheezh_index": {
+    "url": "https://web.archive.org/web/20210617095922id_/https://datasets.sheezh.com/floorsheets",
+    "raw_sha256": "d307d2bb1fac8345c3fc06235ac2791826184517f168e00fa7d37d7ddbc174b0",
+    "target_dates_listed": 0,
+    "listed_dates": 1570
+  },
+  "original_sources_verified": 0,
+  "admitted_records": 0,
+  "production_activation": false,
+  "checked_at_utc": "2026-12-20T15:45:32+00:00",
+  "dataset_page": "https://www.kaggle.com/datasets/tekraj123/nepse-ohlcv-and-nepali-news",
+  "dataset_capture_lineage": "Publisher says 2020 trade history was backfilled from Merolagani. Same lineage as the prior live-form check.",
+  "scanning_method": "Read-only range stream of PGDMP 1.14 archive; no SQL executed. Verified continuous zlib stream to end of COPY payload. Filtered trade_date field (column 9), not a substring in a different field.",
+  "sharesansar_floorsheet": {
+    "url": "https://www.sharesansar.com/floorsheet",
+    "public_date_input": "disabled",
+    "historical_query_executed": false
+  },
+  "retained_dates_disposition": {
+    "retained_total": 31,
+    "existing_partial_trade_candidates_preserved": 27,
+    "missing_transaction_tapes": 4,
+    "publication_policy": "Aggregate fingerprints and controls only. No raw data redistributed.",
+    "prior_register_git_blob": "db62214c86edc3114a0d53ee759840963adc301a",
+    "prior_register_url": "https://github.com/jaljala044/Nepse-master-data/blob/8cf068d7f92ffe22d61cd02c1d92d53e2cbe6f62/evidence/p126_in_scope_31_date_recovery_2026-12-17.csv"
+  },
+  "retained_dates": [
+    {
+      "date": "2015-06-01",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 1572,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2016-02-21",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 2390,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2016-04-05",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 2427,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2016-08-08",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 4418,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2016-08-09",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 1070,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2016-08-10",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 8746,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2016-11-30",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 8184,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2017-01-11",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 2427,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2017-02-01",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 4852,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2017-02-14",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 4918,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2017-03-05",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 4566,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2017-03-06",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 5450,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2017-03-23",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 8111,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2017-03-29",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 14506,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2017-04-04",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 10473,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2017-04-11",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 10874,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2017-04-13",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 9155,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2017-07-18",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 8820,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2017-07-19",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 9548,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2017-08-31",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 10304,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2017-10-17",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 4823,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2018-01-28",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 4765,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2018-04-04",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 4465,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2018-08-22",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 2512,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2018-11-11",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 1457,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2019-01-14",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 3341,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2019-01-22",
+      "existing_status": "CANDIDATE_PARTIAL",
+      "existing_transaction_candidate_rows": 7478,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2019-09-12",
+      "existing_status": "NO_FULL_TAPE_LOCATED",
+      "existing_transaction_candidate_rows": 0,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "OUTSIDE_SNAPSHOT_TRADE_WINDOW",
+      "admitted_records": 0
+    },
+    {
+      "date": "2020-07-26",
+      "existing_status": "NO_FULL_TAPE_LOCATED",
+      "existing_transaction_candidate_rows": 0,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "NO_MATCH_FULL_TABLE_SCAN",
+      "admitted_records": 0
+    },
+    {
+      "date": "2020-08-26",
+      "existing_status": "NO_FULL_TAPE_LOCATED",
+      "existing_transaction_candidate_rows": 0,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "NO_MATCH_FULL_TABLE_SCAN",
+      "admitted_records": 0
+    },
+    {
+      "date": "2020-08-30",
+      "existing_status": "NO_FULL_TAPE_LOCATED",
+      "existing_transaction_candidate_rows": 0,
+      "sheezh_archive_listing": "NOT_LISTED",
+      "tek_raj_market_trade": "NO_MATCH_FULL_TABLE_SCAN",
+      "admitted_records": 0
+    }
+  ]
+}
