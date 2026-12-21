@@ -51,7 +51,9 @@ url="$1"
 name="$2"
 case "$url" in https://*) ;; *) echo "HTTPS URL required" >&2; exit 2;; esac
 case "$name" in ''|.|..|.*|*/*|*\\*|*$'\n'*|*$'\r'*)
-  echo "A single non-hidden filename is required" >&2; exit 2;;
+  echo "A single non-hidden filename is required" >&2
+  exit 2
+;;
 esac
 if ! archive_guard; then
   echo "Owner evidence archive is unavailable; no download attempted" >&2
@@ -67,8 +69,14 @@ tmpdir="$(mktemp -d "${root%/}/.nepse-download.XXXXXXXX")"
 trap 'rm -f -- "$tmpdir/payload"; rmdir -- "$tmpdir"' EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
-curl -q --proto '=https' --proto-redir '=https' --fail --location \
-  --silent --show-error --output "$tmpdir/payload" -- "$url"
+# curl --fail does not reject a terminal 3xx response without a redirect target.
+# Require the final response status to be 2xx before any evidence is published.
+status="$(curl -q --proto '=https' --proto-redir '=https' --fail --location \
+  --silent --show-error --output "$tmpdir/payload" -w '%{http_code}' -- "$url")"
+[[ "$status" =~ ^2[0-9][0-9]$ ]] || {
+  echo "Unexpected HTTP status $status; not published" >&2
+  exit 1
+}
 [[ -s "$tmpdir/payload" ]] || { echo "Empty response; not published" >&2; exit 1; }
 digest="$(shasum -a 256 "$tmpdir/payload")"
 # Never replace an existing destination, including one created during transfer.
