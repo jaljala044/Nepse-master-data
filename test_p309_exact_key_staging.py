@@ -105,6 +105,41 @@ class TestP309ExactKeyStaging(unittest.TestCase):
         self.assertTrue(st.verify(capture, _internal=True)["ok"])
         self.assertTrue((self.recon / "2020-01-01.csv").exists())
 
+    def test_apply_fails_closed_when_temp_directory_sync_fails(self):
+        with patch.object(st, "_fsync_directory",
+                          side_effect=OSError("temp directory sync failed")):
+            with self.assertRaisesRegex(st.StagingError, "temp directory sync failed"):
+                st.apply_corrections(self.out, self.rows)
+        self.assertFalse(self.out.exists())
+        self.assertEqual(list(self.out.parent.glob(".p309-exact-key-*")), [])
+
+    def test_apply_reports_parent_sync_failure_without_hiding_publication(self):
+        real_sync = st._fsync_directory
+        calls = 0
+        def fail_parent(path):
+            nonlocal calls
+            calls += 1
+            if calls == 2:
+                raise OSError("parent directory sync failed")
+            return real_sync(path)
+        with patch.object(st, "_fsync_directory", side_effect=fail_parent):
+            with self.assertRaisesRegex(
+                    st.StagingError, "publication is visible.*parent-directory durability"):
+                st.apply_corrections(self.out, self.rows)
+        self.assertTrue(self.out.is_dir())
+        self.assertTrue(st.verify(self.out)["ok"])
+
+    def test_verified_replay_fails_closed_when_parent_sync_fails(self):
+        st.apply_corrections(self.out, self.rows)
+        inode = self.out.stat().st_ino
+        with patch.object(st, "_fsync_directory",
+                          side_effect=OSError("replay parent sync failed")):
+            with self.assertRaisesRegex(
+                    st.StagingError, "verified replay exists.*durability could not be confirmed"):
+                st.apply_corrections(self.out, self.rows)
+        self.assertEqual(self.out.stat().st_ino, inode)
+        self.assertTrue(st.verify(self.out)["ok"])
+
     def test_verify_detects_output_tampering(self):
         st.apply_corrections(self.out, self.rows)
         with (self.out / "2020-01-01.csv").open("a", encoding="utf-8") as f:
@@ -405,7 +440,10 @@ class TestP309ExactKeyStaging(unittest.TestCase):
         (temp / "partial.csv").write_text("x", encoding="utf-8")
         result = st.recover(temp)
         self.assertTrue(result["ok"], result)
-        self.assertFalse(temp.exists())
+        self.assertTrue(temp.exists())
+        self.assertEqual(result["mode"], "apply_temp_retained")
+        self.assertTrue(result["physical_cleanup_pending"])
+        self.assertEqual((temp / "partial.csv").read_text(), "x")
 
     def test_recover_rejects_public_path(self):
         result = st.recover(self.out)
