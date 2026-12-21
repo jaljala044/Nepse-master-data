@@ -1,0 +1,41 @@
+{
+ "task": "P309",
+ "generated": "2026-12-01",
+ "expected_total": 3576,
+ "in_scope_2015_2026": 2667,
+ "pre_2015_scope": 909,
+ "recon_dates": 2644,
+ "missing_in_scope": 32,
+ "extra_recon": 9,
+ "missing_by_year": {
+  "2015": 1,
+  "2016": 6,
+  "2017": 14,
+  "2018": 4,
+  "2019": 3,
+  "2020": 3,
+  "2026": 1
+ },
+ "exception_2016_09_04": {
+  "calendar_rows": [
+   {
+    "date": "2016-09-04",
+    "hf_index_rows": "11",
+    "hf_any_turnover": "True",
+    "hf_nepse_close": "1819.83",
+    "hf_weekday": "Sun",
+    "session_plausibility": "NEPAL_TRADING_WEEKDAY",
+    "calendar_status": "NOT_IN_CALENDAR",
+    "extension_classification": "CALENDAR_GAP_REVIEW"
+   }
+  ],
+  "recon_file": true,
+  "disposition": "investigated separately; see p297"
+ },
+ "input_sha256": {
+  "session_calendar_extension_2026-11-29.csv": "5ad6463b8e3319f445eba7c39fd4614455f14c1805f7e4bb854a77b81f0d4e36",
+  "p301_missing_sessions_ledger.csv": "849aab13bfaa359b2577c97aed148e245db0c7e934b5552f583553b572b1aaf8",
+  "p307_skip_classification.csv": "1c66f60dd0f4556a175e975fdf9581b9ba3192af415b7f4190c828c089c3b555"
+ },
+ "admitted_records": 0
+}

@@ -1,0 +1,23 @@
+name: P126 Chukul date identity
+on:
+  push:
+    branches:
+      - fix/p126-chukul-json-date-identity
+    paths:
+      - tools/p126_missing_session_source_verification.py
+      - test_p126_missing_source_verification.py
+      - .github/workflows/p126-date-identity.yml
+permissions:
+  contents: read
+jobs:
+  p126-date-identity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile verifier
+        run: python -m py_compile tools/p126_missing_session_source_verification.py
+      - name: Run P126 source verification regression suite
+        run: python -m unittest test_p126_missing_source_verification -v

@@ -1,0 +1,17 @@
+{
+ "task": "F02_chronology_semantics",
+ "generated": "2026-12-01",
+ "question": "do chukul auto-increment ids represent exchange execution sequence?",
+ "evidence_test": "15 VERIFIED dates sample; chukul file-order first/last rate vs official srijan daily open/close, 4406 symbol comparisons",
+ "result": {
+  "forward_match": 129,
+  "reversed_match": 2774,
+  "other": 29,
+  "total": 2932,
+  "conclusion": "chukul file order is REVERSED vs exchange chronology for ~95% of symbols; id monotonicity = acquisition/insertion order, NOT execution chronology"
+ },
+ "action": "VERIFIED_CHRONOLOGY downgraded to REVERSE_FILE_ORDER for all 417 chukul pairs; open/close now HOLD for all records",
+ "agent6_determination": "max-transaction-ID candidates: since file order is reversed, MAX id corresponds to EARLIEST file row = exchange CLOSE side is min-id/first-row; max-id actually aligns with exchange OPEN (last file row). Agent 6's max-id closing-price assumption is INVERTED \u2014 do not use without correction",
+ "oc_eligible_after": "0 rows \u2014 no verified execution chronology exists in any local source",
+ "admitted_records": 0
+}

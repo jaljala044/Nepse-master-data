@@ -1,0 +1,11 @@
+{
+ "task": "F02_agent6_closing_candidates",
+ "generated": "2026-12-01",
+ "candidates": 172,
+ "field": "close",
+ "method": "floorsheet_close_maxid (max Transact.No rate)",
+ "validation": "172/172 match official srijan daily close exactly",
+ "determination": "empirical consensus strong BUT contract-ID chronology remains unproven; NEPSE official close=last-trade price definition assumed, not exchange-certified; candidates remain HOLD pending independent review",
+ "exchange_close_definition": "NEPSE daily close = last transaction price (standard); official certification absent in local evidence",
+ "admitted_records": 0
+}
