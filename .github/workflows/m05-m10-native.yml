@@ -1,0 +1,60 @@
+name: M05-M10 native DuckDB qualification
+
+on:
+  push:
+    branches:
+      - 'm05-m10/**'
+    paths:
+      - 'tests/test_m05_m10_duckdb_native.py'
+      - '.github/workflows/m05-m10-native.yml'
+  pull_request:
+    paths:
+      - "tests/test_m05_m10_duckdb_native.py"
+      - "tests/test_master_data_schema.py"
+      - ".github/workflows/m05-m10-native.yml"
+      - "docs/m05-m10-native-qualification.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-duckdb:
+    name: Native DuckDB schema and read-only qualification
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned test dependencies
+        run: python -m pip install duckdb==1.4.3 jsonschema
+      - name: Record DuckDB version
+        run: python -c "import duckdb; print('DuckDB', duckdb.__version__)"
+      - name: Run repository schema and native DuckDB tests
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -p 'test_*.py' -v 2>&1 | tee native-duckdb-tests.log
+      - name: Enforce zero failures and zero skips
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          log = Path("native-duckdb-tests.log").read_text()
+          match = re.search(r"Ran (\d+) tests? in ", log)
+          if not match:
+              raise SystemExit("FAIL: unittest summary missing")
+          if "OK" not in log.splitlines()[-1]:
+              raise SystemExit("FAIL: unittest suite did not report OK")
+          if "skipped=" in log:
+              raise SystemExit("FAIL: skipped tests are not accepted")
+          print("PASS: test count", match.group(1), "failures=0 skips=0")
+          PY
+      - name: Preserve native test log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m05-m10-native-duckdb-test-log
+          path: native-duckdb-tests.log
+          if-no-files-found: warn
