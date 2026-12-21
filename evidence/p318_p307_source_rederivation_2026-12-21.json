@@ -1,0 +1,38 @@
+{
+ "admitted_records": 0,
+ "artifact": "p318_p307_source_rederivation",
+ "corrected_field_entries": 7545,
+ "coverage": {
+  "G_CHUKUL": "fully re-derived from committed chukul_history admission-candidates snapshot (price_basis=raw)",
+  "G_FS": "fully re-derived from committed p213 recon v2",
+  "G_SRIJAN": "NOT re-derived: srijan/zeuton/ten_year sources exist only under the authorized staging root (unmounted at audit time); every corrected field depends on a G_SRIJAN vote"
+ },
+ "generated": "2026-12-21",
+ "input_hashes": {
+  "chukul_candidates_sha256": "5c477b06a190a482f3bdfbd5fe2f022fab6df698c90156bcac957c762587afd0",
+  "p213_recon_dir_files": 2646
+ },
+ "requests": 1352,
+ "scope": "issue #28 / PR #33 P307 correction requests",
+ "stats": {
+  "G_CHUKUL": {
+   "absent": 0,
+   "checked": 6323,
+   "mismatch": 0,
+   "unverifiable_fields": 0
+  },
+  "G_FS": {
+   "absent": 0,
+   "checked": 5278,
+   "mismatch": 0
+  },
+  "G_SRIJAN": {
+   "note": "no committed source snapshot; staging root required",
+   "rederived": 0,
+   "votes": 7545
+  }
+ },
+ "verdict": "PASS_PARTIAL",
+ "violation_count": 0,
+ "violations": []
+}
