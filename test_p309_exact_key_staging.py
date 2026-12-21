@@ -554,9 +554,21 @@ class TestP309ExactKeyStaging(unittest.TestCase):
             return real_fsync(fd)
 
         with patch("os.fsync", flaky):
-            manifest = st.apply_corrections(self.out, self.rows)
-        self.assertEqual(manifest["_publication_action"], "published")
-        self.assertFalse(manifest["_durability_confirmed"])
+            with self.assertRaisesRegex(
+                    st.StagingError, "publication is visible.*parent-directory durability"):
+                st.apply_corrections(self.out, self.rows)
+        # The atomic publication remains intact for inspection/retry; the
+        # command must not report success until the parent directory is synced.
+        self.assertTrue(self.out.is_dir())
+        self.assertTrue(st.verify(self.out)["ok"])
+
+    def test_verified_replay_refuses_unconfirmed_parent_durability(self):
+        st.apply_corrections(self.out, self.rows)
+        with patch("os.fsync", side_effect=OSError("replay parent sync failure")):
+            with self.assertRaisesRegex(
+                    st.StagingError, "verified replay exists.*durability could not be confirmed"):
+                st.apply_corrections(self.out, self.rows)
+        self.assertTrue(self.out.is_dir())
         self.assertTrue(st.verify(self.out)["ok"])
 
     def test_unsupported_platform_refuses_nonexclusive_rename(self):
