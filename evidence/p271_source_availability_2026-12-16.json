@@ -1,0 +1,160 @@
+{
+  "artifact": "P271 independent floorsheet source search",
+  "generated_on": "2026-12-16",
+  "scope": [
+    "2015-06-01",
+    "2016-02-21",
+    "2016-04-05",
+    "2016-08-08",
+    "2016-08-09",
+    "2016-08-10",
+    "2016-11-30"
+  ],
+  "disposition": "NOT_FOUND_WITHIN_SEARCH_SCOPE",
+  "summary": {
+    "target_dates": 7,
+    "verified_open_dates": 7,
+    "local_candidate_files": 21,
+    "header_only_floorsheet_placeholders": 7,
+    "ohlcv_or_index_only_candidates": 14,
+    "qualifying_transaction_rows": 0,
+    "admitted_records": 0,
+    "production_activation": false
+  },
+  "local_evidence": {
+    "p269_candidate_ledger": {
+      "path": "evidence/p269_candidate_ledger_2026-12-01.csv",
+      "git_blob_sha1": "3ea9480717e9e34ff1d2b0075a1b587eaeed68fb",
+      "rows_per_target_date": 3,
+      "search": "Historical candidate ledger only; not a ZIP central-directory search result."
+    },
+    "p321_date_availability": {
+      "path": "evidence/p321_date_availability_2026-12-01.csv",
+      "git_blob_sha1": "ba257bb7e7ca292a82d8159a90cb3386448e28f3",
+      "status": "MISSING_FLOORSHEET_ALL_SOURCES",
+      "row_count": 0
+    },
+    "note": "The 61-byte header-only placeholder is not evidence of a no-trade day. All seven dates are verified_open; no transaction rows were found.",
+    "p269_search_report": {
+      "commit": "cdca662f3c713cb6fe9672d7d71b00b63b29edc3",
+      "path": "evidence/p269_raw_archive_verification_2026-12-01.json",
+      "git_blob_sha1": "f519854bec14c885f8b2f2f3d48666b0d5c05e03",
+      "declared_zip_paths": 17,
+      "zip_member_search_result": "NOT_RECORDED_NOT_CLAIMED",
+      "archive_inventory_entries": 2678,
+      "archive_inventory_source": "manifests/source_manifest.json",
+      "external_drive_rescan": "NOT_PERFORMED"
+    }
+  },
+  "public_sources": [
+    {
+      "id": "S1",
+      "url": "https://huggingface.co/datasets/AnkitSanjyal/nepse-market-data",
+      "kind": "floorsheet+EOD",
+      "coverage": "floorsheet from 2026-08-19; EOD from 1995-07-20",
+      "result": "Not eligible for 2015–2016; floorsheet coverage starts 2026-08-19."
+    },
+    {
+      "id": "S2",
+      "url": "https://huggingface.co/datasets/urekmazino69/Nepse-floorsheet-and-indices",
+      "kind": "trade-level floorsheet",
+      "coverage": "2024-01-02 through 2026-08-26",
+      "result": "Not eligible for 2015–2016."
+    },
+    {
+      "id": "S3",
+      "url": "https://github.com/zeutonx/NEPSE-Data",
+      "kind": "ShareSansar scraper + EOD",
+      "coverage": "historical EOD; floorsheet fetch limited to latest session",
+      "result": "README states ShareSansar only serves latest-day floorsheet and past days cannot be fetched."
+    },
+    {
+      "id": "S4",
+      "url": "https://huggingface.co/datasets/BishalJoshi/NEPSE",
+      "kind": "daily OHLCV/index",
+      "coverage": "1997-07-20 through 2025-10-19",
+      "result": "Daily OHLCV only; not contract-level floorsheet evidence."
+    },
+    {
+      "id": "S5",
+      "url": "https://github.com/srijankarki07/nepse-data",
+      "kind": "daily EOD price archive",
+      "coverage": "2011 onward",
+      "result": "End-of-day prices only; not contract-level floorsheet evidence."
+    },
+    {
+      "id": "S6",
+      "url": "https://nepsesignal.com/nepse/floorsheet/",
+      "kind": "floorsheet web history",
+      "coverage": "from 2018",
+      "result": "Coverage starts after all seven target dates."
+    }
+  ],
+  "per_date": [
+    {
+      "trade_date": "2015-06-01",
+      "calendar_status": "verified_open",
+      "candidate_files": 3,
+      "transaction_rows": 0,
+      "disposition": "NOT_FOUND_WITHIN_SEARCH_SCOPE",
+      "admitted_records": 0
+    },
+    {
+      "trade_date": "2016-02-21",
+      "calendar_status": "verified_open",
+      "candidate_files": 3,
+      "transaction_rows": 0,
+      "disposition": "NOT_FOUND_WITHIN_SEARCH_SCOPE",
+      "admitted_records": 0
+    },
+    {
+      "trade_date": "2016-04-05",
+      "calendar_status": "verified_open",
+      "candidate_files": 3,
+      "transaction_rows": 0,
+      "disposition": "NOT_FOUND_WITHIN_SEARCH_SCOPE",
+      "admitted_records": 0
+    },
+    {
+      "trade_date": "2016-08-08",
+      "calendar_status": "verified_open",
+      "candidate_files": 3,
+      "transaction_rows": 0,
+      "disposition": "NOT_FOUND_WITHIN_SEARCH_SCOPE",
+      "admitted_records": 0
+    },
+    {
+      "trade_date": "2016-08-09",
+      "calendar_status": "verified_open",
+      "candidate_files": 3,
+      "transaction_rows": 0,
+      "disposition": "NOT_FOUND_WITHIN_SEARCH_SCOPE",
+      "admitted_records": 0
+    },
+    {
+      "trade_date": "2016-08-10",
+      "calendar_status": "verified_open",
+      "candidate_files": 3,
+      "transaction_rows": 0,
+      "disposition": "NOT_FOUND_WITHIN_SEARCH_SCOPE",
+      "admitted_records": 0
+    },
+    {
+      "trade_date": "2016-11-30",
+      "calendar_status": "verified_open",
+      "candidate_files": 3,
+      "transaction_rows": 0,
+      "disposition": "NOT_FOUND_WITHIN_SEARCH_SCOPE",
+      "admitted_records": 0
+    }
+  ],
+  "constraints": [
+    "No OHLCV/index aggregate is promoted to floorsheet evidence.",
+    "No inference of no-trade from a missing or header-only file.",
+    "No synthetic/interpolated transactions, no ticker aliasing, no canonical admission.",
+    "Search scope is limited to the pinned P269 candidate ledger, P321 per-date availability ledger and public datasets/pages inspected on 2026-12-16.",
+    "P269 records 17 declared ZIP paths but no per-ZIP central-directory results; P271 does not claim ZIP member contents were searched.",
+    "The 2,678-entry source-manifest archive inventory is inventory metadata only, not date-level evidence.",
+    "Private workstation caches and external-drive archive contents were not mounted or rescanned and remain outside the claim."
+  ]
+}
