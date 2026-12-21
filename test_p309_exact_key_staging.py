@@ -455,6 +455,36 @@ class TestP309ExactKeyStaging(unittest.TestCase):
         self.assertTrue(self.out.is_dir())
         self.assertEqual(list(self.out.iterdir()), [])
 
+    def test_cli_separates_new_publication_from_verified_replay_counts(self):
+        import json
+        from contextlib import redirect_stdout
+        from io import StringIO
+
+        manifest = {
+            "files": [{"output": "one.csv"}, {"output": "two.csv"}],
+            "held": 0,
+            "admitted_records": 0,
+        }
+        for action, written, reused in (
+            ("published", 2, 0),
+            ("reused", 0, 2),
+        ):
+            with self.subTest(action=action):
+                output = StringIO()
+                with (
+                    patch.object(st, "load_dispositions", return_value=self.rows),
+                    patch.object(st, "apply_corrections",
+                                 return_value={**manifest, "_publication_action": action,
+                                               "_durability_confirmed": True}),
+                    patch.object(st.sys, "argv", ["tool", "--out", str(self.out)]),
+                    redirect_stdout(output),
+                ):
+                    self.assertEqual(st.main(), 0)
+                result = json.loads(output.getvalue())
+                self.assertEqual(result["publication_action"], action)
+                self.assertEqual(result["files_written"], written)
+                self.assertEqual(result["files_reused"], reused)
+
     def test_cli_rejects_conflicting_operation_flags(self):
         with patch.object(st.sys, "argv", ["tool", "--verify", "--rollback"]):
             with self.assertRaises(SystemExit):
