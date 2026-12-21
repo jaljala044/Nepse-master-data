@@ -369,7 +369,7 @@ class VersionedManifestTests(unittest.TestCase):
             (out_dir / p.MANIFEST_NAME).write_text(
                 json.dumps(completion, sort_keys=True), encoding="utf-8")
             problems = p._validate_versioned_output(out_dir, [row])
-            self.assertTrue(any("required versioned output schema" in x
+            self.assertTrue(any("CSV header does not match the complete versioned output column set" in x
                                 for x in problems))
 
     def test_later_json_row_cannot_add_unrecognized_fields(self):
