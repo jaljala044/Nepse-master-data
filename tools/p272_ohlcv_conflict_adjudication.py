@@ -589,7 +589,7 @@ def _validate_versioned_output(out_dir: Path, csv_rows: list, csv_fieldnames: li
     if (not isinstance(csv_fieldnames, list)
             or len(csv_fieldnames) != len(set(csv_fieldnames))
             or tuple(csv_fieldnames) != VERSIONED_OUTPUT_COLUMNS):
-        problems.append("CSV header does not match the complete versioned output column set; required versioned output schema is fixed")
+        problems.append("CSV header does not match the complete versioned output column set")
     for index, json_row in enumerate(json_rows):
         if not isinstance(json_row, dict):
             problems.append(f"versioned JSON row {index} is not an object")
