@@ -256,6 +256,49 @@ class TestVerifyField(unittest.TestCase):
         self.assertFalse(checks["control_source_row_present"])
         self.assertTrue(st.startswith("BLOCKED"))
 
+class TestPayloadValidation(unittest.TestCase):
+    def setUp(self):
+        self.request = {"gap_id": "G", "symbol": "X", "trade_date": "2015-11-03",
+                        "security_id": "1", "blocked_fields": "volume"}
+        self.payload = {k: self.request[k] for k in
+                        ("gap_id", "symbol", "trade_date", "security_id")}
+        self.payload["fields"] = {
+            "volume": {"proposed_value": None, "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+                       "basis": "BLOCKED_EVIDENCE_ONLY"}}
+        self.rows = [{"gap_id": "G", "field": "volume",
+                      "status": "BLOCKED_INSUFFICIENT_EVIDENCE"}]
+
+    def test_complete_blocked_payload(self):
+        self.assertEqual(m.validate_request_payload(self.request, self.payload, self.rows), [])
+
+    def test_fallback_value_leakage_even_with_recomputed_hash(self):
+        self.payload["fields"]["volume"]["proposed_value"] = "378"
+        self.request["proposed_record_sha256"] = m.sha256_obj(self.payload)
+        errors = m.validate_request_payload(self.request, self.payload, self.rows)
+        self.assertIn("blocked value leakage G:volume", errors)
+
+    def test_omitted_blocked_field_rejected(self):
+        self.request["blocked_fields"] = ""
+        errors = m.validate_request_payload(self.request, self.payload, self.rows)
+        self.assertIn("blocked membership mismatch G", errors)
+
+    def test_extra_fallback_field_rejected(self):
+        self.payload["fields"]["open"] = {
+            "proposed_value": None, "status": "BLOCKED_INSUFFICIENT_EVIDENCE",
+            "basis": "BLOCKED_EVIDENCE_ONLY"}
+        errors = m.validate_request_payload(self.request, self.payload, self.rows)
+        self.assertIn("payload field set mismatch G", errors)
+
+    def test_missing_payload_field_rejected(self):
+        del self.payload["fields"]["volume"]
+        errors = m.validate_request_payload(self.request, self.payload, self.rows)
+        self.assertIn("payload field set mismatch G", errors)
+
+    def test_wrong_identity_rejected(self):
+        self.payload["symbol"] = "OTHER"
+        errors = m.validate_request_payload(self.request, self.payload, self.rows)
+        self.assertIn("payload identity mismatch G:symbol", errors)
+
 class TestArtifacts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
