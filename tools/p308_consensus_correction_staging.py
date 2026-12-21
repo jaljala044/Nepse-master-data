@@ -215,264 +215,34 @@ def verify_field(row306, audit_row, ctrl_row, ident_row):
     return status, checks
 
 
+# The original executable implementation remains in the immutable P308
+# baseline f4c441c6779df82a368c222ac36fe6ccda211d22. Its archived outputs
+# are historical evidence, not a current admission-validation path.
+RETIRED_MESSAGE = (
+    "P308 staging/validation is retired; historical evidence is read-only. "
+    "Use tools/p309_consensus_correction_staging.py run --output-dir NEW_DIR "
+    "or validate --output-dir VERSIONED_DIR. No admissions are authorized."
+)
+
+
 def run():
-    p306 = load_csv(P306_CSV)
-    p307_audit = {r["gap_id"]: r for r in load_csv(P307_AUDIT)}
-    p307_ledger = {r["gap_id"]: r for r in load_csv(P307_LEDGER)}
-    p272 = {r["gap_id"]: r for r in load_csv(P272_CSV)}
-    p301 = {r["gap_id"]: r for r in load_csv(P301_CSV)}
-    gaps14 = sorted(g for g, a in p307_audit.items()
-                    if a["audit_passed"] == "True")
-    if len(gaps14) != 14:
-        raise SystemExit(f"expected 14 audit-pass gaps, got {len(gaps14)}")
-
-    # P306 rows for exactly these gaps, joined by gap_id+field
-    staged = [r for r in p306 if r["gap_id"] in set(gaps14)]
-    key_counts = Counter((r["gap_id"], r["field"]) for r in staged)
-    dup_keys = [k for k, v in key_counts.items() if v > 1]
-    if dup_keys:
-        raise SystemExit(f"duplicate P306 gap+field keys: {dup_keys}")
-
-    ctrl = control_rows_for(
-        {(r["symbol"], r["trade_date"]) for r in staged})
-    idents = identity_map()
-    ca = load_json(P248_CA)
-    ca_not_ready = "NOT_READY" in json.dumps(ca)
-
-    field_rows = []
-    req_rows = []
-    for g in gaps14:
-        grows = [r for r in staged if r["gap_id"] == g]
-        gid_example = grows[0]
-        sym, date = gid_example["symbol"], gid_example["trade_date"]
-        c_row = ctrl.get((sym, date))
-        ident = idents.get(sym)
-        rr = recon_row_for(sym, date)
-        p272r = p272.get(g, {})
-        p301r = p301.get(g, {})
-        audit = p307_audit.get(g, {})
-        p307l = p307_ledger.get(g, {})
-
-        # proposed record: consensus for staged fields; control (highest
-        # tier) for non-conflicted fields; recon preserved as original
-        proposed_fields = {}
-        blocked_fields_g = []
-        for fr in grows:
-            status, checks = verify_field(fr, audit, c_row, ident)
-            field = norm_field(fr["field"])
-            if status.startswith("BLOCKED"):
-                blocked_fields_g.append(field)
-            price_field = field in PRICE_FIELDS
-            # CA ambiguity: raw-basis price proposals carry review flag;
-            # they remain blocked from canonical use while P248 NOT_READY
-            ca_flag = ("RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
-                       if price_field else "NOT_APPLICABLE")
-            dv = parse_detail(fr["detail"])
-            agreeing = "|".join(
-                f"{a}+{b}" for a, b in (
-                    ("recon", "control"), ("recon", "srijan"),
-                    ("control", "srijan"))
-                if dv.get(a) is not None and dv.get(a) == dv.get(b))
-            proposed_fields[field] = {
-                "proposed_value": fr["proposed_consensus_value"],
-                "basis": "SECONDARY_CONSENSUS_REVIEW",
-                "ca_flag": ca_flag}
-            field_rows.append({
-                "gap_id": g, "trade_date": date, "symbol": sym,
-                "security_id": p272r.get("security_id", ""),
-                "field": field,
-                "original_recon_value": fr["original_recon_value"],
-                "proposed_consensus_value":
-                    fr["proposed_consensus_value"],
-                "verdict": fr["verdict"],
-                "agreeing_sources": agreeing,
-                "dissent_detail": fr["detail"],
-                "field_semantics": fr["field_semantics"],
-                "chronology_status": fr["chronology_status"],
-                "adjustment_basis": fr["adjustment_basis"],
-                "ca_flag": ca_flag,
-                "status": status,
-                "failed_checks": "|".join(
-                    k for k, v in checks.items() if not v),
-                "p272_disposition": p272r.get("disposition", ""),
-                "p301_disposition": p301r.get("p269_disposition", ""),
-                "p307_disposition": p307l.get(
-                    "reconciled_disposition", ""),
-                "admitted_records": 0})
-
-        # non-conflicted fields from control row (single-source research)
-        all_fields = ["open", "high", "low", "close", "volume",
-                      "turnover"]
-        for f in all_fields:
-            if f in proposed_fields:
-                continue
-            proposed_fields[f] = {
-                "proposed_value": (c_row or {}).get(f, ""),
-                "basis": "CONTROL_SINGLE_SOURCE_RESEARCH",
-                "ca_flag": ("RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED"
-                            if f in PRICE_FIELDS else "NOT_APPLICABLE")}
-
-        proposed_record = {
-            "gap_id": g, "symbol": sym, "trade_date": date,
-            "security_id": p272r.get("security_id", ""),
-            "fields": proposed_fields,
-            "chronology_status": "ORDER_INDEPENDENT_FIELDS_ONLY",
-            "ca_readiness": "NOT_READY" if ca_not_ready else "READY",
-            "record_status": "RESEARCH_TIER_NOT_CANONICAL"}
-        req_hash = sha256_obj(proposed_record)
-        req_rows.append({
-            "request_id": f"P308-AR-{g.split('-', 2)[-1]}",
-            "gap_id": g, "trade_date": date, "symbol": sym,
-            "security_id": p272r.get("security_id", ""),
-            "staged_field_count": len(grows),
-            "blocked_fields": "|".join(blocked_fields_g),
-            "proposed_record_sha256": req_hash,
-            "p306_package_sha256": sha256_file(P306_CSV),
-            "p307_audit_sha256": sha256_file(P307_AUDIT),
-            "p272_ledger_sha256": sha256_file(P272_CSV),
-            "p301_ledger_sha256": sha256_file(P301_CSV),
-            "p286_audit_sha256": sha256_file(P286_AUDIT),
-            "p248_ca_sha256": sha256_file(P248_CA),
-            "control_provenance_ref": (c_row or {}).get(
-                "provenance_ref", ""),
-            "control_tier": (c_row or {}).get("tier", ""),
-            "control_price_basis": (c_row or {}).get(
-                "price_basis", ""),
-            "identity_master_present": ident is not None,
-            "chronology_basis": p301r.get("chronology_basis", ""),
-            "ca_basis": p301r.get("ca_basis", ""),
-            "required_signoffs":
-                "independent_reviewer+release_gate_owner",
-            "rejection_conditions":
-                "reject if official control contradicts; reject if CA "
-                "basis established; reject if identity mismatch "
-                "confirmed; reject if lineage independence disproven; "
-                "not canonical admission",
-            "status": "PENDING_INDEPENDENT_REVIEW",
-            "approved_by": "",
-            "admitted_records": 0})
-
-    inputs = {p.name: sha256_file(p) for p in (
-        P266_CSV, P272_CSV, P301_CSV, P306_CSV, P306_JSON, P307_AUDIT,
-        P307_LEDGER, P248_CA, P286_AUDIT, P217_CSV)}
-    status_counts = Counter(r["status"] for r in field_rows)
-    summary = {
-        "artifact": "p308_consensus_correction_staging",
-        "generated_at": utcnow(),
-        "command": " ".join(sys.argv),
-        "python_version": sys.version.split()[0],
-        "pinned_commits": PINNED,
-        "inputs_sha256": inputs,
-        "coverage": {
-            "p307_audit_pass_gaps": len(gaps14),
-            "p306_rows_for_gaps": len(staged),
-            "staged_field_corrections": len(field_rows),
-            "admission_requests": len(req_rows),
-            "p306_rows_out_of_scope_field_level":
-                sum(1 for r in p306 if r["gap_id"] not in set(gaps14)),
-        },
-        "counts": {
-            "proposed": status_counts.get("PROPOSED_PENDING_REVIEW", 0),
-            "blocked": sum(v for k, v in status_counts.items()
-                           if k.startswith("BLOCKED")),
-            "approved": 0, "admitted": 0,
-            "by_status": dict(status_counts),
-            "requests_pending": len(req_rows),
-            "requests_approved": 0, "requests_admitted": 0,
-        },
-        "ca_readiness": "NOT_READY" if ca_not_ready else "CHECK",
-        "constraints": [
-            "chronology-dependent open/close remain HOLD (not staged)",
-            "close_semantics_difference rows untouched",
-            "CA ambiguity flagged RAW_BASIS_CA_NOT_READY_REVIEW_REQUIRED",
-            "no self-approval; independent reviewer sign-off required",
-            "original values and evidence hashes preserved",
-        ],
-        "admitted_records": 0,
-        "production_activation": False,
-    }
-
-    ffields = ["gap_id", "trade_date", "symbol", "security_id", "field",
-               "original_recon_value", "proposed_consensus_value",
-               "verdict", "agreeing_sources", "dissent_detail",
-               "field_semantics", "chronology_status",
-               "adjustment_basis", "ca_flag", "status",
-               "failed_checks", "p272_disposition",
-               "p301_disposition", "p307_disposition",
-               "admitted_records"]
-    with OUT_FIELD_CSV.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=ffields)
-        w.writeheader()
-        w.writerows(field_rows)
-    OUT_FIELD_JSON.write_text(json.dumps(
-        {"summary": summary, "rows": field_rows}, indent=1))
-
-    rfields = list(req_rows[0].keys())
-    with OUT_REQ_CSV.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=rfields)
-        w.writeheader()
-        w.writerows(req_rows)
-    OUT_REQ_JSON.write_text(json.dumps(
-        {"summary": {k: summary[k] for k in (
-            "artifact", "generated_at", "pinned_commits",
-            "inputs_sha256", "coverage", "counts", "constraints",
-            "admitted_records", "production_activation")},
-         "requests": req_rows}, indent=1))
-    return summary
+    """Refuse the legacy write-capable entrypoint."""
+    raise RuntimeError(RETIRED_MESSAGE)
 
 
 def validate():
-    problems = []
-    frows = list(csv.DictReader(OUT_FIELD_CSV.open(newline="")))
-    rrows = list(csv.DictReader(OUT_REQ_CSV.open(newline="")))
-    if len(frows) != 16:
-        problems.append(f"field corrections {len(frows)} != 16")
-    if len(rrows) != 14:
-        problems.append(f"admission requests {len(rrows)} != 14")
-    keys = [(r["gap_id"], r["field"]) for r in frows]
-    if len(set(keys)) != len(keys):
-        problems.append("duplicate gap+field staging rows")
-    for r in frows + rrows:
-        if r["admitted_records"] != "0":
-            problems.append(f"admitted_records!=0 {r.get('gap_id')}")
-    for r in rrows:
-        if r["status"] != "PENDING_INDEPENDENT_REVIEW":
-            problems.append(f"request not pending {r['gap_id']}")
-        if r["approved_by"]:
-            problems.append(f"self-approved {r['gap_id']}")
-    # staged fields must be exactly the P306 rows for the 14 gaps
-    p306 = load_csv(P306_CSV)
-    audit = {r["gap_id"] for r in load_csv(P307_AUDIT)
-             if r["audit_passed"] == "True"}
-    expected = {(r["gap_id"], r["field"]) for r in p306
-                if r["gap_id"] in audit}
-    if set(keys) != expected:
-        problems.append("staged key set != P306 keys for 14 gaps")
-    # every staged field must be order-independent
-    for r in frows:
-        if norm_field(r["field"]) in ORDER_DEPENDENT:
-            problems.append(f"order-dependent staged {r['gap_id']}")
-    if problems:
-        for p in problems:
-            print("FAIL:", p)
-        return 1
-    print(f"OK: {len(frows)} field corrections, {len(rrows)} requests, "
-          f"all PENDING_INDEPENDENT_REVIEW, admitted_records=0")
-    return 0
+    """Do not certify historical P308 requests against an obsolete contract."""
+    print("FAIL:", RETIRED_MESSAGE)
+    return 1
 
 
 def main():
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description="Retired P308 historical entrypoint")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("run")
     sub.add_parser("validate")
-    args = ap.parse_args()
-    if args.cmd == "run":
-        s = run()
-        print(json.dumps(s["counts"], indent=1))
-        print(json.dumps(s["coverage"], indent=1))
-    else:
-        sys.exit(validate())
+    ap.parse_args()
+    ap.error(RETIRED_MESSAGE)
 
 
 if __name__ == "__main__":
