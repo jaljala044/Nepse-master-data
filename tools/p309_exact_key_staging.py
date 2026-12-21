@@ -552,7 +552,12 @@ def apply_corrections(out_dir: Path, rows):
             stream.write(json.dumps(manifest, sort_keys=True, indent=1) + "\n")
             stream.flush()
             os.fsync(stream.fileno())
-        _fsync_directory(temp_dir)
+        try:
+            _fsync_directory(temp_dir)
+        except OSError as sync_exc:
+            raise StagingError(
+                f"private staging directory durability could not be confirmed: "
+                f"{sync_exc}") from sync_exc
         try:
             _rename_noreplace(temp_dir, target)
         except OSError:
