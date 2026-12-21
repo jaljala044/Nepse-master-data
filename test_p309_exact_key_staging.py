@@ -392,6 +392,29 @@ class TestP309ExactKeyStaging(unittest.TestCase):
         self.assertIn("invalid residue owner pid", result["reason"])
         self.assertTrue(temp.is_dir())
 
+    def test_authorization_pending_name_uses_short_prefix(self):
+        authorized = self.root / "data" / "staging" / ("x" * 200 + ".authorized")
+        real_link = os.link
+        seen = {}
+        def capture_link(src, dst):
+            seen["pending"] = Path(src).name
+            real_link(src, dst)
+        with patch.object(st.os, "link", side_effect=capture_link):
+            st._write_recovery_authorization(authorized, {"ok": True})
+        self.assertTrue(seen["pending"].startswith(".p309-auth-"))
+        self.assertLessEqual(len(seen["pending"].encode()), 255)
+        self.assertTrue(authorized.exists())
+
+    def test_recover_rejects_pid_overflow(self):
+        capture = self._dead_capture(
+            ".run.rollback-999999999999999999999-0123456789abcdef")
+        capture.mkdir()
+        with patch.object(st.os, "kill", side_effect=OverflowError("pid overflow")):
+            result = st.recover(capture)
+        self.assertFalse(result["ok"])
+        self.assertIn("invalid residue owner pid", result["reason"])
+        self.assertTrue(capture.is_dir())
+
     def test_recover_refuses_live_owner_pid(self):
         import os
         staging = self.root / "data" / "staging"
