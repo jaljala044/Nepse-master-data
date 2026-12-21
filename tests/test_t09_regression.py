@@ -13,6 +13,8 @@ class ContradictorySemantics(unittest.TestCase):
     def test_kaggle_transact_no_distinct_scheme(self):
         # kaggle uses Transact.No not chukul id — different provider semantics
         tx,cls=P306.classify_kaggle("2015-02-18")
+        if cls=="missing":
+            self.skipTest("kaggle source for 2015-02-18 not staged locally")
         self.assertEqual(cls,"FILE_ORDER_ONLY")
     def test_hf_never_verified(self):
         tx,cls=P306.classify_hf("2024-08-05")

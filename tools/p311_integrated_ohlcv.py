@@ -184,7 +184,9 @@ def main():
         ckpt.write_text(json.dumps({"completed":sorted(done),
             "cls_sha256":CLS_SHA,"input_hashes":input_hashes,
             "stats":dict(stats)}))
-    summ={"task":"P311_P312","dates":len(dates),"stats":dict(stats),"admitted_records":0}
+    import datetime
+    summ={"task":"P311_P312","generated":datetime.date.today().isoformat(),
+          "dates":len(dates),"stats":dict(stats),"admitted_records":0}
     (EV/"p311_integrated_ohlcv_summary.json").write_text(json.dumps(summ,indent=1))
     print(json.dumps(summ,indent=1))
 
