@@ -1,0 +1,91 @@
+{
+ "admitted_records": 0,
+ "artifact": "p126_merolagani_datewise_probe",
+ "entries": [
+  {
+   "endpoint": "https://www.eng.merolagani.com/Floorsheet.aspx",
+   "http_status": 200,
+   "method": "POST (ASP.NET WebForms: __VIEWSTATE/__EVENTVALIDATION + ctl00$ContentPlaceHolder1$txtFloorsheetDateFilter + lbtnSearchFloorsheet)",
+   "no_data_message": true,
+   "query_date_mmddyyyy": "09/12/2019",
+   "response_bytes": 52478,
+   "response_file": "responses/2019-09-12.html",
+   "response_sha256": "13884d7823aa88d0f88334461246fce4e20ca54aca1543a5eaf165a137cfe58a",
+   "result_rows_with_td": 0,
+   "retrieved_at_utc": "2026-12-21 (single-probe run; precedes batch entries at 11:38Z)",
+   "tag": "2019-09-12",
+   "timestamp_note": "approximate \u2014 standalone probe executed earlier same session; exact second not recorded"
+  },
+  {
+   "endpoint": "https://www.eng.merolagani.com/Floorsheet.aspx",
+   "http_status": 200,
+   "method": "POST (ASP.NET WebForms: __VIEWSTATE/__EVENTVALIDATION + ctl00$ContentPlaceHolder1$txtFloorsheetDateFilter + lbtnSearchFloorsheet)",
+   "no_data_message": true,
+   "query_date_mmddyyyy": "07/26/2020",
+   "response_bytes": 52478,
+   "response_file": "responses/2020-07-26.html",
+   "response_sha256": "9f085a326f8f63283a546703215cc50fff3661ab4abc9387ed20e8de25824bbf",
+   "result_rows_with_td": 0,
+   "retrieved_at_utc": "2026-12-21T11:38:25Z",
+   "tag": "2020-07-26"
+  },
+  {
+   "endpoint": "https://www.eng.merolagani.com/Floorsheet.aspx",
+   "http_status": 200,
+   "method": "POST (ASP.NET WebForms: __VIEWSTATE/__EVENTVALIDATION + ctl00$ContentPlaceHolder1$txtFloorsheetDateFilter + lbtnSearchFloorsheet)",
+   "no_data_message": true,
+   "query_date_mmddyyyy": "08/26/2020",
+   "response_bytes": 52478,
+   "response_file": "responses/2020-08-26.html",
+   "response_sha256": "b59c9e4bf2f8fb7b98233f839bca61c277002536cb4614f91563848a789f1160",
+   "result_rows_with_td": 0,
+   "retrieved_at_utc": "2026-12-21T11:38:40Z",
+   "tag": "2020-08-26"
+  },
+  {
+   "endpoint": "https://www.eng.merolagani.com/Floorsheet.aspx",
+   "http_status": 200,
+   "method": "POST (ASP.NET WebForms: __VIEWSTATE/__EVENTVALIDATION + ctl00$ContentPlaceHolder1$txtFloorsheetDateFilter + lbtnSearchFloorsheet)",
+   "no_data_message": true,
+   "query_date_mmddyyyy": "08/30/2020",
+   "response_bytes": 52478,
+   "response_file": "responses/2020-08-30.html",
+   "response_sha256": "fed44e195186aadaf7630b952adde4864e930b924d8bcbea382335fd6bbfd8ea",
+   "result_rows_with_td": 0,
+   "retrieved_at_utc": "2026-12-21T11:38:55Z",
+   "tag": "2020-08-30"
+  },
+  {
+   "endpoint": "https://www.eng.merolagani.com/Floorsheet.aspx",
+   "http_status": 200,
+   "method": "POST (ASP.NET WebForms: __VIEWSTATE/__EVENTVALIDATION + ctl00$ContentPlaceHolder1$txtFloorsheetDateFilter + lbtnSearchFloorsheet)",
+   "no_data_message": false,
+   "query_date_mmddyyyy": "12/17/2026",
+   "response_bytes": 645650,
+   "response_file": "responses/control-2026-12-17.html",
+   "response_sha256": "7e7d424ee5074cdf4b04e6019406a698f71d4972797d5e6c40e57557ac153128",
+   "result_rows_with_td": 4000,
+   "retrieved_at_utc": "2026-12-21T11:39:00Z",
+   "tag": "control-2026-12-17"
+  },
+  {
+   "endpoint": "https://www.eng.merolagani.com/Floorsheet.aspx",
+   "http_status": 200,
+   "method": "POST (ASP.NET WebForms: __VIEWSTATE/__EVENTVALIDATION + ctl00$ContentPlaceHolder1$txtFloorsheetDateFilter + lbtnSearchFloorsheet)",
+   "no_data_message": false,
+   "query_date_mmddyyyy": "12/18/2026",
+   "response_bytes": 646172,
+   "response_file": "responses/control-2026-12-18.html",
+   "response_sha256": "e6789973ec044a8628e8fedc66ea77d72462235eb9054f129afa5880216df8fd",
+   "result_rows_with_td": 4000,
+   "retrieved_at_utc": "2026-12-21T11:39:05Z",
+   "tag": "control-2026-12-18"
+  }
+ ],
+ "generated": "2026-12-21",
+ "interpretation": "Merolagani datewise coverage does not extend to the four target dates. Combined with prior exhausted routes (Sheezh archive: none; Tek Raj PostgreSQL market_trade COPY: zero matches; Merolagani datewise queries: no results), all known retrieval routes for these tapes are exhausted. Tapes remain CONFIRMED_UNAVAILABLE pending discovery of a new source.",
+ "method": "live POST to public Merolagani datewise floorsheet endpoint; fresh GET for VIEWSTATE/EVENTVALIDATION per query; cookies maintained per session",
+ "production_hold": true,
+ "scope": "issue #126 / PR #146 \u2014 four outstanding missing-session tapes: 2019-09-12, 2020-07-26, 2020-08-26, 2020-08-30",
+ "verdict": "ALL_FOUR_TARGET_DATES_NO_DATA \u2014 Merolagani affirmatively returns 'Could not find floorsheet matching the search criteria' for every target date. Positive controls (2026-12-17, 2026-12-18) returned full floorsheet tables (500 transaction rows each), proving the request pipeline retrieves data when it exists."
+}
