@@ -44,7 +44,7 @@ printf '%s' "${HTTP_STATUS:-200}"
     def configure_darwin_volume_guard(self, actual_uuid):
         source = self.test_source.replace(
             "os.path.ismount(volume)", "volume.is_dir()"
-        ).replace('if sys.platform == "darwin":', "if True:")
+        ).replace('if sys.platform == "darwin":', "if True:", 1)
         self.script.write_text(source)
         diskutil = self.bin / "diskutil"
         diskutil.write_text(
