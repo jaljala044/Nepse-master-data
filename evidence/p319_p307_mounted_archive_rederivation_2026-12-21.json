@@ -1,0 +1,83 @@
+{
+ "admitted_records": 0,
+ "archive_root": "/Volumes/Untitled 2/NEPSE/Nepse-master-data (READ-ONLY; no writes to archive)",
+ "artifact": "p319_p307_mounted_archive_rederivation",
+ "command": "python3 tools/p307_verified_value_recovery.py --archive-root '/Volumes/Untitled 2/NEPSE/Nepse-master-data' --output-dir /tmp/p307-rerun",
+ "comparison_vs_committed_package": {
+  "note": "all corrected_fields, unresolved_fields, evidence votes (supporting/dissenting/all_votes) byte-identical to committed evidence/p307_admission_requests_batch_00..14; only source_manifest_sha256/source_file_count differ (new run records 729 file-level hashes vs 3 in the original summary)",
+  "requests_compared": 1352,
+  "substantive_diffs": 0
+ },
+ "generated": "2026-12-21",
+ "lineage_check_reproduced": {
+  "chukul": {
+   "compared": 721,
+   "identical_records": 582,
+   "uncomparable_records": 0
+  },
+  "ibliss_folded_into_srijan": true,
+  "srijan": {
+   "compared": 720,
+   "identical_records": 720,
+   "uncomparable_records": 0
+  },
+  "zeuton": {
+   "compared": 721,
+   "identical_records": 721,
+   "uncomparable_records": 0
+  }
+ },
+ "missing_source_paths": [
+  "staging:srijan_nepse_data/daily/2016/2016-09-04.csv",
+  "staging:ten_year_ohlcv/ten_year_2015.csv"
+ ],
+ "owner_count_reproduction": {
+  "ibliss_symbol_files": 585,
+  "srijan_daily_csvs": 2720,
+  "ten_year_years": "2016-2026 (no 2015 file exists)",
+  "zeuton_nepse_prices_rows": 493099
+ },
+ "production_hold": true,
+ "rerun_outputs_sha256": {
+  "p307_admission_requests_batch_00_2026-12-01.json": "104445562a03c84d41fcde331fbe5dfac62a10ce811dcb62294d26ee090bf57a",
+  "p307_admission_requests_batch_01_2026-12-01.json": "01533bfc73e5b0720c0b0469665b51b9aaf2ac71e7f2d743d5758e4e7f4a1738",
+  "p307_admission_requests_batch_02_2026-12-01.json": "99d187041993fb955f92a4813dd06be51c0d4fce697449979e3560b64bf99cbf",
+  "p307_admission_requests_batch_03_2026-12-01.json": "f278609436124ead311cf3395357cde80eae9ab2eb9feb49f217bd536954c44c",
+  "p307_admission_requests_batch_04_2026-12-01.json": "ecf1b34308918642c030567b2e299d37d00eb22a312a0ab454309ab72dce9685",
+  "p307_admission_requests_batch_05_2026-12-01.json": "652200cfbdb0d8b655ea55bf26df6e90a753d58e20c6596faec3f401e52345f2",
+  "p307_admission_requests_batch_06_2026-12-01.json": "b0a90bb65660f961b5b10b53d475621cfda7fcd80077157fc343c98aebe4cbca",
+  "p307_admission_requests_batch_07_2026-12-01.json": "6844b5c54b480db765389226fb8d8fa907beef7d41de154b7626cf6694cb85d5",
+  "p307_admission_requests_batch_08_2026-12-01.json": "40046e4686f866090241e993c3a37c81819c47514c91060bce95e29afc58949a",
+  "p307_admission_requests_batch_09_2026-12-01.json": "e31fa74f387952be1c7f58943a02397ec1ebfa33e74d9b355bf687ef227fbc52",
+  "p307_admission_requests_batch_10_2026-12-01.json": "2a772d3a8134afba5f0928f1cec89cc4f0eefdd670dc0b8715fb5840f4e97c1b",
+  "p307_admission_requests_batch_11_2026-12-01.json": "89b728dbc35637152ba228bde5e8a93ebfac03546d16d8281018c44f11feec2e",
+  "p307_admission_requests_batch_12_2026-12-01.json": "41ee730fa0f98ba306651faa47868c169a484642e3644aec4abdba22658f4467",
+  "p307_admission_requests_batch_13_2026-12-01.json": "d49af6cfa10e55dc944def805f9583cb371a62a204cd7b7c20f42ff98dc7d0fb",
+  "p307_admission_requests_batch_14_2026-12-01.json": "c821a05f28d5bd3b7ce2532cb65afbb1d609aa79cbd10661c17d217ced5ca35c",
+  "p307_corrected_records_batch_00_2026-12-01.csv": "0c51498fbd2449b79ebaf445abd22d7de7c9840eeb383b4c230f053338ac4f58",
+  "p307_corrected_records_batch_01_2026-12-01.csv": "e4762216d4f8668610a913fb265c9c8cd4470c77947091d26e4797f759126e31",
+  "p307_corrected_records_batch_02_2026-12-01.csv": "c4830117c387feffc6b908b266d670f765881510b1fb4d5a86825ebbb357f3a9",
+  "p307_corrected_records_batch_03_2026-12-01.csv": "fe0e642540c6ec9166102f74bc7fe534adb74a4882d7b63b825235ed1b7d7dbc",
+  "p307_corrected_records_batch_04_2026-12-01.csv": "26802f7416f91aa149b686be1d410cca07a2409257eff9073f21206904baf806",
+  "p307_corrected_records_batch_05_2026-12-01.csv": "ddbb87f3a95529a74570c30b4ef8b4b3d3b07171c4e7c112775b92f0e5aaa4f1",
+  "p307_corrected_records_batch_06_2026-12-01.csv": "b6b82b4d9ea6f1712f58bc60316b3d621f4cf74215659a0ffa8dd13c848e3161",
+  "p307_corrected_records_batch_07_2026-12-01.csv": "5b8690668ac0e250489983afd45f9e69627a98c218dc3ea156a529f7b740971d",
+  "p307_corrected_records_batch_08_2026-12-01.csv": "4bdff560c81e326764761445c7cf039624a291cbd5daa186c4d55bdc7ad57732",
+  "p307_corrected_records_batch_09_2026-12-01.csv": "cda879465355b60c074f35d60c9334735016f60dc3b0008b697600677cd9c126",
+  "p307_corrected_records_batch_10_2026-12-01.csv": "3cb829212b3939848259dd57967651a204002d33269be058903ad3275a1ea286",
+  "p307_corrected_records_batch_11_2026-12-01.csv": "e738c6084c98bd136c92be99854406fa85b2aec41f00634f44b2db5a7ef9b88f",
+  "p307_corrected_records_batch_12_2026-12-01.csv": "522e2621f980ce60b24357f04472bc094f127623a156bfa627cef94f092f9499",
+  "p307_corrected_records_batch_13_2026-12-01.csv": "803d93524039fc23dcf7f013c87e026d349686a3f93ed4fdff1014188aec80af",
+  "p307_corrected_records_batch_14_2026-12-01.csv": "1f4e294b2b31390d9a9d5fb6ba51328a504b6d4df36fad85d6d5206ffcb6a59a",
+  "p307_verified_value_recovery_2026-12-01.json": "115c22ad51e5896497822bfdf228cc7e121e99e37f63407d3b42386bd6f021a0"
+ },
+ "scope": "issue #28 / PR #33 \u2014 G_SRIJAN source-level re-derivation from mounted read-only archive",
+ "source_duplicate_conflicts": 0,
+ "source_file_hashes": {
+  "repository_p213": 352,
+  "staging": 377,
+  "total": 729
+ },
+ "tool_head": "16bb6f076 (p307/source-lineage-hardening, includes raw-row duplicate fix + load_chukul return fix)",
+ "verdict": "G_SRIJAN votes independently re-derived from mounted archive bytes; all 7,545 dependent field votes reproduce identically. Package remains PENDING independent reviewer approval + release gate; admitted_records=0."
+}

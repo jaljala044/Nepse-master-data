@@ -1,0 +1,21 @@
+{
+ "admitted_records": 0,
+ "artifact": "p317_p307_request_audit",
+ "batches_checked": {
+  "admission_requests": 15,
+  "corrected_records": 15
+ },
+ "field_rows": 9464,
+ "field_status_totals": {
+  "CORRECTED": 7545,
+  "UNRESOLVED_SINGLE_SOURCE": 1919
+ },
+ "generated": "2026-12-19",
+ "notes": [],
+ "production_activation": false,
+ "requests": 1352,
+ "scope": "package integrity audit of committed P307 evidence; no raw-tape re-derivation; no approval or admission",
+ "verdict": "PASS",
+ "violation_count": 0,
+ "violations": []
+}
