@@ -461,7 +461,7 @@ class TestP309ExactKeyStaging(unittest.TestCase):
         from io import StringIO
 
         manifest = {
-            "files": [{"output": "one.csv"}, {"output": "two.csv"}],
+            "files": [{"output": "one.csv", "changed_rows": []}, {"output": "two.csv", "changed_rows": []}],
             "held": 0,
             "admitted_records": 0,
         }
