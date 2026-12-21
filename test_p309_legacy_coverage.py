@@ -106,5 +106,61 @@ class P309LegacyCoverageTests(unittest.TestCase):
             self.assertEqual(req["admitted_records"], 0)
 
 
+    def _rewrite_request_outputs(self, out, document):
+        (out / admission.OUT_REQ_JSON.name).write_text(
+            json.dumps(document, sort_keys=True), encoding="utf-8")
+        rows = []
+        for request in document["requests"]:
+            rows.append({
+                key: (json.dumps(value, sort_keys=True)
+                      if key == "proposed_record"
+                      else "" if value is None else str(value))
+                for key, value in request.items()
+            })
+        with (out / admission.OUT_REQ_CSV.name).open(
+                "w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+
+    def test_fresh_output_rejects_missing_review_metadata_even_when_csv_json_match(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / "bundle"
+            shutil.copytree(BUNDLE, out)
+            document = json.loads(
+                (out / admission.OUT_REQ_JSON.name).read_text(encoding="utf-8"))
+            document["requests"][0]["required_signoffs"] = ""
+            document["requests"][0]["rejection_conditions"] = ""
+            self._rewrite_request_outputs(out, document)
+            stdout = io.StringIO()
+            with redirect_stdout(stdout):
+                self.assertEqual(admission.validate(out), 1)
+            self.assertIn("invalid required signoffs", stdout.getvalue())
+            self.assertIn("missing rejection conditions", stdout.getvalue())
+            self.assertNotIn("JSON/CSV row mismatch", stdout.getvalue())
+
+    def test_fresh_output_rejects_payload_status_conflict_with_correction_row(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / "bundle"
+            shutil.copytree(BUNDLE, out)
+            document = json.loads(
+                (out / admission.OUT_REQ_JSON.name).read_text(encoding="utf-8"))
+            request = document["requests"][0]
+            payload = request["proposed_record"]
+            field = next(iter(payload["fields"]))
+            original_status = payload["fields"][field]["status"]
+            alternatives = [status for status in admission.FIELD_STATUSES
+                            if status.startswith("BLOCKED")
+                            and status != original_status]
+            self.assertTrue(alternatives)
+            payload["fields"][field]["status"] = alternatives[0]
+            request["proposed_record_sha256"] = admission.sha256_obj(payload)
+            self._rewrite_request_outputs(out, document)
+            stdout = io.StringIO()
+            with redirect_stdout(stdout):
+                self.assertEqual(admission.validate(out), 1)
+            self.assertIn("request payload status mismatch", stdout.getvalue())
+            self.assertNotIn("JSON/CSV row mismatch", stdout.getvalue())
+
 if __name__ == "__main__":
     unittest.main()
