@@ -41,6 +41,43 @@ printf '%s' "${HTTP_STATUS:-200}"
         self.assertIn("SHA256:", result.stdout)
         self.assertEqual(len(list(self.root.iterdir())), 1)
 
+    def configure_darwin_volume_guard(self, actual_uuid):
+        source = self.test_source.replace(
+            "os.path.ismount(volume)", "volume.is_dir()"
+        ).replace('if sys.platform == "darwin":', "if True:")
+        self.script.write_text(source)
+        diskutil = self.bin / "diskutil"
+        diskutil.write_text(
+            "#!/bin/bash\ncat <<'PLIST'\n"
+            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+            "<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" "
+            "\"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n"
+            "<plist version=\"1.0\"><dict><key>VolumeUUID</key><string>"
+            + actual_uuid +
+            "</string></dict></plist>\nPLIST\n"
+        )
+        diskutil.chmod(0o755)
+
+    def test_darwin_guard_requires_owner_volume_uuid(self):
+        self.configure_darwin_volume_guard("OWNER-UUID")
+        result = self.run_download()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("NEPSE_EVIDENCE_VOLUME_UUID", result.stderr)
+        self.assertEqual(list(self.root.iterdir()), [])
+
+    def test_darwin_guard_rejects_wrong_volume_uuid(self):
+        self.configure_darwin_volume_guard("OTHER-UUID")
+        result = self.run_download(NEPSE_EVIDENCE_VOLUME_UUID="OWNER-UUID")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("does not match owner-approved identity", result.stderr)
+        self.assertEqual(list(self.root.iterdir()), [])
+
+    def test_darwin_guard_accepts_exact_owner_volume_uuid(self):
+        self.configure_darwin_volume_guard("OWNER-UUID")
+        result = self.run_download(NEPSE_EVIDENCE_VOLUME_UUID="owner-uuid")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual((self.root / "archive.zip").read_text(), "synthetic evidence")
+
     def test_existing(self):
         dest = self.root / "archive.zip"
         dest.write_text("original")
