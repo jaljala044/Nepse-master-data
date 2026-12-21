@@ -176,6 +176,13 @@ class TestSourceLineageHardening(unittest.TestCase):
         self.assertFalse(m.ibliss_lineage_verified(incomplete))
         no_overlap = {"srijan": {"compared": 0, "identical_records": 0, "uncomparable_records": 0}}
         self.assertFalse(m.ibliss_lineage_verified(no_overlap))
+        # Large complete overlap must still be rejected when an incomplete overlap
+        # exists, even if the complete proportion otherwise passes the threshold.
+        large_match = {
+            "srijan": {"compared": 1000, "identical_records": 1000, "uncomparable_records": 1},
+            "zeuton": {"compared": 1000, "identical_records": 1000, "uncomparable_records": 0},
+        }
+        self.assertFalse(m.ibliss_lineage_verified(large_match))
 
 
     def test_snapshot_matches_hash_and_rejects_changed_source(self):

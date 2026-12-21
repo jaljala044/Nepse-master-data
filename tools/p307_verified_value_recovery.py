@@ -136,35 +136,56 @@ def build_source_manifest(file_hashes):
 
 
 class UniqueSourceMap(dict):
-    """Fail closed on conflicting duplicate (date,symbol) rows within one source."""
+    """Fail closed on conflicting duplicate (date,symbol) rows within one source.
+
+    Duplicate detection compares the raw source row before any numeric
+    conversion or fallback selection, so two rows that happen to map to the
+    same processed record are still treated as exact duplicates rather than
+    being silently accepted.
+    """
     def __init__(self, source_name):
         super().__init__()
         self.source_name = source_name
 
     def __setitem__(self, key, value):
+        self.__setitem_with_raw(key, value, raw=None)
+
+    def __setitem_with_raw(self, key, value, raw):
         if key in self:
+            if raw is not None and self._raw.get(key) is not None and raw != self._raw[key]:
+                SOURCE_DUPLICATE_COUNTS[f"{self.source_name}:conflicting_duplicate_keys"] += 1
+                raise ValueError(f"conflicting duplicate source key {key!r} in {self.source_name}")
             if self[key] == value:
                 SOURCE_DUPLICATE_COUNTS[f"{self.source_name}:identical_duplicate_rows"] += 1
                 return
             SOURCE_DUPLICATE_COUNTS[f"{self.source_name}:conflicting_duplicate_keys"] += 1
             raise ValueError(f"conflicting duplicate source key {key!r} in {self.source_name}")
         super().__setitem__(key, value)
+        if raw is not None:
+            self._raw[key] = raw
+
+    def __missing__(self, key):
+        raise KeyError(key)
 
 
 def ibliss_lineage_verified(lineage_check):
-    """Fold Ibliss into Srijan only after complete-field, >=99.9% identity proof."""
-    comparable = [
-        lineage_check.get(g, {}) for g in ("srijan", "zeuton")
-        if lineage_check.get(g, {}).get("compared", 0) >= IBLISS_MIN_OVERLAP
-    ]
-    if not comparable:
+    """Fold Ibliss into Srijan only after complete-field, >=99.9% identity proof.
+
+    A lineage group qualifies only when every overlapping record is fully
+    comparable across the five OHLCV fields; any record missing even one field
+    is an incomplete overlap and keeps the group from folding.
+    """
+    zeuton_compared = lineage_check.get("zeuton", {}).get("compared", 0)
+    zeuton_uncomp = lineage_check.get("zeuton", {}).get("uncomparable_records", 0)
+    if zeuton_compared < IBLISS_MIN_OVERLAP or zeuton_uncomp != 0:
         return False
-    return all(
-        item.get("identical_records", 0) /
-        (item.get("compared", 0) + item.get("uncomparable_records", 0) or 1)
-        >= IBLISS_IDENTITY_THRESHOLD
-        for item in comparable
-    )
+    srijan = lineage_check.get("srijan", {})
+    if srijan.get("compared", 0) < IBLISS_MIN_OVERLAP or srijan.get("uncomparable_records", 0) != 0:
+        return False
+    srijan_ratio = srijan.get("identical_records", 0) / srijan.get("compared", 0) or 1
+    if srijan_ratio < IBLISS_IDENTITY_THRESHOLD:
+        return False
+    return True
 
 
 # ---------- source loaders ----------
@@ -196,15 +217,17 @@ def load_chukul(years):
         p = STG / "chukul_ohlcv_2015_2026" / f"chukul_ohlcv_{y}.csv"
         with source_csv(p) as f:
             for r in csv.DictReader(f):
+                turnover = num(r["amount"])
+                if turnover is None:
+                    turnover = num(r.get("turnover"))
                 out[(r["trade_date"], r["symbol"])] = {
                     "open": num(r["open"]), "high": num(r["high"]),
                     "low": num(r["low"]), "close": num(r["close"]),
                     "volume": num(r["volume"]),
-                    "turnover": num(r["amount"]) or num(r.get("turnover")),
+                    "turnover": turnover,
                     "source": "chukul_historydata",
                     "file": str(p.relative_to(ARC)),
                 }
-    return out
 
 
 def load_srijan(dates):
