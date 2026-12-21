@@ -817,8 +817,12 @@ def recover(out_dir: Path):
         _require(target.is_dir() and not target.is_symlink(),
                  "recovery target is not a directory")
         if is_temp:
-            shutil.rmtree(target)
-            return {"ok": True, "removed": str(target), "mode": "apply_temp"}
+            # A dead PID and reserved-looking name do not prove exclusive
+            # ownership. Preserve the residue rather than recursively deleting
+            # a directory that a concurrent same-UID process could replace.
+            return {"ok": True, "retained_temp": str(target),
+                    "mode": "apply_temp_retained",
+                    "physical_cleanup_pending": True}
         # Bind authorization and verification to the opened directory.
         # The sidecar is evidence of authorization, not merely a flag.
         capture_path = str(target)
