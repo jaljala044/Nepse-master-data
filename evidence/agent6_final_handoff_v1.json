@@ -1,0 +1,31 @@
+{
+ "artifact": "agent6_final_handoff",
+ "version": "agent6_final_handoff_v1",
+ "generated": "2026-12-01",
+ "baseline_commit": "dbada5e89b170e6c28726f968fbfa46b34bfc297",
+ "supersedes_note": "P313 (Agent-1 PR #39-line) already adopted all 291 candidates from the v0 package; this v1 package adds Decimal-exact recomputation, per-candidate source bindings (contract IDs, file SHA-256, dup groups), exact-vs-tolerance match kinds, pending-verification flags, CA/chronology dependency owners, and the 257-vs-258 open accounting. Candidate set unchanged: 172 close + 119 turnover.",
+ "candidate_package": "agent6_correction_candidates_2026-12-01.csv",
+ "candidate_package_sha256": "d82c4621e8db2737f0b063714eed617788a58af8fb8e1bc7c3cb4af37947dc49",
+ "evidence_package": "agent6_unresolved_field_recovery_2026-12-01.csv",
+ "evidence_package_sha256": "99f5eb1042903bf220e305975801b76ec3fe16ca1ed180f89878b0497ddaf34f",
+ "counts": {
+  "candidates_total": 291,
+  "close": 172,
+  "turnover": 119,
+  "immediately_reviewable": "all 291 \u2014 evidence complete pending independent review; close rows additionally gated on Agent-7 chronology/semantics verification",
+  "blocked": "opens 258 (chronology/official-open), close 7, turnover 11, txn_count 1352 (optional)"
+ },
+ "restrictions": [
+  "SECONDARY_CONSENSUS_FLOORSHEET_TAPE \u2014 derivation from existing floorsheet, NOT a new independent acquisition and NOT exchange-certified",
+  "close candidates: chronology unverified (P286) \u2014 Agent-7 verification required before any admission",
+  "turnover tolerance matches are rounding-noise agreements, never exact consensus",
+  "no self-approval, no canonical admission, no production activation"
+ ],
+ "dependency_owners": {
+  "agent4": "price-basis/CA compatibility review for all 291 candidates (ca_basis unresolved upstream)",
+  "agent7": "chronology + close-semantics verification for the 172 close candidates (agent7_flag per row)",
+  "agent5": "turnover dedup evidence package (source_binding column: contract IDs, file sha256, dup groups, exact-vs-tolerance match_kind)"
+ },
+ "admitted_records": 0,
+ "production_activation": false
+}
