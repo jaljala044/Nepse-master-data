@@ -505,6 +505,15 @@ def _rename_noreplace(src: Path, dst: Path) -> None:
                   str(src), str(dst))
 
 
+def _fsync_directory(path: Path):
+    """Make the current directory entry set durable or propagate the failure."""
+    fd = os.open(path, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
 def apply_corrections(out_dir: Path, rows):
     """Publish a complete verified staging directory atomically; never overwrite."""
     target = _safe_out_dir(out_dir)
@@ -513,10 +522,16 @@ def apply_corrections(out_dir: Path, rows):
     if target.exists():
         existing = verify(target)
         _require(existing["ok"], "existing staging directory is not a valid idempotent replay")
+        try:
+            _fsync_directory(target.parent)
+        except OSError as exc:
+            raise StagingError(
+                f"verified replay exists at {target}, but parent-directory "
+                f"durability could not be confirmed: {exc}") from exc
         # Return the recomputed manifest that verification proved identical
         # to the published one, not a later unverified pathname read.
         manifest["_publication_action"] = "reused"
-        manifest["_durability_confirmed"] = None
+        manifest["_durability_confirmed"] = True
         return manifest
 
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -558,22 +573,26 @@ def apply_corrections(out_dir: Path, rows):
             existing = verify(target)
             _require(existing["ok"],
                      "concurrent staging publication failed verification")
+            try:
+                _fsync_directory(target.parent)
+            except OSError as sync_exc:
+                raise StagingError(
+                    f"concurrent verified publication exists at {target}, "
+                    f"but parent-directory durability could not be confirmed: "
+                    f"{sync_exc}") from sync_exc
             manifest["_publication_action"] = "reused"
-            manifest["_durability_confirmed"] = None
+            manifest["_durability_confirmed"] = True
             return manifest
         # The manifest is inside the renamed tree, so the publish is already
         # atomic; fsync the parent so the new name survives a crash.
-        durability_confirmed = True
         try:
-            fd = os.open(target.parent, os.O_RDONLY)
-            try:
-                os.fsync(fd)
-            finally:
-                os.close(fd)
+            _fsync_directory(target.parent)
         except OSError as sync_exc:
-            durability_confirmed = False
-            print(f"warning: publication is visible but parent-directory "
-                  f"durability was not confirmed: {sync_exc}", file=sys.stderr)
+            raise StagingError(
+                f"publication is visible at {target}, but parent-directory "
+                f"durability was not confirmed; inspect or retry verification: "
+                f"{sync_exc}") from sync_exc
+        durability_confirmed = True
         # Re-check that the published tree still sits under the same staging
         # parent that passed _safe_out_dir; a swapped ancestor fails closed.
         _require(target.parent.stat().st_ino == parent_ino,
