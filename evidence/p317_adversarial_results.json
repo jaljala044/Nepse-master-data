@@ -1,0 +1,15 @@
+{
+ "task": "P317",
+ "generated": "2026-12-01",
+ "suite": "tests/test_p317_production_adversarial.py",
+ "tests": 17,
+ "passed": 17,
+ "coverage": [
+  "malformed loaders",
+  "seq validation",
+  "aggregation correctness",
+  "checkpoint safety",
+  "acceptance gates"
+ ],
+ "admitted_records": 0
+}

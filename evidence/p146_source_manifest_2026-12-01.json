@@ -1,0 +1,39 @@
+{
+ "admitted_records": 0,
+ "artifact": "p146_source_manifest",
+ "generated_at": "2026-12-01T01:57:18+00:00",
+ "inputs": [
+  {
+   "path": "evidence/p145_lifecycle_cohort_reconciliation_2026-12-01.json",
+   "sha256": "8316f6c81284c9159382522f39874f68edaf2346164aff3c9e443335e0a5bf71"
+  },
+  {
+   "path": "evidence/p131_lifecycle_first_trade_sweep_2026-11-30/symbol_level_first_trade_sweep.csv",
+   "sha256": "cfba6da28a8558a43a3aca0264e0683e8b601557ea071893e56ee05481a65ffa"
+  },
+  {
+   "path": "evidence/pr469_baseline/nepse_security_classification_parsed-classification.json",
+   "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164"
+  },
+  {
+   "path": "evidence/p144_identity_boundary_reconciliation_2026-12-01.json",
+   "sha256": "f2742ff4dcb9ea7c262a45080f06614666956d54a2847145cd295d15fb064b8e"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "evidence/p146_primary_evidence_matrix_2026-12-01.json",
+   "sha256": "16dbff49ca2d1c7384814dc03845d1a30d9e9beca5559e168787a580201c4cfa"
+  },
+  {
+   "path": "evidence/p146_primary_evidence_request_matrix_2026-12-01.csv",
+   "sha256": "3cf8a063524f0bc548e11a8001f1d2289170ffbf958dbda51adaf3586498ff8b"
+  }
+ ],
+ "unavailable_primary_sources": [
+  "Live NEPSE API unreachable from build environment (curl 000); captures must run on Docker-capable CI runner or credentialed host",
+  "No contemporaneous (pre-2012) NEPSE security-classification history endpoint known",
+  "No NEPSE historical first-executed-trade ledger published",
+  "No ISIN change-history endpoint in captured API surface"
+ ]
+}

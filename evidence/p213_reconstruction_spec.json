@@ -1,0 +1,12 @@
+{
+ "definitions": {
+  "open": "first transaction rate by transact-no order",
+  "high": "max rate",
+  "low": "min rate",
+  "close": "last transaction rate (NOT official close)",
+  "volume": "sum quantity",
+  "turnover": "sum amount"
+ },
+ "status": "BOUNDED_SAMPLE_ONLY \u2014 full 2,800-day reconstruction requires streaming all floorsheet files (~220M rows); deferred to batch job",
+ "admitted_records": 0
+}

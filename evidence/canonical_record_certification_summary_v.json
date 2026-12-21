@@ -1,0 +1,55 @@
+{
+ "admitted_records": 0,
+ "blocked_records": 211311,
+ "canonical_files_sha256": "61bbf76d4a07778334a9d620375ccdad797c52a61f5ab1389aaaaea459847658",
+ "dimension_counts": {
+  "RAW_UNADJUSTED": 211311,
+  "SOURCE_TURNOVER_MISSING": 127777,
+  "SOURCE_TURNOVER_PRESENT_NOT_CARRIED": 83534,
+  "UNVERIFIED": 845244,
+  "VERIFIED": 1056555,
+  "adjusted_series=UNVERIFIED": 211311,
+  "raw_price_authenticated=UNVERIFIED": 211311,
+  "raw_price_eligible=VERIFIED": 211311,
+  "source_bytes=VERIFIED": 211311,
+  "turnover_evidence=SOURCE_TURNOVER_MISSING": 127777,
+  "turnover_evidence=SOURCE_TURNOVER_PRESENT_NOT_CARRIED": 83534
+ },
+ "eligible_records": 0,
+ "gate_approval": {
+  "authenticated": false,
+  "authenticator": "p154_hmac+p156_keyring",
+  "errors": [
+   "attestation_version_unsupported"
+  ]
+ },
+ "generated_at_utc": "2026-12-03T09:21:09.252945+00:00",
+ "generation_id": "rel-2026-12-02n",
+ "generation_manifest_sha256": "f8fae8c4a45e4cbb28276b50004a5edf9850164629f21a457f842bb48680056d",
+ "kind": "canonical_record_certification",
+ "ledger": "canonical_record_certification_v.csv",
+ "methodology_version": "release_gate.v1",
+ "notes": [
+  "ca_clearance UNVERIFIED for every record - no per-record corporate-action evidence exists; scanner CA gate stays closed",
+  "price_basis RAW_UNADJUSTED: raw_price_eligible=VERIFIED only when the selected source row re-derives Decimal-exact from hash-verified bytes (observation validity); raw_price_authenticated additionally requires authenticated admission authority; adjusted_series_eligible=UNVERIFIED pending Agent-4 verified ex-date evidence",
+  "source_provenance re-extracts OHLCV+volume from the original staged payload per record: MISSING_SOURCE_ROW /VALUE_MISMATCH/INCOMPLETE_EVIDENCE reject; NaN and Infinity are non-finite and rejected; turnover and transaction counts are not carried by the canonical schema and are not claimed",
+  "point_in_time requires timezone-aware available_at on/before the Nepal exchange day end (UTC+5:45); publication time is not separately recorded, acquisition (captured_at) and verification (generated_at) are never substituted for historical availability",
+  "admission_authority VERIFIED only via membership in the approval_sha256-bound approved key set AND an authenticated gate approval (hash-bound, APPROVED decision, named reviewer)",
+  "source_bytes VERIFIED only when the provenance_ref sha256 resolves to bytes present in staged source payloads; exception_ledger/nepse_official line refs without staged payloads remain UNVERIFIED",
+  "OHLCV/volume compared with exact Decimal equality (no float rounding); turnover is a separate dimension: the canonical schema carries no turnover field so SOURCE_TURNOVER_PRESENT_NOT_CARRIED means the source value exists but cannot be verified against the record, SOURCE_TURNOVER_MISSING means the source lacks it \u2014 neither is VERIFIED",
+  "conflicting duplicate source rows for the same (symbol, trade_date) quarantine the record as CONFLICT_QUARANTINE; identical duplicates collapse",
+  "price_basis RAW_UNADJUSTED is authenticated: canonical row and candidate metadata must agree on raw basis AND the selected source row must verify; adjusted data relabeled raw fails authentication",
+  "point_in_time rejects naive/invalid timestamps; only timezone-aware available_at on/before trade_date end counts",
+  "eligible requires ALL dimensions; current count reflects missing CA/PIT evidence, not data defects"
+ ],
+ "pit_rule": "point_in_time VERIFIED only when the record's available_at is on/before its trade_date; acquisition (captured_at) and verification (generated_at) timestamps are never substituted for historical availability",
+ "raw_price_eligible_records": 211311,
+ "records": 211311,
+ "schema_version": 1,
+ "symbols_with_eligible_records": 0,
+ "turnover_sidecar": {
+  "basis": "turnover values re-derived Decimal-exact from hash-verified staged source bytes for records with source_provenance=VERIFIED; optional join for consumers \u2014 NOT a canonical-schema field; SOURCE_TURNOVER_MISSING records are absent by design",
+  "file": "canonical_record_turnover_v.csv",
+  "records": 83534
+ }
+}

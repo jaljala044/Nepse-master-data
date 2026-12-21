@@ -1,0 +1,65 @@
+{
+ "kind": "odd_lot_residual_adjudication",
+ "stamp": "2026-11-29",
+ "input": "odd_lot_low_reconciliation STILL_MISMATCHED rows",
+ "residuals": [
+  {
+   "symbol": "CKHL",
+   "date": "2024-01-02",
+   "fs_low": 320.83,
+   "chukul_low": 492.7,
+   "finding": "single contract 2024010201053679 qty=645 @320.83; next-lowest floorsheet trade 492.70 == chukul_low exactly",
+   "verdict": "FLOORSHEET_SINGLE_CONTRACT_OUTLIER \u2014 chukul low corroborated"
+  },
+  {
+   "symbol": "EBL",
+   "date": "2024-01-16",
+   "fs_low": 480.0,
+   "chukul_low": 521.6,
+   "finding": "single contract 2024011601044848 qty=3436 @480.00; next-lowest 521.60 == chukul_low",
+   "verdict": "FLOORSHEET_SINGLE_CONTRACT_OUTLIER \u2014 chukul low corroborated"
+  },
+  {
+   "symbol": "BBC",
+   "date": "2024-01-03",
+   "fs_low": 3699.7,
+   "chukul_low": 3775.2,
+   "finding": "odd-lot qty=5 @3699.70; ex-odd-lot fs low 3778.0 vs chukul 3775.2 (0.07% diff)",
+   "verdict": "ODD_LOT_PRINT + ACCEPTED_SMALL_DIFF"
+  },
+  {
+   "symbol": "RSDC",
+   "date": "2024-01-16",
+   "fs_low": 563.5,
+   "chukul_low": 575.0,
+   "finding": "odd-lot qty=2 @563.50; ex-odd-lot 584.0 vs 575.0",
+   "verdict": "ODD_LOT_PRINT + SMALL_DIFF_REVIEW"
+  },
+  {
+   "symbol": "SJLIC",
+   "date": "2024-01-30",
+   "fs_low": 509.6,
+   "chukul_low": 520.0,
+   "finding": "odd-lot qty=9 @509.60; ex-odd-lot 521.0 vs 520.0 (0.2%)",
+   "verdict": "ODD_LOT_PRINT + ACCEPTED_SMALL_DIFF"
+  },
+  {
+   "symbol": "API",
+   "date": "2024-02-05",
+   "fs_low": 195.0,
+   "chukul_low": 197.5,
+   "finding": "odd-lot qty=4 @195.00; ex-odd-lot 198.0 vs 197.5",
+   "verdict": "ODD_LOT_PRINT + ACCEPTED_SMALL_DIFF"
+  },
+  {
+   "symbol": "NLO",
+   "date": "2024-02-20",
+   "fs_low": 248.4,
+   "chukul_low": 248.5,
+   "finding": "two odd-lot contracts qty 5+8 @248.40; ex-odd-lot 253.4 vs 248.5",
+   "verdict": "ODD_LOT_PRINT + SMALL_DIFF_REVIEW"
+  }
+ ],
+ "recommendation": "floorsheet low extremes need single-contract-outlier exclusion in addition to odd-lot filter; 2 confirmed bad prints (CKHL, EBL), 5 odd-lot/small-diff",
+ "admitted_records": 0
+}

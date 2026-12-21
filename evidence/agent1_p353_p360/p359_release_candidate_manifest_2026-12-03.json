@@ -1,0 +1,53 @@
+{
+ "artifact": "p359_canonical_release_candidate",
+ "generated": "2026-12-03",
+ "kind": "release_candidate_manifest",
+ "admitted_records": 0,
+ "production_admission": "BLOCKED \u2014 no owner authorization",
+ "owner_authorization": "NOT_GRANTED \u2014 all owner-review records default DEFER",
+ "contract_basis": {
+  "agent8_canonical_release_qualification": "6ce240a7",
+  "agent8_certified_bundle_integration": "17c16877",
+  "agent9_rehearsal": "82af1459 (31/31 PASS, P353)"
+ },
+ "cohort": "11,743 producer REVIEW_READY records",
+ "bucket_counts": {
+  "FACTUALLY_ELIGIBLE_OWNER_PENDING": 8014,
+  "REFERENCE_ONLY": 3062,
+  "RESTRICTED": 667
+ },
+ "bucket_key_digest_sha256": {
+  "CERTIFIED_CANDIDATE": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "FACTUALLY_ELIGIBLE_OWNER_PENDING": "76c765889e8febeb2cb90851ac8db2f64097feec263bc510d71332048b8fdedd",
+  "REFERENCE_ONLY": "85034c453c32c2156cf51c8d09dda78bf10304368b3597b155ead2f61fc8b74e",
+  "RESTRICTED": "0b9ae883d0d8f2523f6adcee6ea7b6a52cae4fb25a08a2d29ce3a00b9e21ead8",
+  "QUARANTINED": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "DEFER": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "certified_candidate_records": [],
+ "factually_eligible_owner_pending_count": 8014,
+ "input_sha256": {
+  "p350": "4b9b026d362ad4b5180cff48428ac9db89112451dd0384398b7e70baaaee84cc",
+  "p355": "2cf58dd4fe07b421870e3df067a366ad5c4766eacd7cd7b66d7fac3a345605f2",
+  "p354_summary": "4e0645e75963b41f406e8bbaaea0e9d976c72789bc86fbc68ee685b312ca4386"
+ },
+ "certification_chain": [
+  "p334 producer eligibility",
+  "p339 admission separation",
+  "p343 calendar+session certification",
+  "p344 turnover corroboration consumer",
+  "p349 lifecycle/tradability",
+  "p350 factual certification",
+  "p354 gate crosswalk",
+  "p355 CA conflict resolution",
+  "p356 lifecycle package",
+  "p358 turnover reconciliation"
+ ],
+ "synthetic_positive_path": "Agent-9 rehearsal proves the eligible-record path end-to-end with synthetic data (eligible=1); real-data path remains fail-closed",
+ "real_data_behavior": "fail-closed: 0 certified candidates, admitted_records=0",
+ "financial": {
+  "budget_usd": 0,
+  "paid_services": "NONE"
+ },
+ "status": "READY_FOR_INDEPENDENT_REVIEW"
+}

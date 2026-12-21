@@ -1,0 +1,755 @@
+{
+ "artifact": "p_agent4_p350_conflict_overlap_2026-12-03",
+ "generated": "2026-12-03",
+ "agent": 4,
+ "task": "T11 CA_WINDOW_CONFLICT recovery overlap",
+ "p350_source": "md-agent8-release/evidence/agent1_p348_p352/p350_record_factual_certification_2026-12-03.json",
+ "p350_records_total": 11743,
+ "ca_window_conflict_total": 1107,
+ "conflict_symbols_total": 104,
+ "overlap_symbols": 22,
+ "overlap_symbols_list": [
+  "ACLBSL",
+  "CBBL",
+  "CZBIL",
+  "DDBL",
+  "EBL",
+  "EDBL",
+  "GBIME",
+  "GILB",
+  "ICFC",
+  "KBL",
+  "MBL",
+  "MDB",
+  "MLBBL",
+  "MNBBL",
+  "NABIL",
+  "OHL",
+  "SADBL",
+  "SANIMA",
+  "SBI",
+  "SCB",
+  "SHL",
+  "SWBBL"
+ ],
+ "symbols": {
+  "ACLBSL": {
+   "p350_conflict_count": 7,
+   "held_notices": [
+    {
+     "capture_id": "ca-0084071e6a7ecb94",
+     "ocr_status": "done",
+     "sha256": "0084071e6a7ecb946905abdd5e992b0fa327c0ec8f7df674ca52ff2d2e23daeb"
+    },
+    {
+     "capture_id": "ca-01a84108206cbdfe",
+     "ocr_status": "done",
+     "sha256": "01a84108206cbdfe14e0ca25730ee56a03cb8d056e7d8c3e1a9b8d26cb02bc8e"
+    },
+    {
+     "capture_id": "ca-1ed1b9eff903a13f",
+     "ocr_status": "done",
+     "sha256": "1ed1b9eff903a13f3983141da8d0f54c8160a938e8fbff6a095a9d461f45fcef"
+    },
+    {
+     "capture_id": "ca-7a450f213af4134c",
+     "ocr_status": "done",
+     "sha256": "7a450f213af4134ca0e08ce56765555fa443f4b947b1442e640adbf88bed9a0a"
+    },
+    {
+     "capture_id": "ca-a3be75cb6f156620",
+     "ocr_status": "done",
+     "sha256": "a3be75cb6f15662089403d3a1169df0788528fc3cd351cc5afdc452695abe720"
+    },
+    {
+     "capture_id": "ca-b4114476782b95f2",
+     "ocr_status": "done",
+     "sha256": "b4114476782b95f23c53e198272037ae963337df63aaae69ec84bad072af7cee"
+    }
+   ]
+  },
+  "CBBL": {
+   "p350_conflict_count": 7,
+   "held_notices": [
+    {
+     "capture_id": "ca-30839fac99c697e0",
+     "ocr_status": "done",
+     "sha256": "30839fac99c697e0545fd959e13ff31f245ff85be9b6a0656b68b4e12d1336d7"
+    },
+    {
+     "capture_id": "ca-6cdbf0f85ec7e97f",
+     "ocr_status": "done",
+     "sha256": "6cdbf0f85ec7e97f81746d3c07c7f5a43c4257a861926a49bebab2f41aec6503"
+    },
+    {
+     "capture_id": "ca-9eac392e3c196111",
+     "ocr_status": "done",
+     "sha256": "9eac392e3c196111edf406cb397d9aae6586fc84bd614296599bc80a4db69774"
+    },
+    {
+     "capture_id": "ca-d983b48d02d83e33",
+     "ocr_status": "done",
+     "sha256": "d983b48d02d83e33bb6e14c55406532cda9856f0c7321ef0be9578db03400e51"
+    },
+    {
+     "capture_id": "ca-df5ce3aac210bde2",
+     "ocr_status": "done",
+     "sha256": "df5ce3aac210bde21f94f9a992f0a97eaf0480a84984a6e8c59d725f775a8177"
+    }
+   ]
+  },
+  "CZBIL": {
+   "p350_conflict_count": 8,
+   "held_notices": [
+    {
+     "capture_id": "ca-165612749543830b",
+     "ocr_status": "done",
+     "sha256": "165612749543830b3c7be82f46bfc28a05ae51786805199a8d1bc6b5f14a6ef1"
+    },
+    {
+     "capture_id": "ca-4571b5678a71977c",
+     "ocr_status": "done",
+     "sha256": "4571b5678a71977c8e2510e1928163a7903a95af487ff37adac20d202edff535"
+    },
+    {
+     "capture_id": "ca-63e4fffc26962914",
+     "ocr_status": "done",
+     "sha256": "63e4fffc269629143e32736df41c442993201b24d989bda7e0c45c86a78c117a"
+    },
+    {
+     "capture_id": "ca-96868ced781a703a",
+     "ocr_status": "done",
+     "sha256": "96868ced781a703a8f045e5f36f401e64321fd4e0f6780a437b2b19549cd8048"
+    },
+    {
+     "capture_id": "ca-ab450a654b065a70",
+     "ocr_status": "done",
+     "sha256": "ab450a654b065a709463b77f630c6e2e2b8b68e93d24e27503e9da80e83c9af3"
+    }
+   ]
+  },
+  "DDBL": {
+   "p350_conflict_count": 2,
+   "held_notices": [
+    {
+     "capture_id": "ca-002c6ade7a265102",
+     "ocr_status": "done",
+     "sha256": "002c6ade7a2651020a40d0d754e2aea6419e6050e2c06905d1cdf9ab3f70b8b5"
+    },
+    {
+     "capture_id": "ca-57d8a8c4046c4465",
+     "ocr_status": "done",
+     "sha256": "57d8a8c4046c4465fbe9d89ef2810f0441bb022b57d2b43ce42f43566b455ee3"
+    },
+    {
+     "capture_id": "ca-652b9326cedcb491",
+     "ocr_status": "done",
+     "sha256": "652b9326cedcb49106cbf5102f731ee68d44e6083e8305794c68a1318c48b2be"
+    },
+    {
+     "capture_id": "ca-691a4a3d7587e9f1",
+     "ocr_status": "done",
+     "sha256": "691a4a3d7587e9f19c7a59c5e2165d62f462de461f53807fd917b7920d589c5f"
+    },
+    {
+     "capture_id": "ca-a45f738a73c7a04a",
+     "ocr_status": "done",
+     "sha256": "a45f738a73c7a04affed0e0ccb788a9a799b9a98d3964ed4321b2775afca9e49"
+    },
+    {
+     "capture_id": "ca-dc9291c6373f1ce6",
+     "ocr_status": "done",
+     "sha256": "dc9291c6373f1ce6a256ddca897c5ba9c97d27bbf6b6a09397b045ecfb03a89d"
+    }
+   ]
+  },
+  "EBL": {
+   "p350_conflict_count": 2,
+   "held_notices": [
+    {
+     "capture_id": "ca-1d9b60d8394febc9",
+     "ocr_status": "done",
+     "sha256": "1d9b60d8394febc9137280b19aa5464539833febcfffe655bf4e2a1df06b3bf8"
+    },
+    {
+     "capture_id": "ca-46c3e922cd478601",
+     "ocr_status": "done",
+     "sha256": "46c3e922cd47860149a8c5fc92a2999ade84d8ea1e5ecda42e374ef1b7ebb417"
+    },
+    {
+     "capture_id": "ca-4bbf81803a7be0d0",
+     "ocr_status": "done",
+     "sha256": "4bbf81803a7be0d0309d33c9f1a7785f3bfb58c78e8c2120f3e4f8118fdcb744"
+    },
+    {
+     "capture_id": "ca-69024c2f152d8040",
+     "ocr_status": "done",
+     "sha256": "69024c2f152d8040f4e2e1cf92132affc065e90dd9d75f0ce8e5e8f1fd82f7d8"
+    },
+    {
+     "capture_id": "ca-a7c496f2374324d3",
+     "ocr_status": "done",
+     "sha256": "a7c496f2374324d3b36cf3183fd2e4517a4e1b3a2bae38e8e2696bd9c75efd0a"
+    },
+    {
+     "capture_id": "ca-bc203b27be0a06fa",
+     "ocr_status": "done",
+     "sha256": "bc203b27be0a06fa8846c5838b2c473b578971823cc7d423470bfe66042f6efe"
+    },
+    {
+     "capture_id": "ca-cb493c81ee6f0331",
+     "ocr_status": "done",
+     "sha256": "cb493c81ee6f0331d050cc014eadba56223cb6ee2f3af426efff7fd753dd78e3"
+    }
+   ]
+  },
+  "EDBL": {
+   "p350_conflict_count": 9,
+   "held_notices": [
+    {
+     "capture_id": "ca-ac64d56c03900867",
+     "ocr_status": "done",
+     "sha256": "ac64d56c03900867e3128efd6a3b5d971d6ad5b74c49518fc454c5148754a008"
+    },
+    {
+     "capture_id": "ca-df76bbdfb795e6e2",
+     "ocr_status": "done",
+     "sha256": "df76bbdfb795e6e2f2157dc503755c0592e687bf2b3423c02927f30344b1079c"
+    },
+    {
+     "capture_id": "ca-f02ac4e2304dbd8d",
+     "ocr_status": "done",
+     "sha256": "f02ac4e2304dbd8de8f0624d498057f1c5542b5ea7e01d89972b06f347a50ecb"
+    }
+   ]
+  },
+  "GBIME": {
+   "p350_conflict_count": 2,
+   "held_notices": [
+    {
+     "capture_id": "ca-12c459119cd7715f",
+     "ocr_status": "done",
+     "sha256": "12c459119cd7715fff1223fb8d23d69e8aaaace946c9a83607c0574dd15a8251"
+    },
+    {
+     "capture_id": "ca-857eea33f5fce5c5",
+     "ocr_status": "done",
+     "sha256": "857eea33f5fce5c545888d2dfc42890d6f768f17d9adae641d0a2f4e1374821a"
+    },
+    {
+     "capture_id": "ca-8c833ba5a3bf4b5d",
+     "ocr_status": "done",
+     "sha256": "8c833ba5a3bf4b5d29ddf7078722546cdb087df5b2e36577e863e3043a334006"
+    },
+    {
+     "capture_id": "ca-cd5f25fea4129420",
+     "ocr_status": "done",
+     "sha256": "cd5f25fea41294208a2bb5a5e2fe8975f7026c03d3ad1f129fdf9db9585485bb"
+    },
+    {
+     "capture_id": "ca-fa1c4e95f3958f2d",
+     "ocr_status": "done",
+     "sha256": "fa1c4e95f3958f2dc615c07d81c5eb3248034b4e4676a0c57eae15006060442f"
+    }
+   ]
+  },
+  "GILB": {
+   "p350_conflict_count": 8,
+   "held_notices": [
+    {
+     "capture_id": "ca-0f50cf58cddaff30",
+     "ocr_status": "done",
+     "sha256": "0f50cf58cddaff3062855bde9b0c5cbf13ab9bf5c44c11475750e810f8ba7a6a"
+    },
+    {
+     "capture_id": "ca-1446b2c458a3125a",
+     "ocr_status": "done",
+     "sha256": "1446b2c458a3125a2350e376648470fab5bd7251986670814e09709a8344e0b8"
+    },
+    {
+     "capture_id": "ca-5dde5f2ae942aae0",
+     "ocr_status": "done",
+     "sha256": "5dde5f2ae942aae018f68bac045617736d53c65fa833e824d5fe1084d88eab09"
+    },
+    {
+     "capture_id": "ca-648482ef59528030",
+     "ocr_status": "done",
+     "sha256": "648482ef595280305714a603f44ee0126ee5d4d39a00c678e8158f0cda34555e"
+    },
+    {
+     "capture_id": "ca-83d65cbd3f00b2fd",
+     "ocr_status": "done",
+     "sha256": "83d65cbd3f00b2fde323a8f628b6a69bb52a5802d35e3505fd197968bfe37e9d"
+    },
+    {
+     "capture_id": "ca-ed856039c3e54a1a",
+     "ocr_status": "done",
+     "sha256": "ed856039c3e54a1a08977e7d37ad305ec3b00bf199954098bcc90cc2f43c03f6"
+    }
+   ]
+  },
+  "ICFC": {
+   "p350_conflict_count": 17,
+   "held_notices": [
+    {
+     "capture_id": "ca-48d9a79244134fe3",
+     "ocr_status": "pending",
+     "sha256": "48d9a79244134fe34358913ca9ae22cf0f08c18ca463ae38c091e37662d28279"
+    },
+    {
+     "capture_id": "ca-5526442e899ef122",
+     "ocr_status": "pending",
+     "sha256": "5526442e899ef122f263cb793c9656275a997754a06df7ede0dc5ce7fdd28625"
+    },
+    {
+     "capture_id": "ca-672c8e685a97435e",
+     "ocr_status": "pending",
+     "sha256": "672c8e685a97435ec82ef4d30f5ed3860150b9b64a34e63d9a606d3a50230b24"
+    },
+    {
+     "capture_id": "ca-c32341680100175e",
+     "ocr_status": "pending",
+     "sha256": "c32341680100175e2fcfe78ca4442dd33f19c682eaebfa4b211b78c2bbd44560"
+    },
+    {
+     "capture_id": "ca-de2dff45cba6a1ba",
+     "ocr_status": "pending",
+     "sha256": "de2dff45cba6a1ba99c7fc91e97088ccdc86f2094642a2d27acd33f5694674c0"
+    }
+   ]
+  },
+  "KBL": {
+   "p350_conflict_count": 8,
+   "held_notices": [
+    {
+     "capture_id": "ca-402a4179bb6f47e6",
+     "ocr_status": "pending",
+     "sha256": "402a4179bb6f47e6a71f3150fa6d0a0a9cf6edf2b272acf55b9a44e29ea4e28c"
+    },
+    {
+     "capture_id": "ca-49680e9261b1f5ad",
+     "ocr_status": "pending",
+     "sha256": "49680e9261b1f5ad33f1422472da4eaa844c32396e2382394f5ae2ed00bbba91"
+    },
+    {
+     "capture_id": "ca-6206eee96c7f0f1c",
+     "ocr_status": "pending",
+     "sha256": "6206eee96c7f0f1c78ca1566d8de9bafdb02dc4e6913193a6f0c8becbce56c31"
+    },
+    {
+     "capture_id": "ca-6c1bec29122eacf0",
+     "ocr_status": "pending",
+     "sha256": "6c1bec29122eacf029b4e995b24efdb849733dbf30ead6e0b6ec9a83348b2d4d"
+    }
+   ]
+  },
+  "MBL": {
+   "p350_conflict_count": 16,
+   "held_notices": [
+    {
+     "capture_id": "ca-0181d804b36e90ee",
+     "ocr_status": "pending",
+     "sha256": "0181d804b36e90ee29c6e0110ce8d7c983835d05eb8e4389735b3847a0752d4c"
+    },
+    {
+     "capture_id": "ca-3c2d7b7c8a5626e3",
+     "ocr_status": "pending",
+     "sha256": "3c2d7b7c8a5626e3cbb36332c64c58dc294fb201d139872e77b67b234be11113"
+    },
+    {
+     "capture_id": "ca-4786a02b85433b3d",
+     "ocr_status": "pending",
+     "sha256": "4786a02b85433b3d907f4e0c4b8cfc6214fba6f592f812f259fee2ec031e3220"
+    },
+    {
+     "capture_id": "ca-9abb27b1702a66ce",
+     "ocr_status": "pending",
+     "sha256": "9abb27b1702a66ce11f5f8b292bbcf7f64bb0bb9ec2f52158d14ea98beaadc6a"
+    },
+    {
+     "capture_id": "ca-cff372d5312548ab",
+     "ocr_status": "pending",
+     "sha256": "cff372d5312548abc60cd6ddf4c4a30dce7eee1a6b954677ed087db2be90f800"
+    }
+   ]
+  },
+  "MDB": {
+   "p350_conflict_count": 17,
+   "held_notices": [
+    {
+     "capture_id": "ca-082ff2873f6b66ef",
+     "ocr_status": "pending",
+     "sha256": "082ff2873f6b66ef6069097a53e06bf9f56ee339c8e15cde8183830db33e60a1"
+    },
+    {
+     "capture_id": "ca-0e0a4345efc7b566",
+     "ocr_status": "pending",
+     "sha256": "0e0a4345efc7b56602e9878832c47a909b1ae79d22ec65f02ce1e2776ffddf1b"
+    },
+    {
+     "capture_id": "ca-673876219647bcc2",
+     "ocr_status": "pending",
+     "sha256": "673876219647bcc2b0507e0f9cea19375675894f4dbba7f93924a9e2b336e7e8"
+    },
+    {
+     "capture_id": "ca-7b6d6337c57eb283",
+     "ocr_status": "pending",
+     "sha256": "7b6d6337c57eb283c53bbb7f7031938e10a82a1d3fe69ad90887c825a0e4fc1b"
+    },
+    {
+     "capture_id": "ca-b37033ff0b6bb437",
+     "ocr_status": "pending",
+     "sha256": "b37033ff0b6bb43727b439cf8dc162c8159b0a91f37c524ea4cc45af5f810622"
+    },
+    {
+     "capture_id": "ca-c8034238306472d0",
+     "ocr_status": "pending",
+     "sha256": "c8034238306472d04cffdadf0c7ab76a9f70f37db26ec3201d380b2ca4daa209"
+    }
+   ]
+  },
+  "MLBBL": {
+   "p350_conflict_count": 6,
+   "held_notices": [
+    {
+     "capture_id": "ca-290efd338fa8dbf8",
+     "ocr_status": "pending",
+     "sha256": "290efd338fa8dbf8ecdb7c946c4aa7ff354c84948984260739823b0d05d42ec5"
+    },
+    {
+     "capture_id": "ca-9709e22ebd69c289",
+     "ocr_status": "pending",
+     "sha256": "9709e22ebd69c289858ae6355b1b09e74474f9005682308858ffcd0cdf7513e0"
+    },
+    {
+     "capture_id": "ca-b67fa7b9c29779e7",
+     "ocr_status": "pending",
+     "sha256": "b67fa7b9c29779e7466e373129ac2368f911ddae876ec849a28eea9de812495d"
+    },
+    {
+     "capture_id": "ca-d87a39a46b1b004f",
+     "ocr_status": "pending",
+     "sha256": "d87a39a46b1b004fe620a153d3a8d95e25fe13dfa9814c71af1ab4f024b5c973"
+    },
+    {
+     "capture_id": "ca-db7d64fe45e5fc15",
+     "ocr_status": "pending",
+     "sha256": "db7d64fe45e5fc155f085b26485eadf2a0f6663e7ee6aa6caad574147846ac3f"
+    }
+   ]
+  },
+  "MNBBL": {
+   "p350_conflict_count": 3,
+   "held_notices": [
+    {
+     "capture_id": "ca-3a874cad361266f1",
+     "ocr_status": "pending",
+     "sha256": "3a874cad361266f1759f627127afa3c448cb63be920552d141541aba3fd573ca"
+    },
+    {
+     "capture_id": "ca-44a1f430cf658100",
+     "ocr_status": "pending",
+     "sha256": "44a1f430cf6581004a70f376ce9db0610d1dea0d28155f195b1465b068a6a16d"
+    },
+    {
+     "capture_id": "ca-591b46efdb454fa6",
+     "ocr_status": "pending",
+     "sha256": "591b46efdb454fa6d213f8177a948cd4dfee6698b3ed18e85c3907d5ddafc40a"
+    },
+    {
+     "capture_id": "ca-a43a519f2fa35462",
+     "ocr_status": "pending",
+     "sha256": "a43a519f2fa354623c3228e3bbf1d5fc271b20ca682009ab395717ab40ab5f7d"
+    },
+    {
+     "capture_id": "ca-cf17d084fe107227",
+     "ocr_status": "pending",
+     "sha256": "cf17d084fe1072279849065e765a781a1f1024f670babf71fe2ee3892c86d576"
+    }
+   ]
+  },
+  "NABIL": {
+   "p350_conflict_count": 7,
+   "held_notices": [
+    {
+     "capture_id": "ca-0aa720529e84b192",
+     "ocr_status": "pending",
+     "sha256": "0aa720529e84b192e539c82de07a1aa8ce11920ec94154dfb51bb62d00887967"
+    },
+    {
+     "capture_id": "ca-3f289c1cd29f3a81",
+     "ocr_status": "pending",
+     "sha256": "3f289c1cd29f3a818afe1c4d4fd902994187a012f9c43ccd933e3df683743026"
+    },
+    {
+     "capture_id": "ca-8608b0977cee3167",
+     "ocr_status": "pending",
+     "sha256": "8608b0977cee31673ade0b0c3788c900e53d73c60bad8cba4f52998735756007"
+    },
+    {
+     "capture_id": "ca-8736b7315b842714",
+     "ocr_status": "pending",
+     "sha256": "8736b7315b842714718dff9a800ed57699186b3c4f53db960575835301f4522e"
+    },
+    {
+     "capture_id": "ca-8c39e18664c08d1e",
+     "ocr_status": "pending",
+     "sha256": "8c39e18664c08d1ea2f991cb054bf44b43f4d5bd4413f7be0c100fd05627f521"
+    },
+    {
+     "capture_id": "ca-a98c5b0ebc798593",
+     "ocr_status": "pending",
+     "sha256": "a98c5b0ebc7985937da6c34c3c9d9e371b5eb17c3999d26a0722ecc175a8cb0b"
+    }
+   ]
+  },
+  "OHL": {
+   "p350_conflict_count": 16,
+   "held_notices": [
+    {
+     "capture_id": "ca-2306b6fdfb6a064e",
+     "ocr_status": "pending",
+     "sha256": "2306b6fdfb6a064e1eb9e1b896f0a9d26064716a4cf4b84be634e20af1e0978b"
+    },
+    {
+     "capture_id": "ca-3b5b8cfae2bf0a68",
+     "ocr_status": "pending",
+     "sha256": "3b5b8cfae2bf0a686f020b84e91212fd47b7758405d470d11c0e792b7c2b483e"
+    },
+    {
+     "capture_id": "ca-4fc5d9469d013d89",
+     "ocr_status": "pending",
+     "sha256": "4fc5d9469d013d89d6ce1caba6d9a0e72a4a7385a31e7f415dd6ef5f876a9946"
+    },
+    {
+     "capture_id": "ca-7efd8969cfb1730c",
+     "ocr_status": "pending",
+     "sha256": "7efd8969cfb1730cc6c42714e18768622aed6dbe3dec10b0799fb2dac1afe8d7"
+    },
+    {
+     "capture_id": "ca-c59c83631562aa4e",
+     "ocr_status": "pending",
+     "sha256": "c59c83631562aa4e8789a0e9bbff68d3e4711a559e83c922f23ffebd2a96f4d2"
+    }
+   ]
+  },
+  "SADBL": {
+   "p350_conflict_count": 16,
+   "held_notices": [
+    {
+     "capture_id": "ca-1bae4c1f978223a6",
+     "ocr_status": "pending",
+     "sha256": "1bae4c1f978223a640410d6ec47bb4a8358b385328fe7f091d96ba3eae658c8a"
+    },
+    {
+     "capture_id": "ca-4ec1edf2669fb4ab",
+     "ocr_status": "pending",
+     "sha256": "4ec1edf2669fb4ab9996a5d80e1e80317defd62626d1149577f74768dfea2de6"
+    },
+    {
+     "capture_id": "ca-5b4b78bd0b00c453",
+     "ocr_status": "pending",
+     "sha256": "5b4b78bd0b00c453983806b5f98e72b1ad93256aae738331b901803fd8dbc796"
+    },
+    {
+     "capture_id": "ca-5e41a1677afb4a94",
+     "ocr_status": "pending",
+     "sha256": "5e41a1677afb4a9458d4a2204561777142377aa6cbaaf3df450ecded4e1651a1"
+    },
+    {
+     "capture_id": "ca-b95f955ba4d1e82c",
+     "ocr_status": "pending",
+     "sha256": "b95f955ba4d1e82c5ea7d1c3a276370504baaccf102566465d78d297721c922f"
+    }
+   ]
+  },
+  "SANIMA": {
+   "p350_conflict_count": 11,
+   "held_notices": [
+    {
+     "capture_id": "ca-8114ec28869f01f3",
+     "ocr_status": "pending",
+     "sha256": "8114ec28869f01f3689de90c9b004eb1bd1d79ab83e6c78225f7d967a44f8120"
+    },
+    {
+     "capture_id": "ca-99f1d11c79ce6752",
+     "ocr_status": "pending",
+     "sha256": "99f1d11c79ce67529f003e1e78f75b6e5a1328954e1b6914da8886955d1ba873"
+    },
+    {
+     "capture_id": "ca-c4d1ce7246e40472",
+     "ocr_status": "pending",
+     "sha256": "c4d1ce7246e404726c422d58231972fa7a3abcb95961f3219ff04747fba8e13c"
+    },
+    {
+     "capture_id": "ca-dd85ed48f086c6cd",
+     "ocr_status": "pending",
+     "sha256": "dd85ed48f086c6cdc8544c7f3ebe0355b43c96e28ecf9cedcdbe9364ffbeb962"
+    },
+    {
+     "capture_id": "ca-e473e34581226a41",
+     "ocr_status": "pending",
+     "sha256": "e473e34581226a41f92b47a3395074e6e5d33b27e53c86991f06d8e40249030d"
+    }
+   ]
+  },
+  "SBI": {
+   "p350_conflict_count": 7,
+   "held_notices": [
+    {
+     "capture_id": "ca-06797fda632f4b36",
+     "ocr_status": "pending",
+     "sha256": "06797fda632f4b3655afbc669b4d9140877e2a153f2d90cb0ae8900d74fc14ec"
+    },
+    {
+     "capture_id": "ca-5d24ddd1a7216f1e",
+     "ocr_status": "pending",
+     "sha256": "5d24ddd1a7216f1e369d4d480fbb3310847c083aeac258a68a704426c21206e9"
+    },
+    {
+     "capture_id": "ca-782f40585a574d2e",
+     "ocr_status": "pending",
+     "sha256": "782f40585a574d2eafcd42965f85e7beb3d90ee6d3637a1a951539ffb802a4f8"
+    },
+    {
+     "capture_id": "ca-83f7da269710efbe",
+     "ocr_status": "pending",
+     "sha256": "83f7da269710efbe85d45231554ccf32269353334d92af99e9abb47e6cbfbed9"
+    },
+    {
+     "capture_id": "ca-c27de135d163f826",
+     "ocr_status": "pending",
+     "sha256": "c27de135d163f826ee0b4303603ab8df9e783e3334f035551be59212321bdc6e"
+    },
+    {
+     "capture_id": "ca-f0ce85834be1885d",
+     "ocr_status": "pending",
+     "sha256": "f0ce85834be1885d94f8196cda5ec2fdc301c13e0472de77bf23506497cee062"
+    }
+   ]
+  },
+  "SCB": {
+   "p350_conflict_count": 6,
+   "held_notices": [
+    {
+     "capture_id": "ca-0f8340c62dd9931b",
+     "ocr_status": "pending",
+     "sha256": "0f8340c62dd9931b1412282ab976d6a630af9d7859a40933de16daceccd30904"
+    },
+    {
+     "capture_id": "ca-16e4a783bd502082",
+     "ocr_status": "pending",
+     "sha256": "16e4a783bd5020823ad67f27d57ec08c5ee78863368722c5923bd0d04d213bc0"
+    },
+    {
+     "capture_id": "ca-4c9e8424ff67e977",
+     "ocr_status": "pending",
+     "sha256": "4c9e8424ff67e977e58b38a8e0f7328e77917348d07b3ba4983f92827bfb9de0"
+    },
+    {
+     "capture_id": "ca-919205c7cf1ba4bd",
+     "ocr_status": "pending",
+     "sha256": "919205c7cf1ba4bd3d465a84a15bbf9285da9334914d2484bd6f7f9e87d7c1a5"
+    },
+    {
+     "capture_id": "ca-9789951786ac6f53",
+     "ocr_status": "pending",
+     "sha256": "9789951786ac6f53472c849826fbdbba4f5c5e76862e7a77508abb7d436854e4"
+    },
+    {
+     "capture_id": "ca-a2f0a8d423a98f1e",
+     "ocr_status": "pending",
+     "sha256": "a2f0a8d423a98f1e1843b15c2f8b5c3ac20429ea15054f4528306827b13bdb04"
+    }
+   ]
+  },
+  "SHL": {
+   "p350_conflict_count": 5,
+   "held_notices": [
+    {
+     "capture_id": "ca-349e14e0cc4c2b92",
+     "ocr_status": "pending",
+     "sha256": "349e14e0cc4c2b92dd177098377222a739e4115cdf0e553c2807817b81f17b34"
+    },
+    {
+     "capture_id": "ca-40c591a22d4819cd",
+     "ocr_status": "pending",
+     "sha256": "40c591a22d4819cd25bd1b1632d2ca70dbae14af204d878dfc61cfb26e4b1e01"
+    },
+    {
+     "capture_id": "ca-4698fead75a62165",
+     "ocr_status": "pending",
+     "sha256": "4698fead75a621651212b298de36a7afc560984edb47438b18807c6f1c1280d9"
+    },
+    {
+     "capture_id": "ca-7be8a38b4b771dc9",
+     "ocr_status": "pending",
+     "sha256": "7be8a38b4b771dc9b5d89100228c83d28ad6d56ec9fc77d3556f88246b151353"
+    }
+   ]
+  },
+  "SWBBL": {
+   "p350_conflict_count": 8,
+   "held_notices": [
+    {
+     "capture_id": "ca-24c5a23f2d49227d",
+     "ocr_status": "pending",
+     "sha256": "24c5a23f2d49227d33b64ef887cbab464e9564d0850ac7152fd672d9c307af19"
+    },
+    {
+     "capture_id": "ca-3399e0a400551c41",
+     "ocr_status": "pending",
+     "sha256": "3399e0a400551c415b5fb8a4ea024d2ab8acdfde277a7003620318d63eaa9320"
+    },
+    {
+     "capture_id": "ca-8ae1f47e2c104ab8",
+     "ocr_status": "pending",
+     "sha256": "8ae1f47e2c104ab81db877ced814fe1709f646a6c23fa4f967b51e257e1b1110"
+    },
+    {
+     "capture_id": "ca-e97ce7796dca05b3",
+     "ocr_status": "pending",
+     "sha256": "e97ce7796dca05b3e98df3a91e06dc4262ae0a9e218df5bedddf337c55ea874f"
+    },
+    {
+     "capture_id": "ca-f4e058037e114516",
+     "ocr_status": "pending",
+     "sha256": "f4e058037e114516d4953a23234a96620cd5f9cd9824dd29fd449615cf0ce16c"
+    },
+    {
+     "capture_id": "ca-f8fbbf642e9832c8",
+     "ocr_status": "pending",
+     "sha256": "f8fbbf642e9832c8e061854ed4286da2fd162bfc0a871402c5f146e024b24203"
+    }
+   ]
+  }
+ },
+ "priority_symbols": {
+  "MEGA": {
+   "in_p350": false,
+   "held_notice_ids": []
+  },
+  "RSDC": {
+   "in_p350": true,
+   "held_notice_ids": []
+  },
+  "SIFC": {
+   "in_p350": false,
+   "held_notice_ids": []
+  },
+  "SMH": {
+   "in_p350": true,
+   "held_notice_ids": []
+  },
+  "PICL": {
+   "in_p350": false,
+   "held_notice_ids": []
+  },
+  "BHPL": {
+   "in_p350": false,
+   "held_notice_ids": []
+  }
+ },
+ "note": "OCR in progress; ocr_status pending until ca_notices batch completes. RSDC/SMH in P350 conflicts but no held notices -> remain BLOCKED_EXTERNAL. MEGA/SIFC/PICL/BHPL not P350 conflicts (AGM-dispute track) -> BLOCKED_EXTERNAL.",
+ "admitted_records": 0
+}

@@ -1,0 +1,138 @@
+{
+ "task": "FINAL_TRANSACTION_CERTIFICATION_R69_R76",
+ "generated": "2026-12-03",
+ "branch": "t05_final_integration",
+ "baseline": "3f5e1b2a398836ffc497105650ae9f97d256b768",
+ "resolution_matrix": {
+  "T01_transfer": "DELIVERED \u2014 evidence/t22_contract_id_transfer/*.csv.gz (32 dates)",
+  "R69_A": "RESOLVED \u2014 manifest entry without file hash -> MANIFEST_HASH_MISSING reject (test_A_manifest_entry_without_hash_rejects)",
+  "R70_B": "RESOLVED \u2014 manifest pins source_sha256; altered source bytes -> SOURCE_HASH_MISMATCH",
+  "R71_C": "RESOLVED \u2014 same-timestamp different-price -> ambiguous_ties counted, sequencing-restricted sweeps removed (test_C_same_ts_different_prices_ambiguous, test_D_all_sweeps_ambiguous_zero_eligible)",
+  "R71_D": "RESOLVED \u2014 actual per-interval ambiguous_ties preserved from T17 emit; never hardcoded",
+  "R72_E": "RESOLVED \u2014 producer_module_sha256 (t17) vs consumer_module_sha256 (t14) distinct, recorded per fixture",
+  "R73_F": "RESOLVED \u2014 quoted/unquoted normalize to same ID with differing content -> CONFLICT quarantine group (16,268 records)",
+  "R73_G": "RESOLVED \u2014 unsupported quote patterns/malformed IDs -> QUOTE_STRIP only for leading-quote case; malformed -> restricted/rejected (test_G_malformed_id_rejected)",
+  "R74_H": "RESOLVED \u2014 swing structure identity (sid) not price equality; newer swing at same price is new structure (test_H_same_price_new_swing_is_new_structure)",
+  "R74_I": "RESOLVED \u2014 filter_before_decision is date-aware: later-date decision keeps completed prior candles (bucket end instant <= decision instant NPT)",
+  "R28_R68": "preserved \u2014 all prior resolutions carried forward; test_t14_v3 33/33"
+ },
+ "t01_contract_id_transfer": {
+  "normalized_records": 2405047,
+  "dates": 32,
+  "corroboration": {
+   "DIRECT": 2388779,
+   "CONFLICT": 16268,
+   "NORMALIZATION_ONLY": 0
+  },
+  "direct_coverage_pct": 99.32,
+  "collisions": 0,
+  "timestamped_subset": 2313342,
+  "reconciliation": "2,405,047 quote-normalized hf records across 32 dates; the 2,313,342 timestamped subset exactly equals the ledger's former missing-contract-ID count; 2,388,779 DIRECT chukul-corroborated, 16,268 CONFLICT quarantined, 0 NORMALIZATION_ONLY, 0 collisions; 4,443 duplicate-contract records remain Agent 5",
+  "fields": [
+   "original_contract_repr",
+   "normalized_contract_id",
+   "source_sha256",
+   "row_id",
+   "date",
+   "symbol",
+   "security_id",
+   "quantity",
+   "rate",
+   "amount",
+   "buyer",
+   "seller",
+   "time",
+   "normalization_reason",
+   "corroboration"
+  ],
+  "status": "INTEGRATION_PASS"
+ },
+ "t03_candle_audit": {
+  "tool": "tools/t21_candle_audit.py",
+  "evidence": "evidence/t21_candle_audit.json",
+  "sha256": "def411ebb0080025189d4b2efe521f59ec795349e96114858b9143197728e59b",
+  "pairs": 207,
+  "mismatched_pairs": 0,
+  "verified": [
+   "input/output sha256",
+   "transaction identities",
+   "date-symbol-source binding",
+   "session eligibility",
+   "timestamp coverage",
+   "dedup",
+   "OHLC geometry",
+   "volume/turnover/count totals",
+   "open/close executed-price semantics",
+   "ambiguous ties",
+   "missing intervals",
+   "PIT availability"
+  ],
+  "status": "INTEGRATION_PASS"
+ },
+ "counts_reassessed": {
+  "VERIFIED_OC": 68683,
+  "INCOMPLETE_EVIDENCE": 2203,
+  "QUARANTINED": 0,
+  "RESTRICTED_CHRONOLOGY": 0,
+  "note": "counts unchanged after independent re-audit \u2014 207/207 candle files reconcile exactly; no artificial preservation"
+ },
+ "t04_intraday_scanner": {
+  "tool": "tools/t23_intraday_scanner.py",
+  "evidence": "evidence/t23_intraday_scanner_eval.json",
+  "sessions_evaluated": 10,
+  "sessions_total": 10,
+  "interval_rows_blocked_by_sequencing": 38,
+  "intervals": [
+   "5m",
+   "15m",
+   "30m",
+   "60m",
+   "SESSION"
+  ],
+  "features": [
+   "BOS",
+   "CHoCH",
+   "FVG",
+   "liquidity sweeps",
+   "volume confirmation",
+   "momentum breakout proxy",
+   "inferred S/R",
+   "T+2 entry/invalidation zones",
+   "data-quality flags"
+  ],
+  "caveat": "inferred S/R and FVG zones are chart-derived; no order-book depth is claimed or verified",
+  "status": "INTEGRATION_PASS"
+ },
+ "consumers": {
+  "agent2_smc_features": "INTEGRATION_PASS @336fcff4 (40 real VERIFIED_OC bars; evidence/t18)",
+  "agent3_historical_segment": "INTEGRATION_PASS @cc69617d (12 NABIL sessions; A eligible-synthetic, B/C/D blocked; evidence/t16)",
+  "agent8_canonical": "test_canonical_release 52/52 @298479f1 \u2014 positive synthetic admission + forged/missing/restricted negatives all correct; fail-closed verified",
+  "agent9_application": "PARTIAL \u2014 runtime_generation 13/13 (PR#546); endpoint rendering not executed",
+  "agent11_qa": "45/45 (PR#549)"
+ },
+ "tests": {
+  "total": 163,
+  "passed": 161,
+  "failed": 2,
+  "failures": "test_p313_adversarial x2 \u2014 PRE-EXISTING on baseline (files untouched since eac72479/c65f2b59; unrelated to T13/T14/T17 changes)",
+  "suites": {
+   "test_t14_v3": "33/33",
+   "test_t13_strict": "19/19",
+   "test_t12_timestamp": "7/7",
+   "test_t09_regression": "10/10",
+   "test_t08_t09_consumers": "12/12"
+  }
+ },
+ "rejection_verification": {
+  "checks": 231,
+  "rejected": 231,
+  "leaks": 0
+ },
+ "remaining_blockers": [
+  "Agent 5: 4,443 unresolved duplicate-contract records (preserved, not resolved by Agent 7)",
+  "Agent 9: actual app endpoint rendering of intraday features not executed",
+  "Agent 8: positive admission remains synthetic-fixture only \u2014 no production admission without owner authorization"
+ ],
+ "status": "READY_FOR_INDEPENDENT_REVIEW",
+ "admitted_records": 0
+}

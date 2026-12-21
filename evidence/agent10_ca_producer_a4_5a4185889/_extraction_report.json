@@ -1,0 +1,140 @@
+{
+ "producer_commit": "5a418588918bc03c3f325fcaf18942fe5c3fb5dc",
+ "files": [
+  {
+   "file": "p_agent4_ocr_738_index_2026-12-03.json",
+   "sha256": "8045b5c941c7dc737109e1081c4dde111c415c96a584e209b2cc570f42a754cb",
+   "bytes": 6614671,
+   "json_valid": true,
+   "json_error": null,
+   "declared_sha256": null,
+   "verdict": "NO_DECLARED_HASH"
+  },
+  {
+   "file": "p_agent4_ocr_app_ca_index_2026-12-03.json",
+   "sha256": "57773a66c5eb6cc7be3772f8a5e27e5557f9be774152c3976cfac621bce43998",
+   "bytes": 1145071,
+   "json_valid": true,
+   "json_error": null,
+   "declared_sha256": null,
+   "verdict": "NO_DECLARED_HASH"
+  },
+  {
+   "file": "p_agent4_ocr_ca_candidates_2026-12-03.json",
+   "sha256": "557fc4861302ab682c8eb767b702bc836841bc5851435b9810719cb5046bfe33",
+   "bytes": 2124974,
+   "json_valid": true,
+   "json_error": null,
+   "declared_sha256": "557fc4861302ab682c8eb767b702bc836841bc5851435b9810719cb5046bfe33",
+   "verdict": "PRODUCER_MANIFEST_MATCH"
+  },
+  {
+   "file": "p_agent4_app_ca_candidates_2026-12-03.json",
+   "sha256": "e17ca4b24a9f9349dc6867d319dda7efc1e9fe359079f0c773b50105117e00aa",
+   "bytes": 1737242,
+   "json_valid": true,
+   "json_error": null,
+   "declared_sha256": "e17ca4b24a9f9349dc6867d319dda7efc1e9fe359079f0c773b50105117e00aa",
+   "verdict": "PRODUCER_MANIFEST_MATCH"
+  },
+  {
+   "file": "p_agent4_ocr_reconciliation_2026-12-04.json",
+   "sha256": "1c05646439d74e9ec669e35a3d5a4a55086f518e16c88a9db6439534bd90e526",
+   "bytes": 3232,
+   "json_valid": true,
+   "json_error": null,
+   "declared_sha256": "1c05646439d74e9ec669e35a3d5a4a55086f518e16c88a9db6439534bd90e526",
+   "verdict": "PRODUCER_MANIFEST_MATCH"
+  },
+  {
+   "file": "p_agent4_downstream_delivery_manifest_2026-12-04.json",
+   "sha256": "60d311d965e45805f6533a11724c338d02c3e0e7a9c28e45bf4c0fd842c8ee0a",
+   "bytes": 4713,
+   "json_valid": true,
+   "json_error": null,
+   "declared_sha256": null,
+   "verdict": "NO_DECLARED_HASH"
+  },
+  {
+   "file": "p_agent4_p355_appca_supplemental_evidence_2026-12-05.json",
+   "sha256": "9a4e68500cb1f78f3b80e99f9042a1956ad1c00bbe97708a7f73ea7adbc48d48",
+   "bytes": 2267675,
+   "json_valid": true,
+   "json_error": null,
+   "declared_sha256": "9a4e68500cb1f78f3b80e99f9042a1956ad1c00bbe97708a7f73ea7adbc48d48",
+   "verdict": "PRODUCER_MANIFEST_MATCH"
+  },
+  {
+   "file": "p_agent4_case_verification_notes_2026-12-03.json",
+   "sha256": "34348bbfd2ee5caf8408f40fb653de254cf57ff3037aa81b600c119c1b5d3cd1",
+   "bytes": 4822,
+   "json_valid": true,
+   "json_error": null,
+   "declared_sha256": "34348bbfd2ee5caf8408f40fb653de254cf57ff3037aa81b600c119c1b5d3cd1",
+   "verdict": "PRODUCER_MANIFEST_MATCH"
+  },
+  {
+   "file": "p_agent4_app_ca_docs_index_2026-12-03.json",
+   "sha256": "38c80369a78e53c10b268bfbe522b9def075a3477ea32ae7f24a0ba651fabfc5",
+   "bytes": 606692,
+   "json_valid": true,
+   "json_error": null,
+   "declared_sha256": null,
+   "verdict": "NO_DECLARED_HASH"
+  },
+  {
+   "file": "p_agent4_app_ca_ocr_register_2026-12-03.json",
+   "sha256": "93c4d52830aec8fe2d09571c3c3ce02e248914d3465e1ad54e9bade894003c68",
+   "bytes": 685269,
+   "json_valid": true,
+   "json_error": null,
+   "declared_sha256": null,
+   "verdict": "NO_DECLARED_HASH"
+  },
+  {
+   "file": "p_agent4_unit_verification_2026-12-03.json",
+   "sha256": "155b952c8b7171a6f03d71bad8de0e0ba925530b8233ff44b68683dec355f58e",
+   "bytes": 106178,
+   "json_valid": true,
+   "json_error": null,
+   "declared_sha256": "155b952c8b7171a6f03d71bad8de0e0ba925530b8233ff44b68683dec355f58e",
+   "verdict": "PRODUCER_MANIFEST_MATCH"
+  },
+  {
+   "file": "p_agent4_p355_triggering_events_2026-12-03.json",
+   "sha256": "522dd851dab0f6723d34562486b7c057e7d13df417fdcae6b9bd799da793671a",
+   "bytes": 1146002,
+   "json_valid": true,
+   "json_error": null,
+   "declared_sha256": "522dd851dab0f6723d34562486b7c057e7d13df417fdcae6b9bd799da793671a",
+   "verdict": "PRODUCER_MANIFEST_MATCH"
+  },
+  {
+   "file": "p_agent4_ca_unit_registry_v1_2026-12-03.json",
+   "sha256": "59aaa51337676d906a70cd262f6a32169316fd5efecd35266ba325a8b55dbcf8",
+   "bytes": 3184619,
+   "json_valid": true,
+   "json_error": null,
+   "declared_sha256": "59aaa51337676d906a70cd262f6a32169316fd5efecd35266ba325a8b55dbcf8",
+   "verdict": "PRODUCER_MANIFEST_MATCH"
+  },
+  {
+   "file": "p_agent4_date_context_resolution_2026-12-03.json",
+   "sha256": "ab778a89b1d76879e927f7a601c1ab9f54da7ef2b4d310853796fa1b416be688",
+   "bytes": 49750,
+   "json_valid": true,
+   "json_error": null,
+   "declared_sha256": "ab778a89b1d76879e927f7a601c1ab9f54da7ef2b4d310853796fa1b416be688",
+   "verdict": "PRODUCER_MANIFEST_MATCH"
+  },
+  {
+   "file": "p_agent4_bs_ad_audit_2026-12-03.json",
+   "sha256": "f8fdf8d5a5791ea79031d47b0929470483202eb1b0afb7537f1aac715626c447",
+   "bytes": 72725,
+   "json_valid": true,
+   "json_error": null,
+   "declared_sha256": "f8fdf8d5a5791ea79031d47b0929470483202eb1b0afb7537f1aac715626c447",
+   "verdict": "PRODUCER_MANIFEST_MATCH"
+  }
+ ]
+}

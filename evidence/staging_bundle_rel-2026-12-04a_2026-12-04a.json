@@ -1,0 +1,307 @@
+{
+ "activation": {
+  "requires_authenticated_release_gate": true,
+  "self_activation": "FORBIDDEN"
+ },
+ "admitted_records": 0,
+ "bundle_id": "staging_bundle_rel-2026-12-04a_2026-12-04a",
+ "dataset_admission_states": {
+  "broker_aggregates": "BLOCKED",
+  "corporate_actions": "RESEARCH_ONLY",
+  "daily_ohlcv_extension": "RESEARCH_ONLY",
+  "floorsheet": "RESEARCH_ONLY",
+  "lifecycle_unverified_history": "RESEARCH_ONLY",
+  "market_indices": "RESEARCH_ONLY",
+  "sector_history": "RESEARCH_ONLY",
+  "sector_indices": "RESEARCH_ONLY",
+  "security_identities": "REFERENCE_BOUND",
+  "turnover_gap_fill": "RESEARCH_ONLY"
+ },
+ "dataset_sha256": "58c63f2a06dbb9e2a10686ee9171b72e258b9b129a2aed264500bd7a16ae112c",
+ "files": [
+  {
+   "bytes": 353758,
+   "hash_ok": true,
+   "path": "canonical/ohlcv_2015.csv",
+   "present": true,
+   "rows": 1446,
+   "sha256": "10fbdee6aa8ab773c916c056061603e1ee786ed6d35b7f611611d86f7f4934a7"
+  },
+  {
+   "bytes": 733389,
+   "hash_ok": true,
+   "path": "canonical/ohlcv_2016.csv",
+   "present": true,
+   "rows": 2987,
+   "sha256": "88c0d2fb5744abcffb2833368b0fbcdec7e2825dd5b02f8fa976adb8d9f2aee1"
+  },
+  {
+   "bytes": 1688543,
+   "hash_ok": true,
+   "path": "canonical/ohlcv_2017.csv",
+   "present": true,
+   "rows": 6888,
+   "sha256": "f48b1f484c88e39e055cb7cfa7220e5df84e3cbe0868e0de61f2457956faffce"
+  },
+  {
+   "bytes": 2397186,
+   "hash_ok": true,
+   "path": "canonical/ohlcv_2018.csv",
+   "present": true,
+   "rows": 9795,
+   "sha256": "163f0abfdd313890652daed9e1d429b02d19d8c5ce83acceaae908b6f79aa4ee"
+  },
+  {
+   "bytes": 3345513,
+   "hash_ok": true,
+   "path": "canonical/ohlcv_2019.csv",
+   "present": true,
+   "rows": 13711,
+   "sha256": "f709d79f7d6d9851a3de8216a34827c58b340be6bfb024e028f17454cad30c74"
+  },
+  {
+   "bytes": 2992470,
+   "hash_ok": true,
+   "path": "canonical/ohlcv_2020.csv",
+   "present": true,
+   "rows": 12204,
+   "sha256": "7c6c6c6f7bd93bb6545fdec6fd80418995791fac8e36c18fc99f92e506bdacc7"
+  },
+  {
+   "bytes": 4753700,
+   "hash_ok": true,
+   "path": "canonical/ohlcv_2021.csv",
+   "present": true,
+   "rows": 19251,
+   "sha256": "138ed845d03de8ef8cadc6a60e5b71e123079f068d12529eb9ec27c308ee3ac6"
+  },
+  {
+   "bytes": 5876360,
+   "hash_ok": true,
+   "path": "canonical/ohlcv_2022.csv",
+   "present": true,
+   "rows": 23890,
+   "sha256": "ee7badf224382a098680b9353699a6850bc2f702eece02d6b9e4b24e2b56ae4f"
+  },
+  {
+   "bytes": 7448612,
+   "hash_ok": true,
+   "path": "canonical/ohlcv_2023.csv",
+   "present": true,
+   "rows": 30346,
+   "sha256": "bff1ae29b50073aced0c83dad18d8e8bff0537b84f18a0ab6ccc5377fe54e28c"
+  },
+  {
+   "bytes": 6993532,
+   "hash_ok": true,
+   "path": "canonical/ohlcv_2024.csv",
+   "present": true,
+   "rows": 28344,
+   "sha256": "0e30bbcc642152dd6db22d051f9d15db8e7467924de31c6153f2007dedd5f771"
+  },
+  {
+   "bytes": 6874627,
+   "hash_ok": true,
+   "path": "canonical/ohlcv_2025.csv",
+   "present": true,
+   "rows": 27654,
+   "sha256": "196d48e3642dfe4f9f56ee284de1e7e2183117568510bfb2ece01e3e201c0390"
+  },
+  {
+   "bytes": 8717174,
+   "hash_ok": true,
+   "path": "canonical/ohlcv_2026.csv",
+   "present": true,
+   "rows": 34795,
+   "sha256": "338f1637127b57338d14589d85c2c91f2874cb1af521a25641fdb0fca75720dd"
+  },
+  {
+   "bytes": 827,
+   "hash_ok": true,
+   "path": "datasets/corporate_actions/corporate_actions.csv",
+   "present": true,
+   "rows": 3,
+   "sha256": "8f144ff8c2efc920a839f10ef6c12d73e3aa079ea0a3e246dc809bf90557872f"
+  },
+  {
+   "bytes": 1988348,
+   "hash_ok": true,
+   "path": "datasets/daily_ohlcv_extension/daily_ohlcv_extension.csv",
+   "present": true,
+   "rows": 7370,
+   "sha256": "2a32817b67b947c4c4b2632dae14d2ab310cb9c668676422ca2324a555563dbc"
+  },
+  {
+   "bytes": 1161100,
+   "hash_ok": true,
+   "path": "datasets/floorsheet/floorsheet.csv",
+   "present": true,
+   "rows": 10021,
+   "sha256": "a1192cb71559a89f9cf1a8b82428e08e8ed6ffe5e8487429ad61b2f792e5373a"
+  },
+  {
+   "bytes": 2277068,
+   "hash_ok": true,
+   "path": "datasets/lifecycle_unverified_history/lifecycle_unverified_history.csv",
+   "present": true,
+   "rows": 8467,
+   "sha256": "f298b40d2fddb0ecbe926ea82cdc93dfcf73abeefd0b367a7c878bbb242025b4"
+  },
+  {
+   "bytes": 19761,
+   "hash_ok": true,
+   "path": "datasets/market_indices/market_indices.csv",
+   "present": true,
+   "rows": 195,
+   "sha256": "f8152737502f6f9c7b19d17a1652ddbbaf708f420d071d3db9e245a091ebffc5"
+  },
+  {
+   "bytes": 4047037,
+   "hash_ok": true,
+   "path": "datasets/sector_history/sector_history.csv",
+   "present": true,
+   "rows": 39992,
+   "sha256": "5264b442821c6a7a68b4d72090e50347e2d1ed9369aece9bec982688b2859cfe"
+  },
+  {
+   "bytes": 159807,
+   "hash_ok": true,
+   "path": "datasets/sector_indices/sector_indices.csv",
+   "present": true,
+   "rows": 1558,
+   "sha256": "459849804874c30f7a468f1ee289d7e4802fcca577c74655551e8405af1fc611"
+  },
+  {
+   "bytes": 138345,
+   "hash_ok": true,
+   "path": "datasets/turnover_gap_fill/turnover_gap_fill.csv",
+   "present": true,
+   "rows": 1426,
+   "sha256": "5a8dad0edd8d87f58c0c3ca52b24728b61b3ae3d65db2cef734b4e4df071b7f3"
+  },
+  {
+   "bytes": 10140914,
+   "hash_ok": true,
+   "path": "held/duplicate_groups.csv",
+   "present": true,
+   "rows": 37699,
+   "sha256": "efa652b6b5d1cccd5689313f85dbf3d9f8ca89bed03f5f9ad9fc0495764216ab"
+  },
+  {
+   "bytes": 739,
+   "hash_ok": true,
+   "path": "held/duplicate_reconciliation.json",
+   "present": true,
+   "rows": 0,
+   "sha256": "596dde510dcd400008a3d61c58b537d3651327075d0ec04c4b08e5b50310d66b"
+  },
+  {
+   "bytes": 9767785,
+   "hash_ok": true,
+   "path": "held/held_records.csv",
+   "present": true,
+   "rows": 37714,
+   "sha256": "cdca735a2663774550c114096a8efda666b481021ea05161e62a93114011fc75"
+  },
+  {
+   "bytes": 2544,
+   "hash_ok": true,
+   "path": "scanner_manifest.json",
+   "present": true,
+   "rows": 0,
+   "sha256": "8bcbe948e3fd8b2e5da7dacc5f69d5a75fbb6d332fd0cbe578cfabb61e1ef9bf"
+  },
+  {
+   "bytes": 37756231,
+   "hash_ok": true,
+   "path": "certification/canonical_record_certification_2026-12-04a.csv",
+   "payload_path": "evidence/bundle_payload_staging_bundle_rel-2026-12-04a_2026-12-04a/certification/canonical_record_certification_2026-12-04a.csv",
+   "present": true,
+   "rows": 211311,
+   "sha256": "cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31"
+  },
+  {
+   "bytes": 4663,
+   "hash_ok": true,
+   "path": "certification/canonical_record_certification_summary_2026-12-04a.json",
+   "payload_path": "evidence/bundle_payload_staging_bundle_rel-2026-12-04a_2026-12-04a/certification/canonical_record_certification_summary_2026-12-04a.json",
+   "present": true,
+   "rows": 1,
+   "sha256": "f074fe9ca08bbffbff805999838dc08a31663a60de826be9ad358e4a29061258"
+  },
+  {
+   "bytes": 2687243,
+   "hash_ok": true,
+   "path": "certification/canonical_record_turnover_2026-12-04a.csv",
+   "payload_path": "evidence/bundle_payload_staging_bundle_rel-2026-12-04a_2026-12-04a/certification/canonical_record_turnover_2026-12-04a.csv",
+   "present": true,
+   "rows": 83534,
+   "sha256": "ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1"
+  }
+ ],
+ "generated_at_utc": "2026-12-04T09:06:47.611411+00:00",
+ "generation_id": "rel-2026-12-04a",
+ "generation_immutable": true,
+ "identity_admission_state": "BLOCKED_APPROVAL",
+ "kind": "staging_release_bundle",
+ "note": "research-only staging bundle; blocked/unavailable datasets emit no scanner signals",
+ "parent_release": null,
+ "payload_roots": {
+  "certification": "evidence/bundle_payload_staging_bundle_rel-2026-12-04a_2026-12-04a",
+  "generation": "releases/generations/rel-2026-12-04a"
+ },
+ "payload_sha256": {
+  "canonical/ohlcv_2015.csv": "10fbdee6aa8ab773c916c056061603e1ee786ed6d35b7f611611d86f7f4934a7",
+  "canonical/ohlcv_2016.csv": "88c0d2fb5744abcffb2833368b0fbcdec7e2825dd5b02f8fa976adb8d9f2aee1",
+  "canonical/ohlcv_2017.csv": "f48b1f484c88e39e055cb7cfa7220e5df84e3cbe0868e0de61f2457956faffce",
+  "canonical/ohlcv_2018.csv": "163f0abfdd313890652daed9e1d429b02d19d8c5ce83acceaae908b6f79aa4ee",
+  "canonical/ohlcv_2019.csv": "f709d79f7d6d9851a3de8216a34827c58b340be6bfb024e028f17454cad30c74",
+  "canonical/ohlcv_2020.csv": "7c6c6c6f7bd93bb6545fdec6fd80418995791fac8e36c18fc99f92e506bdacc7",
+  "canonical/ohlcv_2021.csv": "138ed845d03de8ef8cadc6a60e5b71e123079f068d12529eb9ec27c308ee3ac6",
+  "canonical/ohlcv_2022.csv": "ee7badf224382a098680b9353699a6850bc2f702eece02d6b9e4b24e2b56ae4f",
+  "canonical/ohlcv_2023.csv": "bff1ae29b50073aced0c83dad18d8e8bff0537b84f18a0ab6ccc5377fe54e28c",
+  "canonical/ohlcv_2024.csv": "0e30bbcc642152dd6db22d051f9d15db8e7467924de31c6153f2007dedd5f771",
+  "canonical/ohlcv_2025.csv": "196d48e3642dfe4f9f56ee284de1e7e2183117568510bfb2ece01e3e201c0390",
+  "canonical/ohlcv_2026.csv": "338f1637127b57338d14589d85c2c91f2874cb1af521a25641fdb0fca75720dd",
+  "certification/canonical_record_certification_2026-12-04a.csv": "cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31",
+  "certification/canonical_record_certification_summary_2026-12-04a.json": "f074fe9ca08bbffbff805999838dc08a31663a60de826be9ad358e4a29061258",
+  "certification/canonical_record_turnover_2026-12-04a.csv": "ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1",
+  "datasets/corporate_actions/corporate_actions.csv": "8f144ff8c2efc920a839f10ef6c12d73e3aa079ea0a3e246dc809bf90557872f",
+  "datasets/daily_ohlcv_extension/daily_ohlcv_extension.csv": "2a32817b67b947c4c4b2632dae14d2ab310cb9c668676422ca2324a555563dbc",
+  "datasets/floorsheet/floorsheet.csv": "a1192cb71559a89f9cf1a8b82428e08e8ed6ffe5e8487429ad61b2f792e5373a",
+  "datasets/lifecycle_unverified_history/lifecycle_unverified_history.csv": "f298b40d2fddb0ecbe926ea82cdc93dfcf73abeefd0b367a7c878bbb242025b4",
+  "datasets/market_indices/market_indices.csv": "f8152737502f6f9c7b19d17a1652ddbbaf708f420d071d3db9e245a091ebffc5",
+  "datasets/sector_history/sector_history.csv": "5264b442821c6a7a68b4d72090e50347e2d1ed9369aece9bec982688b2859cfe",
+  "datasets/sector_indices/sector_indices.csv": "459849804874c30f7a468f1ee289d7e4802fcca577c74655551e8405af1fc611",
+  "datasets/turnover_gap_fill/turnover_gap_fill.csv": "5a8dad0edd8d87f58c0c3ca52b24728b61b3ae3d65db2cef734b4e4df071b7f3",
+  "held/duplicate_groups.csv": "efa652b6b5d1cccd5689313f85dbf3d9f8ca89bed03f5f9ad9fc0495764216ab",
+  "held/duplicate_reconciliation.json": "596dde510dcd400008a3d61c58b537d3651327075d0ec04c4b08e5b50310d66b",
+  "held/held_records.csv": "cdca735a2663774550c114096a8efda666b481021ea05161e62a93114011fc75",
+  "scanner_manifest.json": "8bcbe948e3fd8b2e5da7dacc5f69d5a75fbb6d332fd0cbe578cfabb61e1ef9bf"
+ },
+ "production_activation": false,
+ "record_eligibility": {
+  "certification_ledger": "certification/canonical_record_certification_2026-12-04a.csv",
+  "certification_ledger_sha256": "cb77dbfd4538314d587113b014db4a80fbce5992a01853b75b0f2f80c69b6f31",
+  "certification_summary": "certification/canonical_record_certification_summary_2026-12-04a.json",
+  "certification_summary_sha256": "f074fe9ca08bbffbff805999838dc08a31663a60de826be9ad358e4a29061258",
+  "eligible_records": 0,
+  "rule": "record consumable only if ALL certification dimensions VERIFIED/RAW_UNADJUSTED; turnover_evidence passes when the value is re-derived Decimal-exact into the generation-bound sidecar; missing evidence dimensions stay UNVERIFIED and block",
+  "turnover_sidecar": "certification/canonical_record_turnover_2026-12-04a.csv",
+  "turnover_sidecar_sha256": "ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1"
+ },
+ "release_id": "rel-2026-12-04a",
+ "release_manifest_sha256": "dea9ac3985da40ee36270e74d7b466e6f9184a11dd4c43dc723e8ee92109c41c",
+ "research_only": true,
+ "restrictions": [
+  "no BUY signals from uncertified records",
+  "research_only/reference_bound partitions are not admitted data",
+  "broker_aggregates producer unavailable",
+  "identity corrections BLOCKED_APPROVAL pending signed P166 approvals",
+  "duplicate resolution PENDING_AUTHENTICATED_POLICY"
+ ],
+ "scanner_manifest_sha256": "8bcbe948e3fd8b2e5da7dacc5f69d5a75fbb6d332fd0cbe578cfabb61e1ef9bf",
+ "schema": "nepse-release-manifest/2",
+ "schema_version": 1,
+ "staging_only": true
+}

@@ -1,0 +1,64 @@
+{
+ "kind": "p275_nlo_status_investigation",
+ "stamp": "2026-12-01",
+ "symbol": "NLO",
+ "security_name": "Nepal Lube Oil Limited",
+ "security_id": 198,
+ "question": "Is NLO suspended? Zero trades since 2026-09-30 despite official status A.",
+ "finding": "NOT_SUSPENDED — officially Active and Permitted to Trade as of 2026-12-01",
+ "evidence": [
+  {
+   "source": "NEPSE official API /api/nots/security/198 (via nepse_client)",
+   "captured": "evidence/captures/nlo_status_2026-12-01/",
+   "fields": {
+    "permittedToTrade": "Y",
+    "activeStatus": "A",
+    "instrumentType": "EQ/A",
+    "listingDate": "1986-12-14",
+    "tradingStartDate": "2007-07-29",
+    "lastUpdatedDateTime": "2026-09-30T11:26:59"
+   }
+  },
+  {
+   "source": "NEPSE official API /api/nots/news/media/company-news (9,217 items, symbol=NLO -> 22 items)",
+   "captured": "evidence/captures/nlo_status_2026-12-01/company_news_NLO_*.json",
+   "finding": "No suspension/trading-halt notice in official feed; documents bonus issues only"
+  },
+  {
+   "source": "secondary (hamroshare.com.np, sran.com.np)",
+   "finding": "sporadic liquidity — last trades 2026-09-30 (60 qty), 2026-09-24, 2026-08-18, 2026-04-07, 2026-02-02, 2026-01-14, 2025-12-14; ~1.0M shares outstanding, trades weeks-months apart is normal"
+  }
+ ],
+ "corporate_actions_documented": [
+  {
+   "type": "BONUS",
+   "pct": 15,
+   "fiscal_year": "2082-2083",
+   "book_close": "2026-09-21 (Gregorian per NEPSE news body)",
+   "announced": "2026-09-13",
+   "news_id": 70657
+  },
+  {
+   "type": "BONUS",
+   "pct": 20,
+   "fiscal_year": "2081-2082",
+   "book_close": "2025-09-28",
+   "announced": "2025-09-18"
+  },
+  {
+   "type": "RIGHT_ISSUE",
+   "ratio": "1:2",
+   "fiscal_year": "2081-2082",
+   "book_close": "2025-02-09",
+   "announced": "2025-01-24"
+  },
+  {
+   "type": "CASH_DIVIDEND",
+   "pct": 6.05264,
+   "fiscal_year": "2082-2083"
+  }
+ ],
+ "interpretation": "Zero-trade streak since 2026-09-30 is consistent with (a) extreme illiquidity of a ~NPR 28Cr company and (b) the 15% bonus ex-date adjustment around 2026-09-18; NOT a suspension. Official feed contains zero halt/suspension notices across 22 NLO filings 2019-2026.",
+ "lifecycle_note": "listingDate 1986-12-14 and tradingStartDate 2007-07-29 both predate every local archive (Chukul 2012+, floorsheets 2014-05+); first executed trade is unreachable -> lifecycle row correctly remains unverified.",
+ "admitted_records": 0
+}

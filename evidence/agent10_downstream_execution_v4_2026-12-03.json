@@ -1,0 +1,939 @@
+{
+ "artifact": "agent10_downstream_execution_v3_2026-12-03",
+ "ledger": "evidence/agent10_correction_request_ledger_v4_2026-12-03.csv",
+ "consumer_sha": "tools/agent10_downstream_consumer_v3.py@v4-ledger",
+ "requests": 1489,
+ "dispositions": {
+  "STAGED_PENDING_APPROVAL": 1397,
+  "REJECT_INVALID_GEOMETRY": 21,
+  "INCOMPLETE_EVIDENCE": 65,
+  "REFERENCE_ONLY": 6
+ },
+ "non_staged_sample": [
+  {
+   "key": [
+    "AHPC",
+    "2015-12-06",
+    "close"
+   ],
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REVIEW_READY"
+  },
+  {
+   "key": [
+    "AHPC",
+    "2015-12-06",
+    "high"
+   ],
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REVIEW_READY"
+  },
+  {
+   "key": [
+    "AHPC",
+    "2015-12-06",
+    "low"
+   ],
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REVIEW_READY"
+  },
+  {
+   "key": [
+    "AHPC",
+    "2015-12-06",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "AHPC",
+    "2015-12-06",
+    "volume"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "AHPC",
+    "2016-05-12",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "AHPC",
+    "2016-08-17",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "AHPC",
+    "2016-08-21",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "AHPC",
+    "2016-09-25",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "AHPC",
+    "2016-12-08",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "AHPC",
+    "2017-05-11",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "AHPC",
+    "2017-10-16",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "AHPC",
+    "2018-01-03",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "AHPC",
+    "2019-09-19",
+    "open"
+   ],
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REVIEW_READY"
+  },
+  {
+   "key": [
+    "AHPC",
+    "2019-09-19",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "AHPC",
+    "2020-01-16",
+    "open"
+   ],
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REVIEW_READY"
+  },
+  {
+   "key": [
+    "AHPC",
+    "2020-01-16",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "API",
+    "2017-02-08",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "API",
+    "2017-11-05",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "API",
+    "2017-12-17",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "API",
+    "2017-12-21",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "API",
+    "2018-01-23",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "HIDCL",
+    "2017-04-23",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "MERO",
+    "2017-04-06",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "MERO",
+    "2017-04-06",
+    "volume"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "MERO",
+    "2017-04-27",
+    "close"
+   ],
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REVIEW_READY"
+  },
+  {
+   "key": [
+    "MERO",
+    "2017-04-27",
+    "high"
+   ],
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REVIEW_READY"
+  },
+  {
+   "key": [
+    "MERO",
+    "2017-04-27",
+    "low"
+   ],
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REVIEW_READY"
+  },
+  {
+   "key": [
+    "MERO",
+    "2017-04-27",
+    "open"
+   ],
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REVIEW_READY"
+  },
+  {
+   "key": [
+    "MERO",
+    "2017-04-27",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "MERO",
+    "2017-05-09",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "MERO",
+    "2017-05-09",
+    "volume"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "MERO",
+    "2017-05-22",
+    "close"
+   ],
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REVIEW_READY"
+  },
+  {
+   "key": [
+    "MERO",
+    "2017-05-22",
+    "high"
+   ],
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REVIEW_READY"
+  },
+  {
+   "key": [
+    "MERO",
+    "2017-05-22",
+    "low"
+   ],
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REVIEW_READY"
+  },
+  {
+   "key": [
+    "MERO",
+    "2017-05-22",
+    "open"
+   ],
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REVIEW_READY"
+  },
+  {
+   "key": [
+    "MERO",
+    "2017-05-22",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "MERO",
+    "2017-08-15",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "MERO",
+    "2017-08-30",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "MERO",
+    "2017-11-14",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "MERO",
+    "2017-11-16",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "MERO",
+    "2018-01-09",
+    "close"
+   ],
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REVIEW_READY"
+  },
+  {
+   "key": [
+    "MERO",
+    "2018-01-09",
+    "high"
+   ],
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REVIEW_READY"
+  },
+  {
+   "key": [
+    "MERO",
+    "2018-01-09",
+    "low"
+   ],
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REVIEW_READY"
+  },
+  {
+   "key": [
+    "MERO",
+    "2018-01-09",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "MERO",
+    "2018-01-09",
+    "volume"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "MERO",
+    "2018-01-31",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2014-09-18",
+    "close"
+   ],
+   "disposition": "REFERENCE_ONLY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REFERENCE_ONLY_PRE2015"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2014-09-18",
+    "high"
+   ],
+   "disposition": "REFERENCE_ONLY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REFERENCE_ONLY_PRE2015"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2014-09-18",
+    "low"
+   ],
+   "disposition": "REFERENCE_ONLY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REFERENCE_ONLY_PRE2015"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2014-09-18",
+    "open"
+   ],
+   "disposition": "REFERENCE_ONLY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REFERENCE_ONLY_PRE2015"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2014-09-18",
+    "turnover"
+   ],
+   "disposition": "REFERENCE_ONLY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REFERENCE_ONLY_PRE2015"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2014-09-18",
+    "volume"
+   ],
+   "disposition": "REFERENCE_ONLY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REFERENCE_ONLY_PRE2015"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2015-04-22",
+    "close"
+   ],
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REVIEW_READY"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2015-04-22",
+    "high"
+   ],
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REVIEW_READY"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2015-04-22",
+    "low"
+   ],
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REVIEW_READY"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2015-04-22",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2015-04-22",
+    "volume"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2015-06-25",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2015-09-06",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2015-11-03",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2015-12-06",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2015-12-06",
+    "volume"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2016-05-15",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2016-08-14",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2016-08-15",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2016-08-22",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2017-01-10",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2017-02-15",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2017-04-23",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2017-04-24",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2017-04-27",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2017-06-28",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2017-08-17",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2017-08-20",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2017-08-21",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2017-08-23",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2017-11-01",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2017-11-30",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2017-12-05",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2018-01-07",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2018-01-16",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SKBBL",
+    "2018-01-21",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SPDL",
+    "2017-05-28",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SPDL",
+    "2017-06-07",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SPDL",
+    "2017-07-31",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SPDL",
+    "2017-11-20",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SPDL",
+    "2017-11-30",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SPDL",
+    "2020-07-27",
+    "open"
+   ],
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REVIEW_READY"
+  },
+  {
+   "key": [
+    "SPDL",
+    "2020-07-27",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  },
+  {
+   "key": [
+    "SPDL",
+    "2020-08-05",
+    "open"
+   ],
+   "disposition": "REJECT_INVALID_GEOMETRY",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "REVIEW_READY"
+  },
+  {
+   "key": [
+    "SPDL",
+    "2020-08-05",
+    "turnover"
+   ],
+   "disposition": "INCOMPLETE_EVIDENCE",
+   "calendar": "VERIFIED_OPEN",
+   "completeness": "INCOMPLETE_EVIDENCE"
+  }
+ ],
+ "release_gate_approval_present": true,
+ "approval_cryptographically_authenticated": false,
+ "promotion": "STAGED_ONLY_NO_VALID_APPROVAL",
+ "admitted_records": 0,
+ "research_only": true
+}

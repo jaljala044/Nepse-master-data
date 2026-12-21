@@ -1,0 +1,69 @@
+{
+ "task": "T18_integration_evidence",
+ "generated": "2026-12-02",
+ "producer": {
+  "repo": "jaljala044/Nepse-master-data",
+  "branch": "t04_t08-incremental-acquisition",
+  "ledger_sha256": "59ff0dce7a86f758a4bbe3b69d68b3fc369174800a6affe5a5261e0532cbe6c2",
+  "t17_manifest": "b0325fea18201ae3f1fd4e60972b65ed2fe70c592159bfae4bd6e57e8e0632be"
+ },
+ "rejection_verification": {
+  "total_checks": 633,
+  "rejected": 633,
+  "leaks": [],
+  "pair_integrity_dates": 3,
+  "detail": {
+   "pairs": {
+    "2025-12-01|hf": "NO_T13_ROW",
+    "2025-12-02|hf": "NO_T13_ROW",
+    "2025-12-03|hf": "NO_T13_ROW"
+   },
+   "oc_mismatch": {},
+   "no_reference": {},
+   "pair_candidates": {},
+   "restricted_oc_mismatch": {
+    "tested": 200,
+    "rejected": 200
+   },
+   "restricted_no_reference": {
+    "tested": 30,
+    "rejected": 30
+   },
+   "restricted_identity_unresolved": {
+    "tested": 200,
+    "rejected": 200
+   },
+   "restricted_partial_coverage": {
+    "tested": 200,
+    "rejected": 200
+   }
+  }
+ },
+ "agent2_scanner_smc": {
+  "status": "INTEGRATION_PASS",
+  "consumer_head": "336fcff47f3a0abed3f53fa0269b39cf11f5e983",
+  "module": "backend/app/smc_features.py",
+  "input_rows": 40,
+  "input_first": "2026-06-30",
+  "input_last": "2026-08-26",
+  "output_keys": [
+   "status",
+   "as_of_session",
+   "history_sessions",
+   "timeframes",
+   "fvg",
+   "liquidity_sweeps",
+   "premium_discount",
+   "score",
+   "score_note",
+   "evidence_counts",
+   "limitations"
+  ],
+  "caveat": "open/close are first/last EXECUTED prices (T13), not official exchange OC"
+ },
+ "agent3_backtest": "see evidence/t16_integration_results.json (INTEGRATION_PASS @ cc69617d)",
+ "agent8_canonical": "PARTIAL \u2014 PR#45 release engine not executed against partitions",
+ "agent9_application": "PR#546 runtime_generation suite 13/13 pass (generation-manifest consumer)",
+ "agent11_qa": "PR#549 backtest QA suite 45/45 pass",
+ "admitted_records": 0
+}

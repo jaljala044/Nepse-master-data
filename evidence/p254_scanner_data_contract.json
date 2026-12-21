@@ -1,0 +1,30 @@
+{
+ "task": "P254",
+ "generated": "2026-12-01",
+ "version": "1.0.0",
+ "scope": "research_only",
+ "fields": {
+  "security_id": "string \u2014 required, from security_master",
+  "symbol": "string \u2014 required",
+  "trade_date": "YYYY-MM-DD \u2014 required",
+  "open/high/low/close": "decimal string \u2014 required",
+  "volume": "decimal string \u2014 required",
+  "turnover": "decimal string \u2014 optional",
+  "ca_adjustment_status": "UNADJUSTED|ADJUSTED|UNKNOWN \u2014 required, never inferred",
+  "source_lineage": "lineage_id \u2014 required",
+  "evidence_ref": "sha256 of source file \u2014 required",
+  "quality_score": "component scores \u2014 required",
+  "research_eligibility": "P253 status \u2014 required",
+  "missing_fields": "list \u2014 required",
+  "temporal_validity": "PIT verified|unverified \u2014 required"
+ },
+ "rejection_rules": [
+  "identity_unresolved -> reject",
+  "ca_adjustment_unavailable -> mark UNKNOWN, not reject",
+  "source_conflict -> HOLD_SOURCE_CONFLICT",
+  "ohlcv_incomplete -> reject",
+  "pit_not_established -> reject"
+ ],
+ "production_activation": false,
+ "admitted_records": 0
+}

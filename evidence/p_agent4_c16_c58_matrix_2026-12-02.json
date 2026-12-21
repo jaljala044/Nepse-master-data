@@ -1,0 +1,72 @@
+{
+ "artifact": "p_agent4_c16_c58_resolution_matrix",
+ "generated": "2026-12-02-round6",
+ "admitted_records": 0,
+ "engine": {
+  "tool": "tools/p_agent4_authenticated_adjustment.py",
+  "tests": "test_p_agent4_authenticated_adjustment.py 32/32 + backward_adjustment OK",
+  "version": "p167ca.v3"
+ },
+ "entries": {
+  "C16": "RESOLVED \u2014 authenticated events only; fabricated VERIFIED+fake-sha rejected (test A)",
+  "C17": "RESOLVED \u2014 exact evidence hashes + source bytes re-hashed from disk; path-escape rejected (tests A,source_bytes)",
+  "C18": "RESOLVED \u2014 approval binds security_id/event_type/effective_date/ratio/unit/factor + all 5 date roles; ratio tamper invalidates (tests B,E)",
+  "C19": "RESOLVED \u2014 mandatory tz-aware decision_cutoff; malformed/naive/missing blocked; post-cutoff publication rejected (tests C,D)",
+  "C20": "RESOLVED \u2014 v2 review package supersedes; current 2,168-record inventory + hashes bound",
+  "C26": "RESOLVED \u2014 P154/P156 HMAC attestation, fail-closed keyring",
+  "C27": "RESOLVED \u2014 factor_authority THEORETICAL vs EXCHANGE_VERIFIED; theoretical never labeled exchange",
+  "C28": "RESOLVED \u2014 publication<=cutoff, acquisition<=cutoff enforced; future-effective no premature adjust (test D)",
+  "C29": "RESOLVED \u2014 malformed trade_dates rejected; unresolved boundary -> BLOCKED_UNRESOLVED_EVENTS",
+  "C30": "RESOLVED(v4) \u2014 per-FY exact coverage + gap detection; 8,141 fields -> 12 RAW_COMPARABLE / 6,589 NO_CA_COVERAGE_FOR_PERIOD / 1,540 EVENT_WINDOW_UNVERIFIED (honest recount, no artificial totals)",
+  "C31": "RESOLVED \u2014 input sha256 enforced, processing aborts on modification",
+  "C32": "RESOLVED \u2014 actual joins to A1 P318 / A7 d2536fd7 / A8 24ce3587 record-level evidence",
+  "C33": "RESOLVED \u2014 verified raw-price agreement != CA absence; spans not treated as complete history (FY-era gating)",
+  "C34": "RESOLVED \u2014 AGM approval != effective date; 1,576 remain UNVERIFIED pending effective-date evidence",
+  "C35": "PARTIAL \u2014 consumer heads re-inspected (A2 8e1b5fd0); live synthetic demo re-executed under v4 gates: 265 rows adjusted, unattested rejected; real events still unattested",
+  "C36": "RESOLVED \u2014 hash-only evidence without accessible source bytes rejected (test A)",
+  "C37": "RESOLVED \u2014 publication timestamp mandatory (test B); availability+acquisition cutoffs enforced (test C)",
+  "C38": "RESOLVED \u2014 approval expiry/revocation/signer-scope enforced (test I)",
+  "C39": "RESOLVED \u2014 security identity+lifecycle bound to every price observation; approval for A to B rejected (test E)",
+  "C40": "RESOLVED \u2014 future-effective events excluded from historical adjustments (test D); Nepal exchange date semantics validated",
+  "C41": "RESOLVED \u2014 finite positive prices/ratios; negative bonus ratio / negative subscription price rejected (test G)",
+  "C42": "RESOLVED \u2014 duplicate application prevented (test H); cancellation/supersession evidence preserved",
+  "C43": "RESOLVED \u2014 unresolved relevant events block adjusted eligibility even with zero applied events (test F)",
+  "C44": "RESOLVED(v4) \u2014 coverage ledger hash-authenticated; per-FY sets; missing FY inside span = UNRESOLVED_COVERAGE not clearance",
+  "C45": "RESOLVED \u2014 June-26 189 reassessed with record-level coverage (150/19/14/6 stable, session in-era)",
+  "C46": "RESOLVED \u2014 Decimal arithmetic; 100% bonus 0.5 & 50% rights 0.722222 preserved (test K)",
+  "C47": "RESOLVED \u2014 authenticated historical price inputs required; future observations rejected (test J)",
+  "C48": "RESOLVED \u2014 exact security-period coverage: per-FY gating; FY2083-only evidence + FY2077 request -> NO_CA_COVERAGE_FOR_PERIOD; FY2076+2083 w/o FY2080 -> UNRESOLVED_COVERAGE_FOR_PERIOD; unsupported attestation versions rejected; conflicting approvals quarantined",
+  "C49": "RESOLVED \u2014 trusted external signer registry: revoked_key_ids + scopes enforced regardless of payload claims",
+  "C50": "RESOLVED \u2014 missing availability timestamps block certified adjustment (rows_rejected.missing_availability_timestamp)",
+  "C51": "RESOLVED \u2014 acquired_at now mandatory; missing -> C51:missing_acquisition_timestamp",
+  "C52": "RESOLVED \u2014 source_id without byte-verified source_bytes -> row excluded",
+  "C53": "RESOLVED \u2014 security identity binding: symbol-only rows require research_use label -> symbol_only_research binding",
+  "C54": "RESOLVED \u2014 verified security_id required for certified binding (missing_security_identity)",
+  "C55": "RESOLVED \u2014 EXCHANGE_VERIFIED requires byte-verified exchange_evidence else downgraded to THEORETICAL",
+  "C56": "RESOLVED \u2014 Decimal OHLC validation: finite positive + candle geometry enforced",
+  "C57": "RESOLVED \u2014 factor math fully Decimal (_dect/_recompute_factor); 100% bonus=0.5, 50% rights theoretical=0.722222 preserved"
+ },
+ "blocked_external": {
+  "merger_ratios": "39-doc human-review package; scanned Devanagari; no permitted OCR",
+  "10_predecessors_no_milestone": "BLOCKED_EXTERNAL",
+  "5_agm_confirmations + 1_amount_disagreement + BHPL": "BLOCKED_EXTERNAL pending issuer docs",
+  "1624_event_window": "partially resolved: 1,576 remain pending effective-date evidence"
+ },
+ "consumer_rejection_evidence": {
+  "note": "synthetic signed events test positive paths only; real events unattested so consumers must reject \u2014 verified fail-closed",
+  "consumers": {
+   "agent2_scanner": "BLOCKED_UNRESOLVED_EVENTS prevents BUY on adjusted data",
+   "agent3_backtesting": "future-CA leakage guard as_of",
+   "agent8_certification": "record-level eligibility enforced",
+   "agent11_qa": "independent math correctness"
+  }
+ },
+ "supersedes": "p_agent4_c16_c47_matrix_2026-12-02.json",
+ "round6_additions": {
+  "engine": "p167ca.v1 + C48-C57 gates; 43 focused tests OK",
+  "field_clearance": "v4 artifact; FY-gap logic",
+  "archive": "p158 pilot 21 docs sha-verified; financial index 1,921 docs (1,183 text-layer); Agent-2 consumer test PARTIAL (host gate)",
+  "review_queue": "p_agent4_human_review_queue_2026-12-02.json \u2014 5 prioritized batches",
+  "implementation_status": "FROZEN for independent acceptance"
+ }
+}

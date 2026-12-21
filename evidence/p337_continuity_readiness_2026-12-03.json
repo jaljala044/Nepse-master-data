@@ -1,0 +1,71 @@
+{
+ "artifact": "p337_zero_cost_continuity_readiness",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "producer": {
+  "repo": "jaljala044/Nepse-master-data",
+  "branch": "agent1/p333-p337-final-data-reconciliation",
+  "note": "head recorded post-commit; code under test incl. P335 gates"
+ },
+ "consumer": {
+  "agent9": "nepse-elite-ai-scanner-pro agent9/final-application-integration @ 8f77d6fe",
+  "agent8": "md-agent8-release @ ce766ce1, generation rel-2026-12-02n, bundle staging_bundle_rel-2026-12-02n_2026-12-02s"
+ },
+ "live_incremental_run": {
+  "command": "NEPSE_STAGING_ROOT=<shared> python3 tools/continuous_ingest.py run --incremental --max-days 10",
+  "window": {
+   "start_exclusive": "2026-11-27",
+   "target": "2026-12-03",
+   "sessions": [
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03"
+   ]
+  },
+  "results": {
+   "2026-11-29": {
+    "session_class": "MISSING_EVIDENCE",
+    "official": "INVALID_PAYLOAD empty content[]",
+    "floorsheet": "PROVIDER_OUTAGE",
+    "note": "never classified non-trading"
+   },
+   "2026-11-30": {
+    "session_class": "MISSING_EVIDENCE",
+    "sources": "all OK 716 rows",
+    "note": "NOT_IN_CALENDAR - observed trading != certified"
+   },
+   "2026-12-01": {
+    "session_class": "MISSING_EVIDENCE",
+    "sources": "all OK 700 rows"
+   },
+   "2026-12-02": {
+    "session_class": "MISSING_EVIDENCE",
+    "sources": "all OK 732 rows"
+   },
+   "2026-12-03": {
+    "session_class": "MISSING_EVIDENCE",
+    "official": "OK intraday revision .r1 = 345 content rows",
+    "floorsheet": "PROVIDER_OUTAGE HTTP404",
+    "obs_class": "MISSING_EVIDENCE + INCOMPLETE_SESSION on all 345 rows"
+   }
+  },
+  "revision_preservation": "nepse_official_today_price/2026-12-03.r1.json REVISION_OBSERVED; sharesansar MEL.r1-r5 REVISION_OBSERVED",
+  "retry_queue": "uncertified dates remain queued; checkpoint contiguous advance stays at certified 2026-11-27"
+ },
+ "consumer_execution": {
+  "agent1_bundle_rejection": "staging_bundle_2026-10-29.json correctly REJECTED by consumer (no certification-summary binding) - contract boundary preserved",
+  "dry_run": "staging_release_refresh.py --dry-run @8f77d6fe: DRY-RUN OK files=23 rows=549805 blocked=[broker_aggregates]",
+  "orchestrator": "staging_refresh_orchestrator.sh --expected-digest 576f4387... @8f77d6fe: stale in_progress verified -> manifest validated -> import committed -> verify-db+readbacks passed -> freshness stale=True calendar=UNKNOWN -> checkpoint committed rc=0",
+  "rollback_demo": "prior run with bad readback SQL: import committed -> readback failed -> rollback attempted, last_failure.json status=failed_generation, committed checkpoint unchanged",
+  "app_readback": "uvicorn app.main:app @8f77d6fe: GET /health {status:ok,mode:research_only}; GET /v1/market-health -> insufficient_evidence / preserve_capital / PRESERVE_CAPITAL"
+ },
+ "manifest_sha256": "6f3fb9e0b486f6c2674efc0d656eb75bc396111b3de547e11981338bcaa06d8c",
+ "financial": {
+  "additional_development_expenditure_usd": 0,
+  "additional_monthly_operating_expenditure_usd": 0,
+  "paid_services_activated": "NONE",
+  "production_ai_recommendations": "DISABLED"
+ }
+}

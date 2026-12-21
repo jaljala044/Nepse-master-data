@@ -1,0 +1,18 @@
+{
+ "artifact": "p316_release_reconciliation",
+ "generated": "2026-12-02",
+ "present_partition_keys": 525204,
+ "verified_tier_a_keys": 213051,
+ "candidate_keys": 0,
+ "overlap_with_verified_tier_a": 0,
+ "overlap_with_all_partitions": 0,
+ "overlap_keys_sample": [],
+ "new_records_if_admitted": 0,
+ "agent8_canonical_release": {
+  "branch": "agent8/canonical-release",
+  "ohlcv_coverage_reported": 211311,
+  "note": "agent8 canonical release builds on the same verified partition; candidates are disjoint by construction (missing = universe - verified)"
+ },
+ "conflicts": "none possible \u2014 candidates only exist where no partition (verified/partial/quarantine) holds a row",
+ "admitted_records": 0
+}

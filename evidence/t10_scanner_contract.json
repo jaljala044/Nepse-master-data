@@ -1,0 +1,16 @@
+{
+ "task": "T10_scanner_features",
+ "generated": "2026-12-02",
+ "verified_intraday_partitions": "evidence/t06_intraday/*.csv.gz (168 hf dates) + t05_oc_promotion_candidates for mazinod13/yonepse verified dates",
+ "features": {
+  "bos_choch": "ALLOWED on VERIFIED_TIMESTAMP partitions only (207 date-source pairs)",
+  "fvg": "ALLOWED intraday on verified partitions; daily-proxy otherwise flagged",
+  "liquidity_sweeps": "ALLOWED on verified partitions \u2014 executed-transaction sweeps only, NOT order-book depth",
+  "volume_confirmation": "ALLOWED where VOLUME/TURNOVER ELIGIBLE_RESEARCH in field decisions",
+  "ict_timing": "ALLOWED on verified timestamps (session 10:46-15:00 NPT, tz=Asia/Kathmandu implicit +05:45)",
+  "t2_execution": "daily-settlement assumption only; timestamp evidence does NOT prove T+2 fillability"
+ },
+ "restrictions": "no order-book depth inference; uncertified dates UNAVAILABLE; missing candles never fabricated",
+ "consumer_tests": "tests/test_t08_t09_consumers.py pattern extends to t06 partitions",
+ "admitted_records": 0
+}

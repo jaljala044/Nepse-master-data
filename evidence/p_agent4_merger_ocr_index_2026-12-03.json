@@ -1,0 +1,1089 @@
+{
+ "artifact": "p_agent4_merger_ocr_index",
+ "generated": "2026-12-03",
+ "agent": 4,
+ "purpose": "T02 OCR recovery of re-acquired merger PDFs; text is UNVERIFIED research output, not admitted evidence",
+ "admitted_records": 0,
+ "documents": [
+  {
+   "news_id": 55655,
+   "doc_file": "55655_63e8fc4c5c508f21.pdf",
+   "doc_sha256": "63e8fc4c5c508f21c2c892421a3acbe2771e580a30bc0a85f6e85d7b91a4a747",
+   "doc_bytes": 310029,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "da2c520749b2f5653bce16e548d36900f3c66c44beea28323d1c510e2721ddca",
+     "image_file": "/private/tmp/merger_ocr_work/55655/emb-000.jpg",
+     "tsv_sha256": "9cf4fda091940b96837b6f049d9b5269aa6e68b900afca076761969e779828b1",
+     "chars": 1074,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/55655/page-001.txt",
+     "mean_conf": 88.246
+    },
+    {
+     "page": 2,
+     "image_sha256": "d896b2879079e59cc0be45c8dd69026fa69039dec645a16b27bd7ac658183445",
+     "image_file": "/private/tmp/merger_ocr_work/55655/emb-001.jpg",
+     "tsv_sha256": "535c0b343485e6a16bda9de8404d50e0fa05630056aa2873ee14082b61cf79d6",
+     "chars": 1184,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/55655/page-002.txt",
+     "mean_conf": 83.085
+    }
+   ]
+  },
+  {
+   "news_id": 55680,
+   "doc_file": "55680_c75bb581f2f3fbdf.pdf",
+   "doc_sha256": "c75bb581f2f3fbdf07713999940cfbeefbd2bf245fa86b7e4f29116109f1537f",
+   "doc_bytes": 279167,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "1a5b0c8d0a80ef2a75a011695c3a348ab69a775fa55f5e844038681a936da392",
+     "image_file": "/private/tmp/merger_ocr_work/55680/emb-000.jpg",
+     "tsv_sha256": "751dc00ade360efc3d9984f362c6385db306b8490f1d98c5a55b4f19f9dddd5d",
+     "chars": 1121,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/55680/page-001.txt",
+     "mean_conf": 83.344
+    }
+   ]
+  },
+  {
+   "news_id": 55681,
+   "doc_file": "55681_3e1c1c52fe0f4b1b.pdf",
+   "doc_sha256": "3e1c1c52fe0f4b1b4024b3191afc2f8565a07979920273f08dac1eeb5b162b0d",
+   "doc_bytes": 266686,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "7d654391a9714842cb4f3eb7ecd8814789af1fdd0c582248efbd3baec8309987",
+     "image_file": "/private/tmp/merger_ocr_work/55681/emb-000.jpg",
+     "tsv_sha256": "c45c2c3757f19922b581a505060c923bb72497d72ec8b6a366952fb7f071100d",
+     "chars": 1527,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/55681/page-001.txt",
+     "mean_conf": 87.34
+    }
+   ]
+  },
+  {
+   "news_id": 55682,
+   "doc_file": "55682_e9e67d4d1c13fd92.pdf",
+   "doc_sha256": "e9e67d4d1c13fd9297eb224797679842adb89b60feb83639cb6bb55ebf7734e8",
+   "doc_bytes": 292144,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "b829e51585d172d90f8e37b7949adf44f7eecc516baf56445b192e2ed0e00771",
+     "image_file": "/private/tmp/merger_ocr_work/55682/emb-000.jpg",
+     "tsv_sha256": "75902548eaa0bbb6ffeb4e0c7bd97a47433396b5876b5769eac94626c9893828",
+     "chars": 1342,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/55682/page-001.txt",
+     "mean_conf": 85.939
+    }
+   ]
+  },
+  {
+   "news_id": 56477,
+   "doc_file": "56477_44def80ce3c74491.pdf",
+   "doc_sha256": "44def80ce3c74491457bb571514a73435dd761b4fe280f634daedc601bbbddb9",
+   "doc_bytes": 579454,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "55fa3eb98a2ff6cb70cf6866df28622115429f95a0a2db10e1a5fac888170e89",
+     "image_file": "/private/tmp/merger_ocr_work/56477/emb-000.jpg",
+     "tsv_sha256": "c8f653916616424d2958db3e6317679f2a1da70b9ee9adb2cb74fe67fe526abb",
+     "chars": 1474,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/56477/page-001.txt",
+     "mean_conf": 76.461
+    }
+   ]
+  },
+  {
+   "news_id": 56523,
+   "doc_file": "56523_788eae525be447f1.pdf",
+   "doc_sha256": "788eae525be447f1168aa2e0f89b1bdbf79841880174276e0a01f739e170f2b6",
+   "doc_bytes": 1169393,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "3b02af900891096aec858dc3fc96c5853a466326642b55f1cf4475873a248b34",
+     "image_file": "/private/tmp/merger_ocr_work/56523/emb-000.jpg",
+     "tsv_sha256": "6b9a346223dcd6884696f08ce7b4468fb0f604afcacc5bee1547e96ac3806b0c",
+     "chars": 904,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/56523/page-001.txt",
+     "mean_conf": 87.015
+    },
+    {
+     "page": 2,
+     "image_sha256": "aeb2fef6a9cb73c3484b07575862d8082a0d31de46a4561971ace8831450de67",
+     "image_file": "/private/tmp/merger_ocr_work/56523/emb-001.jpg",
+     "tsv_sha256": "c792058c8d8a1e099216e502daa30dda745c0908f8fc058cb2dd9ce18265596e",
+     "chars": 2141,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/56523/page-002.txt",
+     "mean_conf": 88.254
+    },
+    {
+     "page": 3,
+     "image_sha256": "c4fd0efca5af20f424a623147eb1c0d83df7f3e50e03e704f19e8777b925d143",
+     "image_file": "/private/tmp/merger_ocr_work/56523/emb-002.jpg",
+     "tsv_sha256": "e235f600914982dbd850cf16e0986d83dd5d07063e874449b3cdcc98a2aa676b",
+     "chars": 3075,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/56523/page-003.txt",
+     "mean_conf": 89.374
+    },
+    {
+     "page": 4,
+     "image_sha256": "bffb9500bb0ca9000b692b507b00f9e20c0888bf2f772f382a27d2af9f52c35b",
+     "image_file": "/private/tmp/merger_ocr_work/56523/emb-003.jpg",
+     "tsv_sha256": "ea1376b88860d21cf0a6a9b2c406881e7019d6116b53d367e6eab1f67cb8b4d5",
+     "chars": 1299,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/56523/page-004.txt",
+     "mean_conf": 87.277
+    }
+   ]
+  },
+  {
+   "news_id": 56538,
+   "doc_file": "56538_65f70d22dcffd7f6.pdf",
+   "doc_sha256": "65f70d22dcffd7f62e4731f3f02d4055b794f3fae210a3989c478a7bd19b6275",
+   "doc_bytes": 544986,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "86a19329124a8d357099d0bdc4ff627c7806a76d81168694400c18e3408f0fd3",
+     "image_file": "/private/tmp/merger_ocr_work/56538/emb-000.jpg",
+     "tsv_sha256": "d63b0303fdaaa2a3148c962c8f64de02c6c240925f42f050902a3f6f6f01dc06",
+     "chars": 836,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/56538/page-001.txt",
+     "mean_conf": 88.47
+    },
+    {
+     "page": 2,
+     "image_sha256": "25f0bd1188ab24b33958556991fc0592249dc5856eabaef78ffb008bf139dc2c",
+     "image_file": "/private/tmp/merger_ocr_work/56538/emb-001.jpg",
+     "tsv_sha256": "38fc05f8ba4cc2db367815f57bd5a45909c1782073c0e45e5e06151ef91ae42e",
+     "chars": 1189,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/56538/page-002.txt",
+     "mean_conf": 85.405
+    }
+   ]
+  },
+  {
+   "news_id": 57555,
+   "doc_file": "57555_321fbf5e65a88a85.pdf",
+   "doc_sha256": "321fbf5e65a88a85d05ba1493db4821a087e5fd7f447d7a4b89a56682c10d7c4",
+   "doc_bytes": 2771178,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "6bbe28123811a44537eaeb4950e8aa35080347651f337968dc7f2657ca5468d7",
+     "image_file": "/private/tmp/merger_ocr_work/57555/emb-000.jpg",
+     "tsv_sha256": "b4ba582585c83fc3325b2d011e610a9b880635aeb46a3f95a845bd98012261db",
+     "chars": 1116,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/57555/page-001.txt",
+     "mean_conf": 89.216
+    },
+    {
+     "page": 2,
+     "image_sha256": "98ba4fdd1881f3c76d08220dbe2404b543d4dd8250becda0753bcb97448dd2b9",
+     "image_file": "/private/tmp/merger_ocr_work/57555/emb-001.jpg",
+     "tsv_sha256": "35a05b62401be665ee539f22d32eb35658d9059b6a4447e430b76a6e022bfc48",
+     "chars": 2265,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/57555/page-002.txt",
+     "mean_conf": 89.881
+    },
+    {
+     "page": 3,
+     "image_sha256": "1b0907688f073c5d85f67289ff7eeb3439213a39bd841118e7f203a395623a1a",
+     "image_file": "/private/tmp/merger_ocr_work/57555/emb-002.jpg",
+     "tsv_sha256": "18ed575dea2d904dbd87306eb9898d12b613a911ccfb199eb3500ae9c5c22515",
+     "chars": 1772,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/57555/page-003.txt",
+     "mean_conf": 90.884
+    },
+    {
+     "page": 4,
+     "image_sha256": "cd5c8db5403c73ec5fc3f73d5dd60edff1eae33b9afab1c81788aa30462589cb",
+     "image_file": "/private/tmp/merger_ocr_work/57555/emb-003.jpg",
+     "tsv_sha256": "a9048b068343ed96b469b76e434868d202ffe5924af5df4c77f70b44c732a21d",
+     "chars": 1154,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/57555/page-004.txt",
+     "mean_conf": 88.421
+    },
+    {
+     "page": 5,
+     "image_sha256": "4cbda79c02fe4946f5f0abd44225356e7e998126a4919c1602ceae705bb31830",
+     "image_file": "/private/tmp/merger_ocr_work/57555/emb-004.jpg",
+     "tsv_sha256": "e05cd17e345b5d25b4020e7a73a91cace846643cfbfb106e8f34f2b1d8deefd4",
+     "chars": 1366,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/57555/page-005.txt",
+     "mean_conf": 83.623
+    },
+    {
+     "page": 6,
+     "image_sha256": "79c1db847b046ceaabb2eee890ea91d7b2e16bbf004e785e62adaa8abed202d1",
+     "image_file": "/private/tmp/merger_ocr_work/57555/emb-005.jpg",
+     "tsv_sha256": "2b30c4c00ef80524a4d74eff3ed4dfaf31adaa4d4a93e78190d05825bc9bb724",
+     "chars": 1564,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/57555/page-006.txt",
+     "mean_conf": 84.568
+    },
+    {
+     "page": 7,
+     "image_sha256": "e678da486410992d8d29b6baddd83ebf0a73c7a70a00443ea9fb0ded2b75211b",
+     "image_file": "/private/tmp/merger_ocr_work/57555/emb-006.jpg",
+     "tsv_sha256": "77c53039e980816a8fa3cf2b952d6f5c5effa5090720362ec225b338c35dbc4c",
+     "chars": 1509,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/57555/page-007.txt",
+     "mean_conf": 89.55
+    }
+   ]
+  },
+  {
+   "news_id": 58574,
+   "doc_file": "58574_e4d208c8f5789613.pdf",
+   "doc_sha256": "e4d208c8f5789613ec2fe0f7c3178a203300630e98baab43e7d7af4a5292b4a3",
+   "doc_bytes": 870417,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "e500446958840f391d6449084f5ae9ea2a79137b6ac8f2156be1c7f52f0293a0",
+     "image_file": "/private/tmp/merger_ocr_work/58574/emb-000.jpg",
+     "tsv_sha256": "b43cef8f75c6f354d9d6c3691421fa1e92baeb78a2e19b86b968a07ccf9d59e7",
+     "chars": 858,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/58574/page-001.txt",
+     "mean_conf": 89.647
+    },
+    {
+     "page": 2,
+     "image_sha256": "e7590ddb5839ba946aae2e768f27777c4b7877f10b779520c459ffd756a0b9cc",
+     "image_file": "/private/tmp/merger_ocr_work/58574/emb-001.jpg",
+     "tsv_sha256": "b58cf36e113d11bb7ba068ef4995dc9919b18fc41e8aa0001940db785df11c05",
+     "chars": 2873,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/58574/page-002.txt",
+     "mean_conf": 91.364
+    },
+    {
+     "page": 3,
+     "image_sha256": "e289da9bf275e995404e42a7ca7a5279ee6ce1cc4788332f7f59375be9869448",
+     "image_file": "/private/tmp/merger_ocr_work/58574/emb-002.jpg",
+     "tsv_sha256": "5e017f78591d3eb5eb1607558c64905631fd07901cb983d90fc93b08d01e1b83",
+     "chars": 2926,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/58574/page-003.txt",
+     "mean_conf": 90.661
+    }
+   ]
+  },
+  {
+   "news_id": 58595,
+   "doc_file": "58595_a2ada37494fad32b.pdf",
+   "doc_sha256": "a2ada37494fad32bd893bdb7b1fc143ed7e0f0ad39db1469ae7fbf53fd5a22af",
+   "doc_bytes": 237717,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "32482f9745647b9cf36a003203d3503f2563c516c60d129fb4ab96df3c81835a",
+     "image_file": "/private/tmp/merger_ocr_work/58595/emb-000.jpg",
+     "tsv_sha256": "618d937a8fc9084a988a87db67e21e70863b305e4aabf0b24a80f557f7cd2cc4",
+     "chars": 709,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/58595/page-001.txt",
+     "mean_conf": 88.21
+    }
+   ]
+  },
+  {
+   "news_id": 59721,
+   "doc_file": "59721_f86541e66aba5167.pdf",
+   "doc_sha256": "f86541e66aba51678b2ee8d5b7bc1711384f4f080624631a5133cd8c15350bfb",
+   "doc_bytes": 532983,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "c63d6904dc7ddacc4360de801c9a098f5a9c9f85cceeac4ace2f9ffb1d74fa6b",
+     "image_file": "/private/tmp/merger_ocr_work/59721/emb-000.jpg",
+     "tsv_sha256": "41b37820360d29fbda1ae97b791e44814f1032b274473d8499ac936455fc5dd8",
+     "chars": 1115,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/59721/page-001.txt",
+     "mean_conf": 85.836
+    }
+   ]
+  },
+  {
+   "news_id": 59818,
+   "doc_file": "59818_a690a5164f114800.pdf",
+   "doc_sha256": "a690a5164f11480050db39da8f412b15a910bc006e384aa493e7a392316bcf45",
+   "doc_bytes": 1143296,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "913b879b73e2382a2afb7be1f36f098a5543ff6559b00ecbf5e0279f081ceffe",
+     "image_file": "/private/tmp/merger_ocr_work/59818/emb-000.jpg",
+     "tsv_sha256": "e8390f160b377710a23aa72e0c2370202e4042670a13d14fe00a90a70930601b",
+     "chars": 1932,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/59818/page-001.txt",
+     "mean_conf": 93.267
+    }
+   ]
+  },
+  {
+   "news_id": 59822,
+   "doc_file": "59822_f1dbe709d2185772.pdf",
+   "doc_sha256": "f1dbe709d218577265917f6ff0589f5ee04d833e6d4a44f40dd17e66c1c59903",
+   "doc_bytes": 216441,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "e7de630ea7cf37beaa6eb223f9303ca4d0f25bbb9ecc3e887985b947022939e4",
+     "image_file": "/private/tmp/merger_ocr_work/59822/emb-000.jpg",
+     "tsv_sha256": "c4c2a3cb740da45d53c2700052827b8ceb42622e3c937c53b0482f09c6ee24ee",
+     "chars": 2012,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/59822/page-001.txt",
+     "mean_conf": 91.351
+    }
+   ]
+  },
+  {
+   "news_id": 61048,
+   "doc_file": "61048_82c67cd400df9095.pdf",
+   "doc_sha256": "82c67cd400df90957003dec51b32436a54557a4e0ee719350ce92f24bd2fce96",
+   "doc_bytes": 239993,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "19fb4474a5e32ec7b866c3984ff721d7f678d3a2bfaa3c32e95057f73cd9a8d9",
+     "image_file": "/private/tmp/merger_ocr_work/61048/emb-000.jpg",
+     "tsv_sha256": "c3aba42e05aa2a79ca046edb81a02c66776bd20c69497fc6e3b1673c9721c56f",
+     "chars": 1903,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/61048/page-001.txt",
+     "mean_conf": 88.275
+    }
+   ]
+  },
+  {
+   "news_id": 61116,
+   "doc_file": "61116_ac6e65669ae19a31.pdf",
+   "doc_sha256": "ac6e65669ae19a31b210780eb19a4d3ef609f62f39d45e309e3830a8fa19c17c",
+   "doc_bytes": 627091,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "06f74b7fc8ffbde832d0c423d61e7c040162c21afa6471852041e85507d067a2",
+     "image_file": "/private/tmp/merger_ocr_work/61116/emb-000.jpg",
+     "tsv_sha256": "18ae7407c565e3d96701744d98b63a3f03ea5ead96e0c67f0e68d519760c3747",
+     "chars": 1605,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/61116/page-001.txt",
+     "mean_conf": 90.319
+    }
+   ]
+  },
+  {
+   "news_id": 62157,
+   "doc_file": "62157_7fb9fc9b48359323.pdf",
+   "doc_sha256": "7fb9fc9b483593235f7ca183a7d390ce31456b999b253b76bb1e270d643106d9",
+   "doc_bytes": 439602,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "b8c304cdccdf5b273b47cb49c005995499df1be9724b58bb752f19a7d0f4dd99",
+     "image_file": "/private/tmp/merger_ocr_work/62157/emb-000.jpg",
+     "tsv_sha256": "e57ed3f3b0e43b3eb6892f9601408cd9ee3c4b772e4316df45381bfde8e5a6fc",
+     "chars": 802,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/62157/page-001.txt",
+     "mean_conf": 86.126
+    }
+   ]
+  },
+  {
+   "news_id": 62166,
+   "doc_file": "62166_9387e8e8d7335ec2.pdf",
+   "doc_sha256": "9387e8e8d7335ec21e4b7394885a2068392b07a6fb70facd51bc053e9be975a2",
+   "doc_bytes": 178569,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "1e272b74ce5e55ee070bd86480c9f5fa31756aaa90e6e83086d0f1639d1f2e80",
+     "image_file": "/private/tmp/merger_ocr_work/62166/emb-000.jpg",
+     "tsv_sha256": "bbbf9e539b04ac2ecfe72f4b1872f33806fdea0486845c22b5035b4e85ea640e",
+     "chars": 970,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/62166/page-001.txt",
+     "mean_conf": 84.541
+    }
+   ]
+  },
+  {
+   "news_id": 62170,
+   "doc_file": "62170_a9dddde5bbbb5b57.pdf",
+   "doc_sha256": "a9dddde5bbbb5b57b578a4b93cf58697738b0db21560ed24247815c07964c3de",
+   "doc_bytes": 484992,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "955639fa29a933246d1fafeab766f9d9b43bc0abbe355b86f9a0661a3a7f5775",
+     "image_file": "/private/tmp/merger_ocr_work/62170/emb-000.jpg",
+     "tsv_sha256": "b0aa3bafaf8598d7bc333ae5840dae1fd7635eea2b27fe441f170d1f90d5e225",
+     "chars": 1227,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/62170/page-001.txt",
+     "mean_conf": 87.96
+    }
+   ]
+  },
+  {
+   "news_id": 64320,
+   "doc_file": "64320_f5d340b63783966d.pdf",
+   "doc_sha256": "f5d340b63783966dd650617d449396d55d7a9a0f2fd86ae012a08b8b0f05a9ad",
+   "doc_bytes": 814839,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "22ebe55ec18ba8878f5d182d4bfc782e6e4709588c05bc3007f3c35749bc224d",
+     "image_file": "/private/tmp/merger_ocr_work/64320/emb-000.jpg",
+     "tsv_sha256": "3eb72cff3ceadd894aacc1a00dfc155f14168e1080e33d6f468620773e88d08a",
+     "chars": 2546,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/64320/page-001.txt",
+     "mean_conf": 89.477
+    }
+   ]
+  },
+  {
+   "news_id": 64335,
+   "doc_file": "64335_5a8a100fe4966033.pdf",
+   "doc_sha256": "5a8a100fe496603379a425f8b289ed60f3a5c0a8d80429f21d5366356c8bf94f",
+   "doc_bytes": 251420,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "d3a8314e06e533afbe10aa4a1bde847ac3211dc50d63425e0afd13c96ba126b9",
+     "image_file": "/private/tmp/merger_ocr_work/64335/emb-000.jpg",
+     "tsv_sha256": "30bc31f2cd3da7ec6e78622b64ddde13ee91f574190964446c94c8c8c75298e9",
+     "chars": 699,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/64335/page-001.txt",
+     "mean_conf": 87.498
+    }
+   ]
+  },
+  {
+   "news_id": 64392,
+   "doc_file": "64392_bfa634e762d775f9.pdf",
+   "doc_sha256": "bfa634e762d775f983be08ee176527acf52ad95f44737ff2e89363acce3925c4",
+   "doc_bytes": 265951,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "06de4d8f39d1d242b5943915d251bfea639339a7ad9064b33bb675dfcebad2f2",
+     "image_file": "/private/tmp/merger_ocr_work/64392/emb-000.jpg",
+     "tsv_sha256": "d22b79d41e661dc6424e4a9e9c728a5e4dde190022ba979a0faa61b8fcb5e4a3",
+     "chars": 929,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/64392/page-001.txt",
+     "mean_conf": 86.543
+    }
+   ]
+  },
+  {
+   "news_id": 64393,
+   "doc_file": "64393_af3102ac5595b4ef.pdf",
+   "doc_sha256": "af3102ac5595b4efe47a3709735eead3c2cb52d36df9f746e0368dd410b020d8",
+   "doc_bytes": 199059,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "f94767462ddc83ad08286a00f10cb45c69fc1e5cffe439f0f09070e6a61aab13",
+     "image_file": "/private/tmp/merger_ocr_work/64393/emb-000.jpg",
+     "tsv_sha256": "4725f42074732669d30a7f25421bb7510965a9a46c431b4032b4a7be58b59cfe",
+     "chars": 1140,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/64393/page-001.txt",
+     "mean_conf": 87.118
+    }
+   ]
+  },
+  {
+   "news_id": 64398,
+   "doc_file": "64398_8c48c580e11476ac.pdf",
+   "doc_sha256": "8c48c580e11476ac9ccaee3c9413a2b41dd309a2c7f49cfc126e2c0ef2989592",
+   "doc_bytes": 561511,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "a490f5ccc0002589c99eb54fdc4e9899daa6d8a1ccc8e7438be90954061b0537",
+     "image_file": "/private/tmp/merger_ocr_work/64398/emb-000.jpg",
+     "tsv_sha256": "69aa7a411bc143a4deb81a11b577b237285ba23f00b0d012dfa909c852ca34f6",
+     "chars": 1262,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/64398/page-001.txt",
+     "mean_conf": 86.337
+    }
+   ]
+  },
+  {
+   "news_id": 64614,
+   "doc_file": "64614_9b7c4b99e8c7e061.pdf",
+   "doc_sha256": "9b7c4b99e8c7e061008d4395d3a032f65fc2390048f7da5cc2699913c6f05a7d",
+   "doc_bytes": 98161,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "05694b0371a0bc19891eb3721b64c29a7f7356aa54fdfd75093f29f70e8e4ccc",
+     "image_file": "/private/tmp/merger_ocr_work/64614/emb-000.jpg",
+     "tsv_sha256": "1fbfc443da8cce9c40cdde3f210d4f0ad3dd9b6767883609f683b0c75aaa4ff1",
+     "chars": 889,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/64614/page-001.txt",
+     "mean_conf": 84.404
+    }
+   ]
+  },
+  {
+   "news_id": 64617,
+   "doc_file": "64617_063f8f328fccd3b6.pdf",
+   "doc_sha256": "063f8f328fccd3b6bd54176c73a4bb5c722ae7d10dd3cc42ee35cef96a65ebe2",
+   "doc_bytes": 195601,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "104118f5b6740244ecd4382f35d659641e0ac4ec3800e00a8ea473e873614585",
+     "image_file": "/private/tmp/merger_ocr_work/64617/emb-000.jpg",
+     "tsv_sha256": "ad77aed78ee43085ec224cb94d12bf1c7f4c97ca115ba7963241940c38730b45",
+     "chars": 1009,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/64617/page-001.txt",
+     "mean_conf": 90.373
+    }
+   ]
+  },
+  {
+   "news_id": 64628,
+   "doc_file": "64628_f6af7895e2aaa794.pdf",
+   "doc_sha256": "f6af7895e2aaa7940706cf13169b4cce1e3c0c37cd1be866e937b8b53ce14c73",
+   "doc_bytes": 330974,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "816cdb36c2abb83ac7285c920c0046c6fe61f70ad5e7e40eda059f4a47ab6242",
+     "image_file": "/private/tmp/merger_ocr_work/64628/emb-000.jpg",
+     "tsv_sha256": "a95e01bfe653d078160984bec25791954dae3f918dc2ac93f1cfa93a750e4b39",
+     "chars": 1191,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/64628/page-001.txt",
+     "mean_conf": 85.602
+    }
+   ]
+  },
+  {
+   "news_id": 64670,
+   "doc_file": "64670_a6315b418bdf1213.pdf",
+   "doc_sha256": "a6315b418bdf12139c08acf47b680ee5000a1d88bfa2ef1f640275b42878a76e",
+   "doc_bytes": 1070340,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "f7365b20ebecb35ce0b3edea3e138832eb11239ba14599e3651a8d81a2b11750",
+     "image_file": "/private/tmp/merger_ocr_work/64670/emb-000.jpg",
+     "tsv_sha256": "1671cd1bda97aab9f0a31347ec715d18e753f6d6955e1222c5532438c9b72b92",
+     "chars": 1735,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/64670/page-001.txt",
+     "mean_conf": 87.119
+    },
+    {
+     "page": 2,
+     "image_sha256": "bd03823bffac36ccca08baca0d508dbf5e42f7614760e9778999349151ceb80e",
+     "image_file": "/private/tmp/merger_ocr_work/64670/emb-001.jpg",
+     "tsv_sha256": "206eca32d16b3fe988dd99bd484bd9ae1d0e4c0ecdcccc4ead3460c346bd0ffd",
+     "chars": 2265,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/64670/page-002.txt",
+     "mean_conf": 90.474
+    }
+   ]
+  },
+  {
+   "news_id": 64777,
+   "doc_file": "64777_855f98b923ac2f52.pdf",
+   "doc_sha256": "855f98b923ac2f522b00c359a6706fa4bf964e4910714fef8fa7ec8856105584",
+   "doc_bytes": 1529100,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "051609bb7e5b327fe53cbb02b4f6cce3438a5e5405846f9202fe3e19c921bbeb",
+     "image_file": "/private/tmp/merger_ocr_work/64777/emb-000.jpg",
+     "tsv_sha256": "3a0978ae6924e56742472b6befd694e74706773d512a0a9b06d39a1fabd0d7b5",
+     "chars": 1883,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/64777/page-001.txt",
+     "mean_conf": 89.26
+    },
+    {
+     "page": 2,
+     "image_sha256": "76e3fd4581c9bd0a83001f251fe294c437e510307d9b7d05bcadf02d0681f8da",
+     "image_file": "/private/tmp/merger_ocr_work/64777/emb-001.jpg",
+     "tsv_sha256": "ab232a866506b60c0187fa1698f6f5b96fce7b6d38010ff06d6695c1cd0b4703",
+     "chars": 1238,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/64777/page-002.txt",
+     "mean_conf": 73.723
+    }
+   ]
+  },
+  {
+   "news_id": 64916,
+   "doc_file": "64916_102565e06c51b999.pdf",
+   "doc_sha256": "102565e06c51b999285339fe8669077b9e17ce7e08e70953aa6a6c2f0aece067",
+   "doc_bytes": 176220,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "29f6e99efcb915b1752c603e69475e2963c1a2672c3d5edab7b97652c10aec62",
+     "image_file": "/private/tmp/merger_ocr_work/64916/emb-000.jpg",
+     "tsv_sha256": "917c02558d7d61c20f8e62917748b45a255e66f2b7a584d29229969fddf60086",
+     "chars": 929,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/64916/page-001.txt",
+     "mean_conf": 78.902
+    }
+   ]
+  },
+  {
+   "news_id": 65937,
+   "doc_file": "65937_67d55307fd61d2b8.pdf",
+   "doc_sha256": "67d55307fd61d2b8d3d0306bd451c10d7a805f7c2ff6b7d4fa76e5a248de12f6",
+   "doc_bytes": 794910,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "2899d6196aca39c17ccc67e3515b3ce9dcf93b138508812ca68470d5a5ac9137",
+     "image_file": "/private/tmp/merger_ocr_work/65937/emb-000.jpg",
+     "tsv_sha256": "85bd7f753725045b5755ac536c395e1a17ace9103d170a924a4035c2599be139",
+     "chars": 1731,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/65937/page-001.txt",
+     "mean_conf": 82.356
+    }
+   ]
+  },
+  {
+   "news_id": 65938,
+   "doc_file": "65938_f11cb8cf0db4ad7b.pdf",
+   "doc_sha256": "f11cb8cf0db4ad7b9aee8cea00fd466248c1e2e8d53e3f89594d8f9b1369e03b",
+   "doc_bytes": 695659,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "bdee336f61a8e36af5360c97e715b17b7d1776b5d4ae44043fe32fc6c4e570a9",
+     "image_file": "/private/tmp/merger_ocr_work/65938/emb-000.jpg",
+     "tsv_sha256": "8f73ec0f0f8b06eddfa333fff6463130352c878a229d0866975deeedc3b5841f",
+     "chars": 1353,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/65938/page-001.txt",
+     "mean_conf": 87.01
+    }
+   ]
+  },
+  {
+   "news_id": 65939,
+   "doc_file": "65939_6d1e2170aa7aa5c9.pdf",
+   "doc_sha256": "6d1e2170aa7aa5c9f831a62b94531c6ea40a55261746b0433b9e9350939d1930",
+   "doc_bytes": 691895,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "b68c5c4f2dcaa2257460eef47975c5737c8590e15a976e00af6b20de41f8ba60",
+     "image_file": "/private/tmp/merger_ocr_work/65939/emb-000.jpg",
+     "tsv_sha256": "4ede2308a6e5ffef5eb2edfc81e14819be521384d33d83041098fdd45790349c",
+     "chars": 1363,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/65939/page-001.txt",
+     "mean_conf": 85.829
+    }
+   ]
+  },
+  {
+   "news_id": 66007,
+   "doc_file": "66007_8ca56cd7235f46bd.pdf",
+   "doc_sha256": "8ca56cd7235f46bd7f7c3e9b1f0c63ecaf1190f8846bd7e0cb484a8c747465c7",
+   "doc_bytes": 660259,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "702c84333323a545d9398112d2e3ae05bb9055738cec3ef5f08edb9f1e13ebad",
+     "image_file": "/private/tmp/merger_ocr_work/66007/emb-000.jpg",
+     "tsv_sha256": "4f360893519827eda112eedab8f67bd640933dee83721f8b8ee8eea8ba8c35de",
+     "chars": 1344,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/66007/page-001.txt",
+     "mean_conf": 81.222
+    }
+   ]
+  },
+  {
+   "news_id": 66101,
+   "doc_file": "66101_b2cab44dc6268a8c.pdf",
+   "doc_sha256": "b2cab44dc6268a8c2c19a1fa54c085971f32a5fcbb5ec84aabb775c85d2a9154",
+   "doc_bytes": 835797,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "0b5c75ed27ee287b017b8e974906117095d32c1d1106e5b0c9c69c2183b3b2b0",
+     "image_file": "/private/tmp/merger_ocr_work/66101/emb-000.jpg",
+     "tsv_sha256": "5518f5ad4e38ff00344c7963ce1fba1bc7883b3250d7a2dcbc8cb63626b270fc",
+     "chars": 1402,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/66101/page-001.txt",
+     "mean_conf": 87.28
+    }
+   ]
+  },
+  {
+   "news_id": 66249,
+   "doc_file": "66249_c0b8a790bad43dca.pdf",
+   "doc_sha256": "c0b8a790bad43dcaf35bff699e7c7b9994f19b92a013371d70a22bdee8a8c5a5",
+   "doc_bytes": 885303,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "af22dbd05b6e0fb20e3832b4d5397cc91e3a591c1a8aae202912eb2509ce8cb4",
+     "image_file": "/private/tmp/merger_ocr_work/66249/emb-000.jpg",
+     "tsv_sha256": "19d2715bfcbacc7ff68d517c2bd31def7b8a712850c816ec0c09afd477ec22a1",
+     "chars": 1416,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/66249/page-001.txt",
+     "mean_conf": 85.832
+    }
+   ]
+  },
+  {
+   "news_id": 66316,
+   "doc_file": "66316_b2694bff69e0294e.pdf",
+   "doc_sha256": "b2694bff69e0294eb25a1e229af83b8825ce12a318c5975a93f6b546e03f98d7",
+   "doc_bytes": 199535,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "b7a643a647d9027267752eb53005caeec736fd4c0da1f4585e88568782c5f948",
+     "image_file": "/private/tmp/merger_ocr_work/66316/emb-000.jpg",
+     "tsv_sha256": "0edf0ad65b994fd104b8117c6bb0332f127524356b2dba6f97f91785ba316a5d",
+     "chars": 1387,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/66316/page-001.txt",
+     "mean_conf": 87.741
+    }
+   ]
+  },
+  {
+   "news_id": 66346,
+   "doc_file": "66346_a68d4f71da0bab75.pdf",
+   "doc_sha256": "a68d4f71da0bab758bb7312002664647fcd9a16653ee8e0cd0e6a28f384bda85",
+   "doc_bytes": 291408,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "2abf369fd1e7be10e4539c3a61077c445a0de5992606b28fd018f19896eb2c76",
+     "image_file": "/private/tmp/merger_ocr_work/66346/pg-1.png",
+     "tsv_sha256": "520ace4924df892797dd239e3f81e3a9238176f9396684de2426bb873d100c39",
+     "chars": 2063,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/66346/page-001.txt",
+     "mean_conf": 86.758
+    },
+    {
+     "page": 2,
+     "image_sha256": "0498501c9eeffa7842a478123f2739686475e2188fa1409ef66906d8eed68d79",
+     "image_file": "/private/tmp/merger_ocr_work/66346/pg-2.png",
+     "tsv_sha256": "50c61c08569867f8a452e541a62af4c64af6072dfd6a8c58262f6e13f4b25593",
+     "chars": 3055,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/66346/page-002.txt",
+     "mean_conf": 83.327
+    }
+   ]
+  },
+  {
+   "news_id": 65892,
+   "doc_file": "65892_c193db4d9129a7cd.jpg",
+   "doc_sha256": "c193db4d9129a7cd191282a918e93685564220d231c88ae11cb4bfdf7def8b9b",
+   "doc_bytes": 232041,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "c193db4d9129a7cd191282a918e93685564220d231c88ae11cb4bfdf7def8b9b",
+     "image_file": "/Users/mac/Desktop/Nepse Elite V3.01/md-ocr/evidence/captures/p_agent4_merger_docs_recovered_2026-12-03/65892_c193db4d9129a7cd.jpg",
+     "tsv_sha256": "da4ae87f3497db5b8f7023b5f042f2ead99bde3a3e7c3a9ee07e93a313a32ec8",
+     "chars": 3002,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/65892/page-001.txt",
+     "mean_conf": 88.969
+    }
+   ]
+  },
+  {
+   "news_id": 65892,
+   "doc_file": "65892_e21d7e655c74248b.jpg",
+   "doc_sha256": "e21d7e655c74248b81f2cb81488f82d0abba095c1548ff4b4d656fe25baf8749",
+   "doc_bytes": 301121,
+   "ocr": {
+    "engine": "tesseract 5.3.4",
+    "langs": "nep+eng",
+    "psm": 4,
+    "dpi": "200",
+    "tessdata": "tessdata_best"
+   },
+   "pages": [
+    {
+     "page": 1,
+     "image_sha256": "e21d7e655c74248b81f2cb81488f82d0abba095c1548ff4b4d656fe25baf8749",
+     "image_file": "/Users/mac/Desktop/Nepse Elite V3.01/md-ocr/evidence/captures/p_agent4_merger_docs_recovered_2026-12-03/65892_e21d7e655c74248b.jpg",
+     "tsv_sha256": "9b516ec1d8d481fb056a82936f6ff6e70d2feb1b8e7850933c86630d6688e5a1",
+     "chars": 1665,
+     "text_file": "evidence/captures/p_agent4_merger_ocr_2026-12-03/65892/page-001.txt",
+     "mean_conf": 84.323
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,5712 @@
+{
+  "artifact": "p155_application_endpoint_probe",
+  "generated_at": "2026-12-01T06:37:36.604851+00:00",
+  "admitted_records": 0,
+  "evidence_caveat": "Application records are exchange-published corporate-action/application data, NOT verified lifecycle events; embedded security objects are current-state fields. No admission.",
+  "company_list_meta": {
+    "url": "https://nepalstock.com.np/api/nots/company/list",
+    "status": 200,
+    "sha256": "0d353d757808e10444ac7a66575ded3aab90db898eb532c5b2cf66123bbfcb28",
+    "bytes": 196205,
+    "content_type": "application/json"
+  },
+  "endpoints": {
+    "application_fetchFiles_real_id": {
+      "url": "https://nepalstock.com.np/api/nots/application/fetchFiles?<redacted-id>",
+      "id_source": "real_payload_document",
+      "http_status": 200,
+      "response_sha256": "01a84108206cbdfe14e0ca25730ee56a03cb8d056e7d8c3e1a9b8d26cb02bc8e",
+      "response_bytes": 474031,
+      "content_type": "application/pdf",
+      "client_error": null,
+      "note": "real document id from application payload"
+    },
+    "security_fetchFiles_real_path": {
+      "url": "https://nepalstock.com.np/api/nots/security/fetchFiles?<redacted-id>",
+      "id_source": "real_payload_document",
+      "http_status": 200,
+      "response_sha256": "01a84108206cbdfe14e0ca25730ee56a03cb8d056e7d8c3e1a9b8d26cb02bc8e",
+      "response_bytes": 474031,
+      "content_type": "application/pdf",
+      "client_error": null,
+      "note": "real document id from application payload"
+    },
+    "notice_fetchFiles_real_path": {
+      "url": "https://nepalstock.com.np/api/nots/news/notice/fetchFiles/<redacted-path>",
+      "id_source": "real_payload_document",
+      "http_status": 200,
+      "response_sha256": "69213eeaea8ed46b929e81f149c0c49ef82a193dec9a50e5da756f6b00a16748",
+      "response_bytes": 382653,
+      "content_type": "application/pdf",
+      "client_error": null,
+      "note": "probed post-sweep with real noticeFilePath from /api/nots/news/notice/all; anonymous token; bytes not persisted"
+    }
+  },
+  "symbols": {
+    "ACLBSL": {
+      "company_id": 2790,
+      "dividend": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "e985032978eb2e9714d9a69c363229d212b88d66c34921896ae8a5c04bef724a",
+        "response_bytes": 14266,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "02/01/2026",
+          "1/15/2025",
+          "1/27/2025",
+          "13/01/2026",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "3/31/2022",
+          "4/10/2022",
+          "4/12/2024",
+          "4/13/2023",
+          "4/3/2023",
+          "4/3/2024"
+        ],
+        "document_count": 7,
+        "http_status": 200,
+        "response_sha256": "43459b466e1b85ce96dbfff3d046a0a9da01a427914dd5f66dc8b946c6d9bbaf",
+        "response_bytes": 14753,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 23,
+        "fiscal_years": [
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 26,
+        "http_status": 200,
+        "response_sha256": "7f293d4fbb8ecb5ef1a3ca97836f7446861d432c659a7ef4a08229c2f3ee4418",
+        "response_bytes": 23408,
+        "content_type": "application/json"
+      }
+    },
+    "ADBL": {
+      "company_id": 397,
+      "dividend": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "f05434056cf660036acf554299dd092005a5a8ffbcefa9c0131d8e7d7bb10128",
+        "response_bytes": 11709,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/13/2022",
+          "1/13/2025",
+          "11/30/2025",
+          "12/15/2025",
+          "12/31/2021",
+          "12/31/2024",
+          "2077-2078",
+          "2078-2079",
+          "2080-2081",
+          "2081-2082",
+          "3/14/2023",
+          "3/28/2023"
+        ],
+        "document_count": 7,
+        "http_status": 200,
+        "response_sha256": "0013c102a3e3b90dadd6ef794e850c6a2ab4b48f434dd508df06b99d1ce64daa",
+        "response_bytes": 12390,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 24,
+        "fiscal_years": [
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 24,
+        "http_status": 200,
+        "response_sha256": "4d5bfcd75d88980f0ec7a13bf5f53a2e6d2178eb503a4a46ae3dd027daa3300c",
+        "response_bytes": 22427,
+        "content_type": "application/json"
+      }
+    },
+    "ALICL": {
+      "company_id": 385,
+      "dividend": {
+        "row_count": 7,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2019-2020",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 7,
+        "http_status": 200,
+        "response_sha256": "e4c3ddf839b77ac236e965b2e1332a7862d0843744ed48dd5589f770843c97cf",
+        "response_bytes": 16419,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/26/2022",
+          "2/12/2026",
+          "2/20/2024",
+          "2/23/2026",
+          "2/4/2022",
+          "2076-2077",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "3/1/2024",
+          "4/21/2023",
+          "5/1/2023",
+          "7/14/2025",
+          "7/4/2025",
+          "9/20/2022",
+          "9/29/2022"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "86cfad4152782acfc83c961a1044fb7909729f2151b047d1b2b67c0663c0854d",
+        "response_bytes": 14353,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 24,
+        "fiscal_years": [
+          "2018-2019",
+          "2019-2020",
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 25,
+        "http_status": 200,
+        "response_sha256": "949dcb5ad1139db16353c798a0327d0705d15443b0bac464be9cd163618be6e4",
+        "response_bytes": 22537,
+        "content_type": "application/json"
+      }
+    },
+    "BBC": {
+      "company_id": 156,
+      "dividend": {
+        "row_count": 0,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 0,
+        "http_status": 200,
+        "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "response_bytes": 2,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 2,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "11/28/2081",
+          "11/9/2081",
+          "2/21/2025",
+          "2075-2076",
+          "3/12/2025"
+        ],
+        "document_count": 2,
+        "http_status": 200,
+        "response_sha256": "886f794a8caf94dc6ef20727e41a56b70568351b999c481fbb1621597aa1a92c",
+        "response_bytes": 4533,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 10,
+        "fiscal_years": [
+          "2018-2019",
+          "2019-2020",
+          "2020-2021",
+          "2021-2022",
+          "2022-2023"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 10,
+        "http_status": 200,
+        "response_sha256": "b0fa72a1db138aef38fb2bb120b6a313f6d4fd465dd07af5fe255ca320f1a688",
+        "response_bytes": 8648,
+        "content_type": "application/json"
+      }
+    },
+    "BFC": {
+      "company_id": 227,
+      "dividend": {
+        "row_count": 1,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2078-2079"
+        ],
+        "document_count": 1,
+        "http_status": 200,
+        "response_sha256": "0c03eb92af909d8988c730c63249865be44a1f8db568346647367109b2da131a",
+        "response_bytes": 2222,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/14/2026",
+          "1/2/2026",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "3/18/2022",
+          "3/4/2022",
+          "4/25/2023",
+          "5/12/2023",
+          "6/8/2025",
+          "7/14/2071",
+          "7/14/2081",
+          "7/2/2025",
+          "7/2/2071",
+          "7/2/2081"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "0b0264c5118878f3c1dfb050b1a5fcdcc66fe1399c15a8f1a0b6d137144270d5",
+        "response_bytes": 13693,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 28,
+        "fiscal_years": [
+          "2018-2019",
+          "2019-2020",
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 41,
+        "http_status": 200,
+        "response_sha256": "203511590867f42b420136d89539478620c5ffd9bfd297df3646adca887ff345",
+        "response_bytes": 30052,
+        "content_type": "application/json"
+      }
+    },
+    "BNL": {
+      "company_id": 195,
+      "dividend": {
+        "row_count": 1,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2081-2082"
+        ],
+        "document_count": 1,
+        "http_status": 200,
+        "response_sha256": "4a5201a5c7920df8eb9087e92a368f1f794a2f95068c880bf311ba62decd6465",
+        "response_bytes": 2307,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 9,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/10/2025",
+          "1/11/2023",
+          "1/12/2022",
+          "1/12/2024",
+          "1/3/2025",
+          "1/4/2023",
+          "1/5/2022",
+          "1/5/2024",
+          "1/7/2026",
+          "12/26/2025",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 12,
+        "http_status": 200,
+        "response_sha256": "c937afb24fe27a6858d41b4e129c26e303641ca23d3331f93f24d5d31a95401b",
+        "response_bytes": 23105,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 19,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 22,
+        "http_status": 200,
+        "response_sha256": "d9999ba8d7cdc1737f011e607682403cfa6342e0ad016d6ae8b2476ad81984be",
+        "response_bytes": 18588,
+        "content_type": "application/json"
+      }
+    },
+    "BNT": {
+      "company_id": 213,
+      "dividend": {
+        "row_count": 3,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 3,
+        "http_status": 200,
+        "response_sha256": "b6aa7e343e62970357a3d9a1dc134555a61eef3861829856438a54d51a01cb7c",
+        "response_bytes": 6923,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 10,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/10/2025",
+          "1/11/2023",
+          "1/12/2022",
+          "1/12/2024",
+          "1/3/2025",
+          "1/4/2023",
+          "1/5/2022",
+          "1/5/2024",
+          "1/7/2026",
+          "12/26/2025",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 16,
+        "http_status": 200,
+        "response_sha256": "1cdbd131adb6c06da95673f9f9d5567ab08bce7926af05ab77b3a02e2a7eea79",
+        "response_bytes": 26644,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 18,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 21,
+        "http_status": 200,
+        "response_sha256": "34ea962760f46c443d67bc7e315a1ffbd76c60c9411e5d87c5163f48afb6f441",
+        "response_bytes": 17591,
+        "content_type": "application/json"
+      }
+    },
+    "BPCL": {
+      "company_id": 153,
+      "dividend": {
+        "row_count": 4,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 4,
+        "http_status": 200,
+        "response_sha256": "155e8f934806122caf766f125bbc12decdc8179c9844b12f7f8b9c161f3c48f9",
+        "response_bytes": 9953,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 4,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/10/2022",
+          "1/12/2025",
+          "1/14/2023",
+          "1/14/2024",
+          "1/2/2023",
+          "1/2/2025",
+          "1/4/2024",
+          "12/26/2021",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "656f684d07eaf2ae65220324425338c76b5f340c2a70be2fdc7f154598c99d1e",
+        "response_bytes": 10687,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 25,
+        "fiscal_years": [
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 25,
+        "http_status": 200,
+        "response_sha256": "8f206251c9d6528bfc4647b9056c7055327a008b31107a7fb5353911c97ee8d3",
+        "response_bytes": 23537,
+        "content_type": "application/json"
+      }
+    },
+    "CBBL": {
+      "company_id": 164,
+      "dividend": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2020-2021",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "879ef3be823f24326434807dc1154e9412c0908c5e6dbddde8928f06c957c9c1",
+        "response_bytes": 15149,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/13/2025",
+          "1/13/2026",
+          "1/14/2024",
+          "1/2/2024",
+          "1/7/2022",
+          "12/21/2026",
+          "12/22/2021",
+          "12/31/2024",
+          "12/31/2025",
+          "12/8/2026",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083",
+          "3/24/2023",
+          "3/9/2023"
+        ],
+        "document_count": 7,
+        "http_status": 200,
+        "response_sha256": "6eb75d521497777d253abbe5635eac21093f9f8bfa3fc77a28ab941f36c73ab8",
+        "response_bytes": 15870,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 23,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 23,
+        "http_status": 200,
+        "response_sha256": "73c1aae2d94e37668c9b62cb3b7101f6f47c26e0ada33ac534faa1f2764fd437",
+        "response_bytes": 21612,
+        "content_type": "application/json"
+      }
+    },
+    "CHCL": {
+      "company_id": 154,
+      "dividend": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "3d83baf8269613d18c4f0d54abc22b827b574888d0620a99738de3d9cf2d0f76",
+        "response_bytes": 12480,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 4,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/1/2026",
+          "1/12/2025",
+          "1/14/2026",
+          "1/5/2024",
+          "1/6/2023",
+          "12/18/2022",
+          "12/24/2023",
+          "12/31/2024",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 4,
+        "http_status": 200,
+        "response_sha256": "54c622f6b13bb6b7c555aef103d603fb4e1961837509171b6fa974b9824d4a8b",
+        "response_bytes": 10200,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 21,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 21,
+        "http_status": 200,
+        "response_sha256": "a29948d1f585e58f47d972c18674c97883ae84e809b9b688c364e505b810bfde",
+        "response_bytes": 19533,
+        "content_type": "application/json"
+      }
+    },
+    "CIT": {
+      "company_id": 210,
+      "dividend": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "59ffde3b93017122db299a533daa3d95f86e7b71a7e2553c22231a349983470f",
+        "response_bytes": 11380,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 7,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/13/2025",
+          "1/14/2026",
+          "1/5/2026",
+          "1/6/2025",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "4/25/2079",
+          "5/6/2079",
+          "7/15/2024",
+          "7/16/2023",
+          "7/4/2023",
+          "7/4/2024"
+        ],
+        "document_count": 10,
+        "http_status": 200,
+        "response_sha256": "e135c23befe88f1f78574539cbf08cfe930b412fff45591f4c79420353c40bac",
+        "response_bytes": 17225,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 12,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 14,
+        "http_status": 200,
+        "response_sha256": "3bdf59c4b03d887c890fda9026b43f496aad8e7b27cafd715361cd0299b41386",
+        "response_bytes": 11665,
+        "content_type": "application/json"
+      }
+    },
+    "CORBL": {
+      "company_id": 450,
+      "dividend": {
+        "row_count": 2,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 2,
+        "http_status": 200,
+        "response_sha256": "64fc2a6bd71ecf0a496e850d87bb67765808e08af07519071363cc22bc4aea7b",
+        "response_bytes": 4568,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 7,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "03/07/2024",
+          "1/13/2025",
+          "1/2/2025",
+          "2/11/2026",
+          "2/22/2023",
+          "2/22/2026",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "24/06/2024",
+          "3/6/2023"
+        ],
+        "document_count": 14,
+        "http_status": 200,
+        "response_sha256": "0293bc53218a8465c9d1d1debe208103fdb2bea72e4d71b776deae75677a3ab5",
+        "response_bytes": 18801,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 21,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 23,
+        "http_status": 200,
+        "response_sha256": "c34b28304d6efff54c9e887db8bb15d87c58435efa69fb711f3d6f536a524831",
+        "response_bytes": 20125,
+        "content_type": "application/json"
+      }
+    },
+    "CZBIL": {
+      "company_id": 348,
+      "dividend": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "3055b7bef2ff368cd247f3c993a7111930be79ad70733098ba27e8873686f68c",
+        "response_bytes": 15219,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 9,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "10/13/2023",
+          "10/14/2022",
+          "10/14/2026",
+          "10/15/2024",
+          "10/2/2023",
+          "10/21/2022",
+          "10/28/2024",
+          "10/5/2026",
+          "10/8/2021",
+          "11/2/2021",
+          "11/28/2025",
+          "11/3/2025",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083",
+          "6/17/2026",
+          "6/9/2026"
+        ],
+        "document_count": 13,
+        "http_status": 200,
+        "response_sha256": "cc816687ea828875722cf5006de24253a4ee8d1f2469266f83dcb8a7291b7f0d",
+        "response_bytes": 24196,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 25,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 45,
+        "http_status": 200,
+        "response_sha256": "9ebf17d95b44d558b4ccd4664a65fffb0ee586576ee76b36121dbd314883eb3e",
+        "response_bytes": 30054,
+        "content_type": "application/json"
+      }
+    },
+    "DDBL": {
+      "company_id": 166,
+      "dividend": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2021-2022",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "9e68d2bc4db2db12d1e73726b636142e2e3d686b3fb0f7950fc8ecbe715c9844",
+        "response_bytes": 14142,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 4,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/1/2025",
+          "1/10/2025",
+          "1/12/2026",
+          "12/25/2080",
+          "12/31/2025",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "3/14/2023",
+          "3/28/2024",
+          "3/3/2023"
+        ],
+        "document_count": 4,
+        "http_status": 200,
+        "response_sha256": "ca739e62bc9f448f165ab5249235a00c656fa1848a42c5abaa7268dc8463588c",
+        "response_bytes": 9584,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 21,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 21,
+        "http_status": 200,
+        "response_sha256": "152ace9d241236035d0bb1e3f684d4c2d35272904ae764338366ba37d697d64d",
+        "response_bytes": 19593,
+        "content_type": "application/json"
+      }
+    },
+    "EBL": {
+      "company_id": 137,
+      "dividend": {
+        "row_count": 7,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2020-2021",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 7,
+        "http_status": 200,
+        "response_sha256": "c2dfe4853aa3398230ef904a41427c5df2b2fc6b0868b6e0b265948f8c876ba6",
+        "response_bytes": 17329,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 1,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "11/29/2022",
+          "12/12/2022",
+          "2078-2079"
+        ],
+        "document_count": 1,
+        "http_status": 200,
+        "response_sha256": "4a806799e25434aeb76ba3c10e0f0ca0b7a956cb3b503f1acbbb2c865a48dc87",
+        "response_bytes": 2527,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 24,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 24,
+        "http_status": 200,
+        "response_sha256": "4006b76db292d4d1d81db337b1f4b75a571b1879537aadf41cf817fa67e2d3e5",
+        "response_bytes": 22226,
+        "content_type": "application/json"
+      }
+    },
+    "EDBL": {
+      "company_id": 274,
+      "dividend": {
+        "row_count": 4,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2077-2078",
+          "2078-2079",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 4,
+        "http_status": 200,
+        "response_sha256": "63b9d6fc091fe3003eae8a9840d706631c810081d4e2290f23e1dfaa1057ba72",
+        "response_bytes": 9061,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "10/2/2021",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "3/13/2025",
+          "3/24/2025",
+          "6/19/2023",
+          "7/1/2023",
+          "7/1/2024",
+          "7/12/2022",
+          "7/13/2024",
+          "7/25/2022",
+          "8/25/2026",
+          "9/17/2021",
+          "9/9/2026"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "f922f96835f76cbf94652ec6d35e947173473cc2bde953d535ebfba45cb13c04",
+        "response_bytes": 13838,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 26,
+        "fiscal_years": [
+          "2019-2020",
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 26,
+        "http_status": 200,
+        "response_sha256": "81bcdd175b45d5f606657e8e888d41c61585811b35939522b354d1920c224f8e",
+        "response_bytes": 24652,
+        "content_type": "application/json"
+      }
+    },
+    "GBIME": {
+      "company_id": 341,
+      "dividend": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2020-2021",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "e57b2ec00cd6bb9b70c0968659227fed5a458423ee02ee44858513a45df1847e",
+        "response_bytes": 12464,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 12,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "10/2/2026",
+          "11/12/2025",
+          "11/12/2082",
+          "11/2/2025",
+          "11/23/2022",
+          "11/24/2024",
+          "11/29/2021",
+          "11/29/2023",
+          "12/12/2024",
+          "12/13/2021",
+          "12/14/2023",
+          "12/9/2022",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083",
+          "8/13/2080",
+          "8/28/2080",
+          "9/21/2026"
+        ],
+        "document_count": 13,
+        "http_status": 200,
+        "response_sha256": "03763b25ed2e6f247240723fbaf244906f0bd76f9f3c81010dccf40fac57adfe",
+        "response_bytes": 30931,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 23,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 29,
+        "http_status": 200,
+        "response_sha256": "9b1dd649818a4662e5492db6d46ca71836c4139e94a0f6a0062330c7e1a509b4",
+        "response_bytes": 23512,
+        "content_type": "application/json"
+      }
+    },
+    "GBLBS": {
+      "company_id": 583,
+      "dividend": {
+        "row_count": 0,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 0,
+        "http_status": 200,
+        "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "response_bytes": 2,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 8,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "2077-2078",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "3/1/2022",
+          "3/12/2022",
+          "6/17/2024",
+          "6/28/2026",
+          "6/29/2024",
+          "6/29/2025",
+          "6/5/2026",
+          "7/12/2025"
+        ],
+        "document_count": 16,
+        "http_status": 200,
+        "response_sha256": "eece92af95e604808e75d41edc26ffe23111a10f0881a5aa38c990384f46a5b5",
+        "response_bytes": 21717,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 18,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 22,
+        "http_status": 200,
+        "response_sha256": "7f4bd3f49a3b1ed9d15a8c95e27aa022eadb9b16fca8b88387ad6688a090d676",
+        "response_bytes": 18255,
+        "content_type": "application/json"
+      }
+    },
+    "GFCL": {
+      "company_id": 232,
+      "dividend": {
+        "row_count": 4,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081"
+        ],
+        "document_count": 4,
+        "http_status": 200,
+        "response_sha256": "3544280228a4d1c25b4edb4f9bdb15cfac506cfe07fe693fe3dc7033627c32d3",
+        "response_bytes": 9134,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 8,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/13/2022",
+          "1/13/2025",
+          "1/14/2024",
+          "1/29/2024",
+          "1/3/2024",
+          "1/3/2025",
+          "12/31/2021",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "3/16/2026",
+          "3/24/2026",
+          "6/27/2023",
+          "7/6/2023"
+        ],
+        "document_count": 8,
+        "http_status": 200,
+        "response_sha256": "fb9aea6df4d5f06247211bc86e59b1d18fa48fa8753521f8b2af6e12b0b524be",
+        "response_bytes": 18636,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 22,
+        "fiscal_years": [
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 22,
+        "http_status": 200,
+        "response_sha256": "dacc30f165e4f052cdc5938eef4688b2f5565178395c35139e0548698ea35ec7",
+        "response_bytes": 20508,
+        "content_type": "application/json"
+      }
+    },
+    "GILB": {
+      "company_id": 705,
+      "dividend": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2020-2021",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "e93feb77be928dab634092eed61ac8f421d578942e58ccbdedaaac27d2d0cf02",
+        "response_bytes": 15076,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/13/2026",
+          "1/14/2024",
+          "1/2/2026",
+          "1/4/2024",
+          "11/30/2021",
+          "12/14/2021",
+          "2/28/2023",
+          "2078-2079",
+          "2079-2080",
+          "2081-2082",
+          "2082-2083",
+          "3/8/2023",
+          "8/11/2083",
+          "8/23/2083"
+        ],
+        "document_count": 12,
+        "http_status": 200,
+        "response_sha256": "ab2c35b712d96c32e44fa90655953a003a35e14c997f641b773a942346964079",
+        "response_bytes": 17343,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 25,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 30,
+        "http_status": 200,
+        "response_sha256": "bf5c7ed5b1d1e6a9ed83ff2ee2ad89d4dc0f00fc8e9101b0862fab4ce4554616",
+        "response_bytes": 25266,
+        "content_type": "application/json"
+      }
+    },
+    "GMFIL": {
+      "company_id": 263,
+      "dividend": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2077-2078",
+          "2078-2079",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "2b32294fb108e8a1ef9b78fac1add521e0d7da4a3aef37c046b85f8ba482af9a",
+        "response_bytes": 12608,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "03/01/2025",
+          "03/02/2023",
+          "05/01/2024",
+          "1/13/2022",
+          "1/14/2026",
+          "1/4/2026",
+          "1/6/2022",
+          "10/02/2023",
+          "12/01/2025",
+          "13/01/2024",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 9,
+        "http_status": 200,
+        "response_sha256": "452bdc4d5d73bdba1365cfa8a0fc45dcdf6b932a1905d4df3016034194681fbe",
+        "response_bytes": 16258,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 23,
+        "fiscal_years": [
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 23,
+        "http_status": 200,
+        "response_sha256": "6b0cccb2e52a9afd5360dc8c13be7092a31555f393212b335682d824e46c3f82",
+        "response_bytes": 21275,
+        "content_type": "application/json"
+      }
+    },
+    "HBL": {
+      "company_id": 134,
+      "dividend": {
+        "row_count": 4,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 4,
+        "http_status": 200,
+        "response_sha256": "a2d40fc53bfa52d9f466e65bb9a20ec5e48d1fef38044f7c086032192fd31db0",
+        "response_bytes": 9894,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/12/2023",
+          "1/13/2025",
+          "1/14/2022",
+          "1/14/2024",
+          "1/14/2026",
+          "1/2/2023",
+          "1/2/2025",
+          "1/5/2024",
+          "1/5/2026",
+          "12/26/2021",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "4f3511ed4dff5e5e898161e42bb381e7b38724de958c55d564e7cd6b302d8825",
+        "response_bytes": 12639,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 21,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 23,
+        "http_status": 200,
+        "response_sha256": "2ea2fb835c9b114cb27c97b8d6a1bb4673809f497797268db53c0dd6ae723c15",
+        "response_bytes": 20276,
+        "content_type": "application/json"
+      }
+    },
+    "HDL": {
+      "company_id": 235,
+      "dividend": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2078-2079",
+          "2079-2080",
+          "2080-2081 Bonus Shar",
+          "2081-2082"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "206c1a1d916f8ed5f967448b3736c99a9a4d5dc78443df28d8661eceb66cc63b",
+        "response_bytes": 12708,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/10/2024",
+          "1/12/2022",
+          "1/12/2025",
+          "1/3/2025",
+          "11/16/2025",
+          "11/6/2025",
+          "12/29/2023",
+          "12/3/2023",
+          "12/31/2021",
+          "2077-2078",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 11,
+        "http_status": 200,
+        "response_sha256": "4d7d4143881ce97f7abe8c66a0fb3329f62e18fe4caa13e5720eff76508c4dec",
+        "response_bytes": 15004,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 30,
+        "fiscal_years": [
+          "2018-2019",
+          "2019-2020",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 50,
+        "http_status": 200,
+        "response_sha256": "94ae5cfe92dffb6a5b5a7e07364f252ea1caeef9496360e94d03ad46bb895bc3",
+        "response_bytes": 34150,
+        "content_type": "application/json"
+      }
+    },
+    "HEI": {
+      "company_id": 179,
+      "dividend": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "56f104ebfb879abf74e702120ad4d869319fff12a84dd52152b3ac574a516551",
+        "response_bytes": 11444,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/28/2024",
+          "11/15/2081",
+          "11/27/2081",
+          "2/28/2022",
+          "2/8/2024",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "3/14/2022",
+          "3/17/2023",
+          "4/12/2023",
+          "5/6/2022",
+          "6/16/2022"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "8d04b1a070b5758e5b2fb5888fdf9bc052af3266d5fb9938c5423e9ca7acedbc",
+        "response_bytes": 13913,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 11,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 11,
+        "http_status": 200,
+        "response_sha256": "608d8f717ef68fc8e38dfaee4545c698afc87563e9671a8bf63cbf65ca205ee2",
+        "response_bytes": 10309,
+        "content_type": "application/json"
+      }
+    },
+    "HLBSL": {
+      "company_id": 693,
+      "dividend": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2020-2021",
+          "2078-2079",
+          "2079-2080",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "f91943141ff4bc7e92e66734bd49a0455b58153a68cf50a36e2bccfe73b9adbb",
+        "response_bytes": 14282,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 3,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/12/2026",
+          "1/2/2026",
+          "10/31/2021",
+          "11/14/2021",
+          "12/23/2026",
+          "12/9/2026",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 3,
+        "http_status": 200,
+        "response_sha256": "c8684b23d3b9e81fa067001f3fce9d7d665082b8ba3ff8d4f913ff6e16a2b880",
+        "response_bytes": 7608,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 30,
+        "fiscal_years": [
+          "2018-2019",
+          "2019-2020",
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 30,
+        "http_status": 200,
+        "response_sha256": "814a10a25728368a67924703d7056ca0e57720f110c5dfd79f593a82c50bb13e",
+        "response_bytes": 27873,
+        "content_type": "application/json"
+      }
+    },
+    "HLI": {
+      "company_id": 393,
+      "dividend": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "0a5fc0f9980803f359cdb8e5b519b5cae968bcfe872f86e9f0d33d7546e3cca6",
+        "response_bytes": 11640,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/17/2024",
+          "1/8/2023",
+          "10/15/2082",
+          "10/25/2081",
+          "10/28/2082",
+          "11/11/2081",
+          "12/23/2022",
+          "2/1/2024",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "6/11/2025",
+          "6/24/2025"
+        ],
+        "document_count": 7,
+        "http_status": 200,
+        "response_sha256": "fb6616a85add15c4ceb46f36e1de922761c9373e86a426edceb5d6415a2ba82a",
+        "response_bytes": 12368,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 14,
+        "fiscal_years": [
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 14,
+        "http_status": 200,
+        "response_sha256": "e1bd4044dbf1e208a45fa4186e6db97e31177d5933547d61e613f3632a8a1532",
+        "response_bytes": 13177,
+        "content_type": "application/json"
+      }
+    },
+    "ICFC": {
+      "company_id": 273,
+      "dividend": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "7185b1f8b1290d61ac69b08613efa0f7c15c703309f2db9ccac2f3f59e88339a",
+        "response_bytes": 12491,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/1/2025",
+          "1/13/2023",
+          "1/13/2025",
+          "1/14/2024",
+          "1/3/2023",
+          "12/15/2025",
+          "12/20/2021",
+          "12/29/2023",
+          "12/5/2025",
+          "12/9/2021",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083",
+          "9/21/2026",
+          "9/29/2026"
+        ],
+        "document_count": 9,
+        "http_status": 200,
+        "response_sha256": "41a17fdab86c0c978fb8188eb75e6ad48a6a3be85bcf0153e2db28a8c8a42fff",
+        "response_bytes": 16243,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 26,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 26,
+        "http_status": 200,
+        "response_sha256": "dbfc3c81c6228bb4379bc057f7e6ace05e324a8e4e0065d35e5c1704846c8a23",
+        "response_bytes": 24502,
+        "content_type": "application/json"
+      }
+    },
+    "IGI": {
+      "company_id": 186,
+      "dividend": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "f7818bd5181239a4e2dbfd236cb4b85fd9dd8aef6dd435f58a14a1ecaf129531",
+        "response_bytes": 13875,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/11/2023",
+          "1/20/2023",
+          "1/23/2023",
+          "1/8/2026",
+          "12/31/2025",
+          "2/22/2024",
+          "2/24/2025",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "3/3/2024",
+          "3/9/2025",
+          "4/22/2022",
+          "4/8/2022"
+        ],
+        "document_count": 7,
+        "http_status": 200,
+        "response_sha256": "bd0fafd3697c60b5121d4bb23b87aea2867cda237cf67c7cb43211bbbc14d772",
+        "response_bytes": 14427,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 17,
+        "fiscal_years": [
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 19,
+        "http_status": 200,
+        "response_sha256": "295e17927c21d441a0d0579adf346d7826a0325ccc916aa2905eee6d2987dda5",
+        "response_bytes": 16639,
+        "content_type": "application/json"
+      }
+    },
+    "JBBL": {
+      "company_id": 418,
+      "dividend": {
+        "row_count": 4,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2020-2021",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081"
+        ],
+        "document_count": 4,
+        "http_status": 200,
+        "response_sha256": "b82f56ab4acada9fa9f8921761ed75ec89e0c68af37ccd50d925d78b2df5127b",
+        "response_bytes": 9896,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 7,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/1/2024",
+          "1/13/2021",
+          "1/13/2025",
+          "1/14/2024",
+          "1/27/2021",
+          "1/7/2022",
+          "12/24/2021",
+          "12/29/2024",
+          "2/12/2023",
+          "2/26/2023",
+          "2/26/2026",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "3/12/2026"
+        ],
+        "document_count": 7,
+        "http_status": 200,
+        "response_sha256": "e61cf97c30514fa02ec11aa40e9d96adc57171545a2cde188632104c4899a4ea",
+        "response_bytes": 17458,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 19,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 19,
+        "http_status": 200,
+        "response_sha256": "13190d86adcf1aec158e8a239ec3e420034d18f18ca654150d8023d7d40a356d",
+        "response_bytes": 17695,
+        "content_type": "application/json"
+      }
+    },
+    "JFL": {
+      "company_id": 250,
+      "dividend": {
+        "row_count": 0,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 0,
+        "http_status": 200,
+        "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "response_bytes": 2,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 3,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/3/2026",
+          "12/23/2025",
+          "2/19/2022",
+          "2/7/2022",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "7/18/2023",
+          "7/29/2023"
+        ],
+        "document_count": 4,
+        "http_status": 200,
+        "response_sha256": "4012f5c9c0c339f8538a654510ff16f55fb4ba793d321647f8cf7437a046c106",
+        "response_bytes": 7209,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 19,
+        "fiscal_years": [
+          "2019-2020",
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 35,
+        "http_status": 200,
+        "response_sha256": "558666e65bbabbe0a1b6ab948bb9f73caaec6ce488e1b1b17baf83d5f7ac0daf",
+        "response_bytes": 22894,
+        "content_type": "application/json"
+      }
+    },
+    "KBL": {
+      "company_id": 142,
+      "dividend": {
+        "row_count": 4,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2079-2080",
+          "2080/81",
+          "2081/82",
+          "2082-2083"
+        ],
+        "document_count": 4,
+        "http_status": 200,
+        "response_sha256": "5c287b7acb384f9f6b4e4711068a257aba11cb30c55da9af84d155c3fab6b327",
+        "response_bytes": 9461,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/14/2026",
+          "1/2/2026",
+          "1/23/2024",
+          "1/24/2025",
+          "10/14/2026",
+          "10/25/2021",
+          "10/5/2026",
+          "11/2/2021",
+          "2/11/2024",
+          "2/3/2025",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "91853b7edd3543279327ee4d3a593913734239917978df443f9165dd1e2d3d46",
+        "response_bytes": 14077,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 21,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 21,
+        "http_status": 200,
+        "response_sha256": "3a2948ad17f2df0dcb18f93cfb0c8101aaa00afdadd0ca89552425d6c7683bae",
+        "response_bytes": 20025,
+        "content_type": "application/json"
+      }
+    },
+    "LICN": {
+      "company_id": 188,
+      "dividend": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "8d285f904618c42ae97194bd9db17026bca9eb99d4106e761df0d4d5b5e7ea92",
+        "response_bytes": 14049,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 7,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/1/2026",
+          "1/14/2026",
+          "1/17/2023",
+          "1/9/2023",
+          "11/27/2023",
+          "12/4/2023",
+          "2/23/2022",
+          "2/7/2022",
+          "2076-2077",
+          "2076-2077 AGM Type",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "6/14/2024",
+          "6/27/2024",
+          "6/30/2025",
+          "7/14/2025",
+          "7/25/2023"
+        ],
+        "document_count": 8,
+        "http_status": 200,
+        "response_sha256": "e1857f9b8cfc5d119d9e2652895034d74a4ffa1fba7229e9426576811eb79e1f",
+        "response_bytes": 16968,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 22,
+        "fiscal_years": [
+          "2019-2020",
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 24,
+        "http_status": 200,
+        "response_sha256": "f24b08897cce91c84dbf01c627411af7b731a6a108ada9be49321db7f3e0dc53",
+        "response_bytes": 20970,
+        "content_type": "application/json"
+      }
+    },
+    "LSL": {
+      "company_id": 141,
+      "dividend": {
+        "row_count": 4,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2020-2021",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 4,
+        "http_status": 200,
+        "response_sha256": "6666f2ac84d9835727caa21c0c025a135a455612b24ebe98fe6fb238cde6bfe8",
+        "response_bytes": 9984,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/1/2025",
+          "1/11/2024",
+          "1/12/2023",
+          "1/4/2024",
+          "1/8/2025",
+          "11/30/2026",
+          "12/10/2021",
+          "12/11/2026",
+          "12/16/2025",
+          "12/23/2021",
+          "12/29/2025",
+          "12/30/2022",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "46dca80b44954622826be5c98a97154a17f5a21c7b070af57a402bfd6ea338a7",
+        "response_bytes": 15246,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 25,
+        "fiscal_years": [
+          "2019-2020",
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 25,
+        "http_status": 200,
+        "response_sha256": "f61f5d2392a076d748d87bd18870722516a81be128abe143954e46484b7d665a",
+        "response_bytes": 23388,
+        "content_type": "application/json"
+      }
+    },
+    "MBL": {
+      "company_id": 140,
+      "dividend": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "a8822867853b8b7a0ca9d1fe4b34a80afaf11dafbfe7576ef176a6e2fac5d9cc",
+        "response_bytes": 12514,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 15,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/1/2023",
+          "1/12/2025",
+          "1/13/2023",
+          "10/14/2026",
+          "10/5/2023",
+          "12/1/2022",
+          "12/29/2024",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083",
+          "9/12/2025",
+          "9/25/2023",
+          "9/26/2025",
+          "9/28/2026"
+        ],
+        "document_count": 21,
+        "http_status": 200,
+        "response_sha256": "33f9d30c8542c6ddadb6ac417bd9c8aade2e1aedced25d304fa5aea683e04e8f",
+        "response_bytes": 40616,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 27,
+        "fiscal_years": [
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 30,
+        "http_status": 200,
+        "response_sha256": "45b82df8a4231064f04011ab7640e2cbb81a85572505aa07a9c3fd31da387046",
+        "response_bytes": 26207,
+        "content_type": "application/json"
+      }
+    },
+    "MDB": {
+      "company_id": 371,
+      "dividend": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "48881ab0fe7931120a6124c177ba387ed2530626bb5ca16d04ef8fcef0128672",
+        "response_bytes": 15051,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 10,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "02/12/2026",
+          "1/11/2023",
+          "1/11/2025",
+          "1/12/2022",
+          "11/22/2025",
+          "11/9/2025",
+          "12/14/2023",
+          "12/29/2021",
+          "12/29/2022",
+          "12/30/2023",
+          "12/31/2024",
+          "19/12/2026",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 10,
+        "http_status": 200,
+        "response_sha256": "09921d852f393807f7f251ce1d9172dc6e4b43076eb5508b3626dcc6592bae9e",
+        "response_bytes": 25571,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 20,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 20,
+        "http_status": 200,
+        "response_sha256": "ad735d084fdc71af879d3a590145e60bfff048cbfa8a46da513743135d158b0d",
+        "response_bytes": 18678,
+        "content_type": "application/json"
+      }
+    },
+    "MLBBL": {
+      "company_id": 601,
+      "dividend": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2077-2078",
+          "2078-2079",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "10d362456def4b06e61be66029b189efa1c8e2072ffdc0a4f2eb23263bd1491f",
+        "response_bytes": 14242,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 3,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/1/2024",
+          "1/13/2022",
+          "1/13/2024",
+          "1/3/2022",
+          "2/17/2023",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "3/1/2023"
+        ],
+        "document_count": 3,
+        "http_status": 200,
+        "response_sha256": "a3fc0ffb2144a2e46a26db12805133222c8d099a7086d2b6ca9fc1a91cd77524",
+        "response_bytes": 7333,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 21,
+        "fiscal_years": [
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 22,
+        "http_status": 200,
+        "response_sha256": "7cdd09b4564f73ad7bed7eed958a2adcbf64e223037ebd13fc1763be2c00990f",
+        "response_bytes": 19989,
+        "content_type": "application/json"
+      }
+    },
+    "MNBBL": {
+      "company_id": 474,
+      "dividend": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "744794631df513c2be3f1484fe2290210f867b7816b0d6b529898c46cadd4997",
+        "response_bytes": 12381,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 0,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 0,
+        "http_status": 200,
+        "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "response_bytes": 2,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 20,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 40,
+        "http_status": 200,
+        "response_sha256": "b225e8e6249968ce79f332556c6f5f6a660b5c4bd89f96a20dfc67ad1c3767bf",
+        "response_bytes": 24946,
+        "content_type": "application/json"
+      }
+    },
+    "NABBC": {
+      "company_id": 172,
+      "dividend": {
+        "row_count": 0,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 0,
+        "http_status": 200,
+        "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "response_bytes": 2,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/13/2022",
+          "1/4/2022",
+          "10/30/2026",
+          "11/13/2026",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "22/04/2024",
+          "30/04/2024",
+          "6/13/2022",
+          "6/22/2022",
+          "6/25/2023",
+          "7/4/2023"
+        ],
+        "document_count": 8,
+        "http_status": 200,
+        "response_sha256": "0922ccb8fd4db54f76c413cf8fe69818b648bdf3a54573000d0a21b8f707a7fb",
+        "response_bytes": 14754,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 24,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 36,
+        "http_status": 200,
+        "response_sha256": "79c85c66e0f816035e0b245c42543e3884961307deca169a1aba5134c1761bbb",
+        "response_bytes": 27463,
+        "content_type": "application/json"
+      }
+    },
+    "NABIL": {
+      "company_id": 131,
+      "dividend": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2020-2021",
+          "2078-2079 i",
+          "2079-2080",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "a2dff1b700918e2c356eb0ed1aefe1ff703854e360e1244b6bc292d5312833aa",
+        "response_bytes": 14901,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 7,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "08/10/2026",
+          "1/13/2023",
+          "1/14/2022",
+          "1/2/2023",
+          "11/25/2024",
+          "12/01/2026",
+          "12/12/2024",
+          "12/15/2023",
+          "12/28/2023",
+          "12/31/2021",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083",
+          "30/09/2026",
+          "31/12/2025",
+          "5/13/2022",
+          "5/21/2022"
+        ],
+        "document_count": 7,
+        "http_status": 200,
+        "response_sha256": "7984b59e76d23a374dc0bd600ff0da65b290e6b476172430c59835da6bddfdd1",
+        "response_bytes": 17931,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 23,
+        "fiscal_years": [
+          "2019-2020",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 25,
+        "http_status": 200,
+        "response_sha256": "93a1c0d734ffbf94f892046747a8d3b2e6212001defc0a3f16f739d7957175be",
+        "response_bytes": 22403,
+        "content_type": "application/json"
+      }
+    },
+    "NFS": {
+      "company_id": 194,
+      "dividend": {
+        "row_count": 2,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 2,
+        "http_status": 200,
+        "response_sha256": "5c4711dcedb704ed8dbf4812dbc5716d6f8158d6e023dcfbfc0e99d779e1b732",
+        "response_bytes": 4930,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 8,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "10/8/2081",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "3/31/2022",
+          "4/16/2022",
+          "9/17/2081",
+          "9/17/2082",
+          "9/18/2079",
+          "9/20/2080",
+          "9/29/2081",
+          "9/29/2082",
+          "9/30/2079",
+          "9/6/2080"
+        ],
+        "document_count": 9,
+        "http_status": 200,
+        "response_sha256": "fdbc12ddf3dcb7adf41064f971269431cb44d88b5abe6bd3b0160844b9920ef6",
+        "response_bytes": 20237,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 31,
+        "fiscal_years": [
+          "2019-2020",
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 31,
+        "http_status": 200,
+        "response_sha256": "9aef380823af76ab3b5e601cb3a18ee4ce6c45cdce316d347a1392dc1dece182",
+        "response_bytes": 29209,
+        "content_type": "application/json"
+      }
+    },
+    "NHPC": {
+      "company_id": 152,
+      "dividend": {
+        "row_count": 0,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 0,
+        "http_status": 200,
+        "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "response_bytes": 2,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 7,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/1/2000",
+          "11/23/2023",
+          "12/22/2023",
+          "12/8/2023",
+          "2/25/2022",
+          "2077-2078",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "3/13/2024",
+          "3/14/2022",
+          "6/30/2026",
+          "7/15/2026",
+          "7/8/2026",
+          "8/19/2081",
+          "8/28/2081"
+        ],
+        "document_count": 8,
+        "http_status": 200,
+        "response_sha256": "d7211275f3d76bccdcf84a26ecd36f08495c886e06ef3a5449d76bf91bf705d2",
+        "response_bytes": 23994,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 11,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 18,
+        "http_status": 200,
+        "response_sha256": "b438734b63c751a1654e2844e3830b43bc0b1beac2595fa03f586912106321e8",
+        "response_bytes": 12541,
+        "content_type": "application/json"
+      }
+    },
+    "NICA": {
+      "company_id": 139,
+      "dividend": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2020-2021",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "6c469c92b84794a8bce0326fcdcf841ade6f8ae25d5aa67b398e0ec0d2d40af7",
+        "response_bytes": 12576,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 7,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/13/2023",
+          "1/2/2023",
+          "10/15/2023",
+          "10/3/2023",
+          "2/20/2025",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "3/22/2022",
+          "3/6/2025",
+          "4/3/2022",
+          "5/20/2026",
+          "6/1/2026"
+        ],
+        "document_count": 8,
+        "http_status": 200,
+        "response_sha256": "9e987b8af7578d019fd568cfa1c56d4cec501870d0d8cf1c2a5b274649e08c07",
+        "response_bytes": 17943,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 25,
+        "fiscal_years": [
+          "2018-2019",
+          "2019-2020",
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 25,
+        "http_status": 200,
+        "response_sha256": "869ad01e0b4c9684e3e2ef864800d5dfdd368e42a2e1b9d3c72cf63de0117bd8",
+        "response_bytes": 23178,
+        "content_type": "application/json"
+      }
+    },
+    "NICL": {
+      "company_id": 176,
+      "dividend": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "b8bd95a8d1ee934195e192bc87fc38c32d6bd5d2a84b06b836e51974dc5beae3",
+        "response_bytes": 14967,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/13/2026",
+          "1/6/2023",
+          "12/23/2022",
+          "12/29/2025",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "3/20/2025",
+          "4/1/2025",
+          "5/17/2024",
+          "5/31/2022",
+          "5/9/2024",
+          "6/13/2022",
+          "8/28/2080",
+          "9/13/2080"
+        ],
+        "document_count": 7,
+        "http_status": 200,
+        "response_sha256": "c2fe2aacc399f77fa38a471e292b11014ac0d5a4d5e3d53f11042c015153e666",
+        "response_bytes": 15526,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 17,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 17,
+        "http_status": 200,
+        "response_sha256": "0b32e581f1e24c392d2bf4cbeca3d45eaa09baa60948a9def548596ee2d6472c",
+        "response_bytes": 15634,
+        "content_type": "application/json"
+      }
+    },
+    "NIL": {
+      "company_id": 183,
+      "dividend": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "00f3638d7aa9bfe96f4627a6d83e67f093122b0fe213e8dd9413ebae690e88b9",
+        "response_bytes": 11534,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/16/2024",
+          "1/17/2023",
+          "1/26/2024",
+          "1/29/2023",
+          "2/23/2026",
+          "2/8/2026",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "3/15/2022",
+          "3/23/2022",
+          "5/13/2025",
+          "5/23/2025"
+        ],
+        "document_count": 7,
+        "http_status": 200,
+        "response_sha256": "246f6fe39f3c81c4667e791bfb50ce0b53e336a2ab38d63d366e85017f1789b0",
+        "response_bytes": 12469,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 21,
+        "fiscal_years": [
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 21,
+        "http_status": 200,
+        "response_sha256": "fa8624419ca5928dcbcb44d471ac07829e103d46645ebf03a31efcc7d7a21d41",
+        "response_bytes": 19387,
+        "content_type": "application/json"
+      }
+    },
+    "NLIC": {
+      "company_id": 187,
+      "dividend": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2076-2077",
+          "2077-2078",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "177ea71b58248060933ac4cbce5f1972971245f7fbf2b9a545fa45a779c1e565",
+        "response_bytes": 14030,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 3,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/23/2025",
+          "1/3/2026",
+          "12/22/2025",
+          "2/10/2025",
+          "2076-2077",
+          "2080-2081",
+          "2081-2082",
+          "3/21/2022",
+          "4/4/2022"
+        ],
+        "document_count": 3,
+        "http_status": 200,
+        "response_sha256": "b284a7cfa7f6f49743795fcacb80b4c4a41f5647d4dd59de181761772171b351",
+        "response_bytes": 7076,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 22,
+        "fiscal_years": [
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 24,
+        "http_status": 200,
+        "response_sha256": "6007acbbd599f61294b1198d30cff4a8101bd945d7f4adc365419ab9e0e8ebb7",
+        "response_bytes": 21020,
+        "content_type": "application/json"
+      }
+    },
+    "NLICL": {
+      "company_id": 178,
+      "dividend": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2076-2077",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "59dd5b19553be00d491cec5841dfc9c04108c871ae6aee228d4bceb1a8ac2b89",
+        "response_bytes": 13936,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 7,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "01/01/2026",
+          "05/06/2023",
+          "05/06/2025",
+          "08/08/2024",
+          "11/24/2022",
+          "12/4/2022",
+          "14/01/2026",
+          "19/06/2025",
+          "2076-2077",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "23/08/2024",
+          "25/05/2023",
+          "3/13/2022",
+          "3/6/2022"
+        ],
+        "document_count": 13,
+        "http_status": 200,
+        "response_sha256": "cc243328035aee843a4ee9bc1b1426ac30f05b8578d9aa9dfb25ee95c57f4d72",
+        "response_bytes": 18960,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 18,
+        "fiscal_years": [
+          "2018-2019",
+          "2019-2020",
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 21,
+        "http_status": 200,
+        "response_sha256": "f5d05d3446895ad6d1c9cf3ab4445e123938fd3553eed05076608b3eeecf2a99",
+        "response_bytes": 17314,
+        "content_type": "application/json"
+      }
+    },
+    "NLO": {
+      "company_id": 198,
+      "dividend": {
+        "row_count": 3,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2080-2081",
+          "2081-2082",
+          "2082-2083 Cash Divid"
+        ],
+        "document_count": 3,
+        "http_status": 200,
+        "response_sha256": "bde5ace65ae6b3032b592471a3af7282016fdc04953bb0a36799f0645fce4689",
+        "response_bytes": 6988,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/10/2024",
+          "10/14/2022",
+          "10/17/2025",
+          "10/4/2024",
+          "10/5/2026",
+          "12/26/2023",
+          "2/11/2025",
+          "2/9/2025",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083",
+          "9/20/2024",
+          "9/21/2026",
+          "9/28/2025",
+          "9/30/2022"
+        ],
+        "document_count": 11,
+        "http_status": 200,
+        "response_sha256": "ac3b645d8cdf6129435134dc87935c9144fca42cd7b1aa1919d9d3a2ce7bcfd0",
+        "response_bytes": 16049,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 21,
+        "fiscal_years": [
+          "2019-2020",
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 48,
+        "http_status": 200,
+        "response_sha256": "3dde183e65e26348f4f2efc38338df92704754c981d130d28236442941ecd94e",
+        "response_bytes": 27715,
+        "content_type": "application/json"
+      }
+    },
+    "NMBMF": {
+      "company_id": 704,
+      "dividend": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2020-2021",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "bcc079875cf7ab758423fb09caf489722c308bbb66ad42660cd0f291a7a0b36b",
+        "response_bytes": 11640,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 4,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/10/2022",
+          "12/24/2021",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2081-2082",
+          "3/31/2023",
+          "3/31/2026",
+          "4/28/2023",
+          "4/8/2026",
+          "6/20/2024",
+          "7/5/2024"
+        ],
+        "document_count": 4,
+        "http_status": 200,
+        "response_sha256": "7ed296a80d873da00dc7b5b6c392eac0ea4b170234efe6ca552bc093c491335f",
+        "response_bytes": 13477,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 17,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 61,
+        "http_status": 200,
+        "response_sha256": "08038ed454762ca939b90813fc772b1ce8365d2d4aa46c924cb6e06a53d2a624",
+        "response_bytes": 29548,
+        "content_type": "application/json"
+      }
+    },
+    "NTC": {
+      "company_id": 307,
+      "dividend": {
+        "row_count": 4,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 4,
+        "http_status": 200,
+        "response_sha256": "4ead2d118257c419d85389cc773ac278c25cc0c898ea46a59129810ad833d688",
+        "response_bytes": 9897,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/12/2023",
+          "1/12/2025",
+          "1/14/2024",
+          "1/14/2026",
+          "1/2/2023",
+          "1/2/2025",
+          "1/4/2024",
+          "1/4/2026",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "3/25/2022",
+          "4/7/2022"
+        ],
+        "document_count": 7,
+        "http_status": 200,
+        "response_sha256": "32966c752b1463f929a85d9ef9a18d55bcfd2b392d3f366859caf0d5b03a8646",
+        "response_bytes": 13298,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 21,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 23,
+        "http_status": 200,
+        "response_sha256": "c89130c365e31d50c697809973f1fc1a4788401da5ab41875bb5fb4763495373",
+        "response_bytes": 20492,
+        "content_type": "application/json"
+      }
+    },
+    "NUBL": {
+      "company_id": 163,
+      "dividend": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2020-2021",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "899dcda476dcfc78f580523aa44fe9e2d065c47c681d17b9d33981fb14bad8fa",
+        "response_bytes": 11697,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 3,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/9/2022",
+          "10/29/2080",
+          "11/11/2080",
+          "12/28/2021",
+          "2/14/2023",
+          "2/24/2023",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080"
+        ],
+        "document_count": 3,
+        "http_status": 200,
+        "response_sha256": "9c53cbbf7ecf6d6568ec252868dddd862798c6eed95f94383957c02969288438",
+        "response_bytes": 7101,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 21,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 25,
+        "http_status": 200,
+        "response_sha256": "4d2ae9aed76a8ea336a3913f4faa8cb852b43ae1f606ef4366837136a3ccd0ff",
+        "response_bytes": 20839,
+        "content_type": "application/json"
+      }
+    },
+    "OHL": {
+      "company_id": 149,
+      "dividend": {
+        "row_count": 2,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2079-2080",
+          "2080-2081"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "f6bb8e5562b230974cfb27f0a69fb9aa7522bb48c5557faad40dcb2417b5c4f6",
+        "response_bytes": 5764,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "06/10/2024",
+          "10/12/2023",
+          "10/15/2026",
+          "10/17/2025",
+          "10/5/2021",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083",
+          "23/09/2024",
+          "9/16/2022",
+          "9/18/2025",
+          "9/20/2021",
+          "9/29/2022",
+          "9/29/2023",
+          "9/29/2026"
+        ],
+        "document_count": 10,
+        "http_status": 200,
+        "response_sha256": "83ef931e093eb8facb8d775ced4d2efdb0b4b7d859f7cdfeeea22c497e744abd",
+        "response_bytes": 15946,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 22,
+        "fiscal_years": [
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 57,
+        "http_status": 200,
+        "response_sha256": "b50c8f7eb64082e630a8b2d0367195282a03ee76f5ef994b1bec8ae5e5767c59",
+        "response_bytes": 30880,
+        "content_type": "application/json"
+      }
+    },
+    "PCBL": {
+      "company_id": 357,
+      "dividend": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2020-2021",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "1affae55c8c165d1d458af83dc9000d16c7e4bfeee274492a66058e2312f5dd9",
+        "response_bytes": 15040,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/14/2024",
+          "1/4/2024",
+          "11/21/2021",
+          "11/24/2024",
+          "12/21/2021",
+          "12/4/2024",
+          "12/8/2021",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "9/14/2079",
+          "9/28/2079"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "4b97c4530a7d55e0799d130aab534ba20b09e4c8a9b3f3f6bd4dc0e07e93e29a",
+        "response_bytes": 12887,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 23,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 23,
+        "http_status": 200,
+        "response_sha256": "7099dd4050d393ecada323f0b47dbf480d36465de01ed74817abb00830916030",
+        "response_bytes": 21795,
+        "content_type": "application/json"
+      }
+    },
+    "PFL": {
+      "company_id": 236,
+      "dividend": {
+        "row_count": 4,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2081-2082"
+        ],
+        "document_count": 4,
+        "http_status": 200,
+        "response_sha256": "113e1b6d42aeac70ffdae4c4c070a362b1d061751ce4423f58a8bd3349d5134e",
+        "response_bytes": 9831,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 7,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/14/2022",
+          "1/14/2023",
+          "1/14/2024",
+          "1/14/2026",
+          "1/28/2026",
+          "1/3/2023",
+          "1/4/2024",
+          "1/5/2022",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2081-2082"
+        ],
+        "document_count": 8,
+        "http_status": 200,
+        "response_sha256": "386c2dffdb9532d05fa8f1925fb543adfaa12f860911b5e0af14c06a60e80cf7",
+        "response_bytes": 18004,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 15,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 22,
+        "http_status": 200,
+        "response_sha256": "d681d0629a00c1c6873adef5a957c0cd3a527c26554e4eb14f964a4ca22749aa",
+        "response_bytes": 16627,
+        "content_type": "application/json"
+      }
+    },
+    "PMLI": {
+      "company_id": 2915,
+      "dividend": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2077-2078",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "24b91b9d2f32c7165cf8883d48b06790f97c26ce0d151622976eccfe04e764a3",
+        "response_bytes": 12026,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 8,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/13/2026",
+          "1/14/2024",
+          "1/5/2026",
+          "10/2/2024",
+          "10/9/2024",
+          "12/29/2023",
+          "2076-2077",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "3/20/2022",
+          "3/7/2022",
+          "5/26/2023",
+          "5/30/2025",
+          "6/30/2022",
+          "6/9/2023",
+          "6/9/2025",
+          "7/7/2022"
+        ],
+        "document_count": 9,
+        "http_status": 200,
+        "response_sha256": "0e20cb5d21422c297d5413f3f6965c6e5013a4dfa4dd8ada5240a8dd0463fcb1",
+        "response_bytes": 19739,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 16,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 16,
+        "http_status": 200,
+        "response_sha256": "3558ddc9f9a09dfc4b281bad224a5ea5585c75d9122280b1d193b9e165c54495",
+        "response_bytes": 15377,
+        "content_type": "application/json"
+      }
+    },
+    "PRIN": {
+      "company_id": 184,
+      "dividend": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082 Cash Divid"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "078e60a8c5b2aad93b70b780fa15861af307099dba07eeb94faa278d5e042b88",
+        "response_bytes": 11680,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 7,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "2/24/2023",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "3/31/2022",
+          "3/7/2023",
+          "4/13/2022",
+          "4/19/2024",
+          "4/22/2026",
+          "4/9/2026",
+          "5/2/2024",
+          "7/12/2022",
+          "7/18/2025",
+          "7/4/2022",
+          "8/8/2025"
+        ],
+        "document_count": 8,
+        "http_status": 200,
+        "response_sha256": "3d2b7455a23818a8acb21d4fd701cdc8cdf547c223a2fc26f8ce22d6eaf55f5d",
+        "response_bytes": 17441,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 21,
+        "fiscal_years": [
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 22,
+        "http_status": 200,
+        "response_sha256": "381b117f3a76316f909e3e8235be63814fa83922ec503de3575b73b031d21580",
+        "response_bytes": 19809,
+        "content_type": "application/json"
+      }
+    },
+    "PROFL": {
+      "company_id": 338,
+      "dividend": {
+        "row_count": 3,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2077-2078",
+          "2079-2080",
+          "2080-2081"
+        ],
+        "document_count": 3,
+        "http_status": 200,
+        "response_sha256": "5f3628706525031d8c881a0d24d07e1dd06df4ba1f46d3715676e308eaec63b4",
+        "response_bytes": 6810,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 4,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/14/2022",
+          "1/14/2026",
+          "1/2/2026",
+          "1/21/2024",
+          "1/3/2022",
+          "2/5/2024",
+          "2077-2078",
+          "2078-2079",
+          "2081-2082",
+          "3/30/2022"
+        ],
+        "document_count": 4,
+        "http_status": 200,
+        "response_sha256": "d7908543e72b00e8ffc751aab420eb08a41acd52c0c261ad6ebd459b4d5ad2bf",
+        "response_bytes": 9265,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 29,
+        "fiscal_years": [
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 29,
+        "http_status": 200,
+        "response_sha256": "55bd40e6258177c0c41869200b289d43ed77934cdb2a04c5e976d433782e2890",
+        "response_bytes": 27542,
+        "content_type": "application/json"
+      }
+    },
+    "RBCL": {
+      "company_id": 177,
+      "dividend": {
+        "row_count": 0,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 0,
+        "http_status": 200,
+        "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "response_bytes": 2,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/2/2025",
+          "1/8/2025",
+          "2072-2073",
+          "2074-2075",
+          "2075-2076",
+          "2076-2077",
+          "2078-2079",
+          "5/18/2083",
+          "5/30/2023",
+          "6/14/2023",
+          "6/2/2083",
+          "7/13/2025",
+          "7/7/2025"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "6676d0ea2cce26df58c4765398762ad3c06a8ab9945e2bfcdf807bb5fa0b2b9d",
+        "response_bytes": 11779,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 9,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2025-2026"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 9,
+        "http_status": 200,
+        "response_sha256": "1f7aa3f1ea5fb495cc1221afb8931469bd31d76bbb4ae834fdb500637ee170eb",
+        "response_bytes": 8470,
+        "content_type": "application/json"
+      }
+    },
+    "RIDI": {
+      "company_id": 610,
+      "dividend": {
+        "row_count": 2,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2020-2021",
+          "2078-2079"
+        ],
+        "document_count": 2,
+        "http_status": 200,
+        "response_sha256": "c97c1551413e9e692217d5679519cbe126eb74833da2bb7520e40a3d92fe187f",
+        "response_bytes": 4886,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "10/18/2079",
+          "10/29/2079",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "7/1/2022",
+          "7/29/2081",
+          "8/7/2081",
+          "9/17/2080",
+          "9/28/2080"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "b17a29dec76a93378a486f083662dec4232a18fd24cafb17ef347c8461722048",
+        "response_bytes": 12425,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 18,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 18,
+        "http_status": 200,
+        "response_sha256": "65e6be4b0cca6c2b5f4a296d87e7fad02e4b78a9ac6f2bbebc74a8232f4ecaa1",
+        "response_bytes": 16942,
+        "content_type": "application/json"
+      }
+    },
+    "RLFL": {
+      "company_id": 587,
+      "dividend": {
+        "row_count": 4,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2077-2078",
+          "2078-2079",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 4,
+        "http_status": 200,
+        "response_sha256": "8d5faf0d02d3a72c9ad3ca3e60b185fefd469c27d765dac84832ca58af5cab4e",
+        "response_bytes": 9063,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/1/2026",
+          "1/14/2022",
+          "1/14/2026",
+          "1/4/2022",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "5/28/2025",
+          "6/11/2025",
+          "7/16/2023",
+          "7/5/2023",
+          "8/23/2024",
+          "9/5/2024"
+        ],
+        "document_count": 7,
+        "http_status": 200,
+        "response_sha256": "860e26d9616b566c84eff2d1d0ec757b44bb001615119f808da40f325b1064a5",
+        "response_bytes": 20642,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 9,
+        "fiscal_years": [
+          "2022-2023",
+          "2023-2024"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 9,
+        "http_status": 200,
+        "response_sha256": "73d4f2b5ca36f5af1098e4394c0d62255c8a16f47f2eb052b23253b9118b0473",
+        "response_bytes": 8583,
+        "content_type": "application/json"
+      }
+    },
+    "SADBL": {
+      "company_id": 472,
+      "dividend": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2020-2021",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "087eb9ca9293bb4117312ee16e607aaf2de084eb05de0335fe543b583406dd35",
+        "response_bytes": 15149,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/1/2025",
+          "1/13/2025",
+          "10/22/2021",
+          "10/8/2026",
+          "11/2/2021",
+          "11/27/2023",
+          "12/10/2023",
+          "12/22/2025",
+          "12/9/2025",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083",
+          "3/12/2023",
+          "3/31/2023",
+          "9/24/2026"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "22d14f83dd86055821c95f8a3b7a8828b1172b93b662e09c3b890dd8b572d2bd",
+        "response_bytes": 15611,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 23,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 23,
+        "http_status": 200,
+        "response_sha256": "f1a01124582bb244560c048aa2cccfc1a107bd4979151037ae3ec1eef45b63b9",
+        "response_bytes": 21492,
+        "content_type": "application/json"
+      }
+    },
+    "SALICO": {
+      "company_id": 185,
+      "dividend": {
+        "row_count": 8,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2020-2021",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082 Cash Divid"
+        ],
+        "document_count": 8,
+        "http_status": 200,
+        "response_sha256": "65b007ba753b6bed5b8547b18879d88e72eb75b7f131f32c01bc60946b5de7f6",
+        "response_bytes": 18663,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/13/2026",
+          "1/4/2026",
+          "2/10/2023",
+          "2/23/2023",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "3/26/2024",
+          "4/29/2022",
+          "4/30/2025",
+          "4/9/2024",
+          "5/11/2022",
+          "5/11/2025"
+        ],
+        "document_count": 8,
+        "http_status": 200,
+        "response_sha256": "17a7604d58a13cb1e3cd9ba5b548f32811af7699acd55a6354c628a359a0df23",
+        "response_bytes": 15042,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 21,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 34,
+        "http_status": 200,
+        "response_sha256": "f3626ac65acdeed62339a0a130e38b927c624a8ab3c2b581515d20c7f218f03a",
+        "response_bytes": 23721,
+        "content_type": "application/json"
+      }
+    },
+    "SANIMA": {
+      "company_id": 171,
+      "dividend": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "7152705ba5ba25f5fcbae60a5f6a6f9837e720254468efa75000ddb943b1dda7",
+        "response_bytes": 12454,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "10/19/2023",
+          "10/24/2021",
+          "10/31/2021",
+          "10/9/2023",
+          "12/18/2022",
+          "12/5/2022",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2082-2083",
+          "7/25/2081",
+          "8/4/2081",
+          "9/17/2026",
+          "9/28/2026"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "5579505d537926ea03bdab1ff8b0ce20d2bf491d8bdc5c97d7a88f1dc0bc82b7",
+        "response_bytes": 12692,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 21,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 21,
+        "http_status": 200,
+        "response_sha256": "a7998a5c72c5bbb5c5164a0fc9103e37f2ff5ed5b2c6ad7c107f900d8a4b9b3d",
+        "response_bytes": 19764,
+        "content_type": "application/json"
+      }
+    },
+    "SBI": {
+      "company_id": 135,
+      "dividend": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2020-2021",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "2ef7b39e10aeaf01c1f9056cb8ede35903b322c965aff63c4587daf01e6af460",
+        "response_bytes": 14942,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/2/2026",
+          "1/4/2022",
+          "1/9/2023",
+          "12/15/2023",
+          "12/15/2026",
+          "12/19/2025",
+          "12/22/2021",
+          "12/28/2022",
+          "12/29/2023",
+          "12/3/2026",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 7,
+        "http_status": 200,
+        "response_sha256": "7ea8f4f501a137579a55aa0376b444fdeceff6c5dcb9bc4429393ea2249bcb8d",
+        "response_bytes": 15577,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 26,
+        "fiscal_years": [
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 32,
+        "http_status": 200,
+        "response_sha256": "d6e7e1c20c70408405572911135539fbad90c90e2cb9686b091c255c9422bd32",
+        "response_bytes": 26686,
+        "content_type": "application/json"
+      }
+    },
+    "SCB": {
+      "company_id": 133,
+      "dividend": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2020-2021",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082 Cash Divid",
+          "2082-2083"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "a7db93b25f6cdd894894dcce9865f4434ffb58e3ac426c2186b094d5bc9caa57",
+        "response_bytes": 14863,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 7,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "11/21/2024",
+          "11/23/2022",
+          "11/23/2023",
+          "11/26/2026",
+          "11/27/2024",
+          "12/10/2023",
+          "12/10/2024",
+          "12/11/2022",
+          "12/15/2025",
+          "12/2/2025",
+          "12/9/2026",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 8,
+        "http_status": 200,
+        "response_sha256": "d976a08ddf035ac4ceb66b05e2020901943443fd484b616489bcfe80785a1680",
+        "response_bytes": 18451,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 23,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 23,
+        "http_status": 200,
+        "response_sha256": "ed1964f1d510f8b66b40f601edfaf86a922cb1cfd881a5119a1a2d27771c7f65",
+        "response_bytes": 21535,
+        "content_type": "application/json"
+      }
+    },
+    "SGIC": {
+      "company_id": 2908,
+      "dividend": {
+        "row_count": 3,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 3,
+        "http_status": 200,
+        "response_sha256": "a74784cd50175f4993d256b8399ae2f036c673e5eaa71d3ddd3f2d5984e2aee8",
+        "response_bytes": 6959,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 7,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/14/2022",
+          "1/3/2022",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "3/21/2025",
+          "3/28/2024",
+          "4/11/2024",
+          "4/3/2025",
+          "5/20/2026",
+          "5/26/2023",
+          "5/6/2026",
+          "6/15/2023",
+          "6/22/2022",
+          "6/29/2022",
+          "9/22/2022",
+          "9/27/2022"
+        ],
+        "document_count": 8,
+        "http_status": 200,
+        "response_sha256": "c0e7b858a6bf6f5ac1ccf343831bcf004f3fa099edc2283a26fe0bc9dd1a8531",
+        "response_bytes": 16952,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 22,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 24,
+        "http_status": 200,
+        "response_sha256": "d5a9ca07830fbd5e8bde8b9c8ec06649643514ace220121dc5a4f4491ea8a97f",
+        "response_bytes": 21958,
+        "content_type": "application/json"
+      }
+    },
+    "SHL": {
+      "company_id": 147,
+      "dividend": {
+        "row_count": 4,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2079-2080 Cash Divid",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 4,
+        "http_status": 200,
+        "response_sha256": "ba437fa0f06462683b924a1e33877d892837ca54ee38eaac13ba2bf6facda255",
+        "response_bytes": 10141,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "05/01/2027",
+          "11/1/2024",
+          "11/22/2021",
+          "12/1/2023",
+          "12/14/2021",
+          "14/12/2025",
+          "16/12/2026",
+          "19/12/2024",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083",
+          "21/11/2025",
+          "21/12/2023",
+          "22/12/2022",
+          "28/11/2024"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "8bfe71d7b4f354b87a0641e1fc67020e4ad42d27251215ca58b98446f9c066e5",
+        "response_bytes": 15614,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 21,
+        "fiscal_years": [
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 21,
+        "http_status": 200,
+        "response_sha256": "759a8237e0de4ed302de1626d5953cc54208d3fb92ddd8d6eb25cf094be706ff",
+        "response_bytes": 19681,
+        "content_type": "application/json"
+      }
+    },
+    "SICL": {
+      "company_id": 192,
+      "dividend": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "64ef0fa35fc61cd46ef6845d1abdfc5f9ebcd3619c3838d3ffcc0ec3224969c0",
+        "response_bytes": 14025,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 4,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/13/2026",
+          "1/31/2023",
+          "12/29/2025",
+          "2/12/2025",
+          "2/25/2025",
+          "2/8/2023",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "3/10/2024",
+          "3/22/2024"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "b0844ee903e44d9a7a30ed3fef3280ea8be74e25b849c3c4889a738edb5a540b",
+        "response_bytes": 10151,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 17,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 17,
+        "http_status": 200,
+        "response_sha256": "a8c9377901a2b86e736766d3b0d120eb51cdb79103928dd0a3811da388b1217d",
+        "response_bytes": 15867,
+        "content_type": "application/json"
+      }
+    },
+    "SJLIC": {
+      "company_id": 403,
+      "dividend": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "63ca32a3014386c597870dbbd164a154310259d2bba3a194e9909abd1b343d75",
+        "response_bytes": 11712,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/14/2026",
+          "1/2/2026",
+          "1/3/2022",
+          "12/21/2024",
+          "12/24/2021",
+          "12/6/2024",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "4/19/2024",
+          "5/18/2023",
+          "5/3/2024",
+          "5/4/2023",
+          "6/27/2022",
+          "8/4/2022"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "5d93323c5d0d7617ef6e9a79617eaa6910462dbeaab0120306df5dd3269f6e4b",
+        "response_bytes": 14209,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 23,
+        "fiscal_years": [
+          "2019-2020",
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 23,
+        "http_status": 200,
+        "response_sha256": "423266e2c219909c219cc8cb5da9ff5472bddce97195717f237d1922bbe5b9ae",
+        "response_bytes": 21651,
+        "content_type": "application/json"
+      }
+    },
+    "SPIL": {
+      "company_id": 182,
+      "dividend": {
+        "row_count": 7,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2020-2021",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 7,
+        "http_status": 200,
+        "response_sha256": "5f978ddb58530dbea0afce422c2bba860223e9c7306f10ef8ae7558ffe89b385",
+        "response_bytes": 16035,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 4,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/13/2023",
+          "1/13/2026",
+          "1/19/2022",
+          "1/2/2026",
+          "1/6/2023",
+          "2/23/2024",
+          "2/4/2022",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2081-2082",
+          "3/13/2024"
+        ],
+        "document_count": 4,
+        "http_status": 200,
+        "response_sha256": "1b6a7036f80195e424fa810f40af2e2c249a01f78f34e2f514f9d85087c6c05c",
+        "response_bytes": 9342,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 17,
+        "fiscal_years": [
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 18,
+        "http_status": 200,
+        "response_sha256": "a8f7c0e80bc3994c8a21c26f99892471df5ac90872c6c868fb4cc7fcbf908ee0",
+        "response_bytes": 16364,
+        "content_type": "application/json"
+      }
+    },
+    "SRLI": {
+      "company_id": 5982,
+      "dividend": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2076-2077",
+          "2077-2078",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "ed45b80e898209bf026ab81d525c118f79dddde465463fcfd3ba18a0b4d29550",
+        "response_bytes": 11740,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "09/10/2024",
+          "1/11/2024",
+          "1/25/2024",
+          "1/8/2026",
+          "10/03/2025",
+          "12/26/2025",
+          "2/12/2023",
+          "2/24/2023",
+          "2076-2077",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "21/03/2025",
+          "27/09/2024",
+          "6/22/2022",
+          "7/4/2022"
+        ],
+        "document_count": 8,
+        "http_status": 200,
+        "response_sha256": "e9673065f046db86da1db89a8f3c994786f1b83a870854588ee3d38bb544353d",
+        "response_bytes": 15066,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 17,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 18,
+        "http_status": 200,
+        "response_sha256": "651ab5c8478232967d1e75a47a12e02c799bb3509ec21763dcd555bb0875c513",
+        "response_bytes": 16159,
+        "content_type": "application/json"
+      }
+    },
+    "STC": {
+      "company_id": 155,
+      "dividend": {
+        "row_count": 4,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081"
+        ],
+        "document_count": 4,
+        "http_status": 200,
+        "response_sha256": "71848f2edca37be4cdb3ff53acb54be206b07bd2746bd80cb1368d317d5b6bc4",
+        "response_bytes": 9206,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "10/19/2021",
+          "11/2/2021",
+          "12/23/2080",
+          "12/9/2080",
+          "2077-2078",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "3/14/2025",
+          "3/28/2025",
+          "3/29/2022",
+          "4/13/2022",
+          "5/27/2026",
+          "6/12/2026"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "ac0c20dac7bc304c9506b749890fe525277ccc67a26f709484638e11cefefd74",
+        "response_bytes": 13792,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 23,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 25,
+        "http_status": 200,
+        "response_sha256": "e831798db9dac9c047a2f00bb1b6ab69db64c8d9d4eb35b3f0c347ac24d3319a",
+        "response_bytes": 22216,
+        "content_type": "application/json"
+      }
+    },
+    "SWBBL": {
+      "company_id": 268,
+      "dividend": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2020-2021",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "150fe0fa645cdcd93519b1a67fa8c2052ff807779de8acc50e39e648c1ca6464",
+        "response_bytes": 14181,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 4,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/9/2026",
+          "12/28/2025",
+          "15/11/2024",
+          "2/22/2023",
+          "20/12/2023",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "25/10/2024",
+          "3/3/2023",
+          "8/12/2023"
+        ],
+        "document_count": 4,
+        "http_status": 200,
+        "response_sha256": "040ced048f831f35ea8515466a440b084cfee9c273c7b521b8b6c3b5ad233a20",
+        "response_bytes": 9832,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 20,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 22,
+        "http_status": 200,
+        "response_sha256": "53b74c7479209f0784b31c090c03c2a5a33d3ccccb498e701e84178ea31ade42",
+        "response_bytes": 19255,
+        "content_type": "application/json"
+      }
+    },
+    "SWMF": {
+      "company_id": 706,
+      "dividend": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2020-2021",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 6,
+        "http_status": 200,
+        "response_sha256": "0c4271b9e12bae068212f4a4d923c70d955815871214143eb7c7a48f90c18804",
+        "response_bytes": 14060,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 7,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/12/2025",
+          "1/14/2026",
+          "1/2/2026",
+          "1/5/2025",
+          "12/16/2021-12/31/202",
+          "12/31/2021",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "4/27/2023",
+          "5/13/2023",
+          "8/16/2024",
+          "8/8/2024"
+        ],
+        "document_count": 7,
+        "http_status": 200,
+        "response_sha256": "de4ac4c6a215922143332fe0ec835986190da60b20d8fe8026e890a2835b200a",
+        "response_bytes": 16853,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 21,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 21,
+        "http_status": 200,
+        "response_sha256": "a9713ca2a39f4f738041efa835013c598bfefd69acef1f00902079a461d8be0b",
+        "response_bytes": 19897,
+        "content_type": "application/json"
+      }
+    },
+    "TRH": {
+      "company_id": 148,
+      "dividend": {
+        "row_count": 4,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 4,
+        "http_status": 200,
+        "response_sha256": "372ccfeadf6447a6de96491084c93c3e97e93397bc0adfb8f985d8b292bba139",
+        "response_bytes": 9892,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/9/2024",
+          "12/28/2023",
+          "2/1/2023",
+          "2/15/2023",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "3/26/2022",
+          "4/10/2022",
+          "4/23/2023"
+        ],
+        "document_count": 8,
+        "http_status": 200,
+        "response_sha256": "56295a59a922844b94eae3c23de9f6501a1a698391b1523dba223db7f5ee3e38",
+        "response_bytes": 16001,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 20,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 29,
+        "http_status": 200,
+        "response_sha256": "dc6885c099ae25f2f261213275817b11d6d9f615bce80cc5755e4dc72b5c5f83",
+        "response_bytes": 21871,
+        "content_type": "application/json"
+      }
+    },
+    "UAIL": {
+      "company_id": 180,
+      "dividend": {
+        "row_count": 4,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2078-2079",
+          "2079-2080",
+          "2080-2081"
+        ],
+        "document_count": 4,
+        "http_status": 200,
+        "response_sha256": "799925eebd04b26b81ac9ec3b442d12bcb069c62ac955e8b401dd30eb8b45a0f",
+        "response_bytes": 9260,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 6,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/1/2023",
+          "1/11/2023",
+          "2/18/2024",
+          "2/5/2024",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082",
+          "5/23/2022",
+          "6/6/2022",
+          "7/15/2026",
+          "7/3/2026",
+          "8/15/2021",
+          "8/4/2021"
+        ],
+        "document_count": 7,
+        "http_status": 200,
+        "response_sha256": "9c36a6b44f0822629feed3f96753da5131910ef8305f4fd0f59945ccaa58959c",
+        "response_bytes": 14453,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 29,
+        "fiscal_years": [
+          "2018-2019",
+          "2019-2020",
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 29,
+        "http_status": 200,
+        "response_sha256": "933b8546c4a11db3eb1173da4f16d3169a14a8a0bdef3142b1606b77982e6fcd",
+        "response_bytes": 26857,
+        "content_type": "application/json"
+      }
+    },
+    "UNL": {
+      "company_id": 219,
+      "dividend": {
+        "row_count": 3,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2081-2082",
+          "2082-2083"
+        ],
+        "document_count": 3,
+        "http_status": 200,
+        "response_sha256": "efe908a9c2a9703402b7e7e33c0dc5ca9e111547ffdaec824aaf77ba6a6032da",
+        "response_bytes": 7013,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 4,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "10/28/2025",
+          "11/11/2025",
+          "11/20/2022 Cash Divi",
+          "11/25/2026",
+          "12/6/2022 AGM No",
+          "12/9/2026",
+          "2078-2079 AGM Type",
+          "2081-2082",
+          "2081-2082 AGM Type",
+          "2082-2083"
+        ],
+        "document_count": 4,
+        "http_status": 200,
+        "response_sha256": "6ba680b18819b2bc37d8c97a242b10500648fd8631987bfc31b1cc4ce0705c47",
+        "response_bytes": 10316,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 22,
+        "fiscal_years": [
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 22,
+        "http_status": 200,
+        "response_sha256": "fb6b58bb4e983a7eb3d99cdb9b16ca5055ca09272961c2540f365ac6e0cb0d7c",
+        "response_bytes": 20624,
+        "content_type": "application/json"
+      }
+    },
+    "USLB": {
+      "company_id": 2774,
+      "dividend": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Dividend Declaration"
+        ],
+        "news_body_date_mentions": [
+          "2020-2021",
+          "2078-2079",
+          "2079-2080",
+          "2080-2081",
+          "2081-2082"
+        ],
+        "document_count": 5,
+        "http_status": 200,
+        "response_sha256": "36100a148b96fea5f340c48c7426377f456a4dfe3359917134117d492b853201",
+        "response_bytes": 11642,
+        "content_type": "application/json"
+      },
+      "agm": {
+        "row_count": 5,
+        "fiscal_years": [],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [
+          "Annual General Meeting"
+        ],
+        "news_body_date_mentions": [
+          "1/12/2022",
+          "1/14/2024",
+          "1/2/2024",
+          "11/04/2026",
+          "12/29/2021",
+          "2077-2078",
+          "2078-2079",
+          "2079-2080",
+          "2081-2082",
+          "3/30/2023",
+          "30/03/2026",
+          "4/13/2023",
+          "7/23/2025",
+          "8/2/2025"
+        ],
+        "document_count": 8,
+        "http_status": 200,
+        "response_sha256": "6e3dc5308634e954f8af1b37f19f55c155e6775da23dad240c409d305cd4d951",
+        "response_bytes": 12750,
+        "content_type": "application/json"
+      },
+      "reports": {
+        "row_count": 25,
+        "fiscal_years": [
+          "2005-2006",
+          "2020-2021",
+          "2021-2022",
+          "2022-2023",
+          "2023-2024",
+          "2024-2025",
+          "2025-2026",
+          "2026-2027"
+        ],
+        "submitted_min": null,
+        "submitted_max": null,
+        "news_types": [],
+        "news_body_date_mentions": [],
+        "document_count": 25,
+        "http_status": 200,
+        "response_sha256": "98f06f0f24130f58548bbd3dc300b5811142f6e940b3015612d09d4db59e6cc1",
+        "response_bytes": 22851,
+        "content_type": "application/json"
+      }
+    }
+  },
+  "document_refs_discovered": 662,
+  "notice_sample_meta": {
+    "url": "https://nepalstock.com.np/api/nots/news/notice/all?page=0&size=3",
+    "status": 200,
+    "sha256": "c0eca50e45ceb96d74dbd07fa88d58fc994695d9e9553267cd63fddaf5d0a6c0",
+    "bytes": 1972,
+    "content_type": "application/json"
+  },
+  "post_sweep_probes": {
+    "notice_fetchFiles_real_path": {
+      "http_status": 200,
+      "response_bytes": 382653,
+      "content_type": "application/pdf",
+      "sha256_prefix": "69213eeaea8ed46b",
+      "sha256": "69213eeaea8ed46b929e81f149c0c49ef82a193dec9a50e5da756f6b00a16748"
+    }
+  }
+}

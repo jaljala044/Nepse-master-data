@@ -1,0 +1,92 @@
+{
+ "artifact": "f01_f07_final_closure_2026-12-03",
+ "generated_at_utc": "2026-12-03T19:52:52.313668+00:00",
+ "admitted_records": 0,
+ "production_ai_recommendations": "DISABLED",
+ "financial": {
+  "development_usd": 0,
+  "operating_usd": 0,
+  "paid_services": "NONE"
+ },
+ "F01_full_historical_bundle_regeneration": {
+  "generation": "rel-2026-12-02n",
+  "writer": "tools/canonical_release.py @ working tree (post-L4 head + F01 legacy-approval path)",
+  "agent11_contract_failure_resolved": "session_date alias now emitted on all 12 canonical/ohlcv_*.csv by cmd_build (was absent in original rel-2026-12-02n build predating L2 fix)",
+  "counts_identical_to_original": {
+   "candidates_scanned": 587842,
+   "admitted_matched": 250750,
+   "canonical": 211311,
+   "not_admitted": 337092,
+   "held": 15,
+   "held_duplicate": 37699,
+   "held_session_not_in_calendar": 15,
+   "excluded_window_records": 1725
+  },
+  "bundle": "evidence/staging_bundle_rel-2026-12-02n_2026-12-03w.json",
+  "bundle_sha256": "e6f895221324842a2d313d33ada337eba73c03a26d0de882cbe638444169c1d4",
+  "dataset_sha256": "d893e3d379f8e63ee4e32b0a3803b3a1cd8994ff0f0c3013d2a12ade18ee3872",
+  "payload_aggregate_sha256": "3262ace5f84041e948262fd03d22f3e37d394b3a428239045f6bb6ab888581b8",
+  "files": 24,
+  "rows": 633338,
+  "verification": {
+   "canonical_release_verify": "ok=true errors=[]",
+   "canonical_release_contract": "ok=true all checks pass",
+   "bundle_contract": "ok=true 24 files 633338 rows session_date aliases verified",
+   "consumer_dry_run": "DRY-RUN OK files=24 rows=633339",
+   "consumer_import": "IMPORTED+ACTIVATED 21 tables previous=None (agent9 full-system-release-integration @c73ef4bc)",
+   "typed_readback": "211311 canonical rows incl session_date column; 211311 cert rows all BLOCKED; 83534 turnover rows; 12 ohlcv year tables",
+   "verify_db": "VERIFY-OK 21 tables match stored schema+digests",
+   "idempotent_reimport": "IDEMPOTENT no changes",
+   "generation_switch": "s->w IMPORTED+ACTIVATED previous=s",
+   "rollback": "ROLLED BACK w->s views restored from stored generation manifest",
+   "rollback_negative": "single-generation DB correctly refuses (no previous marker)",
+   "tamper": "sha256 mismatch on flipped byte -> REJECT",
+   "consumer_sha": "c73ef4bcf496fe492d345b6ba004d6d073c3cf16 (origin/agent9/full-system-release-integration)"
+  },
+  "legacy_approval_note": "pre-attestation owner approval (decided 2026-11-29) accepted only as byte-exact artifact whose sha256 d7f770f2... is frozen in release_admission_2026-11-29.json; all other plaintext approvals still rejected (78/78 tests incl. A70 plaintext rejection)"
+ },
+ "F02_payload_security": {
+  "change": "tools/bundle_contract.py now rejects undeclared_payload (files present but absent from manifest), requires payload manifest.json present and sha256==release_manifest_sha256",
+  "tests_added": [
+   "test_undeclared_payload_rejected",
+   "test_substituted_generation_manifest_rejected",
+   "test_absent_generation_manifest_rejected"
+  ],
+  "suite": "test_l3_release_hardening 39/39 OK",
+  "covered": [
+   "manifest omissions->missing_payload",
+   "substituted files->sha256_mismatch",
+   "duplicate payloads->duplicate_file_entries/normalized-path",
+   "tampered certification->sha256_mismatch+summary checks",
+   "smuggled files->undeclared_payload"
+  ]
+ },
+ "F03_turnover_integration": {
+  "reverification": "tools/verify_turnover_corroboration.py against NEW sidecar canonical_record_turnover_2026-12-03w.csv: 8947 EXACT_AGREE, 0 mismatches, 0 dup keys",
+  "evidence": "evidence/f03_turnover_corroboration_reverify_2026-12-03.json",
+  "durable_paths": "corroboration CSV + handoff vendored under evidence/agent1_p341/ (sha256-pinned); no /tmp dependencies in verification path",
+  "preservation": "127777 SOURCE_TURNOVER_MISSING remain absent; 74587 single-source rows uncorroborated; missing never zero-filled"
+ },
+ "F04_certification_reconciliation": {
+  "agent1_head": "origin/agent1/p353-p360-final-data-certification @f03b49e0",
+  "p359_manifest": "FACTUALLY_ELIGIBLE_OWNER_PENDING=8014 REFERENCE_ONLY=3062 RESTRICTED=667 of 11743; certified_candidate_records=[]; admitted_records=0",
+  "agent4_head": "origin/agent4/local-ocr-evidence-recovery @e1c55a9a",
+  "agent4_ca_ledger": "983 entries / 61 securities ALL UNVERIFIED_OCR_REVIEW (verification pass tiers SOURCE_VERIFIED_CANDIDATE=972 CORROBORATED_CANDIDATE=11 are candidate-grade, not clearance)",
+  "agent4_suspension_ledger": "23 entries / 8 securities, unknown_interval=true persists",
+  "conclusion": "8014 factual candidates tracked separately from fully certified records (0); no factual clearance manufactured; owner approval never substitutes factual clearance"
+ },
+ "F05_release_status_dashboard": {
+  "status": "HANDOFF to Agent-9",
+  "scanner_pr": 565,
+  "scanner_head": "32b455bcd4b8308b5c81d03b5888afccc37fd41a",
+  "note": "single dashboard implementation only; browser/mobile/desktop qualification outstanding"
+ },
+ "F06_owner_review_readiness": {
+  "review_ready": 146,
+  "unresolved_cases": 3,
+  "agent10_staged_corrections": 1397,
+  "all_default": "DEFER",
+  "populations": "kept separate; evidence/owner_decision_package_unsigned_2026-12-03.json sha256 775c6791aa61ed485c7caa12a408c33a0aae2873f74e6be434b8bc5a83ee6a46"
+ },
+ "F07_acceptance": "see evidence/l4_acceptance_package_2026-12-03.json + this artifact; submitted to Agent-11"
+}

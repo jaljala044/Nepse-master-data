@@ -1,0 +1,38 @@
+{
+ "artifact": "agent6_market_intelligence_api",
+ "version": "v1",
+ "generated": "2026-12-01",
+ "datasets": {
+  "breadth": "evidence/agent6_breadth_intelligence_2026-12-01.csv",
+  "regime_v2": "evidence/agent6_market_regime_v2_2026-12-01.csv",
+  "sector_rotation": "evidence/agent6_sector_rotation_intelligence_2026-12-01.csv",
+  "risk_dashboard": "evidence/agent6_market_risk_dashboard_2026-12-01.csv",
+  "exposure_rules": "evidence/agent6_market_exposure_rules_2026-12-01.csv",
+  "scoring_inputs": "evidence/agent6_sector_scoring_inputs_2026-12-01.csv",
+  "index_view": "research/sector_index/sector_index_research_view_2015_2026.csv"
+ },
+ "decision_date_isolation": "filter date <= decision_date; no forward-filled fields",
+ "confidence_semantics": {
+  "DERIVED_TIER_A_UNIVERSE": "computed from A-tier verified OHLCV only",
+  "SECONDARY_INDEX_LINEAGE": "from secondary index sources",
+  "UNAVAILABLE": "component absent \u2014 never neutral-filled"
+ },
+ "incremental_update": {
+  "owner": "Agent-6 producer; scheduled by Agent-9",
+  "inputs": [
+   "verified/ohlcv/daily/ohlcv_verified_*.csv",
+   "research/sector_index/sector_index_research_view_2015_2026.csv",
+   "calendar/trading_calendar.csv"
+  ],
+  "procedure": "append new sessions; recompute rolling windows from full history; emit staleness report when latest index date < latest calendar session",
+  "staleness_rule": "mark STALE if newest observation older than 3 calendar sessions"
+ },
+ "consumer_tests": [
+  "missing dataset -> reject",
+  "date > decision_date rows -> reject",
+  "score outside 0-100 -> reject",
+  "UNAVAILABLE confidence -> component must not be scored"
+ ],
+ "admitted_records": 0,
+ "production_activation": false
+}

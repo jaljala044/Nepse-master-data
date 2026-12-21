@@ -1,0 +1,41 @@
+{
+  "kind": "conflict_official_resolution",
+  "stamp": "2026-11-29",
+  "conflicts": "evidence/cross_source_agreement_2026-11-29.csv",
+  "conflict_rows": 947,
+  "official_window": {
+    "start": "2025-11-27",
+    "end": "2026-11-27"
+  },
+  "days_loaded": 7,
+  "floorsheet_days_loaded": 177,
+  "volume_tiebreak": {
+    "VOL_BOTH_MATCH": 421,
+    "VOL_NEITHER_MATCHES": 4
+  },
+  "verdicts": {
+    "OUTSIDE_OFFICIAL_WINDOW": 0,
+    "SS_MATCHES_OFFICIAL": 94,
+    "CHUKUL_MATCHES_OFFICIAL": 2,
+    "NEITHER_MATCHES_OFFICIAL": 1,
+    "FS_FAVORS_CHUKUL_3v2": 110,
+    "FS_TIE_2v2": 280,
+    "FS_FAVORS_SS_4v3": 61,
+    "FS_TIE_3v3": 116,
+    "FS_FAVORS_SS_3v2": 28,
+    "FS_FAVORS_CHUKUL_4v3": 129,
+    "FS_FAVORS_SS_4v1": 4,
+    "FS_FAVORS_CHUKUL_2v1": 9,
+    "FS_TIE_0v0": 2,
+    "FS_FAVORS_SS_2v1": 19,
+    "FS_FAVORS_SS_3v1": 8,
+    "FS_FAVORS_SS_4v2": 53,
+    "FS_TIE_1v1": 27,
+    "FS_FAVORS_CHUKUL_4v2": 3,
+    "FS_FAVORS_CHUKUL_4v1": 1
+  },
+  "csv": "conflict_official_resolution_2026-11-29.csv",
+  "csv_sha256": "75c86dfdda7cfd3e8ff0b8c50a307ac84ab6e18f4f4cf2973029bcf526045bfe",
+  "admitted_records": 0,
+  "note": "Review-only arbitration. Conflicts remain quarantined; verdicts prioritize which archive upstream should correct."
+}

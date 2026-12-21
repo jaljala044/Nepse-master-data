@@ -1,0 +1,54 @@
+{
+ "artifact": "p_agent4_c16_c47_resolution_matrix",
+ "generated": "2026-12-02",
+ "admitted_records": 0,
+ "engine": {
+  "tool": "tools/p_agent4_authenticated_adjustment.py",
+  "tests": "test_p_agent4_authenticated_adjustment.py 32/32 + backward_adjustment OK",
+  "version": "p167ca.v3"
+ },
+ "entries": {
+  "C16": "RESOLVED \u2014 authenticated events only; fabricated VERIFIED+fake-sha rejected (test A)",
+  "C17": "RESOLVED \u2014 exact evidence hashes + source bytes re-hashed from disk; path-escape rejected (tests A,source_bytes)",
+  "C18": "RESOLVED \u2014 approval binds security_id/event_type/effective_date/ratio/unit/factor + all 5 date roles; ratio tamper invalidates (tests B,E)",
+  "C19": "RESOLVED \u2014 mandatory tz-aware decision_cutoff; malformed/naive/missing blocked; post-cutoff publication rejected (tests C,D)",
+  "C20": "RESOLVED \u2014 v2 review package supersedes; current 2,168-record inventory + hashes bound",
+  "C26": "RESOLVED \u2014 P154/P156 HMAC attestation, fail-closed keyring",
+  "C27": "RESOLVED \u2014 factor_authority THEORETICAL vs EXCHANGE_VERIFIED; theoretical never labeled exchange",
+  "C28": "RESOLVED \u2014 publication<=cutoff, acquisition<=cutoff enforced; future-effective no premature adjust (test D)",
+  "C29": "RESOLVED \u2014 malformed trade_dates rejected; unresolved boundary -> BLOCKED_UNRESOLVED_EVENTS",
+  "C30": "RESOLVED(v3) \u2014 per-symbol FY-era coverage (ledger v2, sha-bound); 8,141 fields -> 3,380 RAW_COMPARABLE / 3,185 NO_CA_COVERAGE_FOR_PERIOD / 1,576 EVENT_WINDOW_UNVERIFIED",
+  "C31": "RESOLVED \u2014 input sha256 enforced, processing aborts on modification",
+  "C32": "RESOLVED \u2014 actual joins to A1 P318 / A7 d2536fd7 / A8 24ce3587 record-level evidence",
+  "C33": "RESOLVED \u2014 verified raw-price agreement != CA absence; spans not treated as complete history (FY-era gating)",
+  "C34": "RESOLVED \u2014 AGM approval != effective date; 1,576 remain UNVERIFIED pending effective-date evidence",
+  "C35": "PARTIAL \u2014 consumer heads inspected; live synthetic demo OK; zero real authenticated events so real-data consumer paths BLOCKED_PENDING_DEPENDENCIES",
+  "C36": "RESOLVED \u2014 hash-only evidence without accessible source bytes rejected (test A)",
+  "C37": "RESOLVED \u2014 publication timestamp mandatory (test B); availability+acquisition cutoffs enforced (test C)",
+  "C38": "RESOLVED \u2014 approval expiry/revocation/signer-scope enforced (test I)",
+  "C39": "RESOLVED \u2014 security identity+lifecycle bound to every price observation; approval for A to B rejected (test E)",
+  "C40": "RESOLVED \u2014 future-effective events excluded from historical adjustments (test D); Nepal exchange date semantics validated",
+  "C41": "RESOLVED \u2014 finite positive prices/ratios; negative bonus ratio / negative subscription price rejected (test G)",
+  "C42": "RESOLVED \u2014 duplicate application prevented (test H); cancellation/supersession evidence preserved",
+  "C43": "RESOLVED \u2014 unresolved relevant events block adjusted eligibility even with zero applied events (test F)",
+  "C44": "RESOLVED \u2014 coverage ledger v2 hash-authenticated; span!=coverage; FY mappings research-estimate only",
+  "C45": "RESOLVED \u2014 21 raw-comparable candidates + 189 June-26 reassessed with v3 logic; counts honestly reproduced",
+  "C46": "RESOLVED \u2014 Decimal arithmetic; 100% bonus 0.5 & 50% rights 0.722222 preserved (test K)",
+  "C47": "RESOLVED \u2014 authenticated historical price inputs required; future observations rejected (test J)"
+ },
+ "blocked_external": {
+  "merger_ratios": "39-doc human-review package; scanned Devanagari; no permitted OCR",
+  "10_predecessors_no_milestone": "BLOCKED_EXTERNAL",
+  "5_agm_confirmations + 1_amount_disagreement + BHPL": "BLOCKED_EXTERNAL pending issuer docs",
+  "1624_event_window": "partially resolved: 1,576 remain pending effective-date evidence"
+ },
+ "consumer_rejection_evidence": {
+  "note": "synthetic signed events test positive paths only; real events unattested so consumers must reject \u2014 verified fail-closed",
+  "consumers": {
+   "agent2_scanner": "BLOCKED_UNRESOLVED_EVENTS prevents BUY on adjusted data",
+   "agent3_backtesting": "future-CA leakage guard as_of",
+   "agent8_certification": "record-level eligibility enforced",
+   "agent11_qa": "independent math correctness"
+  }
+ }
+}

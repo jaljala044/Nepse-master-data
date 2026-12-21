@@ -1,0 +1,62 @@
+{
+ "kind": "t04_record_level_factual_certification_reassessment",
+ "generated_by": "agent8/certified-bundle-integration",
+ "baseline_commit": "085aaa74",
+ "inspected_heads": {
+  "agent1_p343_p347": "agent1/p343-p347-data-closure @ edca9e11 (P338-P342 content; P343-P347 not yet pushed) \u2014 p341 turnover corroboration consumed (see t03 artifact)",
+  "agent3_p171": "origin/agent3/p171-identity-integration @ 140eea51 \u2014 row-level 577k scan, unresolved register, JPG OCR, frozen manifest (148 requests)",
+  "agent4_ocr": "origin/agent4/local-ocr-evidence-recovery @ 7be2acfe \u2014 OCR batch 58/738 in progress",
+  "agent7": "origin/agent7/final-identity-acceptance @ adbea843 \u2014 500-identity recovery via listed_companies register",
+  "agent10": "origin/agent10/final-authenticated-correction-integration @ 3f5ea72f \u2014 correction ledger v4 rebind, invalid-geometry dispositions"
+ },
+ "dimension_reassessment": {
+  "ca_clearance": "UNVERIFIED \u2014 Agent-4 CDSC depth artifact shows operational circulars only; per-company CA event windows absent; OCR recovery 58/738 incomplete; image-scanned RTA PDFs lack text layer",
+  "point_in_time": "UNVERIFIED \u2014 no publication/availability timestamp evidence for canonical OHLCV records in inspected heads; Agent-3 p171 supplies effective_dates for identity requests only",
+  "admission_authority": "UNVERIFIED for real records \u2014 requires owner-signed gate approval (absent by design); synthetic path proven in T02",
+  "raw_price_authenticated": "UNVERIFIED \u2014 depends on admission_authority; raw_price_eligible remains VERIFIED for 211,311",
+  "adjusted_series_eligible": "UNVERIFIED \u2014 pending Agent-4 verified ex-date evidence; none delivered",
+  "identity_lifecycle": "VERIFIED for canonical security_master identities (unchanged); Agent-7 adbea843 resolved 500 intraday/floorsheet identities (131 SFCL VERIFIED_OC, 369 non-equity + others RESTRICTED) \u2014 disjoint population from the 211,311 daily canonical records; restrictions preserved, nothing promoted",
+  "chronology": "Agent-7 T22 conflict quarantine preserved; HBL merger chronology request remains UNRESOLVED",
+  "turnover_evidence": "PRESENT_NOT_CARRIED 83,534 -> sidecar verified; 8,947 now dual-source corroborated Decimal-exact (t03 artifact); SOURCE_TURNOVER_MISSING 127,777 remain absent",
+  "source_bytes_source_provenance": "VERIFIED 211,311/211,311 (unchanged, stamp v)"
+ },
+ "agent10_correction_ledger_v4": {
+  "staged_pending_approval": 1397,
+  "reject_invalid_geometry": 21,
+  "incomplete_evidence": 65,
+  "reference_only": 6,
+  "note": "corrections are proposals pending approval \u2014 not factual clearance; original invalid candles preserved, none promoted"
+ },
+ "agent3_p171_consumer_tests": {
+  "all_pass": false,
+  "failed_check": "invalid_date_blocked (not blocked)",
+  "note": "consumer-side identity gate gap reported upstream; recorded honestly, does not affect canonical dims"
+ },
+ "factual_eligibility_before_owner_authorization": {
+  "fully_factual_clearance_dimensions_verified": [
+   "source_bytes",
+   "source_provenance",
+   "raw_price_eligible",
+   "identity",
+   "lifecycle",
+   "session",
+   "price_basis",
+   "turnover_evidence(sidecar subset)"
+  ],
+  "blocking_dimensions": [
+   "ca_clearance",
+   "point_in_time",
+   "admission_authority",
+   "raw_price_authenticated",
+   "adjusted_series_eligible"
+  ],
+  "production_eligible_records": 0
+ },
+ "owner_signature_never_substitutes_for_missing_facts": true,
+ "admitted_records": 0,
+ "financial": {
+  "development_usd": 0,
+  "operating_usd": 0,
+  "paid_services": "NONE"
+ }
+}

@@ -1,0 +1,221 @@
+{
+ "admitted_records": 0,
+ "all_artifacts_present": true,
+ "artifact": "agent10_l5_c05_handoffs_2026-12-03",
+ "generated_by": "agent10 on agent10/l5-production-consumer-qualification",
+ "handoffs": {
+  "agent1": {
+   "artifacts": [
+    {
+     "bytes": 1112927,
+     "note": "",
+     "path": "evidence/agent10_correction_request_ledger_v5_2026-12-03.csv",
+     "purpose": "correction ledger v5 \u2014 per-record original and replacement provenance, 1,489 requests",
+     "sha256": "28c301c80393862fb496aa28ae25accef31b1538c39f067588a162b1e7a6cc4a"
+    },
+    {
+     "bytes": 13430,
+     "note": "",
+     "path": "evidence/agent10_correction_request_ledger_v5_2026-12-03.json",
+     "purpose": "ledger v5 summary + provenance classifications",
+     "sha256": "cc68d56271c9d45767664afc19c73f33e87c7dad8ed0645184e115ce149fe815"
+    },
+    {
+     "bytes": 932,
+     "note": "",
+     "path": "evidence/agent10_integrity_audit_v5_2026-12-03.json",
+     "purpose": "v5 integrity audit: 1,489 verified replacement bindings, 0 mismatches",
+     "sha256": "a482431c987926dc465279b1507b3352ec478bfddafad6a599471050352742a2"
+    },
+    {
+     "bytes": 1591,
+     "note": "",
+     "path": "evidence/agent10_v5_synthetic_integration_2026-12-03.json",
+     "purpose": "synthetic v5 end-to-end integration evidence",
+     "sha256": "31fe5ffdbbc5eeca212d64d31895cbb2a2183cfd45b7e225fa722e3fce57879a"
+    },
+    {
+     "bytes": 4325,
+     "note": "",
+     "path": "evidence/agent10_l5_impact_reconciliation_2026-12-03.json",
+     "purpose": "exact key reconciliation 1418=1397+21",
+     "sha256": "878c338711458dc19d11235375f49964b99204982f6ae8d202350fb66f9b641b"
+    }
+   ],
+   "asks": [
+    "recover original volume/turnover bytes for the 60+6 INCOMPLETE records if authorized archives surface; no repeat searches of exhausted sources"
+   ],
+   "compatibility": "CSV schema stable since v2; v5 adds provenance_class + basis fields",
+   "role": "factual certification / original-evidence recovery"
+  },
+  "agent3": {
+   "artifacts": [
+    {
+     "bytes": 1338726,
+     "note": "",
+     "path": "evidence/agent10_l5_impact_staged_2026-12-03.json",
+     "purpose": "staged-only before/after impact per candle (1,397 records)",
+     "sha256": "945563061d5e5b81853ab38fedac8842f37bfabcca7192cf36ec3474eb3ca432"
+    },
+    {
+     "bytes": 64686,
+     "note": "",
+     "path": "evidence/agent10_l5_impact_staged_2026-12-03.csv",
+     "purpose": "flat per-candle impact rows",
+     "sha256": "71ce84dc8b87beb502eb4e8ab6758b769b3c76ca4384862238d7d53ad98f0d66"
+    },
+    {
+     "bytes": 1033126,
+     "note": "",
+     "path": "evidence/agent10_l5_owner_review_package_2026-12-03.csv",
+     "purpose": "unsigned owner review package (DEFER default) \u2014 NOT an approval",
+     "sha256": "c305fab11b1626f918e64356f3fa67698799d3033e980ad316bce35d1e0f9bab"
+    }
+   ],
+   "asks": [
+    "replay impact against certified-history consumer @34a8eab8 (consumer file unchanged since c2695417); note revocation-file gap flagged in C03 doc"
+   ],
+   "compatibility": "consumer verified ADMITTED_FOR_RESEARCH on synthetic bundle; PIT cutoff enforced",
+   "role": "historical impact replay / certified-history consumer"
+  },
+  "agent5": {
+   "artifacts": [
+    {
+     "bytes": 1678,
+     "note": "",
+     "path": "evidence/agent10_l5_turnover_reconciliation_2026-12-03.json",
+     "purpose": "turnover reconciliation: 0 staged turnover corrections, 54 volume corrections, EXACT_AGREE corroborations",
+     "sha256": "316b80c7c8c1a960699286cf2e8244b6909b8187c1e48f28a1da1e5afd0c3249"
+    },
+    {
+     "bytes": 2687243,
+     "note": "",
+     "path": "evidence/canonical_record_turnover_v_agent8_6ce240a7.csv",
+     "purpose": "Agent 8 certified turnover sidecar (83,534 rows) \u2014 consumable via verified_turnover.py",
+     "sha256": "ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1"
+    }
+   ],
+   "asks": [
+    "broker footprint dependencies remain NOT_COMPUTABLE from OHLCV corrections; reconcile broker aggregates against sidecar, not ledger"
+   ],
+   "compatibility": "sidecar sha256 pinned; verified_turnover rejects wrong expected-sha256",
+   "role": "broker turnover reconciliation"
+  },
+  "agent6": {
+   "artifacts": [
+    {
+     "bytes": 1338726,
+     "note": "",
+     "path": "evidence/agent10_l5_impact_staged_2026-12-03.json",
+     "purpose": "indicator deltas: MA-20, ret5/ret20 at horizons 0/1/5/20/60; 53 candles with nonzero deltas",
+     "sha256": "945563061d5e5b81853ab38fedac8842f37bfabcca7192cf36ec3474eb3ca432"
+    },
+    {
+     "bytes": 64686,
+     "note": "",
+     "path": "evidence/agent10_l5_impact_staged_2026-12-03.csv",
+     "purpose": "per-candle flat rows",
+     "sha256": "71ce84dc8b87beb502eb4e8ab6758b769b3c76ca4384862238d7d53ad98f0d66"
+    }
+   ],
+   "asks": [
+    "consume indicator_deltas for scoring-impact simulation; Wyckoff/VSA marked NOT_AFFECTED/AFFECTED per candle; frozen weights unchanged"
+   ],
+   "compatibility": "research simulation only \u2014 NOT canonical replacement values",
+   "role": "indicator impact"
+  },
+  "agent7": {
+   "artifacts": [
+    {
+     "bytes": 1033126,
+     "note": "",
+     "path": "evidence/agent10_l5_owner_review_package_2026-12-03.csv",
+     "purpose": "per-record calendar_status / chronology_status / lifecycle_eligibility",
+     "sha256": "c305fab11b1626f918e64356f3fa67698799d3033e980ad316bce35d1e0f9bab"
+    },
+    {
+     "bytes": 1112927,
+     "note": "",
+     "path": "evidence/agent10_correction_request_ledger_v5_2026-12-03.csv",
+     "purpose": "ledger v5 with effective-dated identity",
+     "sha256": "28c301c80393862fb496aa28ae25accef31b1538c39f067588a162b1e7a6cc4a"
+    }
+   ],
+   "asks": [
+    "validate chronology_status=SESSION for all 1,397 staged records against canonical calendar; pre-2015 records excluded by construction"
+   ],
+   "compatibility": "all staged records >=2015 and lifecycle_eligible",
+   "role": "chronology validation"
+  },
+  "agent8": {
+   "artifacts": [
+    {
+     "bytes": 1112927,
+     "note": "",
+     "path": "evidence/agent10_correction_request_ledger_v5_2026-12-03.csv",
+     "purpose": "ledger v5 corrections for release-gate request",
+     "sha256": "28c301c80393862fb496aa28ae25accef31b1538c39f067588a162b1e7a6cc4a"
+    },
+    {
+     "bytes": 13386,
+     "note": "",
+     "path": "evidence/agent10_l5_production_consumers_2026-12-03.json",
+     "purpose": "full pipeline run @6ce240a7 (files byte-identical to ed9ef0c5)",
+     "sha256": "0a07b4b40a0ff373edfcb2f6dd0d120141b13ce48061bafa5b9334867b0b4222"
+    },
+    {
+     "bytes": 13381,
+     "note": "",
+     "path": "evidence/agent10_l5_c02_production_consumers_2026-12-03.json",
+     "purpose": "pipeline re-run @ed9ef0c5",
+     "sha256": "42c80d992d228525ad5c113691fdc49a703febe80ff6420a950797ed81acdd08"
+    },
+    {
+     "bytes": 3221,
+     "note": "",
+     "path": "docs/AGENT10_A95_TRANSFER_2026-12-03.md",
+     "purpose": "A95 transfer request",
+     "sha256": "a39a784583697c901956585137bce97963c25fd1e3d518bd4de12e37d1b9ba95"
+    },
+    {
+     "bytes": 4200,
+     "note": "",
+     "path": "docs/AGENT10_C03_AUTHORIZATION_CONFLICTS_2026-12-03.md",
+     "purpose": "authorization-conflict policy review + semantic-change proposals",
+     "sha256": "0720a9d460f2e1e87ef03d023827626a5516d54ce4e5b993d558bc97a994b524"
+    }
+   ],
+   "asks": [
+    "owner_decision_package.py covers the 146 REVIEW_READY cohort \u2014 keep separate from the 1,397 staged package; consider documenting REJECT-does-not-revoke semantics (C03)"
+   ],
+   "compatibility": "release_gate p166.v1 verified; synthetic keyring only",
+   "role": "canonical release"
+  },
+  "agent9": {
+   "artifacts": [
+    {
+     "bytes": 1338726,
+     "note": "",
+     "path": "evidence/agent10_l5_impact_staged_2026-12-03.json",
+     "purpose": "downstream impact markers: scanner signals and backtests honestly NOT_COMPUTABLE_FROM_OHLCV where unsupported",
+     "sha256": "945563061d5e5b81853ab38fedac8842f37bfabcca7192cf36ec3474eb3ca432"
+    },
+    {
+     "bytes": 1033126,
+     "note": "",
+     "path": "evidence/agent10_l5_owner_review_package_2026-12-03.csv",
+     "purpose": "unsigned review package for decision surfacing in PWA",
+     "sha256": "c305fab11b1626f918e64356f3fa67698799d3033e980ad316bce35d1e0f9bab"
+    }
+   ],
+   "asks": [
+    "surface DEFER-default decisions in review UI; do not treat staged records as admitted; market_turnover_features adapter @34a8eab8 is standalone/synthetic \u2014 not wired to live feeds"
+   ],
+   "compatibility": "no production promotion path; production_promotion_allowed=false",
+   "role": "scanner and PWA integration"
+  }
+ },
+ "missing_artifacts": [],
+ "no_real_signatures": true,
+ "research_only": true
+}

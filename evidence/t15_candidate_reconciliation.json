@@ -1,0 +1,17 @@
+{
+ "task": "T15_candidate_reconciliation",
+ "methodology": "t13-strict-timestamp-2.1.0",
+ "original_candidates": 70886,
+ "ledger_rows_total": 70886,
+ "ledger_symbol_rows": 70886,
+ "ledger_pair_rows": 0,
+ "dispositions": {
+  "VERIFIED_OC": 68683,
+  "RESTRICTED_OC_MISMATCH": 2172,
+  "RESTRICTED_NO_REFERENCE": 31
+ },
+ "undispositioned": 0,
+ "bridge": "v2.1 contract-id quoting repair recovered all 31 dates: every candidate now has an individual symbol-level disposition; pair-summary rows eliminated",
+ "every_candidate_exactly_one_disposition": true,
+ "admitted_records": 0
+}

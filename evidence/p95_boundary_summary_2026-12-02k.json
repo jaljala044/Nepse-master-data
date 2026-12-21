@@ -1,0 +1,14 @@
+{
+ "admitted_records": 0,
+ "boundary_session": "2026-06-26",
+ "generated_at_utc": "2026-12-02T00:00:00+00:00",
+ "generation_id": "rel-2026-12-02k",
+ "kind": "p95_boundary_investigation",
+ "ledger": "p95_boundary_recovery_2026-12-02k.csv",
+ "origin": "admission/tier quarantine of the entire session - NOT source absence, NOT calendar error, NOT release construction (engine correctly excluded Tier-D)",
+ "recovery_path": "Agent 1: revalidate 2026-06-26 official today-price payload vs quarantine scope; if data valid, submit admission request through authenticated release gate",
+ "root_cause": "session 2026-06-26 verified_open (359 securities, official today-price sha256 0b38d92f...) but ALL 359 nepse_official candidate rows Tier-D_QUARANTINED with repeats_quarantine_match; sharesansar 274 rows also unadmitted -> 0 canonical rows for the session",
+ "symbols_affected": 189,
+ "tier_evidence": "evidence/admission_tier_assignments_nepse_official_2026-11-29.csv",
+ "verified_open_evidence": "calendar/trading_calendar.csv"
+}

@@ -1,0 +1,30 @@
+{
+  "dpi" : 300,
+  "note" : "OCR text is extracted content, NOT verified company-specific evidence; requires human\/agent review before any admission.",
+  "page_count" : 2,
+  "pages" : [
+    {
+      "chars" : 1623,
+      "height_px" : 3508,
+      "page" : 1,
+      "text_file" : "page_01.txt",
+      "width_px" : 2479
+    },
+    {
+      "chars" : 372,
+      "height_px" : 3508,
+      "page" : 2,
+      "text_file" : "page_02.txt",
+      "width_px" : 2479
+    }
+  ],
+  "recognition_languages" : [
+    "en-US"
+  ],
+  "source_pdf" : "\/private\/tmp\/p170-wt\/evidence\/p168_incremental\/raw\/nepse_notice_pdfs\/notice_1173_5805433d1af98bf40d15b9d5af1204d9.pdf",
+  "source_sha256" : "c9ac7bc4ca1845b9fd4a84283bd66e3484fcf171b55799ce3e7ee43d5a5e61c0",
+  "swift_version" : "5.7.2",
+  "timestamp_utc" : "2026-12-02T03:43:23Z",
+  "tool" : "cdsc_pdf_ocr.swift",
+  "tool_version" : "macOS Vision VNRecognizeTextRequest rev3"
+}

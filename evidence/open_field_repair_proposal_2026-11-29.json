@@ -1,0 +1,12 @@
+{
+  "kind": "open_field_repair_proposal",
+  "stamp": "2026-11-29",
+  "basis": "evidence/nepse_official_field_resolution_2026-11-29.csv",
+  "keys": 11,
+  "csv": "evidence/open_field_repair_proposal_2026-11-29.csv",
+  "csv_sha256": "81ddc1df3f0530aa018a7c1615cfde260520134a4e2a734d5f1a99c5ec385ce4",
+  "pattern": "ledger open == official previousDayClosePrice on all keys; official openPrice is the exchange-reported session open",
+  "broader_pattern": "official_archive_agreement: 578 archive-vs-official diffs, 568 concentrated in 2026-04 (same prevClose-as-open signature)",
+  "admitted_records": 0,
+  "note": "Proposed field-level correction only; applies only after the independent release gate approves."
+}

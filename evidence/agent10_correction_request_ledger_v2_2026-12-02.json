@@ -1,0 +1,40 @@
+{
+ "artifact": "agent10_correction_request_ledger_v2_2026-12-02",
+ "requests": 1489,
+ "raw_proposals": 1592,
+ "conflict_quarantined_keys": 0,
+ "conflict_rows": 0,
+ "by_completeness": {
+  "REVIEW_READY": 1418,
+  "INCOMPLETE_EVIDENCE": 65,
+  "REFERENCE_ONLY_PRE2015": 6
+ },
+ "by_population": {
+  "open_field_repair_archive": 560,
+  "open_field_repair_archive+revalidated232_official": 11,
+  "ledger_anomaly_repair+revalidated221_sharehub": 33,
+  "revalidated221_sharehub": 2,
+  "fail72_verified_fields+ledger_anomaly_repair": 12,
+  "ledger_anomaly_repair": 2,
+  "sypnl_close_suspect": 1,
+  "fail72_verified_fields": 303,
+  "ato_repair_candidates_chukul+fail72_verified_fields": 47,
+  "ato_repair_candidates_chukul": 518
+ },
+ "by_confidence": {
+  "HIGH_OFFICIAL_PRIMARY": 571,
+  "MEDIUM_SINGLE_INDEPENDENT": 35,
+  "VERIFIED_FIELD_LEVEL": 362,
+  "MEDIUM_FLOORSHEET_PROXY": 2,
+  "HIGH_TWO_SOURCE_AGREE": 1,
+  "LOW_SAME_LINEAGE": 518
+ },
+ "missing": {
+  "security_id": 0,
+  "original_value": 66,
+  "original_source_hash": 0,
+  "replacement_source_hash": 0
+ },
+ "pre_2015": 6,
+ "gates": "all PROPOSED_* or CONFLICT_QUARANTINE; admitted_records=0"
+}

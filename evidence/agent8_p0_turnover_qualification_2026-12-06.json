@@ -1,0 +1,245 @@
+{
+  "admitted_records": 0,
+  "candidate_contamination_flags": {},
+  "candidate_dir": "/Volumes/Untitled 2/NEPSE/release-assets/generations/rel-2026-12-06a-turnover-candidate",
+  "candidate_manifest": "/Volumes/Untitled 2/NEPSE/release-assets/generations/rel-2026-12-06a-turnover-candidate/candidate_manifest.json",
+  "candidate_source_combinations": {
+    "chukul hf": 312,
+    "chukul hf kaggle": 5989,
+    "chukul kaggle": 28061
+  },
+  "conflict_source_combinations": {
+    "chukul|hf|kaggle": 278,
+    "chukul|kaggle": 1434
+  },
+  "floorsheet_conflicts_adjudicated": [
+    {
+      "delta_npr": "0.2",
+      "disposition": "HF_COVERAGE_GAP_DOCUMENTED; ledger value corroborated by two captures; residual 0.2 is rounding",
+      "root_cause": "hf capture omits 500 transactions in four contiguous contract ranges across ~120 symbols (systematic segment/odd-lot exclusion); kaggle and chukul agree at 1,321,218,195.2 vs ledger 1,321,218,195 \u2014 0.2 NPR rounding only",
+      "symbol": "HRL",
+      "trade_date": "2025-07-30"
+    },
+    {
+      "delta_npr": "59430.0",
+      "disposition": "VERIFIED_SINGLE_TRANSACTION_OMISSION_OFFICIAL_SIDE; record remains restricted; requires official NEPSE turnover evidence to resolve",
+      "root_cause": "single transaction contract 2026072901000236 (70 sh @ 849.0, buyer broker 34, seller broker 37) present in both chukul and hf captures but absent from ledger/sidecar turnover 14,950,505.7 vs floorsheet 15,009,935.70",
+      "symbol": "APHL",
+      "trade_date": "2026-07-29"
+    }
+  ],
+  "missing_subpopulations": {
+    "conflicting_sources": 1712,
+    "multi_source_exact_agreement": 34362,
+    "single_source": 88560,
+    "uncovered": 3143
+  },
+  "overlay_sha256": "4c5e84ecf74d097a578f6a1bd2c54c66a1f5eb6e39b7324db486395202809b9a",
+  "parent_dataset_sha256": "c0ba3fcc57d5d7765c20e8b0ed4f46da24931511c5df3b2dc3617ff205db85d9",
+  "parent_generation": "rel-2026-12-05a",
+  "rounding_variance": [
+    {
+      "date": "2025-07-23",
+      "deltas": {
+        "chukul": "0.05",
+        "hf": "0.05",
+        "kaggle": "0.05"
+      },
+      "disposition": "ROUNDING_EXPLAINED",
+      "ledger": "347507941.6",
+      "sums": {
+        "chukul": "347507941.55",
+        "hf": "347507941.55",
+        "kaggle": "347507941.55"
+      },
+      "symbol": "AKPL"
+    },
+    {
+      "date": "2025-07-27",
+      "deltas": {
+        "hf": "0.10",
+        "kaggle": "0.1"
+      },
+      "disposition": "ROUNDING_EXPLAINED",
+      "ledger": "1020335924",
+      "sums": {
+        "chukul": "CORRUPT_SOURCE_FILE",
+        "hf": "1020335923.90",
+        "kaggle": "1020335923.9"
+      },
+      "symbol": "SHIVM"
+    },
+    {
+      "date": "2025-08-12",
+      "deltas": {
+        "chukul": "0.05",
+        "hf": "0.05",
+        "kaggle": "0.05"
+      },
+      "disposition": "ROUNDING_EXPLAINED",
+      "ledger": "200643873.4",
+      "sums": {
+        "chukul": "200643873.35",
+        "hf": "200643873.35",
+        "kaggle": "200643873.35"
+      },
+      "symbol": "SHIVM"
+    },
+    {
+      "date": "2025-06-03",
+      "deltas": {
+        "chukul": "0.02",
+        "hf": "0.02",
+        "kaggle": "0.02"
+      },
+      "disposition": "ROUNDING_EXPLAINED",
+      "ledger": "156538304.3",
+      "sums": {
+        "chukul": "156538304.32",
+        "hf": "156538304.32",
+        "kaggle": "156538304.32"
+      },
+      "symbol": "NRN"
+    },
+    {
+      "date": "2025-07-28",
+      "deltas": {
+        "chukul": "0.05",
+        "hf": "0.05",
+        "kaggle": "0.05"
+      },
+      "disposition": "ROUNDING_EXPLAINED",
+      "ledger": "555356710.8",
+      "sums": {
+        "chukul": "555356710.75",
+        "hf": "555356710.75",
+        "kaggle": "555356710.75"
+      },
+      "symbol": "LBBL"
+    },
+    {
+      "date": "2025-07-08",
+      "deltas": {
+        "chukul": "0.03",
+        "hf": "0.03",
+        "kaggle": "0.03"
+      },
+      "disposition": "ROUNDING_EXPLAINED",
+      "ledger": "182165247.6",
+      "sums": {
+        "chukul": "182165247.57",
+        "hf": "182165247.57",
+        "kaggle": "182165247.57"
+      },
+      "symbol": "CHDC"
+    },
+    {
+      "date": "2025-06-08",
+      "deltas": {
+        "chukul": "0.04",
+        "hf": "0.04",
+        "kaggle": "0.04"
+      },
+      "disposition": "ROUNDING_EXPLAINED",
+      "ledger": "150741743.2",
+      "sums": {
+        "chukul": "150741743.16",
+        "hf": "150741743.16",
+        "kaggle": "150741743.16"
+      },
+      "symbol": "API"
+    },
+    {
+      "date": "2025-04-15",
+      "deltas": {
+        "chukul": "0.4",
+        "hf": "0.40",
+        "kaggle": "0.4"
+      },
+      "disposition": "ROUNDING_EXPLAINED",
+      "ledger": "2012993143",
+      "sums": {
+        "chukul": "2012993142.6",
+        "hf": "2012993142.60",
+        "kaggle": "2012993142.6"
+      },
+      "symbol": "BHL"
+    }
+  ],
+  "single_source_breakdown": {
+    "chukul|2023": 1330,
+    "chukul|2026": 201,
+    "kaggle|2015": 1442,
+    "kaggle|2016": 2884,
+    "kaggle|2017": 6229,
+    "kaggle|2018": 9625,
+    "kaggle|2019": 13391,
+    "kaggle|2020": 11787,
+    "kaggle|2021": 18248,
+    "kaggle|2022": 23423
+  },
+  "single_source_disposition": "SINGLE_CAPTURE_ONLY: cannot corroborate; remains MISSING/restricted; no promotion",
+  "source_lineage": {
+    "chukul": "chukul bydate JSON floorsheet capture; bars share the single NEPSE-history lineage but transaction floorsheet rows are an independent capture",
+    "hf": "HuggingFace CSV floorsheet capture; observed systematic contiguous contract-range omissions (e.g. 2025-07-30)",
+    "independence_caveat": "exact multi-capture agreement is corroboration only; shared upstream NEPSE feed cannot be excluded for any pair; candidates remain research-only",
+    "kaggle": "CSV floorsheet dump (kaggle/rajeevpaudel lineage); documented HLBSL omission pre-2023-07-23 and defective dates (P139/P140)"
+  },
+  "status_counts": {
+    "CORROBORATED_FLOORSHEET": 74577,
+    "CORROBORATED_OFFICIAL": 8947,
+    "FLOORSHEET_CONFLICT": 2,
+    "MISSING": 127777,
+    "ROUNDING_VARIANCE": 8
+  },
+  "t01_reproduction_verification": {
+    "corrupt_staged_source": "chukul_floorsheet/bydate/2025-07-27.json truncated JSON (parse fails at char 24326144); hf+kaggle agree; flagged in rounding register",
+    "floorsheet_index_keys_agent3_declared": 208168,
+    "floorsheet_index_keys_recomputed": 208168,
+    "indexes": {
+      "chukul": {
+        "bytes": 12565552,
+        "path": "/Volumes/Untitled 2/NEPSE/Temp/a8_turnover/indexes/floorsheet_index_chukul.jsonl",
+        "sha256": "359788bb45cdfb7bc9dffebd2276526244f3dc8956a87ffb7238adbeab152796",
+        "unique_keys": 119940
+      },
+      "hf": {
+        "bytes": 7990825,
+        "path": "/Volumes/Untitled 2/NEPSE/Temp/a8_turnover/indexes/floorsheet_index_hf.jsonl",
+        "sha256": "327bb39bbf37d42340cc1a51e7b7e60a63156cd91ef60b37c8554920bc5ad7fb",
+        "unique_keys": 79048
+      },
+      "kaggle": {
+        "bytes": 18710546,
+        "path": "/Volumes/Untitled 2/NEPSE/Temp/a8_turnover/indexes/floorsheet_index_kaggle.jsonl",
+        "sha256": "e4316a91f8862a97d856b5bec8706617cc9f25cc1e4f4951f4d0fc9179cad152",
+        "unique_keys": 180136
+      }
+    },
+    "overlay_sha256": "4c5e84ecf74d097a578f6a1bd2c54c66a1f5eb6e39b7324db486395202809b9a",
+    "overlay_sha256_matches_agent3_declared": "4c5e84ec...09b9a",
+    "sidecar_sha256": "ff57874997d26c158c0ca7be00ed75fa25de27d7747978106b47988f903b01f1"
+  },
+  "t11_runtime_qualification": {
+    "database": "/Volumes/Untitled 2/NEPSE/Temp/a8_turnover_candidate_qual.duckdb",
+    "note": "candidate registers only; does not touch active production generation rel-2026-12-05a",
+    "readback": "34,362 candidates + 1,712 conflicts + 8 rounding rows \u2014 all counts MATCH source CSVs",
+    "schema": "gen_turnover_candidate"
+  },
+  "t12_handoff": {
+    "agent11": "reproduce via tools/a8_turnover_successor_qualification.py; verify overlay sha256; inspect candidate_manifest.json"
+  },
+  "total_keys": 211311,
+  "uncovered_by_year": {
+    "2015": 4,
+    "2016": 103,
+    "2017": 659,
+    "2018": 170,
+    "2019": 320,
+    "2020": 417,
+    "2021": 1003,
+    "2022": 467
+  },
+  "uncovered_disposition": "NO_FLOORSHEET_CAPTURE: remains MISSING/restricted",
+  "unique_keys": 211311
+}

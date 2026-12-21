@@ -1,0 +1,23 @@
+{
+  "kind": "p423_87_conflict_vwap_arbitration",
+  "stamp": "2026-11-29",
+  "addresses": [
+    "nepse-smc-data#27",
+    "nepse-smc-data#31",
+    "nepse-smc-data#4 (partial)"
+  ],
+  "method": "NEPSE-origin floorsheet contract rates (HF archive 2025-07-28, 170,726 rows, identical totals to pinned yonepse blob 94187a43) aggregated to VWAP excluding odd-lot contracts (qty<10). RHGCL 2026-11-19 used archived NEPSE daily-security-prices response.",
+  "key_finding": "Canonical/SMC close equals floorsheet VWAP ex-odd-lot on 85/86 keys (1 tie). External srijankarki07 close is a different basis on all 86 \u2014 only close differed; O/H/L/V identical.",
+  "dispositions": {
+    "CANONICAL_CLOSE_CONFIRMED": 85,
+    "BOTH_WITHIN_TOLERANCE": 1,
+    "EXTERNAL_CLOSE_CONFIRMED_BY_EXCHANGE_PRIMARY": 1
+  },
+  "open_high_low_volume": "identical between sources on all 86 keys",
+  "caveat": "HF floorsheet and yonepse share NEPSE-official-API upstream lineage (identical totals) \u2014 primary-origin, single lineage. Open not reconstructed (no timestamps).",
+  "rows": 87,
+  "csv": "evidence/p423_87_conflict_vwap_arbitration_2026-11-29.csv",
+  "csv_sha256": "62ff447250e2ff8e6bf1150da4ecb23b1e16872f44b98ff4e8226bc2f526626c",
+  "admitted_records": 0,
+  "note": "Review-only arbitration evidence. No raw source mutated."
+}

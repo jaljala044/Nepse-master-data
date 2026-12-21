@@ -1,0 +1,12 @@
+{
+ "task": "T05_source_repair",
+ "date": "2026-09-01",
+ "source": "chukul_bydate",
+ "corrupt_sha256": "d821db5a20963a7481342b34b5f26ba0f51f5267d0e6e8c28cc6b8003a52075b",
+ "corrupt_bytes": 5746688,
+ "note": "staged file was truncated mid-string (harvest interruption); refetched complete file from chukul API",
+ "repaired_sha256": "59b0366820eecdd076d98366dc498665c16146d729689dfb4f52b2098350afbd",
+ "repaired_bytes": 6689176,
+ "tx_count": 48341,
+ "admitted_records": 0
+}

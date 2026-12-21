@@ -1,0 +1,27 @@
+{
+ "artifact": "p323_sector_membership_schema",
+ "generated_at": "2026-12-03T07:13:43+00:00",
+ "methodology_version": "p323-v1",
+ "purpose": "effective-dated symbol -> sector mapping contract for point-in-time sector analytics",
+ "required_fields": {
+  "symbol": "string",
+  "sector": "canonical sector label",
+  "effective_from": "ISO date (inclusive)",
+  "effective_to": "ISO date (inclusive) or null=open",
+  "source": "evidence pointer",
+  "source_sha256": "hex digest of mapping evidence",
+  "status": "verified | candidate_unverified",
+  "admitted_records": "0"
+ },
+ "validation_rules": [
+  "intervals for a symbol must not overlap",
+  "effective_from <= effective_to when both present",
+  "sector labels canonicalized (trim, single-space)",
+  "conflicting classifications for same interval => reject row, preserve both in conflict register",
+  "present-day classifications MUST NOT be applied retrospectively without interval evidence",
+  "only status='verified' rows may feed verified analytics; candidate rows research-only"
+ ],
+ "current_state": "NO approved effective-dated mapping exists; sector analytics remain NOT_SUPPORTED except hf-declared SOURCE_DECLARED_SECTOR_POINT_IN_TIME",
+ "coordination": "lifecycle + sector-data owners (Agents 3/4) must supply verified intervals",
+ "admitted_records": 0
+}

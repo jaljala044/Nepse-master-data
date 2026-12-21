@@ -1,0 +1,64 @@
+{
+ "ok": true,
+ "steps": [
+  [
+   "build",
+   true,
+   {
+    "admitted_matched": 4,
+    "archive_pre2011": 1,
+    "candidates_scanned": 5,
+    "canonical": 2,
+    "excluded_window_records": 1,
+    "not_admitted": 1
+   }
+  ],
+  [
+   "verify",
+   true,
+   []
+  ],
+  [
+   "contract",
+   true,
+   null
+  ],
+  [
+   "scope_enforced",
+   true,
+   null
+  ],
+  [
+   "pre2011_archive",
+   true,
+   null
+  ],
+  [
+   "activate",
+   true,
+   []
+  ],
+  [
+   "rollback",
+   true,
+   [
+    "rel-syn01",
+    []
+   ]
+  ],
+  [
+   "tamper_detected",
+   true,
+   [
+    "digest_mismatch:canonical/ohlcv_2015.csv"
+   ]
+  ],
+  [
+   "build_blocked_no_approval",
+   true,
+   [
+    "approval_unreadable:[Errno 2] No such file or directory: '/var/folders/pr/6nq4yg0j4w7fbjwx8lr1g5d00000gn/T/tmp_nzfc6f8/evidence/release_gate_approval.json'"
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,430 @@
+{
+ "artifact": "agent10_correction_request_ledger_v5_2026-12-03",
+ "requests": 1489,
+ "value_binding": {
+  "PRIMARY_VALUE_MATCH": 1430,
+  "REBIND_SINGLE_SOURCE": 58,
+  "VALUE_UNVERIFIED": 1
+ },
+ "rebinds": 58,
+ "rebind_detail": [
+  {
+   "symbol": "AHPC",
+   "date": "2016-05-12",
+   "field": "turnover",
+   "from_hash": "e1f810b9130a5d19",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_05_12_floorsheet.csv"
+  },
+  {
+   "symbol": "AHPC",
+   "date": "2016-08-17",
+   "field": "turnover",
+   "from_hash": "d54e3b0077327f1f",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_08_17_floorsheet.csv"
+  },
+  {
+   "symbol": "AHPC",
+   "date": "2016-08-21",
+   "field": "turnover",
+   "from_hash": "d54e3b0077327f1f",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_08_21_floorsheet.csv"
+  },
+  {
+   "symbol": "AHPC",
+   "date": "2016-09-25",
+   "field": "turnover",
+   "from_hash": "e1f810b9130a5d19",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_09_25_floorsheet.csv"
+  },
+  {
+   "symbol": "AHPC",
+   "date": "2016-12-08",
+   "field": "turnover",
+   "from_hash": "e1f810b9130a5d19",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_12_08_floorsheet.csv"
+  },
+  {
+   "symbol": "AHPC",
+   "date": "2017-05-11",
+   "field": "turnover",
+   "from_hash": "e1f810b9130a5d19",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_05_11_floorsheet.csv"
+  },
+  {
+   "symbol": "AHPC",
+   "date": "2017-10-16",
+   "field": "turnover",
+   "from_hash": "e1f810b9130a5d19",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_10_16_floorsheet.csv"
+  },
+  {
+   "symbol": "AHPC",
+   "date": "2018-01-03",
+   "field": "turnover",
+   "from_hash": "e1f810b9130a5d19",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2018/2018_01_03_floorsheet.csv"
+  },
+  {
+   "symbol": "AHPC",
+   "date": "2019-09-19",
+   "field": "turnover",
+   "from_hash": "d54e3b0077327f1f",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2019/2019_09_19_floorsheet.csv"
+  },
+  {
+   "symbol": "AHPC",
+   "date": "2020-01-16",
+   "field": "turnover",
+   "from_hash": "d54e3b0077327f1f",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2020/2020_01_16_floorsheet.csv"
+  },
+  {
+   "symbol": "API",
+   "date": "2017-02-08",
+   "field": "turnover",
+   "from_hash": "09951907de94487e",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_02_08_floorsheet.csv"
+  },
+  {
+   "symbol": "API",
+   "date": "2017-11-05",
+   "field": "turnover",
+   "from_hash": "e92e998184566242",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_11_05_floorsheet.csv"
+  },
+  {
+   "symbol": "API",
+   "date": "2017-12-17",
+   "field": "turnover",
+   "from_hash": "09951907de94487e",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_12_17_floorsheet.csv"
+  },
+  {
+   "symbol": "API",
+   "date": "2017-12-21",
+   "field": "turnover",
+   "from_hash": "09951907de94487e",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_12_21_floorsheet.csv"
+  },
+  {
+   "symbol": "API",
+   "date": "2018-01-23",
+   "field": "turnover",
+   "from_hash": "e92e998184566242",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2018/2018_01_23_floorsheet.csv"
+  },
+  {
+   "symbol": "HIDCL",
+   "date": "2017-04-23",
+   "field": "turnover",
+   "from_hash": "56251bd9efd50f0d",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_04_23_floorsheet.csv"
+  },
+  {
+   "symbol": "MERO",
+   "date": "2017-04-27",
+   "field": "turnover",
+   "from_hash": "b523bdd1206607dc",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_04_27_floorsheet.csv"
+  },
+  {
+   "symbol": "MERO",
+   "date": "2017-05-22",
+   "field": "turnover",
+   "from_hash": "b523bdd1206607dc",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_05_22_floorsheet.csv"
+  },
+  {
+   "symbol": "MERO",
+   "date": "2017-08-15",
+   "field": "turnover",
+   "from_hash": "b523bdd1206607dc",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_08_15_floorsheet.csv"
+  },
+  {
+   "symbol": "MERO",
+   "date": "2017-08-30",
+   "field": "turnover",
+   "from_hash": "4474aa5ea307ac1d",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_08_30_floorsheet.csv"
+  },
+  {
+   "symbol": "MERO",
+   "date": "2017-11-14",
+   "field": "turnover",
+   "from_hash": "b523bdd1206607dc",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_11_14_floorsheet.csv"
+  },
+  {
+   "symbol": "MERO",
+   "date": "2017-11-16",
+   "field": "turnover",
+   "from_hash": "b523bdd1206607dc",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_11_16_floorsheet.csv"
+  },
+  {
+   "symbol": "MERO",
+   "date": "2018-01-31",
+   "field": "turnover",
+   "from_hash": "b523bdd1206607dc",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2018/2018_01_31_floorsheet.csv"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2014-09-18",
+   "field": "close",
+   "from_hash": "584eed20bbd6686e",
+   "to": "/private/tmp/agent10-wt/evidence/sharehub_price_history/SKBBL_all.json"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2014-09-18",
+   "field": "high",
+   "from_hash": "584eed20bbd6686e",
+   "to": "/private/tmp/agent10-wt/evidence/sharehub_price_history/SKBBL_all.json"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2014-09-18",
+   "field": "low",
+   "from_hash": "584eed20bbd6686e",
+   "to": "/private/tmp/agent10-wt/evidence/sharehub_price_history/SKBBL_all.json"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2014-09-18",
+   "field": "open",
+   "from_hash": "584eed20bbd6686e",
+   "to": "/private/tmp/agent10-wt/evidence/sharehub_price_history/SKBBL_all.json"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2014-09-18",
+   "field": "volume",
+   "from_hash": "584eed20bbd6686e",
+   "to": "/private/tmp/agent10-wt/evidence/sharehub_price_history/SKBBL_all.json"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2015-06-25",
+   "field": "turnover",
+   "from_hash": "584eed20bbd6686e",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_06_25_floorsheet.csv"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2015-09-06",
+   "field": "turnover",
+   "from_hash": "584eed20bbd6686e",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_09_06_floorsheet.csv"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2015-11-03",
+   "field": "turnover",
+   "from_hash": "584eed20bbd6686e",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2015/2015_11_03_floorsheet.csv"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2016-05-15",
+   "field": "turnover",
+   "from_hash": "584eed20bbd6686e",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_05_15_floorsheet.csv"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2016-08-14",
+   "field": "turnover",
+   "from_hash": "d3dd707b0492757d",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_08_14_floorsheet.csv"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2016-08-15",
+   "field": "turnover",
+   "from_hash": "584eed20bbd6686e",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_08_15_floorsheet.csv"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2016-08-22",
+   "field": "turnover",
+   "from_hash": "d3dd707b0492757d",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2016/2016_08_22_floorsheet.csv"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2017-01-10",
+   "field": "turnover",
+   "from_hash": "584eed20bbd6686e",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_01_10_floorsheet.csv"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2017-02-15",
+   "field": "turnover",
+   "from_hash": "584eed20bbd6686e",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_02_15_floorsheet.csv"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2017-04-23",
+   "field": "turnover",
+   "from_hash": "d3dd707b0492757d",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_04_23_floorsheet.csv"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2017-04-24",
+   "field": "turnover",
+   "from_hash": "d3dd707b0492757d",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_04_24_floorsheet.csv"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2017-04-27",
+   "field": "turnover",
+   "from_hash": "584eed20bbd6686e",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_04_27_floorsheet.csv"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2017-06-28",
+   "field": "turnover",
+   "from_hash": "584eed20bbd6686e",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_06_28_floorsheet.csv"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2017-08-17",
+   "field": "turnover",
+   "from_hash": "d3dd707b0492757d",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_08_17_floorsheet.csv"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2017-08-20",
+   "field": "turnover",
+   "from_hash": "d3dd707b0492757d",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_08_20_floorsheet.csv"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2017-08-21",
+   "field": "turnover",
+   "from_hash": "d3dd707b0492757d",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_08_21_floorsheet.csv"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2017-08-23",
+   "field": "turnover",
+   "from_hash": "d3dd707b0492757d",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_08_23_floorsheet.csv"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2017-11-01",
+   "field": "turnover",
+   "from_hash": "584eed20bbd6686e",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_11_01_floorsheet.csv"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2017-11-30",
+   "field": "turnover",
+   "from_hash": "d3dd707b0492757d",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_11_30_floorsheet.csv"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2017-12-05",
+   "field": "turnover",
+   "from_hash": "584eed20bbd6686e",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_12_05_floorsheet.csv"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2018-01-07",
+   "field": "turnover",
+   "from_hash": "584eed20bbd6686e",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2018/2018_01_07_floorsheet.csv"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2018-01-16",
+   "field": "turnover",
+   "from_hash": "584eed20bbd6686e",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2018/2018_01_16_floorsheet.csv"
+  },
+  {
+   "symbol": "SKBBL",
+   "date": "2018-01-21",
+   "field": "turnover",
+   "from_hash": "584eed20bbd6686e",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2018/2018_01_21_floorsheet.csv"
+  },
+  {
+   "symbol": "SPDL",
+   "date": "2017-05-28",
+   "field": "turnover",
+   "from_hash": "154c88773826eba0",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_05_28_floorsheet.csv"
+  },
+  {
+   "symbol": "SPDL",
+   "date": "2017-06-07",
+   "field": "turnover",
+   "from_hash": "154c88773826eba0",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_06_07_floorsheet.csv"
+  },
+  {
+   "symbol": "SPDL",
+   "date": "2017-07-31",
+   "field": "turnover",
+   "from_hash": "49cbd5920c254135",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_07_31_floorsheet.csv"
+  },
+  {
+   "symbol": "SPDL",
+   "date": "2017-11-20",
+   "field": "turnover",
+   "from_hash": "154c88773826eba0",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_11_20_floorsheet.csv"
+  },
+  {
+   "symbol": "SPDL",
+   "date": "2017-11-30",
+   "field": "turnover",
+   "from_hash": "49cbd5920c254135",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2017/2017_11_30_floorsheet.csv"
+  },
+  {
+   "symbol": "SPDL",
+   "date": "2020-07-27",
+   "field": "turnover",
+   "from_hash": "49cbd5920c254135",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2020/2020_07_27_floorsheet.csv"
+  },
+  {
+   "symbol": "SPDL",
+   "date": "2020-08-05",
+   "field": "turnover",
+   "from_hash": "49cbd5920c254135",
+   "to": "/private/tmp/agent10-wt/data/staging/kaggle_floorsheet/NEPSE_data/2020/2020_08_05_floorsheet.csv"
+  }
+ ],
+ "restricted": [
+  {
+   "symbol": "SKBBL",
+   "date": "2014-09-18",
+   "field": "turnover",
+   "status": "VALUE_UNVERIFIED",
+   "price_basis": "unadjusted"
+  }
+ ],
+ "note": "v4 preserved; basis-enforced provenance applied to all rows; only single-basis-eligible unique value sources rebound; ambiguous/basis-mismatch/unverified flagged",
+ "admitted_records": 0,
+ "research_only": true
+}

@@ -1,0 +1,46 @@
+{
+ "reviewed": 3,
+ "admitted": 0,
+ "admitted_records": 0,
+ "synthetic": true,
+ "tiers": {
+  "A_VERIFIED_PENDING_RELEASE": 2,
+  "D_QUARANTINED": 1
+ },
+ "records": [
+  {
+   "key": [
+    "sid-1",
+    "2020-01-01",
+    "raw"
+   ],
+   "status": "HOLD",
+   "tier": "A_VERIFIED_PENDING_RELEASE",
+   "reasons": []
+  },
+  {
+   "key": [
+    "sid-2",
+    "2020-01-02",
+    "raw"
+   ],
+   "status": "HOLD",
+   "tier": "A_VERIFIED_PENDING_RELEASE",
+   "reasons": [
+    "synthetic fixture"
+   ]
+  },
+  {
+   "key": [
+    "sid-3",
+    "2020-01-03",
+    "raw"
+   ],
+   "status": "HOLD",
+   "tier": "D_QUARANTINED",
+   "reasons": [
+    "invalid_ohlcv"
+   ]
+  }
+ ]
+}

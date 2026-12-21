@@ -1,0 +1,1868 @@
+{
+  "schema": "nepse-certification-coverage-proposal/1",
+  "decision": "PROPOSE_EXPANDED_REVIEW_UNIVERSE_NOT_ADMISSION",
+  "producer_commit": "49b9e8bf41611386372569fa4f5df5d51050f506",
+  "producer_evidence_blob": "bd97bcc2c1b8d8c73b4bfc1c507847c633b6d124",
+  "producer_comment": 7465031435,
+  "provenance_blob": "d65c5ebba50fcc4928bd4177a6aabe9c80cc6628",
+  "security_master_commit": "60dd691b96fbac2fd9de5c7cb486e621977067b5",
+  "security_master_blob": "179ed96292390fae5193746d5c5fec860436ad69",
+  "existing_ledger_rows": 211311,
+  "proposed_review_rows": 159442,
+  "proposed_symbols": 77,
+  "unmatched_ca_keys": 196,
+  "unmatched_ca_symbols": 24,
+  "admitted_records": 0,
+  "independent_acceptance_denominator": 40,
+  "requires_independent_approval": true,
+  "entries": [
+    {
+      "symbol": "ACLBSL",
+      "reported_price_rows": 1403,
+      "declared_source_sha256": "f87137a1732a47a41770f07ed5e9bc9deb5e3660b4421b3fd2f12cf5addb94f5",
+      "identity_candidates": [
+        {
+          "security_id": "2790",
+          "symbol": "ACLBSL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE322A00005",
+          "listing_date": "2019-01-01",
+          "effective_from": "2019-01-01",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-05",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "ADBL",
+      "reported_price_rows": 2709,
+      "declared_source_sha256": "4647a9cf16d52a4a7fb848ad6b8127fceb917b859e49a3126e8e445d35075b0d",
+      "identity_candidates": [
+        {
+          "security_id": "397",
+          "symbol": "ADBL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE001A00005",
+          "listing_date": "2010-08-16",
+          "effective_from": "2010-08-16",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "ALICL",
+      "reported_price_rows": 2705,
+      "declared_source_sha256": "c5d82ec23f75c9d681f11d961cd7903f1ea6c0b4951a0d27393626480d8d6067",
+      "identity_candidates": [
+        {
+          "security_id": "385",
+          "symbol": "ALICL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE200A00003",
+          "listing_date": "2010-04-16",
+          "effective_from": "2010-04-16",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "BBC",
+      "reported_price_rows": 1761,
+      "declared_source_sha256": "c019e0f6d0eb74d34b3d385501686c93c1ea7aa979aeb8d016897e4fa51f0bc8",
+      "identity_candidates": [
+        {
+          "security_id": "156",
+          "symbol": "BBC",
+          "instrument_class": "EQUITY",
+          "isin": "NPE195A00005",
+          "listing_date": "1984-11-08",
+          "effective_from": "1984-11-08",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "BFC",
+      "reported_price_rows": 1884,
+      "declared_source_sha256": "0dcce26ba78be5eaacc0291aa2526793f942a213081b81305acef1609572c629",
+      "identity_candidates": [
+        {
+          "security_id": "227",
+          "symbol": "BFC",
+          "instrument_class": "EQUITY",
+          "isin": "NPE125A00002",
+          "listing_date": "2007-07-29",
+          "effective_from": "2007-07-29",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "BNL",
+      "reported_price_rows": 434,
+      "declared_source_sha256": "f9076b5150c98683b39d36949ffd5065ba8c1991da2ce01e8687688c44aea788",
+      "identity_candidates": [
+        {
+          "security_id": "195",
+          "symbol": "BNL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE172A00004",
+          "listing_date": "1986-11-05",
+          "effective_from": "1986-11-05",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-01",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "BNT",
+      "reported_price_rows": 1992,
+      "declared_source_sha256": "06d6f57a8c3b2d4c0e5616e6ff39b77a4bb31dcda06b79755e97ccaef935160b",
+      "identity_candidates": [
+        {
+          "security_id": "213",
+          "symbol": "BNT",
+          "instrument_class": "EQUITY",
+          "isin": "NPE173A00002",
+          "listing_date": "1986-11-05",
+          "effective_from": "1986-11-05",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "BPCL",
+      "reported_price_rows": 2663,
+      "declared_source_sha256": "0f9e2e5986b02b05a22cfecae58f28ae18f10d21658126d2581710ccf631a66d",
+      "identity_candidates": [
+        {
+          "security_id": "153",
+          "symbol": "BPCL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE192A00002",
+          "listing_date": "2004-12-28",
+          "effective_from": "2004-12-28",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "CBBL",
+      "reported_price_rows": 2692,
+      "declared_source_sha256": "3f097751e7d44c2628c395cd0c76084c0900a4b1a9fd0147991d40530a1eb751",
+      "identity_candidates": [
+        {
+          "security_id": "164",
+          "symbol": "CBBL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE046A00000",
+          "listing_date": "2004-12-28",
+          "effective_from": "2004-12-28",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "CHCL",
+      "reported_price_rows": 2713,
+      "declared_source_sha256": "5a18e90db2292d7311e642fcded04dbde74b4ed1fd0e83f248b12e0fbdf75dfe",
+      "identity_candidates": [
+        {
+          "security_id": "154",
+          "symbol": "CHCL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE193A00000",
+          "listing_date": "2005-05-30",
+          "effective_from": "2005-05-30",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "CIT",
+      "reported_price_rows": 2554,
+      "declared_source_sha256": "bb554f05c1fe48fec947119c182412ff633860f3f2aea274b0dabfd2683d11f3",
+      "identity_candidates": [
+        {
+          "security_id": "210",
+          "symbol": "CIT",
+          "instrument_class": "EQUITY",
+          "isin": "NPE119A00005",
+          "listing_date": "1995-12-26",
+          "effective_from": "1995-12-26",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "CORBL",
+      "reported_price_rows": 1774,
+      "declared_source_sha256": "af6b60585f9cc43baca49a2326d230685deab484303550869d3b02e493083722",
+      "identity_candidates": [
+        {
+          "security_id": "450",
+          "symbol": "CORBL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE050A00002",
+          "listing_date": "2011-07-03",
+          "effective_from": "2011-07-03",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "CZBIL",
+      "reported_price_rows": 2710,
+      "declared_source_sha256": "3f38ce0099807012508b633c54c9824fc93707e7666f16d06c8f9a74e7ae63ad",
+      "identity_candidates": [
+        {
+          "security_id": "348",
+          "symbol": "CZBIL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE011A00004",
+          "listing_date": "2017-01-10",
+          "effective_from": "2017-01-10",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "DDBL",
+      "reported_price_rows": 2653,
+      "declared_source_sha256": "45f3a8eef7911106d915d2e76fb37b2dfd4f294b3b9fabf8557e971716f3e783",
+      "identity_candidates": [
+        {
+          "security_id": "166",
+          "symbol": "DDBL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE110A00004",
+          "listing_date": "2005-05-29",
+          "effective_from": "2005-05-29",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "EBL",
+      "reported_price_rows": 2714,
+      "declared_source_sha256": "cb843f59e361e8c723ffa416a0234b9faedabe8d4f737a2aea86d16c6da0eaf9",
+      "identity_candidates": [
+        {
+          "security_id": "137",
+          "symbol": "EBL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE016A00003",
+          "listing_date": "1995-04-03",
+          "effective_from": "1995-04-03",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "EDBL",
+      "reported_price_rows": 2499,
+      "declared_source_sha256": "cdb3bec23aeaf53a6b44ff5bf4d13db4236417f91eaf832c2021b48e1822a883",
+      "identity_candidates": [
+        {
+          "security_id": "274",
+          "symbol": "EDBL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE051A00000",
+          "listing_date": "2007-11-26",
+          "effective_from": "2007-11-26",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "GBIME",
+      "reported_price_rows": 2437,
+      "declared_source_sha256": "55ee8815cea861cc64f7b4a620356de007595b9ef3ceea6e07da2daf138a98c2",
+      "identity_candidates": [
+        {
+          "security_id": "341",
+          "symbol": "GBIME",
+          "instrument_class": "EQUITY",
+          "isin": "NPE017A00001",
+          "listing_date": "2017-07-26",
+          "effective_from": "2017-07-26",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "GBLBS",
+      "reported_price_rows": 1919,
+      "declared_source_sha256": "e9d35764f81014ae4dfb1de720d849cade27c6b21c60ee8e989d86f930dce7e2",
+      "identity_candidates": [
+        {
+          "security_id": "583",
+          "symbol": "GBLBS",
+          "instrument_class": "EQUITY",
+          "isin": "NPE230A00000",
+          "listing_date": "2015-11-23",
+          "effective_from": "2015-11-23",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "GFCL",
+      "reported_price_rows": 2456,
+      "declared_source_sha256": "cff5d991c3f4590117573d8a0433fd27cf0c87de0fbec518a5e3bc3ced89a6e9",
+      "identity_candidates": [
+        {
+          "security_id": "232",
+          "symbol": "GFCL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE124A00005",
+          "listing_date": "1998-12-22",
+          "effective_from": "1998-12-22",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "GILB",
+      "reported_price_rows": 1979,
+      "declared_source_sha256": "3977793084a79ef097a0137b556ab1c096018f55162ad8a66663305b1b285401",
+      "identity_candidates": [
+        {
+          "security_id": "705",
+          "symbol": "GILB",
+          "instrument_class": "EQUITY",
+          "isin": "NPE270A00006",
+          "listing_date": "2015-12-01",
+          "effective_from": "2015-12-01",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "GMFIL",
+      "reported_price_rows": 2219,
+      "declared_source_sha256": "9663a6e5a86daf40bb577dff06b6cdcee8ea0e2ade8428d59e48d7e9564b0384",
+      "identity_candidates": [
+        {
+          "security_id": "263",
+          "symbol": "GMFIL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE126A00000",
+          "listing_date": "2007-07-30",
+          "effective_from": "2007-07-30",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "HBL",
+      "reported_price_rows": 2456,
+      "declared_source_sha256": "a23dd8b5f4696048e999c47e1285f8f4bd8c381ede48d940b7110c06f1bad54c",
+      "identity_candidates": [
+        {
+          "security_id": "134",
+          "symbol": "HBL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE019A00007",
+          "listing_date": "1988-07-04",
+          "effective_from": "1988-07-04",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "HDL",
+      "reported_price_rows": 2182,
+      "declared_source_sha256": "cec5955f4af3e41f095e2f0f5f8db1533ba7866dceb098c9227c9e9ac0c9e34b",
+      "identity_candidates": [
+        {
+          "security_id": "235",
+          "symbol": "HDL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE179A00009",
+          "listing_date": "2003-03-21",
+          "effective_from": "2003-03-21",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "HEI",
+      "reported_price_rows": 979,
+      "declared_source_sha256": "fe3b30f470e29723356e377b663d83d5ad44483bed5f4586a5fe77069b5bf871",
+      "identity_candidates": [
+        {
+          "security_id": "179",
+          "symbol": "HEI",
+          "instrument_class": "EQUITY",
+          "isin": "NPE005A00006",
+          "listing_date": "1994-01-26",
+          "effective_from": "1994-01-26",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "HLBSL",
+      "reported_price_rows": 2121,
+      "declared_source_sha256": "8cf800a48d37a5c7e84db3b463d295a7b18db44db6bc4f7b2783afc7e381c70a",
+      "identity_candidates": [
+        {
+          "security_id": "693",
+          "symbol": "HLBSL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE267A00002",
+          "listing_date": "2015-10-25",
+          "effective_from": "2015-10-25",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "HLI",
+      "reported_price_rows": 780,
+      "declared_source_sha256": "a76cd2b64b47ffd09b3f844912c9ae86788aad01d0b17843c569bf2bab949f4b",
+      "identity_candidates": [
+        {
+          "security_id": "393",
+          "symbol": "HLI",
+          "instrument_class": "EQUITY",
+          "isin": "NPE010A00006",
+          "listing_date": "2010-07-13",
+          "effective_from": "2010-07-13",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "ICFC",
+      "reported_price_rows": 2606,
+      "declared_source_sha256": "a7e6435434891a4b05bfbe9ce7b8006c999f20cc16b0bb6f536cabbbcce15862",
+      "identity_candidates": [
+        {
+          "security_id": "273",
+          "symbol": "ICFC",
+          "instrument_class": "EQUITY",
+          "isin": "NPE128A00006",
+          "listing_date": "2007-10-19",
+          "effective_from": "2007-10-19",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "IGI",
+      "reported_price_rows": 1995,
+      "declared_source_sha256": "94a2c7c43abc514041dfd09dbd1aa7f241f15be8d9c0555fc5208c37d7715ff2",
+      "identity_candidates": [
+        {
+          "security_id": "186",
+          "symbol": "IGI",
+          "instrument_class": "EQUITY",
+          "isin": "NPE205A00002",
+          "listing_date": "2004-11-10",
+          "effective_from": "2004-11-10",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "JBBL",
+      "reported_price_rows": 2498,
+      "declared_source_sha256": "a2feb64ad2db240de4c93fc322d8efc4e97e3bbafd3cf28e8cbaff696d7188dc",
+      "identity_candidates": [
+        {
+          "security_id": "418",
+          "symbol": "JBBL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE061A00009",
+          "listing_date": "2017-11-24",
+          "effective_from": "2017-11-24",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "JFL",
+      "reported_price_rows": 2493,
+      "declared_source_sha256": "17a9a1bea320b215933a97272d48f87784d7d20d52157fdff4863b918bab4ffe",
+      "identity_candidates": [
+        {
+          "security_id": "250",
+          "symbol": "JFL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE131A00000",
+          "listing_date": "2007-07-30",
+          "effective_from": "2007-07-30",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "KBL",
+      "reported_price_rows": 2499,
+      "declared_source_sha256": "c11184f9894ba831152d80776e193bfd92f83d7c59d9f555515c1dbca1f1825a",
+      "identity_candidates": [
+        {
+          "security_id": "142",
+          "symbol": "KBL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE021A00003",
+          "listing_date": "2017-09-06",
+          "effective_from": "2017-09-06",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "LICN",
+      "reported_price_rows": 2685,
+      "declared_source_sha256": "84ae372571f8b411d19b588f290c6db070164ca9acafbaf342d4ab6305363186",
+      "identity_candidates": [
+        {
+          "security_id": "188",
+          "symbol": "LICN",
+          "instrument_class": "EQUITY",
+          "isin": "NPE204A00005",
+          "listing_date": "2003-03-21",
+          "effective_from": "2003-03-21",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "LSL",
+      "reported_price_rows": 734,
+      "declared_source_sha256": "8b69a15282b2995ad810b7718365fdba8386da16856d08a80e496899271bc30d",
+      "identity_candidates": [
+        {
+          "security_id": "141",
+          "symbol": "LSL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE004A00009",
+          "listing_date": "2017-03-28",
+          "effective_from": "2017-03-28",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "MBL",
+      "reported_price_rows": 2522,
+      "declared_source_sha256": "f517d98da3bcab80a2c041bd05d3c24cc163cf189184f9c956ab2b973228da6d",
+      "identity_candidates": [
+        {
+          "security_id": "140",
+          "symbol": "MBL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE024A00007",
+          "listing_date": "2003-05-28",
+          "effective_from": "2003-05-28",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "MDB",
+      "reported_price_rows": 2631,
+      "declared_source_sha256": "e7d3414830f2f912dd23954fb50c25206db13d55b11a47e40f951553cbb4765e",
+      "identity_candidates": [
+        {
+          "security_id": "371",
+          "symbol": "MDB",
+          "instrument_class": "EQUITY",
+          "isin": "NPE072A00006",
+          "listing_date": "2010-03-14",
+          "effective_from": "2010-03-14",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "MLBBL",
+      "reported_price_rows": 2346,
+      "declared_source_sha256": "d544c2f0454d582892053531e312ace58b8ad3b0c091d4debd33c1e76917d851",
+      "identity_candidates": [
+        {
+          "security_id": "601",
+          "symbol": "MLBBL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE251A00006",
+          "listing_date": "2011-03-24",
+          "effective_from": "2011-03-24",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "MNBBL",
+      "reported_price_rows": 2700,
+      "declared_source_sha256": "50371c17342c7210d6f43ed1f66d0da6ec6b2ba903c415bfb38522ca9a69b706",
+      "identity_candidates": [
+        {
+          "security_id": "474",
+          "symbol": "MNBBL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE075A00009",
+          "listing_date": "2015-09-22",
+          "effective_from": "2015-09-22",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "NABBC",
+      "reported_price_rows": 1388,
+      "declared_source_sha256": "bbc8c2594a3e869c2bc8a4a491cab0f3f5c715b1b35f4b98c7e3a6f77430b50f",
+      "identity_candidates": [
+        {
+          "security_id": "172",
+          "symbol": "NABBC",
+          "instrument_class": "EQUITY",
+          "isin": "NPE076A00007",
+          "listing_date": "2007-01-10",
+          "effective_from": "2007-01-10",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "NABIL",
+      "reported_price_rows": 1677,
+      "declared_source_sha256": "7ab35c9a0e4d908cb1c9b7c87ae01f492ee9337beca317895399ed921d66ccbd",
+      "identity_candidates": [
+        {
+          "security_id": "131",
+          "symbol": "NABIL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE025A00004",
+          "listing_date": "1985-11-24",
+          "effective_from": "1985-11-24",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "NFS",
+      "reported_price_rows": 1549,
+      "declared_source_sha256": "e476811331c3190c1f76731cdaace9f0b047fac6437a7e81dbe26edeb0de6bc7",
+      "identity_candidates": [
+        {
+          "security_id": "194",
+          "symbol": "NFS",
+          "instrument_class": "EQUITY",
+          "isin": "NPE144A00003",
+          "listing_date": "1993-02-02",
+          "effective_from": "1993-02-02",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "NHPC",
+      "reported_price_rows": 2688,
+      "declared_source_sha256": "5c863ecae470171f1aeae488e24d57cf5ce1dcb76a9349d043af86de586bede2",
+      "identity_candidates": [
+        {
+          "security_id": "152",
+          "symbol": "NHPC",
+          "instrument_class": "EQUITY",
+          "isin": "NPE194A00008",
+          "listing_date": "2003-07-02",
+          "effective_from": "2003-07-02",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "NICA",
+      "reported_price_rows": 2712,
+      "declared_source_sha256": "8631f3edb73251f8645301c8548a29d836f7e6362c92cca6e3df673fd63a81c8",
+      "identity_candidates": [
+        {
+          "security_id": "139",
+          "symbol": "NICA",
+          "instrument_class": "EQUITY",
+          "isin": "NPE029A00006",
+          "listing_date": "2007-07-25",
+          "effective_from": "2007-07-25",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "NICL",
+      "reported_price_rows": 1484,
+      "declared_source_sha256": "35d874ecac09bae410b393d6ca49b67c812ef9d065da0a9a344ef694f9cffb1c",
+      "identity_candidates": [
+        {
+          "security_id": "176",
+          "symbol": "NICL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE206A00000",
+          "listing_date": "1984-11-08",
+          "effective_from": "1984-11-08",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "NIL",
+      "reported_price_rows": 2637,
+      "declared_source_sha256": "d55d35d5a67d2771268941dad0df03a187b47f34020ae2df88d9fccfaddd6e6f",
+      "identity_candidates": [
+        {
+          "security_id": "183",
+          "symbol": "NIL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE207A00008",
+          "listing_date": "1998-03-30",
+          "effective_from": "1998-03-30",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-05",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "NLIC",
+      "reported_price_rows": 2699,
+      "declared_source_sha256": "8986abed589e3a4822c0291384295fed30f9e010481985fc5bc87fc1109d7191",
+      "identity_candidates": [
+        {
+          "security_id": "187",
+          "symbol": "NLIC",
+          "instrument_class": "EQUITY",
+          "isin": "NPE209A00004",
+          "listing_date": "2003-01-22",
+          "effective_from": "2003-01-22",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "NLICL",
+      "reported_price_rows": 2706,
+      "declared_source_sha256": "96f03d17d2a7f2459013abacf3993c439986f4687994dc19a6c89301c2b65652",
+      "identity_candidates": [
+        {
+          "security_id": "178",
+          "symbol": "NLICL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE210A00002",
+          "listing_date": "1988-12-20",
+          "effective_from": "1988-12-20",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "NLO",
+      "reported_price_rows": 71,
+      "declared_source_sha256": "d9c93d575c4931603e705d98dae41ff637765ca1cbfca8ab9f2d641ee46b8e09",
+      "identity_candidates": [
+        {
+          "security_id": "198",
+          "symbol": "NLO",
+          "instrument_class": "EQUITY",
+          "isin": "NPE183A00001",
+          "listing_date": "1986-12-14",
+          "effective_from": "1986-12-14",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-26",
+          "last_observed_trade": "2026-09-30",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "NMBMF",
+      "reported_price_rows": 2323,
+      "declared_source_sha256": "9ec6011bc96a90f12c15749eea8ed909380bf26bb9ba107e23b6b22ff34ae526",
+      "identity_candidates": [
+        {
+          "security_id": "704",
+          "symbol": "NMBMF",
+          "instrument_class": "EQUITY",
+          "isin": "NPE266A00004",
+          "listing_date": "2015-11-22",
+          "effective_from": "2015-11-22",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-05",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "NTC",
+      "reported_price_rows": 2703,
+      "declared_source_sha256": "d1000ff3f3f8313af8983c3f01076867b391690ad62f788d1f12167440cc7a97",
+      "identity_candidates": [
+        {
+          "security_id": "307",
+          "symbol": "NTC",
+          "instrument_class": "EQUITY",
+          "isin": "NPE190A00006",
+          "listing_date": "2008-08-24",
+          "effective_from": "2008-08-24",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "NUBL",
+      "reported_price_rows": 2647,
+      "declared_source_sha256": "e0deb2cb29848466ed8cf07c89c6a0f525127f1c8a70706963decf3753efb7aa",
+      "identity_candidates": [
+        {
+          "security_id": "163",
+          "symbol": "NUBL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE082A00005",
+          "listing_date": "2003-04-24",
+          "effective_from": "2003-04-24",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "OHL",
+      "reported_price_rows": 2604,
+      "declared_source_sha256": "69871207aab8c1fcb0f4dfd9f525234e69e860a1ca5753da0ec2982161b2873e",
+      "identity_candidates": [
+        {
+          "security_id": "149",
+          "symbol": "OHL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE167A00004",
+          "listing_date": "2001-08-21",
+          "effective_from": "2001-08-21",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "PCBL",
+      "reported_price_rows": 2709,
+      "declared_source_sha256": "1208bb4a5b829b007976925af37ed8a62b26eb33c896bfd476e8c5ee888a2542",
+      "identity_candidates": [
+        {
+          "security_id": "357",
+          "symbol": "PCBL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE031A00002",
+          "listing_date": "2017-07-07",
+          "effective_from": "2017-07-07",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "PFL",
+      "reported_price_rows": 2474,
+      "declared_source_sha256": "12dccefa5f1268beb1d96a21caa537db5146a32f7aee1ce15a0eff947fd15c68",
+      "identity_candidates": [
+        {
+          "security_id": "236",
+          "symbol": "PFL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE152A00006",
+          "listing_date": "1999-09-02",
+          "effective_from": "1999-09-02",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "PMLI",
+      "reported_price_rows": 670,
+      "declared_source_sha256": "8efc4c7269bf60bdddb8582e8c221309504516f060be3a4367d8cc6383ff43b5",
+      "identity_candidates": [
+        {
+          "security_id": "2915",
+          "symbol": "PMLI",
+          "instrument_class": "EQUITY",
+          "isin": "NPE367A00000",
+          "listing_date": "2021-01-01",
+          "effective_from": "2021-01-01",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "PRIN",
+      "reported_price_rows": 2472,
+      "declared_source_sha256": "7a402cab683d016a47ed13f3a295a8a740203c306df1015aaf17716c5bd10cf3",
+      "identity_candidates": [
+        {
+          "security_id": "184",
+          "symbol": "PRIN",
+          "instrument_class": "EQUITY",
+          "isin": "NPE199A00007",
+          "listing_date": "2007-08-11",
+          "effective_from": "2007-08-11",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "PROFL",
+      "reported_price_rows": 2196,
+      "declared_source_sha256": "3746ea0f28d90c686176d73fd24902469f520566adf5132966d03d2cd8b0125c",
+      "identity_candidates": [
+        {
+          "security_id": "338",
+          "symbol": "PROFL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE154A00002",
+          "listing_date": "2009-03-01",
+          "effective_from": "2009-03-01",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "RBCL",
+      "reported_price_rows": 2324,
+      "declared_source_sha256": "4a41dab1f7132d187b5855d2a8907838d031a36df93626ea52bc76cafb714549",
+      "identity_candidates": [
+        {
+          "security_id": "177",
+          "symbol": "RBCL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE213A00006",
+          "listing_date": "1984-11-08",
+          "effective_from": "1984-11-08",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "RIDI",
+      "reported_price_rows": 968,
+      "declared_source_sha256": "5eaf441fac9eaf509b9fc61fe5fc70269662b736bc8d0771cd4bf53330d3ac59",
+      "identity_candidates": [
+        {
+          "security_id": "610",
+          "symbol": "RIDI",
+          "instrument_class": "EQUITY",
+          "isin": "NPE263A00001",
+          "listing_date": "2014-07-06",
+          "effective_from": "2014-07-06",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "RLFL",
+      "reported_price_rows": 2464,
+      "declared_source_sha256": "d7e5d1eb41e6b1c681ac7b1cd2b3b8bbaaf7a7473988f704e0dc25238b38b31f",
+      "identity_candidates": [
+        {
+          "security_id": "587",
+          "symbol": "RLFL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE224A00003",
+          "listing_date": "2013-11-15",
+          "effective_from": "2013-11-15",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "SADBL",
+      "reported_price_rows": 2655,
+      "declared_source_sha256": "908873b3caf219eee71f118eebc7c4dec17bbbaaa1831a2fd28d1070a3e043ef",
+      "identity_candidates": [
+        {
+          "security_id": "472",
+          "symbol": "SADBL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE093A00002",
+          "listing_date": "2017-07-26",
+          "effective_from": "2017-07-26",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "SALICO",
+      "reported_price_rows": 806,
+      "declared_source_sha256": "e676cdeba7ff37b1cba830072d2348ff2121c5ec5793413b20937480db0b0a5e",
+      "identity_candidates": [
+        {
+          "security_id": "185",
+          "symbol": "SALICO",
+          "instrument_class": "EQUITY",
+          "isin": "NPE214A00004",
+          "listing_date": "2001-03-15",
+          "effective_from": "2001-03-15",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "SANIMA",
+      "reported_price_rows": 2712,
+      "declared_source_sha256": "bff1234d88dbdf3dd2ba05c09a706f2a54a828b5be966e309004cf7eb0d2a38b",
+      "identity_candidates": [
+        {
+          "security_id": "171",
+          "symbol": "SANIMA",
+          "instrument_class": "EQUITY",
+          "isin": "NPE032A00000",
+          "listing_date": "2017-02-07",
+          "effective_from": "2017-02-07",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "SBI",
+      "reported_price_rows": 2710,
+      "declared_source_sha256": "ed6a75afb162faebe9cf168a0fc04b97bd1890524a76a13739d0f59bcee2f9ad",
+      "identity_candidates": [
+        {
+          "security_id": "135",
+          "symbol": "SBI",
+          "instrument_class": "EQUITY",
+          "isin": "NPE007A00002",
+          "listing_date": "1995-01-17",
+          "effective_from": "1995-01-17",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "SCB",
+      "reported_price_rows": 2712,
+      "declared_source_sha256": "0f9c94fc9fa4bd1d2b50826724c9420b3e35a0659d3997cefc404f71ad60fde4",
+      "identity_candidates": [
+        {
+          "security_id": "133",
+          "symbol": "SCB",
+          "instrument_class": "EQUITY",
+          "isin": "NPE033A00008",
+          "listing_date": "1988-07-04",
+          "effective_from": "1988-07-04",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "SGIC",
+      "reported_price_rows": 879,
+      "declared_source_sha256": "adb579b1383f6ba188b901b04c473a5488410d418583100f17da0da9ed05bf10",
+      "identity_candidates": [
+        {
+          "security_id": "2908",
+          "symbol": "SGIC",
+          "instrument_class": "EQUITY",
+          "isin": "NPE364A00007",
+          "listing_date": "2020-11-03",
+          "effective_from": "2020-11-03",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "SHL",
+      "reported_price_rows": 2669,
+      "declared_source_sha256": "4bbf8cf091ca915e399b392050aaa35267fa1ad103ceb448ea48caa7e61e1880",
+      "identity_candidates": [
+        {
+          "security_id": "147",
+          "symbol": "SHL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE168A00002",
+          "listing_date": "1993-02-07",
+          "effective_from": "1993-02-07",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "SICL",
+      "reported_price_rows": 2673,
+      "declared_source_sha256": "a45df35b5afaac6594dd84f30ebacb7af145f34ab0af23853d1273218208406f",
+      "identity_candidates": [
+        {
+          "security_id": "192",
+          "symbol": "SICL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE006A00004",
+          "listing_date": "2007-02-04",
+          "effective_from": "2007-02-04",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "SJLIC",
+      "reported_price_rows": 877,
+      "declared_source_sha256": "a43f94df417bcd42e5b8d96a23c974a8adca5a3eb16c378afefa1e883524f6fc",
+      "identity_candidates": [
+        {
+          "security_id": "403",
+          "symbol": "SJLIC",
+          "instrument_class": "EQUITY",
+          "isin": "NPE215A00001",
+          "listing_date": "2010-09-09",
+          "effective_from": "2010-09-09",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "SPIL",
+      "reported_price_rows": 834,
+      "declared_source_sha256": "7859d9ed77d32bbf088005ab51c05ddbb2ee712b52f24bd85c85e8e447277d7e",
+      "identity_candidates": [
+        {
+          "security_id": "182",
+          "symbol": "SPIL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE211A00000",
+          "listing_date": "1995-05-03",
+          "effective_from": "1995-05-03",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "SRLI",
+      "reported_price_rows": 802,
+      "declared_source_sha256": "fce5cb0089a94b25f6f2235b91fd99ba985fef1b3a12e581f3ae6cc1940604ad",
+      "identity_candidates": [
+        {
+          "security_id": "5982",
+          "symbol": "SRLI",
+          "instrument_class": "EQUITY",
+          "isin": "NPE382A00009",
+          "listing_date": "2021-09-01",
+          "effective_from": "2021-09-01",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "STC",
+      "reported_price_rows": 1637,
+      "declared_source_sha256": "3653b667f433e03548aad40373fb754daffdad784f8cdab22faa61fa4ee3c108",
+      "identity_candidates": [
+        {
+          "security_id": "155",
+          "symbol": "STC",
+          "instrument_class": "EQUITY",
+          "isin": "NPE198A00009",
+          "listing_date": "1985-10-01",
+          "effective_from": "1985-10-01",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "SWBBL",
+      "reported_price_rows": 2662,
+      "declared_source_sha256": "ccb8d702827f26c7172438e49a24f48f971616b6a23af1a8644da4477565b698",
+      "identity_candidates": [
+        {
+          "security_id": "268",
+          "symbol": "SWBBL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE102A00001",
+          "listing_date": "2007-08-17",
+          "effective_from": "2007-08-17",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "SWMF",
+      "reported_price_rows": 1047,
+      "declared_source_sha256": "6c2545182148ed575b7faa06b0d57f2fed82f8013ac3d264f2dad662a8cfba71",
+      "identity_candidates": [
+        {
+          "security_id": "706",
+          "symbol": "SWMF",
+          "instrument_class": "EQUITY",
+          "isin": "NPE262A00003",
+          "listing_date": "2015-11-26",
+          "effective_from": "2015-11-26",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "TRH",
+      "reported_price_rows": 2519,
+      "declared_source_sha256": "677d50c6800e5e4ec05121508280add4b2f4f6a4eaba40c0cd76b1090a29ff67",
+      "identity_candidates": [
+        {
+          "security_id": "148",
+          "symbol": "TRH",
+          "instrument_class": "EQUITY",
+          "isin": "NPE169A00000",
+          "listing_date": "1998-10-13",
+          "effective_from": "1998-10-13",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "UAIL",
+      "reported_price_rows": 764,
+      "declared_source_sha256": "fd0399a1399bdc54a30d9f76df3fd2e21b4b5c51955de43b14f4eea0d0d8b22f",
+      "identity_candidates": [
+        {
+          "security_id": "180",
+          "symbol": "UAIL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE216A00009",
+          "listing_date": "1994-08-01",
+          "effective_from": "1994-08-01",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "UNL",
+      "reported_price_rows": 1779,
+      "declared_source_sha256": "fe2b74217add1d126b5fbf759f14b01d95462fc81c6f015f6fe6aed0d6989722",
+      "identity_candidates": [
+        {
+          "security_id": "219",
+          "symbol": "UNL",
+          "instrument_class": "EQUITY",
+          "isin": "NPE188A00000",
+          "listing_date": "1994-09-22",
+          "effective_from": "1994-09-22",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-05",
+          "last_observed_trade": "2026-11-27",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    },
+    {
+      "symbol": "USLB",
+      "reported_price_rows": 1443,
+      "declared_source_sha256": "14ef50b1090778645e9af12c0413b37b2c04b130f2e9d2dde149a5f7895498a4",
+      "identity_candidates": [
+        {
+          "security_id": "2774",
+          "symbol": "USLB",
+          "instrument_class": "EQUITY",
+          "isin": "NPE311A00008",
+          "listing_date": "2018-03-06",
+          "effective_from": "2018-03-06",
+          "effective_to": "",
+          "snapshot_active_status": "A",
+          "first_observed_trade": "2024-03-04",
+          "last_observed_trade": "2026-12-03",
+          "lifecycle_class": "LISTED_ACTIVE_EVIDENCED",
+          "ticker_sid_conflicts": "",
+          "evidence": "p349_security_classification_all;p349_security_list_all_statuses;nepsepy_listed_companies;official_payload_observed;sharesansar_staged_first_last"
+        }
+      ],
+      "disposition": "HOLD_PROPOSED_COVERAGE_ONLY",
+      "eligible": false
+    }
+  ]
+}

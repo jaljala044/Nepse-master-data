@@ -1,0 +1,39 @@
+{
+ "task": "T01_transaction_identity_disposition",
+ "methodology": "t13-strict-timestamp-2.1.0",
+ "classes": {
+  "recoverable_source_identities": {
+   "count": 2313342,
+   "status": "RECOVERED",
+   "mechanism": "hf contract_no CSV-quoting artifact (leading apostrophe) stripped; corroborated byte-exact vs chukul transaction ids"
+  },
+  "exact_duplicates": {
+   "benign_dup_records": 0,
+   "status": "RESOLVED_COUNTED_ONCE"
+  },
+  "conflicting_duplicates": {
+   "quarantined_groups": 0,
+   "status": "QUARANTINED"
+  },
+  "genuinely_unavailable": {
+   "hf_files_without_time": 427,
+   "kaggle_no_timestamps": 2538,
+   "chukul_reversed_order_no_time": true,
+   "status": "UNAVAILABLE_INTRADAY"
+  },
+  "agent5_duplicate_contracts": {
+   "count": 4443,
+   "status": "UNRESOLVED_EXTERNAL_AGENT5"
+  }
+ },
+ "ledger": {
+  "rows": 70886,
+  "decisions": {
+   "VERIFIED_OC": 68683,
+   "RESTRICTED_OC_MISMATCH": 2172,
+   "RESTRICTED_NO_REFERENCE": 31
+  }
+ },
+ "note": "contract-number order never treated as chronology; only timestamp+contract validated pairs eligible",
+ "admitted_records": 0
+}

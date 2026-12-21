@@ -1,0 +1,66 @@
+{
+  "symbols": {
+    "AHPC": {
+      "REVIEW_SINGLE_SOURCE_UNADJUSTED": 4,
+      "PASS_HLC_UNADJUSTED": 1,
+      "PASS_OHLCV_UNADJUSTED": 10,
+      "NO_INDEPENDENT_OHLC_SOURCE": 1
+    },
+    "API": {
+      "NO_INDEPENDENT_OHLC_SOURCE": 1,
+      "PASS_OHLCV_UNADJUSTED": 5,
+      "REVIEW_SINGLE_SOURCE_ADJUSTED": 1
+    },
+    "HIDCL": {
+      "PASS_OHLCV_UNADJUSTED": 1,
+      "NO_INDEPENDENT_OHLC_SOURCE": 1
+    },
+    "MERO": {
+      "PASS_OHLCV_UNADJUSTED": 10,
+      "REVIEW_SINGLE_SOURCE_UNADJUSTED": 3,
+      "PASS_HLC_UNADJUSTED": 1
+    },
+    "SKBBL": {
+      "PASS_OHLCV_UNADJUSTED": 25,
+      "PASS_HLC_UNADJUSTED": 1
+    },
+    "SPDL": {
+      "PASS_OHLCV_UNADJUSTED": 7
+    }
+  },
+  "generated_at_utc": "2026-11-29T00:00:00Z",
+  "scope": "72 FAIL records from evidence/two_source_consensus_2026-11-29.csv",
+  "sources_used": [
+    "CHUKUL_HISTORYDATA local pinned",
+    "MEROLAGANI_UNADJUSTED live API",
+    "MEROLAGANI_ADJUSTED live API",
+    "SHAREHUB_PRICE_HISTORY_API live API",
+    "ZEUTON_UNADJUSTED local archive",
+    "ZEUTON_ADJUSTED local archive",
+    "KAGGLE_FLOORSHEET_ARCHIVE local"
+  ],
+  "method": "review-only; no canonical promotion; adjusted and unadjusted kept separate; zeuton treated as same-lineage suspect and excluded from independent-source counts",
+  "limitations": [
+    "No Cloud Browser tool available; live chart screenshots not captured",
+    "Official NEPSE historical OHLC endpoint not used for these old dates",
+    "Adjusted basis has only one independent publisher (Merolagani) plus same-lineage Zeuton",
+    "Floorsheet archives are transaction aggregates and cannot prove exact OHLC"
+  ],
+  "record_count": 72,
+  "source_row_count": 454,
+  "corrected_candidate_count": 71,
+  "floorsheet_row_count": 65,
+  "remaining_conflict_count": 11,
+  "post_processed_at_utc": "2026-11-29T00:00:00Z",
+  "verification_status_counts": {
+    "REVIEW_SINGLE_SOURCE_UNADJUSTED": 7,
+    "PASS_HLC_UNADJUSTED": 3,
+    "PASS_OHLCV_UNADJUSTED": 58,
+    "NO_INDEPENDENT_OHLC_SOURCE": 3,
+    "REVIEW_SINGLE_SOURCE_ADJUSTED": 1
+  },
+  "resolved_unadjusted_ohlcv": 58,
+  "resolved_unadjusted_hlc": 3,
+  "resolved_total": 61,
+  "verification_rate_among_72_fail_records": 84.72
+}

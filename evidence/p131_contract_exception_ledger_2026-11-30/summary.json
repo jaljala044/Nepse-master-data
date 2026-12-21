@@ -1,0 +1,152 @@
+{
+  "kind": "p131_contract_exception_ledger",
+  "stamp": "2026-11-30",
+  "source": "data/staging/kaggle_floorsheet/NEPSE_data",
+  "files_scanned": 2678,
+  "files_skipped": {},
+  "data_rows_scanned": 91589060,
+  "exception_row_count": 81658,
+  "exception_counts": {
+    "AMOUNT_ARITHMETIC_MISMATCH": 2912,
+    "BROKER_CODE_SYNTAX_FAIL": 36170,
+    "MALFORMED_NUMERIC": 152,
+    "NONPOSITIVE_OR_INVALID": 154,
+    "CONTRACT_ID_UNPARSEABLE": 3670,
+    "CONTRACT_ID_DATE_PREFIX_MISMATCH": 36043,
+    "CONTRACT_ID_DUPLICATE": 38325
+  },
+  "duplicate_contract_id_pairs": 2557,
+  "duplicate_contract_id_extra_occurrences": 38325,
+  "duplicate_contract_id_top_dates": [
+    [
+      "2023-02-16",
+      35042
+    ],
+    [
+      "2025-02-10",
+      816
+    ],
+    [
+      "2021-08-31",
+      500
+    ],
+    [
+      "2024-12-22",
+      500
+    ],
+    [
+      "2025-12-17",
+      500
+    ],
+    [
+      "2026-01-12",
+      330
+    ],
+    [
+      "2014-08-19",
+      93
+    ],
+    [
+      "2018-12-09",
+      92
+    ],
+    [
+      "2019-03-10",
+      79
+    ],
+    [
+      "2019-02-07",
+      72
+    ],
+    [
+      "2016-07-25",
+      51
+    ],
+    [
+      "2019-04-15",
+      49
+    ],
+    [
+      "2016-06-09",
+      46
+    ],
+    [
+      "2015-08-06",
+      44
+    ],
+    [
+      "2015-01-29",
+      32
+    ],
+    [
+      "2019-05-12",
+      25
+    ],
+    [
+      "2014-09-10",
+      19
+    ],
+    [
+      "2018-09-03",
+      16
+    ],
+    [
+      "2019-05-19",
+      14
+    ],
+    [
+      "2021-01-07",
+      1
+    ]
+  ],
+  "exception_counts_by_year": {
+    "AMOUNT_ARITHMETIC_MISMATCH": {
+      "2014": 1729,
+      "2015": 204,
+      "2018": 1,
+      "2020": 978
+    },
+    "BROKER_CODE_SYNTAX_FAIL": {
+      "2015": 1,
+      "2018": 1,
+      "2020": 2,
+      "2021": 25138,
+      "2022": 7548,
+      "2023": 3364,
+      "2024": 8,
+      "2025": 20,
+      "2026": 88
+    },
+    "MALFORMED_NUMERIC": {
+      "2018": 1,
+      "2020": 2,
+      "2021": 18,
+      "2023": 2,
+      "2024": 10,
+      "2025": 23,
+      "2026": 96
+    },
+    "NONPOSITIVE_OR_INVALID": {
+      "2018": 1,
+      "2020": 2,
+      "2021": 23,
+      "2023": 4,
+      "2024": 10,
+      "2025": 21,
+      "2026": 93
+    },
+    "CONTRACT_ID_UNPARSEABLE": {
+      "2018": 3650,
+      "2023": 2,
+      "2025": 6,
+      "2026": 12
+    },
+    "CONTRACT_ID_DATE_PREFIX_MISMATCH": {
+      "2019": 500,
+      "2020": 500,
+      "2023": 35043
+    }
+  },
+  "admitted_records": 0,
+  "note": "Row-level ledger for sweep aggregate exceptions (P2-03 amount arithmetic, P2-04 contract-ID date prefix, P2-05 duplicate IDs) plus broker-syntax, row-date and numeric-malformed checks across ALL symbols in the staged tape. CONTRACT_ID_DUPLICATE rows are emitted once per file containing the duplicated session ID with occurrences count in detail; file_sha256/row_number are blank for these aggregate rows."
+}
