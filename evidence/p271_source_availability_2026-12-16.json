@@ -26,7 +26,7 @@
       "path": "evidence/p269_candidate_ledger_2026-12-01.csv",
       "git_blob_sha1": "3ea9480717e9e34ff1d2b0075a1b587eaeed68fb",
       "rows_per_target_date": 3,
-      "search": "Historical candidate ledger only; ZIP scope separately pinned below."
+      "search": "Historical candidate ledger only; not a ZIP central-directory search result."
     },
     "p321_date_availability": {
       "path": "evidence/p321_date_availability_2026-12-01.csv",
@@ -39,7 +39,10 @@
       "commit": "cdca662f3c713cb6fe9672d7d71b00b63b29edc3",
       "path": "evidence/p269_raw_archive_verification_2026-12-01.json",
       "git_blob_sha1": "f519854bec14c885f8b2f2f3d48666b0d5c05e03",
-      "listed_zip_paths": 17,
+      "declared_zip_paths": 17,
+      "zip_member_search_result": "NOT_RECORDED_NOT_CLAIMED",
+      "archive_inventory_entries": 2678,
+      "archive_inventory_source": "manifests/source_manifest.json",
       "external_drive_rescan": "NOT_PERFORMED"
     }
   },
@@ -149,6 +152,9 @@
     "No OHLCV/index aggregate is promoted to floorsheet evidence.",
     "No inference of no-trade from a missing or header-only file.",
     "No synthetic/interpolated transactions, no ticker aliasing, no canonical admission.",
-    "Search scope is limited to repository history, committed archive/mirror evidence and public datasets/pages available on 2026-12-16; private workstation caches not mounted in this execution remain outside the claim."
+    "Search scope is limited to the pinned P269 candidate ledger, P321 per-date availability ledger and public datasets/pages inspected on 2026-12-16.",
+    "P269 records 17 declared ZIP paths but no per-ZIP central-directory results; P271 does not claim ZIP member contents were searched.",
+    "The 2,678-entry source-manifest archive inventory is inventory metadata only, not date-level evidence.",
+    "Private workstation caches and external-drive archive contents were not mounted or rescanned and remain outside the claim."
   ]
 }
