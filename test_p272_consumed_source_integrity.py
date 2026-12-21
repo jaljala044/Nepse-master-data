@@ -108,7 +108,8 @@ class VersionedManifestTests(unittest.TestCase):
         manifest_map = {(e["role"], e["path"]): e for e in entries}
         source_manifest = p._manifest_payload(manifest_map)
         refs = p._row_source_refs(source_manifest, archive_root, date)
-        row = {
+        row = {field: "" for field in p.VERSIONED_OUTPUT_COLUMNS}
+        row.update({
             "gap_id": "gap-1", "trade_date": date, "symbol": "ABC",
             "source_manifest_sha256": source_manifest["sha256"],
             "source_manifest_refs": json.dumps(refs, sort_keys=True),
@@ -117,12 +118,22 @@ class VersionedManifestTests(unittest.TestCase):
             "disposition": "UNRESOLVED_INSUFFICIENT_EVIDENCE",
             "reason": "fixture evidence remains unresolved",
             "admitted_records": "0",
-        }
+        })
         csv_path = out_dir / p.OUT_CSV.name
         with csv_path.open("w", newline="", encoding="utf-8") as stream:
             writer = csv.DictWriter(stream, fieldnames=list(row))
             writer.writeheader()
             writer.writerow(row)
+        json_row = {field: "" for field in p.VERSIONED_OUTPUT_COLUMNS}
+        json_row.update({
+            "gap_id": "gap-1", "trade_date": date, "symbol": "ABC",
+            "source_manifest_sha256": source_manifest["sha256"],
+            "source_manifest_refs": refs, "field_verdicts": [],
+            "srijan_present": False,
+            "disposition": "UNRESOLVED_INSUFFICIENT_EVIDENCE",
+            "reason": "fixture evidence remains unresolved",
+            "admitted_records": 0,
+        })
         payload = {
             "summary": {
                 "generated_at": "2026-12-17T00:00:00+00:00",
@@ -131,15 +142,7 @@ class VersionedManifestTests(unittest.TestCase):
                 "admitted_records": 0,
                 "production_activation": False,
             },
-            "rows": [{
-                "gap_id": "gap-1", "trade_date": date, "symbol": "ABC",
-                "source_manifest_sha256": source_manifest["sha256"],
-                "source_manifest_refs": refs, "field_verdicts": [],
-                "srijan_present": False,
-                "disposition": "UNRESOLVED_INSUFFICIENT_EVIDENCE",
-                "reason": "fixture evidence remains unresolved",
-                "admitted_records": 0,
-            }],
+            "rows": [json_row],
         }
         json_path = out_dir / p.OUT_JSON.name
         json_path.write_text(json.dumps(payload, sort_keys=True), encoding="utf-8")
@@ -345,6 +348,50 @@ class VersionedManifestTests(unittest.TestCase):
             problems = p._validate_versioned_output(out_dir, [row])
             self.assertTrue(any("CSV/JSON semantic row mismatch" in x
                                 for x in problems))
+
+    def test_csv_and_json_cannot_drop_a_schema_column_together(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir, row, completion = self._fixture(tmp)
+            removed = "recon_ordering"
+            row.pop(removed)
+            csv_path = out_dir / p.OUT_CSV.name
+            with csv_path.open("w", newline="", encoding="utf-8") as stream:
+                writer = csv.DictWriter(stream, fieldnames=list(row))
+                writer.writeheader()
+                writer.writerow(row)
+            payload_path = out_dir / p.OUT_JSON.name
+            payload = json.loads(payload_path.read_text(encoding="utf-8"))
+            payload["rows"][0].pop(removed)
+            payload_path.write_text(json.dumps(payload, sort_keys=True), encoding="utf-8")
+            for key, path in (("csv", csv_path), ("json", payload_path)):
+                completion["outputs"][key]["sha256"] = p._sha256(path)
+                completion["outputs"][key]["bytes"] = path.stat().st_size
+            (out_dir / p.MANIFEST_NAME).write_text(
+                json.dumps(completion, sort_keys=True), encoding="utf-8")
+            problems = p._validate_versioned_output(out_dir, [row])
+            self.assertTrue(any("required versioned output schema" in x
+                                for x in problems))
+
+    def test_later_json_row_cannot_add_unrecognized_fields(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir, row, completion = self._fixture(tmp)
+            second = dict(row, gap_id="gap-2")
+            csv_path = out_dir / p.OUT_CSV.name
+            with csv_path.open("a", newline="", encoding="utf-8") as stream:
+                writer = csv.DictWriter(stream, fieldnames=list(row))
+                writer.writerow(second)
+            payload_path = out_dir / p.OUT_JSON.name
+            payload = json.loads(payload_path.read_text(encoding="utf-8"))
+            extra = dict(payload["rows"][0], gap_id="gap-2", unexpected_field="bad")
+            payload["rows"].append(extra)
+            payload_path.write_text(json.dumps(payload, sort_keys=True), encoding="utf-8")
+            for key, path in (("csv", csv_path), ("json", payload_path)):
+                completion["outputs"][key]["sha256"] = p._sha256(path)
+                completion["outputs"][key]["bytes"] = path.stat().st_size
+            (out_dir / p.MANIFEST_NAME).write_text(
+                json.dumps(completion, sort_keys=True), encoding="utf-8")
+            problems = p._validate_versioned_output(out_dir, [row, second])
+            self.assertTrue(any("JSON row 1 does not match" in x for x in problems))
 
     def test_missing_expected_source_manifest_entry_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
