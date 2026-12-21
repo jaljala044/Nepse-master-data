@@ -13,6 +13,19 @@ import sys
 
 volume, root = map(pathlib.Path, sys.argv[1:3])
 try:
+    if sys.platform == "darwin":
+        import plistlib
+        import subprocess
+        expected_uuid = os.environ.get("NEPSE_EVIDENCE_VOLUME_UUID", "").strip().upper()
+        if not expected_uuid:
+            raise OSError(
+                "NEPSE_EVIDENCE_VOLUME_UUID must identify the owner-approved external archive")
+        info = subprocess.run(
+            ["diskutil", "info", "-plist", str(volume)],
+            check=True, capture_output=True).stdout
+        actual_uuid = str(plistlib.loads(info).get("VolumeUUID", "")).strip().upper()
+        if not actual_uuid or actual_uuid != expected_uuid:
+            raise OSError("mounted archive volume UUID does not match owner-approved identity")
     if (not os.path.ismount(volume) or volume.resolve(strict=True) != volume
             or root.resolve(strict=True) != root
             or not root.is_dir() or not os.access(root, os.W_OK)
