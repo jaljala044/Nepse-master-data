@@ -67,6 +67,15 @@ OUT_JSON = EV / f"p272_ohlcv_conflict_adjudication_{STAMP}.json"
 DOC = ROOT / "docs" / "P272_OHLCV_CONFLICT_ADJUDICATION.md"
 MANIFEST_NAME = "p272_ohlcv_conflict_adjudication.manifest.json"
 REQUIRED_VERSIONED_SOURCE_ROLES = ("inventory", "register", "mismatch")
+VERSIONED_OUTPUT_COLUMNS = (
+    "gap_id", "trade_date", "symbol", "security_id", "conflict_class",
+    "fields", "recon_source", "recon_lineage", "recon_ordering",
+    "control_source_id", "control_tier", "control_provenance_ref",
+    "p240_evidence", "p226_evidence", "recon_evidence", "control_evidence",
+    "srijan_present", "source_manifest_sha256", "source_manifest_refs",
+    "field_verdicts", "disposition", "reason", "ca_readiness",
+    "p269_disposition", "admitted_records",
+)
 
 DISPOSITIONS = [
     "DUPLICATE_OR_MISSING_SOURCE_RECORD",
@@ -576,11 +585,21 @@ def _validate_versioned_output(out_dir: Path, csv_rows: list, csv_fieldnames: li
         return problems + ["versioned JSON rows are not a list"]
     if csv_fieldnames is None:
         csv_fieldnames = list(csv_rows[0]) if csv_rows else []
-    expected_columns = set(json_rows[0]) if json_rows and isinstance(json_rows[0], dict) else set()
+    expected_columns = set(VERSIONED_OUTPUT_COLUMNS)
     if (not isinstance(csv_fieldnames, list)
             or len(csv_fieldnames) != len(set(csv_fieldnames))
-            or set(csv_fieldnames) != expected_columns):
-        problems.append("CSV header does not match the complete versioned output column set")
+            or tuple(csv_fieldnames) != VERSIONED_OUTPUT_COLUMNS):
+        problems.append("CSV header does not match the required versioned output schema")
+    for index, json_row in enumerate(json_rows):
+        if not isinstance(json_row, dict):
+            problems.append(f"versioned JSON row {index} is not an object")
+        elif set(json_row) != expected_columns:
+            problems.append(
+                f"versioned JSON row {index} does not match the required output schema")
+    for index, csv_row in enumerate(csv_rows):
+        if not isinstance(csv_row, dict) or set(csv_row) != expected_columns:
+            problems.append(
+                f"versioned CSV row {index} does not match the required output schema")
     manifest_entries = source_manifest["entries"]
     manifest_map = {}
     for entry in manifest_entries:
