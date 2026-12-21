@@ -21,7 +21,17 @@ PY
 ```
 
 The directory component `Evidence proof ` ends with one literal space.
-Always quote the path. The owner relocated the existing Desktop evidence
+Always quote the path. Before using the shared helper on macOS, set the
+owner-approved volume UUID from the mounted external archive:
+
+```bash
+diskutil info -plist "/Volumes/Untitled 2" | plutil -extract VolumeUUID raw -
+export NEPSE_EVIDENCE_VOLUME_UUID="PASTE_THE_VERIFIED_VOLUME_UUID"
+```
+
+The helper refuses to download on macOS if this variable is unset or the
+mounted volume's UUID differs. Do not copy a UUID from another device or infer
+it from the volume name. The owner relocated the existing Desktop evidence
 packages here and reported nine archive integrity checks passing on 2026-12-18.
 Use this archive first; do not recollect, move or copy existing files just
 because their old Desktop path is absent.
