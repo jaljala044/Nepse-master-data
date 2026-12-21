@@ -10,7 +10,7 @@ class DownloadTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.base = pathlib.Path(self.temp.name)
+        self.base = pathlib.Path(self.temp.name).resolve()
         self.root = self.base / "Evidence proof " / "Desktop"
         self.root.mkdir(parents=True)
         self.script = self.base / "download.sh"
@@ -25,12 +25,14 @@ while [[ $# -gt 0 ]]; do
   if [[ "$1" = --output ]]; then out="$2"; shift 2; else shift; fi
 done
 printf "synthetic evidence" > "$out"
+printf '%s' "${HTTP_STATUS:-200}"
 """)
         self.curl.chmod(0o755)
         self.env = dict(os.environ, PATH=str(self.bin) + ":" + os.environ["PATH"])
 
-    def run_download(self, name="archive.zip", url="https://example.invalid/source"):
-        return subprocess.run(["bash", str(self.script), url, name], env=self.env, capture_output=True, text=True)
+    def run_download(self, name="archive.zip", url="https://example.invalid/source", **env):
+        return subprocess.run([ "bash", str(self.script), url, name],
+                              env=dict(self.env, **env), capture_output=True, text=True)
 
     def test_valid(self):
         result = self.run_download()
@@ -56,6 +58,12 @@ printf "synthetic evidence" > "$out"
 
     def test_http_rejected(self):
         self.assertNotEqual(self.run_download(url="http://example.invalid/").returncode, 0)
+
+    def test_terminal_3xx_with_body_rejected(self):
+        result = self.run_download(HTTP_STATUS="302")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Unexpected HTTP status 302", result.stderr)
+        self.assertEqual(list(self.root.iterdir()), [])
 
     def test_failed_transfer(self):
         self.curl.write_text("#!/bin/bash\nexit 22\n")
