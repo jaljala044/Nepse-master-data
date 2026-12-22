@@ -6,7 +6,7 @@ Generated: 2026-12-01 · Branch: `p311/verified-value-recovery` · Base: PR #29 
 
 ## Method
 
-For each of the 1,352 P301-adjudicated gaps (`date,symbol`), candidate values were collected from independent local lineages:
+For each of the 1,352 P301-adjudicated gaps (`date,symbol`), candidate values were collected from separately labeled source groups. Group labels do not by themselves prove independent upstream lineage; the complete source manifest and independent provenance review remain required:
 
 | Group | Members | Votes on |
 |---|---|---|
@@ -14,9 +14,9 @@ For each of the 1,352 P301-adjudicated gaps (`date,symbol`), candidate values we
 | `G_CHUKUL` | chukul_historydata published daily (+ ten_year rows whose `primary_source=chukul_unadjusted`) | all published OHLCV |
 | `G_SRIJAN` | srijan daily + zeuton `nepse_prices` + ibliss + ten_year `srijan_unadjusted` rows | all published OHLCV |
 
-**Lineage verification (empirical, per-record):** ibliss is value-identical to srijan on 720/720 and zeuton on 721/721 overlapping records → folded into `G_SRIJAN` as a member (same lineage, not independent). ibliss matches chukul on only 582/721 → genuinely distinct lineages confirmed. `ten_year_ohlcv` is a mixed compilation routed per-row by `primary_source` (all 870 covered rows are `chukul_unadjusted` → `G_CHUKUL`). Members of a group that disagree on a field make the group `DISPUTED` and it abstains.
+**Lineage verification (empirical, per-record):** ibliss is value-identical to srijan on 720/720 and zeuton on 721/721 overlapping records → folded into `G_SRIJAN` as a member (same lineage, not independent). ibliss matches chukul on only 582/721, so it is not folded into G_CHUKUL. This value mismatch does not itself prove upstream independence; independent lineage must be established from provenance. `ten_year_ohlcv` is a mixed compilation routed per-row by `primary_source` (all 870 covered rows are `chukul_unadjusted` → `G_CHUKUL`). Members of a group that disagree on a field make the group `DISPUTED` and it abstains.
 
-**Correction rule (fail-closed):** a field is `CORRECTED` only when ≥2 distinct lineage groups report the same value. Dissenting groups are recorded, not hidden. Single-group fields stay `UNRESOLVED_SINGLE_SOURCE`. No interpolation, winner-picking, or chronology inference. Published daily open/close are official NEPSE-published values and are used directly per issue #28 (no floorsheet chronology proof required).
+**Correction rule (fail-closed):** a field is marked `CORRECTED` only when ≥2 configured source groups report the same value. This is a proposed correction, not proof of independent upstream lineage or approval; the source manifest and independent review remain mandatory. Dissenting groups are recorded, not hidden. Single-group fields stay `UNRESOLVED_SINGLE_SOURCE`. No interpolation, winner-picking, or chronology inference. Published daily open/close are third-party published values and are used directly per issue #28 (no floorsheet chronology proof required).
 
 ## Results — all 1,352 records processed (batch 00 = 14 consensus candidates, then 14 batches of ≤100)
 
@@ -59,3 +59,12 @@ Open/close on the 14 are corrected only where both published lineages agree; BAR
 - txn_count remains single-source (floorsheet only) — not corrected.
 - Close-semantics subset (130) resolved only where published close consensus exists; semantics documented as official published close vs floorsheet last-trade.
 - Corporate-action basis unchanged (`UNRESOLVED_NO_EXDATE_EVIDENCE`); zeuton `adjustments` annotations recorded as context, not ex-date evidence.
+
+
+## Source-manifest and duplicate-key hardening
+
+The follow-up hardening records SHA-256 for every file actually consumed (P213 per-date reconstruction, Chukul annual data, Srijan daily files, Zeuton, Ibliss per-symbol files, ten-year files and the P301 input). A deterministic manifest SHA-256 is attached to the summary, each batch row and each admission request. Identical duplicate rows are counted; conflicting duplicate (date,symbol) keys fail closed instead of silently overwriting.
+
+Ibliss is folded into the Srijan lineage only when every sufficiently populated comparison against Srijan/Zeuton has all five OHLCV fields present and at least 99.9% exact identity. Incomplete comparisons do not count as identity proof. Otherwise Ibliss is excluded from voting and its values remain unresolved.
+
+This code change does not regenerate historical outputs or establish source independence. The existing 1,352-record proposal ledger must be rerun on the authorized local staging archive to produce the complete source manifest. Rerun on the authorized local staging archive to produce the complete source manifest; until then, no approval or admission is permitted.

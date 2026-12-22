@@ -25,9 +25,10 @@ Corrected value rule (fail-closed):
   UNRESOLVED_SINGLE_SOURCE. No interpolation, no winner-picking, no
   chronology inference.
 
-Published daily open/close are official NEPSE-published values and are
-used directly (issue #28: no floorsheet chronology proof required for
-published daily open/close).
+Published daily open/close are third-party published OHLCV values from
+Chukul and Srijan/Zeuton/ten_year source lineages. This tool does not load
+an official NEPSE exchange publication. All values remain research-only
+and require independent provenance approval.
 
 Outputs (per batch; batch 00 = the 14 P301 consensus candidates, then
 batches of 100 by date/symbol):
@@ -38,7 +39,7 @@ batches of 100 by date/symbol):
 admitted_records=0: corrected records are SUBMITTED FOR independent
 approval; nothing is canonically admitted by this tool.
 """
-import csv, json, hashlib, os, re
+import argparse, csv, json, hashlib, os, re, io, math
 from pathlib import Path
 from collections import Counter, defaultdict
 
@@ -50,6 +51,12 @@ VERIFIED = ROOT / "verified/ohlcv/daily"
 ARC = Path("/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data")
 STG = ARC / "data/staging"
 STAMP = "2026-12-01"
+
+SOURCE_FILE_HASHES = {}
+SOURCE_MISSING = set()
+SOURCE_DUPLICATE_COUNTS = Counter()
+IBLISS_MIN_OVERLAP = 10
+IBLISS_IDENTITY_THRESHOLD = 0.999
 
 FIELDS = ["open", "high", "low", "close", "volume", "turnover", "txn_count"]
 # groups allowed to vote per field
@@ -68,7 +75,8 @@ def num(x):
     try:
         if x is None or str(x).strip() == "":
             return None
-        return float(str(x).replace(",", ""))
+        value = float(str(x).replace(",", ""))
+        return value if math.isfinite(value) else None
     except Exception:
         return None
 
@@ -78,6 +86,8 @@ def canon(v):
     if v is None:
         return None
     f = float(v)
+    if not math.isfinite(f):
+        raise ValueError("nonfinite source value")
     return int(f) if f == int(f) else round(f, 6)
 
 
@@ -89,16 +99,106 @@ def sha256_file(p):
     return h.hexdigest()
 
 
+def source_key(p):
+    p = Path(p).resolve()
+    # Separate namespaces even when staging and checkout have identical paths.
+    for label, root in (("staging", STG), ("repository", ROOT)):
+        try:
+            return label + ":" + p.relative_to(root.resolve()).as_posix()
+        except ValueError:
+            pass
+    raise ValueError(f"source outside configured roots: {p}")
+
+
+def record_missing(p):
+    key = source_key(p)
+    if key in SOURCE_FILE_HASHES:
+        raise ValueError(f"source disappeared during run: {key}")
+    SOURCE_MISSING.add(key)
+
+
+def source_csv(p):
+    """Parse the exact bytes hashed, with no second filesystem read."""
+    key = source_key(p)
+    raw = Path(p).read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    if key in SOURCE_MISSING or (
+            key in SOURCE_FILE_HASHES and SOURCE_FILE_HASHES[key] != digest):
+        raise ValueError(f"source changed during run: {key}")
+    SOURCE_FILE_HASHES[key] = digest
+    return io.StringIO(raw.decode("utf-8-sig"), newline="")
+
+
+def build_source_manifest(file_hashes):
+    payload = json.dumps(dict(sorted(file_hashes.items())),
+                         sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+class UniqueSourceMap(dict):
+    """Fail closed on conflicting duplicate (date,symbol) rows within one source.
+
+    Duplicate detection compares the raw source row before any numeric
+    conversion or fallback selection, so two rows that happen to map to the
+    same processed record are still treated as exact duplicates rather than
+    being silently accepted.
+    """
+    def __init__(self, source_name):
+        super().__init__()
+        self.source_name = source_name
+
+    def __setitem__(self, key, value):
+        self.__setitem_with_raw(key, value, raw=None)
+
+    def __setitem_with_raw(self, key, value, raw):
+        if key in self:
+            if raw is not None and self._raw.get(key) is not None and raw != self._raw[key]:
+                SOURCE_DUPLICATE_COUNTS[f"{self.source_name}:conflicting_duplicate_keys"] += 1
+                raise ValueError(f"conflicting duplicate source key {key!r} in {self.source_name}")
+            if self[key] == value:
+                SOURCE_DUPLICATE_COUNTS[f"{self.source_name}:identical_duplicate_rows"] += 1
+                return
+            SOURCE_DUPLICATE_COUNTS[f"{self.source_name}:conflicting_duplicate_keys"] += 1
+            raise ValueError(f"conflicting duplicate source key {key!r} in {self.source_name}")
+        super().__setitem__(key, value)
+        if raw is not None:
+            self._raw[key] = raw
+
+    def __missing__(self, key):
+        raise KeyError(key)
+
+
+def ibliss_lineage_verified(lineage_check):
+    """Fold Ibliss into Srijan only after complete-field, >=99.9% identity proof.
+
+    A lineage group qualifies only when every overlapping record is fully
+    comparable across the five OHLCV fields; any record missing even one field
+    is an incomplete overlap and keeps the group from folding.
+    """
+    zeuton_compared = lineage_check.get("zeuton", {}).get("compared", 0)
+    zeuton_uncomp = lineage_check.get("zeuton", {}).get("uncomparable_records", 0)
+    if zeuton_compared < IBLISS_MIN_OVERLAP or zeuton_uncomp != 0:
+        return False
+    srijan = lineage_check.get("srijan", {})
+    if srijan.get("compared", 0) < IBLISS_MIN_OVERLAP or srijan.get("uncomparable_records", 0) != 0:
+        return False
+    srijan_ratio = srijan.get("identical_records", 0) / srijan.get("compared", 0) or 1
+    if srijan_ratio < IBLISS_IDENTITY_THRESHOLD:
+        return False
+    return True
+
+
 # ---------- source loaders ----------
 
 def load_floorsheet(dates):
     """G_FS: recon v2 per-date aggregates (order-independent fields only)."""
-    out = {}
+    out = UniqueSourceMap("G_FS")
     for d in dates:
         p = RECON / f"{d}.csv"
         if not p.exists():
+            record_missing(p)
             continue
-        with open(p, newline="") as f:
+        with source_csv(p) as f:
             for r in csv.DictReader(f):
                 out[(d, r["symbol"])] = {
                     "high": num(r["high"]), "low": num(r["low"]),
@@ -112,29 +212,32 @@ def load_floorsheet(dates):
 
 
 def load_chukul(years):
-    out = {}
+    out = UniqueSourceMap("G_CHUKUL")
     for y in years:
         p = STG / "chukul_ohlcv_2015_2026" / f"chukul_ohlcv_{y}.csv"
-        with open(p, newline="") as f:
+        with source_csv(p) as f:
             for r in csv.DictReader(f):
+                turnover = num(r["amount"])
+                if turnover is None:
+                    turnover = num(r.get("turnover"))
                 out[(r["trade_date"], r["symbol"])] = {
                     "open": num(r["open"]), "high": num(r["high"]),
                     "low": num(r["low"]), "close": num(r["close"]),
                     "volume": num(r["volume"]),
-                    "turnover": num(r["amount"]) or num(r.get("turnover")),
+                    "turnover": turnover,
                     "source": "chukul_historydata",
                     "file": str(p.relative_to(ARC)),
                 }
-    return out
 
 
 def load_srijan(dates):
-    out = {}
+    out = UniqueSourceMap("G_SRIJAN")
     for d in dates:
         p = STG / "srijan_nepse_data/daily" / d[:4] / f"{d}.csv"
         if not p.exists():
+            record_missing(p)
             continue
-        with open(p, newline="") as f:
+        with source_csv(p) as f:
             for r in csv.DictReader(f):
                 out[(d, r["symbol"])] = {
                     "open": num(r["open"]), "high": num(r["high"]),
@@ -147,9 +250,9 @@ def load_srijan(dates):
 
 
 def load_zeuton(pairs):
-    out = {}
+    out = UniqueSourceMap("G_ZEUTON")
     p = STG / "zeuton/nepse_prices.csv"
-    with open(p, newline="") as f:
+    with source_csv(p) as f:
         for r in csv.DictReader(f):
             k = (r["date"], r["symbol"])
             if k in pairs:
@@ -166,12 +269,13 @@ def load_zeuton(pairs):
 
 
 def load_ibliss(symbols, pairs):
-    out = {}
+    out = UniqueSourceMap("G_IBLISS")
     for s in symbols:
         p = STG / "ibliss/data" / f"{s}.csv"
         if not p.exists():
+            record_missing(p)
             continue
-        with open(p, newline="") as f:
+        with source_csv(p) as f:
             for r in csv.DictReader(f):
                 k = (r["published_date"], s)
                 if k in pairs:
@@ -187,12 +291,13 @@ def load_ibliss(symbols, pairs):
 
 
 def load_ten_year(years, pairs):
-    out = {}
+    out = UniqueSourceMap("G_TEN_YEAR")
     for y in years:
         p = STG / "ten_year_ohlcv" / f"ten_year_{y}.csv"
         if not p.exists():
+            record_missing(p)
             continue
-        with open(p, newline="") as f:
+        with source_csv(p) as f:
             for r in csv.DictReader(f):
                 k = (r["trade_date"], r["symbol"])
                 if k in pairs:
@@ -226,8 +331,9 @@ def group_values(key, sources):
                      ("ten_year", ty_chukul)],
         "G_SRIJAN": [("srijan", sources["srijan"].get(key)),
                      ("zeuton", sources["zeuton"].get(key)),
-                     ("ten_year", ty_srijan),
-                     ("ibliss", sources["ibliss"].get(key))],
+                     ("ten_year", ty_srijan)] +
+                    ([("ibliss", sources["ibliss"].get(key))]
+                     if sources.get("ibliss_as_srijan") else []),
     }
     for g, mem in members.items():
         # collect per-field member values
@@ -287,8 +393,26 @@ def adjudicate_field(field, groups):
     return "UNRESOLVED_SINGLE_SOURCE", None, {"all_votes": votes}
 
 
-def main():
-    adj = list(csv.DictReader(open(ADJ, newline="")))
+def main(argv=None):
+    global STG, ARC
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--archive-root", required=True, type=Path)
+    parser.add_argument("--output-dir", required=True, type=Path)
+    args = parser.parse_args(argv)
+    ARC = args.archive_root.resolve()
+    STG = ARC / "data/staging"
+    if not STG.is_dir():
+        raise FileNotFoundError(STG)
+    output = args.output_dir.resolve()
+    if output.exists():
+        raise FileExistsError(output)
+    SOURCE_MISSING.clear()
+    SOURCE_FILE_HASHES.clear()
+    SOURCE_DUPLICATE_COUNTS.clear()
+    with source_csv(ADJ) as stream:
+        adj = list(csv.DictReader(stream))
+    if len({r["gap_id"] for r in adj}) != len(adj):
+        raise ValueError("duplicate gap IDs")
     pairs = {(r["trade_date"], r["symbol"]) for r in adj}
     dates = sorted({r["trade_date"] for r in adj})
     years = sorted({d[:4] for d in dates})
@@ -307,6 +431,7 @@ def main():
     FIELD5 = ("open", "high", "low", "close", "volume")
     cmp_count = Counter()
     ident_count = Counter()
+    uncomparable_count = Counter()
     for k in pairs:
         ib = sources["ibliss"].get(k)
         if not ib:
@@ -315,14 +440,23 @@ def main():
             rec = sources[g].get(k)
             if not rec:
                 continue
+            common = [f for f in FIELD5
+                      if ib.get(f) is not None and rec.get(f) is not None]
+            if len(common) != len(FIELD5):
+                uncomparable_count[g] += 1
+                continue
             cmp_count[g] += 1
-            same = all(canon(ib.get(f)) == canon(rec.get(f))
-                       for f in FIELD5
-                       if ib.get(f) is not None and rec.get(f) is not None)
+            same = all(canon(ib.get(f)) == canon(rec.get(f)) for f in FIELD5)
             ident_count[g] += int(same)
     lineage_check = {g: {"identical_records": ident_count[g],
-                         "compared": cmp_count[g]}
+                         "compared": cmp_count[g],
+                         "uncomparable_records": uncomparable_count[g]}
                      for g in ("srijan", "zeuton", "chukul")}
+    ibliss_folded = ibliss_lineage_verified(lineage_check)
+    sources["ibliss_as_srijan"] = ibliss_folded
+    lineage_check["ibliss_folded_into_srijan"] = ibliss_folded
+    manifest_entries = {**SOURCE_FILE_HASHES, **{k: None for k in SOURCE_MISSING}}
+    source_manifest_sha256 = build_source_manifest(manifest_entries)
 
     # group all gaps
     per_gap = {}
@@ -355,17 +489,16 @@ def main():
 
     summary = {"artifact": "p307_verified_value_recovery", "generated": STAMP,
                "gap_records": len(per_gap), "lineage_check": lineage_check,
+               "source_file_hashes": dict(sorted(SOURCE_FILE_HASHES.items())),
+               "source_file_count": len(SOURCE_FILE_HASHES),
+               "missing_source_paths": sorted(SOURCE_MISSING),
+               "admitted_records": 0, "production_activation": False,
+               "independent_source_lineage_verified": False,
+               "source_manifest_sha256": source_manifest_sha256,
+               "source_duplicate_counts": dict(sorted(SOURCE_DUPLICATE_COUNTS.items())),
                "batches": []}
-    file_hashes = {}
-    for name, p in [
-        ("chukul_2015", STG / "chukul_ohlcv_2015_2026/chukul_ohlcv_2015.csv"),
-        ("chukul_2016", STG / "chukul_ohlcv_2015_2026/chukul_ohlcv_2016.csv"),
-        ("zeuton", STG / "zeuton/nepse_prices.csv"),
-    ]:
-        file_hashes[name] = {"path": str(p.relative_to(ARC)),
-                             "sha256": sha256_file(p)}
-    summary["source_file_hashes"] = file_hashes
 
+    output.mkdir(parents=True, exist_ok=False)
     for bi, batch in enumerate(batches):
         tag = f"batch_{bi:02d}"
         corrected = sum(1 for g in batch
@@ -376,22 +509,24 @@ def main():
             for f, fo in g["fields"].items():
                 field_counts[f"{f}:{fo['status']}"] += 1
         # corrected records CSV
-        cpath = EV / f"p307_corrected_records_{tag}_{STAMP}.csv"
+        cpath = output / f"p307_corrected_records_{tag}_{STAMP}.csv"
         with open(cpath, "w", newline="") as f:
             w = csv.writer(f)
             w.writerow(["gap_id", "trade_date", "symbol", "field",
                         "status", "corrected_value", "supporting_groups",
-                        "dissenting", "conflict_class", "p301_disposition"])
+                        "dissenting", "conflict_class", "p301_disposition",
+                        "source_manifest_sha256"])
             for g in batch:
                 for fld, fo in g["fields"].items():
                     d = fo["detail"] if isinstance(fo["detail"], dict) else {}
                     w.writerow([g["gap_id"], g["trade_date"], g["symbol"], fld,
-                                fo["status"], fo["value"] or "",
+                                fo["status"], fo["value"] if fo["value"] is not None else "",
                                 "|".join(d.get("supporting_groups", [])),
                                 json.dumps(d.get("dissenting", {})),
-                                g["conflict_class"], g["p301_disposition"]])
+                                g["conflict_class"], g["p301_disposition"],
+                                source_manifest_sha256])
         # admission requests JSON
-        apath = EV / f"p307_admission_requests_{tag}_{STAMP}.json"
+        apath = output / f"p307_admission_requests_{tag}_{STAMP}.json"
         requests = []
         for g in batch:
             corr = {f: fo["value"] for f, fo in g["fields"].items()
@@ -407,6 +542,8 @@ def main():
                                       if fo["status"] != "CORRECTED"],
                 "evidence": {f: g["fields"][f]["detail"]
                              for f in corr},
+                "source_manifest_sha256": source_manifest_sha256,
+                "source_file_count": len(SOURCE_FILE_HASHES),
                 "requires": "independent_reviewer_approval_and_release_gate",
                 "admitted_records": 0,
             })
@@ -424,7 +561,7 @@ def main():
         print(f"batch {bi:02d}: {len(batch)} records, "
               f"{corrected} with corrections, {len(requests)} requests")
 
-    (EV / f"p307_verified_value_recovery_{STAMP}.json").write_text(
+    (output / f"p307_verified_value_recovery_{STAMP}.json").write_text(
         json.dumps(summary, indent=1))
     total_corr = sum(b["records_with_corrections"] for b in summary["batches"])
     total_req = sum(b["correction_requests"] for b in summary["batches"])
