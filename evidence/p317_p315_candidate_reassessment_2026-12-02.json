@@ -1,0 +1,26 @@
+{
+ "artifact": "p317_p315_candidate_reassessment",
+ "generated": "2026-12-02",
+ "p315_recovery_candidates": 35527,
+ "candidate_keys": 35527,
+ "overlap_with_any_partition": 35527,
+ "overlap_partition_breakdown": {
+  "verified": 0,
+  "partial": 118,
+  "quarantine": 35409
+ },
+ "genuinely_new_keys": 0,
+ "value_comparison_vs_partition_rows": {
+  "agree_partial": 118,
+  "agree_quarantine": 35408,
+  "conflict_quarantine": 1
+ },
+ "conflict_samples": [
+  {
+   "key": "2026-01-14:SYPNL",
+   "partition": "quarantine"
+  }
+ ],
+ "note": "P315 candidates were computed against the verified partition only; overlap with quarantine/partial rows means the pair already has a candidate record pending admission \u2014 NOT a new acquisition gap. Value conflicts are flagged for reviewer adjudication, never auto-merged.",
+ "admitted_records": 0
+}
