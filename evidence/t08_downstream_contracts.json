@@ -1,0 +1,55 @@
+{
+ "task": "T08_downstream_contracts",
+ "generated": "2026-12-01",
+ "decision_files": {
+  "all_rows": "evidence/t01_field_decisions_p311.csv (561,618) + t01_field_decisions_t05.csv (15,424)",
+  "fields": [
+   "OPEN",
+   "HIGH",
+   "LOW",
+   "CLOSE",
+   "VOLUME",
+   "TURNOVER",
+   "TXN_COUNT"
+  ],
+  "verdicts": [
+   "ELIGIBLE_RESEARCH",
+   "CONDITIONAL_CA_BASIS_UNRESOLVED",
+   "BLOCKED_*"
+  ]
+ },
+ "agent1_corrections": {
+  "executable": "consume t01_field_decisions_*.csv; only ELIGIBLE_RESEARCH fields may be corrected; open/close universally BLOCKED_UNRESOLVED_CHRONOLOGY",
+  "counts": {
+   "open_close_blocked": 1194072,
+   "hl_conditional_ca": 2183436,
+   "vtt_eligible_partial": "see field_decision_counts"
+  }
+ },
+ "agent2_scanner": {
+  "restrictions": "intraday features UNAVAILABLE except hf TIMESTAMP_PROVIDER_CLAIMED intervals (176 dates, pending review); BOS/CHoCH daily-only; liquidity sweeps/FVG intraday UNAVAILABLE; volume features may use ELIGIBLE_RESEARCH volume/turnover rows only",
+  "executable": "t07_eligibility_gate.py + t01_full_eligibility_gate.py enforce fail-closed"
+ },
+ "agent5_dependencies": {
+  "needed": [
+   "contract-level tapes with unique ids for G2 BLOCKED_NO_CONTRACT_EVIDENCE rows (353 chukul 2026-07-24 + non-p213 sources)",
+   "duplicate-contract resolution for 4,443 FAIL_TXN_GT_UNIQUE rows",
+   "ex-date evidence for G6 CA basis"
+  ],
+  "txn_count_gt_unique": 4443
+ },
+ "agent8_partitions": {
+  "hash_bound": "checkpoint input_hashes (2,644 p311 + 44 t05) + p168 commit 6ea551a2 + classification sha 3d2f692b",
+  "field_decisions": "t01_field_decisions_*.csv"
+ },
+ "admitted_records": 0,
+ "t06_timestamp_verified": {
+  "dates": 168,
+  "range": "2025-11-27..2026-08-26",
+  "evidence": "hf floorsheet `time`+`contract_no`; per-symbol (time,contract_no) sort reproduces srijan daily open>=95% and close>=95% on every verified date",
+  "outputs": "evidence/t06_intraday/<date>.csv.gz SESSION+5/15/30/60m buckets, evidence=VERIFIED_TIMESTAMP",
+  "promotion_rule": "hf rows on these dates are candidates for open/close reclassification; NOT yet merged into p311 outputs or p306 classification \u2014 pending independent review",
+  "agent2": "intraday structure/BOS/CHoCH/liquidity sweeps/FVG may use t06_intraday VERIFIED_TIMESTAMP partitions for the 168 dates only",
+  "partial_dates": "8 TIMESTAMP_PARTIAL remain PROVIDER_CLAIMED only"
+ }
+}

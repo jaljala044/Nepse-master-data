@@ -1,0 +1,11 @@
+{
+ "task": "T11_backtest_integration",
+ "generated": "2026-12-02",
+ "timestamp_ordered_evidence": "t06_intraday SESSION+interval rows sorted by (time,contract_no); contractId ordering corroborated",
+ "fill_simulation": "use VERIFIED_TIMESTAMP partitions for intra-session sequencing; daily bars for cross-day",
+ "slippage_stops": "stop/target sequencing within session requires interval candles (5/15/30/60m) \u2014 available for 168 hf dates",
+ "liquidity_constraints": "txn_count+volume per interval bound feasible size; no order-book depth",
+ "lookahead": "only VERIFIED_TIMESTAMP partitions are future-safe within session; published daily bars remain settlement-price basis",
+ "unsupported_claims": "none \u2014 no performance claims made",
+ "admitted_records": 0
+}

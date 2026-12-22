@@ -1,0 +1,13 @@
+{
+ "task": "T06_timestamped_acquisition",
+ "generated": "2026-12-01",
+ "local_discovery": "hf_floorsheet carries `time`+`contract_no` for 176 dates 2025-11-27..2026-08-26 (see t06_intraday_manifest)",
+ "external_attempts": [
+  "nepalstock API auth-required",
+  "chukul API schema has no time field",
+  "ShareSansar daily bars only",
+  "srijan daily bars only"
+ ],
+ "new_timestamped_bytes": 0,
+ "admitted_records": 0
+}

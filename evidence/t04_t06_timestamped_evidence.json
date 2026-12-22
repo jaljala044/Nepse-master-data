@@ -1,0 +1,20 @@
+{
+ "task": "T04_T06_timestamped_acquisition",
+ "generated": "2026-12-01",
+ "sources_investigated": {
+  "aabishkar2": "74 per-symbol daily OHLCV CSVs (published_date,open,high,low,close,qty,amount) \u2014 NO timestamps",
+  "ibliss": "585 per-symbol daily OHLCV CSVs \u2014 same schema, NO timestamps",
+  "ten_year_ohlcv": "yearly daily OHLCV with price_basis/adjustment_factor \u2014 NO timestamps",
+  "sharehub_ltp_cache": "monthly LTP JSON with session date lists \u2014 NO transaction timestamps",
+  "chukul_bydate": "tx keys = {id,transaction,symbol,buyer,seller,quantity,rate,amount} \u2014 NO execution timestamp; id/transaction = acquisition order (F02)",
+  "srijan_nepse_data": "daily bars + session list \u2014 NO timestamps"
+ },
+ "new_downloaded_bytes": "0 new timestamped bytes; refetched 1 corrupt chukul file (6,689,176 bytes, T05 repair)",
+ "t06_intraday": "UNAVAILABLE \u2014 zero execution timestamps or exchange sequence numbers with chronology semantics in any local or newly acquired source",
+ "acquisition_attempts": [
+  "staging schema audit of all Agent-5 outputs",
+  "chukul bydate record schema inspection",
+  "sharehub/ten_year/aabishkar2/ibliss format inspection"
+ ],
+ "admitted_records": 0
+}

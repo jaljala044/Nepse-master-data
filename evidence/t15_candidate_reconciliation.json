@@ -1,0 +1,17 @@
+{
+ "task": "T15_candidate_reconciliation",
+ "methodology": "t13-strict-timestamp-2.0.0",
+ "original_candidates": 70886,
+ "ledger_rows_total": 60647,
+ "ledger_symbol_rows": 60616,
+ "ledger_pair_rows": 31,
+ "dispositions": {
+  "VERIFIED_OC": 58779,
+  "RESTRICTED_OC_MISMATCH": 1813,
+  "RESTRICTED_NO_REFERENCE": 24,
+  "RESTRICTED_PAIR_INTEGRITY": 10270
+ },
+ "bridge": "70,886 candidates = 60,616 symbol-level dispositions + 10,270 pair-summary dispositions (31 RESTRICTED_PAIR_INTEGRITY hf dates lacking contract_no). Ledger row total 60,647 = 60,616 symbol rows + 31 __PAIR__ summary rows; the '31-row discrepancy' was pair-summary rows counted as ledger rows, not missing candidates.",
+ "every_candidate_exactly_one_disposition": true,
+ "admitted_records": 0
+}

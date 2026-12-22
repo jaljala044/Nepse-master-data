@@ -1,0 +1,36 @@
+{
+ "task": "FINAL_ACCEPTANCE",
+ "generated": "2026-12-02",
+ "resolution_matrix": {
+  "R28_chronology_semantics": "RESOLVED \u2014 strict per-symbol timestamp+contract-id validation; session-level agreement never promotes",
+  "R29_timestamp_validation": "RESOLVED \u2014 strict HH:MM:SS[.ffffff], h<24/m<60/s<60, microseconds preserved, NPT",
+  "R30_contract_ids": "RESOLVED \u2014 missing/non-digit contract_id rejects record from verified chronology (31 hf pairs demoted)",
+  "R31_quantities": "RESOLVED \u2014 positive integers only; fractional/zero/negative rejected",
+  "R32_amounts": "RESOLVED \u2014 finite positive Decimal; amount==rate*qty within 0.01",
+  "R33_duplicates": "RESOLVED \u2014 identical dups counted once; conflicting dups quarantine symbol",
+  "R34_hash_binding": "RESOLVED \u2014 t13 checkpoint pins source+reference+output sha per pair; resume verifies",
+  "R38_tx_integrity": "RESOLVED \u2014 2,313,342 invalid records detected (31 no-contract_id hf dates); per-symbol coverage enforced",
+  "R39_reprocess": "RESOLVED \u2014 207 pairs reprocessed; 60,647 ledger rows",
+  "R40_consumers": "PARTIAL \u2014 self fixtures INTEGRATION_PASS on verified partitions; Agent2/3/8/9 external consumers BLOCKED_EXTERNAL (PRs absent)",
+  "R41_reproducibility": "RESOLVED \u2014 part-file checkpoint, methodology version pin, lazy hash backfill",
+  "R42_candidates": "RESOLVED \u2014 70,886 candidates: 58,779 VERIFIED_OC / 1,813 OC_MISMATCH / 24 NO_REFERENCE / 10,270 pair-restricted (no contract_id)"
+ },
+ "ledger": "evidence/t13_security_eligibility_ledger.csv.gz (60,647 rows)",
+ "candidate_reconciliation": {
+  "total": 70886,
+  "verified_oc": 58779,
+  "oc_mismatch": 1813,
+  "no_reference": 24,
+  "pair_restricted_no_contract_id": 10270
+ },
+ "demoted_pairs": "31 hf dates (2025-11-26..2026-01-29 range) lack contract_no -> RESTRICTED_PAIR_INTEGRITY",
+ "june26": "359/359 symbols: 154 agree P318 time_order_oc, 205 agree P318 tape order, 0 contradictions; ledger VERIFIED_OC 340 / RESTRICTED 19",
+ "dup_contracts": "4,443 FAIL_TXN_GT_UNIQUE unresolved (Agent5); 353 resolved earlier via chukul transaction ids",
+ "identity": "26,455 uncovered (P171) + non-equity exclusions",
+ "consumers": "PARTIAL \u2014 fixtures pass; external consumer PRs absent",
+ "status": "READY_FOR_INDEPENDENT_REVIEW",
+ "admitted_records": 0,
+ "production_activation": false,
+ "training_eligibility": false,
+ "backtest_eligibility": false
+}
