@@ -1,0 +1,25 @@
+{
+ "task": "P257",
+ "generated": "2026-12-01",
+ "input_rows": 9983,
+ "canonical_fields": [
+  "security_id",
+  "symbol",
+  "trade_date",
+  "open",
+  "high",
+  "low",
+  "close",
+  "volume",
+  "ca_adjustment_status",
+  "source_lineage",
+  "evidence_ref",
+  "research_eligibility",
+  "temporal_validity"
+ ],
+ "validation_counts": {
+  "missing_fields": 9983
+ },
+ "note": "missing OHLCV/identity never invented; UNKNOWN ca status explicit",
+ "admitted_records": 0
+}

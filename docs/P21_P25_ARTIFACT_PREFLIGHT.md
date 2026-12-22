@@ -1,0 +1,7 @@
+# P21–P25 actual evidence checkpoint
+
+CI 46140693267 passed at ad8acb4a. Calendar read-back of both pinned CSVs confirms 3671 unique baseline dates (3630 project accepted, 40 closed, 1 exceptional closure), 228 unique positive witnesses all in baseline and no nonpositive witnesses or closure overlap. Equivalent checks were executed through the connector; Python adapter was not run on actual bytes (container network unavailable).
+
+Downloaded artifacts 15230269033 and 14985599288; SHA-256 matched c93ead6a5c6e605d7dbc0011e937e699a7bbae58ab692990076f09f207ef3685 and 4b8b7c27c642fee768eb3b031928e785a5ef296dc346b4d5c3b8212ba09def67. Local Python inspected 1339 exception records, 1339 unique IDs and keys; 1332 unresolved, 5 user-authoritative, 2 field-scoped. Repeat artifact contains 196784 unique source pair identities across 483 symbols, 148885 distinct symbol/date endpoints. Four keys intersect: AHPC 2011-06-19/20 and API 2016-09-03/04. Separate 1368 inventory not retrieved; no claim of cross-ledger completion.
+
+Equity preflight: pinned 281-symbol snapshot matched 281 files in each pinned archive audit. SMC 246129 rows, 1329 invalid rows; Starter 233457 rows, zero invalid rows; 1337 equity exception records, 150674 equity repeat pairs, 114792 equity endpoint keys. These are archive audit counts, not a full admission dry run. No historically effective lifecycle HOLD file or separate 1368 inventory was joined. No admissions, no raw changes. Reusable artifact_preflight.py authored; exact committed implementation not yet executed or CI-certified.

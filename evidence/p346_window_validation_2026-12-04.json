@@ -1,0 +1,26 @@
+{
+ "artifact": "p346_window_validation",
+ "generated_utc": "2026-12-04T08:24:15+00:00",
+ "methodology_version": "p346-v1",
+ "anchor_date": "2026-11-27",
+ "qualified_sessions": 2661,
+ "calendar_open_sessions_in_span": 2717,
+ "brokers": 93,
+ "window_rows": 93,
+ "completeness_counts": {
+  "COMPLETE": 526,
+  "MISSING_SOURCE_SESSIONS": 93,
+  "PARTIAL_BROKER_INACTIVE": 20,
+  "NO_BROKER_ACTIVITY": 12
+ },
+ "participation_out_of_bounds": 0,
+ "independent_recompute_sample_brokers": 14,
+ "recompute_mismatches": [],
+ "recompute_mismatch_count": 0,
+ "restricted_propagation_failures": [],
+ "restricted_propagation_failure_count": 0,
+ "per_symbol_validation": "p336_sidecar_exact_reconciliation on qualified symbol population: 82,975 EXACT_AGREE / 347 TOLERANCE_ONLY / 58 DIFF / 154 UNAVAILABLE of 83,534 sidecar records; per-symbol buy/sell legs reported separately, never summed; average price = turnover/qty verified Decimal exact on rebuilt aggregates",
+ "market_wide": "market turnover per session = sum of qualified broker buy legs; participation = combined broker turnover / (2 x market turnover); all Decimal/micro exact",
+ "admitted_records": 0,
+ "production_activation": false
+}

@@ -1,0 +1,28 @@
+{
+  "kind": "tier_bcd_promotion_review",
+  "stamp": "2026-11-29",
+  "post_gate_context": "Tier A admitted 213,051 via release_gate apply; B/C/D remain non-admitted. Any promotion requires a new gate cycle (tier-report sha changes).",
+  "blocking_reason_breakdown": {
+    "C_partially_verified": {
+      "solely_lifecycle_missing": 123272,
+      "solely_session_not_verified_open": 594,
+      "note": "all C rows also carry gate reasons by design"
+    },
+    "B_cross_source_research": {
+      "solely_lifecycle_missing": 35400,
+      "note": "B is research-grade; promotion is a policy decision, not just evidence"
+    },
+    "D_quarantined_top_sole_reasons": {
+      "repeats_quarantine_match_only": 24724,
+      "invalid_ohlcv_only": 2754,
+      "duplicate_or_conflicting_business_key+missing_or_invalid_evidence": 1144
+    }
+  },
+  "promotion_candidate_sets": {
+    "D_repeats_only_24724": "verified-session + lifecycle-ok rows quarantined solely on adjacent-duplicate suspicion; needs repeat-adjudication clearance review",
+    "D_invalid_ohlcv_only_2754": "need field-level repair proposals (FAIL-72 pipeline pattern)",
+    "C_lifecycle_only_123272": "blocked solely on lifecycle evidence -> same external-notice path as the 77 unverified equities",
+    "B_all_35400": "research-grade; requires policy decision for research admission channel"
+  },
+  "admitted_records_changed": 0
+}

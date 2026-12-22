@@ -1,0 +1,56 @@
+{
+ "counts": {
+  "DECLARED_UNATTESTED": 4
+ },
+ "decisions": [
+  {
+   "admitted_records": 0,
+   "capture_id": null,
+   "claimed_attestation_status": null,
+   "fragment": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/evidence/captures/cdsc_2026-12-01/rta_merger_2078-03-21.fetch.json",
+   "reasons": [
+    "no attestation file present"
+   ],
+   "state": "DECLARED_UNATTESTED"
+  },
+  {
+   "admitted_records": 0,
+   "capture_id": "nepse_classification_2026-12-01_p01",
+   "claimed_attestation_status": null,
+   "fragment": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/evidence/captures/official_nepse_2026-12-01/classification-page-01.fetch.json",
+   "reasons": [
+    "no attestation file present"
+   ],
+   "state": "DECLARED_UNATTESTED"
+  },
+  {
+   "admitted_records": 0,
+   "capture_id": "nepse_classification_2026-12-01_p02",
+   "claimed_attestation_status": null,
+   "fragment": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/evidence/captures/official_nepse_2026-12-01/classification-page-02.fetch.json",
+   "reasons": [
+    "no attestation file present"
+   ],
+   "state": "DECLARED_UNATTESTED"
+  },
+  {
+   "admitted_records": 0,
+   "capture_id": "nepse_classification_2026-12-01_p03",
+   "claimed_attestation_status": null,
+   "fragment": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data/evidence/captures/official_nepse_2026-12-01/classification-page-03.fetch.json",
+   "reasons": [
+    "no attestation file present"
+   ],
+   "state": "DECLARED_UNATTESTED"
+  }
+ ],
+ "fragments_scanned": 4,
+ "generated_at": "2026-12-01",
+ "notes": [
+  "Legacy pre-P154 fragments carry no attestation -> DECLARED_UNATTESTED; retained for review, never upgraded retrospectively.",
+  "No trusted keyring was supplied for this scan; unattested states do not require keys.",
+  "admitted_records=0 throughout; ELIGIBLE_FOR_REVIEW is not admission."
+ ],
+ "report": "p156_historical_compatibility",
+ "rule_version": "p156.v1"
+}

@@ -1,0 +1,20 @@
+{
+ "kind": "floorsheet_mismatch_classifier_reconciliation",
+ "stamp": "2026-11-29",
+ "inputs": [
+  "evidence/floorsheet_mismatch_basis_2026-11-29.csv",
+  "evidence/kaggle_residual_mismatch_classification_2026-11-29.csv"
+ ],
+ "cross_tab": {
+  "OTHER_vs_GENUINE": 2386,
+  "OTHER_vs_BASIS": 2529,
+  "BASIS_vs_OTHER": 9594,
+  "BASIS_vs_BASIS": 23906,
+  "GENUINE_vs_OTHER": 1423,
+  "OTHER_vs_OTHER": 9,
+  "GENUINE_vs_BASIS": 1702
+ },
+ "conclusion": "Canonical classifier = kaggle_residual_mismatch_classification (field-level, uses zeuton adjusted OHLC). floorsheet_mismatch_basis adds the global constant-ratio statistic (33,500 rows) corroborating adjusted price basis. All 2,386 GENUINE_CONFLICT keys were SESSION_UNCONFIRMED/NONPOSITIVE under the ratio classifier - volume absence does not excuse field disagreement. Zero of the ratio-classifier GENUINE_ANOMALY rows survive as genuine conflicts under field-level check.",
+ "genuine_conflict_keys": 2386,
+ "admitted_records": 0
+}

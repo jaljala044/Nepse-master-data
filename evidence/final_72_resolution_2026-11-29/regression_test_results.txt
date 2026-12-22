@@ -1,0 +1,10 @@
+proposed_consensus_engine regression tests
+============================================================
+PASS  vwap_ltp_not_close  {'fields': {'unadjusted': {'open': {'value': '95', 'groups': ['chukul', 'merolagani'], 'sources': ['chukul', 'merolagani'], 'status': 'PASS_OHLC'}, 'high': {'value': '1E+2', 'groups': ['chukul', 'merolagani'], 'sources': ['chukul', 'merolagani'], 'status': 'PASS_OHLC'}, 'low': {'value': '9E+1', 'groups': ['chukul', 'merolagani'], 'sources': ['chukul', 'merolagani'], 'status': 'PASS_OHLC'}, 'close': {'value': '1E+2', 'groups': ['chukul', 'merolagani'], 'sources': ['chukul', 'merolagani'], 'status': 'PASS_OHLC'}, 'volume': {'value': '1E+1', 'groups': ['chukul', 'merolagani'], 'sources': ['chukul', 'merolagani'], 'status': 'PASS'}}}, 'status': 'PASS_OHLCV_UNADJUSTED', 'reasons': [], 'price_basis': 'unadjusted', 'admitted_records': 0}
+PASS  invalid_geometry_blocks_ohlc  {}
+PASS  basis_not_mixed  {}
+PASS  floorsheet_proxy_not_ohlc  {}
+PASS  field_level_partial  PASS_HLC_UNADJUSTED
+PASS  shared_lineage_once  {}
+============================================================
+overall=PASS tests=6

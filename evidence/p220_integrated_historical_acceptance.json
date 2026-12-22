@@ -1,0 +1,18 @@
+{
+ "task": "P220",
+ "generated": "2026-12-01",
+ "artifacts_present": 15,
+ "missing_tasks": [
+  "p220"
+ ],
+ "readiness": {
+  "A_FLOORSHEET_TRANSACTION_READY": "PARTIAL \u2014 CSV+JSON validated, independent corroboration unavailable",
+  "B_OHLCV_RESEARCH_READY": "PARTIAL \u2014 verified partition clean; 159 missing sessions + 46k divergences HOLD",
+  "C_CORPORATE_ACTION_RESEARCH_READY": "BLOCKED \u2014 CA schema repair in progress (P216)",
+  "D_SECURITY_MASTER_RESEARCH_READY": "PARTIAL \u2014 281 rows, lifecycle gaps",
+  "E_BROKER_ANALYSIS_READY": "BLOCKED \u2014 no broker identity master",
+  "F_BACKTEST_RESEARCH_READY": "BLOCKED \u2014 requires A-E + PIT audit",
+  "G_PRODUCTION_ADMISSION_READY": "BLOCKED \u2014 release gate unsigned"
+ },
+ "admitted_records": 0
+}

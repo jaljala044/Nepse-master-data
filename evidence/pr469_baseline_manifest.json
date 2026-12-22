@@ -1,0 +1,119 @@
+{
+ "schema_version": 1,
+ "baseline_id": "pr469-p4114-evidence-integration-2026-11-29",
+ "integrated_at_utc": "2026-11-29T11:30:00Z",
+ "upstream": {
+  "repository": "jaljala044/nepse-elite-ai-scanner-pro",
+  "pull_request": 469,
+  "head_ref": "p4114/2024-post-boundary-lifecycle-cohort",
+  "head_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1",
+  "base_commit": "2024592d33ad01f44fb9b3e75b7f75534d2942bf",
+  "merge_state_at_capture": "open_development_branch_not_merged"
+ },
+ "preservation_policy": "Exact upstream derived registers and raw-evidence indexes are preserved byte-for-byte under evidence/pr469_baseline. Per-symbol Chukul response bodies, NEPSE classification pages, price-volume responses, and holiday payloads remain upstream at the pinned commit; this repository stores their SHA256 indexes and capture/audit reports, not duplicate raw archives.",
+ "artifacts": {
+  "lifecycle": {
+   "local_path": "evidence/pr469_baseline/nepse_equity_lifecycle_coverage_input_2026-11-26.csv",
+   "sha256": "efdadb5ec61b1a1760c86e5e8dd38ff6a1200778e31fb9fbb5b70a129384c77e",
+   "commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1",
+   "repository": "jaljala044/nepse-elite-ai-scanner-pro",
+   "source_path": "data/reference/nepse_equity_lifecycle_coverage_input_2026-11-26.csv"
+  },
+  "sessions": {
+   "local_path": "evidence/pr469_baseline/nepse_session_calendar.csv",
+   "sha256": "5b3bf96054437074de3b54dc940e7ae0d9656dad31f7f26732640830d112e689",
+   "commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1",
+   "repository": "jaljala044/nepse-elite-ai-scanner-pro",
+   "source_path": "data/reference/nepse_session_calendar.csv"
+  },
+  "events": {
+   "local_path": "evidence/pr469_baseline/nepse_security_lifecycle_events_2026-11-26.csv",
+   "sha256": "5539ff6d130148d07cee928fac00a70fff1d8b84d99e3174732bb3133ffdc54f",
+   "commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1",
+   "repository": "jaljala044/nepse-elite-ai-scanner-pro",
+   "source_path": "data/reference/nepse_security_lifecycle_events_2026-11-26.csv"
+  },
+  "classification_parsed": {
+   "local_path": "evidence/pr469_baseline/nepse_security_classification_parsed-classification.json",
+   "sha256": "1b265854c84791236402637fa705f64db3cf569caec367be86f18b4939576164",
+   "commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1",
+   "repository": "jaljala044/nepse-elite-ai-scanner-pro",
+   "source_path": "data/evidence/raw/nepse/security-classification/2026-11-28/parsed-classification.json"
+  },
+  "classification_sha256sums": {
+   "local_path": "evidence/pr469_baseline/nepse_security_classification_SHA256SUMS",
+   "sha256": "aa7f90a4e609acc812fde8c2c7ceb3565a7ffca546ca38395186cde4a6c829a6",
+   "commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1",
+   "repository": "jaljala044/nepse-elite-ai-scanner-pro",
+   "source_path": "data/evidence/raw/nepse/security-classification/2026-11-28/SHA256SUMS"
+  },
+  "classification_capture_report": {
+   "local_path": "evidence/pr469_baseline/nepse_security_classification_capture-report.json",
+   "sha256": "53c2807d4db4d137960e12e1da4d0595e33172806c845fd1a79a50712c450545",
+   "commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1",
+   "repository": "jaljala044/nepse-elite-ai-scanner-pro",
+   "source_path": "data/evidence/raw/nepse/security-classification/2026-11-28/capture-report.json"
+  },
+  "chukul_sha256sums": {
+   "local_path": "evidence/pr469_baseline/chukul_historydata_2026-11-29_SHA256SUMS",
+   "sha256": "1e70f4e78caafd5aba50db535efb6f01d104a3d7392e6be9819ad2cc60feee13",
+   "commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1",
+   "repository": "jaljala044/nepse-elite-ai-scanner-pro",
+   "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/SHA256SUMS"
+  },
+  "chukul_capture_report": {
+   "local_path": "evidence/pr469_baseline/chukul_historydata_2026-11-29_capture-report.json",
+   "sha256": "41749bcea6a3f25300815e8be99e196ae9e596d714d45e4c609aa1392cdd1dfb",
+   "commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1",
+   "repository": "jaljala044/nepse-elite-ai-scanner-pro",
+   "source_path": "data/evidence/raw/chukul/historydata/2026-11-29/capture-report.json"
+  },
+  "price_volume_sha256sums": {
+   "local_path": "evidence/pr469_baseline/nepse_price_volume_history_SHA256SUMS",
+   "sha256": "8fe0b81edf23e5e6dad64fdf730a31d698e3afed7b7199d214e8431c68c51e82",
+   "commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1",
+   "repository": "jaljala044/nepse-elite-ai-scanner-pro",
+   "source_path": "data/evidence/raw/nepse/price-volume-history/2026-11-29/SHA256SUMS"
+  },
+  "price_volume_capture_report": {
+   "local_path": "evidence/pr469_baseline/nepse_price_volume_history_capture-report.json",
+   "sha256": "dec3748ebfb52f3a3d3478f35a9da3caeb48ba54c933df88e2015201f0e89238",
+   "commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1",
+   "repository": "jaljala044/nepse-elite-ai-scanner-pro",
+   "source_path": "data/evidence/raw/nepse/price-volume-history/2026-11-29/capture-report.json"
+  },
+  "holiday_api_audit": {
+   "local_path": "evidence/pr469_baseline/nepse_holiday_api_multiyear_audit_2015_2026.json",
+   "sha256": "a8d70861d265424e128b818b15342d610c88c0ec3329c38117facbb33cd7c099",
+   "commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1",
+   "repository": "jaljala044/nepse-elite-ai-scanner-pro",
+   "source_path": "data/evidence/acquired/nepse-holiday-api-multiyear-audit-2015-2026.json"
+  }
+ },
+ "expected": {
+  "lifecycle_rows": 281,
+  "lifecycle_verified": 219,
+  "lifecycle_unverified": 62,
+  "lifecycle_status_counts": {
+   "unverified": 62,
+   "verified_primary_notice": 119,
+   "verified_secondary_first_trade_archive_match": 59,
+   "verified_secondary_notice": 41
+  },
+  "classification_rows": 281,
+  "calendar_rows": 6969,
+  "calendar_status_counts": {
+   "verified_open": 6475,
+   "project_accepted_open": 1,
+   "verified_closed": 490,
+   "verified_exceptional_open": 2,
+   "verified_exceptional_closed": 1
+  },
+  "event_rows": 127,
+  "first_executed_trade_events": 69,
+  "chukul_symbol_payloads": 281,
+  "price_volume_day_reports": 366,
+  "holiday_api_years": 12,
+  "admitted_records": 0
+ }
+}

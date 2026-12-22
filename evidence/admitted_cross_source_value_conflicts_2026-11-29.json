@@ -1,0 +1,20 @@
+{
+  "kind": "admitted_cross_source_value_conflicts",
+  "stamp": "2026-11-29",
+  "admission": "release_admission_2026-11-29.json",
+  "admitted": 213051,
+  "conflict_keys": 366,
+  "by_month": {
+    "2026-04": 362,
+    "2026-07": 2,
+    "2026-08": 2
+  },
+  "fields_differing": {
+    "open": 362,
+    "close": 4
+  },
+  "note": "Admitted Tier-A keys whose candidate sources carry different OHLCV. All ShareSansar-vs-nepse_official; concentrated in 2026-04 open-field divergence window. Values remain source-attributed; downstream consumers must apply a resolution policy (NEPSE_OFFICIAL is primary tier).",
+  "csv": "evidence/admitted_cross_source_value_conflicts_2026-11-29.csv",
+  "csv_sha256": "0b61aab48bb6ec8c185f818682ab1322c87ef9775b02a364ddd6cc7c38714c73",
+  "admitted_records_changed": 0
+}
