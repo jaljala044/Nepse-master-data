@@ -1,0 +1,105 @@
+{
+ "kind": "lifecycle_contract_tape_promotions",
+ "stamp": "2026-11-29",
+ "upstream_commit": "39780efc22e7df86daae85a8b0059b2b4b8afca1",
+ "upstream_branch": "p4114/2024-post-boundary-lifecycle-cohort",
+ "provenance_note": "NEPSE floorsheet contract records appear in Kaggle-mirror lineages (nepse_historical_zip, rajeevpaudel); mirrors are not authenticated primary channels. Contract IDs were validated as session-unique exchange numbers and OHLCV arithmetic checked against two independent OHLCV archives (Chukul unadjusted history, srijankarki07 daily). Result is classified verified_secondary_first_trade_archive_match, NOT primary certification.",
+ "promotions": [
+  {
+   "symbol": "HEI",
+   "security_id": "179",
+   "valid_from": "2022-08-10",
+   "lineages_at_earliest": [
+    "nepse_historical_zip",
+    "rajeevpaudel"
+   ],
+   "contract_ids_identical": true,
+   "n_contracts": 292,
+   "price_band": [
+    459.5,
+    509.6
+   ],
+   "volume": 39935,
+   "chukul_first_bar": "2022-08-10 O509.6 H509.6 L459.5 C459.5 V39935",
+   "srijan_daily": "2022-08-10,HEI,509.6,509.6,459.5,459.5,39935,18551021.4",
+   "calendar_status": "VERIFIED_OPEN",
+   "file_pins": {
+    "nepse_historical_zip": "78241f5bc034602f",
+    "rajeevpaudel": "09c7cf4e0e7bb709"
+   }
+  },
+  {
+   "symbol": "SWMF",
+   "security_id": "706",
+   "valid_from": "2022-05-12",
+   "lineages_at_earliest": [
+    "nepse_historical_zip",
+    "rajeevpaudel"
+   ],
+   "contract_ids_identical": true,
+   "n_contracts": 48,
+   "price_band": [
+    1236.1,
+    1346.0
+   ],
+   "volume": 1339,
+   "chukul_first_bar": "2022-05-12 O1346 H1346 L1236.1 C1236.1 V1339",
+   "srijan_daily": "2022-05-12,SWMF,1346,1346,1236.1,1236.1,1339,1682504.1",
+   "calendar_status": "VERIFIED_OPEN",
+   "file_pins": {
+    "nepse_historical_zip": "dae19018f5c73e1f",
+    "rajeevpaudel": "87a9591ff7ca8828"
+   }
+  }
+ ],
+ "review_candidates_not_promoted": [
+  {
+   "symbol": "HLBSL",
+   "security_id": "693",
+   "earliest_contract_date": "2023-01-01",
+   "reason": "single-lineage (chukul_api) floorsheet earliest conflicts with Chukul OHLCV bars from 2017-05-31 and kaggle mirrors from 2023-07-23; probable ticker-reuse or coverage artifact (NIMB precedent); stays unverified"
+  },
+  {
+   "symbol": "NIMB",
+   "security_id": "132",
+   "earliest_contract_date": "2023-01-01",
+   "reason": "single-lineage chukul_api tape date 2023-01-01 precedes valid_from 2023-02-23; NIMB already corrected for ticker-reuse; needs identity adjudication"
+  },
+  {
+   "symbol": "RLEL",
+   "security_id": "9324",
+   "earliest_contract_date": "2026-03-26",
+   "reason": "multi-lineage tape 3 days before valid_from 2026-03-29; candidate first-session correction, needs review"
+  },
+  {
+   "symbol": "SAIL",
+   "security_id": "9301",
+   "earliest_contract_date": "2025-11-24",
+   "reason": "multi-lineage tape 1 day after valid_from 2025-11-23; possible non-trade listing date, needs review"
+  },
+  {
+   "symbol": "SPL",
+   "security_id": "9147",
+   "earliest_contract_date": "2023-03-07",
+   "reason": "multi-lineage tape 2 days after valid_from 2023-03-05; needs review"
+  },
+  {
+   "symbol": "UNLB",
+   "security_id": "9140",
+   "earliest_contract_date": "2023-02-28",
+   "reason": "multi-lineage tape 8 days after valid_from 2023-02-20; needs review"
+  }
+ ],
+ "lifecycle_state": {
+  "verified": 219,
+  "unverified": 62,
+  "tier_a_records": 226974,
+  "gate_request_sha256": "aa87450a1f19baa4165c90847ccae2f949e20d1ec959d65ae9c1a7143019513c"
+ },
+ "inputs": {
+  "sweep_csv": "evidence/lifecycle_floorsheet_first_trade_sweep_v2_2026-11-29.csv",
+  "sweep_csv_sha256": "71033febc7c7c9ff187d3e61f58d4c6865f406eb475e3c937340433a27eadf4a",
+  "baseline_manifest_sha256": "647b74edcbdc9c9d43c544598d3a71741380b8df2e3b7ee62bf3767f114764bd"
+ },
+ "admitted_records": 0
+}

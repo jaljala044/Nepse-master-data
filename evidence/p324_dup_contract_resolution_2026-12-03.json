@@ -1,0 +1,16 @@
+{
+ "artifact": "p324_dup_contract_resolution",
+ "generated_utc": "2026-12-03T08:22:31+00:00",
+ "methodology_version": "p324-v1",
+ "agent7_head": "a1526f4bf26e8e76d8025c381345ecff6878457a",
+ "fail_rows_in": 4443,
+ "resolved_rows": 4443,
+ "resolution_counts": {
+  "RESOLVED_IDENTICAL_DUPLICATES": 163,
+  "RESOLVED_CONFLICT_QUARANTINE": 4280
+ },
+ "unresolved": 0,
+ "note": "conflicting groups are quarantined wholesale; identical groups keep-first; contract-level evidence supersedes the OHLCV-level txn_count>unique heuristic",
+ "admitted_records": 0,
+ "production_activation": false
+}

@@ -1,0 +1,61 @@
+{
+  "kind": "source_manifest",
+  "version": 1,
+  "generated_at": "2026-11-29",
+  "policy": "raw source files are never modified; normalized/verified outputs are derived views; every record keeps provenance_ref back to source file + sha256 where pinned",
+  "roots": {
+    "repo": "/Users/mac/Desktop/Nepse Elite V3.01/Nepse-master-data",
+    "scanner_pro": "/Users/mac/Desktop/Nepse Elite V3.01/nepse-elite-ai-scanner-pro",
+    "smc_data": "/Users/mac/Desktop/Nepse Elite V3.01/nepse-smc-data",
+    "history_starter": "/Users/mac/Desktop/Nepse Elite V3.01/nepse-history-starter",
+    "desktop_archives": "/Users/mac/Desktop/Nepse-master-data",
+    "desktop_scraper_copies": [
+      "/Users/mac/Desktop/sharesansra download",
+      "/Users/mac/Desktop/nepse historicaldata ",
+      "/Users/mac/Desktop/NEPSE_Scanner"
+    ]
+  },
+  "key_files": {
+    "zeuton_nepse_prices_csv": {
+      "path": "data/staging/zeuton/nepse_prices.csv",
+      "sha256": "077f3dca8bba13694f29cfe04ac390808a14b33dbe4ec93d2458045720a59460",
+      "rows": 531245,
+      "window": ["1995-07-20", "2026-11-13"]
+    },
+    "kaggle_floorsheet_zip": {
+      "path": "/Users/mac/Desktop/Nepse-master-data/NEPSE Historical Floorsheet.zip",
+      "entries": 2678,
+      "window": ["2014-05-05", "2026-04-29"],
+      "uncompressed_bytes_approx": 5736728970,
+      "status": "on_disk_unstaged"
+    },
+    "exception_ledger": {
+      "path": "evidence/ohlcv_exception_recovery_ledger_2026-11-28.csv",
+      "sha256": "d65d53b57e711edef70f0e1d3592e853ba647b4b08afaeb95b4ef2856d766c58",
+      "rows": 1329
+    },
+    "session_calendar": {
+      "path": "../nepse-elite-ai-scanner-pro/data/reference/nepse_session_calendar.csv",
+      "rows": 6964,
+      "window": ["1997-07-20", "2026-11-27"]
+    },
+    "security_identity_lifecycle_master": {
+      "path": "evidence/security_identity_lifecycle_master_2026-11-29.csv",
+      "rows": 281
+    },
+    "official_price_volume_capture": {
+      "path": "../nepse-elite-ai-scanner-pro/data/evidence/raw/nepse/price-volume-history/2026-11-29",
+      "days": 366,
+      "window": ["2025-11-27", "2026-11-27"],
+      "pinning": "per-day response SHA-256 in capture-report.json"
+    }
+  },
+  "known_duplicate_sets": {
+    "samir_scraper_copies": "~9 byte-identical copies across Desktop roots (SHA-256 verified 2026-11-29); canonical candidate: /Users/mac/Desktop/nepse historicaldata /Nepse-All-Scraper-81110fd022efa86bbc56f7c59966a46412bb2fd1",
+    "smc_vs_history_starter_ohlcv": "500/525 files byte-identical; 25 exception-cohort files differ",
+    "chukul_staging_vs_scanner_raw": "281 identical symbol JSONs (intentional mirror)",
+    "floorsheet_zip_duplicate": "NEPSE_Floorsheets_2026-02-22_to_2026-03-19 (1).zip == sibling zip"
+  },
+  "admitted_records": 0,
+  "canonical_promotion_allowed": false
+}

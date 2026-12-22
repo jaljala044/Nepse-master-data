@@ -1,0 +1,22 @@
+{
+ "task": "P235",
+ "generated": "2026-12-01",
+ "readiness": {
+  "A_FLOORSHEET_TRANSACTION_READY": "PARTIAL \u2014 CSV+JSON validated; P225 reconstruction in progress; independent corroboration unavailable",
+  "B_OHLCV_RESEARCH_READY": "PARTIAL \u2014 verified partition clean; 159 missing sessions HOLD; 46k divergences under reconciliation",
+  "C_CORPORATE_ACTION_RESEARCH_READY": "BLOCKED \u2014 CA evidence sparse; attribution mostly NO_MATCHING_EVENT",
+  "D_SECURITY_IDENTITY_READY": "PARTIAL \u2014 281 rows; lifecycle conflicts HOLD",
+  "E_BROKER_IDENTITY_READY": "BLOCKED \u2014 no effective-dated master",
+  "F_BACKTEST_RESEARCH_READY": "BLOCKED \u2014 requires A-E + PIT audit",
+  "G_PRODUCTION_ADMISSION_READY": "BLOCKED \u2014 release gate unsigned"
+ },
+ "release_gate": "BLOCKED \u2014 admitted_records=0",
+ "remaining_dependencies": [
+  "P225 full reconstruction completion",
+  "P226 reconciliation vs verified OHLCV",
+  "corporate-action ex-date evidence",
+  "broker identity directory",
+  "release-gate signature"
+ ],
+ "admitted_records": 0
+}

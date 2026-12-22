@@ -1,0 +1,64 @@
+{
+ "artifact": "p330_scanner_api_execution",
+ "generated_utc": "2026-12-03T00:00:00+00:00",
+ "scanner_repo": "nepse-elite-ai-scanner-pro @ bda0c10d",
+ "server": "uvicorn app.main:app 127.0.0.1:8791 (local, NEPSE_BROKER_RESEARCH_TOKEN local test token)",
+ "executions": [
+  {
+   "endpoint": "POST /v1/research/broker-context",
+   "auth": "none",
+   "result": "401 Unauthorized"
+  },
+  {
+   "endpoint": "POST /v1/research/broker-context",
+   "auth": "bearer",
+   "result": 200,
+   "body": {
+    "status": "insufficient_evidence",
+    "reason": "calendar_project_accepted_not_exchange_verified",
+    "calendar_tier": "project_accepted_not_exchange_certified",
+    "production_eligible": false,
+    "signals_enabled": false
+   }
+  },
+  {
+   "endpoint": "POST /v1/research/broker-leaderboards",
+   "auth": "bearer",
+   "result": 200,
+   "body": {
+    "status": "insufficient_evidence",
+    "by_security": [],
+    "by_broker": [],
+    "included_profiles": 0,
+    "production_eligible": false
+   }
+  },
+  {
+   "endpoint": "POST /v1/research/broker-concentration",
+   "auth": "bearer",
+   "result": 200,
+   "genuine_evidence": {
+    "request_date": "2025-11-26",
+    "broker_count": 92,
+    "matched_turnover": "6692971095.05",
+    "status": 200,
+    "response": {
+     "status": "descriptive_only",
+     "broker_count": 92,
+     "matched_turnover": "6692971095.05",
+     "gross_side_amount": "13385942190.10",
+     "hhi": "0.02465972078524935993307323843",
+     "top3_share": "0.1762014519414549970356516608",
+     "top5_share": "0.2335083656017678620678267859",
+     "production_eligible": false,
+     "source_authentication_performed": false,
+     "signals_enabled": false
+    }
+   }
+  }
+ ],
+ "notes": "broker-context/leaderboards honestly fail closed: server calendar is project_accepted (not exchange-certified). Concentration endpoint consumed 92 real broker aggregates for 2025-11-26 (hf-corrected T22 population) reconciled to matched turnover; descriptive_only, production_eligible=false.",
+ "pwa": "deferred to Agents 2/9 (app stack owner)",
+ "admitted_records": 0,
+ "production_activation": false
+}

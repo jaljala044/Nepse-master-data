@@ -1,0 +1,80 @@
+{
+  "artifact": "github-actions:jaljala044/nepse-elite-ai-scanner-pro#15230269033",
+  "zip_sha256": "c93ead6a5c6e605d7dbc0011e937e699a7bbae58ab692990076f09f207ef3685",
+  "artifact_rows": 1339,
+  "local_ledger_rows": 1329,
+  "local_missing_keys": 10,
+  "missing": [
+    {
+      "symbol": "API",
+      "trade_date": "2026-11-19",
+      "exception_type": "cross_source_ohlcv_conflict",
+      "disposition": "resolved_with_nepse_field_evidence",
+      "exception_id": "cross_source_ohlcv_conflict:API:2026-11-19"
+    },
+    {
+      "symbol": "BGWT",
+      "trade_date": "2025-07-28",
+      "exception_type": "cross_source_ohlcv_conflict",
+      "disposition": "resolved_with_user_authoritative_evidence",
+      "exception_id": "cross_source_ohlcv_conflict:BGWT:2025-07-28"
+    },
+    {
+      "symbol": "HRL",
+      "trade_date": "2026-11-19",
+      "exception_type": "cross_source_ohlcv_conflict",
+      "disposition": "quarantined_unresolved",
+      "exception_id": "cross_source_ohlcv_conflict:HRL:2026-11-19"
+    },
+    {
+      "symbol": "MEHL",
+      "trade_date": "2025-07-28",
+      "exception_type": "cross_source_ohlcv_conflict",
+      "disposition": "resolved_with_user_authoritative_evidence",
+      "exception_id": "cross_source_ohlcv_conflict:MEHL:2025-07-28"
+    },
+    {
+      "symbol": "RAWA",
+      "trade_date": "2025-07-28",
+      "exception_type": "cross_source_ohlcv_conflict",
+      "disposition": "resolved_with_user_authoritative_evidence",
+      "exception_id": "cross_source_ohlcv_conflict:RAWA:2025-07-28"
+    },
+    {
+      "symbol": "RHGCL",
+      "trade_date": "2025-07-28",
+      "exception_type": "cross_source_ohlcv_conflict",
+      "disposition": "resolved_with_user_authoritative_evidence",
+      "exception_id": "cross_source_ohlcv_conflict:RHGCL:2025-07-28"
+    },
+    {
+      "symbol": "RHGCL",
+      "trade_date": "2026-11-19",
+      "exception_type": "cross_source_ohlcv_conflict",
+      "disposition": "resolved_with_nepse_field_evidence",
+      "exception_id": "cross_source_ohlcv_conflict:RHGCL:2026-11-19"
+    },
+    {
+      "symbol": "ULHC",
+      "trade_date": "2025-07-28",
+      "exception_type": "cross_source_ohlcv_conflict",
+      "disposition": "resolved_with_user_authoritative_evidence",
+      "exception_id": "cross_source_ohlcv_conflict:ULHC:2025-07-28"
+    },
+    {
+      "symbol": "KDBY",
+      "trade_date": "2026-04-29",
+      "exception_type": "invalid_ohlc",
+      "disposition": "quarantined_unresolved",
+      "exception_id": "invalid_ohlc:jaljala044/nepse-smc-data:KDBY:854"
+    },
+    {
+      "symbol": "KEF",
+      "trade_date": "2026-04-28",
+      "exception_type": "invalid_ohlc",
+      "disposition": "quarantined_unresolved",
+      "exception_id": "invalid_ohlc:jaljala044/nepse-smc-data:KEF:1160"
+    }
+  ],
+  "note": "Local recovery ledger omits all 8 cross_source_ohlcv_conflict records and 2 invalid_ohlc rows (KDBY 2026-04-29, KEF 2026-04-28). 7/8 conflicts carry resolved dispositions; HRL 2026-11-19 was later DECIDED (low=480.00, HOLD_FIELD_EVIDENCE_ONLY). Admission feed still derives from the local ledger; ingesting the full artifact would add 10 quarantine keys."
+}

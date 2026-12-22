@@ -1,0 +1,16 @@
+{
+  "kind": "hf_floorsheet_ohlcv_reconciliation",
+  "floorsheet_dir": "data/staging/hf_floorsheet",
+  "chukul_source": "evidence/admission_source_chukul_2026-11-29.csv",
+  "stats": {
+    "joined_both_high_low": 9670,
+    "high_match_True": 9584,
+    "low_match_True": 8069,
+    "volume_match_True": 9670,
+    "low_match_False": 1601,
+    "floorsheet_only": 185122,
+    "high_match_False": 86
+  },
+  "joined_rows": 9670,
+  "note": "floorsheet open/close are first/last contract-rate proxies; comparison uses high/low extremes and volume only"
+}

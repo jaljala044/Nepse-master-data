@@ -1,0 +1,32 @@
+{
+  "kind": "floorsheet_exception_join",
+  "stamp": "2026-11-29",
+  "ledger": "evidence/ohlcv_exception_recovery_ledger_2026-11-28.csv",
+  "ledger_keys_2024plus": 11,
+  "floorsheet_days": {
+    "2026-04-24": [
+      "hf",
+      "samir"
+    ],
+    "2026-04-27": [
+      "hf",
+      "samir"
+    ],
+    "2026-04-28": [
+      "hf",
+      "samir"
+    ],
+    "2026-04-29": [
+      "hf",
+      "samir"
+    ]
+  },
+  "verdicts": {
+    "TWO_FIELD_MATCH": 12,
+    "THREE_FIELD_MATCH": 10
+  },
+  "csv": "floorsheet_exception_join_2026-11-29.csv",
+  "csv_sha256": "d21f7fe316d8dd6cb016da8b701904a7368c780806504995339cbca33253c4bf",
+  "admitted_records": 0,
+  "note": "Review-only. Floorsheet-derived bars are trade-print proxies; no field is certified and no record is admitted."
+}

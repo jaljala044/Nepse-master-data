@@ -1,0 +1,15 @@
+{
+  "kind": "hidden_first_trade_corrections",
+  "stamp": "2026-11-30",
+  "suspects_checked": 5,
+  "corrected": {
+    "GLH": "2021-03-16",
+    "GMLI": "2025-02-09",
+    "KSBBL": "2017-09-12",
+    "MLBSL": "2021-03-16",
+    "TSHL": "2023-08-13"
+  },
+  "all_confirmed_by_floorsheet_and_chukul": true,
+  "admitted_records": 0,
+  "note": "corrected_earliest_trade_candidate is the earliest hidden-defect date with confirmed transactions in a non-kaggle floorsheet archive; kaggle-observed dates remain upper bounds only where the symbol was omitted from the defective file."
+}
