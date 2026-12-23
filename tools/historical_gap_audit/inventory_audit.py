@@ -10,8 +10,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hga_lib import (AUDIT_WT, INPUTS, INVENTORY_SQLITE, MD_REPO, NEPSE,
-                     OUT, RAW_DATA, git, read_csv, sha256_file, write_csv,
-                     write_json)
+                     OUT, RAW_DATA, STORAGE_AUDIT, git, read_csv, sha256_file,
+                     write_csv, write_json)
 
 DATA_EXT = {
     ".csv", ".json", ".jsonl", ".sqlite", ".sqlite3", ".db", ".duckdb",
@@ -164,8 +164,8 @@ def main():
         "local_repo_branch_counts": {r["local_dir"]: r.get("n_branches") for r in repos},
         "inventory_db": {
             "path": INVENTORY_SQLITE,
-            "report": os.path.join("/Volumes/Untitled 2/NEPSE/storage-audit", "inventory_report.json"),
-            "scan_roots": ["/Volumes/Untitled 2/NEPSE/", "/Volumes/Untitled 2/NEPSE RAW DATA/"],
+            "report": os.path.join(STORAGE_AUDIT, "inventory_report.json"),
+            "scan_roots": [NEPSE + os.sep, RAW_DATA + os.sep],
             "note": "pre-existing Agent storage audit; sha256 for 335,216/335,239 files; 23 unreadable",
         },
         "inventory_rows_emitted": n_inv,

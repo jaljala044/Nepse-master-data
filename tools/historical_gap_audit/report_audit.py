@@ -12,11 +12,12 @@ import sys
 from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hga_lib import (AUDIT_START, LATEST_QUALIFIED_SESSION, OUT, TODAY,
+from hga_lib import (AUDIT_START, EVIDENCE, GEN, INPUTS, INPUT_PINS,
+                     LATEST_QUALIFIED_SESSION, OUT, TODAY,
                      gap_row, load_calendar, read_csv, write_csv, write_json,
                      year_of)
 
-EVID = os.path.dirname(OUT)
+EVID = EVIDENCE
 
 
 def rows_of(name):
@@ -55,7 +56,8 @@ def main():
     # canonical OHLCV distinct dates per year (from certification ledger trade_dates;
     # canonical OHLCV extracts are 1:1 with ledger records)
     ledger_dates_year = defaultdict(set)
-    with open("/Volumes/Untitled 2/NEPSE/Temp/devin_audit_inputs/canonical_record_certification_2026-12-05a.csv", newline="") as f:
+    ledger_path = INPUT_PINS["canonical_ledger"]["local"]
+    with open(ledger_path, newline="") as f:
         for r in csv.DictReader(f):
             ledger_dates_year[year_of(r["trade_date"])].add(r["trade_date"])
     canon_dates_year = Counter({y: len(s) for y, s in ledger_dates_year.items()})
@@ -96,7 +98,7 @@ def main():
 
     # CA/authentication: all 211,311 ledger rows UNVERIFIED -> per year from ledger
     ca_unverified_year = Counter()
-    with open("/Volumes/Untitled 2/NEPSE/Temp/devin_audit_inputs/canonical_record_certification_2026-12-05a.csv", newline="") as f:
+    with open(ledger_path, newline="") as f:
         for r in csv.DictReader(f):
             if r["ca_clearance"] != "VERIFIED":
                 ca_unverified_year[year_of(r["trade_date"])] += 1
@@ -150,14 +152,14 @@ def main():
     # broker/index/sector/breadth presence
     # broker/index/sector/breadth presence sets
     broker_dates = set()
-    bpath = "/Volumes/Untitled 2/NEPSE/release-assets/generations/rel-2026-12-05a/datasets/broker_daily_p346/broker_daily_p346.csv"
+    bpath = os.path.join(GEN, "datasets", "broker_daily_p346", "broker_daily_p346.csv")
     if os.path.exists(bpath):
         with open(bpath, newline="") as f:
             for r in csv.DictReader(f):
                 broker_dates.add(r["trade_date"])
     for name, key in [("market_indices", "date"), ("sector_history", "date"),
                       ("sector_indices", "date")]:
-        p = f"/Volumes/Untitled 2/NEPSE/release-assets/generations/rel-2026-12-05a/datasets/{name}/{name}.csv"
+        p = os.path.join(GEN, "datasets", name, f"{name}.csv")
         ds = set()
         if os.path.exists(p):
             with open(p, newline="") as f:
@@ -165,7 +167,7 @@ def main():
                     ds.add(r.get(key) or r.get("trade_date") or r.get("date"))
         globals()[f"{name}_dates"] = ds
     breadth_dates = set()
-    bp = "/Volumes/Untitled 2/NEPSE/Temp/devin_audit_inputs/agent6_breadth_intelligence_v3_2026-12-01.csv"
+    bp = os.path.join(INPUTS, "agent6_breadth_intelligence_v3_2026-12-01.csv")
     if os.path.exists(bp):
         with open(bp, newline="") as f:
             for r in csv.DictReader(f):
