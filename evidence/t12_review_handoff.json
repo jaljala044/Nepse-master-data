@@ -1,0 +1,15 @@
+{
+ "task": "T12_review_handoff",
+ "generated": "2026-12-02",
+ "individually_validated": "207 date-source VERIFIED_TIMESTAMP pairs (168 hf + 33 yonepse_tail + 6 mazinod13)",
+ "june26": "359/359 quarantine symbols reconciled vs timestamp reconstruction: 267 FULL_MATCH, 92 PARTIAL (mostly high/low diffs), evidence t03_2026_06_26_reconciliation.csv",
+ "hashes": "t08_hardened_manifest.json",
+ "field_eligibility": "t01_field_decisions_*.csv.gz",
+ "remaining_restrictions": "open/close promotion candidates NOT yet merged into canonical pipeline; 4,443 dup-contract rows unresolved; 26,455 uncovered identities; CA basis unresolved",
+ "review_requests": [
+  "approve VERIFIED_TIMESTAMP classification promotion",
+  "review 2026-06-26 quarantine release",
+  "review t05_oc_promotion_candidates (70,886 rows)"
+ ],
+ "admitted_records": 0
+}

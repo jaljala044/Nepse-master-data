@@ -6,8 +6,12 @@ Review-only; hf_indices provenance.
 """
 import csv
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from history_boundary import record_in_window, EXCLUDED_LABEL
 
 SRC = Path("verified/sector/sector_history.csv")
 W_OUT = Path("verified/sector/sector_rotation_weekly.csv")
@@ -40,6 +44,8 @@ def build(kind):
         for r in csv.DictReader(f):
             sec = r["sector"]
             d = r["date"][:10]
+            if record_in_window(d):
+                continue
             c = _f(r.get("close"))
             if c is None:
                 continue

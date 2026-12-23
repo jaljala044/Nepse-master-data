@@ -1,0 +1,90 @@
+{
+ "kind": "t01_t02_certified_synthetic_release_e2e",
+ "producer": {
+  "repo": "jaljala044/Nepse-master-data",
+  "branch": "agent8/certified-bundle-integration",
+  "tool": "tools/canonical_release.py rehearsal --emit",
+  "commit": "WIP"
+ },
+ "consumer": {
+  "repo": "jaljala044/nepse-elite-ai-scanner-pro",
+  "commit": "0a4f0f298b35aa5699f30cb9d0dca0db217e6809",
+  "script": "scripts/staging_release_refresh.py",
+  "worktree": "/tmp/a9check"
+ },
+ "synthetic_root": "/tmp/synrel",
+ "persistent": false,
+ "bundle": {
+  "bundle_id": "staging_bundle_rel-2026-01-05a_2026-01-05c",
+  "generation_id": "rel-2026-01-05a",
+  "cert_stamp": "2026-01-05c",
+  "dataset_sha256": "f93637371e412565afe9e27288c4b52fdb7e4802dad877b2f603bfebde834e2c",
+  "payload_aggregate": "a2c8610607759d16a28ca98f2efae3b9d0dba27dd1da3fd09f453425d1794419",
+  "files": 8,
+  "rows": 6,
+  "admitted_records": 0,
+  "eligible_records": 0
+ },
+ "steps": [
+  {
+   "step": "synthetic_evidence",
+   "result": "calendar+security_master+src_payload+tiers+candidates+dep_registry+gate_request+p166.v1 attested approval (synthetic keyring /tmp/synrel/work/keyring_syn.json)"
+  },
+  {
+   "step": "authenticated_admission",
+   "result": "release_admission admitted=4 synthetic keys only; real admitted_records=0"
+  },
+  {
+   "step": "build_verify_contract_scope_archive_activate_rollback",
+   "result": "all ok; tamper_detected; build_blocked_no_approval"
+  },
+  {
+   "step": "certify",
+   "result": "cmd_certify stamp 2026-01-05c over NEPSE_CERT_SOURCE_DIRS=src_payloads; certification ledger+summary+turnover sidecar emitted"
+  },
+  {
+   "step": "bundle_export",
+   "result": "cmd_bundle -> staging_bundle_rel-2026-01-05a_2026-01-05c.json + bundle_payload + pristine generation snapshot (pre-tamper)"
+  },
+  {
+   "step": "consumer_dry_run",
+   "result": "DRY-RUN OK files=8 rows=6 blocked=[broker_aggregates,corporate_actions,floorsheet,market_indices,sector_history,sector_indices]"
+  },
+  {
+   "step": "typed_import",
+   "result": "IMPORTED+ACTIVATED 5 tables previous=None; --expected-digest + --expected-aggregate enforced"
+  },
+  {
+   "step": "db_readback",
+   "result": "VERIFY-OK 5 tables; ohlcv_2015=2 rows Decimal-typed close=100.5; cert ledger=2 rows; held=0"
+  },
+  {
+   "step": "idempotent_reimport",
+   "result": "IDEMPOTENT identical generation already recorded"
+  },
+  {
+   "step": "revocation",
+   "result": "release_gate_revocations.json bound to approval_sha256 48b2002a... -> verify_release errors include approval_revoked:revocation_record"
+  },
+  {
+   "step": "rollback",
+   "result": "consumer --rollback with previous=None -> REJECT no previous generation (fail-closed); producer activate/rollback chain ok in rehearsal"
+  },
+  {
+   "step": "unauthorized_rejections",
+   "result": "nonzero admitted_records rejected by consumer; doctored payload rejected (covered by consumer suite + prior acceptance)"
+  }
+ ],
+ "notes": [
+  "Consumer hard-rejects admitted_records!=0 by design (research-only staging); synthetic admission proven producer-side, consumer sees admitted_records=0.",
+  "API readback/browser rendering exercised via consumer unit suite at 0a4f0f29 (41/41) + typed DuckDB readback here; live PWA render not executed in this run.",
+  "certification dimensions for synthetic records derived by real cmd_certify pipeline from staged bytes \u2014 no manual verified marks.",
+  "admitted_records=0 preserved for all real data."
+ ],
+ "admitted_records": 0,
+ "financial": {
+  "development_usd": 0,
+  "operating_usd": 0,
+  "paid_services": "NONE"
+ }
+}

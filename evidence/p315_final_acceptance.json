@@ -1,0 +1,41 @@
+{
+ "task": "P315",
+ "generated": "2026-12-01",
+ "fresh_outputs": {
+  "p311_summary_sha": "f05195c2cf6d5c25",
+  "dates": 2644,
+  "stats": {
+   "class_FILE_ORDER_ONLY": 306315,
+   "oc_ineligible": 433318,
+   "class_MIXED_ORDER": 127003,
+   "class_VERIFIED_CHRONOLOGY": 127947,
+   "oc_eligible": 127947,
+   "class_UNSUPPORTED": 2787,
+   "unsupported": 2787
+  }
+ },
+ "open_close_eligible_rows": 127947,
+ "open_close_ineligible_rows": 433318,
+ "note": "replaces obsolete 129600 figure; VERIFIED_CHRONOLOGY only",
+ "local_tests": {
+  "test_p313_adversarial": "13/13 PASS",
+  "test_p296_chronology": "6/6 PASS",
+  "test_p308_adversarial": "10/10 PASS",
+  "test_p304_adversarial": "10/10 PASS"
+ },
+ "hosted_ci": "UNVERIFIED",
+ "independent_audit": "self-audit; external reviews absent",
+ "unresolved_blockers": [
+  "433318 open/close rows chronology-unresolved",
+  "31 in-scope empty source files",
+  "CA ex-dates absent",
+  "broker code mapping absent",
+  "release-gate signature absent",
+  "2016-09-04 calendar conflict open"
+ ],
+ "decision": "PARTIAL_RESEARCH_ONLY",
+ "admitted_records": 0,
+ "production_activation": false,
+ "training_eligibility": false,
+ "backtest_eligibility": false
+}

@@ -12,6 +12,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -41,6 +42,11 @@ class Fixture(unittest.TestCase):
         import shutil
         self.tmp = Path(tempfile.mkdtemp())
         self.addCleanup(lambda: shutil.rmtree(self.tmp, ignore_errors=True))
+        self._old_kr = os.environ.pop("NEPSE_OPERATOR_KEYRING", None)
+        self.addCleanup(lambda: os.environ.__setitem__(
+            "NEPSE_OPERATOR_KEYRING", self._old_kr)
+            if self._old_kr else os.environ.pop(
+                "NEPSE_OPERATOR_KEYRING", None))
         self.root = self.tmp / "repo"
         (self.root / "evidence" / "record_approvals").mkdir(parents=True)
         self.records = [
@@ -62,13 +68,6 @@ class Fixture(unittest.TestCase):
             (self.root / "evidence" / "release_gate_request_t.json")
             .read_text())
         self.request = req
-        (self.root / "evidence" / "release_gate_approval.json").write_text(
-            json.dumps({
-                "kind": "release_gate_approval",
-                "request_sha256": req["tier_report_sha256"],
-                "decision": "APPROVED", "reviewer": "batch-reviewer",
-                "decided_at": "2026-12-01T00:00:00+00:00",
-                "rationale": "batch scope approved"}))
         # captures dir (empty by default)
         self.caproot = self.tmp / "caps"
         (self.caproot / "b" / "fragments").mkdir(parents=True)
@@ -78,6 +77,33 @@ class Fixture(unittest.TestCase):
         self.kid = p154.key_id(KEY)
         self.keyring.write_text(json.dumps({"keys": [
             {"key_id": self.kid, "key_hex": KEY.hex()}]}))
+        self._write_gate_approval(req)
+
+    def _gate_payload(self, req, **over):
+        payload = {
+            "decision": "APPROVED",
+            "request_sha256": req["tier_report_sha256"],
+            "methodology_version": "release_gate.v1",
+            "reviewer": "batch-reviewer",
+            "decided_at": "2026-12-01T00:00:00+00:00",
+            "rationale": "batch scope approved",
+        }
+        payload.update(over)
+        return payload
+
+    def _write_gate_approval(self, req, sign=True, **over):
+        payload = self._gate_payload(req, **over)
+        if sign:
+            doc = {"kind": "release_gate_approval",
+                   "attestation": {
+                       "attestation_version": "p166.v1",
+                       "signer_key_id": self.kid,
+                       "payload": payload,
+                       "signature": p154.sign(payload, KEY)}}
+        else:
+            doc = {"kind": "release_gate_approval", **payload}
+        (self.root / "evidence" / "release_gate_approval.json") \
+            .write_text(json.dumps(doc))
 
     def _record_ctx(self, idx=0):
         rec = {"key": self.records[idx]["key"],
@@ -88,10 +114,9 @@ class Fixture(unittest.TestCase):
                                          self.request["tier_report_sha256"])
         return rec, rsha, esha
 
-    def _approve_record(self, idx=0, **over):
+    def _approve_record(self, idx=0, sign=True, **over):
         rec, rsha, esha = self._record_ctx(idx)
-        doc = {
-            "kind": "release_record_approval",
+        payload = {
             "record_sha256": rsha,
             "evidence_sha256": esha,
             "request_sha256": self.request["tier_report_sha256"],
@@ -101,7 +126,16 @@ class Fixture(unittest.TestCase):
             "decided_at": "2026-12-01T01:00:00+00:00",
             "rationale": "record evidence reviewed",
         }
-        doc.update(over)
+        payload.update(over)
+        if sign:
+            doc = {"kind": "release_record_approval",
+                   "attestation": {
+                       "attestation_version": "p166.v1",
+                       "signer_key_id": self.kid,
+                       "payload": payload,
+                       "signature": p154.sign(payload, KEY)}}
+        else:
+            doc = {"kind": "release_record_approval", **payload}
         (self.root / "evidence" / "record_approvals" /
          f"{rsha}.json").write_text(json.dumps(doc))
         return rsha, esha
@@ -169,13 +203,7 @@ class BindingAndStaleness(Fixture):
         req2 = json.loads(
             (self.root / "evidence" / "release_gate_request_t2.json")
             .read_text())
-        (self.root / "evidence" / "release_gate_approval.json").write_text(
-            json.dumps({
-                "kind": "release_gate_approval",
-                "request_sha256": req2["tier_report_sha256"],
-                "decision": "APPROVED", "reviewer": "batch-reviewer",
-                "decided_at": "2026-12-01T00:00:00+00:00",
-                "rationale": "ok"}))
+        self._write_gate_approval(req2)
         # record approval still references OLD request/evidence -> stale
         r = rg.apply_records(self.root, "t2",
                              trusted_keys=str(self.keyring),
@@ -226,27 +254,28 @@ class BindingAndStaleness(Fixture):
         req3 = json.loads(
             (self.root / "evidence" / "release_gate_request_t3.json")
             .read_text())
-        (self.root / "evidence" / "release_gate_approval.json").write_text(
-            json.dumps({
-                "kind": "release_gate_approval",
-                "request_sha256": req3["tier_report_sha256"],
-                "decision": "APPROVED", "reviewer": "r",
-                "decided_at": "2026-12-01T00:00:00+00:00",
-                "rationale": "ok"}))
+        self._write_gate_approval(req3, reviewer="r",
+                                  rationale="ok")
         # approve the duplicated key once — both copies must still block
         rec_dup = {"key": dup["key"], "tier": dup["tier"],
                    "evidence": dup}
         rsha = rg.record_sha256(dup["key"])
         esha = rg.record_evidence_sha256(
             rec_dup, req3, req3["tier_report_sha256"])
+        payload = {
+            "record_sha256": rsha, "evidence_sha256": esha,
+            "request_sha256": req3["tier_report_sha256"],
+            "rule_version": "p159.v1", "decision": "APPROVED",
+            "reviewer": "r", "decided_at": "2026-12-01T01:00:00+00:00",
+            "rationale": "ok"}
         (self.root / "evidence" / "record_approvals" /
          f"{rsha}.json").write_text(json.dumps({
-             "kind": "release_record_approval", "record_sha256": rsha,
-             "evidence_sha256": esha,
-             "request_sha256": req3["tier_report_sha256"],
-             "rule_version": "p159.v1", "decision": "APPROVED",
-             "reviewer": "r", "decided_at": "2026-12-01T01:00:00+00:00",
-             "rationale": "ok"}))
+             "kind": "release_record_approval",
+             "attestation": {
+                 "attestation_version": "p166.v1",
+                 "signer_key_id": self.kid,
+                 "payload": payload,
+                 "signature": p154.sign(payload, KEY)}}))
         r = rg.apply_records(self.root, "t3",
                              trusted_keys=str(self.keyring),
                              captures_root=self.caproot)
@@ -321,12 +350,12 @@ class CaptureIsolation(Fixture):
     def test_missing_keyring_with_attested_capture(self):
         self._approve_record(0)
         self._add_bad_capture()
-        # no keyring at all -> per-capture KEY_UNAVAILABLE, records unaffected
+        # no keyring at all -> the signed gate approval itself cannot
+        # authenticate; apply-records fails closed before any record
+        # decision (approval boundary precedes capture isolation).
         r = self._apply_records(keys=None)
-        rep = self._report()
-        self.assertEqual(rep["counts"]["released"], 1)
-        self.assertEqual(rep["capture_evidence"]["counts"]
-                         .get("KEY_UNAVAILABLE"), 1)
+        self.assertEqual(r["admitted"], 0)
+        self.assertEqual(r["release_state"], "BLOCKED_APPROVAL")
 
 
 class EntryPoints(Fixture):

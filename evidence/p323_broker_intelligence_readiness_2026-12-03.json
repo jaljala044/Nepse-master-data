@@ -1,0 +1,48 @@
+{
+ "artifact": "p323_broker_intelligence_readiness",
+ "generated_at": "2026-12-03T07:13:43+00:00",
+ "methodology_version": "p323-v1",
+ "base_commit": "7c87709f5f929f64836a6881837728ca8f1ae6a9",
+ "p322_inputs": {
+  "manifest_sha256": "1a81c0968a56fbc715b679340485780d71b7e46745ee6aaeddb5510850510f9e",
+  "rows_seen": 98586660,
+  "research_eligible": 98446179,
+  "verified_eligible": 98445659,
+  "dates_reconciled": 2671,
+  "dates_recon_mismatch": 0,
+  "parse_integrity_failures": 0
+ },
+ "p323_outputs": {
+  "exact_windows_csv": "p323_broker_window_exact_2026-12-03.csv",
+  "exact_symbol_windows": "p323_broker_symbol_window_exact_2026-12-03.csv.gz",
+  "window_correctness": "p323_window_correctness_2026-12-03.json",
+  "residual_ledger": "p323_reconciliation_residual_ledger_2026-12-03.csv",
+  "identifier_integrity": "p323_identifier_integrity_2026-12-03.json",
+  "footprint_csv": "p323_broker_footprint_2026-12-03.csv",
+  "footprint_json": "p323_broker_footprint_2026-12-03.json",
+  "scanner_schema": "p323_scanner_broker_party_schema_2026-12-03.json",
+  "scanner_fixture": "p323_scanner_party_fixture_2026-12-03.csv",
+  "sector_schema": "p323_sector_membership_schema_2026-12-03.json",
+  "identity_register": "p323_broker_identity_register_2026-12-03.json"
+ },
+ "eligibility_matrix": {
+  "research_tier": "98,446,179 rows \u2014 all fatal checks pass incl. rounding-pending",
+  "verified_tier": "98,445,659 rows \u2014 AMOUNT_EXACT only",
+  "isolation": "verified_* columns accumulate only verified_ok rows; denominators computed per tier",
+  "admission": "TECHNICAL_ELIGIBILITY != AUTHORIZED_ADMISSION \u2014 release gate still required"
+ },
+ "handoffs": {
+  "agent_8_release": "canonical release handoff \u2014 all artifacts research-tier, admitted_records=0",
+  "agent_2_scanner": "party-schema fixture + contract doc; all codes 'unmapped' until verified directory exists"
+ },
+ "hard_blockers": [
+  "NEPSE/SEBON effective-dated broker directory",
+  "authoritative rounding + dedup policy",
+  "effective-dated symbol->sector master",
+  "independent human review / release-gate sign-off"
+ ],
+ "admitted_records": 0,
+ "production_activation": false,
+ "backtest_eligibility": false,
+ "training_eligibility": false
+}

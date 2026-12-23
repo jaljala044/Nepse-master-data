@@ -1,0 +1,75 @@
+{
+ "adbl_rows": 2709,
+ "admitted_records": 0,
+ "artifact": "agent8_deduplicated_research_history",
+ "deduplication": {
+  "dates": 2715,
+  "first_date": "2015-01-01",
+  "last_date": "2026-11-27",
+  "overlap_keys_nu_vs_historydata": 8467,
+  "overlap_value_diffs": 0,
+  "rows": 177974,
+  "rule": "prefer nonuniverse_price_histories rows on shared (symbol,trade_date); historydata file contributes only symbols NOT in the 77-symbol nonuniverse set",
+  "symbols": 258
+ },
+ "generated": "2026-12-04",
+ "geometry_counts": {
+  "GEOMETRY_FAIL": 4490,
+  "GEOMETRY_PASS": 173484
+ },
+ "inputs": {
+  "g12_security_master": {
+   "path": "evidence/g12_effective_dated_security_master_2026-12-04.csv",
+   "sha256": "b494ce2795bec026a3922b0d4099c6ccb7b786be8ea7c82d4fe439efaa329daa"
+  },
+  "historydata_recovered_ohlcv": {
+   "path": "evidence/agent6_chukul_historydata_recovered_ohlcv_2026-12-03.csv",
+   "sha256": "c8066bc21652004a7eee4c9ea900c7173ee8a19146ccd050ed8e1eb6258c0bfa"
+  },
+  "historydata_recovery_manifest": {
+   "path": "evidence/agent6_chukul_historydata_recovery_manifest_2026-12-03.json",
+   "sha256": "3ec94fb398e8fe9a1d578997e733ca458be5c20c5b2b1e17c14a5c449d671a94"
+  },
+  "nonuniverse_history_provenance": {
+   "path": "evidence/agent6_nonuniverse_history_provenance_2026-12-03.json",
+   "sha256": "70080b51de3ed6a0e5a3d72d309f94b1691499bbcfb036d67849e4c4f41e3355"
+  },
+  "nonuniverse_price_histories": {
+   "path": "evidence/agent6_nonuniverse_price_histories_2026-12-03.csv",
+   "sha256": "168fd7661e35becf193eedfde895eecfd015a104129634292dcde47f5f5f7fa8"
+  },
+  "trading_calendar": {
+   "path": "calendar/trading_calendar.csv",
+   "sha256": "c30aee027fe454d96761b38e2d30f9bb230f3fca2c38ddd15f93d02cdd7fc8e7"
+  }
+ },
+ "nabil_rows": 1677,
+ "output": {
+  "path": "evidence/agent8_deduplicated_research_history_2026-12-04.csv",
+  "rows": 177974,
+  "sha256": "142c320fd8ae917e67197900a9399e836b36493626b1b23f56bbef7962badcec"
+ },
+ "population_counts": {
+  "historydata_recovered_nonuniverse_symbols": 18532,
+  "nonuniverse_price_histories": 159442
+ },
+ "restrictions": [
+  "research_only; admitted_records=0",
+  "source-invalid candles retained with geometry_status=GEOMETRY_FAIL",
+  "non-session bars flagged via session_status; never certified",
+  "lifecycle/certification gates unchanged"
+ ],
+ "session_status_counts": {
+  "absent_from_calendar": 258,
+  "verified_exceptional_open": 62,
+  "verified_open": 177654
+ },
+ "status": "READY_FOR_INDEPENDENT_REVIEW",
+ "symbol_row_counts": {
+  "ADBL": 2709,
+  "BHPL": 112,
+  "GHL": 112,
+  "HPPL": 112,
+  "NABIL": 1677
+ }
+}

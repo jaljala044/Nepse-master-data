@@ -1,0 +1,81 @@
+{
+ "artifact": "p354_certification_gate_reconciliation",
+ "generated": "2026-12-03",
+ "admitted_records": 0,
+ "cohort": "11,743 producer REVIEW_READY (44 sessions 2026-08-27..2026-11-27)",
+ "input_digests_sha256": {
+  "p349": "01b3ceed1a6e29b2eb8342e318019101c2df8408ddcffa4f2168efe4f42d6ae4",
+  "p350": "4b9b026d362ad4b5180cff48428ac9db89112451dd0384398b7e70baaaee84cc",
+  "p344": "a5461b8720617dde952d039406ab6e3668c64e4a7d348fd1f100c9e12fc472e0",
+  "agent8_certification_csv": "1a9bbd22c0d954908332ab15c44c3e09939851c98a4c9ee92d34e70e47199f85"
+ },
+ "dimension_value_counts": {
+  "price_volume_verification": {
+   "VERIFIED": 11743
+  },
+  "session_tradability": {
+   "PASS": 11743
+  },
+  "lifecycle_history": {
+   "UNVERIFIED": 8081,
+   "VERIFIED": 3662
+  },
+  "suspension_clearance": {
+   "UNVERIFIED": 11743
+  },
+  "suspension_clearance_session": {
+   "PASS": 11743
+  },
+  "ca_clearance": {
+   "NO_DECLARED_EVENT_WINDOW_UNATTESTED": 7193,
+   "COVERAGE_ABSENT_UNATTESTED": 3443,
+   "CONFLICT_DECLARED_EVENT_IN_WINDOW": 1107
+  },
+  "point_in_time": {
+   "NOT_CERTIFIED": 5092,
+   "UNVERIFIED": 6651
+  },
+  "factual_completeness": {
+   "PASS": 7574,
+   "FAIL": 4169
+  },
+  "owner_authorization": {
+   "NOT_GRANTED": 11743
+  },
+  "production_admission": {
+   "BLOCKED": 11743
+  }
+ },
+ "disposition_counts": {
+  "FACTUALLY_ELIGIBLE_OWNER_PENDING": 7574,
+  "RESTRICTED": 4169
+ },
+ "p350_eligible_p349_gate_carryover": {
+  "LIFECYCLE_HISTORY_UNVERIFIED": 1774,
+  "SUSPENSION_STATUS_UNVERIFIED": 7574,
+  "ADVISORY:LIFECYCLE_HISTORY_DEPTH_UNVERIFIED": 1774
+ },
+ "agent8_certification_coverage": {
+  "cohort_keys_with_agent8_row": 6651,
+  "cohort_keys_without_agent8_row": 5092,
+  "note": "non-equity scope (3,062) never enters canonical certification; ~2,030 equity records lack Agent-8 rows (identity/lifecycle depth gaps upstream)"
+ },
+ "separation_of_concerns": {
+  "price_and_volume_verification": "hash-bound official payload",
+  "session_tradability": "executed transactions that session",
+  "historical_lifecycle_verification": "effective-dated evidence",
+  "suspension_clearance": "historical registry \u2014 UNVERIFIED all",
+  "corporate_action_clearance": "DECLARED_UNATTESTED never clears",
+  "point_in_time": "Agent-8 dim where certified",
+  "factual_completeness": "P350 mandatory-dim conjunction",
+  "owner_authorization": "NOT_GRANTED all records",
+  "production_admission": "BLOCKED all records"
+ },
+ "methodology": "session-level executed trades establish tradability for that security-session only; they do not fabricate historical lifecycle or suspension clearance",
+ "rows_written": 11743,
+ "financial": {
+  "budget_usd": 0,
+  "paid_services": "NONE"
+ },
+ "status": "READY_FOR_INDEPENDENT_REVIEW"
+}

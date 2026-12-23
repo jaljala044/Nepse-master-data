@@ -6,7 +6,17 @@ until a human-signed `evidence/release_gate_approval.json` exists.**
 
 ## Verify
 
-- Tests: `python3 -m unittest discover` (~156 tests, ~60s)
+- Tests: `python3 -m unittest discover` (~655 tests, ~13 min)
+- Local runs on this machine need two environment corrections or 22 tests
+  fail for environmental (not code) reasons:
+  - `TMPDIR` must be on a hardlink-capable filesystem. The capture-intake
+    publication primitive is `os.link` (no-clobber by design; do NOT add a
+    rename fallback). The agent TMPDIR under `tools/devin/tmp` is on the
+    exFAT `/Volumes/Untitled 2` volume which lacks hardlinks — use e.g.
+    `TMPDIR=/tmp/npse-test-tmp`.
+  - `HGA_TURNOVER_WORKTREE=/Volumes/Untitled 2/NEPSE/md-a3-turnover-wt` so
+    `test_overlay_sha256_pin` resolves the pinned overlay CSV (CI sets the
+    equivalent via `.hga-producer`).
 - Baseline: `python3 lifecycle_baseline.py --manifest evidence/pr469_baseline_manifest.json --root .`
 - Admission rerun: `python3 tools/run_exception_admission.py --root . --stamp 2026-11-29`
 - Release-gate request: `python3 tools/release_gate.py request --root . --stamp 2026-11-29 --tiers evidence/exception_admission_tiers_2026-11-29.json`

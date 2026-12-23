@@ -1,0 +1,34 @@
+{
+ "task": "T04_field_eligibility",
+ "generated": "2026-12-01",
+ "order_independent_fields": {
+  "high_low_volume_turnover_txn_count": {
+   "eligible": false,
+   "status": "CONDITIONAL",
+   "conditions": [
+    "agent5 transaction integrity verified",
+    "no duplicate-contract inflation",
+    "rounding semantics documented",
+    "session completeness confirmed",
+    "agent3 identity eligibility",
+    "agent4 price-basis restrictions"
+   ]
+  },
+  "note": "order-independence alone does NOT establish eligibility; all six gates must pass"
+ },
+ "chronology_fields": {
+  "open_close": {
+   "eligible": false,
+   "reason": "no verified execution chronology in any local source"
+  }
+ },
+ "scanner_features_t08": {
+  "intraday_structure": "UNAVAILABLE \u2014 no execution timestamps",
+  "bos_choch": "daily-only, unconfirmed",
+  "liquidity_sweeps": "UNAVAILABLE intraday",
+  "fvg": "daily-proxy only",
+  "volume_analysis": "daily eligible conditional",
+  "t2_execution": "daily settlement assumption only"
+ },
+ "admitted_records": 0
+}

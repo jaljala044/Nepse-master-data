@@ -10,12 +10,13 @@ import sys
 from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hga_lib import (AUDIT_START, LATEST_QUALIFIED_SESSION, OUT, TODAY,
+from hga_lib import (AUDIT_START, AUDIT_WT, EVIDENCE,
+                     LATEST_QUALIFIED_SESSION, OUT, TODAY,
                      load_calendar, read_csv, write_csv, write_json,
                      year_of, gap_row)
 
-EVID = os.path.join(os.path.dirname(OUT), "")  # evidence dir
-WORKTREE = os.path.dirname(os.path.dirname(OUT))
+EVID = EVIDENCE
+WORKTREE = AUDIT_WT
 
 
 def weekday(d):

@@ -1,0 +1,23 @@
+{
+ "artifact": "p323_scanner_broker_party_contract",
+ "generated_at": "2026-12-03T07:13:43+00:00",
+ "methodology_version": "p323-v1",
+ "target_consumer": "nepse-elite-ai-scanner-pro backend/app/footprint_features.py::broker_footprint_features (V3.1 PR #542)",
+ "grain": "one row per trade_date x symbol x broker_code x side (aggregate party observation; coarser than per-contract but schema-compatible)",
+ "required_fields": {
+  "trade_date": "ISO date, point-in-time",
+  "symbol": "uppercase symbol",
+  "side": "buy | sell",
+  "amount": "decimal string, turnover",
+  "quantity": "decimal string, integral shares",
+  "identity_status": "verified | unmapped | ambiguous | rejected \u2014 ALL P322/P323 codes are 'unmapped' until a verified broker directory exists",
+  "broker_entity_id": "null unless identity_status=='verified'",
+  "source_broker_code": "raw numeric broker code string"
+ },
+ "null_semantics": "missing data => omit row; never emit zero-amount rows for absent activity",
+ "unavailable_data_behavior": "dates without floorsheet coverage produce NO rows; scanner coverage denominators reflect observed rows only",
+ "identity_rule": "unverified broker codes MUST map to identity_status='unmapped' with broker_entity_id=null \u2014 never 'verified'",
+ "units": "amount=rupees turnover, quantity=shares",
+ "fixture_rows": 402,
+ "admitted_records": 0
+}

@@ -1,0 +1,1475 @@
+{
+ "summary": {
+  "task": "T24_independent_candle_ref",
+  "pairs": 207,
+  "mismatched": 0,
+  "bad": [],
+  "adversarial": {
+   "A_dup_conflicting": "FAIL",
+   "B_dup_identical": "DETECTED",
+   "C_hash_mismatch": "COVERED_BY_FILE_HASH_MISMATCH",
+   "D_missing_partition": "COVERED_BY_MISSING_FILE",
+   "E_conflict_high_no_influence": "VERIFIED",
+   "E_detail": {
+    "conflict_contract": "2025120101016524",
+    "conflict_rate": "6050.70",
+    "eligible_session_high": "6290.00",
+    "note": "quarantined tx contributes to no aggregate"
+   },
+   "F_conflict_qty_no_influence": "VERIFIED"
+  },
+  "note": "reference impl independent of T17 aggregation; Decimal-exact",
+  "admitted_records": 0
+ },
+ "results": {
+  "2025-11-27__hf": {
+   "pair": "2025-11-27__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15034,
+   "actual_rows": 15034
+  },
+  "2025-11-30__hf": {
+   "pair": "2025-11-30__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15881,
+   "actual_rows": 15881
+  },
+  "2025-12-01__hf": {
+   "pair": "2025-12-01__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 1246,
+   "actual_rows": 1246
+  },
+  "2025-12-02__hf": {
+   "pair": "2025-12-02__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 865,
+   "actual_rows": 865
+  },
+  "2025-12-03__hf": {
+   "pair": "2025-12-03__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 809,
+   "actual_rows": 809
+  },
+  "2025-12-07__hf": {
+   "pair": "2025-12-07__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14855,
+   "actual_rows": 14855
+  },
+  "2025-12-08__hf": {
+   "pair": "2025-12-08__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14854,
+   "actual_rows": 14854
+  },
+  "2025-12-09__hf": {
+   "pair": "2025-12-09__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14435,
+   "actual_rows": 14435
+  },
+  "2025-12-10__hf": {
+   "pair": "2025-12-10__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14290,
+   "actual_rows": 14290
+  },
+  "2025-12-11__hf": {
+   "pair": "2025-12-11__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14386,
+   "actual_rows": 14386
+  },
+  "2025-12-14__hf": {
+   "pair": "2025-12-14__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14958,
+   "actual_rows": 14958
+  },
+  "2025-12-15__hf": {
+   "pair": "2025-12-15__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14527,
+   "actual_rows": 14527
+  },
+  "2025-12-16__hf": {
+   "pair": "2025-12-16__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 2321,
+   "actual_rows": 2321
+  },
+  "2025-12-17__hf": {
+   "pair": "2025-12-17__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15117,
+   "actual_rows": 15117
+  },
+  "2025-12-18__hf": {
+   "pair": "2025-12-18__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15109,
+   "actual_rows": 15109
+  },
+  "2025-12-21__hf": {
+   "pair": "2025-12-21__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15576,
+   "actual_rows": 15576
+  },
+  "2025-12-22__hf": {
+   "pair": "2025-12-22__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14974,
+   "actual_rows": 14974
+  },
+  "2025-12-23__hf": {
+   "pair": "2025-12-23__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14375,
+   "actual_rows": 14375
+  },
+  "2025-12-24__hf": {
+   "pair": "2025-12-24__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14128,
+   "actual_rows": 14128
+  },
+  "2025-12-28__hf": {
+   "pair": "2025-12-28__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16113,
+   "actual_rows": 16113
+  },
+  "2025-12-29__hf": {
+   "pair": "2025-12-29__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15488,
+   "actual_rows": 15488
+  },
+  "2025-12-31__hf": {
+   "pair": "2025-12-31__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15451,
+   "actual_rows": 15451
+  },
+  "2026-01-01__hf": {
+   "pair": "2026-01-01__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14809,
+   "actual_rows": 14809
+  },
+  "2026-01-04__hf": {
+   "pair": "2026-01-04__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15193,
+   "actual_rows": 15193
+  },
+  "2026-01-05__hf": {
+   "pair": "2026-01-05__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15801,
+   "actual_rows": 15801
+  },
+  "2026-01-06__hf": {
+   "pair": "2026-01-06__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15955,
+   "actual_rows": 15955
+  },
+  "2026-01-07__hf": {
+   "pair": "2026-01-07__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14965,
+   "actual_rows": 14965
+  },
+  "2026-01-08__hf": {
+   "pair": "2026-01-08__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14621,
+   "actual_rows": 14621
+  },
+  "2026-01-12__hf": {
+   "pair": "2026-01-12__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15619,
+   "actual_rows": 15619
+  },
+  "2026-01-13__hf": {
+   "pair": "2026-01-13__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15227,
+   "actual_rows": 15227
+  },
+  "2026-01-14__hf": {
+   "pair": "2026-01-14__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15187,
+   "actual_rows": 15187
+  },
+  "2026-01-18__hf": {
+   "pair": "2026-01-18__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16553,
+   "actual_rows": 16553
+  },
+  "2026-01-20__hf": {
+   "pair": "2026-01-20__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 17350,
+   "actual_rows": 17350
+  },
+  "2026-01-21__hf": {
+   "pair": "2026-01-21__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16474,
+   "actual_rows": 16474
+  },
+  "2026-01-22__hf": {
+   "pair": "2026-01-22__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15884,
+   "actual_rows": 15884
+  },
+  "2026-01-27__hf": {
+   "pair": "2026-01-27__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 17544,
+   "actual_rows": 17544
+  },
+  "2026-01-28__hf": {
+   "pair": "2026-01-28__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16702,
+   "actual_rows": 16702
+  },
+  "2026-01-29__hf": {
+   "pair": "2026-01-29__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16594,
+   "actual_rows": 16594
+  },
+  "2026-02-01__hf": {
+   "pair": "2026-02-01__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16290,
+   "actual_rows": 16290
+  },
+  "2026-02-02__hf": {
+   "pair": "2026-02-02__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16005,
+   "actual_rows": 16005
+  },
+  "2026-02-03__hf": {
+   "pair": "2026-02-03__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15364,
+   "actual_rows": 15364
+  },
+  "2026-02-04__hf": {
+   "pair": "2026-02-04__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15808,
+   "actual_rows": 15808
+  },
+  "2026-02-05__hf": {
+   "pair": "2026-02-05__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15998,
+   "actual_rows": 15998
+  },
+  "2026-02-08__hf": {
+   "pair": "2026-02-08__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16744,
+   "actual_rows": 16744
+  },
+  "2026-02-09__hf": {
+   "pair": "2026-02-09__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15549,
+   "actual_rows": 15549
+  },
+  "2026-02-10__hf": {
+   "pair": "2026-02-10__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15471,
+   "actual_rows": 15471
+  },
+  "2026-02-11__hf": {
+   "pair": "2026-02-11__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15389,
+   "actual_rows": 15389
+  },
+  "2026-02-12__hf": {
+   "pair": "2026-02-12__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15731,
+   "actual_rows": 15731
+  },
+  "2026-02-16__hf": {
+   "pair": "2026-02-16__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15438,
+   "actual_rows": 15438
+  },
+  "2026-02-17__hf": {
+   "pair": "2026-02-17__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15209,
+   "actual_rows": 15209
+  },
+  "2026-02-22__hf": {
+   "pair": "2026-02-22__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15478,
+   "actual_rows": 15478
+  },
+  "2026-02-23__hf": {
+   "pair": "2026-02-23__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14241,
+   "actual_rows": 14241
+  },
+  "2026-02-24__hf": {
+   "pair": "2026-02-24__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13981,
+   "actual_rows": 13981
+  },
+  "2026-02-25__hf": {
+   "pair": "2026-02-25__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14152,
+   "actual_rows": 14152
+  },
+  "2026-02-26__hf": {
+   "pair": "2026-02-26__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13974,
+   "actual_rows": 13974
+  },
+  "2026-03-01__hf": {
+   "pair": "2026-03-01__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14754,
+   "actual_rows": 14754
+  },
+  "2026-03-03__hf": {
+   "pair": "2026-03-03__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14726,
+   "actual_rows": 14726
+  },
+  "2026-03-09__hf": {
+   "pair": "2026-03-09__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 2944,
+   "actual_rows": 2944
+  },
+  "2026-03-10__hf": {
+   "pair": "2026-03-10__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 18955,
+   "actual_rows": 18955
+  },
+  "2026-03-11__hf": {
+   "pair": "2026-03-11__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16801,
+   "actual_rows": 16801
+  },
+  "2026-03-12__hf": {
+   "pair": "2026-03-12__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16518,
+   "actual_rows": 16518
+  },
+  "2026-03-15__hf": {
+   "pair": "2026-03-15__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16996,
+   "actual_rows": 16996
+  },
+  "2026-03-16__hf": {
+   "pair": "2026-03-16__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16397,
+   "actual_rows": 16397
+  },
+  "2026-03-17__hf": {
+   "pair": "2026-03-17__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15571,
+   "actual_rows": 15571
+  },
+  "2026-03-19__hf": {
+   "pair": "2026-03-19__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 18072,
+   "actual_rows": 18072
+  },
+  "2026-03-22__hf": {
+   "pair": "2026-03-22__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 18944,
+   "actual_rows": 18944
+  },
+  "2026-03-23__hf": {
+   "pair": "2026-03-23__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 17741,
+   "actual_rows": 17741
+  },
+  "2026-03-24__hf": {
+   "pair": "2026-03-24__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 17205,
+   "actual_rows": 17205
+  },
+  "2026-03-25__hf": {
+   "pair": "2026-03-25__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 17192,
+   "actual_rows": 17192
+  },
+  "2026-03-26__hf": {
+   "pair": "2026-03-26__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16938,
+   "actual_rows": 16938
+  },
+  "2026-03-29__hf": {
+   "pair": "2026-03-29__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 18108,
+   "actual_rows": 18108
+  },
+  "2026-03-30__hf": {
+   "pair": "2026-03-30__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16952,
+   "actual_rows": 16952
+  },
+  "2026-03-31__hf": {
+   "pair": "2026-03-31__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16801,
+   "actual_rows": 16801
+  },
+  "2026-04-01__hf": {
+   "pair": "2026-04-01__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16222,
+   "actual_rows": 16222
+  },
+  "2026-04-02__hf": {
+   "pair": "2026-04-02__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16974,
+   "actual_rows": 16974
+  },
+  "2026-04-05__hf": {
+   "pair": "2026-04-05__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 18100,
+   "actual_rows": 18100
+  },
+  "2026-04-06__hf": {
+   "pair": "2026-04-06__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 17340,
+   "actual_rows": 17340
+  },
+  "2026-04-07__hf": {
+   "pair": "2026-04-07__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16251,
+   "actual_rows": 16251
+  },
+  "2026-04-08__hf": {
+   "pair": "2026-04-08__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15972,
+   "actual_rows": 15972
+  },
+  "2026-04-09__hf": {
+   "pair": "2026-04-09__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16588,
+   "actual_rows": 16588
+  },
+  "2026-04-10__hf": {
+   "pair": "2026-04-10__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16078,
+   "actual_rows": 16078
+  },
+  "2026-04-13__hf": {
+   "pair": "2026-04-13__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15765,
+   "actual_rows": 15765
+  },
+  "2026-04-15__hf": {
+   "pair": "2026-04-15__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16587,
+   "actual_rows": 16587
+  },
+  "2026-04-16__hf": {
+   "pair": "2026-04-16__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16025,
+   "actual_rows": 16025
+  },
+  "2026-04-17__hf": {
+   "pair": "2026-04-17__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15339,
+   "actual_rows": 15339
+  },
+  "2026-04-20__hf": {
+   "pair": "2026-04-20__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15608,
+   "actual_rows": 15608
+  },
+  "2026-04-21__hf": {
+   "pair": "2026-04-21__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15195,
+   "actual_rows": 15195
+  },
+  "2026-04-22__hf": {
+   "pair": "2026-04-22__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16214,
+   "actual_rows": 16214
+  },
+  "2026-04-23__hf": {
+   "pair": "2026-04-23__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14687,
+   "actual_rows": 14687
+  },
+  "2026-04-30__hf": {
+   "pair": "2026-04-30__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15262,
+   "actual_rows": 15262
+  },
+  "2026-05-04__hf": {
+   "pair": "2026-05-04__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15326,
+   "actual_rows": 15326
+  },
+  "2026-05-05__hf": {
+   "pair": "2026-05-05__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15111,
+   "actual_rows": 15111
+  },
+  "2026-05-06__hf": {
+   "pair": "2026-05-06__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13830,
+   "actual_rows": 13830
+  },
+  "2026-05-07__hf": {
+   "pair": "2026-05-07__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13509,
+   "actual_rows": 13509
+  },
+  "2026-05-08__hf": {
+   "pair": "2026-05-08__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14063,
+   "actual_rows": 14063
+  },
+  "2026-05-11__hf": {
+   "pair": "2026-05-11__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15740,
+   "actual_rows": 15740
+  },
+  "2026-05-12__hf": {
+   "pair": "2026-05-12__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15195,
+   "actual_rows": 15195
+  },
+  "2026-05-13__hf": {
+   "pair": "2026-05-13__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13160,
+   "actual_rows": 13160
+  },
+  "2026-05-14__hf": {
+   "pair": "2026-05-14__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13216,
+   "actual_rows": 13216
+  },
+  "2026-05-15__hf": {
+   "pair": "2026-05-15__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13573,
+   "actual_rows": 13573
+  },
+  "2026-05-18__hf": {
+   "pair": "2026-05-18__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13881,
+   "actual_rows": 13881
+  },
+  "2026-05-19__hf": {
+   "pair": "2026-05-19__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13701,
+   "actual_rows": 13701
+  },
+  "2026-05-20__hf": {
+   "pair": "2026-05-20__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14049,
+   "actual_rows": 14049
+  },
+  "2026-05-21__hf": {
+   "pair": "2026-05-21__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13733,
+   "actual_rows": 13733
+  },
+  "2026-05-22__hf": {
+   "pair": "2026-05-22__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13971,
+   "actual_rows": 13971
+  },
+  "2026-05-25__hf": {
+   "pair": "2026-05-25__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15834,
+   "actual_rows": 15834
+  },
+  "2026-05-26__hf": {
+   "pair": "2026-05-26__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14445,
+   "actual_rows": 14445
+  },
+  "2026-05-27__hf": {
+   "pair": "2026-05-27__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14772,
+   "actual_rows": 14772
+  },
+  "2026-06-01__hf": {
+   "pair": "2026-06-01__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15079,
+   "actual_rows": 15079
+  },
+  "2026-06-02__hf": {
+   "pair": "2026-06-02__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15098,
+   "actual_rows": 15098
+  },
+  "2026-06-03__hf": {
+   "pair": "2026-06-03__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15465,
+   "actual_rows": 15465
+  },
+  "2026-06-04__hf": {
+   "pair": "2026-06-04__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14676,
+   "actual_rows": 14676
+  },
+  "2026-06-08__hf": {
+   "pair": "2026-06-08__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15586,
+   "actual_rows": 15586
+  },
+  "2026-06-09__hf": {
+   "pair": "2026-06-09__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15734,
+   "actual_rows": 15734
+  },
+  "2026-06-10__hf": {
+   "pair": "2026-06-10__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14413,
+   "actual_rows": 14413
+  },
+  "2026-06-11__hf": {
+   "pair": "2026-06-11__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14577,
+   "actual_rows": 14577
+  },
+  "2026-06-12__hf": {
+   "pair": "2026-06-12__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14664,
+   "actual_rows": 14664
+  },
+  "2026-06-15__hf": {
+   "pair": "2026-06-15__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14672,
+   "actual_rows": 14672
+  },
+  "2026-06-16__hf": {
+   "pair": "2026-06-16__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14388,
+   "actual_rows": 14388
+  },
+  "2026-06-17__hf": {
+   "pair": "2026-06-17__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14356,
+   "actual_rows": 14356
+  },
+  "2026-06-18__hf": {
+   "pair": "2026-06-18__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14093,
+   "actual_rows": 14093
+  },
+  "2026-06-19__hf": {
+   "pair": "2026-06-19__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14174,
+   "actual_rows": 14174
+  },
+  "2026-06-22__hf": {
+   "pair": "2026-06-22__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15168,
+   "actual_rows": 15168
+  },
+  "2026-06-23__hf": {
+   "pair": "2026-06-23__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14993,
+   "actual_rows": 14993
+  },
+  "2026-06-24__hf": {
+   "pair": "2026-06-24__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15683,
+   "actual_rows": 15683
+  },
+  "2026-06-25__hf": {
+   "pair": "2026-06-25__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14077,
+   "actual_rows": 14077
+  },
+  "2026-06-26__hf": {
+   "pair": "2026-06-26__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13334,
+   "actual_rows": 13334
+  },
+  "2026-06-29__hf": {
+   "pair": "2026-06-29__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14253,
+   "actual_rows": 14253
+  },
+  "2026-06-30__hf": {
+   "pair": "2026-06-30__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15014,
+   "actual_rows": 15014
+  },
+  "2026-07-01__hf": {
+   "pair": "2026-07-01__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14602,
+   "actual_rows": 14602
+  },
+  "2026-07-02__hf": {
+   "pair": "2026-07-02__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13330,
+   "actual_rows": 13330
+  },
+  "2026-07-03__hf": {
+   "pair": "2026-07-03__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14139,
+   "actual_rows": 14139
+  },
+  "2026-07-06__hf": {
+   "pair": "2026-07-06__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14414,
+   "actual_rows": 14414
+  },
+  "2026-07-07__hf": {
+   "pair": "2026-07-07__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14753,
+   "actual_rows": 14753
+  },
+  "2026-07-08__hf": {
+   "pair": "2026-07-08__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13989,
+   "actual_rows": 13989
+  },
+  "2026-07-09__hf": {
+   "pair": "2026-07-09__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13780,
+   "actual_rows": 13780
+  },
+  "2026-07-10__hf": {
+   "pair": "2026-07-10__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13851,
+   "actual_rows": 13851
+  },
+  "2026-07-13__hf": {
+   "pair": "2026-07-13__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14604,
+   "actual_rows": 14604
+  },
+  "2026-07-14__hf": {
+   "pair": "2026-07-14__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14952,
+   "actual_rows": 14952
+  },
+  "2026-07-15__hf": {
+   "pair": "2026-07-15__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13896,
+   "actual_rows": 13896
+  },
+  "2026-07-17__hf": {
+   "pair": "2026-07-17__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15194,
+   "actual_rows": 15194
+  },
+  "2026-07-20__hf": {
+   "pair": "2026-07-20__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16061,
+   "actual_rows": 16061
+  },
+  "2026-07-21__hf": {
+   "pair": "2026-07-21__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16270,
+   "actual_rows": 16270
+  },
+  "2026-07-22__hf": {
+   "pair": "2026-07-22__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14811,
+   "actual_rows": 14811
+  },
+  "2026-07-23__hf": {
+   "pair": "2026-07-23__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14436,
+   "actual_rows": 14436
+  },
+  "2026-07-27__hf": {
+   "pair": "2026-07-27__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15529,
+   "actual_rows": 15529
+  },
+  "2026-07-28__hf": {
+   "pair": "2026-07-28__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14642,
+   "actual_rows": 14642
+  },
+  "2026-07-29__hf": {
+   "pair": "2026-07-29__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13875,
+   "actual_rows": 13875
+  },
+  "2026-07-30__hf": {
+   "pair": "2026-07-30__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14090,
+   "actual_rows": 14090
+  },
+  "2026-07-31__hf": {
+   "pair": "2026-07-31__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13869,
+   "actual_rows": 13869
+  },
+  "2026-08-03__hf": {
+   "pair": "2026-08-03__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15054,
+   "actual_rows": 15054
+  },
+  "2026-08-04__hf": {
+   "pair": "2026-08-04__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14472,
+   "actual_rows": 14472
+  },
+  "2026-08-05__hf": {
+   "pair": "2026-08-05__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14074,
+   "actual_rows": 14074
+  },
+  "2026-08-06__hf": {
+   "pair": "2026-08-06__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14155,
+   "actual_rows": 14155
+  },
+  "2026-08-07__hf": {
+   "pair": "2026-08-07__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13937,
+   "actual_rows": 13937
+  },
+  "2026-08-10__hf": {
+   "pair": "2026-08-10__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14557,
+   "actual_rows": 14557
+  },
+  "2026-08-11__hf": {
+   "pair": "2026-08-11__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14512,
+   "actual_rows": 14512
+  },
+  "2026-08-12__hf": {
+   "pair": "2026-08-12__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14010,
+   "actual_rows": 14010
+  },
+  "2026-08-13__hf": {
+   "pair": "2026-08-13__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14257,
+   "actual_rows": 14257
+  },
+  "2026-08-14__hf": {
+   "pair": "2026-08-14__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13569,
+   "actual_rows": 13569
+  },
+  "2026-08-17__hf": {
+   "pair": "2026-08-17__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14800,
+   "actual_rows": 14800
+  },
+  "2026-08-18__hf": {
+   "pair": "2026-08-18__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14850,
+   "actual_rows": 14850
+  },
+  "2026-08-19__hf": {
+   "pair": "2026-08-19__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14444,
+   "actual_rows": 14444
+  },
+  "2026-08-20__hf": {
+   "pair": "2026-08-20__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14470,
+   "actual_rows": 14470
+  },
+  "2026-08-21__hf": {
+   "pair": "2026-08-21__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14617,
+   "actual_rows": 14617
+  },
+  "2026-08-24__hf": {
+   "pair": "2026-08-24__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14704,
+   "actual_rows": 14704
+  },
+  "2026-08-25__hf": {
+   "pair": "2026-08-25__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14359,
+   "actual_rows": 14359
+  },
+  "2026-08-26__hf": {
+   "pair": "2026-08-26__hf",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15409,
+   "actual_rows": 15409
+  },
+  "2026-09-14__yonepse_tail": {
+   "pair": "2026-09-14__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15498,
+   "actual_rows": 15498
+  },
+  "2026-09-16__yonepse_tail": {
+   "pair": "2026-09-16__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15706,
+   "actual_rows": 15706
+  },
+  "2026-09-22__yonepse_tail": {
+   "pair": "2026-09-22__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 16546,
+   "actual_rows": 16546
+  },
+  "2026-09-23__yonepse_tail": {
+   "pair": "2026-09-23__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15873,
+   "actual_rows": 15873
+  },
+  "2026-09-24__yonepse_tail": {
+   "pair": "2026-09-24__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14800,
+   "actual_rows": 14800
+  },
+  "2026-09-28__yonepse_tail": {
+   "pair": "2026-09-28__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15766,
+   "actual_rows": 15766
+  },
+  "2026-09-29__yonepse_tail": {
+   "pair": "2026-09-29__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15534,
+   "actual_rows": 15534
+  },
+  "2026-09-30__yonepse_tail": {
+   "pair": "2026-09-30__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14707,
+   "actual_rows": 14707
+  },
+  "2026-10-01__yonepse_tail": {
+   "pair": "2026-10-01__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14643,
+   "actual_rows": 14643
+  },
+  "2026-10-02__yonepse_tail": {
+   "pair": "2026-10-02__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14696,
+   "actual_rows": 14696
+  },
+  "2026-10-05__yonepse_tail": {
+   "pair": "2026-10-05__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15027,
+   "actual_rows": 15027
+  },
+  "2026-10-06__yonepse_tail": {
+   "pair": "2026-10-06__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14669,
+   "actual_rows": 14669
+  },
+  "2026-10-12__yonepse_tail": {
+   "pair": "2026-10-12__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14938,
+   "actual_rows": 14938
+  },
+  "2026-10-13__yonepse_tail": {
+   "pair": "2026-10-13__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14495,
+   "actual_rows": 14495
+  },
+  "2026-10-14__yonepse_tail": {
+   "pair": "2026-10-14__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13393,
+   "actual_rows": 13393
+  },
+  "2026-10-15__yonepse_tail": {
+   "pair": "2026-10-15__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13596,
+   "actual_rows": 13596
+  },
+  "2026-10-16__yonepse_tail": {
+   "pair": "2026-10-16__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13021,
+   "actual_rows": 13021
+  },
+  "2026-10-26__yonepse_tail": {
+   "pair": "2026-10-26__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13930,
+   "actual_rows": 13930
+  },
+  "2026-10-27__yonepse_tail": {
+   "pair": "2026-10-27__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14480,
+   "actual_rows": 14480
+  },
+  "2026-10-28__yonepse_tail": {
+   "pair": "2026-10-28__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15429,
+   "actual_rows": 15429
+  },
+  "2026-11-03__yonepse_tail": {
+   "pair": "2026-11-03__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15083,
+   "actual_rows": 15083
+  },
+  "2026-11-05__yonepse_tail": {
+   "pair": "2026-11-05__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14078,
+   "actual_rows": 14078
+  },
+  "2026-11-06__yonepse_tail": {
+   "pair": "2026-11-06__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13113,
+   "actual_rows": 13113
+  },
+  "2026-11-13__yonepse_tail": {
+   "pair": "2026-11-13__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 13035,
+   "actual_rows": 13035
+  },
+  "2026-11-17__yonepse_tail": {
+   "pair": "2026-11-17__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15628,
+   "actual_rows": 15628
+  },
+  "2026-11-18__yonepse_tail": {
+   "pair": "2026-11-18__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14551,
+   "actual_rows": 14551
+  },
+  "2026-11-19__yonepse_tail": {
+   "pair": "2026-11-19__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14647,
+   "actual_rows": 14647
+  },
+  "2026-11-20__yonepse_tail": {
+   "pair": "2026-11-20__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14386,
+   "actual_rows": 14386
+  },
+  "2026-11-23__yonepse_tail": {
+   "pair": "2026-11-23__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14986,
+   "actual_rows": 14986
+  },
+  "2026-11-24__yonepse_tail": {
+   "pair": "2026-11-24__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15164,
+   "actual_rows": 15164
+  },
+  "2026-11-25__yonepse_tail": {
+   "pair": "2026-11-25__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15662,
+   "actual_rows": 15662
+  },
+  "2026-11-26__yonepse_tail": {
+   "pair": "2026-11-26__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14958,
+   "actual_rows": 14958
+  },
+  "2026-11-27__yonepse_tail": {
+   "pair": "2026-11-27__yonepse_tail",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14603,
+   "actual_rows": 14603
+  },
+  "2026-09-10__mazinod13": {
+   "pair": "2026-09-10__mazinod13",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14087,
+   "actual_rows": 14087
+  },
+  "2026-09-11__mazinod13": {
+   "pair": "2026-09-11__mazinod13",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14396,
+   "actual_rows": 14396
+  },
+  "2026-09-17__mazinod13": {
+   "pair": "2026-09-17__mazinod13",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15516,
+   "actual_rows": 15516
+  },
+  "2026-09-18__mazinod13": {
+   "pair": "2026-09-18__mazinod13",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15706,
+   "actual_rows": 15706
+  },
+  "2026-10-08__mazinod13": {
+   "pair": "2026-10-08__mazinod13",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 14109,
+   "actual_rows": 14109
+  },
+  "2026-11-04__mazinod13": {
+   "pair": "2026-11-04__mazinod13",
+   "status": "OK",
+   "problems": [],
+   "expected_rows": 15135,
+   "actual_rows": 15135
+  }
+ }
+}

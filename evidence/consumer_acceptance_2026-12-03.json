@@ -1,0 +1,110 @@
+{
+ "admitted_records": 0,
+ "consumer_gaps": [
+  "declared files[].rows not cross-checked against actual CSV row counts (digest binding covers bytes; producer-side row counts verified separately in this artifact)"
+ ],
+ "consumers": {
+  "agent11": {
+   "head": "9885fcdd0638c9741d55040372708d754d8f04fb",
+   "pr": 549
+  },
+  "agent2_scanner": {
+   "heads": [
+    "336fcff47f3a0abed3f53fa0269b39cf11f5e983",
+    "b6b6e5d7519792008d227d5edf4e7eab5f2c7f7a"
+   ],
+   "prs": [
+    542,
+    547
+   ]
+  },
+  "agent3_backtest": {
+   "head": "b9c93a73bdfedf47cc2743327fe01d1f0be1aecd",
+   "pr": 545
+  },
+  "agent9": {
+   "head": "73dbba6eea1ef41ebf81394e62dbb984a73cc31a",
+   "orchestrator": "scripts/staging_refresh_orchestrator.sh (D54-D57)",
+   "pr": 546,
+   "repo": "jaljala044/nepse-elite-ai-scanner-pro",
+   "script": "scripts/staging_release_refresh.py v3 (digest recompute, typed schema, view/state integrity, atomic checkpoints)"
+  }
+ },
+ "executed": [
+  {
+   "result": "IMPORTED+ACTIVATED ..._r: 20 tables, previous=None, transactional",
+   "step": 1,
+   "test": "gen A import"
+  },
+  {
+   "result": "active=..._r; ohlcv_2026 view 34,795 rows; cert ledger view 211,311 rows; NIMB 2026-01-04 close=Decimal('191.8') volume=68376; logical values+types verified",
+   "step": 2,
+   "test": "gen A readback"
+  },
+  {
+   "result": "IMPORTED+ACTIVATED ..._s: 20 tables, previous=..._r; obsolete_views_dropped=1",
+   "step": 3,
+   "test": "gen B import"
+  },
+  {
+   "result": "staging_release_state active=..._s previous=..._r; 2 gen manifests stored",
+   "step": 4,
+   "test": "transactional switch"
+  },
+  {
+   "result": "cert view canonical_record_certification_2026_12_02s=211,311 rows; gen-A tables preserved as staging_gen_..._r_*",
+   "step": 5,
+   "test": "gen B readback"
+  },
+  {
+   "result": "--rollback: active=..._r previous=..._s; views restored from stored generation manifest",
+   "step": 6,
+   "test": "rollback"
+  },
+  {
+   "result": "cert view ..._r=211,311; NIMB close via ohlcv_2026 view=191.8 \u2014 REAL database rollback",
+   "step": 7,
+   "test": "gen A restored readback"
+  },
+  {
+   "result": "1-byte tamper in gen-A ohlcv_2026 -> --verify-db REJECT post-import tampering (digest mismatch)",
+   "step": 8,
+   "test": "corruption rejection"
+  },
+  {
+   "result": "kill -9 at ~6s mid-import -> DB has 0 staging_* tables; immediate re-import IMPORTED+ACTIVATED clean",
+   "step": 9,
+   "test": "interrupted-import recovery"
+  },
+  {
+   "result": "admitted_records=1 -> REJECT; doctored rows declaration passes digest but is informational-only (consumer gap noted); sha-tampered payload -> REJECT pre-import",
+   "step": 10,
+   "test": "unauthorized rejection"
+  }
+ ],
+ "generated_at_utc": "2026-12-03T00:00:00+00:00",
+ "kind": "release_consumer_acceptance_v3",
+ "producer": {
+  "branch": "agent8/canonical-release",
+  "bundle_a": "evidence/staging_bundle_rel-2026-12-02n_2026-12-02r.json",
+  "bundle_a_sha256": "3f6def2f002b10dde4017e40e2c5426155e533edd415e2e73d16f5109a44f7ae",
+  "bundle_b": "evidence/staging_bundle_rel-2026-12-02n_2026-12-02s.json",
+  "certification_ledger": "certification/canonical_record_certification_2026-12-02r.csv",
+  "certification_summary": "certification/canonical_record_certification_summary_2026-12-02r.json",
+  "dataset_sha256_a": "6d5aeb26a23461fbc06cfc463c28eefe5d03d6c6412864c2366e5a14ea226f20",
+  "dataset_sha256_b": "576f43870a393033320d197666110aace3ca33c7c5bd87b5983c50560aaed91e",
+  "files": 23,
+  "generation_id": "rel-2026-12-02n",
+  "payload_assembly": "generation tree + evidence/bundle_payload_<bundle_id>/certification (manifest payload_roots)",
+  "repo": "jaljala044/Nepse-master-data",
+  "schema": "nepse-release-manifest/2",
+  "schema_version": 1
+ },
+ "restrictions": [
+  "research-only",
+  "admitted_records=0",
+  "no production escalation",
+  "previous generation preserved"
+ ],
+ "scanner_backtest": "scanner_eligibility.assess -> unverified-dimension errors on real canonical rows; Agent-3 PR545 gates admission_allowed=false (contract unchanged @b9c93a73)"
+}

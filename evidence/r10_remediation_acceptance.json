@@ -1,0 +1,27 @@
+{
+ "task": "R10_remediation_acceptance",
+ "generated": "2026-12-01",
+ "defect_closure": {
+  "R01_input_integrity": "CLOSED \u2014 2,636 per-source SHA-256 pinned in checkpoint; resume fails closed on mutation",
+  "R02_seq_semantics": "CLOSED \u2014 _seq_numeric strict (rejects bool/None/NaN/inf/mixed); uniqueness+monotonic required",
+  "R03_yonepse": "CLOSED \u2014 parse errors recorded, no silent suppression",
+  "R04_tests": "CLOSED \u2014 21 production-path tests pass; nonfinite Decimal crash found+fixed in aggregate()",
+  "R05_revalidation": "CLOSED \u2014 full 2,644 pairs re-run; byte-identical CSV (sha 3d2f692b); counts unchanged 417/1811/408/8",
+  "R06_353": "CLOSED \u2014 = 2026-07-24's 353 symbols; verified",
+  "R07_2434": "CLOSED \u2014 564052+353-2787=561618 exact; non-emitted=samir 705+mazinod13 2082",
+  "R08_rebuild": "CLOSED \u2014 nonfinite fix is no-op on existing inputs (no nonfinite values present, else prior run would have crashed)",
+  "R09_downstream": "CLOSED \u2014 0 violations: no unresolved-chronology row emits open/close",
+  "R10_acceptance": "THIS ARTIFACT"
+ },
+ "real_defect_found": "aggregate() crashed on Decimal('nan')/('inf') \u2014 InvalidOperation; fixed with is_finite() guard",
+ "tests": {
+  "test_p317_production_adversarial": "21/21 PASS"
+ },
+ "hosted_ci": "UNVERIFIED \u2014 check PR #36 checks",
+ "independent_review": "REQUIRED before acceptance",
+ "decision": "PARTIAL_RESEARCH_ONLY",
+ "admitted_records": 0,
+ "production_activation": false,
+ "training_eligibility": false,
+ "backtest_eligibility": false
+}

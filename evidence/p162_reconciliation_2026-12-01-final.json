@@ -1,0 +1,24 @@
+{
+ "admitted_records": 0,
+ "fragment_mismatches": [],
+ "generated_at": "2026-12-01T18:36:29.605592+00:00",
+ "inventory": "/tmp/p158-inputs/p158_document_reference_inventory.json",
+ "ledger": "/tmp/p158-inputs/p158_acquisition_ledger.json",
+ "ledger_generated_at": "2026-12-01T15:58:04+00:00",
+ "ledger_refs_not_in_inventory": [],
+ "missing_fragments": [],
+ "missing_payloads": [],
+ "outcome_counts": {
+  "downloaded": 2668,
+  "duplicate_content": 67,
+  "quarantined": 61,
+  "skipped_existing": 45,
+  "unavailable": 1
+ },
+ "pending_reference_ids": [],
+ "reconcile_version": "p162.v1",
+ "references_in_inventory": 2842,
+ "references_in_ledger": 2842,
+ "references_pending_in_ledger": 0,
+ "unique_payloads_referenced": 2711
+}

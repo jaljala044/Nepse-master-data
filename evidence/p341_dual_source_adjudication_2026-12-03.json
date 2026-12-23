@@ -1,0 +1,13 @@
+{
+ "artifact": "p341_rounding_adjudication",
+ "generated_utc": "2026-12-04T06:22:38+00:00",
+ "methodology": "T25-style: six-field exact multiset, then five-field residuals paired as ROUNDING_EXCEPTION iff |amount diff|<1.0 and a side amount==round(qty*rate,2dp)",
+ "dates": 488,
+ "status_counts": {
+  "EXACT_EQUIVALENT": 474,
+  "PARTIAL_DIFF": 11,
+  "ROUNDING_EQUIVALENT": 3
+ },
+ "admitted_records": 0,
+ "production_activation": false
+}

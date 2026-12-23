@@ -27,3 +27,10 @@ evidence/captures/.import.lock
 # P158 bulk official-filing payloads (~GBs, regenerable via
 # tools/p158_official_document_acquisition.py; fragments+ledger committed)
 evidence/captures/p158_nepse_filing_2026-12-01/acquisition/payloads/
+
+# local staging symlink (not a directory)
+data
+releases/
+
+# Regenerated historical gap audit successor outputs (run_all.sh; originals stay committed)
+evidence/historical_gap_audit_2026-12-07_regenerated/

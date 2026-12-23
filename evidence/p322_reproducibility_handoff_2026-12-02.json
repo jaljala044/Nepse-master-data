@@ -1,0 +1,39 @@
+{
+ "artifact": "p322_reproducibility_handoff",
+ "producer": {
+  "repo": "jaljala044/Nepse-master-data",
+  "branch": "agent1/continuous-market-data-ingestion",
+  "commit": "a9b922207d83fdca9ad22a8ab10d20e524cf7691",
+  "pr": 55
+ },
+ "consumer": {
+  "repo": "jaljala044/nepse-elite-ai-scanner-pro",
+  "pr": 546,
+  "observed_head": "bda0c10d4049e732f5727036d5b9024f5520356d",
+  "scheduler": "scripts/staging_refresh_orchestrator.sh"
+ },
+ "file_sha256": {
+  "tools/continuous_ingest.py": "0e91f3b4c9464f7f256d7fc3f5a13dc6840acc4eec0cd3f92df43ffa5c9524ac",
+  "test_continuous_ingest.py": "c48d1c6c09a6c42ddf86a7013abd463a23a427b34bf03af8e5f6998e020edd63",
+  "docs/CONTINUOUS_MARKET_DATA_INGESTION_2026-12-02.md": "486f3ec69f97d369784cf3bc2dc95d453a16cf8cef565306128507ba7a66daed",
+  "evidence/p322_calendar_certification_2026-12-02.json": "e7a0d3f9a7a4e45d152bd7a72c3b99b2e27e5bef060e596b8f03acb88fa9ae33"
+ },
+ "staging_state_sha256": {
+  "data/staging/continuous_ingest/manifest.jsonl": "0e7effc30dd6a4113b62e2f7e58e2cdcf7e929c907926c7fdcbfa29e2bcf080f",
+  "data/staging/continuous_ingest/checkpoint.json": "48ebdb86bbf62fa947472f11f00de527252d3302d8f36551572daab984a83b1b",
+  "data/staging/continuous_ingest/freshness.json": "631a27c58e6e9854f78b964983238d30b17b4890d09d62cc9963962d77a6be4b",
+  "data/staging/continuous_ingest/state.json": "d9dd98ba0864e9d290fe5b4bf5a1e489cd1421f23b90c234295d28d0ab88618e"
+ },
+ "raw_artifact_count": 290,
+ "commands": {
+  "tests": "python3 -m unittest test_continuous_ingest   # 45 tests",
+  "verify": "python3 tools/continuous_ingest.py verify  # bidirectional manifest check",
+  "reproduce_2026_11_27": "python3 tools/continuous_ingest.py rebuild --date 2026-11-27  # from preserved bytes, zero network",
+  "incremental": "python3 tools/continuous_ingest.py run --incremental",
+  "bundle": "python3 tools/continuous_ingest.py bundle --date 2026-11-27",
+  "consumer_dry_run": "python3 scripts/staging_release_refresh.py --bundle <bundle_dir> --dry-run  # in scanner-pro worktree"
+ },
+ "calendar_evidence": "evidence/p322_calendar_certification_2026-12-02.json",
+ "admitted_records": 0,
+ "restrictions": "ALL staging-only; NOT_IN_CALENDAR/MISSING_EVIDENCE preserved pending calendar-owner certification"
+}

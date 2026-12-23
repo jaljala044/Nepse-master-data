@@ -1,0 +1,199 @@
+{
+ "admitted_records": 0,
+ "agent8_interface_version": "p169.v1",
+ "bindings_emitted": 118,
+ "contract": "p166.identity_record_approval.v1",
+ "generated_at": "2026-12-02T03:28:00.125591+00:00",
+ "keyring_required": "external operator keyring via p156_admission_verification.load_keyring",
+ "methodology_version": "p169.v1",
+ "note": "Producer-side bindings only. Agent-8's vendored verifier recomputes these at release time; absent keyring -> KEY_UNAVAILABLE (fail closed).",
+ "rejection_proofs": {
+  "altered": 0,
+  "unknown_signer": 0,
+  "unsigned": 118,
+  "verified": 0
+ },
+ "sample_bindings": [
+  {
+   "approval_path": "evidence/identity_record_approvals/p168-eb7803a3306c1759.json",
+   "expected_approval_binding": {
+    "methodology_version": "p169.v1",
+    "original_value_sha256": null,
+    "proposed_value_sha256": "4945f9c5b9b11cd3ef3881c645416f8feaa73374de94b5ae9d62ffad2104e436",
+    "record_key": {
+     "field": "security_identity",
+     "security_id": "4960",
+     "symbol": "ADBLB"
+    },
+    "request_id": "p168-eb7803a3306c1759",
+    "request_sha256": "7f5b9a1a0b4ad09066826ef3b7290679127c0e69679569140533fa718d058f9f",
+    "submitted_by": "agent3-p165"
+   },
+   "proposed_value_sha256": "4945f9c5b9b11cd3ef3881c645416f8feaa73374de94b5ae9d62ffad2104e436",
+   "request_id": "p168-eb7803a3306c1759"
+  },
+  {
+   "approval_path": "evidence/identity_record_approvals/p168-c64354602a171afb.json",
+   "expected_approval_binding": {
+    "methodology_version": "p169.v1",
+    "original_value_sha256": null,
+    "proposed_value_sha256": "b0026bb0e9c6f778342f62ade3825e6b153056190a6b67c424acbc92d1ec803d",
+    "record_key": {
+     "field": "security_identity",
+     "security_id": "8029",
+     "symbol": "ADBLB86"
+    },
+    "request_id": "p168-c64354602a171afb",
+    "request_sha256": "a84372a27a584f5781751f269246812d0559ca3cd09bf22e7cf2a104e74dbe90",
+    "submitted_by": "agent3-p165"
+   },
+   "proposed_value_sha256": "b0026bb0e9c6f778342f62ade3825e6b153056190a6b67c424acbc92d1ec803d",
+   "request_id": "p168-c64354602a171afb"
+  },
+  {
+   "approval_path": "evidence/identity_record_approvals/p168-a2c039c35e5c3faa.json",
+   "expected_approval_binding": {
+    "methodology_version": "p169.v1",
+    "original_value_sha256": null,
+    "proposed_value_sha256": "a0a23b4925a7e34ffd9f7d0e389e514226ddf769b22552d3eec5568311a628d2",
+    "record_key": {
+     "field": "security_identity",
+     "security_id": "8030",
+     "symbol": "ADBLB87"
+    },
+    "request_id": "p168-a2c039c35e5c3faa",
+    "request_sha256": "ae9dff2796a2e76255e33f3207551c18e5a2d27bdec0f254c412406fa8601146",
+    "submitted_by": "agent3-p165"
+   },
+   "proposed_value_sha256": "a0a23b4925a7e34ffd9f7d0e389e514226ddf769b22552d3eec5568311a628d2",
+   "request_id": "p168-a2c039c35e5c3faa"
+  },
+  {
+   "approval_path": "evidence/identity_record_approvals/p168-3dac77e5ac28bd86.json",
+   "expected_approval_binding": {
+    "methodology_version": "p169.v1",
+    "original_value_sha256": null,
+    "proposed_value_sha256": "107d9df5d595a0c99d4cde8eeee3da86a5a8bffd1ea02365f5f383815da4c97f",
+    "record_key": {
+     "field": "security_identity",
+     "security_id": "2886",
+     "symbol": "ADBLD83"
+    },
+    "request_id": "p168-3dac77e5ac28bd86",
+    "request_sha256": "b640fe29dbd59e5fb897da04e1bd876889add6b92ead7979503232a09036ed4e",
+    "submitted_by": "agent3-p165"
+   },
+   "proposed_value_sha256": "107d9df5d595a0c99d4cde8eeee3da86a5a8bffd1ea02365f5f383815da4c97f",
+   "request_id": "p168-3dac77e5ac28bd86"
+  },
+  {
+   "approval_path": "evidence/identity_record_approvals/p168-9c4c5b5ce3bb29ca.json",
+   "expected_approval_binding": {
+    "methodology_version": "p169.v1",
+    "original_value_sha256": null,
+    "proposed_value_sha256": "fae8fc27ca84f3d9fc80c47d6cf520d92ae9452b9ada992cf3c7a4679ab38f59",
+    "record_key": {
+     "field": "security_identity",
+     "security_id": "4961",
+     "symbol": "BOKD86"
+    },
+    "request_id": "p168-9c4c5b5ce3bb29ca",
+    "request_sha256": "3f019c2436362cb78af461766fa09aa0c5abee4ba78eb119305fe2f3265f28e8",
+    "submitted_by": "agent3-p165"
+   },
+   "proposed_value_sha256": "fae8fc27ca84f3d9fc80c47d6cf520d92ae9452b9ada992cf3c7a4679ab38f59",
+   "request_id": "p168-9c4c5b5ce3bb29ca"
+  },
+  {
+   "approval_path": "evidence/identity_record_approvals/p168-d6d36f178cb9c503.json",
+   "expected_approval_binding": {
+    "methodology_version": "p169.v1",
+    "original_value_sha256": null,
+    "proposed_value_sha256": "e5dd60134d2fd3d9f214daebc811918859675cd49d385db1872ae6406aa6875f",
+    "record_key": {
+     "field": "security_identity",
+     "security_id": "9136",
+     "symbol": "BOKD86KA"
+    },
+    "request_id": "p168-d6d36f178cb9c503",
+    "request_sha256": "7f109e20c2f6664c43b9ec0d9ce39ddebcda9870cd61a5ec92739aa927388cf0",
+    "submitted_by": "agent3-p165"
+   },
+   "proposed_value_sha256": "e5dd60134d2fd3d9f214daebc811918859675cd49d385db1872ae6406aa6875f",
+   "request_id": "p168-d6d36f178cb9c503"
+  },
+  {
+   "approval_path": "evidence/identity_record_approvals/p168-a0bab06d11a31eb2.json",
+   "expected_approval_binding": {
+    "methodology_version": "p169.v1",
+    "original_value_sha256": null,
+    "proposed_value_sha256": "2424309874e264170b8ae47c9c00464f5298b2f1ab5cce9fba40da5fe29dc7bd",
+    "record_key": {
+     "field": "security_identity",
+     "security_id": "9191",
+     "symbol": "C30MF"
+    },
+    "request_id": "p168-a0bab06d11a31eb2",
+    "request_sha256": "0b8aa363dfe3010531881412d41bae69e5b26e6571c025f7a07eef552bea7494",
+    "submitted_by": "agent3-p165"
+   },
+   "proposed_value_sha256": "2424309874e264170b8ae47c9c00464f5298b2f1ab5cce9fba40da5fe29dc7bd",
+   "request_id": "p168-a0bab06d11a31eb2"
+  },
+  {
+   "approval_path": "evidence/identity_record_approvals/p168-6f4ae3b1204b0810.json",
+   "expected_approval_binding": {
+    "methodology_version": "p169.v1",
+    "original_value_sha256": null,
+    "proposed_value_sha256": "0d9adafe5edf5927ebb259250de116ded7c545c5f8921380686c50079cc5cac6",
+    "record_key": {
+     "field": "security_identity",
+     "security_id": "8043",
+     "symbol": "CBLD88"
+    },
+    "request_id": "p168-6f4ae3b1204b0810",
+    "request_sha256": "2327aca6986c3c23dffff7fc9e006e830497824d9a765ba9c68515e8c0fcafc7",
+    "submitted_by": "agent3-p165"
+   },
+   "proposed_value_sha256": "0d9adafe5edf5927ebb259250de116ded7c545c5f8921380686c50079cc5cac6",
+   "request_id": "p168-6f4ae3b1204b0810"
+  },
+  {
+   "approval_path": "evidence/identity_record_approvals/p168-a150fa653398d2b8.json",
+   "expected_approval_binding": {
+    "methodology_version": "p169.v1",
+    "original_value_sha256": null,
+    "proposed_value_sha256": "a2b17653db0062600590ae39f1f0edc95ef7fac6959c3c2fccaceb793c67d415",
+    "record_key": {
+     "field": "security_identity",
+     "security_id": "2889",
+     "symbol": "CIZBD86"
+    },
+    "request_id": "p168-a150fa653398d2b8",
+    "request_sha256": "0b8113cff974702cf402724c6c5a9f1b5e49da3b50059b4338932ebe63b9aec4",
+    "submitted_by": "agent3-p165"
+   },
+   "proposed_value_sha256": "a2b17653db0062600590ae39f1f0edc95ef7fac6959c3c2fccaceb793c67d415",
+   "request_id": "p168-a150fa653398d2b8"
+  },
+  {
+   "approval_path": "evidence/identity_record_approvals/p168-a2e43f60a6e67694.json",
+   "expected_approval_binding": {
+    "methodology_version": "p169.v1",
+    "original_value_sha256": null,
+    "proposed_value_sha256": "82b6f0420be2f7d22f6e320e30f049bfb95557a0e50ef0e93524833125901c05",
+    "record_key": {
+     "field": "security_identity",
+     "security_id": "9231",
+     "symbol": "CIZBD90"
+    },
+    "request_id": "p168-a2e43f60a6e67694",
+    "request_sha256": "65b15a594af3533e04990465480e0bdd265990117e17ff28e095387bf2fe5383",
+    "submitted_by": "agent3-p165"
+   },
+   "proposed_value_sha256": "82b6f0420be2f7d22f6e320e30f049bfb95557a0e50ef0e93524833125901c05",
+   "request_id": "p168-a2e43f60a6e67694"
+  }
+ ],
+ "verifier_module": "tools/p166_admission_integration.py"
+}

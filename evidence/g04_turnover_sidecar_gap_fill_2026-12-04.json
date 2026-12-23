@@ -1,0 +1,35 @@
+{
+ "artifact": "g04_turnover_sidecar_gap_fill",
+ "generated": "2026-12-04",
+ "admitted_records": 0,
+ "scope": "4 turnover_only_gap_dates per agent6_gap_separation_2026-12-03 (agent6 f1daba64)",
+ "source": "official NEPSE today_price totalTradedValue \u2014 same basis as canonical_record_turnover_v (P344-verified decimal-exact)",
+ "dates": {
+  "2026-11-30": {
+   "payload": "2026-11-30.json",
+   "sha256": "60e0b6d988e82c47f3276058d3dde2ff56b6c786c5011d1f3bf87fe5e45df65c",
+   "rows": 358
+  },
+  "2026-12-01": {
+   "payload": "2026-12-01.json",
+   "sha256": "1990c632f21db101b746b6ceed411dd24e250be48fc5d4e6715034e66245f6f3",
+   "rows": 350
+  },
+  "2026-12-02": {
+   "payload": "2026-12-02.json",
+   "sha256": "5868bd3ae62c9d742b81e07e6a29730e90ad57f451f2c6913629e10172cb288c",
+   "rows": 366
+  },
+  "2026-12-03": {
+   "payload": "2026-12-03.r3.json",
+   "sha256": "b963af3f1b3aaf47d8c0fb883029689dd29ca92e0947e98a1175b3485288a4c8",
+   "rows": 352
+  }
+ },
+ "total_rows": 1426,
+ "note": "evidence_sha256 binds each row to the exact staged payload revision; consumers may strip the extra column for sidecar schema",
+ "financial": {
+  "budget_usd": 0
+ },
+ "status": "READY_FOR_INDEPENDENT_REVIEW"
+}

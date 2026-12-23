@@ -31,6 +31,22 @@ def _load(name, path):
 rg = _load("release_gate", ROOT / "tools" / "release_gate.py")
 p160 = _load("p160_audit", ROOT / "tools" / "p160_record_admission_audit.py")
 p156 = _load("p156_ver", ROOT / "tools" / "p156_admission_verification.py")
+p154 = _load("p154_att", ROOT / "tools" / "p154_capture_attestation.py")
+
+KEY = bytes.fromhex("dd" * 32)
+
+
+def _envelope(kind, payload, key=KEY):
+    return {"kind": kind,
+            "attestation": {
+                "attestation_version": "p166.v1",
+                "signer_key_id": p154.key_id(key),
+                "payload": payload,
+                "signature": p154.sign(payload, key)}}
+
+
+def _payload(doc):
+    return doc["attestation"]["payload"]
 
 
 class Fixture(unittest.TestCase):
@@ -59,17 +75,13 @@ class Fixture(unittest.TestCase):
         self.request = json.loads(
             (self.root / "evidence" / "release_gate_request_t.json")
             .read_text())
-        (self.root / "evidence" / "release_gate_approval.json").write_text(
-            json.dumps({
-                "kind": "release_gate_approval",
-                "request_sha256": self.request["tier_report_sha256"],
-                "decision": "APPROVED", "reviewer": "batch",
-                "decided_at": "2026-12-01T00:00:00+00:00",
-                "rationale": "ok"}))
+        self.kid = p154.key_id(KEY)
+        self.keyring = self.tmp / "keyring.json"
+        self.keyring.write_text(json.dumps({"keys": [
+            {"key_id": self.kid, "key_hex": KEY.hex()}]}))
+        self._write_gate_approval(self.request)
         self.caproot = self.tmp / "caps"
         (self.caproot / "b" / "fragments").mkdir(parents=True)
-        self.keyring = self.tmp / "keyring.json"
-        self.keyring.write_text(json.dumps({"keys": []}))
         # approve record 0 only -> mixed batch
         rec0 = {"key": self.records[0]["key"],
                 "tier": self.records[0]["tier"],
@@ -77,15 +89,8 @@ class Fixture(unittest.TestCase):
         rsha = rg.record_sha256(rec0["key"])
         esha = rg.record_evidence_sha256(
             rec0, self.request, self.request["tier_report_sha256"])
-        (self.root / "evidence" / "record_approvals" /
-         f"{rsha}.json").write_text(json.dumps({
-             "kind": "release_record_approval", "record_sha256": rsha,
-             "evidence_sha256": esha,
-             "request_sha256": self.request["tier_report_sha256"],
-             "rule_version": "p159.v1", "decision": "APPROVED",
-             "reviewer": "rev-0",
-             "decided_at": "2026-12-01T01:00:00+00:00",
-             "rationale": "ok"}))
+        self._write_record_approval(rsha, esha, self.request,
+                                    reviewer="rev-0")
         self.rsha0, self.esha0 = rsha, esha
         res = rg.apply_records(self.root, "t",
                                trusted_keys=str(self.keyring),
@@ -95,11 +100,41 @@ class Fixture(unittest.TestCase):
             "release_record_admission_t.json"
         self.report = json.loads(self.report_path.read_text())
 
-    def _audit(self):
-        return p160.audit(self.root, str(self.report_path))
+    def _write_gate_approval(self, req, **over):
+        payload = {
+            "decision": "APPROVED",
+            "request_sha256": req["tier_report_sha256"],
+            "methodology_version": "release_gate.v1",
+            "reviewer": "batch",
+            "decided_at": "2026-12-01T00:00:00+00:00",
+            "rationale": "ok",
+        }
+        payload.update(over)
+        (self.root / "evidence" / "release_gate_approval.json") \
+            .write_text(json.dumps(_envelope(
+                "release_gate_approval", payload)))
 
-    def _replay(self):
-        return p160.replay(self.root)
+    def _write_record_approval(self, rsha, esha, req, **over):
+        payload = {
+            "record_sha256": rsha, "evidence_sha256": esha,
+            "request_sha256": req["tier_report_sha256"],
+            "rule_version": "p159.v1", "decision": "APPROVED",
+            "reviewer": "rev-x",
+            "decided_at": "2026-12-01T01:00:00+00:00",
+            "rationale": "ok",
+        }
+        payload.update(over)
+        (self.root / "evidence" / "record_approvals" /
+         f"{rsha}.json").write_text(json.dumps(_envelope(
+             "release_record_approval", payload)))
+
+    def _audit(self, **kw):
+        return p160.audit(self.root, str(self.report_path),
+                          trusted_keys=str(self.keyring), **kw)
+
+    def _replay(self, **kw):
+        return p160.replay(self.root, trusted_keys=str(self.keyring),
+                           **kw)
 
     def _verdict(self, audit, key0):
         for r in audit["records"]:
@@ -135,16 +170,10 @@ class EvidenceTampering(Fixture):
         req2 = json.loads(
             (self.root / "evidence" / "release_gate_request_t2.json")
             .read_text())
-        (self.root / "evidence" / "release_gate_approval.json").write_text(
-            json.dumps({
-                "kind": "release_gate_approval",
-                "request_sha256": req2["tier_report_sha256"],
-                "decision": "APPROVED", "reviewer": "batch",
-                "decided_at": "2026-12-01T00:00:00+00:00",
-                "rationale": "ok"}))
+        self._write_gate_approval(req2)
         # point audit at a report built against t2? simplest: audit old
         # report against mutated evidence -> INCONSISTENT/INCOMPLETE
-        a = p160.audit(self.root, str(self.report_path))
+        a = self._audit()
         v0 = self._verdict(a, "sid-1")
         self.assertIn(v0["verdict"], ("INCONSISTENT", "UNVERIFIABLE",
                                       "INCOMPLETE"))
@@ -164,7 +193,7 @@ class ApprovalTampering(Fixture):
         appr = self.root / "evidence" / "record_approvals" / \
             f"{self.rsha0}.json"
         doc = json.loads(appr.read_text())
-        doc["record_sha256"] = "0" * 64
+        doc["attestation"]["payload"]["record_sha256"] = "0" * 64
         appr.write_text(json.dumps(doc))
         a = self._audit()
         v0 = self._verdict(a, "sid-1")
@@ -176,8 +205,9 @@ class ApprovalTampering(Fixture):
         appr = self.root / "evidence" / "record_approvals" / \
             f"{self.rsha0}.json"
         doc = json.loads(appr.read_text())
-        doc["reviewer"] = "mallory"
-        doc["decided_at"] = "2999-01-01T00:00:00+00:00"
+        doc["attestation"]["payload"]["reviewer"] = "mallory"
+        doc["attestation"]["payload"]["decided_at"] = \
+            "2999-01-01T00:00:00+00:00"
         appr.write_text(json.dumps(doc))
         a = self._audit()
         v0 = self._verdict(a, "sid-1")
@@ -283,7 +313,7 @@ class ValidAlongsideInvalid(Fixture):
         appr = self.root / "evidence" / "record_approvals" / \
             f"{self.rsha0}.json"
         doc = json.loads(appr.read_text())
-        doc["rule_version"] = "p150.v0"
+        doc["attestation"]["payload"]["rule_version"] = "p150.v0"
         appr.write_text(json.dumps(doc))
         a = self._audit()
         v0 = self._verdict(a, "sid-1")
@@ -332,9 +362,11 @@ class P161OrphanFailClosed(Fixture):
     def test_cli_exit_nonzero_on_orphan(self):
         self._add_orphan()
         rc = self._cli(["audit", "--root", str(self.root),
-                        "--report", str(self.report_path)])
+                        "--report", str(self.report_path),
+                        "--trusted-keys", str(self.keyring)])
         self.assertNotEqual(rc, 0)
-        rc = self._cli(["replay", "--root", str(self.root), "--stamp", "t"])
+        rc = self._cli(["replay", "--root", str(self.root), "--stamp", "t",
+                        "--trusted-keys", str(self.keyring)])
         self.assertNotEqual(rc, 0)  # replay also fails closed on orphans
 
     def _cli(self, argv):
@@ -359,13 +391,7 @@ class P161ReplayStampSelection(Fixture):
         req = json.loads(
             (self.root / "evidence" / f"release_gate_request_{stamp}.json")
             .read_text())
-        (self.root / "evidence" / "release_gate_approval.json").write_text(
-            json.dumps({
-                "kind": "release_gate_approval",
-                "request_sha256": req["tier_report_sha256"],
-                "decision": "APPROVED", "reviewer": "batch",
-                "decided_at": "2026-12-01T00:00:00+00:00",
-                "rationale": "ok"}))
+        self._write_gate_approval(req)
         if approve_record is not None:
             rec = {"key": self.records[approve_record]["key"],
                    "tier": self.records[approve_record]["tier"],
@@ -373,15 +399,9 @@ class P161ReplayStampSelection(Fixture):
             rsha = rg.record_sha256(rec["key"])
             esha = rg.record_evidence_sha256(
                 rec, req, req["tier_report_sha256"])
-            (self.root / "evidence" / "record_approvals" /
-             f"{rsha}.json").write_text(json.dumps({
-                 "kind": "release_record_approval",
-                 "record_sha256": rsha, "evidence_sha256": esha,
-                 "request_sha256": req["tier_report_sha256"],
-                 "rule_version": "p159.v1", "decision": "APPROVED",
-                 "reviewer": "rev-x",
-                 "decided_at": "2026-12-01T02:00:00+00:00",
-                 "rationale": "ok"}))
+            self._write_record_approval(
+                rsha, esha, req, reviewer="rev-x",
+                decided_at="2026-12-01T02:00:00+00:00")
         res = rg.apply_records(self.root, stamp,
                                trusted_keys=str(self.keyring),
                                captures_root=self.caproot)
@@ -390,7 +410,7 @@ class P161ReplayStampSelection(Fixture):
 
     def test_stamp_selects_exact_report(self):
         # baseline: stamp t reconciles before t2 exists
-        r0 = p160.replay(self.root, "t")
+        r0 = p160.replay(self.root, "t", trusted_keys=str(self.keyring))
         self.assertEqual(r0["status"], "RECONCILED")
         self.assertTrue(r0["report"].endswith("_t.json"))
         # approvals are evidence-scoped (not stamp-scoped): remove sid-1's
@@ -399,23 +419,23 @@ class P161ReplayStampSelection(Fixture):
          f"{self.rsha0}.json").unlink()
         rep2, res2 = self._make_second_report(stamp="t2",
                                               approve_record=1)
-        r2 = p160.replay(self.root, "t2")
+        r2 = p160.replay(self.root, "t2", trusted_keys=str(self.keyring))
         self.assertEqual(r2["status"], "RECONCILED")
         self.assertTrue(r2["report"].endswith("_t2.json"))
         self.assertEqual(r2["admitted_records"], 1)
         # t2 released a different record (sid-2) than t (sid-1)
-        a2 = p160.audit(self.root, str(rep2), check_log=True)
+        a2 = p160.audit(self.root, str(rep2), check_log=True, trusted_keys=str(self.keyring))
         rel = [r for r in a2["records"]
                if r["reported_state"] == "RELEASED"]
         self.assertEqual(rel[0]["key"][0], "sid-2")
         # approvals are evidence-scoped, not stamp-scoped: once sid-2's
         # approval exists, replaying the older t report legitimately
         # diverges (its BLOCKED_APPROVAL is no longer reproducible)
-        r1 = p160.replay(self.root, "t")
+        r1 = p160.replay(self.root, "t", trusted_keys=str(self.keyring))
         self.assertEqual(r1["status"], "DIVERGENT")
 
     def test_missing_stamp_fails_clearly(self):
-        r = p160.replay(self.root, "nonexistent-stamp")
+        r = p160.replay(self.root, "nonexistent-stamp", trusted_keys=str(self.keyring))
         self.assertEqual(r["status"], "UNVERIFIABLE")
         self.assertEqual(r["admitted_records"], 0)
         self.assertTrue(any("nonexistent-stamp" in p
@@ -423,7 +443,7 @@ class P161ReplayStampSelection(Fixture):
 
     def test_no_substitution_for_missing_stamp(self):
         # report "t" exists; asking for "zzz" must not replay "t"
-        r = p160.replay(self.root, "zzz")
+        r = p160.replay(self.root, "zzz", trusted_keys=str(self.keyring))
         self.assertNotEqual(r.get("report"), str(self.report_path))
         self.assertEqual(r["status"], "UNVERIFIABLE")
 

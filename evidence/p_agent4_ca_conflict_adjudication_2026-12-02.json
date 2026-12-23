@@ -1,0 +1,1321 @@
+{
+ "artifact": "p_agent4_ca_conflict_adjudication",
+ "generated": "2026-12-02",
+ "agent": 4,
+ "groups_adjudicated": 36,
+ "classification_counts": {
+  "FINAL_APPROVED_AT_AGM": 30,
+  "NO_AGM_EVIDENCE": 5,
+  "AGM_AMOUNTS_DIFFER": 1
+ },
+ "cancellations": [
+  {
+   "symbol": "BHPL",
+   "headline": "Information about 7th AGM [BHPL] ",
+   "added_date": "2023-04-17T12:42:17.347",
+   "classification": "CANCELLATION_UNRESOLVED",
+   "later_records": 0
+  }
+ ],
+ "results": [
+  {
+   "symbol": "ALBSL",
+   "fy": "2078-2079",
+   "fy_canonical": "2021-2022",
+   "n_proposals": 3,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.0,
+     "bonus_share": 0.0,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 0.7143,
+     "bonus_share": 14.2857,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 1.0526,
+     "bonus_share": 20.0,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2023-03-25",
+     "book_close_date": "2023-03-10",
+     "cash_dividend": 0.7143,
+     "bonus_share": 14.2857,
+     "added_date": "2023-02-28T18:56:33.77",
+     "source_sha256": "2065228ed4f4c94dbd07c6cfd9c0dabba90deb62acffad9ad849bd6c95d65cab"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 1,
+     "agm_date": "2023-03-25"
+    }
+   ]
+  },
+  {
+   "symbol": "ALICL",
+   "fy": "2079-2080",
+   "fy_canonical": "2022-2023",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.4078,
+     "bonus_share": 7.75,
+     "right_share": 42.0
+    },
+    {
+     "cash_dividend": 0.4078,
+     "bonus_share": 7.75,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2024-03-01",
+     "book_close_date": "2024-02-20",
+     "cash_dividend": 0.4078,
+     "bonus_share": 7.75,
+     "added_date": "2024-02-08T10:02:33.303",
+     "source_sha256": "90c930da04454eb670093d03a8af417bdc3e453ecab1ad8c743335c52698c494"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2024-03-01"
+    },
+    {
+     "proposal_index": 1,
+     "agm_date": "2024-03-01"
+    }
+   ]
+  },
+  {
+   "symbol": "API",
+   "fy": "2080-2081",
+   "fy_canonical": "2023-2024",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.2632,
+     "bonus_share": 5.0,
+     "right_share": 30.0
+    },
+    {
+     "cash_dividend": 0.4737,
+     "bonus_share": 9.0,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2024-10-27",
+     "book_close_date": "2024-10-18",
+     "cash_dividend": 0.2632,
+     "bonus_share": 5.0,
+     "added_date": "2024-10-06T10:44:13.097",
+     "source_sha256": "346d007571c334e4254c90f844a2eb023832d59e93d7d640fd685c53bf2b79f6"
+    },
+    {
+     "agm_date": "2024-10-17",
+     "book_close_date": "2024-10-02",
+     "cash_dividend": 0.4737,
+     "bonus_share": 9.0,
+     "added_date": "2024-09-16T10:47:08.673",
+     "source_sha256": "346d007571c334e4254c90f844a2eb023832d59e93d7d640fd685c53bf2b79f6"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2024-10-27"
+    },
+    {
+     "proposal_index": 1,
+     "agm_date": "2024-10-17"
+    }
+   ]
+  },
+  {
+   "symbol": "CZBIL",
+   "fy": "2082-2083",
+   "fy_canonical": "2025-2026",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.2,
+     "bonus_share": 3.8,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 3.8,
+     "bonus_share": 0.2,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2026-10-14",
+     "book_close_date": "2026-10-05",
+     "cash_dividend": 0.2,
+     "bonus_share": 3.8,
+     "added_date": "2026-09-22T17:28:45.807",
+     "source_sha256": "777f998a32304c088d7479048b6b3db45d3b88e0f476a9cad034cdbe0af850e1"
+    },
+    {
+     "agm_date": "2026-06-17",
+     "book_close_date": "2026-06-09",
+     "cash_dividend": 0.0,
+     "bonus_share": 0.0,
+     "added_date": "2026-05-26T17:57:53.313",
+     "source_sha256": "777f998a32304c088d7479048b6b3db45d3b88e0f476a9cad034cdbe0af850e1"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2026-10-14"
+    }
+   ]
+  },
+  {
+   "symbol": "DDBL",
+   "fy": "2078-2079",
+   "fy_canonical": "2021-2022",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 11.052632,
+     "bonus_share": 10.0,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 1.053,
+     "bonus_share": 20.0,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2023-03-14",
+     "book_close_date": "2023-03-03",
+     "cash_dividend": 11.052632,
+     "bonus_share": 10.0,
+     "added_date": "2023-02-21T10:49:53.027",
+     "source_sha256": "4141e36aa2d851f0e7b094f168c96678133285f35cfb6f2c8305995aa30c7f23"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2023-03-14"
+    }
+   ]
+  },
+  {
+   "symbol": "GMFIL",
+   "fy": "2078-2079",
+   "fy_canonical": "2021-2022",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.34,
+     "bonus_share": 6.5,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 0.37,
+     "bonus_share": 7.0,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2023-02-10",
+     "book_close_date": "2023-02-03",
+     "cash_dividend": 0.34,
+     "bonus_share": 6.5,
+     "added_date": "2023-01-18T15:18:07.793",
+     "source_sha256": "d383c450ce3b222b584bb0c8f600db110e8e5199dc1078f8d2fe906f304bfba6"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2023-02-10"
+    }
+   ]
+  },
+  {
+   "symbol": "IGI",
+   "fy": "2078-2079",
+   "fy_canonical": "2021-2022",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.32,
+     "bonus_share": 6.0,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 0.34,
+     "bonus_share": 6.5,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2023-01-23",
+     "book_close_date": "2023-01-11",
+     "cash_dividend": 0.32,
+     "bonus_share": 6.0,
+     "added_date": "2023-01-02T14:33:36.083",
+     "source_sha256": "089ec9b0d784cf8aee727802ea002542395e89588472417e7e8522501fc5af85"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2023-01-23"
+    }
+   ]
+  },
+  {
+   "symbol": "ILI",
+   "fy": "2079-2080",
+   "fy_canonical": "2022-2023",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 1.3158,
+     "bonus_share": 25.0,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 9.5,
+     "bonus_share": 25.0,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2024-06-10",
+     "book_close_date": "2024-05-27",
+     "cash_dividend": 1.3158,
+     "bonus_share": 25.0,
+     "added_date": "2024-06-23T16:07:19.147",
+     "source_sha256": "bf57ec14188b8257f9dd09f09834e2e3ba1a3da69a027f52ab2058bb95d8c8f8"
+    },
+    {
+     "agm_date": "2024-06-10",
+     "book_close_date": "2024-05-27",
+     "cash_dividend": 1.3158,
+     "bonus_share": 25.0,
+     "added_date": "2024-05-16T16:06:22.18",
+     "source_sha256": "bf57ec14188b8257f9dd09f09834e2e3ba1a3da69a027f52ab2058bb95d8c8f8"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2024-06-10"
+    },
+    {
+     "proposal_index": 0,
+     "agm_date": "2024-06-10"
+    }
+   ]
+  },
+  {
+   "symbol": "JALPA",
+   "fy": "2078-2079",
+   "fy_canonical": "2021-2022",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.75,
+     "bonus_share": 14.25,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 3.8421,
+     "bonus_share": 73.0,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2023-06-19",
+     "book_close_date": "2023-06-06",
+     "cash_dividend": 0.75,
+     "bonus_share": 14.25,
+     "added_date": "2023-05-28T19:42:11.607",
+     "source_sha256": "e73a8d32722567a29acf22428ebeef9dfff062efe294124673045230d8c9513f"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2023-06-19"
+    }
+   ]
+  },
+  {
+   "symbol": "JBLB",
+   "fy": "2081-2082",
+   "fy_canonical": "2024-2025",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.7368,
+     "bonus_share": 14.0,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 0.7368,
+     "bonus_share": 14.00000245,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2026-01-13",
+     "book_close_date": "2026-01-05",
+     "cash_dividend": 0.7368,
+     "bonus_share": 14.0,
+     "added_date": "2026-01-13T19:57:57.923",
+     "source_sha256": "e784cf16b3379cc5b01a82bb39fd95ba2b967cb6ba58243e78887d7a71f49c5a"
+    },
+    {
+     "agm_date": "2026-01-13",
+     "book_close_date": "2026-01-05",
+     "cash_dividend": 0.7368,
+     "bonus_share": 14.0,
+     "added_date": "2025-12-23T10:54:25.047",
+     "source_sha256": "e784cf16b3379cc5b01a82bb39fd95ba2b967cb6ba58243e78887d7a71f49c5a"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2026-01-13"
+    },
+    {
+     "proposal_index": 0,
+     "agm_date": "2026-01-13"
+    }
+   ]
+  },
+  {
+   "symbol": "JBLB",
+   "fy": "2078-2079",
+   "fy_canonical": "2021-2022",
+   "n_proposals": 3,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.714,
+     "bonus_share": 14.285,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 7.15,
+     "bonus_share": 26.0,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 9.3684,
+     "bonus_share": 28.0,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2023-04-13",
+     "book_close_date": "2023-03-31",
+     "cash_dividend": 0.714,
+     "bonus_share": 14.285,
+     "added_date": "2023-03-24T16:59:55.707",
+     "source_sha256": "e784cf16b3379cc5b01a82bb39fd95ba2b967cb6ba58243e78887d7a71f49c5a"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2023-04-13"
+    }
+   ]
+  },
+  {
+   "symbol": "LGIL",
+   "fy": "2078-2079",
+   "fy_canonical": "2021-2022",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.3679,
+     "bonus_share": 6.99,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 0.35,
+     "bonus_share": 7.0,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2023-02-23",
+     "book_close_date": "2023-02-10",
+     "cash_dividend": 0.3679,
+     "bonus_share": 6.99,
+     "added_date": "2023-02-02T10:21:29.583",
+     "source_sha256": "4df466632b79d8ea09e95ba6785293ad28dc3f702354185bcf80532df823e251"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2023-02-23"
+    }
+   ]
+  },
+  {
+   "symbol": "LICN",
+   "fy": "2077-2078",
+   "fy_canonical": "2020-2021",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.0,
+     "bonus_share": 0.0,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 1.052631569,
+     "bonus_share": 20.0,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2023-08-02",
+     "book_close_date": "2023-07-25",
+     "cash_dividend": 0.0,
+     "bonus_share": 0.0,
+     "added_date": "2023-07-11T16:56:19.497",
+     "source_sha256": "f83848a4674a8c07d5a08452264a4c343c758c47e7cd90b459ea4061ec653c71"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2023-08-02"
+    }
+   ]
+  },
+  {
+   "symbol": "MEGA",
+   "fy": "2078-2079",
+   "fy_canonical": "2021-2022",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 3.79,
+     "bonus_share": 4.0,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 3.83,
+     "bonus_share": 4.0,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2022-12-22",
+     "book_close_date": "2022-12-09",
+     "cash_dividend": 3.79,
+     "bonus_share": 4.0,
+     "added_date": "2022-12-01T10:38:39.117",
+     "source_sha256": "15b2f6a4091319f2cac439df3ab2e41fcee279ccaadc13f7171179f8717780e2"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2022-12-22"
+    }
+   ]
+  },
+  {
+   "symbol": "MEGA",
+   "fy": "2077-2078",
+   "fy_canonical": "2020-2021",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 2.07,
+     "bonus_share": 10.0,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 0.0,
+     "bonus_share": 12.07,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [],
+   "classification": "NO_AGM_EVIDENCE"
+  },
+  {
+   "symbol": "MLBBL",
+   "fy": "2080-2081",
+   "fy_canonical": "2023-2024",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.75,
+     "bonus_share": 14.25,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 0.714,
+     "bonus_share": 14.286,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [],
+   "classification": "NO_AGM_EVIDENCE"
+  },
+  {
+   "symbol": "MSLB",
+   "fy": "2078-2079",
+   "fy_canonical": "2021-2022",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.75,
+     "bonus_share": 14.25,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 5.0,
+     "bonus_share": 20.0,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2023-04-22",
+     "book_close_date": "2023-04-12",
+     "cash_dividend": 0.75,
+     "bonus_share": 14.25,
+     "added_date": "2023-03-29T10:33:50.527",
+     "source_sha256": "911d2c95740b8404535a54f864e26f147c84dae28d6b699637ba96c8b954f5e6"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2023-04-22"
+    }
+   ]
+  },
+  {
+   "symbol": "NESDO",
+   "fy": "2078-2079",
+   "fy_canonical": "2021-2022",
+   "n_proposals": 3,
+   "proposal_values": [
+    {
+     "cash_dividend": 15.0,
+     "bonus_share": 0.0,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 23.6842105255,
+     "bonus_share": 50.0,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 23.6842105255,
+     "bonus_share": 50.0,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2080-06-26",
+     "book_close_date": "2080-06-18",
+     "cash_dividend": 15.0,
+     "bonus_share": 0.0,
+     "added_date": "2023-11-10T14:34:32.587",
+     "source_sha256": "8a15e9007d61ff0242ef4fb53887f67df6ffa678e25447abd16ff8a1ab85f318"
+    },
+    {
+     "agm_date": "2080-06-26",
+     "book_close_date": "2080-06-18",
+     "cash_dividend": 15.0,
+     "bonus_share": 0.0,
+     "added_date": "2023-10-14T14:27:10.253",
+     "source_sha256": "8a15e9007d61ff0242ef4fb53887f67df6ffa678e25447abd16ff8a1ab85f318"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2080-06-26"
+    },
+    {
+     "proposal_index": 0,
+     "agm_date": "2080-06-26"
+    }
+   ]
+  },
+  {
+   "symbol": "NICL",
+   "fy": "2080-2081",
+   "fy_canonical": "2023-2024",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.79,
+     "bonus_share": 15.0,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 0.0,
+     "bonus_share": 0.0,
+     "right_share": 40.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2025-04-01",
+     "book_close_date": "2025-03-20",
+     "cash_dividend": 0.79,
+     "bonus_share": 15.0,
+     "added_date": "2025-03-11T10:37:35.683",
+     "source_sha256": "7c74c9c57bac2a681dd81f131ff62657cdb77735561c4a23224fa077f8234027"
+    },
+    {
+     "agm_date": "2024-05-17",
+     "book_close_date": "2024-05-09",
+     "cash_dividend": 0.0,
+     "bonus_share": 0.0,
+     "added_date": "2024-04-30T19:20:12.737",
+     "source_sha256": "7c74c9c57bac2a681dd81f131ff62657cdb77735561c4a23224fa077f8234027"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2025-04-01"
+    },
+    {
+     "proposal_index": 1,
+     "agm_date": "2024-05-17"
+    }
+   ]
+  },
+  {
+   "symbol": "NMFBS",
+   "fy": "2078-2079",
+   "fy_canonical": "2021-2022",
+   "n_proposals": 3,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.0,
+     "bonus_share": 15.0,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 0.0,
+     "bonus_share": 34.45,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 0.0,
+     "bonus_share": 38.5,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2023-04-28",
+     "book_close_date": "2023-04-17",
+     "cash_dividend": 0.0,
+     "bonus_share": 15.0,
+     "added_date": "2023-04-03T12:39:33.78",
+     "source_sha256": "04cd040796f9f5bf1d7bead9983f866862c6efec63b187f920d2f5bbb7fa7148"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2023-04-28"
+    }
+   ]
+  },
+  {
+   "symbol": "PICL",
+   "fy": "2078-2079",
+   "fy_canonical": "2021-2022",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.175,
+     "bonus_share": 3.325,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 0.342,
+     "bonus_share": 6.5,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2023-03-30",
+     "book_close_date": "2023-03-17",
+     "cash_dividend": 0.0,
+     "bonus_share": 3.325,
+     "added_date": "2023-03-07T18:02:54.783",
+     "source_sha256": "f0acf158db96ad4890508fe93fd61c4a6ca75e0f994bb8e5c90bff88991a6737"
+    }
+   ],
+   "classification": "AGM_AMOUNTS_DIFFER",
+   "agm_matches": []
+  },
+  {
+   "symbol": "PMLI",
+   "fy": "2077-2078",
+   "fy_canonical": "2020-2021",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.5158,
+     "bonus_share": 9.8,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 0.526,
+     "bonus_share": 10.0,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2023-06-09",
+     "book_close_date": "2023-05-26",
+     "cash_dividend": 0.5158,
+     "bonus_share": 9.8,
+     "added_date": "2023-05-21T10:23:41.297",
+     "source_sha256": "44c86b5d56674c8607e8116ca700d8d7c766ead242ee0f668d8f3dd81b4561f8"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2023-06-09"
+    }
+   ]
+  },
+  {
+   "symbol": "RSDC",
+   "fy": "2080-2081",
+   "fy_canonical": "2023-2024",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.5,
+     "bonus_share": 9.5,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 0.4528,
+     "bonus_share": 8.6,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [],
+   "classification": "NO_AGM_EVIDENCE"
+  },
+  {
+   "symbol": "SALICO",
+   "fy": "2078-2079",
+   "fy_canonical": "2021-2022",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.6526,
+     "bonus_share": 12.4,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 0.6579,
+     "bonus_share": 12.5,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2023-02-23",
+     "book_close_date": "2023-02-10",
+     "cash_dividend": 0.6526,
+     "bonus_share": 12.4,
+     "added_date": "2023-02-01T18:39:11.63",
+     "source_sha256": "01978f53e81bf190df2b0d7b59b2e99a88f4f88816c9ec220b4988de926ca042"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2023-02-23"
+    }
+   ]
+  },
+  {
+   "symbol": "SALICO",
+   "fy": "2077-2078",
+   "fy_canonical": "2020-2021",
+   "n_proposals": 3,
+   "proposal_values": [
+    {
+     "cash_dividend": 1.05263,
+     "bonus_share": 20.0,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 1.05263,
+     "bonus_share": 20.0,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 0.5798,
+     "bonus_share": 11.0,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2022-05-11",
+     "book_close_date": "2022-04-29",
+     "cash_dividend": 1.05263,
+     "bonus_share": 20.0,
+     "added_date": "2022-04-22T10:28:08.2",
+     "source_sha256": "01978f53e81bf190df2b0d7b59b2e99a88f4f88816c9ec220b4988de926ca042"
+    },
+    {
+     "agm_date": "2022-05-11",
+     "book_close_date": "2022-04-29",
+     "cash_dividend": 1.05263,
+     "bonus_share": 20.0,
+     "added_date": "2022-04-20T10:55:21.787",
+     "source_sha256": "01978f53e81bf190df2b0d7b59b2e99a88f4f88816c9ec220b4988de926ca042"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2022-05-11"
+    },
+    {
+     "proposal_index": 1,
+     "agm_date": "2022-05-11"
+    },
+    {
+     "proposal_index": 0,
+     "agm_date": "2022-05-11"
+    },
+    {
+     "proposal_index": 1,
+     "agm_date": "2022-05-11"
+    }
+   ]
+  },
+  {
+   "symbol": "SBL",
+   "fy": "2082-2083",
+   "fy_canonical": "2025-2026",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 10.0,
+     "bonus_share": 10.0,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 5.53,
+     "bonus_share": 5.0,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2026-10-14",
+     "book_close_date": "2026-10-02",
+     "cash_dividend": 10.0,
+     "bonus_share": 10.0,
+     "added_date": "2026-09-22T10:04:21.753",
+     "source_sha256": "7156f17ad5a0f625a3a4c81a158cebf48cc0a45249ce988cffbd7d94f76c7c73"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2026-10-14"
+    }
+   ]
+  },
+  {
+   "symbol": "SIFC",
+   "fy": "2080-2081",
+   "fy_canonical": "2023-2024",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 6.4,
+     "bonus_share": 0.0,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 0.0982,
+     "bonus_share": 1.8659,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [],
+   "classification": "NO_AGM_EVIDENCE"
+  },
+  {
+   "symbol": "SIL",
+   "fy": "2078-2079",
+   "fy_canonical": "2021-2022",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.4737,
+     "bonus_share": 9.0,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 9.4737,
+     "bonus_share": 0.0,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2023-01-13",
+     "book_close_date": "2023-01-02",
+     "cash_dividend": 0.4737,
+     "bonus_share": 9.0,
+     "added_date": "2022-12-23T11:29:48.027",
+     "source_sha256": "7543573a10328f7e1722ccf846c5810832959a1989e00780e7839e25739a5dc3"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2023-01-13"
+    }
+   ]
+  },
+  {
+   "symbol": "SJLIC",
+   "fy": "2079-2080",
+   "fy_canonical": "2022-2023",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 24.74,
+     "bonus_share": 10.26,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 0.0,
+     "bonus_share": 0.0,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2024-05-03",
+     "book_close_date": "2024-04-19",
+     "cash_dividend": 24.74,
+     "bonus_share": 10.26,
+     "added_date": "2024-04-12T16:13:57.547",
+     "source_sha256": "6c5072d22110489319db0a757b3e8b558a2a6cd895027b0252d6dbad45b79af7"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2024-05-03"
+    }
+   ]
+  },
+  {
+   "symbol": "SLBSL",
+   "fy": "2078-2079",
+   "fy_canonical": "2021-2022",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 5.0,
+     "bonus_share": 10.0,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 11.05263,
+     "bonus_share": 10.0,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2023-07-07",
+     "book_close_date": "2023-06-29",
+     "cash_dividend": 5.0,
+     "bonus_share": 10.0,
+     "added_date": "2023-06-16T10:37:34.533",
+     "source_sha256": "5c177986ab33d6037ac19a54cddc76a9160b2dbf8e83962b0ab946fb304312d2"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2023-07-07"
+    }
+   ]
+  },
+  {
+   "symbol": "SMFBS",
+   "fy": "2081-2082",
+   "fy_canonical": "2024-2025",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.0,
+     "bonus_share": 0.0,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 0.5,
+     "bonus_share": 9.5,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2026-07-14",
+     "book_close_date": "2026-07-06",
+     "cash_dividend": 0.0,
+     "bonus_share": 0.0,
+     "added_date": "2026-06-24T15:37:20.18",
+     "source_sha256": "4123fb31e78d39779a4e21e947cfe951a758954c8ba42944aba2da2dab8594b5"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2026-07-14"
+    }
+   ]
+  },
+  {
+   "symbol": "SMH",
+   "fy": "2081-2082",
+   "fy_canonical": "2024-2025",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 1.11,
+     "bonus_share": 20.0,
+     "right_share": 100.0
+    },
+    {
+     "cash_dividend": 5.63,
+     "bonus_share": 7.0,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [],
+   "classification": "NO_AGM_EVIDENCE"
+  },
+  {
+   "symbol": "SPIL",
+   "fy": "2078-2079",
+   "fy_canonical": "2021-2022",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.75,
+     "bonus_share": 14.25,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 10.0,
+     "bonus_share": 5.0,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2023-01-13",
+     "book_close_date": "2023-01-06",
+     "cash_dividend": 0.75,
+     "bonus_share": 14.25,
+     "added_date": "2022-12-26T10:53:29.767",
+     "source_sha256": "c56ec7e5030b8ac1db25e55f8091438dc1e5e86f0e3b5419b05e111ff60baa13"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2023-01-13"
+    }
+   ]
+  },
+  {
+   "symbol": "SPIL",
+   "fy": "2077-2078",
+   "fy_canonical": "2020-2021",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.75,
+     "bonus_share": 14.25,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 7.5,
+     "bonus_share": 7.5,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2022-02-04",
+     "book_close_date": "2022-01-19",
+     "cash_dividend": 0.75,
+     "bonus_share": 14.25,
+     "added_date": "2022-01-13T15:36:17.557",
+     "source_sha256": "c56ec7e5030b8ac1db25e55f8091438dc1e5e86f0e3b5419b05e111ff60baa13"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2022-02-04"
+    }
+   ]
+  },
+  {
+   "symbol": "SWMF",
+   "fy": "2080-2081",
+   "fy_canonical": "2023-2024",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.9623505,
+     "bonus_share": 6.0,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 1.0,
+     "bonus_share": 6.0,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2025-01-12",
+     "book_close_date": "2025-01-05",
+     "cash_dividend": 0.9623505,
+     "bonus_share": 6.0,
+     "added_date": "2024-12-23T16:09:23.307",
+     "source_sha256": "7bca715958f87f60c0907b96ce0c5529526afa8b05ad12504f6240658040705c"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2025-01-12"
+    }
+   ]
+  },
+  {
+   "symbol": "ULI",
+   "fy": "2077-2078",
+   "fy_canonical": "2020-2021",
+   "n_proposals": 2,
+   "proposal_values": [
+    {
+     "cash_dividend": 0.0,
+     "bonus_share": 8.97,
+     "right_share": 0.0
+    },
+    {
+     "cash_dividend": 0.4553,
+     "bonus_share": 8.65,
+     "right_share": 0.0
+    }
+   ],
+   "agm_evidence": [
+    {
+     "agm_date": "2023-02-09",
+     "book_close_date": "2023-01-30",
+     "cash_dividend": 0.0,
+     "bonus_share": 8.97,
+     "added_date": "2023-01-18T10:41:15.85",
+     "source_sha256": "c829856f9510c9134f686ac50ee6f93c53a50a8e6d9028470fdd33edc09b6f65"
+    }
+   ],
+   "classification": "FINAL_APPROVED_AT_AGM",
+   "agm_matches": [
+    {
+     "proposal_index": 0,
+     "agm_date": "2023-02-09"
+    }
+   ]
+  }
+ ],
+ "notes": "AGM-approved amounts are the strongest acquired declaration evidence; units remain percent-candidates; no ex-dates inferred; admitted_records=0.",
+ "admitted_records": 0
+}

@@ -20,13 +20,18 @@ recorded human decision. No source data is mutated.
 import argparse
 import csv
 import hashlib
+import hmac
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
 TIER_A = "A_VERIFIED_PENDING_RELEASE"
 REQUEST_GLOB = "release_gate_request_*.json"
 APPROVAL_NAME = "release_gate_approval.json"
+APPROVAL_ATTEST_VERSION = "p166.v1"
+GATE_METHODOLOGY_VERSION = "release_gate.v1"
+KEYRING_ENV = "NEPSE_OPERATOR_KEYRING"
 
 # P157 release states — no automatic transition into APPROVED/RELEASED.
 RELEASE_STATES = {
@@ -48,6 +53,20 @@ _BLOCKING_STATES = {
 # States that are research-safe and never block the gate.
 _RESEARCH_STATES = {"DECLARED_UNATTESTED", "VERIFIED_AUTHENTIC",
                     "ELIGIBLE_FOR_REVIEW"}
+
+
+def _p154():
+    try:
+        from tools import p154_capture_attestation
+        return p154_capture_attestation
+    except ImportError:
+        import importlib.util
+        p = Path(__file__).resolve().parent / "p154_capture_attestation.py"
+        spec = importlib.util.spec_from_file_location(
+            "p154_capture_attestation", p)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
 
 
 def _p156():
@@ -142,32 +161,130 @@ def build_request(tiers_path, stamp):
     return request, out
 
 
-def verify_approval(approval_path, request):
-    """Return (errors, approval). Fail-closed: any defect -> errors."""
+def _gate_keyring(trusted_keys):
+    """Operator keyring for approval signatures: explicit
+    --trusted-keys path first, then NEPSE_OPERATOR_KEYRING. Returns
+    ({key_id: key_bytes}, error_or_None). Fail-closed: unloadable or
+    absent keyring yields an empty ring and an error string."""
+    path = trusted_keys or os.environ.get(KEYRING_ENV)
+    if not path:
+        return {}, "operator_keyring_absent"
+    try:
+        return _p156().load_keyring(str(path)), None
+    except Exception as e:
+        return {}, f"keyring_error:{e}"
+
+
+def _payload_dt_errors(payload: dict, now: datetime) -> list:
+    """Shared timestamp/expiry checks for signed approval payloads."""
+    errs = []
+    try:
+        decided = datetime.fromisoformat(
+            str(payload.get("decided_at")).replace("Z", "+00:00"))
+        if decided.tzinfo is None or decided.utcoffset() is None:
+            errs.append("decided_at_missing_timezone")
+        elif decided > now:
+            errs.append("decided_at_in_future")
+    except (TypeError, ValueError):
+        errs.append("decided_at_invalid")
+    exp = payload.get("expires_at")
+    if exp is not None:
+        try:
+            ex = datetime.fromisoformat(str(exp).replace("Z", "+00:00"))
+            if ex.tzinfo is None or ex.utcoffset() is None:
+                errs.append("expires_at_not_timezone_aware")
+            elif ex <= now:
+                errs.append("approval_expired")
+        except (TypeError, ValueError):
+            errs.append("expires_at_invalid")
+    return errs
+
+
+def _attested_payload(doc: dict, kind: str, keyring: dict) -> tuple:
+    """Authenticate a p166.v1 attestation envelope. Returns
+    (errors, payload). A plaintext document — even one whose declared
+    hashes all match — is rejected."""
+    if not isinstance(doc, dict) or doc.get("kind") != kind:
+        return ["approval_kind_mismatch"], None
+    att = doc.get("attestation")
+    if not isinstance(att, dict):
+        return ["unsigned_approval_not_accepted"], None
+    if att.get("attestation_version") != APPROVAL_ATTEST_VERSION:
+        return ["attestation_version_unsupported"], None
+    payload = att.get("payload")
+    sig = att.get("signature")
+    kid = att.get("signer_key_id")
+    if not isinstance(payload, dict) or not isinstance(sig, str) or not kid:
+        return ["malformed_attestation"], None
+    if not keyring:
+        return ["operator_keyring_absent"], payload
+    key = keyring.get(kid)
+    if key is None:
+        return ["unknown_signer_key_id"], payload
+    try:
+        want = _p154().sign(payload, key)
+    except Exception as e:
+        return [f"signature_check_error:{e}"], payload
+    if not hmac.compare_digest(sig, want):
+        return ["invalid_signature"], payload
+    return [], payload
+
+
+def verify_approval(approval_path, request, keyring=None):
+    """Fail-closed gate-approval verification (A59/A70): requires an
+    HMAC-attested p166.v1 envelope signed by an authorized external
+    keyring key. The signed payload binds the exact tier-report hash
+    (request_sha256), methodology version, decision, reviewer,
+    timestamps, expiry and rationale. Plaintext APPROVED documents
+    are rejected even when every declared hash matches."""
     errors = []
     try:
-        approval = json.loads(Path(approval_path).read_text())
+        doc = json.loads(Path(approval_path).read_text())
     except (OSError, ValueError) as e:
         return [f"approval_unreadable:{e}"], None
-    if approval.get("kind") != "release_gate_approval":
-        errors.append("approval_kind_mismatch")
-    if approval.get("decision") != "APPROVED":
+    keyring = keyring if keyring is not None else {}
+    att_errors, payload = _attested_payload(
+        doc, "release_gate_approval", keyring)
+    errors.extend(att_errors)
+    if payload is None:
+        return errors, doc
+    if payload.get("decision") != "APPROVED":
         errors.append("decision_not_approved")
-    if approval.get("request_sha256") != request["tier_report_sha256"]:
+    if payload.get("request_sha256") != request["tier_report_sha256"]:
         errors.append("request_sha256_mismatch")
-    if not str(approval.get("reviewer") or "").strip():
+    if payload.get("methodology_version") != GATE_METHODOLOGY_VERSION:
+        errors.append("methodology_version_mismatch")
+    if not str(payload.get("reviewer") or "").strip():
         errors.append("missing_reviewer")
-    try:
-        decided = datetime.fromisoformat(str(approval.get("decided_at")))
-        if decided.utcoffset() is None:
-            errors.append("decided_at_missing_timezone")
-        elif decided > datetime.now(timezone.utc):
-            errors.append("decided_at_in_future")
-    except (TypeError, ValueError):
-        errors.append("decided_at_invalid")
-    if not str(approval.get("rationale") or "").strip():
+    if not str(payload.get("rationale") or "").strip():
         errors.append("missing_rationale")
-    return errors, approval
+    errors.extend(_payload_dt_errors(payload, datetime.now(timezone.utc)))
+    # revocation: approval file sha or signed-payload sha listed in
+    # evidence/release_gate_revocations.json -> never admit.
+    root = Path(approval_path).resolve().parent.parent
+    rev_path = root / "evidence" / "release_gate_revocations.json"
+    if rev_path.exists():
+        try:
+            rev = json.loads(rev_path.read_text())
+            revoked = set()
+            if isinstance(rev, dict):
+                for k in ("revoked_approval_sha256",
+                          "revoked_request_sha256"):
+                    revoked.update(rev.get(k) or [])
+                revoked.update(rev.get("revoked_payload_sha256") or [])
+            elif isinstance(rev, list):
+                revoked.update(rev)
+            file_sha = hashlib.sha256(
+                Path(approval_path).read_bytes()).hexdigest()
+            # same canonicalization as canonical_release's
+            # verify_release_gate_approval revocation check
+            payload_sha = hashlib.sha256(json.dumps(
+                payload, sort_keys=True).encode()).hexdigest()
+            if file_sha in revoked or payload_sha in revoked:
+                errors.append("approval_revoked")
+        except Exception:
+            errors.append("revocations_unreadable")
+    return errors, payload
 
 
 def _admissible_keys(root, request, report):
@@ -266,18 +383,26 @@ def record_evidence_sha256(record: dict, request: dict,
 
 
 def verify_record_approval(root, record_sha: str, evidence_sha: str,
-                           request: dict):
-    """Fail-closed per-record approval check. Approval must bind the
-    exact record hash, evidence hash, request and rule version."""
+                           request: dict, keyring=None):
+    """Fail-closed per-record approval check (A70). The approval must
+    be an HMAC-attested p166.v1 envelope signed by an authorized
+    external keyring key; the signed payload binds the exact record
+    hash, evidence hash, request and rule version. Plaintext
+    approvals — even with every declared hash correct — are
+    rejected."""
     errors = []
     path = Path(root) / "evidence" / "record_approvals" / \
         f"{record_sha}.json"
     try:
-        approval = json.loads(path.read_text())
+        doc = json.loads(path.read_text())
     except (OSError, ValueError) as e:
         return [f"record_approval_missing_or_unreadable:{e}"], None
-    if approval.get("kind") != RECORD_APPROVAL_KIND:
-        errors.append("record_approval_kind_mismatch")
+    keyring = keyring if keyring is not None else {}
+    att_errors, approval = _attested_payload(
+        doc, RECORD_APPROVAL_KIND, keyring)
+    errors.extend(att_errors)
+    if approval is None:
+        return errors, doc
     if approval.get("record_sha256") != record_sha:
         errors.append("record_sha256_mismatch")
     if approval.get("evidence_sha256") != evidence_sha:
@@ -290,14 +415,8 @@ def verify_record_approval(root, record_sha: str, evidence_sha: str,
         errors.append("decision_not_approved")
     if not str(approval.get("reviewer") or "").strip():
         errors.append("missing_reviewer")
-    try:
-        decided = datetime.fromisoformat(str(approval.get("decided_at")))
-        if decided.utcoffset() is None:
-            errors.append("decided_at_missing_timezone")
-        elif decided > datetime.now(timezone.utc):
-            errors.append("decided_at_in_future")
-    except (TypeError, ValueError):
-        errors.append("decided_at_invalid")
+    errors.extend(_payload_dt_errors(approval,
+                                     datetime.now(timezone.utc)))
     if not str(approval.get("rationale") or "").strip():
         errors.append("missing_rationale")
     return errors, approval
@@ -315,7 +434,12 @@ def apply_records(root, stamp, trusted_keys=None, captures_root=None):
     request = json.loads(req_path.read_text())
     tiers_path = root / "evidence" / request["tier_report"]
     approval_path = root / "evidence" / APPROVAL_NAME
-    errors, approval = verify_approval(approval_path, request)
+    keyring, kerr = _gate_keyring(trusted_keys)
+    if kerr and kerr != "operator_keyring_absent":
+        return {"admitted": 0, "errors": [kerr],
+                "request": req_path.name, "release_state": "BLOCKED_AUTHENTICITY"}
+    errors, approval = verify_approval(approval_path, request,
+                                       keyring=keyring)
     if errors:
         return {"admitted": 0, "errors": errors, "request": req_path.name,
                 "release_state": "BLOCKED_APPROVAL"}
@@ -383,7 +507,7 @@ def apply_records(root, stamp, trusted_keys=None, captures_root=None):
             decision["reasons"].append("duplicate_record_key")
         else:
             perr, papprov = verify_record_approval(
-                root, rsha, esha, request)
+                root, rsha, esha, request, keyring=keyring)
             if perr:
                 decision["state"] = "BLOCKED_APPROVAL"
                 decision["reasons"].extend(perr)
@@ -468,7 +592,12 @@ def apply_gate(root, stamp, trusted_keys=None, captures_root=None):
     request = json.loads(req_path.read_text())
     tiers_path = root / "evidence" / request["tier_report"]
     approval_path = root / "evidence" / APPROVAL_NAME
-    errors, approval = verify_approval(approval_path, request)
+    keyring, kerr = _gate_keyring(trusted_keys)
+    if kerr and kerr != "operator_keyring_absent":
+        return {"admitted": 0, "errors": [kerr],
+                "request": req_path.name, "release_state": "BLOCKED_AUTHENTICITY"}
+    errors, approval = verify_approval(approval_path, request,
+                                       keyring=keyring)
     if errors:
         return {"admitted": 0, "errors": errors, "request": req_path.name,
                 "release_state": "BLOCKED_APPROVAL"}

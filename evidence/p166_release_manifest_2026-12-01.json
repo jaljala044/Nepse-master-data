@@ -1,0 +1,521 @@
+{
+ "admitted_records": 0,
+ "approval_contract": "p166.identity_record_approval.v1",
+ "counts": {
+  "pending": 30,
+  "records": 30,
+  "released": 0
+ },
+ "domain": "security_identity_lifecycle",
+ "generated_at": "2026-12-01T20:54:33.416518+00:00",
+ "manifest_version": "p166.manifest.v1",
+ "methodology_version": "p166.v1",
+ "records": [
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "REVIEW_READY",
+   "field": "listing_on_nepse",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-8c205a6a2e4d5ce7",
+   "restrictions": [],
+   "security_id": "385",
+   "symbol": "ALICL"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "DEPENDENCY_BLOCKED",
+   "field": "share_trading_commencement",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-4f65e9482dc57b32",
+   "restrictions": [
+    "listing_vs_commencement_semantics_conflict"
+   ],
+   "security_id": "385",
+   "symbol": "ALICL"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "DEPENDENCY_BLOCKED",
+   "field": "successor_share_listing",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-977a2e617a984c74",
+   "restrictions": [
+    "agent4_corporate_action_evidence_domain"
+   ],
+   "security_id": "134",
+   "symbol": "HBL"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-9c9248e91397f57c",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "195",
+   "symbol": "BNL"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-6a176e7c77f4f3fb",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "164",
+   "symbol": "CBBL"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-2bb92203ca4b7945",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "166",
+   "symbol": "DDBL"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-b1a44a12124a2522",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "137",
+   "symbol": "EBL"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-13fae99122dce52f",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "274",
+   "symbol": "EDBL"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-1610f77e7b524aab",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "263",
+   "symbol": "GMFIL"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-70e7aaf603fc7d63",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "134",
+   "symbol": "HBL"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-67cd90f6677e08a9",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "273",
+   "symbol": "ICFC"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-4233ef57a548e25d",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "186",
+   "symbol": "IGI"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-037f64c2749ef7f0",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "188",
+   "symbol": "LICN"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-d25c7f17f106bb29",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "141",
+   "symbol": "LSL"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-cc6e8dbf86eb6fc5",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "172",
+   "symbol": "NABBC"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-300853b65342564a",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "194",
+   "symbol": "NFS"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-4f65e2cd9cfcf7f7",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "183",
+   "symbol": "NIL"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-0da1778ae1e2dc7a",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "704",
+   "symbol": "NMBMF"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-c0ba3b0dfd658860",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "149",
+   "symbol": "OHL"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-ef7573d77e9ced2f",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "184",
+   "symbol": "PRIN"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-54989f153d560410",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "177",
+   "symbol": "RBCL"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-0f3d9bf6f0186524",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "587",
+   "symbol": "RLFL"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-8cd1cfe4189a83b6",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "472",
+   "symbol": "SADBL"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-3eba2c50feb1a28a",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "185",
+   "symbol": "SALICO"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-e4e3087557f09c5d",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "133",
+   "symbol": "SCB"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-71719514761035cb",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "182",
+   "symbol": "SPIL"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-64a442ebabcf2fc3",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "5982",
+   "symbol": "SRLI"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-f45a958efde0d4db",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "268",
+   "symbol": "SWBBL"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-c0adde555193bc02",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "706",
+   "symbol": "SWMF"
+  },
+  {
+   "admitted": false,
+   "approval_state": "BLOCKED_APPROVAL",
+   "eligibility_class": "EVIDENCE_INCOMPLETE",
+   "field": "isin",
+   "integrity_valid": true,
+   "release_state": "NOT_RELEASED",
+   "request_id": "p165-b7b0f671e830f014",
+   "restrictions": [
+    "no_retrospective_identity_assignment",
+    "no_historical_isin_continuity_claim",
+    "reference_use_only_pending_effective_date_evidence"
+   ],
+   "security_id": "219",
+   "symbol": "UNL"
+  }
+ ],
+ "restrictions_global": [
+  "no canonical admission without verified human approval",
+  "no retrospective ISIN identity assignment",
+  "listing date != trading commencement date",
+  "unresolved identities restrict only affected securities"
+ ],
+ "source_artifacts": [
+  {
+   "path": "evidence/p165_admission_requests.json",
+   "sha256": "1fdf6ddf831b16e9e525f8a7a3a6ce484dbd0fa54439e800d578384fcc536c8a"
+  },
+  {
+   "path": "evidence/p165_staged_identity_corrections.json",
+   "sha256": "e436f6bfdc9d2ce02eac7d07cf89d1efa129512649afd77908613414f18fcbe7"
+  },
+  {
+   "path": "evidence/p165_recovered_identity_facts.json",
+   "sha256": "6a87d7d311e619a40eaf86d89a77fe9c1fc2e607287f1aacf1064058d52a3c08"
+  },
+  {
+   "path": "evidence/p165_isin_validation.json",
+   "sha256": "935b78b717e70062c8827ce981d6850dbdae2a6fff8617d792f0b7f3b5b369b4"
+  },
+  {
+   "path": "evidence/p164_listing_isin_review.json",
+   "sha256": "31a93aa67483922905111e9e803a1546be34e5854b0cd367a2b8420863a14d24"
+  },
+  {
+   "path": "evidence/security_identity_lifecycle_master_2026-11-29.csv",
+   "sha256": "6cceb4f5d1b26495920eee494c5c59304ac3b32450e0b292768e92b28239769b"
+  }
+ ],
+ "supersedes": null,
+ "upstream_gate": "tools/release_gate.py apply-records (P159) for OHLCV tier-A records; identity domain uses identity_record_approval files verified by this tool"
+}

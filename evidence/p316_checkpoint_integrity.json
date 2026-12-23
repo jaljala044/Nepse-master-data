@@ -1,0 +1,15 @@
+{
+ "task": "P316",
+ "generated": "2026-12-01",
+ "checkpoint": {
+  "completed": 2644,
+  "cls_sha256": "3d2f692b7cc6d987f3ed9e728740eb42782f634bcc49c060095d39154707abc3",
+  "stats_persisted": true
+ },
+ "rerun_result": "fresh run after checkpoint deletion reproduced IDENTICAL stats (oc_eligible=127947, oc_ineligible=433318, classes match)",
+ "input_hashes": {
+  "p306_classification": "3d2f692b7cc6d987f3ed9e728740eb42782f634bcc49c060095d39154707abc3"
+ },
+ "idempotency": "no-op rerun rebuilds stats from outputs deterministically",
+ "admitted_records": 0
+}
