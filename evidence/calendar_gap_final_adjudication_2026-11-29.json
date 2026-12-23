@@ -1,0 +1,85 @@
+{
+ "kind": "calendar_gap_final_adjudication",
+ "stamp": "2026-11-29",
+ "real_missing_sessions": {
+  "2012-09-27": {
+   "hf_index": true,
+   "kaggle_floorsheet": false,
+   "chukul_rows": 33,
+   "prior_class": "CALENDAR_GAP_REVIEW->real session (multi-symbol bars + index)"
+  },
+  "2013-03-03": {
+   "hf_index": true,
+   "kaggle_floorsheet": false,
+   "chukul_rows": 32,
+   "prior_class": "same"
+  },
+  "2014-02-05": {
+   "hf_index": true,
+   "kaggle_floorsheet": false,
+   "chukul_rows": 47,
+   "prior_class": "same"
+  },
+  "2014-03-13": {
+   "hf_index": true,
+   "kaggle_floorsheet": false,
+   "chukul_rows": 49,
+   "prior_class": "same"
+  },
+  "2016-09-04": {
+   "hf_index": true,
+   "kaggle_floorsheet": true,
+   "chukul_rows": 63,
+   "prior_class": "same"
+  }
+ },
+ "phantom_chukul_dates": {
+  "2015-02-19": {
+   "chukul_rows": 59,
+   "zeuton_rows": 0,
+   "aabishkar2_rows": 0,
+   "hf_index": false,
+   "kaggle_floorsheet": false,
+   "duplicate_of": "2015-02-18",
+   "n_exact_ohlc_match": 58
+  },
+  "2015-12-04": {
+   "chukul_rows": 54,
+   "zeuton_rows": 0,
+   "aabishkar2_rows": 0,
+   "hf_index": false,
+   "kaggle_floorsheet": false,
+   "duplicate_of": null
+  },
+  "2015-12-25": {
+   "chukul_rows": 53,
+   "zeuton_rows": 0,
+   "aabishkar2_rows": 0,
+   "hf_index": false,
+   "kaggle_floorsheet": false,
+   "duplicate_of": null
+  },
+  "2019-03-09": {
+   "chukul_rows": 87,
+   "zeuton_rows": 0,
+   "aabishkar2_rows": 0,
+   "hf_index": false,
+   "kaggle_floorsheet": false,
+   "duplicate_of": "2019-03-10",
+   "n_exact_ohlc_match": 31
+  },
+  "2021-03-08": {
+   "chukul_rows": 137,
+   "zeuton_rows": 0,
+   "aabishkar2_rows": 0,
+   "hf_index": false,
+   "kaggle_floorsheet": false,
+   "duplicate_of": "2021-03-07",
+   "n_exact_ohlc_match": 133
+  }
+ },
+ "phantom_rows": 387,
+ "real_session_rows": 224,
+ "note": "5 VERIFIED-missing dates corroborated by HF index + chukul multi-symbol bars (+kaggle floorsheet for 2016-09-04) are real sessions for upstream calendar adjudication. 5 dates are chukul phantom duplicates (zero independent archive rows, OHLC copied from adjacent sessions) and must NOT be added to the calendar; chukul ingest should filter non-VERIFIED_OPEN dates.",
+ "admitted_records": 0
+}

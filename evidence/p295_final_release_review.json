@@ -1,0 +1,24 @@
+{
+ "task": "P295",
+ "generated": "2026-12-01T16:14:22.440863+00:00",
+ "integrated": [
+  "P286 chronology (contract IDs unchronological; 11827 order-sensitive)",
+  "P287 full audit correction",
+  "P288 benchmark correction",
+  "P289 PIT gate v2",
+  "P290 semantic engine",
+  "P291 reconciliation",
+  "P292 chukul integrity 10/10 clean",
+  "P293 source corroboration",
+  "P294 CA/broker evidence pending acquisition"
+ ],
+ "external_reviews": "P260-P262 not present in repo \u2014 UNVERIFIED",
+ "ineligible_fields": "open,close on dates with FILE_ORDER_ONLY/MIXED_ORDER chronology (~order-sensitive symbol-dates)",
+ "ineligible_symbols": "HOLD_IDENTITY_UNVERIFIED set (281-security audit)",
+ "research_eligibility_supported": "PARTIAL \u2014 high/low/volume/turnover aggregates valid; open/close require chronology resolution",
+ "decision": "PARTIAL_RESEARCH_ONLY",
+ "admitted_records": 0,
+ "production_activation": false,
+ "training_eligibility": false,
+ "backtest_eligibility": false
+}

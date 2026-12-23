@@ -1,0 +1,10 @@
+{
+  "kind": "corporate_action_suspect_register",
+  "stamp": "2026-11-29",
+  "source": "nepse-elite-ai-scanner-pro/data/reports/corporate_action_candidates_2026-11-29.csv",
+  "rows": 80,
+  "note": "Canonical dataset is RAW/unadjusted. These 80 overnight-gap suspects must be treated as unverified corporate-action candidates, not confirmed splits/bonus/rights. Consumers computing returns across event_date must apply adjustment or exclude the pair.",
+  "csv": "evidence/corporate_action_suspect_register_2026-11-29.csv",
+  "csv_sha256": "30a01c4fef739d9eccf362562b85028029a8fa5eb458d3d845e5e4839ffbedd4",
+  "admitted_records": 0
+}

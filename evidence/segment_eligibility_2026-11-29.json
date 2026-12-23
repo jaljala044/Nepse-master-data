@@ -1,0 +1,11 @@
+{
+  "kind": "segment_eligibility",
+  "stamp": "2026-11-29",
+  "securities": 281,
+  "verified_lifecycle": 204,
+  "unverified_lifecycle": 77,
+  "method": "eligible=VERIFIED_OPEN sessions >= lifecycle start; coverage=admitted Tier-A verified OHLCV dates within window",
+  "csv": "evidence/segment_eligibility_2026-11-29.csv",
+  "admitted_records": 0,
+  "note": "Supports scanner#20 segment-level eligibility. Coverage<100% reflects no-trade/suspension sessions and non-admitted tiers, not necessarily gaps."
+}

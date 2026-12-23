@@ -1,0 +1,26 @@
+{
+  "kind": "price_basis_ratio_source_analysis",
+  "stamp": "2026-11-29",
+  "input": "floorsheet_mismatch_basis PRICE_BASIS_CONSTANT_RATIO rows",
+  "rows": 33499,
+  "ratio_deviation_buckets": {
+    "1-5pct": {
+      "rows": 3915,
+      "symbols": 302
+    },
+    "within_0.1pct": {
+      "rows": 7462,
+      "symbols": 269
+    },
+    "0.1-1pct": {
+      "rows": 22053,
+      "symbols": 312
+    },
+    "over_5pct": {
+      "rows": 69,
+      "symbols": 38
+    }
+  },
+  "finding": "Constant close ratios cluster at ~1.000 (88% of rows deviate <1%), NOT at corporate-action factors (0.5/2.0 etc). Pattern matches close-print definition differences (floorsheet last-by-transact vs archive close), not split/bonus adjustments. Only ~3,984 rows (>=1% deviation) are plausible genuine price-basis adjustments; corporate_actions register holds just 3 events and cannot explain the class. Recommendation: relabel sub-1% rows CLOSE_PRINT_NOISE in a future classifier revision.",
+  "admitted_records": 0
+}

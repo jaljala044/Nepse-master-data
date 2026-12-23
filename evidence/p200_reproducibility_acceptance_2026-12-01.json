@@ -1,0 +1,44 @@
+{
+ "task": "P200",
+ "generated": "2026-12-01",
+ "reproduce_command": "cd Nepse-master-data && python3 tools/p183_chukul_json_floorsheet.py && python3 tools/p190_cross_source_floorsheet.py && python3 tools/p193_rebuild_acceptance.py && python3 tools/p195_divergence_audit.py && python3 -m unittest test_p183_chukul_json_validator",
+ "evidence_checks": {
+  "p183": {
+   "exists": true,
+   "sha256": "073f070b5decb2f1f35b3d7cdd2cfb678fe494607994cd677b322bd30bccee44",
+   "admitted_records": 0
+  },
+  "p184_classification": {
+   "exists": true,
+   "sha256": "8a4ac105f08c49efb6e118be7bb6a165174f4a28f38891b3f2f27e971e1249a0",
+   "admitted_records": 0
+  },
+  "p190": {
+   "exists": true,
+   "sha256": "369ab2dae718dd13af0c98d8d7ca6d7101086f9320557430aebf377138aa608a",
+   "admitted_records": 0
+  },
+  "p193": {
+   "exists": true,
+   "sha256": "5a2eb9a9a1c0d5d8320d69545ce461d156f2176850796360a7798ee488ffeebb",
+   "admitted_records": 0
+  },
+  "p195": {
+   "exists": true,
+   "sha256": "15a75696b3d298d7ddd856534cac2c3e7458e61957d923bd9a7c0bb5ac3efbbf",
+   "admitted_records": 0
+  }
+ },
+ "test_results": {
+  "test_p183_chukul_json_validator.py": {
+   "exit": 0,
+   "tail": [
+    "Ran 8 tests in 0.008s",
+    "",
+    "OK"
+   ]
+  }
+ },
+ "promotion_guard": "all validators write admitted_records=0; no code path promotes HOLD records",
+ "admitted_records": 0
+}

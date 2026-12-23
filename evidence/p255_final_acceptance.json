@@ -1,0 +1,25 @@
+{
+ "task": "P255",
+ "generated": "2026-12-01",
+ "categories": {
+  "A_floorsheet_integrity": "PARTIAL \u2014 v2 recon complete; independent corroboration unavailable",
+  "B_ohlcv_reconstruction": "PARTIAL \u2014 2,734 dates; 151k exact matches; 33k price mismatches HOLD",
+  "C_lineage": "PARTIAL \u2014 confirmed/unproven/unknown classified",
+  "D_calendar_pit": "PARTIAL \u2014 0 conflicts; timestamp audit documented",
+  "E_security_identity": "PARTIAL \u2014 281 rows; lifecycle HOLDs",
+  "F_corporate_actions": "BLOCKED \u2014 sparse ex-date evidence",
+  "G_broker_identity": "BLOCKED \u2014 no master",
+  "H_research_eligibility": "PARTIAL \u2014 engine built, bounded sample run",
+  "I_scanner_integration": "PARTIAL \u2014 contract defined; no production activation",
+  "J_production_admission": "BLOCKED \u2014 gate unsigned"
+ },
+ "blockers": [
+  "chukul harvest 10 truncated files refetch",
+  "corporate-action ex-date evidence",
+  "broker identity directory",
+  "release-gate signature",
+  "independent floorsheet corroboration"
+ ],
+ "admitted_records": 0,
+ "production_activation": false
+}

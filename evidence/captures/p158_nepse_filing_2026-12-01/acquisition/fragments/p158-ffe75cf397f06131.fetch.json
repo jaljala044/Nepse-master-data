@@ -1,0 +1,38 @@
+{
+ "byte_size": 4780506,
+ "capture_environment": "local-cli p158",
+ "capture_id": "p158-ffe75cf397f06131",
+ "content_type": "application/pdf",
+ "document_kind": "corporate_action",
+ "effective_date": "2024-07-19",
+ "final_url": "https://nepalstock.com.np/api/nots/application/fetchFiles?encryptedId=8ddad61e619347f901f434453ee18cef74b0388e0b737398dfb621f92662237d84a522aa0603bc75374843fdfb45ca25549426cb1d671de6296cd4a5a1d8eae8",
+ "hops": [
+  {
+   "status": 200,
+   "url": "https://nepalstock.com.np/api/nots/application/fetchFiles?encryptedId=8ddad61e619347f901f434453ee18cef74b0388e0b737398dfb621f92662237d84a522aa0603bc75374843fdfb45ca25549426cb1d671de6296cd4a5a1d8eae8"
+  }
+ ],
+ "http_status": 200,
+ "isin": "NPE230A00000",
+ "p158": {
+  "document_type": 54,
+  "endpoint": "agm",
+  "fiscal_year": null,
+  "news_type": "Annual General Meeting",
+  "record_id": 36226,
+  "reference_id": "9ae111f5b3ffaeaf748d",
+  "report_type": null
+ },
+ "raw_path": "payloads/content-048aaa92416a6a8aea3c624a.bin",
+ "redirects": [],
+ "request_url": "https://nepalstock.com.np/api/nots/application/fetchFiles?encryptedId=8ddad61e619347f901f434453ee18cef74b0388e0b737398dfb621f92662237d84a522aa0603bc75374843fdfb45ca25549426cb1d671de6296cd4a5a1d8eae8",
+ "retrieval_method": "nepse_client_anonymous_token httpx-get",
+ "retrieved_at": "2026-12-01T10:55:38+00:00",
+ "security_id": "583",
+ "server_date_future": false,
+ "sha256": "048aaa92416a6a8aea3c624aaa47185855d3284e9c2f9569c12c1de6caa76900",
+ "source_authority": "official",
+ "symbol": "GBLBS",
+ "transport_error": null,
+ "validation_problems": []
+}

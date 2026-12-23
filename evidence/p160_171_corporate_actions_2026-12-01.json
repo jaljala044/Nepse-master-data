@@ -1,0 +1,20 @@
+{
+ "task": "P160_P169_P170_P171",
+ "generated": "2026-12-01",
+ "corporate_action_files": [
+  "corporate_actions.csv",
+  "corporate_actions_zeuton.csv"
+ ],
+ "corporate_action_rows": 6421,
+ "action_kind_counts": {
+  "": 3,
+  "BONUS_ISSUE": 5784,
+  "RIGHT_ISSUE": 600,
+  "OTHER": 34
+ },
+ "unique_symbols_with_actions": 189,
+ "zeuton_adj_close_differs_rows_2015_2026": 256231,
+ "zeuton_rows_with_adj_2015_2026": 493099,
+ "note": "discontinuity audit = corporate actions present; price-jump attribution requires per-symbol event join (see p131/p144 outputs)",
+ "admitted_records": 0
+}

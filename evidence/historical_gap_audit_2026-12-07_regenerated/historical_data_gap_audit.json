@@ -1,0 +1,65 @@
+{
+ "admitted_records": 0,
+ "ai_buy": "DISABLED",
+ "artifact": "historical_data_gap_audit",
+ "audit_window": {
+  "end": "2026-11-27",
+  "note": "qualified calendar verified_open ends 2026-11-27; later dates unresolved",
+  "start": "2015-01-01",
+  "today": "2026-12-07"
+ },
+ "backlog_file": "consolidated_data_recovery_backlog.csv",
+ "coverage_by_date_file": "historical_coverage_by_date.csv",
+ "coverage_by_year_file": "historical_coverage_by_year.csv",
+ "d_task_status": "see AUDIT_REPORT.md",
+ "expenditure_usd": 0,
+ "generated_by": "Devin cross-repository audit",
+ "generated_for": "historical_gap_audit_2026-12-07",
+ "key_findings": [
+  "0 verified-open sessions entirely missing floorsheet files; 83 sessions partial/malformed",
+  "160 verified-open sessions lack canonical OHLCV; all have physical research coverage (150 dedup, 9 srijan-only, 1 overlap); systematic Thursday-dominant gap 2024-03..2026-06",
+  "0 verified-open sessions missing all accessible OHLCV sources",
+  "canonical OHLCV: 2,560 distinct dates, 0 null fields, 0 geometry violations, 0 duplicate keys (211,311 records)",
+  "dedup bundle: 177,974 rows, 173,484 GEOMETRY_PASS / 4,490 GEOMETRY_FAIL",
+  "market_indices bundle covers only 195/2,719 sessions; sector_history 2,671; breadth 2,719 (research-only)",
+  "broker_daily covers 703 dates 2023-01-01..2026-04-29 only; broker_master empty (BLOCKED_EXTERNAL)",
+  "12 unresolved-restricted dates excluded from broker+market series; 5 partial-rebuilt flagged",
+  "7 Sun-Thu dates absent from qualified calendar (2 are known chukul phantom dates)",
+  "ca_clearance/point_in_time/adjusted_series UNVERIFIED for all 211,311 records; eligible=0"
+ ],
+ "production": "HOLD",
+ "reported_populations_reconciled": {
+  "127777_SOURCE_TURNOVER_MISSING": "ledger turnover_evidence dimension; decomposed 34,362 AVAILABLE_NOT_IMPORTED / 88,560 PARTIALLY_AVAILABLE / 1,712 SOURCE_CONFLICT / 3,143 MISSING_ALL_ACCESSIBLE_SOURCES",
+  "159442_hold_only_extension_observations": "nonuniverse_price_histories population in dedup bundle (77 symbols); RESEARCH_ONLY/HOLD pending ledger coverage decision",
+  "177974_distinct_price_history_keys": "agent6_deduplicated_research_bundle rows (258 symbols, 2,715 dates); all absent from canonical ledger",
+  "211311_blocked_certification_records": "canonical_record_certification_2026-12-05a.csv rows; all eligible=BLOCKED",
+  "636_restricted_floorsheet_rows": "agent5_broker_adjudication flag on 2024-03-10 (304) + 2024-08-01 (332) in agent6_ohlcv_v2_reconstructed; VERIFIED by direct count"
+ },
+ "repositories": {
+  "jaljala044/Nepse-master-data": {
+   "audit_inputs": [
+    "agent8/l4-canonical-release-integration@49b9e8bf4",
+    "agent3/p0-turnover-certification@d1872f44c",
+    "agent1/p0-ca-certification-register-2026-12-06",
+    "research/v301-master-admission"
+   ],
+   "default": "main"
+  },
+  "jaljala044/nepse-automation": {
+   "note": "API 404 - not accessible (private or nonexistent)",
+   "status": "BLOCKED_EXTERNAL"
+  },
+  "jaljala044/nepse-elite-ai-scanner-pro": {
+   "default": "main",
+   "note": "runtime repo; certification data consumed via master-data bundles"
+  },
+  "jaljala044/nepse-history-starter": {
+   "default": "main",
+   "note": "historical price import tooling + reference exports"
+  },
+  "jaljala044/nepse-smc-data": {
+   "default": "main",
+   "note": "SMC/reference data; floorsheet parity audit branches present"
+  }
+ }
+}

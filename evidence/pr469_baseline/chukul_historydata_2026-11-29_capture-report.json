@@ -1,0 +1,4510 @@
+{
+  "source_id": "CHUKUL_HISTORYDATA_UNADJUSTED",
+  "endpoint_path": "/api/data/historydata/data/",
+  "source_url": "https://chukul.com/api/data/historydata/data/",
+  "retrieved_at_utc": "2026-11-28T20:43:00.613102Z",
+  "symbol_count": 281,
+  "symbols_with_bars": 281,
+  "request_errors": [],
+  "page_reports": [
+    {
+      "symbol": "ACLBSL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=ACLBSL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 64070,
+      "response_sha256": "f87137a1732a47a41770f07ed5e9bc9deb5e3660b4421b3fd2f12cf5addb94f5",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "64070"
+      },
+      "origin_verified": true,
+      "bar_count": 1403,
+      "first_bar_date": "2020-07-29",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/ACLBSL.json"
+    },
+    {
+      "symbol": "ADBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=ADBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 151976,
+      "response_sha256": "122ad2178b408adfec66e010df942519a9659a4e29bcdff13b20983a7ee2be7a",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "151976"
+      },
+      "origin_verified": true,
+      "bar_count": 3397,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/ADBL.json"
+    },
+    {
+      "symbol": "AHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=AHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 37451,
+      "response_sha256": "61426016dd96a04755d62411bd243de1abd9ce5be5d8bfc1c5fccf9c3c581a5d",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "37451"
+      },
+      "origin_verified": true,
+      "bar_count": 842,
+      "first_bar_date": "2023-03-23",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/AHL.json"
+    },
+    {
+      "symbol": "AHPC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=AHPC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 149737,
+      "response_sha256": "c82af10f4ec0a695f1643f05260e798d910c0fcadce9ce6724309c48511247b8",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "149737"
+      },
+      "origin_verified": true,
+      "bar_count": 3361,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/AHPC.json"
+    },
+    {
+      "symbol": "AKJCL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=AKJCL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 79605,
+      "response_sha256": "bc9294823c0f73eaac92b032af9a78825a0a7825c87b73f1005b3c18b53bca9e",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "79605"
+      },
+      "origin_verified": true,
+      "bar_count": 1802,
+      "first_bar_date": "2018-12-20",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/AKJCL.json"
+    },
+    {
+      "symbol": "AKPL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=AKPL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 98720,
+      "response_sha256": "cc6568bb02bf30ef9c132535588f5dec08d47bb5e528b46235148df08d49dc04",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "98720"
+      },
+      "origin_verified": true,
+      "bar_count": 2191,
+      "first_bar_date": "2017-04-16",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/AKPL.json"
+    },
+    {
+      "symbol": "ALBSL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=ALBSL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 80392,
+      "response_sha256": "41fbad58d4b240031fbfa353b084627862b8b83b11d549797db30b01c97f4dd3",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "80392"
+      },
+      "origin_verified": true,
+      "bar_count": 1750,
+      "first_bar_date": "2019-03-11",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/ALBSL.json"
+    },
+    {
+      "symbol": "ALICL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=ALICL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 151920,
+      "response_sha256": "519cfc7ebe960b93323ac71b1f1fceea6903e2af37e333a619854aba367aa1c4",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "151920"
+      },
+      "origin_verified": true,
+      "bar_count": 3329,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/ALICL.json"
+    },
+    {
+      "symbol": "ANLB",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=ANLB&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 38655,
+      "response_sha256": "b6d72369e6c5c5394382245d4cf3b755682d653be741fa07d02b4100b9556dd9",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "38655"
+      },
+      "origin_verified": true,
+      "bar_count": 814,
+      "first_bar_date": "2023-05-02",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/ANLB.json"
+    },
+    {
+      "symbol": "APHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=APHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 4838,
+      "response_sha256": "47f84a1cf48c2f19da18b01656c65b77ed6092c224c4138b4168e3cd1c0c078b",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "4838"
+      },
+      "origin_verified": true,
+      "bar_count": 108,
+      "first_bar_date": "2026-06-10",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/APHL.json"
+    },
+    {
+      "symbol": "API",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=API&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 113733,
+      "response_sha256": "09951907de94487e07dfd524b75d1659b3fd7c4ebb2a44d32fc5d16fbe895ab3",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "113733"
+      },
+      "origin_verified": true,
+      "bar_count": 2518,
+      "first_bar_date": "2015-11-18",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/API.json"
+    },
+    {
+      "symbol": "AVYAN",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=AVYAN&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 43274,
+      "response_sha256": "ede0f8efde9afcf39fdd58eaafb05c90f30df7e8035afa224307e0ce0fbc9dee",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "43274"
+      },
+      "origin_verified": true,
+      "bar_count": 945,
+      "first_bar_date": "2022-09-25",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/AVYAN.json"
+    },
+    {
+      "symbol": "BANDIPUR",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=BANDIPUR&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 10976,
+      "response_sha256": "3ca4a1a8c51bbd5abb768ddbe39d58f77f4faccd6d71bb4a4262fb78a2e429c9",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "10976"
+      },
+      "origin_verified": true,
+      "bar_count": 241,
+      "first_bar_date": "2025-11-11",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/BANDIPUR.json"
+    },
+    {
+      "symbol": "BARUN",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=BARUN&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 107305,
+      "response_sha256": "2545f43286f34100b94c2eb624e8dcfd4a8d4230f8a447a9c1300123a3e7cb51",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "107305"
+      },
+      "origin_verified": true,
+      "bar_count": 2448,
+      "first_bar_date": "2015-10-14",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/BARUN.json"
+    },
+    {
+      "symbol": "BBC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=BBC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 87641,
+      "response_sha256": "c98d9d72d4a385d95df46439c6e1a6a161c071d7747fd88b65de86e4f2ecf9fe",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "87641"
+      },
+      "origin_verified": true,
+      "bar_count": 1863,
+      "first_bar_date": "2012-01-10",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/BBC.json"
+    },
+    {
+      "symbol": "BEDC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=BEDC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 35514,
+      "response_sha256": "4408239bad615d3e58b56fd2664aefd7d93157a628f4f5f1586d81a7a4e9b910",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "35514"
+      },
+      "origin_verified": true,
+      "bar_count": 790,
+      "first_bar_date": "2023-06-08",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/BEDC.json"
+    },
+    {
+      "symbol": "BENH",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=BENH&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 1024,
+      "response_sha256": "fe0ba74dcf38556c205badca96a1089a3c45053385b30775ea9df08e761f21bc",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "1024"
+      },
+      "origin_verified": true,
+      "bar_count": 22,
+      "first_bar_date": "2026-10-15",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/BENH.json"
+    },
+    {
+      "symbol": "BFC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=BFC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 83346,
+      "response_sha256": "0dcce26ba78be5eaacc0291aa2526793f942a213081b81305acef1609572c629",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "83346"
+      },
+      "origin_verified": true,
+      "bar_count": 1884,
+      "first_bar_date": "2017-10-15",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/BFC.json"
+    },
+    {
+      "symbol": "BGWT",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=BGWT&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 31821,
+      "response_sha256": "1a8cc2c833f51a51a8257cd7e04264f685ea904ca3ff45529be3d64359cae573",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "31821"
+      },
+      "origin_verified": true,
+      "bar_count": 706,
+      "first_bar_date": "2023-10-12",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/BGWT.json"
+    },
+    {
+      "symbol": "BHCL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=BHCL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 12731,
+      "response_sha256": "6733b94da775c2f553b8b6f9316daa496e00e43be9d0b55ffbe01d836082b91a",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "12731"
+      },
+      "origin_verified": true,
+      "bar_count": 281,
+      "first_bar_date": "2025-08-20",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/BHCL.json"
+    },
+    {
+      "symbol": "BHDC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=BHDC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 44132,
+      "response_sha256": "b3f941ad99a02470d7c7a550a12f42122217dab784a1e0727b6cf3342351c0eb",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "44132"
+      },
+      "origin_verified": true,
+      "bar_count": 988,
+      "first_bar_date": "2022-07-28",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/BHDC.json"
+    },
+    {
+      "symbol": "BHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=BHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 46816,
+      "response_sha256": "2f9349cde612513146c7dd5c2e9721b9aba76ebaaf31892f5a9bdba978dabf53",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "46816"
+      },
+      "origin_verified": true,
+      "bar_count": 1040,
+      "first_bar_date": "2022-05-25",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/BHL.json"
+    },
+    {
+      "symbol": "BHPL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=BHPL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 39770,
+      "response_sha256": "bf3e5ad373069e4b14625270827bcbda5fb24662f7ca7f9955bdf666d4f11cec",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "39770"
+      },
+      "origin_verified": true,
+      "bar_count": 888,
+      "first_bar_date": "2023-01-04",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/BHPL.json"
+    },
+    {
+      "symbol": "BJHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=BJHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 7298,
+      "response_sha256": "dbabca39eb9de387305059d6601d9bc9c1f8c48377f56f335ad224ebc7591c5f",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "7298"
+      },
+      "origin_verified": true,
+      "bar_count": 162,
+      "first_bar_date": "2026-03-22",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/BJHL.json"
+    },
+    {
+      "symbol": "BNHC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=BNHC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 49782,
+      "response_sha256": "0883ccc0d74d7a9cb1e209490af1e3050adec3dab05794df51b0482f39b35aa4",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "49782"
+      },
+      "origin_verified": true,
+      "bar_count": 1120,
+      "first_bar_date": "2022-01-18",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/BNHC.json"
+    },
+    {
+      "symbol": "BNL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=BNL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 21993,
+      "response_sha256": "dec0d091dfb4dbb326cfe0b9aea027492065af71f7b9fe5fe953b3ceab0151ef",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "21993"
+      },
+      "origin_verified": true,
+      "bar_count": 440,
+      "first_bar_date": "2012-04-12",
+      "last_bar_date": "2026-11-23",
+      "filename": "symbols/BNL.json"
+    },
+    {
+      "symbol": "BNT",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=BNT&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 100741,
+      "response_sha256": "c1ac9ca214c12259d5f9a251bca13ce4f8c54e87a60feb64c2cd48158a685e29",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "100741"
+      },
+      "origin_verified": true,
+      "bar_count": 2052,
+      "first_bar_date": "2012-09-11",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/BNT.json"
+    },
+    {
+      "symbol": "BPCL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=BPCL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 143008,
+      "response_sha256": "d3dd19080a9e79807d35ed1bda901ddba392f10f2447bd53db6b0191a2557b0e",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "143008"
+      },
+      "origin_verified": true,
+      "bar_count": 3217,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/BPCL.json"
+    },
+    {
+      "symbol": "BUNGAL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=BUNGAL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 10926,
+      "response_sha256": "d9d1d767de5aa5c68203ba3c577a2ae098462a78823e4d231fa49cfa157b6215",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "10926"
+      },
+      "origin_verified": true,
+      "bar_count": 242,
+      "first_bar_date": "2025-11-10",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/BUNGAL.json"
+    },
+    {
+      "symbol": "CBBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=CBBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 145055,
+      "response_sha256": "97d739deba8833720d4ec9c52b9476b76c27f6fbc269d45eacca9e0cdac50e0b",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "145055"
+      },
+      "origin_verified": true,
+      "bar_count": 3138,
+      "first_bar_date": "2012-01-05",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/CBBL.json"
+    },
+    {
+      "symbol": "CFCL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=CFCL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 107616,
+      "response_sha256": "b9065fb12c2d160f1fc4d966e47fbba1d407f6cfd3070462a23a555e22ef921c",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "107616"
+      },
+      "origin_verified": true,
+      "bar_count": 2422,
+      "first_bar_date": "2012-01-23",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/CFCL.json"
+    },
+    {
+      "symbol": "CGH",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=CGH&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 62770,
+      "response_sha256": "cc430e7e62ab35bb007298ac56384628fd6bb5f25f84baa5f56db42c504b8cb4",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "62770"
+      },
+      "origin_verified": true,
+      "bar_count": 1348,
+      "first_bar_date": "2021-02-07",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/CGH.json"
+    },
+    {
+      "symbol": "CHCL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=CHCL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 155730,
+      "response_sha256": "455ff4788874e221588f59ca7f6888beebb217f358179917b5526ad1f694dbe1",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "155730"
+      },
+      "origin_verified": true,
+      "bar_count": 3401,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/CHCL.json"
+    },
+    {
+      "symbol": "CHDC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=CHDC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 59440,
+      "response_sha256": "3eb455279979f15aff2cc95ef33417f0e357ba2115f56eb99d37e81d4b3c19ac",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "59440"
+      },
+      "origin_verified": true,
+      "bar_count": 1266,
+      "first_bar_date": "2021-06-09",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/CHDC.json"
+    },
+    {
+      "symbol": "CHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=CHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 90719,
+      "response_sha256": "79c40c9f10dad611d67c9b60e0d06ad0f36e66643c39f289c57c0dbabd3b8f57",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "90719"
+      },
+      "origin_verified": true,
+      "bar_count": 2072,
+      "first_bar_date": "2017-08-03",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/CHL.json"
+    },
+    {
+      "symbol": "CIT",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=CIT&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 147007,
+      "response_sha256": "9fafad648cf01fc8790b28e564bec500097baa819084a112a1b5b36b8f3f8b86",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "147007"
+      },
+      "origin_verified": true,
+      "bar_count": 3073,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/CIT.json"
+    },
+    {
+      "symbol": "CITY",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=CITY&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 35446,
+      "response_sha256": "19562f1ef256a4ac800fb90ab0a2fdcb28a2efc534b066a50c527f9a4fb99bb3",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "35446"
+      },
+      "origin_verified": true,
+      "bar_count": 789,
+      "first_bar_date": "2023-06-11",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/CITY.json"
+    },
+    {
+      "symbol": "CKHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=CKHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 29722,
+      "response_sha256": "40818c2f9db82f9675e9ea66304a314ac37f15b60a63eff27897aaaac79d58eb",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "29722"
+      },
+      "origin_verified": true,
+      "bar_count": 668,
+      "first_bar_date": "2023-12-21",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/CKHL.json"
+    },
+    {
+      "symbol": "CLI",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=CLI&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 32248,
+      "response_sha256": "7f15f756a1d37945a8ff1c0cfff911fd26ab84f1cd1fa8221c0b78e1ea7cf081",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "32248"
+      },
+      "origin_verified": true,
+      "bar_count": 713,
+      "first_bar_date": "2023-10-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/CLI.json"
+    },
+    {
+      "symbol": "CORBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=CORBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 88363,
+      "response_sha256": "2eb139ba1c8335dc1783b8fa2135e3371a03da47c6a15c09820fa7dab8f53a18",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "88363"
+      },
+      "origin_verified": true,
+      "bar_count": 1972,
+      "first_bar_date": "2012-01-12",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/CORBL.json"
+    },
+    {
+      "symbol": "CREST",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=CREST&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 17948,
+      "response_sha256": "15e2c6bf3c3c9291d90f28788849ed9e8567446b5a891b71f54147f95c8eb931",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "17948"
+      },
+      "origin_verified": true,
+      "bar_count": 369,
+      "first_bar_date": "2025-04-10",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/CREST.json"
+    },
+    {
+      "symbol": "CYCL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=CYCL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 40894,
+      "response_sha256": "f8cf56e172f8e34909f5cf6d58af00b95cfafdec3aab38280e775d221d2ddcbd",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "40894"
+      },
+      "origin_verified": true,
+      "bar_count": 850,
+      "first_bar_date": "2022-06-13",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/CYCL.json"
+    },
+    {
+      "symbol": "CZBIL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=CZBIL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 152208,
+      "response_sha256": "5d21414c34ef6513e72be4c27569caa2f4e7e6391aafd4fb693aae7c1e682898",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "152208"
+      },
+      "origin_verified": true,
+      "bar_count": 3393,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/CZBIL.json"
+    },
+    {
+      "symbol": "DDBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=DDBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 140942,
+      "response_sha256": "fb71ced287c9c3301abc5d411f65e6f931c1748f0c01ee1c0cf233170fe27101",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "140942"
+      },
+      "origin_verified": true,
+      "bar_count": 3093,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/DDBL.json"
+    },
+    {
+      "symbol": "DHEL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=DHEL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 10998,
+      "response_sha256": "e2f9a22790595e85a7adedee60cad8bf882d94e03ba59146e0f9f3edab83973b",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "10998"
+      },
+      "origin_verified": true,
+      "bar_count": 244,
+      "first_bar_date": "2025-11-06",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/DHEL.json"
+    },
+    {
+      "symbol": "DHPL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=DHPL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 92821,
+      "response_sha256": "ec27fe401f342c65f3f7d68317b3132f7b5279d9d32e34ecdf5353149928054b",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "92821"
+      },
+      "origin_verified": true,
+      "bar_count": 2133,
+      "first_bar_date": "2017-02-13",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/DHPL.json"
+    },
+    {
+      "symbol": "DLBS",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=DLBS&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 41444,
+      "response_sha256": "74ba3657c282d03106b8420de1a017cc9b38dc9e6508fd45df3407f8801c11aa",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "41444"
+      },
+      "origin_verified": true,
+      "bar_count": 889,
+      "first_bar_date": "2022-10-23",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/DLBS.json"
+    },
+    {
+      "symbol": "DOLTI",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=DOLTI&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 35454,
+      "response_sha256": "7081b4f734f0bbf09822d5bb679fde7fdb97fdc6e286d8b7866b0ccdca77649d",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "35454"
+      },
+      "origin_verified": true,
+      "bar_count": 790,
+      "first_bar_date": "2023-06-08",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/DOLTI.json"
+    },
+    {
+      "symbol": "DORDI",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=DORDI&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 45110,
+      "response_sha256": "fe91064021a471e361b493ad643f377587667cb6223a0ceb8940bf9d0cbddc91",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "45110"
+      },
+      "origin_verified": true,
+      "bar_count": 1002,
+      "first_bar_date": "2022-07-14",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/DORDI.json"
+    },
+    {
+      "symbol": "EBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=EBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 156919,
+      "response_sha256": "4d515566f6738e6b0e837361c7592c6fa932fc4e6bd86f1f3262904902c877cc",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "156919"
+      },
+      "origin_verified": true,
+      "bar_count": 3402,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/EBL.json"
+    },
+    {
+      "symbol": "ECL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=ECL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 3947,
+      "response_sha256": "4c0d108ddbea3e8b2162e9393d0beede5cd554e4e3d3e275495a764a1757bb39",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "3947"
+      },
+      "origin_verified": true,
+      "bar_count": 81,
+      "first_bar_date": "2026-07-17",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/ECL.json"
+    },
+    {
+      "symbol": "EDBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=EDBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 126041,
+      "response_sha256": "0f8b6f21c542b4034e1384c7a9f33f682f70d925e3b43f3862b7b375e9b28f89",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "126041"
+      },
+      "origin_verified": true,
+      "bar_count": 2858,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/EDBL.json"
+    },
+    {
+      "symbol": "EHPL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=EHPL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 40185,
+      "response_sha256": "a97c55b63f92c284aaa4d984b3c7d999b48b56769bd83985e5ce5858a1cbf959",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "40185"
+      },
+      "origin_verified": true,
+      "bar_count": 901,
+      "first_bar_date": "2022-12-14",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/EHPL.json"
+    },
+    {
+      "symbol": "ENL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=ENL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 49146,
+      "response_sha256": "0e5ed6e89f0b3cdf8e8b5868e7bdadb8b5eac263d14aca1587219cbc8c4f5f1a",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "49146"
+      },
+      "origin_verified": true,
+      "bar_count": 1090,
+      "first_bar_date": "2022-03-06",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/ENL.json"
+    },
+    {
+      "symbol": "FMDBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=FMDBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 131790,
+      "response_sha256": "5dce28096a18589ddf9a9d1546f04702c4fa5d29794c188fe24f381007732c6b",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "131790"
+      },
+      "origin_verified": true,
+      "bar_count": 2940,
+      "first_bar_date": "2012-06-10",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/FMDBL.json"
+    },
+    {
+      "symbol": "FOWAD",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=FOWAD&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 102871,
+      "response_sha256": "3336ce56c80067a08cf5edb871827a08938fb836c8fe62bc1d2a9817c70621e7",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "102871"
+      },
+      "origin_verified": true,
+      "bar_count": 2153,
+      "first_bar_date": "2017-05-21",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/FOWAD.json"
+    },
+    {
+      "symbol": "GBBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=GBBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 138564,
+      "response_sha256": "acfc020e0f2d8891cb9795b61c90324e4b3c4b75e307b259dba055a86c2a7a1d",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "138564"
+      },
+      "origin_verified": true,
+      "bar_count": 3111,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/GBBL.json"
+    },
+    {
+      "symbol": "GBIME",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=GBIME&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 126532,
+      "response_sha256": "0402607e0577dc998b09288b01528074ce7148bb63de220ef60816378903affc",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "126532"
+      },
+      "origin_verified": true,
+      "bar_count": 2802,
+      "first_bar_date": "2012-09-09",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/GBIME.json"
+    },
+    {
+      "symbol": "GBLBS",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=GBLBS&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 85932,
+      "response_sha256": "e9d35764f81014ae4dfb1de720d849cade27c6b21c60ee8e989d86f930dce7e2",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "85932"
+      },
+      "origin_verified": true,
+      "bar_count": 1919,
+      "first_bar_date": "2018-04-29",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/GBLBS.json"
+    },
+    {
+      "symbol": "GCIL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=GCIL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 33744,
+      "response_sha256": "d8c2560a5a9a136930d91382b1001c5580bd240bccb4c1575b7fb599136e6724",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "33744"
+      },
+      "origin_verified": true,
+      "bar_count": 745,
+      "first_bar_date": "2023-08-13",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/GCIL.json"
+    },
+    {
+      "symbol": "GFCL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=GFCL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 113380,
+      "response_sha256": "6bf6a656a12c7abcbcd52400cbee1f53fdb34d4fdf37fcd244e9d26180d17d3e",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "113380"
+      },
+      "origin_verified": true,
+      "bar_count": 2562,
+      "first_bar_date": "2012-03-18",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/GFCL.json"
+    },
+    {
+      "symbol": "GHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=GHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 72568,
+      "response_sha256": "f896db0452605e0a23d789622726017133b7d4ae90a1c03f57938c794de0ae81",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "72568"
+      },
+      "origin_verified": true,
+      "bar_count": 1629,
+      "first_bar_date": "2019-02-17",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/GHL.json"
+    },
+    {
+      "symbol": "GILB",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=GILB&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 93067,
+      "response_sha256": "3977793084a79ef097a0137b556ab1c096018f55162ad8a66663305b1b285401",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "93067"
+      },
+      "origin_verified": true,
+      "bar_count": 1979,
+      "first_bar_date": "2018-02-11",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/GILB.json"
+    },
+    {
+      "symbol": "GLBSL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=GLBSL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 76879,
+      "response_sha256": "4bb4967f95a699cc31163aaee555cdb290e16cbcb35b7027b24ee91239222ed1",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "76879"
+      },
+      "origin_verified": true,
+      "bar_count": 1675,
+      "first_bar_date": "2019-06-02",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/GLBSL.json"
+    },
+    {
+      "symbol": "GLH",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=GLH&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 59464,
+      "response_sha256": "efec066366e35aba5f149adf33aada8100bbbf595d33745e8589750b0defb62f",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "59464"
+      },
+      "origin_verified": true,
+      "bar_count": 1323,
+      "first_bar_date": "2021-03-16",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/GLH.json"
+    },
+    {
+      "symbol": "GMFBS",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=GMFBS&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 76734,
+      "response_sha256": "bdf67e7b379592fa3bdd6a87ceeb9fb3a39b15c6a2413fb49ce263b6263bf19c",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "76734"
+      },
+      "origin_verified": true,
+      "bar_count": 1675,
+      "first_bar_date": "2019-06-06",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/GMFBS.json"
+    },
+    {
+      "symbol": "GMFIL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=GMFIL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 103401,
+      "response_sha256": "c72d86e5a80f1ee08a7fdc565bea156240d967ebc16e0eae47d3f30cf8daf57c",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "103401"
+      },
+      "origin_verified": true,
+      "bar_count": 2341,
+      "first_bar_date": "2012-04-30",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/GMFIL.json"
+    },
+    {
+      "symbol": "GMLI",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=GMLI&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 19476,
+      "response_sha256": "f92497c66780715842f5ba0077faa25ea0192fefc033f599f8cbd1a60f62c9e3",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "19476"
+      },
+      "origin_verified": true,
+      "bar_count": 407,
+      "first_bar_date": "2025-02-09",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/GMLI.json"
+    },
+    {
+      "symbol": "GRDBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=GRDBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 100394,
+      "response_sha256": "2923a2e94370a215a3141af1023605612f570dac9645887fbe80fe613dfb308c",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "100394"
+      },
+      "origin_verified": true,
+      "bar_count": 2240,
+      "first_bar_date": "2016-11-24",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/GRDBL.json"
+    },
+    {
+      "symbol": "GUFL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=GUFL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 96322,
+      "response_sha256": "1c3dbdaf6d1689244a35b2ec46dbd6830bcf24681c46146dea011afa82465b98",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "96322"
+      },
+      "origin_verified": true,
+      "bar_count": 2157,
+      "first_bar_date": "2017-04-03",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/GUFL.json"
+    },
+    {
+      "symbol": "GVL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=GVL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 47820,
+      "response_sha256": "aae0fdfb1aeba246190ce4cef7b74fec635b1f4b51b844f994203e8f73db9a20",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "47820"
+      },
+      "origin_verified": true,
+      "bar_count": 1063,
+      "first_bar_date": "2022-04-19",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/GVL.json"
+    },
+    {
+      "symbol": "HATHY",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=HATHY&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 33029,
+      "response_sha256": "dc847e76867fd7c0fc982ab0f7f75a77baed361b1044b60e452b57863d6fa027",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "33029"
+      },
+      "origin_verified": true,
+      "bar_count": 707,
+      "first_bar_date": "2023-10-11",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/HATHY.json"
+    },
+    {
+      "symbol": "HBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=HBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 139534,
+      "response_sha256": "33bab107540d0c229eb1a82364c6bfbbc6ba9a0fc1c9e603c8d1a781fabcded1",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "139534"
+      },
+      "origin_verified": true,
+      "bar_count": 3123,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/HBL.json"
+    },
+    {
+      "symbol": "HDHPC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=HDHPC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 68263,
+      "response_sha256": "4b40f0b18110a583bb5000495c93a9e3ffaf58cc4b0e64201575cbec3a4ccf4d",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "68263"
+      },
+      "origin_verified": true,
+      "bar_count": 1502,
+      "first_bar_date": "2020-02-25",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/HDHPC.json"
+    },
+    {
+      "symbol": "HDL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=HDL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 107876,
+      "response_sha256": "aab81454897b1e8c25bc8b30eab4aa00a9471bfd48ef6f768b2b6e0e3999c361",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "107876"
+      },
+      "origin_verified": true,
+      "bar_count": 2248,
+      "first_bar_date": "2012-02-07",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/HDL.json"
+    },
+    {
+      "symbol": "HEI",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=HEI&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 43967,
+      "response_sha256": "fe3b30f470e29723356e377b663d83d5ad44483bed5f4586a5fe77069b5bf871",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "43967"
+      },
+      "origin_verified": true,
+      "bar_count": 979,
+      "first_bar_date": "2022-08-10",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/HEI.json"
+    },
+    {
+      "symbol": "HFIN",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=HFIN&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 7586,
+      "response_sha256": "322c14afff4889820afcbf7e04649d9a1163df142e611bd3bcefbbb76a777055",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "7586"
+      },
+      "origin_verified": true,
+      "bar_count": 167,
+      "first_bar_date": "2026-03-12",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/HFIN.json"
+    },
+    {
+      "symbol": "HHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=HHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 44078,
+      "response_sha256": "e78a5160aa01bc21969e4656489c39d111d71e21cadbf3d7799da4a2ef8c5a2a",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "44078"
+      },
+      "origin_verified": true,
+      "bar_count": 981,
+      "first_bar_date": "2022-08-08",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/HHL.json"
+    },
+    {
+      "symbol": "HIDCL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=HIDCL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 107106,
+      "response_sha256": "42b57abb14e1846818ef1dd112a3a2f4de4043c6beb74b5b70a52b60b0d157ad",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "107106"
+      },
+      "origin_verified": true,
+      "bar_count": 2369,
+      "first_bar_date": "2016-07-12",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/HIDCL.json"
+    },
+    {
+      "symbol": "HIMSTAR",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=HIMSTAR&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 12253,
+      "response_sha256": "15f47de02bd8ab1d947aa50d37df19d11f4ebc92e39a8c76e4ed40d75f707982",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "12253"
+      },
+      "origin_verified": true,
+      "bar_count": 273,
+      "first_bar_date": "2025-09-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/HIMSTAR.json"
+    },
+    {
+      "symbol": "HLBSL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=HLBSL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 94879,
+      "response_sha256": "8cf800a48d37a5c7e84db3b463d295a7b18db44db6bc4f7b2783afc7e381c70a",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "94879"
+      },
+      "origin_verified": true,
+      "bar_count": 2121,
+      "first_bar_date": "2017-05-31",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/HLBSL.json"
+    },
+    {
+      "symbol": "HLI",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=HLI&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 35402,
+      "response_sha256": "a76cd2b64b47ffd09b3f844912c9ae86788aad01d0b17843c569bf2bab949f4b",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "35402"
+      },
+      "origin_verified": true,
+      "bar_count": 780,
+      "first_bar_date": "2023-06-22",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/HLI.json"
+    },
+    {
+      "symbol": "HPPL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=HPPL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 93585,
+      "response_sha256": "1d5b3d7c0c4971eaf02becab98552ed5e8b918992fc7ce5962a3c0a67372ee0b",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "93585"
+      },
+      "origin_verified": true,
+      "bar_count": 2096,
+      "first_bar_date": "2017-08-20",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/HPPL.json"
+    },
+    {
+      "symbol": "HRL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=HRL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 30461,
+      "response_sha256": "d288f9ea8d0f948ac40e8f3add63032f1481df5185a2feda61485374893a15af",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "30461"
+      },
+      "origin_verified": true,
+      "bar_count": 659,
+      "first_bar_date": "2024-01-08",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/HRL.json"
+    },
+    {
+      "symbol": "HURJA",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=HURJA&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 75774,
+      "response_sha256": "12f8986e5e10e6a5c4efc0d1f6cbba225906212618dcba6f8ed7f8d6502bcc06",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "75774"
+      },
+      "origin_verified": true,
+      "bar_count": 1697,
+      "first_bar_date": "2019-05-22",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/HURJA.json"
+    },
+    {
+      "symbol": "ICFC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=ICFC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 137229,
+      "response_sha256": "de9b4eded12ad8615dcf65df418d798176a8fa9fdd786270ac39d1e90d5001ee",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "137229"
+      },
+      "origin_verified": true,
+      "bar_count": 3097,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/ICFC.json"
+    },
+    {
+      "symbol": "IGI",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=IGI&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 89906,
+      "response_sha256": "94a2c7c43abc514041dfd09dbd1aa7f241f15be8d9c0555fc5208c37d7715ff2",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "89906"
+      },
+      "origin_verified": true,
+      "bar_count": 1995,
+      "first_bar_date": "2017-12-10",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/IGI.json"
+    },
+    {
+      "symbol": "IHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=IHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 35000,
+      "response_sha256": "0a2fee9f782f9ab18f66062bed56f9ea53771414d34e1735e042a1cc2cc8f2e3",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "35000"
+      },
+      "origin_verified": true,
+      "bar_count": 782,
+      "first_bar_date": "2023-06-20",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/IHL.json"
+    },
+    {
+      "symbol": "ILBS",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=ILBS&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 75912,
+      "response_sha256": "5032735b8905ead324bb2b46cdc97ccc20ff7d3ceadee8aca1f768e972a10659",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "75912"
+      },
+      "origin_verified": true,
+      "bar_count": 1664,
+      "first_bar_date": "2019-07-08",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/ILBS.json"
+    },
+    {
+      "symbol": "ILI",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=ILI&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 33862,
+      "response_sha256": "c467e10d2619cb047a854041c6e4bfa964295ac2db553859bd2ada25bb73fb9a",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "33862"
+      },
+      "origin_verified": true,
+      "bar_count": 750,
+      "first_bar_date": "2023-08-06",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/ILI.json"
+    },
+    {
+      "symbol": "JBBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=JBBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 139513,
+      "response_sha256": "20eaae29049ca3e36724379afe277bb52210f74fc62ca51caf3248393f15de47",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "139513"
+      },
+      "origin_verified": true,
+      "bar_count": 3164,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/JBBL.json"
+    },
+    {
+      "symbol": "JBLB",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=JBLB&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 59471,
+      "response_sha256": "c7a609b2fb4dbda0231900e48c24319c0fee5de95c7a5a30b0a24f3230a56296",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "59471"
+      },
+      "origin_verified": true,
+      "bar_count": 1231,
+      "first_bar_date": "2021-07-29",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/JBLB.json"
+    },
+    {
+      "symbol": "JFL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=JFL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 129658,
+      "response_sha256": "5f7c5e487a90a0a700b62d4b9d9755d6567a8b20695a3493cfa926905666cf9f",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "129658"
+      },
+      "origin_verified": true,
+      "bar_count": 2941,
+      "first_bar_date": "2012-01-02",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/JFL.json"
+    },
+    {
+      "symbol": "JHAPA",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=JHAPA&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 11396,
+      "response_sha256": "dc3a5d9af22301c40c6258cbdc77e44ef896807c5b7ab7ee33f9951ee8eb0a66",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "11396"
+      },
+      "origin_verified": true,
+      "bar_count": 238,
+      "first_bar_date": "2025-11-16",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/JHAPA.json"
+    },
+    {
+      "symbol": "JOSHI",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=JOSHI&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 74995,
+      "response_sha256": "77f95ffe7a1e76067cb1d059b277b9290e9bc201314de123ce548774a79540c3",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "74995"
+      },
+      "origin_verified": true,
+      "bar_count": 1700,
+      "first_bar_date": "2019-01-07",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/JOSHI.json"
+    },
+    {
+      "symbol": "JSLBB",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=JSLBB&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 105621,
+      "response_sha256": "b92e95b5ac45a2ff3ddfcffe0b16d0f58cc712de2a55261c0613f03e086c6398",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "105621"
+      },
+      "origin_verified": true,
+      "bar_count": 2265,
+      "first_bar_date": "2015-12-10",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/JSLBB.json"
+    },
+    {
+      "symbol": "KAHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=KAHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 4181,
+      "response_sha256": "d734968c843e8d5ad1af4ce72ac7af93bf943eb48c0a19f2db4faf03b93ff150",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "4181"
+      },
+      "origin_verified": true,
+      "bar_count": 92,
+      "first_bar_date": "2026-07-02",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/KAHL.json"
+    },
+    {
+      "symbol": "KBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=KBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 143310,
+      "response_sha256": "a64442046aa4774b733b5f071b238457ac89a8e9e9593fa1a7f65c4e3e03424c",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "143310"
+      },
+      "origin_verified": true,
+      "bar_count": 3178,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/KBL.json"
+    },
+    {
+      "symbol": "KBSH",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=KBSH&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 34441,
+      "response_sha256": "fcd1e4816d90209076ee241413dbc946c4b65ea46d60e4d9d6d232d9bd3ddf5b",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "34441"
+      },
+      "origin_verified": true,
+      "bar_count": 738,
+      "first_bar_date": "2023-08-21",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/KBSH.json"
+    },
+    {
+      "symbol": "KDL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=KDL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 38593,
+      "response_sha256": "56283f671d8f1bed944844e5e76052e240d96aa9c74aaffda5de78baa3852f04",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "38593"
+      },
+      "origin_verified": true,
+      "bar_count": 842,
+      "first_bar_date": "2023-03-23",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/KDL.json"
+    },
+    {
+      "symbol": "KHPL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=KHPL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 5267,
+      "response_sha256": "5eef339495a66b622058a4e7447a8b1f20570c4eb0abaffd807776fa4e1ffd4b",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "5267"
+      },
+      "origin_verified": true,
+      "bar_count": 117,
+      "first_bar_date": "2026-05-26",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/KHPL.json"
+    },
+    {
+      "symbol": "KKHC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=KKHC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 95931,
+      "response_sha256": "dcdae231ee72f9c7d0e5c466c36f826da6e6024b7bd7303756067a9a77cb1d86",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "95931"
+      },
+      "origin_verified": true,
+      "bar_count": 2204,
+      "first_bar_date": "2017-01-12",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/KKHC.json"
+    },
+    {
+      "symbol": "KMCDB",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=KMCDB&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 121060,
+      "response_sha256": "dbb2f253d8bcb11090ee77d2b3a505dea95c98658f6bbbf9386449d257368aa0",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "121060"
+      },
+      "origin_verified": true,
+      "bar_count": 2626,
+      "first_bar_date": "2014-02-05",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/KMCDB.json"
+    },
+    {
+      "symbol": "KPCL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=KPCL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 79920,
+      "response_sha256": "5820b06094b5c900045a561feb1be98ec6ecc5892102411a9e68df62e42d84fe",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "79920"
+      },
+      "origin_verified": true,
+      "bar_count": 1822,
+      "first_bar_date": "2018-10-11",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/KPCL.json"
+    },
+    {
+      "symbol": "KSBBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=KSBBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 94421,
+      "response_sha256": "16f0a0d8459f7e9c1b9ed627c4f0efd15ead51f94f6e5d73e50142db55385b9a",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "94421"
+      },
+      "origin_verified": true,
+      "bar_count": 2100,
+      "first_bar_date": "2017-09-12",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/KSBBL.json"
+    },
+    {
+      "symbol": "LBBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=LBBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 95886,
+      "response_sha256": "e62a1b3ce49adab319b3098e527a4bcc1b1959110db33dc168af6291866a4292",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "95886"
+      },
+      "origin_verified": true,
+      "bar_count": 2130,
+      "first_bar_date": "2017-07-25",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/LBBL.json"
+    },
+    {
+      "symbol": "LEC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=LEC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 65179,
+      "response_sha256": "60d01d60fa5fe3d043be884f5cd242cc8fbcd3cb7f895fe0fcceee0c774d05be",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "65179"
+      },
+      "origin_verified": true,
+      "bar_count": 1441,
+      "first_bar_date": "2020-09-20",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/LEC.json"
+    },
+    {
+      "symbol": "LICN",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=LICN&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 153586,
+      "response_sha256": "ceac67098e53332b80da373ec5e475e54ae6fe858ef4cd4740822ebe7671df14",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "153586"
+      },
+      "origin_verified": true,
+      "bar_count": 3249,
+      "first_bar_date": "2012-01-02",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/LICN.json"
+    },
+    {
+      "symbol": "LLBS",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=LLBS&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 123219,
+      "response_sha256": "aa16a54864e4f7865d1d57a84762e585b8aa972d497c8d10819cb1f1445448b0",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "123219"
+      },
+      "origin_verified": true,
+      "bar_count": 2684,
+      "first_bar_date": "2014-10-14",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/LLBS.json"
+    },
+    {
+      "symbol": "LSL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=LSL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 33535,
+      "response_sha256": "8b69a15282b2995ad810b7718365fdba8386da16856d08a80e496899271bc30d",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "33535"
+      },
+      "origin_verified": true,
+      "bar_count": 734,
+      "first_bar_date": "2023-08-28",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/LSL.json"
+    },
+    {
+      "symbol": "MABEL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MABEL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 11006,
+      "response_sha256": "f5362318245d5e8adf5645117dd5a4fb30b1cc3932249058548a6569fae57ef3",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "11006"
+      },
+      "origin_verified": true,
+      "bar_count": 246,
+      "first_bar_date": "2025-11-04",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MABEL.json"
+    },
+    {
+      "symbol": "MAKAR",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MAKAR&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 36348,
+      "response_sha256": "4a7a5749711c9bc0b3f2c43cb1100a8b517cb3404128b6423c338c9b5115f9b6",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "36348"
+      },
+      "origin_verified": true,
+      "bar_count": 812,
+      "first_bar_date": "2023-05-07",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MAKAR.json"
+    },
+    {
+      "symbol": "MANDU",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MANDU&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 31740,
+      "response_sha256": "72e99e60bcfb0719f88b5b9760c0a00702491ae0d20c74db8ac39c797b2cbdb5",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "31740"
+      },
+      "origin_verified": true,
+      "bar_count": 707,
+      "first_bar_date": "2023-10-11",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MANDU.json"
+    },
+    {
+      "symbol": "MATRI",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MATRI&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 23736,
+      "response_sha256": "279c329f38196e62cf265f416dcef32248299c1b823f9ca6d47fec4b52a415c6",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "23736"
+      },
+      "origin_verified": true,
+      "bar_count": 516,
+      "first_bar_date": "2024-08-13",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MATRI.json"
+    },
+    {
+      "symbol": "MBJC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MBJC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 51223,
+      "response_sha256": "3f5b72502ff4cc77e41ab325949d174786adcfe45062fd480c80e4c2cc6482db",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "51223"
+      },
+      "origin_verified": true,
+      "bar_count": 1137,
+      "first_bar_date": "2021-12-26",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MBJC.json"
+    },
+    {
+      "symbol": "MBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 136681,
+      "response_sha256": "550c4d12d5d5e154cb61cb944da92f2ccd14d2bd6e6cd722e522a7455ee59c25",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "136681"
+      },
+      "origin_verified": true,
+      "bar_count": 3039,
+      "first_bar_date": "2012-09-20",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MBL.json"
+    },
+    {
+      "symbol": "MCHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MCHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 34969,
+      "response_sha256": "ef42ec9feae3632da3ef1e8f2e21afeeeda202f6d66bb6d46bd63c3f780e7dc0",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "34969"
+      },
+      "origin_verified": true,
+      "bar_count": 784,
+      "first_bar_date": "2023-06-18",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MCHL.json"
+    },
+    {
+      "symbol": "MDB",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MDB&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 139103,
+      "response_sha256": "948c53dd69280bee56adbc70603d6356ea7f6539715ca17789c7563ce12db3e1",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "139103"
+      },
+      "origin_verified": true,
+      "bar_count": 3166,
+      "first_bar_date": "2012-01-09",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MDB.json"
+    },
+    {
+      "symbol": "MEHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MEHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 32354,
+      "response_sha256": "0a5f098207a5a13c663e7ab6f77d544dd573a9360e5064c0efa6bb7add5f5e1a",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "32354"
+      },
+      "origin_verified": true,
+      "bar_count": 718,
+      "first_bar_date": "2023-09-25",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MEHL.json"
+    },
+    {
+      "symbol": "MEL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MEL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 34869,
+      "response_sha256": "4e9c354f8269b396084aa1903d33750115c0607211efec84ed7d1e8ed68a0e13",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "34869"
+      },
+      "origin_verified": true,
+      "bar_count": 771,
+      "first_bar_date": "2023-07-05",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MEL.json"
+    },
+    {
+      "symbol": "MEN",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MEN&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 62729,
+      "response_sha256": "07b109f897d2ba6f0710a87f01a072416563639d228c3903f5cc471427d1d6c4",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "62729"
+      },
+      "origin_verified": true,
+      "bar_count": 1384,
+      "first_bar_date": "2020-12-16",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MEN.json"
+    },
+    {
+      "symbol": "MEPDL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MEPDL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 2868,
+      "response_sha256": "ebd23b2d4c8b5293804daa5a7778b513fbc02bdc425179f2b198e91ccade92a9",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "2868"
+      },
+      "origin_verified": true,
+      "bar_count": 63,
+      "first_bar_date": "2026-08-12",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MEPDL.json"
+    },
+    {
+      "symbol": "MERO",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MERO&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 98875,
+      "response_sha256": "b523bdd1206607dc067424c72a1c916299e762e8fa062b42dd8fd65047f848e1",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "98875"
+      },
+      "origin_verified": true,
+      "bar_count": 2182,
+      "first_bar_date": "2016-09-05",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MERO.json"
+    },
+    {
+      "symbol": "MFIL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MFIL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 108281,
+      "response_sha256": "5f89d19be5652d467ac15baf0980c90258f546a6fe7cc41aaee72d262bf2a2d6",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "108281"
+      },
+      "origin_verified": true,
+      "bar_count": 2416,
+      "first_bar_date": "2012-11-08",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MFIL.json"
+    },
+    {
+      "symbol": "MHCL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MHCL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 37031,
+      "response_sha256": "bfcb8c99679d2d3b8ea8fce3d4a19a66584d56aa6289880c66f0ae6a4ef6a3d6",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "37031"
+      },
+      "origin_verified": true,
+      "bar_count": 826,
+      "first_bar_date": "2023-04-13",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MHCL.json"
+    },
+    {
+      "symbol": "MHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 43399,
+      "response_sha256": "5449aa686b2f9d2b278203fedafe2da18742ed07cb81f016fcb77cb06e92d77c",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "43399"
+      },
+      "origin_verified": true,
+      "bar_count": 974,
+      "first_bar_date": "2022-08-17",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MHL.json"
+    },
+    {
+      "symbol": "MHNL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MHNL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 75575,
+      "response_sha256": "04ffda7b814c11dc4e99a56c9bbdb122c40e92232227127dfc59740bedca6dad",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "75575"
+      },
+      "origin_verified": true,
+      "bar_count": 1712,
+      "first_bar_date": "2019-04-18",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MHNL.json"
+    },
+    {
+      "symbol": "MKCL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MKCL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 32002,
+      "response_sha256": "47794fc441f044b6cba6393db4870f371fba15b9a50a9f9bb494ae466f6c9f5c",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "32002"
+      },
+      "origin_verified": true,
+      "bar_count": 673,
+      "first_bar_date": "2023-12-14",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MKCL.json"
+    },
+    {
+      "symbol": "MKHC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MKHC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 37867,
+      "response_sha256": "7575e09c41eff6ca272b5dfa7f35e2a4b172cc30fa836ab7e71dacecef5f82b3",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "37867"
+      },
+      "origin_verified": true,
+      "bar_count": 843,
+      "first_bar_date": "2023-03-22",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MKHC.json"
+    },
+    {
+      "symbol": "MKHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MKHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 35975,
+      "response_sha256": "78aa7c01bb244b46419dcab1c2620468137efe4204db497c9d08970e0595bfd1",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "35975"
+      },
+      "origin_verified": true,
+      "bar_count": 804,
+      "first_bar_date": "2023-05-16",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MKHL.json"
+    },
+    {
+      "symbol": "MKJC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MKJC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 53144,
+      "response_sha256": "78eebba662c692da3fd5d896618d2e1abd5949b64fb4c0579ab31c43276da2c8",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "53144"
+      },
+      "origin_verified": true,
+      "bar_count": 1194,
+      "first_bar_date": "2021-09-22",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MKJC.json"
+    },
+    {
+      "symbol": "MLBBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MLBBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 110645,
+      "response_sha256": "3cd5041232fc64eb1d5bdb8aa644f471885525d7da6a86f2b271b0d954ccaf4c",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "110645"
+      },
+      "origin_verified": true,
+      "bar_count": 2414,
+      "first_bar_date": "2014-06-26",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MLBBL.json"
+    },
+    {
+      "symbol": "MLBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MLBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 97049,
+      "response_sha256": "d554ba36e2f494dfb8ca3142ad4e5cc5e73e86545f604b36145e6b2d9aa6fb51",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "97049"
+      },
+      "origin_verified": true,
+      "bar_count": 2161,
+      "first_bar_date": "2017-01-09",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MLBL.json"
+    },
+    {
+      "symbol": "MLBS",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MLBS&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 54549,
+      "response_sha256": "2077729662a7a0689b188f5938d4662054943a8ce4e1150751e9b63932ba17fa",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "54549"
+      },
+      "origin_verified": true,
+      "bar_count": 1177,
+      "first_bar_date": "2021-10-06",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MLBS.json"
+    },
+    {
+      "symbol": "MLBSL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MLBSL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 62742,
+      "response_sha256": "ebffcd9b4f597f3171d86915bd6ac3a17dd4a358505bfd789a972ec957509e48",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "62742"
+      },
+      "origin_verified": true,
+      "bar_count": 1317,
+      "first_bar_date": "2021-03-16",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MLBSL.json"
+    },
+    {
+      "symbol": "MMKJL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MMKJL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 30951,
+      "response_sha256": "020ee5e5cc552d3f411a50020048290358ad211ec01fab1d13417b0e5c97680e",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "30951"
+      },
+      "origin_verified": true,
+      "bar_count": 691,
+      "first_bar_date": "2023-11-20",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MMKJL.json"
+    },
+    {
+      "symbol": "MNBBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MNBBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 148715,
+      "response_sha256": "fff56bdb53ea3de525a43a081166b918bdfd72f36577b89b4c139a54191f19e4",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "148715"
+      },
+      "origin_verified": true,
+      "bar_count": 3328,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MNBBL.json"
+    },
+    {
+      "symbol": "MPFL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MPFL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 92367,
+      "response_sha256": "de3e29ea5349470c4fae1499e7cbc2e85328607ac873ae86045649c81e5e3c2e",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "92367"
+      },
+      "origin_verified": true,
+      "bar_count": 2101,
+      "first_bar_date": "2012-02-12",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MPFL.json"
+    },
+    {
+      "symbol": "MSHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MSHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 31367,
+      "response_sha256": "07b437e08c68d3e9c53349366deb5b9145001c55c45b76f92233fdc808620bc1",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "31367"
+      },
+      "origin_verified": true,
+      "bar_count": 706,
+      "first_bar_date": "2023-10-12",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MSHL.json"
+    },
+    {
+      "symbol": "MSLB",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=MSLB&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 86990,
+      "response_sha256": "2d7cf5561fdcf198a5a4a05cd52a250c8bdee26fb7165d4f94ec6cadadd3307a",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "86990"
+      },
+      "origin_verified": true,
+      "bar_count": 1869,
+      "first_bar_date": "2017-08-27",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/MSLB.json"
+    },
+    {
+      "symbol": "NABBC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NABBC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 62837,
+      "response_sha256": "bbc8c2594a3e869c2bc8a4a491cab0f3f5c715b1b35f4b98c7e3a6f77430b50f",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "62837"
+      },
+      "origin_verified": true,
+      "bar_count": 1388,
+      "first_bar_date": "2020-12-03",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NABBC.json"
+    },
+    {
+      "symbol": "NABIL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NABIL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 77169,
+      "response_sha256": "7ab35c9a0e4d908cb1c9b7c87ae01f492ee9337beca317895399ed921d66ccbd",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "77169"
+      },
+      "origin_verified": true,
+      "bar_count": 1677,
+      "first_bar_date": "2019-07-02",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NABIL.json"
+    },
+    {
+      "symbol": "NADEP",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NADEP&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 61807,
+      "response_sha256": "2339873ea1fb29ffc7a0b92f1ed53b27d8f6fc1a91cd1f16a706133322bb1d5f",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "61807"
+      },
+      "origin_verified": true,
+      "bar_count": 1393,
+      "first_bar_date": "2018-08-23",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NADEP.json"
+    },
+    {
+      "symbol": "NBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 143137,
+      "response_sha256": "8973ee6ca8b3d18560fa32c4b54acb4993d6501069aec1394f12cf9563b0765a",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "143137"
+      },
+      "origin_verified": true,
+      "bar_count": 3169,
+      "first_bar_date": "2012-12-17",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NBL.json"
+    },
+    {
+      "symbol": "NESDO",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NESDO&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 51613,
+      "response_sha256": "8a2bc45996e19b4216cb8484124538d0aa3aa6e659307d00eb5077bc5983edf2",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "51613"
+      },
+      "origin_verified": true,
+      "bar_count": 1077,
+      "first_bar_date": "2022-03-28",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NESDO.json"
+    },
+    {
+      "symbol": "NFS",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NFS&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 72623,
+      "response_sha256": "95677bad0960fd39fa7b19f56f76ba0244eb92f51469ac763770f192ca393ab6",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "72623"
+      },
+      "origin_verified": true,
+      "bar_count": 1614,
+      "first_bar_date": "2012-01-18",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NFS.json"
+    },
+    {
+      "symbol": "NGPL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NGPL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 103617,
+      "response_sha256": "9c747c65afa0ae9ab50ecd049575dcb4bef9c36e2aea85761c7f09c3e2d7f083",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "103617"
+      },
+      "origin_verified": true,
+      "bar_count": 2318,
+      "first_bar_date": "2016-09-07",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NGPL.json"
+    },
+    {
+      "symbol": "NHDL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NHDL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 88960,
+      "response_sha256": "3e0f29504ca7dc3fbd49bf6221a09b7b29a713af241074e5ed9c8d0ec4c1005e",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "88960"
+      },
+      "origin_verified": true,
+      "bar_count": 2027,
+      "first_bar_date": "2017-11-14",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NHDL.json"
+    },
+    {
+      "symbol": "NHPC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NHPC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 137614,
+      "response_sha256": "f90e1d3171fa7800f67e3dff36e070a380551c15e1439be0e2cc7576126ce1e3",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "137614"
+      },
+      "origin_verified": true,
+      "bar_count": 3121,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NHPC.json"
+    },
+    {
+      "symbol": "NICA",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NICA&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 137177,
+      "response_sha256": "123d2ad329b3e23aaf82409e46c12da282a2c4e8ae99f6bc0e3b99b1d5d57755",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "137177"
+      },
+      "origin_verified": true,
+      "bar_count": 3044,
+      "first_bar_date": "2013-07-14",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NICA.json"
+    },
+    {
+      "symbol": "NICL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NICL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 67098,
+      "response_sha256": "35d874ecac09bae410b393d6ca49b67c812ef9d065da0a9a344ef694f9cffb1c",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "67098"
+      },
+      "origin_verified": true,
+      "bar_count": 1484,
+      "first_bar_date": "2020-07-19",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NICL.json"
+    },
+    {
+      "symbol": "NICLBSL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NICLBSL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 60502,
+      "response_sha256": "9fb55b853cccd8eed0d8118ed7a330415a54d2fb86a200a588b6cf343bc27b11",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "60502"
+      },
+      "origin_verified": true,
+      "bar_count": 1338,
+      "first_bar_date": "2020-07-09",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NICLBSL.json"
+    },
+    {
+      "symbol": "NIFRA",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NIFRA&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 61361,
+      "response_sha256": "14ce8856f63db285189070b4088685b91634fab2526963e6ac224ce2f23975d0",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "61361"
+      },
+      "origin_verified": true,
+      "bar_count": 1343,
+      "first_bar_date": "2021-02-14",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NIFRA.json"
+    },
+    {
+      "symbol": "NIL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NIL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 128376,
+      "response_sha256": "8dc2affd47a73b44d5448b47034a5bc676a4543dbeb51a5415dd163e6fac2356",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "128376"
+      },
+      "origin_verified": true,
+      "bar_count": 2840,
+      "first_bar_date": "2012-08-28",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NIL.json"
+    },
+    {
+      "symbol": "NIMB",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NIMB&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 135949,
+      "response_sha256": "5e71f928be18835b45bf983901a2a5ad6a761839d0dc29f10b4b66ae8eba6c82",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "135949"
+      },
+      "origin_verified": true,
+      "bar_count": 3017,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NIMB.json"
+    },
+    {
+      "symbol": "NLG",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NLG&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 133945,
+      "response_sha256": "8bf06bc09584228d3368b9f9d3e3f8cf694141169bae9c695c72030a242289ab",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "133945"
+      },
+      "origin_verified": true,
+      "bar_count": 2971,
+      "first_bar_date": "2013-07-17",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NLG.json"
+    },
+    {
+      "symbol": "NLIC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NLIC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 154784,
+      "response_sha256": "5f3bffbb5489bee14b1adea94346f252b4397d99c57d23787617f108ae50e025",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "154784"
+      },
+      "origin_verified": true,
+      "bar_count": 3303,
+      "first_bar_date": "2012-01-04",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NLIC.json"
+    },
+    {
+      "symbol": "NLICL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NLICL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 149385,
+      "response_sha256": "b4014b10c5ae4a598c1e6654cde1ba436d5a907f973408c87f32db0d040e23b3",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "149385"
+      },
+      "origin_verified": true,
+      "bar_count": 3245,
+      "first_bar_date": "2012-01-12",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NLICL.json"
+    },
+    {
+      "symbol": "NLO",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NLO&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 3201,
+      "response_sha256": "5e928ad4fa3a6f0bd2b9e4272e80cc2e051dbf1113e773d7819aa05181c7a6f1",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "3201"
+      },
+      "origin_verified": true,
+      "bar_count": 75,
+      "first_bar_date": "2012-01-08",
+      "last_bar_date": "2026-09-30",
+      "filename": "symbols/NLO.json"
+    },
+    {
+      "symbol": "NMB",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NMB&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 136343,
+      "response_sha256": "2cf16bde57606f5e3ab78ed40c2cb4396933223b8ef2100a5bb31cfb21f610b6",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "136343"
+      },
+      "origin_verified": true,
+      "bar_count": 3036,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NMB.json"
+    },
+    {
+      "symbol": "NMBMF",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NMBMF&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 105609,
+      "response_sha256": "9ec6011bc96a90f12c15749eea8ed909380bf26bb9ba107e23b6b22ff34ae526",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "105609"
+      },
+      "origin_verified": true,
+      "bar_count": 2323,
+      "first_bar_date": "2016-05-17",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NMBMF.json"
+    },
+    {
+      "symbol": "NMFBS",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NMFBS&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 99806,
+      "response_sha256": "5c683abd1c6345b9cb74a0e84f1187ee5e75be916749391be231ad51a06715be",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "99806"
+      },
+      "origin_verified": true,
+      "bar_count": 2094,
+      "first_bar_date": "2017-02-08",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NMFBS.json"
+    },
+    {
+      "symbol": "NMIC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NMIC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 17600,
+      "response_sha256": "7edb73686efb64f3166e1ded4f74af3c8c83102535b906d95adb4d789bfe52c9",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "17600"
+      },
+      "origin_verified": true,
+      "bar_count": 371,
+      "first_bar_date": "2025-04-08",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NMIC.json"
+    },
+    {
+      "symbol": "NMLBBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NMLBBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 25688,
+      "response_sha256": "683bd5f573d3c8c03da35ac0205f8415ea59f97fe6ccdcd263d9880cf4418cba",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "25688"
+      },
+      "origin_verified": true,
+      "bar_count": 574,
+      "first_bar_date": "2024-05-19",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NMLBBL.json"
+    },
+    {
+      "symbol": "NRIC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NRIC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 70366,
+      "response_sha256": "16f2435d9181e82be8caa46389b686b08dfb8c0c920d5b82ee4d4dd993ac895c",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "70366"
+      },
+      "origin_verified": true,
+      "bar_count": 1498,
+      "first_bar_date": "2020-06-29",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NRIC.json"
+    },
+    {
+      "symbol": "NRM",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NRM&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 33911,
+      "response_sha256": "58eca00cb736c1c83c7e23a3a3226ccefe1ae630a34446c3fd5e84da4aeb8e9e",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "33911"
+      },
+      "origin_verified": true,
+      "bar_count": 750,
+      "first_bar_date": "2023-08-06",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NRM.json"
+    },
+    {
+      "symbol": "NRN",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NRN&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 67586,
+      "response_sha256": "aed3328b99372fec98122503268d5785f561dfa1cb5ead52fafb4f360c78e138",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "67586"
+      },
+      "origin_verified": true,
+      "bar_count": 1456,
+      "first_bar_date": "2020-08-26",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NRN.json"
+    },
+    {
+      "symbol": "NTC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NTC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 152106,
+      "response_sha256": "748270b9c2475ed59034d9df7980d71194ab34be96680c9072ea61a552f92afe",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "152106"
+      },
+      "origin_verified": true,
+      "bar_count": 3386,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NTC.json"
+    },
+    {
+      "symbol": "NUBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NUBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 137999,
+      "response_sha256": "457cdfbfce74f1da103e59d8951b47111e7022751b2e3ad1498e69e93b5d1cbf",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "137999"
+      },
+      "origin_verified": true,
+      "bar_count": 3013,
+      "first_bar_date": "2012-02-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NUBL.json"
+    },
+    {
+      "symbol": "NWCL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NWCL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 30083,
+      "response_sha256": "d73f9c41c00d3c4632f497c13d191efaa45458ae94c4574ee0f3dc14b0cf6e0e",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "30083"
+      },
+      "origin_verified": true,
+      "bar_count": 668,
+      "first_bar_date": "2023-12-21",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NWCL.json"
+    },
+    {
+      "symbol": "NYADI",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=NYADI&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 51477,
+      "response_sha256": "2ab37c907e2b2e2c70bc78df9f7c870b0495dc55c4cbca2a604ed6b8347e089e",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "51477"
+      },
+      "origin_verified": true,
+      "bar_count": 1155,
+      "first_bar_date": "2021-11-29",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/NYADI.json"
+    },
+    {
+      "symbol": "OHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=OHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 137973,
+      "response_sha256": "5094be5d6a6b6204704502ba1f396387f730e12d824905cfa3e2656df63366aa",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "137973"
+      },
+      "origin_verified": true,
+      "bar_count": 3149,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/OHL.json"
+    },
+    {
+      "symbol": "OMPL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=OMPL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 16851,
+      "response_sha256": "2ccf78a39712ec567fcfaa0fab02e3e1dbd05071cd13caf022966e4785dbe831",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "16851"
+      },
+      "origin_verified": true,
+      "bar_count": 355,
+      "first_bar_date": "2025-05-04",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/OMPL.json"
+    },
+    {
+      "symbol": "PCBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=PCBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 152569,
+      "response_sha256": "f85ad005132187a867d2e0eb0022b067e00580cf7dfb2886c33bb7db02e246a1",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "152569"
+      },
+      "origin_verified": true,
+      "bar_count": 3398,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/PCBL.json"
+    },
+    {
+      "symbol": "PCIL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=PCIL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 6669,
+      "response_sha256": "e4e8823c1ca0ff5ce194e89fab5f8626cac8f7c27ed58ea22c8a8fc5d1cabd0f",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "6669"
+      },
+      "origin_verified": true,
+      "bar_count": 147,
+      "first_bar_date": "2026-04-10",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/PCIL.json"
+    },
+    {
+      "symbol": "PFL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=PFL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 116190,
+      "response_sha256": "a9128c14c354783fc5d87e541149779414c628a7eafb9f99b7bf599845cfc5b0",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "116190"
+      },
+      "origin_verified": true,
+      "bar_count": 2630,
+      "first_bar_date": "2012-01-31",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/PFL.json"
+    },
+    {
+      "symbol": "PHCL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=PHCL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 40887,
+      "response_sha256": "dc64f57a3726f08d96f013d7b23978bba623fb00aa9b04575071faf0ee2bda61",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "40887"
+      },
+      "origin_verified": true,
+      "bar_count": 902,
+      "first_bar_date": "2022-12-14",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/PHCL.json"
+    },
+    {
+      "symbol": "PMHPL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=PMHPL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 80592,
+      "response_sha256": "2f4643b3413889da407d8561efcbdaa3250c8c6faaa517652b73ed3bf862b9da",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "80592"
+      },
+      "origin_verified": true,
+      "bar_count": 1831,
+      "first_bar_date": "2018-10-10",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/PMHPL.json"
+    },
+    {
+      "symbol": "PMLI",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=PMLI&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 30005,
+      "response_sha256": "8efc4c7269bf60bdddb8582e8c221309504516f060be3a4367d8cc6383ff43b5",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "30005"
+      },
+      "origin_verified": true,
+      "bar_count": 670,
+      "first_bar_date": "2023-12-19",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/PMLI.json"
+    },
+    {
+      "symbol": "PPCL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=PPCL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 75526,
+      "response_sha256": "fe6f80c4e94a9ff5b7dbe5ef6900649773960e2f6e7af5e97a92bdde42419676",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "75526"
+      },
+      "origin_verified": true,
+      "bar_count": 1693,
+      "first_bar_date": "2019-05-05",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/PPCL.json"
+    },
+    {
+      "symbol": "PPL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=PPL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 42135,
+      "response_sha256": "b9f6f82e440cc7189d95143e3b5de864c301c863d22440a949853a2d9fb29051",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "42135"
+      },
+      "origin_verified": true,
+      "bar_count": 936,
+      "first_bar_date": "2022-10-16",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/PPL.json"
+    },
+    {
+      "symbol": "PRIN",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=PRIN&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 111374,
+      "response_sha256": "7a402cab683d016a47ed13f3a295a8a740203c306df1015aaf17716c5bd10cf3",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "111374"
+      },
+      "origin_verified": true,
+      "bar_count": 2472,
+      "first_bar_date": "2015-06-04",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/PRIN.json"
+    },
+    {
+      "symbol": "PROFL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=PROFL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 99108,
+      "response_sha256": "5f8775187bd70bee52553b7177ff21b98ff26147dbafb04e4a7bdd93a3d8bdff",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "99108"
+      },
+      "origin_verified": true,
+      "bar_count": 2238,
+      "first_bar_date": "2012-01-16",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/PROFL.json"
+    },
+    {
+      "symbol": "PRVU",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=PRVU&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 109690,
+      "response_sha256": "2d0b0d964f84c9bbc18f4953434962ca7296a7e42147cff78514395ea714d5d7",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "109690"
+      },
+      "origin_verified": true,
+      "bar_count": 2417,
+      "first_bar_date": "2015-01-04",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/PRVU.json"
+    },
+    {
+      "symbol": "PURE",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=PURE&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 15355,
+      "response_sha256": "8287aa831bde65c0b09a9955199b838017d3b19a3cb05075193592734e6403ce",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "15355"
+      },
+      "origin_verified": true,
+      "bar_count": 339,
+      "first_bar_date": "2025-05-27",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/PURE.json"
+    },
+    {
+      "symbol": "RADHI",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=RADHI&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 88499,
+      "response_sha256": "11b69cdc19a7f041f12ff66a7bf7591b94eb45bd67ed37141cff7455dc141665",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "88499"
+      },
+      "origin_verified": true,
+      "bar_count": 1977,
+      "first_bar_date": "2018-03-26",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/RADHI.json"
+    },
+    {
+      "symbol": "RAWA",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=RAWA&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 34337,
+      "response_sha256": "dfe8d9ad59428145188531efe146055c1c3164a00f29fbb90414caee9f3210aa",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "34337"
+      },
+      "origin_verified": true,
+      "bar_count": 772,
+      "first_bar_date": "2023-07-05",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/RAWA.json"
+    },
+    {
+      "symbol": "RBCL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=RBCL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 116677,
+      "response_sha256": "4a41dab1f7132d187b5855d2a8907838d031a36df93626ea52bc76cafb714549",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "116677"
+      },
+      "origin_verified": true,
+      "bar_count": 2324,
+      "first_bar_date": "2015-06-23",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/RBCL.json"
+    },
+    {
+      "symbol": "RFPL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=RFPL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 46327,
+      "response_sha256": "9bf70c3ce5dadb7fa68b89db07a3f57a2bcef0606e708055a56d6dbe966de9b0",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "46327"
+      },
+      "origin_verified": true,
+      "bar_count": 1025,
+      "first_bar_date": "2022-06-16",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/RFPL.json"
+    },
+    {
+      "symbol": "RHGCL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=RHGCL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 43324,
+      "response_sha256": "7c23dc2ee49848cf842c68c59a84a52f056943a89e97a95a00bc004087ad148a",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "43324"
+      },
+      "origin_verified": true,
+      "bar_count": 963,
+      "first_bar_date": "2022-08-31",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/RHGCL.json"
+    },
+    {
+      "symbol": "RHPL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=RHPL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 74527,
+      "response_sha256": "9255c5aa948e0fb222d86e81d40239cbec0280fe417dcdcbcd29e4aaf4947814",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "74527"
+      },
+      "origin_verified": true,
+      "bar_count": 1650,
+      "first_bar_date": "2019-08-06",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/RHPL.json"
+    },
+    {
+      "symbol": "RIDI",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=RIDI&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 44179,
+      "response_sha256": "5eaf441fac9eaf509b9fc61fe5fc70269662b736bc8d0771cd4bf53330d3ac59",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "44179"
+      },
+      "origin_verified": true,
+      "bar_count": 968,
+      "first_bar_date": "2022-08-15",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/RIDI.json"
+    },
+    {
+      "symbol": "RLEL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=RLEL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 7137,
+      "response_sha256": "b72cb47b48aedf432055356edd468072e734d1be1fac7080c2c02b11c1dd2b18",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "7137"
+      },
+      "origin_verified": true,
+      "bar_count": 157,
+      "first_bar_date": "2026-03-29",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/RLEL.json"
+    },
+    {
+      "symbol": "RLFL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=RLFL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 110371,
+      "response_sha256": "21ead1632d611b580c3955574a2184e487669614d6d042e8306a27e7a4341d5d",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "110371"
+      },
+      "origin_verified": true,
+      "bar_count": 2486,
+      "first_bar_date": "2014-09-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/RLFL.json"
+    },
+    {
+      "symbol": "RNLI",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=RNLI&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 32769,
+      "response_sha256": "ff1e51107720b0503d415b588ed6406fe3154c19d1b5d1975c0ab564dd66185e",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "32769"
+      },
+      "origin_verified": true,
+      "bar_count": 723,
+      "first_bar_date": "2023-09-17",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/RNLI.json"
+    },
+    {
+      "symbol": "RSDC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=RSDC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 97851,
+      "response_sha256": "bf9cb63e74811055677f96cbe44769871e3aea0ff61cb6b4a1b6e0614a4e6440",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "97851"
+      },
+      "origin_verified": true,
+      "bar_count": 2197,
+      "first_bar_date": "2017-02-08",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/RSDC.json"
+    },
+    {
+      "symbol": "RSML",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=RSML&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 8728,
+      "response_sha256": "9b1eb1e3901f21b7d04c998e60b9aefeb1a8ce249fcb048f48788f08c3e01e83",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "8728"
+      },
+      "origin_verified": true,
+      "bar_count": 179,
+      "first_bar_date": "2026-02-16",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/RSML.json"
+    },
+    {
+      "symbol": "RURU",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=RURU&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 57527,
+      "response_sha256": "44bf834ba0d5da9dbf7aee8c76a55d96493262fb518a3d54a71d6bb1c8d64cd7",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "57527"
+      },
+      "origin_verified": true,
+      "bar_count": 1292,
+      "first_bar_date": "2021-05-03",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/RURU.json"
+    },
+    {
+      "symbol": "SABBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SABBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 8344,
+      "response_sha256": "d6a06de2ee7d5967d7a915b3479467aaee57b98f5cc5a931024327f6d367a3bb",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "8344"
+      },
+      "origin_verified": true,
+      "bar_count": 179,
+      "first_bar_date": "2026-02-16",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SABBL.json"
+    },
+    {
+      "symbol": "SADBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SADBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 124525,
+      "response_sha256": "473e40d53668d4e036f0b4a3374367c7788e55c1c97e21998643aff34460d146",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "124525"
+      },
+      "origin_verified": true,
+      "bar_count": 2796,
+      "first_bar_date": "2012-01-18",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SADBL.json"
+    },
+    {
+      "symbol": "SAGAR",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SAGAR&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 11775,
+      "response_sha256": "e9169e280c24ffdb3bba7bcc6ca2416d70f48575a476c2af262fb452c3559505",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "11775"
+      },
+      "origin_verified": true,
+      "bar_count": 243,
+      "first_bar_date": "2025-11-09",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SAGAR.json"
+    },
+    {
+      "symbol": "SAHAS",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SAHAS&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 53019,
+      "response_sha256": "5057f8ee6d7bfcf5b241a8a2f725f5e4ef00ca6b315a586aa3b74561c8f1211c",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "53019"
+      },
+      "origin_verified": true,
+      "bar_count": 1173,
+      "first_bar_date": "2021-10-31",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SAHAS.json"
+    },
+    {
+      "symbol": "SAIL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SAIL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 11044,
+      "response_sha256": "3705d6d900054c895a85fe5d4484b9013b74d09ea4e3fe6ed05d8b9bdfe6454d",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "11044"
+      },
+      "origin_verified": true,
+      "bar_count": 232,
+      "first_bar_date": "2025-11-24",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SAIL.json"
+    },
+    {
+      "symbol": "SALICO",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SALICO&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 35941,
+      "response_sha256": "e676cdeba7ff37b1cba830072d2348ff2121c5ec5793413b20937480db0b0a5e",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "35941"
+      },
+      "origin_verified": true,
+      "bar_count": 806,
+      "first_bar_date": "2023-05-15",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SALICO.json"
+    },
+    {
+      "symbol": "SANIMA",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SANIMA&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 150996,
+      "response_sha256": "42f835cfccc86f39887acf2ae0d97c447c1926c7153a29600bce9db47c549beb",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "150996"
+      },
+      "origin_verified": true,
+      "bar_count": 3358,
+      "first_bar_date": "2012-02-27",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SANIMA.json"
+    },
+    {
+      "symbol": "SANVI",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SANVI&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 13654,
+      "response_sha256": "9a760a80eaa1bdc2335b878e4b5852708c844cc24208210205b336f25ec6edfa",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "13654"
+      },
+      "origin_verified": true,
+      "bar_count": 303,
+      "first_bar_date": "2025-07-20",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SANVI.json"
+    },
+    {
+      "symbol": "SAPDBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SAPDBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 72302,
+      "response_sha256": "3a353b2873b8ca88a97d18a609d3cb06e8c6c924d787513ff414c34508fc5094",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "72302"
+      },
+      "origin_verified": true,
+      "bar_count": 1602,
+      "first_bar_date": "2019-10-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SAPDBL.json"
+    },
+    {
+      "symbol": "SAPIL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SAPIL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 2989,
+      "response_sha256": "b75c3e397b49f73630aa0a9cc3bb7d601d593f533318f752261244dca704c05b",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "2989"
+      },
+      "origin_verified": true,
+      "bar_count": 62,
+      "first_bar_date": "2026-08-13",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SAPIL.json"
+    },
+    {
+      "symbol": "SARBTM",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SARBTM&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 27623,
+      "response_sha256": "e3a05d8ca8cdc3f810fec800e7113a2970734d150f61d926e8faa659dc3d0272",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "27623"
+      },
+      "origin_verified": true,
+      "bar_count": 611,
+      "first_bar_date": "2024-03-19",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SARBTM.json"
+    },
+    {
+      "symbol": "SBI",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SBI&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 152891,
+      "response_sha256": "675048f28c4abcdbc631b8c1dead78b8ed68406dbe25667332630aed6eb38062",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "152891"
+      },
+      "origin_verified": true,
+      "bar_count": 3385,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SBI.json"
+    },
+    {
+      "symbol": "SBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 146453,
+      "response_sha256": "56fe76556fb05677c7784214543781f54c580c7333a0ada1afa7c9b5903942cc",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "146453"
+      },
+      "origin_verified": true,
+      "bar_count": 3259,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SBL.json"
+    },
+    {
+      "symbol": "SCB",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SCB&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 156309,
+      "response_sha256": "bae2a6a18610228628953f396198651f5501003bfb865094bef301f5194095ba",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "156309"
+      },
+      "origin_verified": true,
+      "bar_count": 3399,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SCB.json"
+    },
+    {
+      "symbol": "SGHC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SGHC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 43697,
+      "response_sha256": "5268b6f1f9117f15c64fc479766cffb35dc635b7e7de8b36a4c24e5f9f8f6c0c",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "43697"
+      },
+      "origin_verified": true,
+      "bar_count": 974,
+      "first_bar_date": "2022-08-17",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SGHC.json"
+    },
+    {
+      "symbol": "SGHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SGHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 4197,
+      "response_sha256": "2e70d16bc298731e4fff6e52b7740f10ea6361796f6feffe7d0ab92261351a93",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "4197"
+      },
+      "origin_verified": true,
+      "bar_count": 92,
+      "first_bar_date": "2026-07-02",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SGHL.json"
+    },
+    {
+      "symbol": "SGIC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SGIC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 39600,
+      "response_sha256": "adb579b1383f6ba188b901b04c473a5488410d418583100f17da0da9ed05bf10",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "39600"
+      },
+      "origin_verified": true,
+      "bar_count": 879,
+      "first_bar_date": "2023-01-23",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SGIC.json"
+    },
+    {
+      "symbol": "SHEL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SHEL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 58365,
+      "response_sha256": "f202e74b89cbdf99273bb161a7404505cf7fe092b15901185d572820ae6710b5",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "58365"
+      },
+      "origin_verified": true,
+      "bar_count": 1295,
+      "first_bar_date": "2021-04-28",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SHEL.json"
+    },
+    {
+      "symbol": "SHINE",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SHINE&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 121288,
+      "response_sha256": "b5d679159508b0004c22d51d3f823f765c4613c07a42c7fde55c57ecbb129e6a",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "121288"
+      },
+      "origin_verified": true,
+      "bar_count": 2725,
+      "first_bar_date": "2013-08-18",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SHINE.json"
+    },
+    {
+      "symbol": "SHIVM",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SHIVM&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 80589,
+      "response_sha256": "686159889ad1cbbc519af0e22222c841b77f87db5bb8ff03bb8372432276526c",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "80589"
+      },
+      "origin_verified": true,
+      "bar_count": 1742,
+      "first_bar_date": "2019-03-24",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SHIVM.json"
+    },
+    {
+      "symbol": "SHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 137949,
+      "response_sha256": "07deae68884a8acce33332f459ddf8fde9471f489b95493280710ccb79a9c699",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "137949"
+      },
+      "origin_verified": true,
+      "bar_count": 3091,
+      "first_bar_date": "2012-01-16",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SHL.json"
+    },
+    {
+      "symbol": "SHLB",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SHLB&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 42164,
+      "response_sha256": "5687e54f62c40b2e74aaa9369e5ab4c262513a2f7a4fbb6cbc82218ca16cdf95",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "42164"
+      },
+      "origin_verified": true,
+      "bar_count": 896,
+      "first_bar_date": "2022-12-20",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SHLB.json"
+    },
+    {
+      "symbol": "SHPC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SHPC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 131331,
+      "response_sha256": "dff3992c2f2b53574d620bc4c246c0f159ff75a6585dc0f83e85f397bdef1dff",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "131331"
+      },
+      "origin_verified": true,
+      "bar_count": 2920,
+      "first_bar_date": "2014-01-22",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SHPC.json"
+    },
+    {
+      "symbol": "SICL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SICL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 145729,
+      "response_sha256": "f21908f25f18108ed58cb76c68f2d9297787d3d91008b0f542a5e89eae0c3945",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "145729"
+      },
+      "origin_verified": true,
+      "bar_count": 3200,
+      "first_bar_date": "2012-01-02",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SICL.json"
+    },
+    {
+      "symbol": "SIFC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SIFC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 105348,
+      "response_sha256": "4bded8298a673052205aacae6e2302e145ab800d58769a0ed6b8561d984223ce",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "105348"
+      },
+      "origin_verified": true,
+      "bar_count": 2385,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SIFC.json"
+    },
+    {
+      "symbol": "SIKLES",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SIKLES&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 41260,
+      "response_sha256": "e7a08f5a81c61e7a8cb78d98e611887809b87ee413bc04b34da70b4d5c5b1e2f",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "41260"
+      },
+      "origin_verified": true,
+      "bar_count": 920,
+      "first_bar_date": "2022-11-15",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SIKLES.json"
+    },
+    {
+      "symbol": "SINDU",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SINDU&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 109348,
+      "response_sha256": "4df36383b9f80d00f9abb704f377d62471a735ba023e24b8924421e99394d059",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "109348"
+      },
+      "origin_verified": true,
+      "bar_count": 2465,
+      "first_bar_date": "2013-09-08",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SINDU.json"
+    },
+    {
+      "symbol": "SIPD",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SIPD&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 6623,
+      "response_sha256": "b5203771bb14ee7c1fec6bdbdbcf91843c88753064e0a406f71d384b4e3c3bcc",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "6623"
+      },
+      "origin_verified": true,
+      "bar_count": 147,
+      "first_bar_date": "2026-04-10",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SIPD.json"
+    },
+    {
+      "symbol": "SJCL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SJCL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 73909,
+      "response_sha256": "90bd0cb60e532426f30ed17993792993ef9ec247ccb030b4aac28976bf198cdd",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "73909"
+      },
+      "origin_verified": true,
+      "bar_count": 1650,
+      "first_bar_date": "2019-08-06",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SJCL.json"
+    },
+    {
+      "symbol": "SJLIC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SJLIC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 39615,
+      "response_sha256": "a43f94df417bcd42e5b8d96a23c974a8adca5a3eb16c378afefa1e883524f6fc",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "39615"
+      },
+      "origin_verified": true,
+      "bar_count": 877,
+      "first_bar_date": "2023-01-25",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SJLIC.json"
+    },
+    {
+      "symbol": "SKBBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SKBBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 136475,
+      "response_sha256": "6b226d4a7297051a2a0f8c02810d99ef1d6ddfa5d02021d04733e85607ddedfd",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "136475"
+      },
+      "origin_verified": true,
+      "bar_count": 2924,
+      "first_bar_date": "2013-10-08",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SKBBL.json"
+    },
+    {
+      "symbol": "SKHEL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SKHEL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 7186,
+      "response_sha256": "e01686855477e451275d2f452711760b7acec34a35bd53de81db24cdb78e8d78",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "7186"
+      },
+      "origin_verified": true,
+      "bar_count": 157,
+      "first_bar_date": "2026-03-29",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SKHEL.json"
+    },
+    {
+      "symbol": "SKHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SKHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 7190,
+      "response_sha256": "58bc971b993be96237fe27535a0b66ab935852f30a2eab585203cd0e277634af",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "7190"
+      },
+      "origin_verified": true,
+      "bar_count": 159,
+      "first_bar_date": "2026-03-25",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SKHL.json"
+    },
+    {
+      "symbol": "SLBBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SLBBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 125564,
+      "response_sha256": "ff816a7bc12e76d85f7e21899e64ccfb043bf711150c213abad3335ad0df2823",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "125564"
+      },
+      "origin_verified": true,
+      "bar_count": 2761,
+      "first_bar_date": "2013-06-19",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SLBBL.json"
+    },
+    {
+      "symbol": "SLBSL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SLBSL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 79224,
+      "response_sha256": "b679fd2e15451c824059571c28adbefb2f7535b7d6d8788ec958bc73d66b8da2",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "79224"
+      },
+      "origin_verified": true,
+      "bar_count": 1722,
+      "first_bar_date": "2019-01-21",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SLBSL.json"
+    },
+    {
+      "symbol": "SMATA",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SMATA&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 78469,
+      "response_sha256": "8f8714e1bfe89c980d0edbf1dce29548a8dfaaa5a30695282950e0ceefdfb430",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "78469"
+      },
+      "origin_verified": true,
+      "bar_count": 1745,
+      "first_bar_date": "2017-06-19",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SMATA.json"
+    },
+    {
+      "symbol": "SMB",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SMB&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 86147,
+      "response_sha256": "32048af19579b2b124d483f229c9c130c6c1fe9a0609835df9934b1cdf1afeea",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "86147"
+      },
+      "origin_verified": true,
+      "bar_count": 1880,
+      "first_bar_date": "2018-03-11",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SMB.json"
+    },
+    {
+      "symbol": "SMFBS",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SMFBS&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 77166,
+      "response_sha256": "28ca5e43333ce7b2bef7eaf03b4d73fe064dbe6f8ab397806444e3a9a38de001",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "77166"
+      },
+      "origin_verified": true,
+      "bar_count": 1658,
+      "first_bar_date": "2019-06-17",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SMFBS.json"
+    },
+    {
+      "symbol": "SMH",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SMH&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 37540,
+      "response_sha256": "e71fb6c5520ad9d5e9ede5468a0ff8e9de2f531e4e22fd514e8a040689a14698",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "37540"
+      },
+      "origin_verified": true,
+      "bar_count": 838,
+      "first_bar_date": "2023-03-27",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SMH.json"
+    },
+    {
+      "symbol": "SMHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SMHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 38795,
+      "response_sha256": "0fb6b53f33aa1975e8257e842c7b748f3881efa11b9eea56a651c0848ca78beb",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "38795"
+      },
+      "origin_verified": true,
+      "bar_count": 852,
+      "first_bar_date": "2023-03-05",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SMHL.json"
+    },
+    {
+      "symbol": "SMJC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SMJC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 37342,
+      "response_sha256": "80c294ecc34d06af4628a2dace2fb65f7cebfed92ff1b5697dc9b3232bb38931",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "37342"
+      },
+      "origin_verified": true,
+      "bar_count": 827,
+      "first_bar_date": "2023-04-13",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SMJC.json"
+    },
+    {
+      "symbol": "SMPDA",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SMPDA&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 22982,
+      "response_sha256": "afa7d84c276a0854137ec29061bfa7ed17ac71d9770e3231d86db13afeefe1d5",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "22982"
+      },
+      "origin_verified": true,
+      "bar_count": 513,
+      "first_bar_date": "2024-08-18",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SMPDA.json"
+    },
+    {
+      "symbol": "SNLI",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SNLI&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 32555,
+      "response_sha256": "38214453fc4174856ae86497942d824d0d7241e47c7377514a599a4c54276170",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "32555"
+      },
+      "origin_verified": true,
+      "bar_count": 720,
+      "first_bar_date": "2023-09-21",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SNLI.json"
+    },
+    {
+      "symbol": "SNORL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SNORL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 4337,
+      "response_sha256": "deb3dfab0d85372e3cfc920380637c99001c83957839dfdc00dab2c2b8fded83",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "4337"
+      },
+      "origin_verified": true,
+      "bar_count": 96,
+      "first_bar_date": "2026-06-26",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SNORL.json"
+    },
+    {
+      "symbol": "SOHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SOHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 7608,
+      "response_sha256": "ac662bafb2036668fe3cdeb067c7b1a9c669e16b57bbce5bc89c8b5560883dde",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "7608"
+      },
+      "origin_verified": true,
+      "bar_count": 166,
+      "first_bar_date": "2026-03-15",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SOHL.json"
+    },
+    {
+      "symbol": "SONA",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SONA&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 31920,
+      "response_sha256": "3132f838c859cbb078e79b0c427482d946cf55e050d891013a11b9ae66ea0978",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "31920"
+      },
+      "origin_verified": true,
+      "bar_count": 701,
+      "first_bar_date": "2023-10-29",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SONA.json"
+    },
+    {
+      "symbol": "SOPL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SOPL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 4997,
+      "response_sha256": "aa10261a5f2a36963044d0b495dddb4ec36ae76342430402077003c99f1df273",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "4997"
+      },
+      "origin_verified": true,
+      "bar_count": 110,
+      "first_bar_date": "2026-06-08",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SOPL.json"
+    },
+    {
+      "symbol": "SPC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SPC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 51223,
+      "response_sha256": "a545123ef01df5dfd1ee755cf70b3f6d93ae82ca76216651187085a031ffc160",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "51223"
+      },
+      "origin_verified": true,
+      "bar_count": 1152,
+      "first_bar_date": "2021-11-25",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SPC.json"
+    },
+    {
+      "symbol": "SPDL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SPDL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 95265,
+      "response_sha256": "154c88773826eba0e3a3a5854bd90672ef2630b0c1c042f99171f2e2ed8b08ba",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "95265"
+      },
+      "origin_verified": true,
+      "bar_count": 2157,
+      "first_bar_date": "2017-05-16",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SPDL.json"
+    },
+    {
+      "symbol": "SPHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SPHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 41432,
+      "response_sha256": "fbff89373171a0a688a8d681ea89de8c5fdb3bd03b4f00731b2b6382d0d13c2f",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "41432"
+      },
+      "origin_verified": true,
+      "bar_count": 934,
+      "first_bar_date": "2022-10-17",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SPHL.json"
+    },
+    {
+      "symbol": "SPIL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SPIL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 37331,
+      "response_sha256": "7859d9ed77d32bbf088005ab51c05ddbb2ee712b52f24bd85c85e8e447277d7e",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "37331"
+      },
+      "origin_verified": true,
+      "bar_count": 834,
+      "first_bar_date": "2023-04-04",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SPIL.json"
+    },
+    {
+      "symbol": "SPL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SPL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 37730,
+      "response_sha256": "b12a8270561bd2379a6b5f31b35e4898151cfeb96d94e94234cde3b061e8cd54",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "37730"
+      },
+      "origin_verified": true,
+      "bar_count": 852,
+      "first_bar_date": "2023-03-07",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SPL.json"
+    },
+    {
+      "symbol": "SRLI",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SRLI&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 36237,
+      "response_sha256": "fce5cb0089a94b25f6f2235b91fd99ba985fef1b3a12e581f3ae6cc1940604ad",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "36237"
+      },
+      "origin_verified": true,
+      "bar_count": 802,
+      "first_bar_date": "2023-05-21",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SRLI.json"
+    },
+    {
+      "symbol": "SSHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SSHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 64254,
+      "response_sha256": "8af0e5370dd3ddf50497ee9da4237f94f38356cb3e5912e725cad76f910903e7",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "64254"
+      },
+      "origin_verified": true,
+      "bar_count": 1415,
+      "first_bar_date": "2020-10-29",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SSHL.json"
+    },
+    {
+      "symbol": "STC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=STC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 78880,
+      "response_sha256": "6cf778bd3941a1040d0134fc8be6791ac09eb8949bfc78128c96840d9bec06cd",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "78880"
+      },
+      "origin_verified": true,
+      "bar_count": 1649,
+      "first_bar_date": "2012-02-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/STC.json"
+    },
+    {
+      "symbol": "SWASTIK",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SWASTIK&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 11317,
+      "response_sha256": "e39fe72ab06424a7e9cf6600fb25a7cd99325707162dda8629356ae15afa572d",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "11317"
+      },
+      "origin_verified": true,
+      "bar_count": 239,
+      "first_bar_date": "2025-11-11",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SWASTIK.json"
+    },
+    {
+      "symbol": "SWBBL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SWBBL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 145688,
+      "response_sha256": "9e5e0719066441db3d7e63d3b80b7b35b2b869608c27139dc3252d13d5c31eb6",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "145688"
+      },
+      "origin_verified": true,
+      "bar_count": 3151,
+      "first_bar_date": "2012-01-01",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SWBBL.json"
+    },
+    {
+      "symbol": "SWMF",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SWMF&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 46365,
+      "response_sha256": "6c2545182148ed575b7faa06b0d57f2fed82f8013ac3d264f2dad662a8cfba71",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "46365"
+      },
+      "origin_verified": true,
+      "bar_count": 1047,
+      "first_bar_date": "2022-05-12",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SWMF.json"
+    },
+    {
+      "symbol": "SYPNL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=SYPNL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 10892,
+      "response_sha256": "67a8a02f49866cfe01925ac90eeee98050f27af8df2df925755af4443fb181f2",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "10892"
+      },
+      "origin_verified": true,
+      "bar_count": 221,
+      "first_bar_date": "2025-12-10",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/SYPNL.json"
+    },
+    {
+      "symbol": "TAMOR",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=TAMOR&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 37521,
+      "response_sha256": "63838297f748d157b2319c0f5ba3bff5fc473daa8eb51c74db517c14c5eecd64",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "37521"
+      },
+      "origin_verified": true,
+      "bar_count": 830,
+      "first_bar_date": "2023-04-10",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/TAMOR.json"
+    },
+    {
+      "symbol": "TPC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=TPC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 52190,
+      "response_sha256": "b3658d354afb53e0ff0b6258906c7de2bd37b5071b0a9aa9ad3400e4d5de4159",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "52190"
+      },
+      "origin_verified": true,
+      "bar_count": 1170,
+      "first_bar_date": "2021-10-31",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/TPC.json"
+    },
+    {
+      "symbol": "TPKHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=TPKHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 4538,
+      "response_sha256": "af699969ed7b0cc8079377f599e7b6f3a9369e2d0906b56bafc08d2f7409814a",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "4538"
+      },
+      "origin_verified": true,
+      "bar_count": 100,
+      "first_bar_date": "2026-06-22",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/TPKHL.json"
+    },
+    {
+      "symbol": "TRH",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=TRH&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 128450,
+      "response_sha256": "82b37fe9c643d08d50d0adf7f16d183bf77bb8d3a3f063df1a1ff5d7d0e540ca",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "128450"
+      },
+      "origin_verified": true,
+      "bar_count": 2915,
+      "first_bar_date": "2012-01-08",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/TRH.json"
+    },
+    {
+      "symbol": "TSHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=TSHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 33186,
+      "response_sha256": "668337df7ce873a9a2bdf5d826d1ba5e0dac43aaba50f749dba7176d0d8dc086",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "33186"
+      },
+      "origin_verified": true,
+      "bar_count": 744,
+      "first_bar_date": "2023-08-13",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/TSHL.json"
+    },
+    {
+      "symbol": "TTL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=TTL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 13714,
+      "response_sha256": "98cdc87656228d13db5ad2fc006a1f1c521317f62a01f22dab6d49f5a2784762",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "13714"
+      },
+      "origin_verified": true,
+      "bar_count": 304,
+      "first_bar_date": "2025-07-17",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/TTL.json"
+    },
+    {
+      "symbol": "TVCL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=TVCL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 30379,
+      "response_sha256": "4a8031ac77d8655f300984f5f879049bb8aaf88cb59b6bcbe488c1c8beee6494",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "30379"
+      },
+      "origin_verified": true,
+      "bar_count": 677,
+      "first_bar_date": "2023-12-07",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/TVCL.json"
+    },
+    {
+      "symbol": "UAIL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=UAIL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 34381,
+      "response_sha256": "fd0399a1399bdc54a30d9f76df3fd2e21b4b5c51955de43b14f4eea0d0d8b22f",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "34381"
+      },
+      "origin_verified": true,
+      "bar_count": 764,
+      "first_bar_date": "2023-07-17",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/UAIL.json"
+    },
+    {
+      "symbol": "UHEWA",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=UHEWA&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 43675,
+      "response_sha256": "165df4fa4eaceda0133e5465857c5dc11444e5c00c1ce0bf8baa81c3bb962874",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "43675"
+      },
+      "origin_verified": true,
+      "bar_count": 977,
+      "first_bar_date": "2022-08-11",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/UHEWA.json"
+    },
+    {
+      "symbol": "ULBSL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=ULBSL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 49470,
+      "response_sha256": "ab73bc4446056cf1777be3cef6bb5c44dff1b8621280e71e3b6056bf3abea297",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "49470"
+      },
+      "origin_verified": true,
+      "bar_count": 1038,
+      "first_bar_date": "2022-05-27",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/ULBSL.json"
+    },
+    {
+      "symbol": "ULHC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=ULHC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 32331,
+      "response_sha256": "136d192b6a211305f5169ff270c475f5eb00e16739d153c99fbb61a03dd33f81",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "32331"
+      },
+      "origin_verified": true,
+      "bar_count": 718,
+      "first_bar_date": "2023-09-25",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/ULHC.json"
+    },
+    {
+      "symbol": "UMHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=UMHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 96310,
+      "response_sha256": "3b4f16c8d97ca96300885e2688fa7d99f6529c7e6863f0dd9d553f353350aac3",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "96310"
+      },
+      "origin_verified": true,
+      "bar_count": 2152,
+      "first_bar_date": "2017-05-30",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/UMHL.json"
+    },
+    {
+      "symbol": "UMRH",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=UMRH&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 61747,
+      "response_sha256": "6a1390aad5bc4a99c958515802065ec53aaa87555b71666227be9c50c445eb33",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "61747"
+      },
+      "origin_verified": true,
+      "bar_count": 1382,
+      "first_bar_date": "2020-12-20",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/UMRH.json"
+    },
+    {
+      "symbol": "UNHPL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=UNHPL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 73429,
+      "response_sha256": "1a3059cfcee4088b603d70d35d8a8eb73c3026030ba136a6be7e5a966e4b77b5",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "73429"
+      },
+      "origin_verified": true,
+      "bar_count": 1651,
+      "first_bar_date": "2019-06-12",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/UNHPL.json"
+    },
+    {
+      "symbol": "UNL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=UNL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 99346,
+      "response_sha256": "88b18c7ae3c8dec9b01c36e7240e2f201156386576898c217f31a9573cfe9b8d",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "99346"
+      },
+      "origin_verified": true,
+      "bar_count": 1984,
+      "first_bar_date": "2012-01-03",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/UNL.json"
+    },
+    {
+      "symbol": "UNLB",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=UNLB&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 40713,
+      "response_sha256": "ea5d7161ff82bfda25e406d434d14ac2accb296d93f5ada9403712dbd349b74c",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "40713"
+      },
+      "origin_verified": true,
+      "bar_count": 855,
+      "first_bar_date": "2023-02-28",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/UNLB.json"
+    },
+    {
+      "symbol": "UPCL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=UPCL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 77308,
+      "response_sha256": "3b33cabb7c3c3919aa6b60ad8c6ecb213054ff0f714e46ffd9c12375ab1023fd",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "77308"
+      },
+      "origin_verified": true,
+      "bar_count": 1731,
+      "first_bar_date": "2019-03-24",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/UPCL.json"
+    },
+    {
+      "symbol": "UPPER",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=UPPER&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 81363,
+      "response_sha256": "9c0a444d8286a998d15e27a1ef24efe5cbd4d3f631e20f84e752126667b6ce4a",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "81363"
+      },
+      "origin_verified": true,
+      "bar_count": 1789,
+      "first_bar_date": "2019-01-13",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/UPPER.json"
+    },
+    {
+      "symbol": "USHEC",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=USHEC&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 43584,
+      "response_sha256": "ceb70185a4aa36a519a2b7af0c7889028d0087561fe5a14118905a793263e4cb",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "43584"
+      },
+      "origin_verified": true,
+      "bar_count": 974,
+      "first_bar_date": "2022-08-17",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/USHEC.json"
+    },
+    {
+      "symbol": "USHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=USHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 32961,
+      "response_sha256": "78446dbe0e7848e0c8d92dc9783aa8aed190669575cf834a47f851d1cfb406eb",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "32961"
+      },
+      "origin_verified": true,
+      "bar_count": 743,
+      "first_bar_date": "2023-08-13",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/USHL.json"
+    },
+    {
+      "symbol": "USLB",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=USLB&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 67507,
+      "response_sha256": "14ef50b1090778645e9af12c0413b37b2c04b130f2e9d2dde149a5f7895498a4",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "67507"
+      },
+      "origin_verified": true,
+      "bar_count": 1443,
+      "first_bar_date": "2020-08-31",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/USLB.json"
+    },
+    {
+      "symbol": "VLBS",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=VLBS&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 110775,
+      "response_sha256": "6c511bc9f3965685f75f61a5ff20690b7cd727cd4c354123096458a1db36b4a4",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "110775"
+      },
+      "origin_verified": true,
+      "bar_count": 2464,
+      "first_bar_date": "2015-11-09",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/VLBS.json"
+    },
+    {
+      "symbol": "VLUCL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=VLUCL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 29906,
+      "response_sha256": "bdbd7c3f51f11a7fbe869a03c09ec74a7ebb0a8695f29d551c5325f4db86a8da",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "29906"
+      },
+      "origin_verified": true,
+      "bar_count": 668,
+      "first_bar_date": "2023-12-21",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/VLUCL.json"
+    },
+    {
+      "symbol": "YMHL",
+      "request_url": "https://chukul.com/api/data/historydata/data/?symbol=YMHL&from=631152000&to=1795897858",
+      "http_status": 200,
+      "response_bytes": 4531,
+      "response_sha256": "81e1a7db53f9d9fbd4be9fa9d41dd87cc22d21990a8dcdf1d934470bd4759b2f",
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "4531"
+      },
+      "origin_verified": true,
+      "bar_count": 100,
+      "first_bar_date": "2026-06-22",
+      "last_bar_date": "2026-11-27",
+      "filename": "symbols/YMHL.json"
+    }
+  ],
+  "calendar_claims_promoted": false,
+  "canonical_promotion_allowed": false,
+  "policy": "raw secondary-source capture only; first-bar dates are cross-check evidence, not canonical admission"
+}

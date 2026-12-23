@@ -1,0 +1,48 @@
+{
+ "kind": "pre2012_first_trade_adjudication",
+ "stamp": "2026-11-29",
+ "baseline": "d1e3869a9b70fece79a7d8eeb5aae3e0f4682c0d",
+ "admitted_records": 0,
+ "symbols": {
+  "ADBL": {
+   "adjudicated_first_trade_candidate": "2010-09-16",
+   "session_status": "verified_open (HF-index-extended calendar)",
+   "agreeing_archives": [
+    "kaggle_zeuton",
+    "aabishkar2_nepse_data",
+    "sharehub_monthly_ltp"
+   ],
+   "exact_agreement": "OHLC 117/122/116/120, volume 5280 identical across all three",
+   "rejected_earlier_rows": {
+    "kaggle_zeuton": "2010-09-02..2010-09-15 rows incl. 3 geometrically-valid bars 09-13/14/15 \u2014 NOT corroborated: sharehub 2010-09 dates list 09-13/14/15 as trading days but ADBL has no LTP rows; aabishkar2 coverage begins 09-16",
+    "aabishkar2": "no rows before 2010-09-16",
+    "sharehub_monthly_ltp": "no ADBL rows before 2010-09-16",
+    "chukul_menace": "coverage floor 2012-01-01"
+   },
+   "verdict": "THREE_ARCHIVE_EXACT_AGREEMENT_2010-09-16; zeuton pre-09-16 rows = ARCHIVE_INTERNAL_INCONSISTENCY; still HOLD pending primary debut/commencement notice"
+  },
+  "ALICL": {
+   "adjudicated_first_trade_candidate": "2010-06-13",
+   "session_status": "verified_open (HF-index-extended calendar)",
+   "agreeing_archives": [
+    "kaggle_zeuton",
+    "aabishkar2_nepse_data",
+    "sharehub_monthly_ltp"
+   ],
+   "exact_agreement": "OHLC 226/233/223/226, volume 13110 identical across all three",
+   "rejected_earlier_rows": {
+    "kaggle_zeuton": "2010-05-12..2010-06-10 rows incl. 8 geometrically-valid bars 05-31..06-10 \u2014 NOT corroborated: sharehub 2010-05 and 2010-06 series have no ALICL entries on those dates; aabishkar2 coverage begins 06-13",
+    "aabishkar2": "no rows before 2010-06-13",
+    "sharehub_monthly_ltp": "ALICL first appears 2010-06-13 (idx 8 of 19 dates)",
+    "chukul_menace": "coverage floor 2012-01-01"
+   },
+   "verdict": "THREE_ARCHIVE_EXACT_AGREEMENT_2010-06-13; zeuton pre-06-13 rows = ARCHIVE_INTERNAL_INCONSISTENCY; still HOLD pending primary debut/commencement notice"
+  }
+ },
+ "method": "zeuton earliest rows carry the same prev-close/misalignment artifact family; where zeuton geometry looked valid it was still uncorroborated. ShareHub monthly LTP dates[] enumerates actual trading days, so symbol absence on a listed trading day is positive evidence of no recorded trades.",
+ "evidence_sources": {
+  "zeuton": "data/staging/zeuton/nepse_prices.csv (zip sha 1b0b85d4\u2026)",
+  "aabishkar2": "data/staging/aabishkar2/{ADBL,ALICL}.csv",
+  "sharehub": "data/staging/sharehub_ltp_cache/2010-05/06/09.json"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "task": "P283",
+ "generated": "2026-12-01",
+ "authoritative_sources": [
+  {
+   "name": "NEPSE corporate disclosures",
+   "url": "https://www.nepalstock.com/corporatedisclosures",
+   "authority": "official exchange",
+   "provides": "dividend/bonus/rights/book-close notices with approved dates"
+  },
+  {
+   "name": "SEBON filings",
+   "url": "https://www.sebon.gov.np",
+   "authority": "regulator",
+   "provides": "company filings incl. corporate actions"
+  },
+  {
+   "name": "Nepse Decode dividend archive",
+   "url": "https://shirjankhadka.com.np/nepse-dividends/",
+   "authority": "secondary verified",
+   "provides": "665 declarations FY2076-77..2082-83, book-close dates"
+  },
+  {
+   "name": "Punji dividend history",
+   "url": "https://punji.app/dividends",
+   "authority": "secondary",
+   "provides": "665 declarations by fiscal year"
+  },
+  {
+   "name": "nepsetrading dividend history",
+   "url": "https://nepsetrading.com/stockanalysis/dividend-history",
+   "authority": "secondary"
+  }
+ ],
+ "finding": "ex-dates remain unestablished in local evidence; official disclosure page provides book-close dates but ex-date still requires inference rule or explicit exchange notice; NO adjustment factors generated",
+ "recommended_acquisition": "scrape nepalstock.com/corporatedisclosures with approved-date filter; cross-check SEBON filings; store raw PDFs",
+ "admitted_records": 0
+}
