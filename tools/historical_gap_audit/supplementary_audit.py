@@ -10,11 +10,11 @@ import sys
 from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hga_lib import (AUDIT_START, GEN, INPUTS, LATEST_QUALIFIED_SESSION, OUT,
-                     gap_row, load_calendar, read_csv, write_csv, write_json,
-                     year_of)
+from hga_lib import (AUDIT_START, EVIDENCE, GEN, INPUTS,
+                     LATEST_QUALIFIED_SESSION, OUT, gap_row, load_calendar,
+                     read_csv, write_csv, write_json, year_of)
 
-EVID = os.path.dirname(OUT)
+EVID = EVIDENCE
 
 
 def ds_path(name):

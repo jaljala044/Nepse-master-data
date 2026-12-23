@@ -12,10 +12,10 @@ from collections import Counter, defaultdict
 from decimal import Decimal
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hga_lib import (A3_WT, AUDIT_START, LATEST_QUALIFIED_SESSION, OUT,
-                     gap_row, read_csv, write_csv, write_json, year_of)
+from hga_lib import (A3_WT, AUDIT_START, EVIDENCE, LATEST_QUALIFIED_SESSION,
+                     OUT, gap_row, read_csv, write_csv, write_json, year_of)
 
-EVID = os.path.join(os.path.dirname(OUT))
+EVID = EVIDENCE
 A3_FS = os.path.join(A3_WT, "evidence", "a3_p0_turnover")
 
 
